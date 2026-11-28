@@ -1,0 +1,141 @@
+{
+ "A": [
+  {
+   "page": "tools-overview",
+   "idx": 129,
+   "ref": "tools/build_scripts/README.md:395",
+   "text": "本地运行器 run_cli.py 在运行 CLI 前构建并恢复 CLI 已配置的签名身份。",
+   "terms": [
+    "run_cli.py"
+   ],
+   "window": "\n## Local CLI development and macOS Keychain authorization\n\nUse the local runner to build and restore the CLI's configured signing identity\nbefore running it:\n\n```bash",
+   "mapped": 398
+  }
+ ],
+ "B": [],
+ "C": [
+  {
+   "page": "core-plugin-sdk",
+   "idx": 74,
+   "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs:109",
+   "text": "ToolPkgManager 持有容器运行时表、子包运行时表、运行时修订表、变更监听器、执行引擎注册表与三组宿主接口。",
+   "terms": [
+    "ToolPkgManager"
+   ],
+   "window": "    containers: Arc<RwLock<BTreeMap<String, ToolPkgContainerRuntime>>>,\n    subpackageByPackageName: Arc<RwLock<BTreeMap<String, ToolPkgSubpackageRuntime>>>,\n    runtimeRevisions: Arc<RwLock<BTreeMap<String, Option<u64>>>>,\n    runtimeChangeListeners: Arc<Mutex<Vec<ToolPkgRuntimeChangeListener>>>,\n ",
+   "mapped": 109,
+   "in_change": false
+  },
+  {
+   "page": "core-plugin-sdk",
+   "idx": 80,
+   "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs:360",
+   "text": "registerToolPkg 先发布替换再撤销容器执行上下文，避免竞态创建者绑定旧元数据。",
+   "terms": [
+    "registerToolPkg"
+   ],
+   "window": "        drop(subpackages);\n        // Publish the replacement before revoking: a racing creator must never\n        // bind old metadata using the replacement generation.\n        self.revokeContainerExecutionContexts(&containerName);\n        loadResult.subpackagePackages\n    }\n",
+   "mapped": 360,
+   "in_change": false
+  },
+  {
+   "page": "core-plugin-sdk",
+   "idx": 103,
+   "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs:1099",
+   "text": "dispatchToolPkgHook 无 timeoutMillis 时走普通执行入口。",
+   "terms": [
+    "dispatchToolPkgHook",
+    "timeoutMillis"
+   ],
+   "window": "            .getToolPkgContainerRuntime(normalizedPackageName)\n            .or_else(|| {\n                let subpackage =\n                    self.resolveToolPkgSubpackageRuntimeInternal(normalizedPackageName)?;\n                self.getToolPkgContainerRuntime(&subpackage.containerPackageName)\n      ",
+   "mapped": 1111,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 84,
+   "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2646",
+   "text": "attachUploadedFile 仅当已上传附件已导入当前聊天文件目录且 VFS 定位与存储文件一致时才登记",
+   "terms": [
+    "attachUploadedFile"
+   ],
+   "window": "            );\n        }\n        if !super::AttachmentTransferManager::isSelectedAttachment(&attachment, &chatId)? {\n            return Err(\"Attachment must be imported into the current chat file directory before registration\".into());\n        }\n        let resolved = self.vfsForWorkspace()?.resolve",
+   "mapped": 2655,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 95,
+   "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2825",
+   "text": "chatMessagesWindowFlow 向前翻页时一次加载 14 条消息",
+   "terms": [
+    "chatMessagesWindowFlow"
+   ],
+   "window": "    pub async fn chatMessagesFlow(&self, chatId: String) -> StateFlow<Vec<ChatMessage>> {\n        self.localChatMessagesFlow(chatId)\n    }\n\n    /// Watches one bounded display window, addressed by an optional history cursor.\n    /// Paging uses the message index; it never transfers complete history ",
+   "mapped": 2834,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 98,
+   "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2923",
+   "text": "routeProbeChatMessagesFlow 构建带嵌入响应流的路由诊断聊天消息流",
+   "terms": [
+    "routeProbeChatMessagesFlow"
+   ],
+   "window": "                            value: operit_link::toCoreValue(event)\n                                .expect(\"MarkdownStreamEvent must serialize\"),\n                        })\n                        .expect(\"route probe stream receiver must be open\");\n                }\n                for chunk in [ch",
+   "mapped": 2932,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 109,
+   "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3383",
+   "text": "localChatMessagesFlow 返回本地 Core 上指定聊天的消息流",
+   "terms": [
+    "Core",
+    "localChatMessagesFlow"
+   ],
+   "window": "    /// Returns a snapshot of pending input attachments.\n    pub fn attachments(&self) -> Vec<AttachmentInfo> {\n        self.attachments.clone()\n    }\n\n    /// Returns mutable access to chat history operations for host-side integrations.\n    pub fn getChatHistoryDelegate(&mut self) -> &mut ChatHisto",
+   "mapped": 3396,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 111,
+   "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3321",
+   "text": "localChatStateFlow 返回本地 Core 上指定聊天的运行时状态流",
+   "terms": [
+    "Core",
+    "localChatStateFlow"
+   ],
+   "window": "        let fileContextFlow = self.chatHistoryDelegate.chatHistoriesFlow().map({\n            let manager = self.chatHistoryDelegate.chatHistoryManager.clone();\n            let selectedChatId = selectedChatId.clone();\n            move |chats| {\n                let chat = chats.iter().find(|chat| chat",
+   "mapped": 3334,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 115,
+   "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3482",
+   "text": "getChatHistoryDelegate 返回聊天历史操作的可变访问",
+   "terms": [
+    "getChatHistoryDelegate"
+   ],
+   "window": "    }\n\n    /// Moves the current chat display window to the latest messages.\n    pub fn showLatestMessagesForCurrentChat(&mut self) {\n        self.chatHistoryDelegate.showLatestMessagesForCurrentChat();\n    }\n",
+   "mapped": 3495,
+   "in_change": false
+  },
+  {
+   "page": "agent-chat-branch",
+   "idx": 56,
+   "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1651",
+   "text": "searchChatIdsByContent 的空查询返回空集",
+   "terms": [
+    "searchChatIdsByContent"
+   ],
+   "window": "    /// Loads hydrated messages inside an inclusive zero-based index range.\n    pub fn loadChatMessagesRange(\n        &self,\n        chatId: String,\n        order: String,\n        start: i32,\n        end: i32,",
+   "mapped": 1688,
+   "in_change": false
+  }
+ ]
+}

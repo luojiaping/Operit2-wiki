@@ -33,7 +33,7 @@ date: 2026-11-11
 - `release_artifacts.py` — 校验共享的 App 运行时版本与 CLI 版本。`tools/build_scripts/README.md:13`
 - `prepare_plugin_assets()` — 生成并同步 ToolPkg 资产。`tools/build_scripts/README.md:88`
 - `verify_cli_plugin_assets()` — 校验打包 CLI 的资产完整性。`tools/build_scripts/README.md:96`
-- `run_cli.py` — 本地运行 CLI 并恢复已配置的签名身份。`tools/build_scripts/README.md:392`
+- `run_cli.py` — 本地运行 CLI 并恢复已配置的签名身份。`tools/build_scripts/README.md:395`
 - `sign_macos.py` — macOS 沙箱与非沙箱应用签名。`tools/build_scripts/README.md:190`
 - 主入口：本地分发是 `build_local.py`。`tools/build_scripts/README.md:28`
 - 数据流向：入口脚本 → 平台构建 → 中间产物进 `tools/release/work`，发布包进 `tools/release/dist`，凭据进 `tools/release/secrets`。`tools/build_scripts/README.md:7`
@@ -80,7 +80,7 @@ date: 2026-11-11
 - 入口模块启用 `compressNativeLibs`，使 HAP 以压缩方式存放共享库。`tools/build_scripts/README.md:149`
 - 签名前终端打包在两个已声明包里保留 `qemu-harmonix-aarch64`、其传递 `DT_NEEDED` 库与 HNP 元数据。`tools/build_scripts/README.md:150`
 - 依赖检查排除操作系统提供的 `libc.so`，并拒绝缺失或 ELF 架构与选定目标不符的打包库。`tools/build_scripts/README.md:152`
-- 全系统模拟器、x86 客户程序与 QEMU-vroot 未引用的库不进入 HAP；离线 Alpine 工具仓库仍为终端、OCR 与 PDF 能力打包。`tools/build_scripts/README.md:153`
+- 全系统模拟器、x86 客户程序与 QEMU-vroot 未引用的库不进入 HAP；离线 Alpine 工具仓库仍为终端、OCR 与 PDF 能力打包。`tools/build_scripts/README.md:156`
 - ARM64 设备用 `build_flutter_ohos.py --target-platform ohos-arm64 --enforce-lockfile`。`tools/build_scripts/README.md:161`
 - x86_64 模拟器用 `build_flutter_ohos.py --target-platform ohos-x64 --enforce-lockfile`。`tools/build_scripts/README.md:164`
 - ARM64 仍是默认目标；每个目标选择各自的 Rust triple、Flutter 引擎 HAR、CMake ABI、打包原生库、HNP 目录与输出文件名。`tools/build_scripts/README.md:167`
@@ -104,7 +104,7 @@ date: 2026-11-11
 - 应用从运行进程签名读取隔离状态。`tools/build_scripts/README.md:252`
 - 非沙箱宿主注册原生 zsh/bash 登录 PTY（带控制终端作业控制），并通过 VFS `/virtual/macos` 暴露原生 `/` 文件系统。`tools/build_scripts/README.md:253`
 - 沙箱宿主保留无控制 TTY 的 PTY 适配器与文件夹书签。`tools/build_scripts/README.md:255`
-- AI 权限模式与审批同时适用于两者；非沙箱仍受当前账号与 macOS 隐私权限约束。`tools/build_scripts/README.md:256`
+- AI 权限模式与审批同时适用于两者；非沙箱仍受当前账号与 macOS 隐私权限约束。`tools/build_scripts/README.md:259`
 - App Store Connect 脚本读取被忽略的文件 `tools/release/secrets/appstoreconnect/appstoreconnect.env`。`tools/build_scripts/README.md:260`
 - 跟踪的构建脚本里不存放凭据。`tools/build_scripts/README.md:261`
 - iOS Rust 桥在编译 Rust 之前运行 `prepare_ios_v8.py`，从源码构建桥的 `Cargo.lock` 里锁定的 V8 版本。`tools/build_scripts/README.md:265`
@@ -118,7 +118,7 @@ date: 2026-11-11
 - 当前运行时插件不使用 Temporal；这些设置属于 iOS 构建层，公共 JavaScript 调度器没有 Apple 专用的运行时分支。`tools/build_scripts/README.md:286`
 - macOS 上用 `brew install llvm@23 lld@23` 安装源码构建前置条件；辅助脚本把 Homebrew 的 LLVM/libclang 与 Xcode 的 iOS 编译器运行时组合成本地工具链覆盖层。`tools/build_scripts/README.md:289`
 - 辅助脚本从 V8 的 DEPS 里的确切修订版下载缺失的 ICU 数据。`tools/build_scripts/README.md:292`
-- 每个 iOS 架构的首次构建耗时明显更长；后续构建复用 `tools/release/work/ios-v8/<v8-version>/<rust-target>/` 下的缓存。`tools/build_scripts/README.md:293`
+- 每个 iOS 架构的首次构建耗时明显更长；后续构建复用 `tools/release/work/ios-v8/<v8-version>/<rust-target>/` 下的缓存。`tools/build_scripts/README.md:296`
 - 库、绑定与 GN 参数在复用前对照配置清单与 SHA-256 哈希检查。`tools/build_scripts/README.md:294`
 - 准备失败会停止构建，而不是下载旧归档；CI 缓存完整产物集并使用同一辅助脚本。`tools/build_scripts/README.md:296`
 - 手动构建 iOS V8：prepare_ios_v8.py --target aarch64-apple-ios --env-file tools/release/work/ios-v8/device.env。`tools/build_scripts/README.md:302`
@@ -126,7 +126,7 @@ date: 2026-11-11
 - iSH 运行时为其内核 `printf`/`scanf` 函数加命名空间，使宿主 V8 调用继续使用 Darwin libc；该原生回归见 `tools/ios-runtime/ish/README.md`。`tools/build_scripts/README.md:308`
 - iOS V8 构建/缓存检查使用 `tools/tests` 下的 `test_ios_v8_build.py` 与 `test_apple_plugin_build.py`。`tools/build_scripts/README.md:313`
 - 引擎冒烟检查使用生产宿主 JavaScript 运行时、ToolPkg WASM API、真实 USearch 模块与角色记忆适配器。`tools/build_scripts/README.md:319`
-- 引擎冒烟检查覆盖标量与 i64 调用、JS 回调、SIMD、内存增长、边界陷阱、GC 引用、包导出权限与重复 realm/进程创建。`tools/build_scripts/README.md:320`
+- 引擎冒烟检查覆盖标量与 i64 调用、JS 回调、SIMD、内存增长、边界陷阱、GC 引用、包导出权限与重复 realm/进程创建。`tools/build_scripts/README.md:323`
 - 匹配的模拟器 V8 缓存与已启动的 iOS 模拟器是引擎冒烟检查的前提。`tools/build_scripts/README.md:322`
 - `--target aarch64-apple-ios` 检查设备交叉编译与原生链接；已签名的设备执行是另一项检查。`tools/build_scripts/README.md:323`
 - 运行 `run_ios_wasm_engine_smoke.py --baseline-node` 与不带该标志的版本各做一次检查。`tools/build_scripts/README.md:315`
@@ -135,7 +135,7 @@ date: 2026-11-11
 - 本地推理 CMake 工作树位于仓库根的 `target/local-llm/<build-id>/`；构建 ID 对完整 Cargo `OUT_DIR` 做哈希。`tools/build_scripts/README.md:335`
 - 共享引擎仍落在 Cargo 桥产物旁边，供已有的打包任务使用。`tools/build_scripts/README.md:338`
 - `rusty_v8` 不为 Android 目标发布预编译静态库，crate 的默认 GitHub 下载会 404 失败。`tools/build_scripts/README.md:341`
-- Android Gradle 构建在编译 Rust 之前运行 `prepare_android_v8.py`，并把 `RUSTY_V8_ARCHIVE`、`RUSTY_V8_ARCHIVE_SHA256` 与 `RUSTY_V8_SRC_BINDING_PATH` 写入 env 文件，由 Cargo 编译任务应用。`tools/build_scripts/README.md:343`
+- Android Gradle 构建在编译 Rust 之前运行 `prepare_android_v8.py`，并把 `RUSTY_V8_ARCHIVE`、`RUSTY_V8_ARCHIVE_SHA256` 与 `RUSTY_V8_SRC_BINDING_PATH` 写入 env 文件，由 Cargo 编译任务应用。`tools/build_scripts/README.md:346`
 - Android V8 缓存复用位置为 `tools/release/work/android-v8/<v8-version>/<rust-target>/`。`tools/build_scripts/README.md:349`
 - 与 iOS 不同，Android 保留 JIT 并启用 WebAssembly；沙箱、指针压缩与 cppgc caged heap 保持禁用，以使两个移动构建使用同一内存布局。`tools/build_scripts/README.md:351`
 - NDK API 级别默认为 24（与应用的 `minSdkVersion` 一致），可用 `OPERIT_ANDROID_V8_API_LEVEL` 提高；该值是缓存标识的一部分。`tools/build_scripts/README.md:355`
@@ -149,7 +149,7 @@ date: 2026-11-11
 - `armv7-linux-androideabi` 不受支持：`rusty_v8` 的构建脚本只映射 x86_64 与 aarch64 两个 Android 目标。`tools/build_scripts/README.md:374`
 - Android V8 构建/缓存检查使用 `tools/tests` 下的 `test_android_v8_build.py`。`tools/build_scripts/README.md:379`
 - 手动构建 Android V8：prepare_android_v8.py --target aarch64-linux-android --env-file tools/release/work/android-v8/aarch64-linux-android.env。`tools/build_scripts/README.md:385`
-- 本地运行器 `run_cli.py` 在运行 CLI 前构建并恢复 CLI 已配置的签名身份。`tools/build_scripts/README.md:392`
+- 本地运行器 `run_cli.py` 在运行 CLI 前构建并恢复 CLI 已配置的签名身份。`tools/build_scripts/README.md:395`
 - `run_cli.py --release -- cli chat list --json` 以发布模式运行 CLI。`tools/build_scripts/README.md:397`
 - `run_cli.py --no-build` 不重新构建，直接签名/运行已有二进制。`tools/build_scripts/README.md:399`
 - macOS 上通过 `OPERIT_MACOS_SIGNING_IDENTITY`、`run_cli.py --identity` 或 Git 忽略的 `tools/build_scripts/cli_macos_signing.local` 文件选择已有的真实签名身份。`tools/build_scripts/README.md:403`
@@ -195,8 +195,8 @@ date: 2026-11-11
 - `prepare_plugin_assets()` — 运行 `plugins/tools/sync_plugin_packages.py --source runtime --no-hot-reload`。`tools/build_scripts/README.md:88`
 - `verify_cli_plugin_assets()` — 拒绝资产缺失的打包 CLI。`tools/build_scripts/README.md:96`
 - `prepare_ios_v8.py` — iOS V8 源码构建准备。`tools/build_scripts/README.md:265`
-- `prepare_android_v8.py` — Android V8 源码构建准备。`tools/build_scripts/README.md:343`
-- `run_cli.py` — 本地 CLI 运行器与签名恢复。`tools/build_scripts/README.md:392`
+- `prepare_android_v8.py` — Android V8 源码构建准备。`tools/build_scripts/README.md:346`
+- `run_cli.py` — 本地 CLI 运行器与签名恢复。`tools/build_scripts/README.md:395`
 - `sign_macos.py` — macOS 应用签名与公证。`tools/build_scripts/README.md:190`
 - `validate_appstore.py` — `.ipa`/`.pkg` 校验。`tools/build_scripts/README.md:203`
 - `upload_appstore.py` — `.ipa`/`.pkg` 上传。`tools/build_scripts/README.md:204`
@@ -214,7 +214,7 @@ date: 2026-11-11
 1. 本地构建与 GitHub Actions 调用同一批 Python 入口。`tools/build_scripts/README.md:3`
 2. CLI 入口在 `cargo build` 之前调用 `prepare_plugin_assets()` 生成 ToolPkg 资产，Flutter 构建从原生钩子触发它。`tools/build_scripts/README.md:90`
 3. iOS 构建在编译 Rust 之前运行 `prepare_ios_v8.py` 准备 V8。`tools/build_scripts/README.md:265`
-4. Android Gradle 构建在编译 Rust 之前运行 `prepare_android_v8.py` 准备 V8。`tools/build_scripts/README.md:343`
+4. Android Gradle 构建在编译 Rust 之前运行 `prepare_android_v8.py` 准备 V8。`tools/build_scripts/README.md:346`
 5. 各平台构建产出 App、CLI 或固件，中间产物留在 `tools/release/work`。`tools/build_scripts/README.md:7`
 6. 发布包按命名规则暂存到 `tools/release/dist`，凭据只放在 `tools/release/secrets`。`tools/build_scripts/README.md:8`
 7. macOS 签名读取 `tools/release/work/macos/<type>/Operit2.app`，写入 `tools/release/work/macos-sign/<type>/`。`tools/build_scripts/README.md:209`
@@ -222,7 +222,7 @@ date: 2026-11-11
 
 ## 来源
 
-- seed 文件：tools/build_scripts/README.md，全文 447 行，已读完。`tools/build_scripts/README.md:1`
+- seed 文件：tools/build_scripts/README.md，全文 450 行，已读完。`tools/build_scripts/README.md:1`
 - 本页只读了该 seed 文件；该文件只说明 build_scripts 的入口与规则，未给出 `tools/` 全树的分类表，正文因此不写 `tools/` 其他子目录的分类。`tools/build_scripts/README.md:1`
 - 源码基线：AAswordman/Operit2 @ ff5373fb6。`tools/build_scripts/README.md:1`
 - 构建脚本入口细节见 [[tools-build-scripts|构建脚本入口]]，发布流程见 [[tools-release|发布流程]]，Windows 安装器见 [[tools-windows-installer|Windows MSI 安装器与卸载数据清理]]。`tools/build_scripts/README.md:1`
