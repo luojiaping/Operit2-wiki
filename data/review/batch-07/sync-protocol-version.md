@@ -73,7 +73,7 @@ date: 2026-11-11
 ## 关键符号
 
 - `operit_core_route` — 构建只提取带此注解的方法签名与路由元数据。`docs/peer-protocol-versioning.md:10`
-- `revisions` — 版本与 hash 的历史记录，共 32 条。`core/peer-protocol.json:2`
+- `revisions` — 版本与 hash 的历史记录，共 34 条。`core/peer-protocol.json:2`
 - `operit-peer-session-fragments-v1` — v24 纳入指纹的认证会话分块修订标识。`docs/peer-protocol-versioning.md:30`
 - `maxMessageBytes` — 只限制一条物理 Link 报文。`docs/peer-protocol-versioning.md:42`
 - `$peer.session/data` — 认证会话分块的发送信封。`docs/peer-protocol-versioning.md:47`
