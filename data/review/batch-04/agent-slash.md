@@ -24,8 +24,8 @@ commands.rs 只定义补全表与补全逻辑，不含执行分发（apps/cli/sr
 - `handle_shell_command_with_core` — 交互式 shell 的命令分发器（apps/cli/src/chat_runtime.rs:517）。
 - `split_shell_command_line` — shell 输入切分器（apps/cli/src/chat_runtime.rs:643）。
 - `parse_shell_args` — shell 启动参数解析器，含 --resume（apps/cli/src/chat_runtime.rs:321）。
-- `read_cli_plugin_commands` — 向 Core 取插件命令目录（apps/cli/src/cli/mod.rs:1627）。
-- `CLI_COMMANDS` — 33 个固有 CLI 命令族（apps/cli/src/cli/mod.rs:1575）。
+- `read_cli_plugin_commands` — 向 Core 取插件命令目录（apps/cli/src/cli/mod.rs:1643）。
+- `CLI_COMMANDS` — 33 个固有 CLI 命令族（apps/cli/src/cli/mod.rs:1591）。
 - `run_cli_root_inner` — CLI 总分发器（apps/cli/src/cli/mod.rs:113）。
 - 主入口（shell）：`run_shell_command_with_core`（apps/cli/src/chat_runtime.rs:393）。
 - 主入口（CLI）：`run_cli_root_inner`（apps/cli/src/cli/mod.rs:113）。
@@ -61,8 +61,8 @@ commands.rs 只定义补全表与补全逻辑，不含执行分发（apps/cli/sr
 `TuiPluginCommandSpec` 是 Core 返回的插件 slash 命令，有 name、usage、description 三个 String 字段与 args 结构化参数声明（apps/cli/src/tui/input/commands.rs:68）。
 `expand_plugin_command` 把 /name <a|b c|d> 形 usage 展开为每备选一条建议（apps/cli/src/tui/input/commands.rs:916）。
 备选必须以字面词开头，`<value>` 开头的 usage 不展开（apps/cli/src/tui/input/commands.rs:947）。
-插件命令的唯一来源是 Core：CLI 调 `plugin` `commands` `--json` 取目录（apps/cli/src/cli/mod.rs:1631），用户写文件定义 slash 命令的加载机制在 seed 内不存在。
-插件命令名与 `CLI_COMMANDS` 冲突时 CLI 报错拒绝启动（apps/cli/src/cli/mod.rs:1637）。
+插件命令的唯一来源是 Core：CLI 调 `plugin` `commands` `--json` 取目录（apps/cli/src/cli/mod.rs:1647），用户写文件定义 slash 命令的加载机制在 seed 内不存在。
+插件命令名与 `CLI_COMMANDS` 冲突时 CLI 报错拒绝启动（apps/cli/src/cli/mod.rs:1653）。
 三份 seed 内没有用户自定义 slash 命令的文件加载入口：custom 一词在三份文件里零命中；commands.rs 唯一的文件读取是为补全文件路径参数读当前目录名（apps/cli/src/tui/input/commands.rs:1259），不加载命令定义；插件命令的唯一来源是 Core 返回的 `TuiPluginCommandSpec`（apps/cli/src/tui/input/commands.rs:68）。
 交互式 shell 的提示符由 `short_chat_label` 取 chat-id 前 8 个字符拼成（apps/cli/src/chat_runtime.rs:402）。
 空行跳过，以斜杠开头的输入进 `handle_shell_command_with_core`（apps/cli/src/chat_runtime.rs:416）。
@@ -94,16 +94,16 @@ CLI 调用先处理 `help`、-h、--help，再按首词分发（apps/cli/src/cli
 `version` 只打印本地版本，不建 Core（apps/cli/src/cli/mod.rs:126）。
 `link`、`identity`、`web` 在建 Core 前本地分发（apps/cli/src/cli/mod.rs:131、apps/cli/src/cli/mod.rs:140）。
 `install` 与 `uninstall` 在建 Core 前本地分发（apps/cli/src/cli/mod.rs:148）。
-`daemon` 命令在建 Core 前先试 `try_run_cli_command`（apps/cli/src/cli/mod.rs:157）。
-chat shell 路由到 `run_chat_shell_command_with_core`（apps/cli/src/cli/mod.rs:178）。
-`shell` 路由到 `run_shell_command`（apps/cli/src/cli/mod.rs:185）。
-每次建 Core 后先调 `read_cli_plugin_commands` 取插件命令目录（apps/cli/src/cli/mod.rs:161）。
-名命中插件命令目录的 CLI 命令转发给 `run_core_command_and_print`（apps/cli/src/cli/mod.rs:196）。
-未知 CLI 命令报错 Unknown command（apps/cli/src/cli/mod.rs:199）。
-`CLI_COMMANDS` 列 33 个固有命令族（apps/cli/src/cli/mod.rs:1575）。
+建 Core 前先试 `gateway::try_run_cli_command`（apps/cli/src/cli/mod.rs:157）。
+chat shell 路由到 `run_chat_shell_command_with_core`（apps/cli/src/cli/mod.rs:169）。
+`shell` 路由到 `run_shell_command`（apps/cli/src/cli/mod.rs:167）。
+每次建 Core 后先调 `read_cli_plugin_commands` 取插件命令目录（apps/cli/src/cli/mod.rs:175）。
+名命中插件命令目录的 CLI 命令转发给 `run_core_command_and_print`（apps/cli/src/cli/mod.rs:207）。
+未知 CLI 命令报错 Unknown command（apps/cli/src/cli/mod.rs:209）。
+`CLI_COMMANDS` 列 33 个固有命令族（apps/cli/src/cli/mod.rs:1591）。
 cli_usage_lines 先列固有命令族，再追加插件命令（apps/cli/src/cli/mod.rs:1645）。
-run_core_command_and_print 在 --json 模式下给 Core 命令追加 `--json` 参数（apps/cli/src/cli/mod.rs:1229）。
-run_core_command_and_print 与 run_local_core_command_and_print 先经 `cli_core_command_args` 在命令前加 `--cwd` 与当前目录（apps/cli/src/cli/mod.rs:1219）。
+run_core_command_and_print 在 --json 模式下给 Core 命令追加 `--json` 参数（apps/cli/src/cli/mod.rs:1241）。
+run_core_command_and_print 与 run_local_core_command_and_print 先经 `cli_core_command_args` 在命令前加 `--cwd` 与当前目录（apps/cli/src/cli/mod.rs:1229）。
 CLI 命令的完整分发见 [[core-command|命令层——CLI 命令编排]]。
 
 ## 关键符号
@@ -124,10 +124,10 @@ CLI 命令的完整分发见 [[core-command|命令层——CLI 命令编排]]。
 - `send_chat_message_with_core_result` — 经 Core 命令 chat send 发消息（apps/cli/src/chat_runtime.rs:722）。
 - `print_shell_usage` — 打印 shell 的 12 行命令表（apps/cli/src/chat_runtime.rs:690）。
 - `run_cli_root_inner` — CLI 总分发器（apps/cli/src/cli/mod.rs:113）。
-- `CLI_COMMANDS` — 33 个固有 CLI 命令族（apps/cli/src/cli/mod.rs:1575）。
-- `read_cli_plugin_commands` — 向 Core 取插件命令目录（apps/cli/src/cli/mod.rs:1627）。
-- `run_core_command_and_print` — 转发命令给 Core 并打印输出（apps/cli/src/cli/mod.rs:1223）。
-- `print_root_usage` — 打印 operit2 顶层用法（apps/cli/src/cli/mod.rs:1555）。
+- `CLI_COMMANDS` — 33 个固有 CLI 命令族（apps/cli/src/cli/mod.rs:1591）。
+- `read_cli_plugin_commands` — 向 Core 取插件命令目录（apps/cli/src/cli/mod.rs:1643）。
+- `run_core_command_and_print` — 转发命令给 Core 并打印输出（apps/cli/src/cli/mod.rs:1235）。
+- `print_root_usage` — 打印 operit2 顶层用法（apps/cli/src/cli/mod.rs:1571）。
 
 ## 调用链
 
@@ -140,7 +140,7 @@ CLI 命令的完整分发见 [[core-command|命令层——CLI 命令编排]]。
 7. 选中后调 `switchChat` 切换并打印 Chat: {id}（apps/cli/src/chat_runtime.rs:586）。
 8. 消息经 `send_chat_message_with_core_result` 走 Core 命令 chat send --json（apps/cli/src/chat_runtime.rs:722）。
 9. CLI 调用先处理 `help`、-h、--help，再按首词分发（apps/cli/src/cli/mod.rs:119）。
-10. 插件命令先由 `read_cli_plugin_commands` 取目录，名命中后转发给 Core（apps/cli/src/cli/mod.rs:161）。
+10. 插件命令先由 `read_cli_plugin_commands` 取目录，名命中后转发给 Core（apps/cli/src/cli/mod.rs:175）。
 
 ## 来源
 

@@ -3,9 +3,9 @@
   "approved_by": "luojiaping",
   "approved_by_comment_id": 6795387806,
   "issue": 27,
-  "source_commit": "48f7887",
+  "source_commit": "abb0515",
   "source_repo": "operit2",
   "status": "approved",
   "summary": "Runtime 业务服务：ChatServiceCore 聊天管线、Provider/Tool 两座运行时支持桥、终端 PTY 服务",
-  "updated": "2026-11-29"
+  "updated": "2026-11-30"
 }

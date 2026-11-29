@@ -16,7 +16,7 @@ date: 2026-11-11
 - README 列出 14 组命令：`chat`、`model`、`memory`、`tool`、`plugin`、`package`、`skill`、`MCP`、`storage`、`workspace`、`host`、`prefs`、`update`、`log`（`core/crates/command/README.md:9`）。
 - README 列出的 14 组命令不含 sync，但 seed 内有 sync.rs 实现 `reset-transactions`（`core/crates/command/core/src/commands/sync.rs:11`）。
 - 其余 10 组（`memory`、`plugin`、`package`、`skill`、`MCP`、`storage`、`workspace`、`host`、`prefs`、`update`、`log`）的实现不在本页 seed 内，本页不展开（`core/crates/command/README.md:9`）。
-- 本页命令名以 seed 代码里的用法文本为准，不照抄 README 旧命令（`core/crates/command/core/src/commands/chat.rs:709`）。
+- 本页命令名以 seed 代码里的用法文本为准，不照抄 README 旧命令（`core/crates/command/core/src/commands/chat.rs:804`）。
 
 ## AI 速览
 
@@ -44,8 +44,8 @@ date: 2026-11-11
 - 创建应用后调 `onCreate` 初始化（`core/crates/command/core/src/lib.rs:13`）。
 - 新建 `CoreCommandOutput` 并按 `jsonMode` 调 `setJsonMode` 设 JSON 模式（`core/crates/command/core/src/lib.rs:44`）。
 - 分发结束后调 `output.finalizeJson` 收尾（`core/crates/command/core/src/lib.rs:70`）。
-- 首个参数为 `--cwd` 时，经 `hostManager` 的 `vfs` 调 `resolveResourcePath` 解析为 VFS 目录后从参数中剥离（`core/crates/command/core/src/lib.rs:32`）。
-- 带 --cwd 时分发包在 `ToolExecutionManager::scopeToolRuntimeContext` 内执行，`workspacePath` 与 `workspaceFolders` 设为该目录，暴露模式为 `ToolExposureMode::CLI`（`core/crates/command/core/src/lib.rs:60`）。
+- 首个参数为 `--cwd` 时，经 `hostManager` 的 `vfs` 调 `resolveResourcePath` 解析为 VFS 目录后从参数中剥离（`core/crates/command/core/src/lib.rs:38`）。
+- 带 --cwd 时分发包在 `ToolExecutionManager::scopeToolRuntimeContext` 内执行，`workspacePath` 与 `workspaceFolders` 设为该目录（`core/crates/command/core/src/lib.rs:63`）。
 
 **命令组覆盖**
 
@@ -65,7 +65,7 @@ date: 2026-11-11
 - `chat` 命令取 `application.chatRuntimeHolder` 的锁，再取 `MAIN` 槽操作（`core/crates/command/core/src/commands/chat.rs:62`）。
 - `tool` 命令直接用 `application.toolHandler` 查工具与执行调用（`core/crates/command/core/src/commands/tool.rs:26`）。
 - `sync` 命令调 `application.syncResetTransactions()` 重建同步历史（`core/crates/command/core/src/commands/sync.rs:25`）。
-- 有附件时经 `AttachmentTransferManager::getInstance` 取传输管理器，传入 `application.hostManager`（`core/crates/command/core/src/commands/chat.rs:606`）。
+- 有附件时经 `AttachmentTransferManager::getInstance` 取传输管理器，传入 `application.hostManager`（`core/crates/command/core/src/commands/chat.rs:694`）。
 - `model` 命令的首个参数改为 `application: &OperitApplication`，命令体从 `application.hostManager` 取出上下文供内部使用（`core/crates/command/core/src/commands/model.rs:36`）。
 - `model` 命令改用 `ModelConfigManager::default()` 读写 Provider 与模型配置（`core/crates/command/core/src/commands/model.rs:25`）。
 - `model` 命令改用 `FunctionalConfigManager::default()` 读写功能模型绑定（`core/crates/command/core/src/commands/model.rs:30`）。
@@ -85,9 +85,9 @@ date: 2026-11-11
 
 **条件与边界**
 
-- chat send 未指定会话且无当前会话时报错（`core/crates/command/core/src/commands/chat.rs:599`）。
-- chat send 先调 `requireChatExists` 确认会话存在（`core/crates/command/core/src/commands/chat.rs:600`）。
-- 无 --chat 时用 `currentChatIdFlow` 的当前会话 id（`core/crates/command/core/src/commands/chat.rs:598`）。
+- chat send 未指定会话且无当前会话时报错（`core/crates/command/core/src/commands/chat.rs:687`）。
+- chat send 先调 `requireChatExists` 确认会话存在（`core/crates/command/core/src/commands/chat.rs:688`）。
+- 无 --chat 时用 `currentChatIdFlow` 的当前会话 id（`core/crates/command/core/src/commands/chat.rs:686`）。
 - 回滚未应用时输出提示：消息须存在且为用户消息、工作区快照须仍可用，只保留最新一次编辑轮次（`core/crates/command/core/src/commands/chat.rs:219`）。
 - `stats` 只输出中性汇总统计：总会话数与总消息数（`core/crates/command/core/src/commands/chat.rs:367`）。
 - `tool exec` 用 `ToolExecutionPolicy::Direct` 策略执行，只取最后一个结果（`core/crates/command/core/src/commands/tool.rs:117`）。
@@ -105,9 +105,9 @@ date: 2026-11-11
 
 - `print_model_usage` 的用法列表包含 `codex-login`（`core/crates/command/core/src/commands/model.rs:1159`）。
 - 未知 `model` 子命令落到 `print_model_usage`；用法里列出的 codex-login 没有对应的执行分支（`core/crates/command/core/src/commands/model.rs:841`）。
-- `print_chat_usage` 写 `operit2 chat show <chat-id> [--runtime]`（`core/crates/command/core/src/commands/chat.rs:711`）。
+- `print_chat_usage` 写 `operit2 chat show <chat-id> [--runtime]`（`core/crates/command/core/src/commands/chat.rs:806`）。
 - `show_chat` 只读 `args`[0] 作 `chatId`，不读后续参数，`--runtime` 不起作用（`core/crates/command/core/src/commands/chat.rs:89`）。
-- `print_chat_usage` 的 `chat new` 用法行没有列出 --workspace（`core/crates/command/core/src/commands/chat.rs:709`）。
+- `print_chat_usage` 的 `chat new` 用法行没有列出 --workspace（`core/crates/command/core/src/commands/chat.rs:804`）。
 - 解析器接受 `--workspace` 选项（`core/crates/command/core/src/commands/chat.rs:450`）。
 
 ## 关键符号
@@ -139,9 +139,9 @@ date: 2026-11-11
 3. `run_core_command` 识别并剥离 `--json`，建 CoreCommandOutput（`core/crates/command/core/src/lib.rs:26`）。
 4. 委托 `commands::run_core_command` 分发（`core/crates/command/core/src/lib.rs:68`）。
 5. `chat` 的 15 个子命令由 `match` 分支分发（`core/crates/command/core/src/commands/chat.rs:39`）。
-6. chat send：解析参数 → 取会话（--chat 或当前会话）（`core/crates/command/core/src/commands/chat.rs:595`）。
-7. 附件经 `AttachmentTransferManager` 导入（`core/crates/command/core/src/commands/chat.rs:606`）。
-8. `sendChatMessage` 发送并等回执（`core/crates/command/core/src/commands/chat.rs:633`）。
+6. chat send：解析参数 → 取会话（--chat 或当前会话）（`core/crates/command/core/src/commands/chat.rs:686`）。
+7. 附件经 `AttachmentTransferManager` 导入（`core/crates/command/core/src/commands/chat.rs:694`）。
+8. `sendChatMessage` 发送并等回执（`core/crates/command/core/src/commands/chat.rs:728`）。
 9. `model` 组现接收应用，从 `application.hostManager` 取上下文（`core/crates/command/core/src/commands/model.rs:36`）。
 10. `ModelConfigManager::default()` 与 `FunctionalConfigManager::default()` 直接读写配置（`core/crates/command/core/src/commands/model.rs:25`）。
 11. `tool exec`：解析 params-json 为 `ToolCall`，以 `Direct` 策略执行，取最后一个结果（`core/crates/command/core/src/commands/tool.rs:117`）。
@@ -151,8 +151,8 @@ date: 2026-11-11
 ## 来源
 
 - core/crates/command/README.md（9 行）
-- core/crates/command/core/src/lib.rs（72 行）
-- core/crates/command/core/src/commands/chat.rs（729 行）
+- core/crates/command/core/src/lib.rs（73 行）
+- core/crates/command/core/src/commands/chat.rs（824 行）
 - core/crates/command/core/src/commands/sync.rs（44 行）
 - core/crates/command/core/src/commands/tool.rs（156 行）
 - core/crates/command/core/src/commands/model.rs（1216 行）

@@ -40,7 +40,7 @@ Operit2 处于 Preview 阶段，底层结构、数据格式、插件契约与跨
 主入口：
 
 - operit2：无参数进入 TUI（`apps/cli/src/main.rs:59`）
-- `operit2 cli link`：配对、发现与 Space 管理（`apps/cli/src/cli/link.rs:1504`）
+- `operit2 cli link`：配对、发现与 Space 管理（`apps/cli/src/cli/link.rs:1453`）
 - `operit2 cli web open`：打开 Web Access（`apps/cli/src/cli/web.rs:6`）
 - `fvm flutter run`：启动 Flutter App（`README.md:194`）
 
@@ -63,14 +63,14 @@ Flutter App 从 `apps/flutter/app` 目录运行：`fvm install --skip-pub-get`�
 | 用途 | 命令 | 来源 |
 | --- | --- | --- |
 | 查看版本 | operit2 cli version | `apps/cli/src/cli/mod.rs:126` |
-| 发现设备 | operit2 cli link discover [--timeout-ms \<ms\>] | `apps/cli/src/cli/link.rs:1509` |
-| 生成连接码 | operit2 cli link qr [http\|ws\|tcp] [--bind \<host:port\>] [--no-discovery] | `apps/cli/src/cli/link.rs:1510` |
-| 配对 | operit2 cli link pair [device-name\|connection-code] | `apps/cli/src/cli/link.rs:1508` |
-| 启动监听器 | operit2 cli link listen \<http\|ws\|tcp\|serial\|bluetooth\> [--automatic-port\|--fixed-port] [--bind \<host:port\>] | `apps/cli/src/cli/link.rs:1514` |
-| 交互式管理 | operit2 cli link session \<http\|ws\|tcp\> [--automatic-port\|--fixed-port] [--bind \<host:port\>] [--no-discovery] | `apps/cli/src/cli/link.rs:1519` |
-| 查看 Space | operit2 cli link space show | `apps/cli/src/cli/link.rs:921` |
-| 加入 Space | operit2 cli link space join [device-name\|number] | `apps/cli/src/cli/link.rs:1515` |
-| 列出身份 | operit2 cli identity list | `apps/cli/src/cli/mod.rs:208` |
+| 发现设备 | operit2 cli link discover [--timeout-ms \<ms\>] | `apps/cli/src/cli/link.rs:1458` |
+| 生成连接码 | operit2 cli link qr [http\|ws\|tcp] [--bind \<host:port\>] [--no-discovery] | `apps/cli/src/cli/link.rs:1459` |
+| 配对 | operit2 cli link pair [device-name\|connection-code] | `apps/cli/src/cli/link.rs:1457` |
+| 启动监听器 | operit2 cli link listen \<http\|ws\|tcp\|serial\|bluetooth\> [--automatic-port\|--fixed-port] [--bind \<host:port\>] | `apps/cli/src/cli/link.rs:1463` |
+| 交互式管理 | operit2 cli link session \<http\|ws\|tcp\> [--automatic-port\|--fixed-port] [--bind \<host:port\>] [--no-discovery] | `apps/cli/src/cli/link.rs:1468` |
+| 查看 Space | operit2 cli link space show | `apps/cli/src/cli/link.rs:870` |
+| 加入 Space | operit2 cli link space join [device-name\|number] | `apps/cli/src/cli/link.rs:1464` |
+| 列出身份 | operit2 cli identity list | `apps/cli/src/cli/mod.rs:218` |
 | 存储路径 | operit2 cli storage paths | `core/crates/command/core/src/commands/storage.rs:20` |
 | 导出快照 | operit2 cli export snapshot \<path\> | `apps/cli/src/cli/transfer.rs:53` |
 | 创建备份 | operit2 cli backup create \<path\> | `apps/cli/src/cli/transfer.rs:121` |
@@ -79,13 +79,13 @@ Flutter App 从 `apps/flutter/app` 目录运行：`fvm install --skip-pub-get`�
 | 检查 Operit v1 快照 | operit2 cli backup inspect-operit1-snapshot \<path\> | `apps/cli/src/cli/transfer.rs:146` |
 | 打开 Web Access | operit2 cli web open | `apps/cli/src/cli/web.rs:6` |
 
-discover 的默认超时 `timeout_ms` 是 2000 毫秒（`apps/cli/src/cli/link.rs:871`）。
+discover 的默认超时 `timeout_ms` 是 2000 毫秒（`apps/cli/src/cli/link.rs:820`）。
 
 README 的命令示例有两处与代码不符，以代码为准：
 
-- README 写 `operit2 cli link serve --bind <address:port> --token <strong-token>`（`README.md:46`），但 run_link_command 的分发中没有 `serve` 子命令，`link` 的子命令清单是 discover、qr、pair、unpair、peers、prompts、listen、session、space、doctor、control、stream-probe、edge-call（`apps/cli/src/cli/link.rs:1504`）。启动监听器用 `operit2 cli link listen`（`apps/cli/src/cli/link.rs:1514`）。
-- README 写 `operit2 cli link connect <url> --token <token> --save <session-name>`（`README.md:48`），run_link_command 的分发中没有 `connect` 子命令（`apps/cli/src/cli/link.rs:125`）。连接改走发现或扫码后的 `pair`。
-- README 写 `operit2 cli link space join <session-name>`（`README.md:49`），代码里的 `space join` 接受设备名或编号作为选择器，不是会话名（`apps/cli/src/cli/link.rs:1515`）。
+- README 写 `operit2 cli link serve --bind <address:port> --token <strong-token>`（`README.md:46`），但 run_link_command 的分发中没有 `serve` 子命令，`link` 的子命令清单是 discover、qr、pair、unpair、peers、prompts、listen、session、space、doctor、control、stream-probe、edge-call（`apps/cli/src/cli/link.rs:1453`）。启动监听器用 `operit2 cli link listen`（`apps/cli/src/cli/link.rs:1463`）。
+- README 写 `operit2 cli link connect <url> --token <token> --save <session-name>`（`README.md:48`），run_link_command 的分发中没有 `connect` 子命令（`apps/cli/src/cli/link.rs:118`）。连接改走发现或扫码后的 `pair`。
+- README 写 `operit2 cli link space join <session-name>`（`README.md:49`），代码里的 `space join` 接受设备名或编号作为选择器，不是会话名（`apps/cli/src/cli/link.rs:1464`）。
 
 ### 发现与配对
 
@@ -126,15 +126,15 @@ CLI 暴露的 Link Access 服务器不提供 Web 前端（`apps/flutter/app/web/
 
 FVM 固定的 Flutter SDK 从 Flutter 应用根目录读取 `web_dev_config.yaml`，内置开发服务器位于 http://127.0.0.1:4835 并发送三个跨域隔离头，不需要单独的 Node 进程或代理端口（`apps/flutter/app/web/README.md:22`）。
 
-Web 开发用 `fvm flutter run -d edge`，Chrome 用 `-d chrome`，手动打开浏览器用 `-d web-server` 并访问 http://127.0.0.1:4835（`apps/flutter/app/web/README.md:28`）。VS Code 选择 Operit2: Web (isolated) 后按 F5 启动 Edge，无需预启动代理任务（`apps/flutter/app/web/README.md:36`）。
+Web 开发用 `fvm flutter run -d edge`，Chrome 用 `-d chrome`，手动打开浏览器用 `-d web-server` 并访问 http://127.0.0.1:4835（`apps/flutter/app/web/README.md:28`）。VS Code 选择 Operit2 Debug: Web (isolated) 后按 F5 启动 Edge，无需预启动代理任务（`apps/flutter/app/web/README.md:36`）。
 
-跨域隔离头启用跨域隔离，不代表对远程 API 无限制的 CORS 访问，远程 API 服务器仍须通过自身 CORS 策略授权开发源（`apps/flutter/app/web/README.md:39`）。
+跨域隔离头启用跨域隔离，不代表对远程 API 无限制的 CORS 访问，远程 API 服务器仍须通过自身 CORS 策略授权开发源（`apps/flutter/app/web/README.md:42`）。
 
-runtime 布局：`runtime/src` 存放 TypeScript 源码，`runtime/generated` 存放生成的 JavaScript/WASM 产物与 v86 客户机运行时，`runtime/vendor` 存放 MessagePack 等第三方静态文件（`apps/flutter/app/web/README.md:49`）。
+runtime 布局：`runtime/src` 存放 TypeScript 源码，`runtime/generated` 存放生成的 JavaScript/WASM 产物与 v86 客户机运行时，`runtime/vendor` 存放 MessagePack 等第三方静态文件（`apps/flutter/app/web/README.md:52`）。
 
-原生应用与 CLI 不打包也不提供 web 目录；设置入口与 `operit2 cli web open` 打开 https://web.operit.app/，不启动本地服务器，不把凭证放进 URL（`apps/flutter/app/web/README.md:54`）。连接另一台设备是独立的节点监听与配对操作，不是 Web Access 服务器生命周期（`apps/flutter/app/web/README.md:57`）。
+原生应用与 CLI 不打包也不提供 web 目录；设置入口与 `operit2 cli web open` 打开 https://web.operit.app/，不启动本地服务器，不把凭证放进 URL（`apps/flutter/app/web/README.md:57`）。连接另一台设备是独立的节点监听与配对操作，不是 Web Access 服务器生命周期（`apps/flutter/app/web/README.md:60`）。
 
-两份文档在开发代理上说法不同：README 的 Web Access 双终端步骤引用 `node tools/dev_web_access_proxy.mjs`，代理监听 4836 端口（`README.md:208`），要求 Flutter 上游端口与代理的 `--upstream-port` 保持相同（`README.md:211`）；web README 则写明不需要单独的 Node 进程或代理端口，内置开发服务器直接位于 http://127.0.0.1:4835（`apps/flutter/app/web/README.md:22`）。本页的开发步骤按 web README（Web Access 的专门文档）写，README 的双终端步骤只记录在本段，不作为操作指导。另注意：`tools/dev_web_access_proxy.mjs` 在当前仓库树中不存在，README 的双终端步骤目前不可直接执行。
+README 的 Web Access 开发步骤已改为与 web README 一致的单终端方式：`fvm flutter run -d web-server`，在 apps/flutter/app 运行并打开 http://127.0.0.1:4835（`README.md:209`）；web README 同样写明不需要单独的 Node 进程或代理端口，内置开发服务器直接位于 http://127.0.0.1:4835（`apps/flutter/app/web/README.md:22`）。另注意：tools/dev_web_access_proxy.mjs 在当前仓库树中不存在，旧的双终端步骤已随上游改写而失效。
 
 ### 备份与迁移
 
@@ -174,23 +174,23 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - `SpaceJoinRequest` — 加入申请记录，状态字段是 SpaceJoinStatus（`core/crates/node/runtime/src/NodeSpaceService.rs:313`）
 - `SpaceJoinStatus` — 加入申请状态机（`core/crates/node/runtime/src/NodeSpaceService.rs:307`）
 - `web_dev_config.yaml` — Flutter Web 开发服务器的配置，内置服务器地址 127.0.0.1:4835（`apps/flutter/app/web/README.md:20`）
-- `run_link_command` — CLI 的配对、发现与 Space 管理入口（`apps/cli/src/cli/link.rs:125`）
+- `run_link_command` — CLI 的配对、发现与 Space 管理入口（`apps/cli/src/cli/link.rs:118`）
 
 ## 调用链
 
 1. 装环境：Rust stable 与 rustup、Flutter SDK 与 FVM、Node.js、Python 3（`README.md:156`）。
 2. 启动本节点：`operit2` 进入 TUI（`README.md:178`），或从仓库根目录用 `cargo run --manifest-path apps/cli/Cargo.toml --bin operit2` 启动 CLI（`README.md:173`）。
-3. 启动监听器：operit2 cli link listen http（`apps/cli/src/cli/link.rs:1514`）；设备在监听器运行且 `discoveryEnabled` 开启时才广播（`docs/device-space-lan-discovery.md:7`）。
-4. 发现对端：`operit2 cli link discover`（`apps/cli/src/cli/link.rs:1509`），或在添加设备对话框里 5 秒扫描（`docs/device-space-lan-discovery.md:11`）。
-5. 连接码配对——提供方：`operit2 cli link qr` 显示二维码与连接码（`apps/cli/src/cli/link.rs:1510`）。
-6. 连接码配对——接收方：`operit2 cli link pair <connection-code>`，`operit://` 分支配对成功后直接返回，不出现六位码提示（`apps/cli/src/cli/link.rs:271`）。
-7. 手动配对：`operit2 cli link pair <device-name>` 后在接收设备上读六位码，CLI 提示输入配对码完成配对（`apps/cli/src/cli/link.rs:276`）。
-8. 加入 Space：operit2 cli link space join [device-name|number] 只提交加入申请并打印回执，底层调用 `requestDeviceSpaceJoin`（`apps/cli/src/cli/link.rs:996`）。
-9. 加入审批：Space 一侧用 `incomingDeviceSpaceJoins` 查看收到的申请，用 `decideDeviceSpaceJoin` 以 approve 或 reject 做决定（`apps/cli/src/cli/link.rs:1030`）。
-10. 查申请状态：申请人用 `outgoingDeviceSpaceJoins` 列出已发出的申请（`apps/cli/src/cli/link.rs:1003`）。
-11. 刷新申请：link space refresh [space-name] 对发出的申请调用 `refreshDeviceSpaceJoin` 并打印更新后的回执（`apps/cli/src/cli/link.rs:1021`）。
+3. 启动监听器：operit2 cli link listen http（`apps/cli/src/cli/link.rs:1463`）；设备在监听器运行且 `discoveryEnabled` 开启时才广播（`docs/device-space-lan-discovery.md:7`）。
+4. 发现对端：`operit2 cli link discover`（`apps/cli/src/cli/link.rs:1458`），或在添加设备对话框里 5 秒扫描（`docs/device-space-lan-discovery.md:11`）。
+5. 连接码配对——提供方：`operit2 cli link qr` 显示二维码与连接码（`apps/cli/src/cli/link.rs:1459`）。
+6. 连接码配对——接收方：`operit2 cli link pair <connection-code>`，`operit://` 分支配对成功后直接返回，不出现六位码提示（`apps/cli/src/cli/link.rs:264`）。
+7. 手动配对：`operit2 cli link pair <device-name>` 后在接收设备上读六位码，CLI 提示输入配对码完成配对（`apps/cli/src/cli/link.rs:269`）。
+8. 加入 Space：operit2 cli link space join [device-name|number] 只提交加入申请并打印回执，底层调用 `requestDeviceSpaceJoin`（`apps/cli/src/cli/link.rs:945`）。
+9. 加入审批：Space 一侧用 `incomingDeviceSpaceJoins` 查看收到的申请，用 `decideDeviceSpaceJoin` 以 approve 或 reject 做决定（`apps/cli/src/cli/link.rs:979`）。
+10. 查申请状态：申请人用 `outgoingDeviceSpaceJoins` 列出已发出的申请（`apps/cli/src/cli/link.rs:952`）。
+11. 刷新申请：link space refresh [space-name] 对发出的申请调用 `refreshDeviceSpaceJoin` 并打印更新后的回执（`apps/cli/src/cli/link.rs:970`）。
 12. 成功判据：已批准的加入申请经 `adoptApprovedMembership` 落为 `Joined`（`core/crates/node/runtime/src/peer/space_join.rs:1328`）。
-13. 核对成员：用 operit2 cli link space show 核对 Space 名称与成员数量（`apps/cli/src/cli/link.rs:921`）。
+13. 核对成员：用 operit2 cli link space show 核对 Space 名称与成员数量（`apps/cli/src/cli/link.rs:870`）。
 14. Flutter 扫码：扫码后点 `确认加入` 直接连接并提交加入请求，无需输入配对码（`apps/flutter/app/lib/l10n/generated/app_localizations_zh.dart:5081`）。
 15. 用浏览器访问：`operit2 cli web open` 打开 https://web.operit.app/（`apps/cli/src/cli/web.rs:6`）；打开页面不会自动让浏览器成为 `Space` 中的独立节点（`README.md:72`）。
 16. 备份：`operit2 cli export snapshot <path>` 导出快照（`apps/cli/src/cli/transfer.rs:53`），恢复用 `operit2 cli backup restore <path>`（`apps/cli/src/cli/transfer.rs:122`），检查用 `operit2 cli backup inspect <snapshot-zip-path>`（`apps/cli/src/cli/transfer.rs:123`）。

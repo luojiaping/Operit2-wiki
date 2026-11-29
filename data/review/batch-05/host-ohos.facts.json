@@ -201,7 +201,7 @@
   },
   {
     "fact": "`backendForTerminal` 只接受 native 与 shell、qemu-vroot 与 shell 两组实现与类型配对。",
-    "ref": "hosts/ohos/src/terminal.rs:262"
+    "ref": "hosts/ohos/src/terminal.rs:271"
   },
   {
     "fact": "QEMU-vroot 可执行文件路径为 `/data/app/bin/qemu-harmonix-aarch64`。",
@@ -237,7 +237,7 @@
   },
   {
     "fact": "`readRootfsSha256` 要求校验和为 64 位十六进制字符并转小写。",
-    "ref": "hosts/ohos/src/terminal.rs:768"
+    "ref": "hosts/ohos/src/terminal.rs:777"
   },
   {
     "fact": "打包安装经 apk 以 `--no-network` 离线运行。",
@@ -265,11 +265,11 @@
   },
   {
     "fact": "`verifyRootfsPayload` 要求 rootfs 内存在 `bin/busybox`、`sbin/apk`、`usr/bin/python3`、`usr/bin/node`、`usr/bin/uv`、`usr/bin/pnpm`、`usr/bin/tesseract`、`usr/bin/pdftoppm`。",
-    "ref": "hosts/ohos/src/terminal.rs:835"
+    "ref": "hosts/ohos/src/terminal.rs:844"
   },
   {
-    "fact": "`OhosTerminalHost` 的 `new` 接受显式的 runtimeRoot 与 workspaceRoot。",
-    "ref": "hosts/ohos/src/terminal.rs:250"
+    "fact": "`OhosTerminalHost` 的 `new` 接受显式的 runtimeRoot、workspaceRoot 与 bundleName。",
+    "ref": "hosts/ohos/src/terminal.rs:251"
   },
   {
     "fact": "`OhosTerminalHost` 以 `sessionBackends` 记录每个会话的后端。",
@@ -277,11 +277,11 @@
   },
   {
     "fact": "`createVrootShell` 为 QEMU-vroot Alpine 创建 PTY 启动器。",
-    "ref": "hosts/ohos/src/terminal.rs:675"
+    "ref": "hosts/ohos/src/terminal.rs:684"
   },
   {
     "fact": "vroot shell 在 guest 内执行 cd \"$OPERIT_OHOS_HOST_WORKING_DIR\" || exit; exec /bin/sh \"$@\"，参数为 operit-shell、-i。",
-    "ref": "hosts/ohos/src/terminal.rs:690"
+    "ref": "hosts/ohos/src/terminal.rs:699"
   },
   {
     "fact": "vroot 会话默认工作目录为 `VROOT_HOST_MOUNT_ROOT` 拼接 workspaceRoot。",
@@ -289,7 +289,7 @@
   },
   {
     "fact": "`terminalInfo` 把 qemu-vroot 列为默认终端。",
-    "ref": "hosts/ohos/src/terminal.rs:447"
+    "ref": "hosts/ohos/src/terminal.rs:456"
   },
   {
     "fact": "qemu-vroot 条目 available 取 `isAvailable` 的结果。",
@@ -297,11 +297,11 @@
   },
   {
     "fact": "native 条目 available 取 `/bin/sh` 是否存在。",
-    "ref": "hosts/ohos/src/terminal.rs:463"
+    "ref": "hosts/ohos/src/terminal.rs:472"
   },
   {
     "fact": "`startPtySession` 对 qemu-vroot 要求工作目录为绝对路径。",
-    "ref": "hosts/ohos/src/terminal.rs:474"
+    "ref": "hosts/ohos/src/terminal.rs:483"
   },
   {
     "fact": "qemu-vroot 工作目录解析把原生目录映射为 `VROOT_HOST_MOUNT_ROOT` 前缀的 guest 路径。",
@@ -309,19 +309,19 @@
   },
   {
     "fact": "`createOrGetTypedSession` 固定走 `QEMU_VROOT_TERMINAL` 后端。",
-    "ref": "hosts/ohos/src/terminal.rs:562"
+    "ref": "hosts/ohos/src/terminal.rs:571"
   },
   {
     "fact": "`executeHiddenCommand` 固定走 QemuVroot 后端。",
-    "ref": "hosts/ohos/src/terminal.rs:624"
+    "ref": "hosts/ohos/src/terminal.rs:633"
   },
   {
     "fact": "`listSessions` 合并 native 与 vroot 两路会话并逐条记录后端。",
-    "ref": "hosts/ohos/src/terminal.rs:541"
+    "ref": "hosts/ohos/src/terminal.rs:550"
   },
   {
     "fact": "`closePtySession` 关闭 PTY 后移除会话后端记录。",
-    "ref": "hosts/ohos/src/terminal.rs:534"
+    "ref": "hosts/ohos/src/terminal.rs:543"
   },
   {
     "fact": "`OhosManagedRuntimeHost` 的 `new` 接受终端 Host 与 workspaceRoot。",

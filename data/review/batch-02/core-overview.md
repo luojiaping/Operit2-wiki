@@ -32,7 +32,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 - `operit-edge-contract` — 共享的 Edge 服务地址与属性名（`core/CRATE_BOUNDARIES.md:49`）
 - `operit-node-edge` — 轻量设备侧 Edge Core 节点（`core/CRATE_BOUNDARIES.md:51`）
 - `operit-command-core` — CLI 命令层（`core/CRATE_BOUNDARIES.md:56`）
-- `ToolRuntimeSupport` — 工具侧对父级运行时的请求 trait（`core/crates/tool/services/src/runtime_support.rs:397`）
+- `ToolRuntimeSupport` — 工具侧对父级运行时的请求 trait（`core/crates/tool/services/src/runtime_support.rs:378`）
 - `ProviderRuntimeSupport` — Provider 侧对父级运行时的请求 trait（`core/crates/provider/services/src/runtime_support.rs:281`）
 - `LocalModelRuntimeSupport` — 本地模型侧对父级运行时的请求 trait（`core/crates/provider/local-model/src/runtime_support.rs:7`）
 - `HostManager` — 活动宿主能力集与面向生命周期的宿主句柄（`core/crates/foundation/host-api/src/HostManager.rs:139`）
@@ -108,14 +108,14 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 ### 父级行为机制
 
 - 子 crate 需要父级行为时，子 crate 定义 trait 并消费 trait 对象，父级 runtime 实现并安装该 trait（`core/CRATE_BOUNDARIES.md:98`）
-- `ToolRuntimeSupport` trait 定义在 `core/crates/tool/services/src/runtime_support.rs:397`（`core/crates/tool/services/src/runtime_support.rs:397`）
+- `ToolRuntimeSupport` trait 定义在 `core/crates/tool/services/src/runtime_support.rs:378`（`core/crates/tool/services/src/runtime_support.rs:378`）
 - `operit-runtime` 在 services/ToolRuntimeSupportService.rs 中以 `RuntimeToolSupport` 实现 `ToolRuntimeSupport`（`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:178` `core/crates/runtime/application/Cargo.toml:2`）
 - `ProviderRuntimeSupport` trait 定义在 `core/crates/provider/services/src/runtime_support.rs:281`（`core/crates/provider/services/src/runtime_support.rs:281`）
 - `operit-runtime` 在 services/ProviderRuntimeSupportService.rs 中以 `RuntimeProviderSupport` 实现 `ProviderRuntimeSupport`（`core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:443` `core/crates/runtime/application/Cargo.toml:2`）
 - `LocalModelRuntimeSupport` trait 定义在 `core/crates/provider/local-model/src/runtime_support.rs:7`（`core/crates/provider/local-model/src/runtime_support.rs:7`）
 - `GitHubTokenSource` trait 定义在 `core/crates/provider/services/src/market/MarketStatsApiService.rs:512`，请求已登录 GitHub 账号的访问令牌（`core/crates/provider/services/src/market/MarketStatsApiService.rs:512`）
 - `JsExecutionHost` trait 定义在 `core/crates/plugin/sdk/src/javascript.rs:213`（`core/crates/plugin/sdk/src/javascript.rs:213`）
-- `operit-tools` 在 tools/AIToolHandler.rs 中以 `AIToolHandler` 实现 `JsExecutionHost`（`core/crates/tool/services/src/tools/AIToolHandler.rs:1225` `core/crates/tool/services/Cargo.toml:2`）
+- `operit-tools` 在 tools/AIToolHandler.rs 中以 `AIToolHandler` 实现 `JsExecutionHost`（`core/crates/tool/services/src/tools/AIToolHandler.rs:1183` `core/crates/tool/services/Cargo.toml:2`）
 - `JsExecutionProvider` trait 定义在 `core/crates/plugin/sdk/src/javascript.rs:451`（`core/crates/plugin/sdk/src/javascript.rs:451`）
 - `operit-js-bridge` 在 javascript/JsExecutionProvider.rs 中以 `HostJsExecutionProvider` 实现 `JsExecutionProvider`（`core/crates/plugin/javascript-bridge/src/javascript/JsExecutionProvider.rs:91` `core/crates/plugin/javascript-bridge/Cargo.toml:2`）
 - `JsPackageExecutor` trait 定义在 `core/crates/plugin/sdk/src/javascript.rs:434`（`core/crates/plugin/sdk/src/javascript.rs:434`）
@@ -135,8 +135,8 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 
 - `core/peer-protocol.json` 是 Core/Edge 通信协议版本及 SHA-256 指纹的唯一记录（`docs/peer-protocol-versioning.md:9`）
 - core/peer-protocol.json 只含 `revisions` 数组，不再有 sources 与 schemaRoots（`core/peer-protocol.json:2`）
-- core/peer-protocol.json 的 `revisions` 记录 32 个协议版本，从 version 1 到 version 32（`core/peer-protocol.json:2` `core/peer-protocol.json:128`）
-- core/peer-protocol.json 的最新版本 32 的 SHA-256 指纹是 `3228b217bf2f8f7a1bdfc821ddffe632e9bb3e822f6536ff46c475c0ea13bc66`（`core/peer-protocol.json:129`）
+- core/peer-protocol.json 的 `revisions` 记录 34 个协议版本，从 version 1 到 version 34（`core/peer-protocol.json:2` `core/peer-protocol.json:136`）
+- core/peer-protocol.json 的最新版本 34 的 SHA-256 指纹是 `4ac3892ce0c9b6861df89ce7a234060e497a3a7c3d06558e8bd5f0451b929c1e`（`core/peer-protocol.json:137`）
 - 构建扫描 `core/crates/runtime/application/src`，仅提取带 `operit_core_route` 注解的方法（`docs/peer-protocol-versioning.md:10`）
 - 旧的 `sources` 全文扫描与 `schemaRoots` 泛类型扫描已经移除，v23 是切换至路由签名规则的首次记录，v1–v22 的历史 hash 保持原样（`docs/peer-protocol-versioning.md:21`）
 - v24 将认证会话分块格式的显式修订标识 `operit-peer-session-fragments-v1` 纳入指纹，该标识保留为指纹的固定命名空间；连接始终要求双方使用同一个当前协议版本，原有身份和配对凭据保留（`docs/peer-protocol-versioning.md:34`）
@@ -176,7 +176,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 - `operit-proxy-edge` — edge/sdk/proxy — Edge 服务的类型化投影（`core/CRATE_BOUNDARIES.md:181`）
 - `operit-host-contract` — 新基线新增的 foundation 领域 crate，宿主能力 trait 定义所在地（`core/crates/foundation/host-contract/Cargo.toml:2`）
 - `operit-vfs` — 新基线新增的 foundation 领域 crate，共享虚拟文件系统（`core/crates/foundation/vfs/Cargo.toml:2`）
-- `ToolRuntimeSupport` — 工具侧对父级运行时的请求 trait（`core/crates/tool/services/src/runtime_support.rs:397`）
+- `ToolRuntimeSupport` — 工具侧对父级运行时的请求 trait（`core/crates/tool/services/src/runtime_support.rs:378`）
 - `ProviderRuntimeSupport` — Provider 侧对父级运行时的请求 trait（`core/crates/provider/services/src/runtime_support.rs:281`）
 - `LocalModelRuntimeSupport` — 本地模型侧对父级运行时的请求 trait（`core/crates/provider/local-model/src/runtime_support.rs:7`）
 - `GitHubTokenSource` — 请求已登录 GitHub 账号访问令牌的 trait（`core/crates/provider/services/src/market/MarketStatsApiService.rs:512`）

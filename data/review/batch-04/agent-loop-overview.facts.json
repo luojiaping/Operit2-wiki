@@ -125,11 +125,11 @@
   },
   {
     "fact": "路由变更测试断言：执行中的会话拒绝切换，`beforeChangeRoute` 返回含 Conversation is executing 的错误",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3978"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3965"
   },
   {
     "fact": "路由变更测试断言：切换不总结、不改写会话，且切换后该会话无待处理总结任务（`summaryTaskForChat` 为空）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4024"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4011"
   },
   {
     "fact": "`insertSummary` 只在用户或 AI 消息处插入总结",
@@ -153,11 +153,11 @@
   },
   {
     "fact": "compactChat 压缩经 `manuallySummarizeConversationForChat` 执行",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1759"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1764"
   },
   {
     "fact": "compactChat 压缩完成后释放执行租约（`executionLease`）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1770"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1771"
   },
   {
     "fact": "`initializeChatConfiguration` 只恢复一次持久化历史，不解析执行配置",
@@ -369,174 +369,174 @@
   },
   {
     "fact": "`ConversationService` 绑定一个 Provider 运行时上下文（`runtime_context`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:135"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:126"
   },
   {
     "fact": "prepare_conversation_history 先跑 `before_prepare_history` 钩子再组装历史（`dispatch_prompt_history_hooks`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:155"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:146"
   },
   {
     "fact": "历史里没有 `SYSTEM` 轮次时才注入系统提示（`PromptTurnKind::SYSTEM`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:170"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:161"
   },
   {
     "fact": "系统提示后追加用户偏好文本（`USER.md:` 段），除非配置禁用了用户偏好描述（`disable_user_preference_description`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:1111"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:1098"
   },
   {
     "fact": "系统提示里的 `{{aiName}}` 与 `{aiName}` 占位符替换为 AI 名称",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:1119"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:1106"
   },
   {
     "fact": "prepare_conversation_history 对工具结果轮次做模型侧标记归一化（`normalize_tool_result_markup_for_model`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:196"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:187"
   },
   {
     "fact": "准备完再跑 `after_prepare_history` 钩子，返回钩子处理后的历史",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:206"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:197"
   },
   {
     "fact": "`normalize_conversation_history_for_model` 归一化助手、工具调用与工具结果三类轮次的工具标记",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:306"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:297"
   },
   {
     "fact": "助手输出没有 XML 标签时，整段内容作一个助手轮次（`PromptTurnKind::ASSISTANT`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:337"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:328"
   },
   {
     "fact": "状态标签含 `complete` 或 `wait_for_user_need` 类型时作助手轮次，否则作用户轮次",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:363"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:354"
   },
   {
     "fact": "相邻同类片段合并，工具调用与工具结果轮次不合并（`PromptTurnKind::TOOL_CALL`、`PromptTurnKind::TOOL_RESULT`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:398"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:389"
   },
   {
     "fact": "非 `FILE_MUTATION_TOOL_NAMES` 中的工具结果块在归一化时原样保留",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:849"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:840"
   },
   {
     "fact": "文件变更工具结果块经 `extract_file_mutation_request_content` 只保留文件请求内容",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:876"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:867"
   },
   {
     "fact": "总结用 `SUMMARY` 功能的模型配置与服务（`getModelConfigForFunction`、`getServiceForFunction`、`FunctionType::SUMMARY`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:462"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:453"
   },
   {
     "fact": "总结生成先跑 `before_prepare_summary_prompt` 钩子",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:496"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:487"
   },
   {
     "fact": "总结发送前跑 `before_send_to_model` 钩子",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:525"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:516"
   },
   {
     "fact": "总结生成后跑 `after_generate_summary` 钩子",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:606"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:598"
   },
   {
     "fact": "总结请求带上会话的可用工具（`available_tools`），内容含工具调用时报错",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:568"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:559"
   },
   {
     "fact": "总结流经 `collect_response_text_observed` 收完并校验响应完整",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:576"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:567"
   },
   {
     "fact": "空总结通不过 `validateSummaryContent` 校验",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:1002"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:989"
   },
   {
-    "fact": "总结的 token 用量写回 Provider 模型（`updateTokensForProviderModel`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:640"
+    "fact": "总结的 token 用量在拿到服务端上报用量时才写回 Provider 模型（`updateTokensForProviderModel`），取上报的输入、计费输出与缓存输入 token",
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:631"
   },
   {
     "fact": "总结请求按 `SUMMARY_GENERATION` 来源记用量统计（`recordProviderModelRequestDetailed`、`UsageRequestSource::SUMMARY_GENERATION`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:656"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:646"
   },
   {
     "fact": "总结提示由 buildSummaryPreparedHistory 按系统提示、历史、总结提问三段组装（`PromptTurnKind::SYSTEM`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:992"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:979"
   },
   {
     "fact": "会话标题由 `generateConversationTitle` 用标题生成功能的模型生成",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:688"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:679"
   },
   {
     "fact": "生成的会话标题经 `sanitizeConversationTitle` 清理：取首个非空行、去 Markdown 标记与控制字符、空白折叠，不再截到 40 字符",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:1063"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:1050"
   },
   {
     "fact": "附件相对路径改写只处理用户轮次（`PromptTurnKind::USER`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:222"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:213"
   },
   {
-    "fact": "`ToolExposureMode` 分 `Full` 与 `Cli` 两档，控制提示历史里暴露多少工具元数据",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:66"
+    "fact": "提示历史里工具元数据的暴露由 `SystemPromptOptions` 的 `enable_tools` 与 `tool_visibility` 控制，`getSystemPrompt` 仅当 `enable_tools` 为真且 `tool_visibility` 的 `use_package` 未显式关闭时才写入包系统段。",
+    "ref": "core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:223"
   },
   {
     "fact": "switch_core 工具以 `BuiltinToolName::SwitchCore` 注册为内置工具",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:219"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:216"
   },
   {
     "fact": "switch_core 工具要求 `node_id` 参数，缺失时校验失败",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:226"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:223"
   },
   {
     "fact": "`switch_core` 目标必须能承载 Core 执行（`canExecute`），否则工具调用直接失败",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1605"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1508"
   },
   {
     "fact": "`switch_core` 目标必须当前可达（`reachable`），否则工具调用直接失败",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1611"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1514"
   },
   {
     "fact": "`switch_core` 目标不是当前设备空间成员时工具调用直接失败（`CoreNodeReferenceMatch::Unknown`）",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1619"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1522"
   },
   {
     "fact": "`switch_core` 目标有歧义时工具调用直接失败，并列出候选（`CoreNodeReferenceMatch::Ambiguous`）",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1619"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1523"
   },
   {
     "fact": "`switch_core` 的实际 Binding 移动发生在当前模型轮次结束后，工具调用时只做预检",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:246"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:243"
   },
   {
     "fact": "switch_core 调用成功时返回规范节点 id（`stringResultData`、`targetNodeId`）",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:266"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:263"
   },
   {
     "fact": "`prepareSummaryForSend` 在发送前启动快照压缩且不延迟发送",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:844"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:858"
   },
   {
     "fact": "快照压缩只在发送前检查开启且该会话无进行中总结任务时启动（`checkBeforeSend`、`summaryTaskForChat`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:866"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:880"
   },
   {
     "fact": "发送前检查用 `shouldGenerateSummary` 判断当前窗口是否达到阈值（`currentWindowSize`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:882"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:896"
   },
   {
     "fact": "达到阈值时以后台任务启动总结（`launchSummary`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:889"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:903"
   },
   {
     "fact": "回复完成后按每位参与者的配置阈值复查是否需要总结（`checkSummaryAfterReply`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:917"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:931"
   },
   {
     "fact": "`sendRoutedContinuation` 直接调用消息处理委托发送续发，不先做总结检查",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:545"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:559"
   },
   {
     "fact": "路由续发以恢复模式发送，不把空消息记入历史（`suppressUserMessageInHistory`、`isResume`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:593"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:607"
   },
   {
     "fact": "当配置的 `extensionOwner` 不是 `MODEL_CONFIGURATION_OWNER` 时，校验扩展归属与参与者是否与执行快照一致，不符返回错误",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:554"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:568"
   }
 ]

@@ -64,7 +64,7 @@
     "ref": "tools/check_peer_protocol.py:50"
   },
   {
-    "fact": "core/peer-protocol.json 的 revisions 共 32 条。",
+    "fact": "core/peer-protocol.json 的 revisions 共 34 条。",
     "ref": "core/peer-protocol.json:2"
   },
   {
@@ -76,12 +76,12 @@
     "ref": "core/peer-protocol.json:4"
   },
   {
-    "fact": "core/peer-protocol.json 的最新 revision 为 version 32。",
-    "ref": "core/peer-protocol.json:128"
+    "fact": "core/peer-protocol.json 的最新 revision 为 version 34。",
+    "ref": "core/peer-protocol.json:136"
   },
   {
-    "fact": "core/peer-protocol.json 的最新 revision 的 hash 为 3228b217bf2f8f7a1bdfc821ddffe632e9bb3e822f6536ff46c475c0ea13bc66。",
-    "ref": "core/peer-protocol.json:129"
+    "fact": "core/peer-protocol.json 的最新 revision 的 hash 为 4ac3892ce0c9b6861df89ce7a234060e497a3a7c3d06558e8bd5f0451b929c1e。",
+    "ref": "core/peer-protocol.json:137"
   },
   {
     "fact": "node-runtime 的 build.rs 只在启用 CARGO_FEATURE_ROUTE_CATALOG 特性时执行路由目录生成，否则直接返回。",

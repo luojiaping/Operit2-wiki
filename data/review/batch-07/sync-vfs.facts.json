@@ -569,7 +569,7 @@
 },
 {
 "fact": "`mapPhysicalChildToVfs` 对资源搜索结果校验 `backend` 与 `root` 与基路径一致，否则返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:521"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:525"
 },
 {
 "fact": "宿主返回的原生子路径不在解析基路径之下时返回错误",
@@ -597,7 +597,7 @@
 },
 {
 "fact": "`mntMountEntries` 在 `windowsDriveEntries` 非空时列出 Windows 盘符入口",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:786"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:790"
 },
 {
 "fact": "Windows 上 `windowsDriveExists` 检查 `盘符:/` 是否存在",

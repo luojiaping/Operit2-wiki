@@ -256,7 +256,7 @@
     "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:684"
   },
   {
-    "fact": "聊天解析用 buildChatArchiveFromOperit1ToOperit2DatabaseBridge 从旧库构建归档。",
+    "fact": "聊天解析用 buildChatArchiveFromOperit1Database 从旧库构建归档。",
     "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:711"
   },
   {
@@ -280,7 +280,7 @@
     "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:775"
   },
   {
-    "fact": "importTokenStatistics 仅当桥为 Operit1RoomV21ToOperit2SqliteV30 时导入，否则返回 (0, 0)。",
+    "fact": "importTokenStatistics 仅当源 schema 为 Operit1RoomSchemaVersion::V21 时导入，否则返回 (0, 0)。",
     "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:783"
   },
   {
