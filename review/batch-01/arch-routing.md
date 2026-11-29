@@ -85,12 +85,12 @@ peer/dispatch.rs 的 `encodeRouted` 用完整的 `RoutedCoreRequest<T>` 编码�
 响应沿正在等待的逐跳调用链返回。（docs/core-node-space-binding-architecture.md:307）
 标准 Link 的 `requestId` 和 `pushId` 继续标识逻辑调用与流，不建立第二套流身份。（docs/core-node-space-binding-architecture.md:307）
 
-`routeKind` 有三种：`Target` 使用目标节点的本地对象地址，`SpaceRoute` 使用注解生成的 Space 地址，`SpaceBinding` 由接入 Router 解析 `Binding` 后继续执行。（docs/link-access-architecture.md:140）
-逐跳保留 `originNodeId`、最终 `targetNodeId` 和 `routeKind`，并处理 TTL、成员资格、撤销和中继权限。（docs/link-access-architecture.md:140）
-路由元数据只在创建操作时提交；Watch Close 使用 `requestId`，Push Item/Close 使用 `pushId`，已打开的流保持所属会话和路由。（docs/link-access-architecture.md:137）
+`routeKind` 有三种：`Target` 使用目标节点的本地对象地址，`SpaceRoute` 使用注解生成的 Space 地址，`SpaceBinding` 由接入 Router 解析 `Binding` 后继续执行。（docs/link-access-architecture.md:150）
+逐跳保留 `originNodeId`、最终 `targetNodeId` 和 `routeKind`，并处理 TTL、成员资格、撤销和中继权限。（docs/link-access-architecture.md:150）
+路由元数据只在创建操作时提交；Watch Close 使用 `requestId`，Push Item/Close 使用 `pushId`，已打开的流保持所属会话和路由。（docs/link-access-architecture.md:147）
 
-`target` 是稳定字符串地址。（docs/link-access-architecture.md:144）
-本地 Proxy/SDK 使用 `core/<schema_key>`，Space route 使用 `space/<target_type>/<method>`；声明顺序不分配协议地址，改名是破坏性变更。（docs/link-access-architecture.md:144）
+`target` 是稳定字符串地址。（docs/link-access-architecture.md:154）
+本地 Proxy/SDK 使用 `core/<schema_key>`，Space route 使用 `space/<target_type>/<method>`；声明顺序不分配协议地址，改名是破坏性变更。（docs/link-access-architecture.md:154）
 
 ### 第一跳与路由失败
 
@@ -182,9 +182,9 @@ Watch 路由在生成的 Core 路由元数据中声明一个分发类：`Unicast
 
 当前行为：`Binding` 目标不可达时，`effectiveBinding` 只把本次请求所读记录副本的 `nodeId` 改为本机，不提交 CAS、不持久化新归属、不递增 generation，所有权仍在原目标节点。（core/crates/node/runtime/src/CoreNodeRouter.rs:451）
 持久化归属 `ownerNodeId` 与本次有效执行节点 `activeNodeId` 是两个字段，目标不可达时 `activeNodeId` 为本机，`ownerNodeId` 仍为原目标。（core/crates/node/runtime/src/CoreNodeRouter.rs:469）
-设计约束：目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。（docs/link-access-architecture.md:237）
+设计约束：目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。（docs/link-access-architecture.md:247）
 架构文档另把“`Binding` 目标不可达时由发起设备原子接管，显式设备调用仍返回明确错误”列为必须保持的约束。（docs/core-node-space-binding-architecture.md:488）
-当前行为与上述约束的偏差已列为待清理项，见“当前实现的待清理项”一节。（docs/link-access-architecture.md:247）
+当前行为与上述约束的偏差已列为待清理项，见“当前实现的待清理项”一节。（docs/link-access-architecture.md:257）
 
 ### 安全与审计
 
@@ -195,36 +195,36 @@ Watch 路由在生成的 Core 路由元数据中声明一个分发类：`Unicast
 设备身份、配对 secret 和 Host 授权保持节点本地。（docs/core-node-space-binding-architecture.md:472）
 Space 成员资格不授予其他节点直接读取本机文件或终端的能力，只有在该 CoreNode 上执行的 Agent 工具通过本机 HostManager 访问这些能力。（docs/core-node-space-binding-architecture.md:472）
 
-目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。（docs/link-access-architecture.md:237）
-禁止未经明确要求增加失败后替换执行路径或重放请求的回退逻辑。（docs/link-access-architecture.md:238）
+目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。（docs/link-access-architecture.md:247）
+禁止未经明确要求增加失败后替换执行路径或重放请求的回退逻辑。（docs/link-access-architecture.md:248）
 
 ### 传输层：五种 transport 共用 Link 消息层
 
 Link 的三个基础操作是 Call、Watch、Push。（docs/link-access-architecture.md:3）
-五种 transport 是 HTTP、WebSocket、TCP、Serial、Bluetooth，共用 `FramedPeerConnection`；差别只在字节承载，不改变 Call、Watch、Push 的业务消息。（docs/link-access-architecture.md:153）
-MessagePack 是产品 Link 的统一编码。（docs/link-access-architecture.md:161）
-`PeerConnection` 对外提供 `send`、`receive`、`close`；`PeerLink` 提供 `connect`、`listen`。（docs/link-access-architecture.md:176）
+五种 transport 是 HTTP、WebSocket、TCP、Serial、Bluetooth，共用 `FramedPeerConnection`；差别只在字节承载，不改变 Call、Watch、Push 的业务消息。（docs/link-access-architecture.md:163）
+MessagePack 是产品 Link 的统一编码。（docs/link-access-architecture.md:171）
+`PeerConnection` 对外提供 `send`、`receive`、`close`；`PeerLink` 提供 `connect`、`listen`。（docs/link-access-architecture.md:186）
 
 Router 负责目标选择、Space 权限和转发；Peer runtime 负责身份、配对、会话、连接复用和响应关联；Transport 只负责连接、字节收发和 framing。（docs/link-access-architecture.md:37）
 `PeerRouter` 是认证会话到执行后端的共同边界：完整 Core 使用 `CoreNodeRouter`，设备 Edge 使用 `EdgePeerRouter`，两者使用同一个 Peer runtime，不另建 Edge 配对流程。（docs/link-access-architecture.md:40）
 
-`Binding` 和持久化同步使用 `$node.sync` 的标准 Call 或 Push，经 Router 校验并交给 `peer/sync_dispatch.rs`；同步要求相同 Space 的认证成员及相应 storage-provider 权限。（docs/link-access-architecture.md:209）
-Space 回连准入由 `space_policy::spaceChannelScope` 集中判断。（docs/link-access-architecture.md:215）
-`space_policy::RoutingPolicy` 从控制日志读取断开节点和中继权限。（docs/link-access-architecture.md:215）
+`Binding` 和持久化同步使用 `$node.sync` 的标准 Call 或 Push，经 Router 校验并交给 `peer/sync_dispatch.rs`；同步要求相同 Space 的认证成员及相应 storage-provider 权限。（docs/link-access-architecture.md:219）
+Space 回连准入由 `space_policy::spaceChannelScope` 集中判断。（docs/link-access-architecture.md:225）
+`space_policy::RoutingPolicy` 从控制日志读取断开节点和中继权限。（docs/link-access-architecture.md:225）
 
-监听能力由安装的 Host API 能力决定。（docs/link-access-architecture.md:165）
-HTTP、WebSocket、TCP 使用同一个网络监听端口。（docs/link-access-architecture.md:167）
+监听能力由安装的 Host API 能力决定。（docs/link-access-architecture.md:175）
+HTTP、WebSocket、TCP 使用同一个网络监听端口。（docs/link-access-architecture.md:177）
 
 ### 当前实现的待清理项
 
 传输统一和路由行为合规是两个独立结论：当前五种 transport 已统一承载标准 Link 消息，共享客户端具备完整三个操作族；路由行为和 Host 边界仍有待清理项，见下表。（docs/link-access-architecture.md:4）
-Transport 消息协议和共享 Link 客户端均已覆盖 Call、Watch、Push；Router 执行路径和 Host 边界仍需要上述代码层整改。（docs/link-access-architecture.md:251）
+Transport 消息协议和共享 Link 客户端均已覆盖 Call、Watch、Push；Router 执行路径和 Host 边界仍需要上述代码层整改。（docs/link-access-architecture.md:261）
 
 | 问题 | 源码位置 | 影响 |
 | --- | --- | --- |
-| 不可达 Binding 改成本机 | `CoreNodeRouter.rs::effectiveBinding` | 本次请求的有效执行节点被静默替换；不符合禁止回退的约束（docs/link-access-architecture.md:247） |
-| 部分路由失败后更换下一跳重发 | `route_forwarding.rs::forwardOperation` | 普通 target 可重提交；设备工具和硬件 target 被排除，仍需按禁止回退要求整改（docs/link-access-architecture.md:248） |
-| 串口地址规范化包含平台判断 | `peer-link/src/transport/serial.rs::endpointKey` | Windows 端口规范化仍位于 transport，Host 边界未完全收敛（docs/link-access-architecture.md:249） |
+| 不可达 Binding 改成本机 | `CoreNodeRouter.rs::effectiveBinding` | 本次请求的有效执行节点被静默替换；不符合禁止回退的约束（docs/link-access-architecture.md:257） |
+| 部分路由失败后更换下一跳重发 | `route_forwarding.rs::forwardOperation` | 普通 target 可重提交；设备工具和硬件 target 被排除，仍需按禁止回退要求整改（docs/link-access-architecture.md:258） |
+| 串口地址规范化包含平台判断 | `peer-link/src/transport/serial.rs::endpointKey` | Windows 端口规范化仍位于 transport，Host 边界未完全收敛（docs/link-access-architecture.md:259） |
 
 ## 关键符号
 
@@ -242,14 +242,14 @@ Transport 消息协议和共享 Link 客户端均已覆盖 Call、Watch、Push�
 - `effectiveBinding` — 本次请求的有效 Binding 解析，目标不可达时取本机且不改归属（core/crates/node/runtime/src/CoreNodeRouter.rs:451）
 - `resumeFromRouteContext` — 目标节点接收交接上下文并取得本地执行 lease（core/crates/runtime/application/src/services/ChatServiceCore.rs:870）
 - `PeerRouter` — 认证会话到执行后端的共同边界（docs/link-access-architecture.md:40）
-- `PeerLink` / `PeerConnection` — 认证连接承载（docs/link-access-architecture.md:176）
+- `PeerLink` / `PeerConnection` — 认证连接承载（docs/link-access-architecture.md:186）
 - `#[operit_core_route(...)]` — 真实 Core 方法上的路由声明（docs/core-node-space-binding-architecture.md:371）
 - `list_core_nodes` — 读取本机已同步 Space 成员视图的工具（docs/core-node-space-binding-architecture.md:320）
 - `switch_core` — 切换 Binding 目标节点的工具（docs/core-node-space-binding-architecture.md:164）
 - `operit-store` — 操作日志、收据、Binding 与各存储 owner 的提交；拓扑记录与确定性路由计算（docs/core-node-space-binding-architecture.md:442）
 - `node/runtime` — 配对与成员策略、CoreNodeRouter、逐跳转发、共享 Watch 与同步调度（docs/core-node-space-binding-architecture.md:445）
-- `space_policy::spaceChannelScope` — Space 回连准入的集中判断入口（docs/link-access-architecture.md:215）
-- `space_policy::RoutingPolicy` — 从控制日志读取断开节点和中继权限（docs/link-access-architecture.md:215）
+- `space_policy::spaceChannelScope` — Space 回连准入的集中判断入口（docs/link-access-architecture.md:225）
+- `space_policy::RoutingPolicy` — 从控制日志读取断开节点和中继权限（docs/link-access-architecture.md:225）
 - `PEER_WATCH_CONSUMER_SLOW` — 下游订阅者事件队列达到上限时关闭该逻辑订阅的错误（docs/device-net-routing-distribution.md:168）
 
 ## 调用链

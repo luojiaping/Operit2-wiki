@@ -1,0 +1,272 @@
+{
+ "page": "core-runtime-services",
+ "batch": "batch-03",
+ "bad_items": [
+  "core-runtime-services.md:137 `TerminalHost` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:233']",
+  "core-runtime-services.md:147 `CoreBuffer` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:204']",
+  "core-runtime-services.md:148 `start_terminal_pty_output_reader` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:200']",
+  "core-runtime-services.md:149 `terminalDirectory` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:754', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:761', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:569']",
+  "core-runtime-services.md:220 `TerminalHost` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:233', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:508']"
+ ],
+ "A": [
+  {
+   "page": "core-runtime-services",
+   "idx": 236,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:246",
+   "text": "listTerminalSessions 列出宿主当前已知终端会话并发布快照",
+   "terms": [
+    "listTerminalSessions"
+   ],
+   "window": "                .expect(\"TerminalHost must be configured for RuntimeTerminalService\"),\n            context: context.clone(),\n        }\n    }\n\n    #[allow(non_snake_case)]\n    /// Lists terminal sessions currently known by the host.",
+   "mapped": 251
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 237,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:256",
+   "text": "terminalSessionsFlow 返回已发布终端会话的状态流",
+   "terms": [
+    "terminalSessionsFlow"
+   ],
+   "window": "        targetNodeId: Option<String>,\n    ) -> Result<Vec<RuntimeTerminalSessionInfo>, String> {\n        let _ = targetNodeId;\n        publish_terminal_sessions(self.terminalHost.as_ref())\n    }\n\n    #[allow(non_snake_case)]",
+   "mapped": 261
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 238,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:266",
+   "text": "defaultTerminalType 返回宿主声明的默认终端类型",
+   "terms": [
+    "defaultTerminalType"
+   ],
+   "window": "    ) -> Result<StateFlow<Vec<RuntimeTerminalSessionInfo>>, String> {\n        publish_terminal_sessions(self.terminalHost.as_ref())?;\n        Ok(terminal_sessions_flow().asStateFlow())\n    }\n\n    #[allow(non_snake_case)]\n    /// Returns the host-declared terminal type for manual PTY creation.",
+   "mapped": 271
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 241,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:591",
+   "text": "startTerminalPty 在 enterTerminalDirectory 失败时关闭已建会话并返回错误",
+   "terms": [
+    "enterTerminalDirectory",
+    "startTerminalPty"
+   ],
+   "window": "                &sessionName,\n                &terminal,\n                &terminalType,\n                &resolvedWorkingDir,\n                rows as u16,\n                cols as u16,\n            )",
+   "mapped": 596
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 242,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:608",
+   "text": "terminalPtyOutput 返回指定 PTY 会话的共享输出流",
+   "terms": [
+    "terminalPtyOutput"
+   ],
+   "window": "        self.ensureTerminalPtyOutputStream(sessionId.clone());\n        publish_terminal_sessions(self.terminalHost.as_ref())?;\n        Ok(sessionId)\n    }\n\n    #[allow(non_snake_case)]\n    /// Returns the shared output stream for a PTY session.",
+   "mapped": 613
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 243,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:620",
+   "text": "writeTerminalPty 向 PTY 会话直接写入二进制字节并返回写入字节数",
+   "terms": [
+    "writeTerminalPty"
+   ],
+   "window": "    ) -> RuntimeTerminalPtyOutputStream {\n        let _ = targetNodeId;\n        RuntimeTerminalPtyOutputStream::new(self.ensureTerminalPtyOutputStream(sessionId))\n    }\n\n    #[allow(non_snake_case)]\n    /// Writes binary bytes directly to a PTY session.",
+   "mapped": 625
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 244,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:636",
+   "text": "resizeTerminalPty 调整 PTY 会话的行列数",
+   "terms": [
+    "resizeTerminalPty"
+   ],
+   "window": "            .writePtySession(&sessionId, &data)\n            .map(|written| written as i32)\n            .map_err(|error| error.message)\n    }\n\n    #[allow(non_snake_case)]\n    /// Resizes a PTY session.",
+   "mapped": 641
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 245,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:652",
+   "text": "pollTerminalPtyExit 轮询 PTY 会话的退出码",
+   "terms": [
+    "pollTerminalPtyExit"
+   ],
+   "window": "        self.terminalHost\n            .resizePtySession(&sessionId, rows as u16, cols as u16)\n            .map_err(|error| error.message)\n    }\n\n    #[allow(non_snake_case)]\n    /// Polls the exit code for a PTY session.",
+   "mapped": 657
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 246,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:666",
+   "text": "closeTerminalPty 关闭 PTY 会话并移除其输出流，随后重新发布会话快照",
+   "terms": [
+    "closeTerminalPty"
+   ],
+   "window": "        self.terminalHost\n            .pollPtyExitCode(&sessionId)\n            .map_err(|error| error.message)\n    }\n\n    #[allow(non_snake_case)]\n    /// Closes a PTY session and removes its output stream.",
+   "mapped": 671
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 247,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:683",
+   "text": "inputTerminalSession 向终端会话发送文本输入并返回接受的字符数",
+   "terms": [
+    "inputTerminalSession"
+   ],
+   "window": "        close_terminal_pty_output_stream(&sessionId);\n        publish_terminal_sessions(self.terminalHost.as_ref())?;\n        Ok(())\n    }\n\n    #[allow(non_snake_case)]\n    /// Sends text input to a terminal session.",
+   "mapped": 688
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 248,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:699",
+   "text": "getTerminalSessionScreen 读取终端会话的当前屏幕内容",
+   "terms": [
+    "getTerminalSessionScreen"
+   ],
+   "window": "            .inputInSession(&sessionId, Some(&input), None)\n            .map(|output| output.acceptedChars as i32)\n            .map_err(|error| error.message)\n    }\n\n    #[allow(non_snake_case)]\n    /// Reads the current screen contents for a terminal session.",
+   "mapped": 704
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 249,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:721",
+   "text": "ensureTerminalPtyOutputStream 复用已有输出流，不为同一会话重复创建读取器",
+   "terms": [
+    "ensureTerminalPtyOutputStream"
+   ],
+   "window": "                rows: screen.rows as i32,\n                cols: screen.cols as i32,\n                content: screen.content,\n                commandRunning: screen.commandRunning,\n            })\n    }\n",
+   "mapped": 726
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 251,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:204",
+   "text": "start_terminal_pty_output_reader 不再按 40 毫秒轮询等待，改为 await 宿主推送的输出并以二进制 CoreBuffer 发出",
+   "terms": [
+    "CoreBuffer",
+    "start_terminal_pty_output_reader"
+   ],
+   "window": "        .lock()\n        .expect(\"terminal pty output streams mutex poisoned\")\n        .remove(sessionId);\n    if let Some(entry) = entry {\n        entry.stream.close();\n    }\n}",
+   "mapped": 209
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 252,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:204",
+   "text": "poll_terminal_pty_output 已删除；宿主在 EOF 前排空最后到达的字节，start_terminal_pty_output_reader 随后发布会话快照并关闭输出流",
+   "terms": [
+    "poll_terminal_pty_output",
+    "start_terminal_pty_output_reader"
+   ],
+   "window": "        .lock()\n        .expect(\"terminal pty output streams mutex poisoned\")\n        .remove(sessionId);\n    if let Some(entry) = entry {\n        entry.stream.close();\n    }\n}",
+   "mapped": 209
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 253,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:754",
+   "text": "resolve_terminal_working_dir 不再按路径分支，全部路径经 VFS 的 resolveResourcePath 解析后由 terminalDirectory 处理",
+   "terms": [
+    "resolveResourcePath",
+    "resolve_terminal_working_dir",
+    "terminalDirectory"
+   ],
+   "window": "            sessionId,\n            stream.clone(),\n        );\n        stream\n    }\n}\n",
+   "mapped": 759
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 254,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:569",
+   "text": "startTerminalPty 仍先由 TerminalHost::resolveWorkingDirectory 处理所选终端的命名空间，再经 VFS 回调解析工作目录",
+   "terms": [
+    "TerminalHost",
+    "resolveWorkingDirectory",
+    "startTerminalPty"
+   ],
+   "window": "        terminal: String,\n        terminalType: String,\n        workingDir: String,\n        rows: i32,\n        cols: i32,\n    ) -> Result<String, String> {\n        let resolvedWorkingDir = self",
+   "mapped": 574
+  }
+ ],
+ "B": [],
+ "C": [
+  {
+   "page": "core-runtime-services",
+   "idx": 191,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:306",
+   "text": "synthesizeSpeech 经 TtsSynthesisService 按配置合成语音，未指定配置时用当前 TTS 配置",
+   "terms": [
+    "TtsSynthesisService",
+    "synthesizeSpeech"
+   ],
+   "window": "    /// Resolves the selected voice and starts configured speech with utterance-only overrides.\n    #[allow(non_snake_case)]\n    fn speakSpeech(\n        &self,\n        request: TtsSpeakRequest,\n        owner: Option<String>,\n    ) -> futures_util::future::BoxFuture<'_, Result<TtsSpeakResultData, Str",
+   "mapped": 306,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 198,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:409",
+   "text": "getCurrentTtsConfigId 读取当前规范语音 id",
+   "terms": [
+    "getCurrentTtsConfigId"
+   ],
+   "window": "    /// Validates the exact speech identity before calling the existing canonical persistence setter.\n    #[allow(non_snake_case)]\n    fn setCurrentTtsConfigId(&self, id: String) -> Result<String, String> {\n        if id.trim().is_empty() || id.trim() != id {\n            return Err(\"TTS configuratio",
+   "mapped": 409,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 209,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+   "text": "builtinPluginAssets 返回运行时拥有的内置包资产",
+   "terms": [
+    "builtinPluginAssets"
+   ],
+   "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder",
+   "mapped": 673,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 210,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+   "text": "bundledExternalPluginAssets 返回运行时拥有的捆绑外部包资产",
+   "terms": [
+    "bundledExternalPluginAssets"
+   ],
+   "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder",
+   "mapped": 673,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 211,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+   "text": "bundledExternalSkillAssets 返回运行时拥有的捆绑外部技能资产",
+   "terms": [
+    "bundledExternalSkillAssets"
+   ],
+   "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder",
+   "mapped": 673,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 212,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+   "text": "isSkillVisibleToAi 判断指定技能对 AI 包激活是否可见",
+   "terms": [
+    "isSkillVisibleToAi"
+   ],
+   "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder",
+   "mapped": 673,
+   "in_change": false
+  }
+ ]
+}

@@ -529,34 +529,34 @@
   },
   {
     "fact": "dart_type 把 Vec<u8>、CoreBuffer 与 operit_link::CoreBuffer 映射为 Uint8List。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1513"
-  },
-  {
-    "fact": "dart_type 把 Option<T> 映射为 T?。",
     "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1516"
   },
   {
+    "fact": "dart_type 把 Option<T> 映射为 T?。",
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1519"
+  },
+  {
     "fact": "dart_type 把 Vec 与 HashSet 映射为 List，把 HashMap 与 BTreeMap 映射为 Map。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1530"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1533"
   },
   {
     "fact": "dart_type 把 () 映射为 void、bool 映射为 bool、Rust 整数映射为 int、f32/f64 映射为 double。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1546"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1549"
   },
   {
     "fact": "String 与 &str 映射为 String，serde_json::Value 映射为 Object?。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1552"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1555"
   },
   {
     "fact": "未知类型映射为 Object?。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1577"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1580"
   },
   {
     "fact": "内嵌 Core 流在编码端只读，编码时抛 UnsupportedError。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1740"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1743"
   },
   {
     "fact": "生成的 Dart 文件以 // GENERATED CODE - DO NOT MODIFY BY HAND 开头。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:2084"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:2087"
   }
 ]

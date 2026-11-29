@@ -1,0 +1,293 @@
+[
+ {
+  "page": "arch-binding",
+  "idx": 71,
+  "ref": "docs/link-access-architecture.md:247",
+  "text": "link-access-architecture.md 要求目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行",
+  "terms": [
+   "access",
+   "architecture.md",
+   "link"
+  ],
+  "window": "- Transport 只通过 Host API 执行 I/O，不持有配对、Space 策略或业务 dispatch。\n- Peer runtime 只提交 Router 选定的下一跳，业务对象选择和业务授权属于 Router。\n- 应用侧使用类型化 Proxy，不自行拼接远程路由或建立第二套节点通信协议。\n- 目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。\n- 禁止未经明确要求增加失败后替换执行路径或重放请求的回退逻辑。\n- 平台相关能力和地址处理应由 Host 兼容层提供，不在上层复制平台实现。\n"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 86,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:299",
+  "text": "ChatGuidanceInbox 的 enqueue 拒绝空消息与已关闭的回合。",
+  "terms": [
+   "ChatGuidanceInbox",
+   "enqueue"
+  ],
+  "window": "        let mut state = self.state.lock().expect(\"chat guidance inbox mutex poisoned\");\n        if !state.accepting {\n            return Err(\"The current chat turn is no longer accepting guidance\".to_string());\n        }\n        state.pending.push_back(message);\n        Ok(())\n    }"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 87,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:328",
+  "text": "drainOrClose 在无待处理指导时关闭收件箱，之后 enqueue 全部拒绝；有待处理指导时返回全部条目且保持开放。",
+  "terms": [
+   "drainOrClose",
+   "enqueue"
+  ],
+  "window": "        state.pending.drain(..).collect()\n    }\n\n    /// Drains entries that arrived while a guidance batch was being committed.\n    pub fn drainPending(&self) -> Vec<String> {\n        self.state\n            .lock()"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 108,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1149",
+  "text": "prepareConversationHistory 完成后把附件路径改写为相对路径。",
+  "terms": [
+   "prepareConversationHistory"
+  ],
+  "window": "        &mut self,\n        options: SendMessageOptions,\n        configuration: ChatConfigurationResult,\n    ) -> Result<operit_model::ChatMessage::ChatMessage, AiServiceError> {\n        let mut service = self.clone();\n        let (sender, receiver) = tokio::sync::oneshot::channel();\n        defaultH"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 111,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1227",
+  "text": "generateSummaryForConfiguration 在已选定的原生参与者下运行摘要，并走工具运行时上下文。",
+  "terms": [
+   "generateSummaryForConfiguration"
+  ],
+  "window": "            configuration, Some(chatId), options.workspacePath, options.workspaceFolders,\n        )?;\n        let mut manager = self.multi_service_manager.clone();\n        ToolExecutionManager::scopeToolRuntimeContext(context,\n            self.conversation_service.generateSummaryWithProgress(prepare"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 114,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1396",
+  "text": "Full 暴露模式下工具列表取系统工具分类中已在 tool_handler 注册的工具，再追加 package_proxy 代理工具。",
+  "terms": [
+   "Full",
+   "package_proxy",
+   "tool_handler"
+  ],
+  "window": "        promptFunctionType: PromptFunctionType,\n        workspacePath: Option<String>,\n        workspaceFolders: Vec<String>,\n        runtime: &SendMessageRuntime,\n    ) -> Result<Vec<ToolPrompt>, AiServiceError> {\n        if runtime.textOnly { return Ok(Vec::new()); }\n        let tools = self.getAv"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 115,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1485",
+  "text": "estimateRequestWindowFromMemory 先用 prepareConversationHistory 准备历史，再用 getAvailableToolsForFunction 取工具。",
+  "terms": [
+   "estimateRequestWindowFromMemory",
+   "getAvailableToolsForFunction",
+   "prepareConversationHistory"
+  ],
+  "window": "            workspacePath.clone(), workspaceFolders, &runtime,\n        ).await?;\n        let modelParameters = self.getModelParametersForFunction(\n            FunctionType::CHAT,\n            chatProviderIdOverride.clone(),\n            chatModelIdOverride.clone(),\n            &runtime,"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 149,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3082",
+  "text": "纯思考回复且 disableWarning 为真时，completeResponseRound 直接定稿。",
+  "terms": [
+   "completeResponseRound",
+   "disableWarning"
+  ],
+  "window": "                .roundManager\n                .appendContent(&format!(\"\\n{pureThinkingWarning}\"));\n            collector.emit_chunk(pureThinkingWarning.clone());\n            return ResponseRoundAction::Continue(ToolResultContinuation {\n                results: Vec::new(),\n                message: pu"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 150,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3086",
+  "text": "纯思考回复且 disableWarning 为假时，completeResponseRound 发出纯思考警告并继续一轮。",
+  "terms": [
+   "completeResponseRound",
+   "disableWarning"
+  ],
+  "window": "                results: Vec::new(),\n                message: pureThinkingWarning,\n            });\n        }\n\n        let finalContent = self.enhanceToolDetection(&content);\n        if finalContent != content {"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 152,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3165",
+  "text": "无工具调用时，completeResponseRound 定稿助手回复并结束。",
+  "terms": [
+   "completeResponseRound"
+  ],
+  "window": "                context.conversationHistory.len()\n            ),\n            operit_util::AppLogger::VERBOSE_LEVEL_2,\n        );\n        self.finalizeAssistantResponse(&context.roundManager.getDisplayContent());\n        ResponseRoundAction::Complete\n    }"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 160,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3465",
+  "text": "setCurrentTurnTokenCounts 把负数 token 计数钳制为 0。",
+  "terms": [
+   "setCurrentTurnTokenCounts",
+   "token"
+  ],
+  "window": "    #[allow(non_snake_case)]\n    pub fn getLastTurnContextWindow(&self) -> Option<i64> {\n        self.shared_state().last_turn_context_window\n    }\n\n    /// Returns settled request totals for the current turn regardless of terminal outcome.\n    #[allow(non_snake_case)]"
+ },
+ {
+  "page": "core-tool-execution",
+  "idx": 19,
+  "ref": "core/crates/tool/services/src/ToolExecutionManager.rs:173",
+  "text": "toLegacyTool 把 ToolCall 转回 AITool 时，字符串参数原样保留，非字符串参数转成字符串。",
+  "terms": [
+   "AITool",
+   "ToolCall",
+   "toLegacyTool"
+  ],
+  "window": "                name: name.clone(),\n                value: match value {\n                    serde_json::Value::String(text) => text.clone(),\n                    value => value.to_string(),\n                },\n            }).collect(),\n        }"
+ },
+ {
+  "page": "core-tool-execution",
+  "idx": 33,
+  "ref": "core/crates/tool/services/src/ToolExecutionManager.rs:451",
+  "text": "executeInvocations 按顺序逐个执行调用，串行处理整批。",
+  "terms": [
+   "executeInvocations"
+  ],
+  "window": "                TAG,\n                &format!(\n                    \"tool.execution.raw_results tool={} rawResultCount={}\",\n                    displayToolName,\n                    collected.len()\n                ),\n                operit_util::AppLogger::VERBOSE_LEVEL_3,"
+ },
+ {
+  "page": "core-tool-execution",
+  "idx": 34,
+  "ref": "core/crates/tool/services/src/ToolExecutionManager.rs:417",
+  "text": "批处理不再在循环里向调用参数注入包调用上下文；调用方名字由 executeInvocations 存入 ToolRuntimeContext.callerName，随回合上下文提供给 JS 执行侧。",
+  "terms": [
+   "ToolRuntimeContext.callerName",
+   "executeInvocations"
+  ],
+  "window": "            .map(|invocation| invocation.tool.name.clone())\n            .collect::<Vec<_>>()\n            .join(\", \");\n        AppLogger::v_with_level(\n            TAG,\n            &format!(\n                \"tool.execution.batch_start requestedCount={} tools=[{}] callerNameSet={} callerChatIdSet={} c"
+ },
+ {
+  "page": "core-tool-execution",
+  "idx": 114,
+  "ref": "core/crates/tool/services/src/ToolExecutionManager.rs:93",
+  "text": "PACKAGE_CALLER_OWNER_PARAM 不再由批处理注入；调用方所有者仍由 ToolRuntimeContext.extensionOwner 承载，并经 toolpkg_caller_context 提供给 JS 执行侧。",
+  "terms": [
+   "PACKAGE_CALLER_OWNER_PARAM",
+   "ToolRuntimeContext.extensionOwner",
+   "toolpkg_caller_context"
+  ],
+  "window": "        match self.callerChatId.as_deref() {\n            Some(id) => operit_store::ChatOutputStore::ChatOutputStore::new(storage).prepare(id),\n            None => Ok(None),\n        }\n    }\n\n    /// Rejects unauthenticated or malformed turn identities before entering any policy dispatch."
+ },
+ {
+  "page": "core-node-runtime",
+  "idx": 150,
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:662",
+  "text": "synchronizePeer 先做业务复制收据、再交换偏好，避免收据确认尚未发送的偏好编辑",
+  "terms": [
+   "synchronizePeer"
+  ],
+  "window": "        // them before exchanging preferences: an edit counted by a receipt must\n        // still reach the peer, while later edits reopen the existing gate.\n        let businessReplication = if self.storageReplicationAllowed(targetNodeId)? {\n            self.validateReachableDeviceSpace(targetNodeI"
+ },
+ {
+  "page": "core-proxy",
+  "idx": 113,
+  "ref": "core/crates/proxy/dart-codegen/src/lib.rs:299",
+  "text": "每个 schema 命名空间生成一个 Dart 类。",
+  "terms": [
+   "Dart",
+   "schema"
+  ],
+  "window": "    }\n\n    let mut output = String::new();\n    output.push_str(&format!(\"class {class_name} {{\\n\"));\n    output.push_str(&format!(\"  const {class_name}._(this.bridge);\\n\\n\"));\n    output.push_str(\"  final OperitRuntimeBridge bridge;\\n\\n\");\n    for child in children {"
+ },
+ {
+  "page": "core-rslink",
+  "idx": 19,
+  "ref": "core/crates/rslink/runtime/src/lib.rs:51",
+  "text": "openCoreStreamWatch 从请求参数中解出 streamId 字符串。",
+  "terms": [
+   "openCoreStreamWatch",
+   "streamId"
+  ],
+  "window": "        self: &Arc<Self>,\n        request: CoreWatchRequest,\n    ) -> Result<CoreEventStream, CoreLinkError> {\n        if request.propertyName != \"openCoreStream\" {\n            return Err(CoreLinkError::watchNotFound(&request.registryKey()));\n        }\n        let mut args = object_args(request.args"
+ },
+ {
+  "page": "core-rslink",
+  "idx": 49,
+  "ref": "core/crates/rslink/runtime/src/lib.rs:415",
+  "text": "send_core_watch_value_with_attachments 在编码 watch 更新时用 withCoreStreamCaptureSync 捕获流附件。",
+  "terms": [
+   "send_core_watch_value_with_attachments",
+   "watch",
+   "withCoreStreamCaptureSync"
+  ],
+  "window": "    previous_value: &StdMutex<Option<CoreValue>>,\n    request_id: &operit_link::CoreRequestId,\n    target_route: String,\n    property_name: &str,\n    attachment_adopter: &CoreStreamAttachmentAdopter,\n    value: T,\n) {"
+ },
+ {
+  "page": "core-rslink",
+  "idx": 85,
+  "ref": "core/crates/rslink/runtime/src/lib.rs:1476",
+  "text": "测试验证 watch 首次发送快照、变化后发送增量，且增量可还原为新值。",
+  "terms": [
+   "watch"
+  ],
+  "window": "        let snapshot = receiver.try_recv().unwrap();\n        let delta = receiver.try_recv().unwrap();\n        assert_eq!(snapshot.kind, CoreEventKind::Snapshot);\n        assert_eq!(delta.kind, CoreEventKind::Delta);\n        assert_eq!(snapshot.value.applyIncrementalDelta(&delta.value).unwrap(), to_"
+ },
+ {
+  "page": "core-runtime-services",
+  "idx": 191,
+  "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:306",
+  "text": "synthesizeSpeech 经 TtsSynthesisService 按配置合成语音，未指定配置时用当前 TTS 配置",
+  "terms": [
+   "TtsSynthesisService",
+   "synthesizeSpeech"
+  ],
+  "window": "    /// Resolves the selected voice and starts configured speech with utterance-only overrides.\n    #[allow(non_snake_case)]\n    fn speakSpeech(\n        &self,\n        request: TtsSpeakRequest,\n        owner: Option<String>,\n    ) -> futures_util::future::BoxFuture<'_, Result<TtsSpeakResultData, Str"
+ },
+ {
+  "page": "core-runtime-services",
+  "idx": 198,
+  "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:409",
+  "text": "getCurrentTtsConfigId 读取当前规范语音 id",
+  "terms": [
+   "getCurrentTtsConfigId"
+  ],
+  "window": "    /// Validates the exact speech identity before calling the existing canonical persistence setter.\n    #[allow(non_snake_case)]\n    fn setCurrentTtsConfigId(&self, id: String) -> Result<String, String> {\n        if id.trim().is_empty() || id.trim() != id {\n            return Err(\"TTS configuratio"
+ },
+ {
+  "page": "core-runtime-services",
+  "idx": 209,
+  "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+  "text": "builtinPluginAssets 返回运行时拥有的内置包资产",
+  "terms": [
+   "builtinPluginAssets"
+  ],
+  "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder"
+ },
+ {
+  "page": "core-runtime-services",
+  "idx": 210,
+  "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+  "text": "bundledExternalPluginAssets 返回运行时拥有的捆绑外部包资产",
+  "terms": [
+   "bundledExternalPluginAssets"
+  ],
+  "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder"
+ },
+ {
+  "page": "core-runtime-services",
+  "idx": 211,
+  "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+  "text": "bundledExternalSkillAssets 返回运行时拥有的捆绑外部技能资产",
+  "terms": [
+   "bundledExternalSkillAssets"
+  ],
+  "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder"
+ },
+ {
+  "page": "core-runtime-services",
+  "idx": 212,
+  "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+  "text": "isSkillVisibleToAi 判断指定技能对 AI 包激活是否可见",
+  "terms": [
+   "isSkillVisibleToAi"
+  ],
+  "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder"
+ },
+ {
+  "page": "sync-overview",
+  "idx": 117,
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:109",
+  "text": "退避延迟取基数乘以 2 的倍增次方与上限 60_000 毫秒中的较小值。",
+  "terms": [
+   "_000"
+  ],
+  "window": "}\n\n/// Computes the exponential retry delay for the given consecutive failure count.\nfn peerFullSyncBackoffMs(consecutiveFailures: u32) -> i64 {\n    let doubling = consecutiveFailures.saturating_sub(1).min(5);\n    std::cmp::min(\n        PEER_FULL_SYNC_BACKOFF_BASE_MS.saturating_mul(1_i64 << doubling"
+ }
+]

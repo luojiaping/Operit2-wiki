@@ -1,0 +1,319 @@
+{
+ "page": "core-rslink",
+ "batch": "batch-03",
+ "bad_items": [
+  "core-rslink.md:40 `INVALID_ARGS` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:256']",
+  "core-rslink.md:41 `(String, CoreValue)` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:265']",
+  "core-rslink.md:43 `CoreValue::Map` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:208']",
+  "core-rslink.md:43 `CoreValue::Null` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:208']",
+  "core-rslink.md:43 `INVALID_ARGS` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:208']",
+  "core-rslink.md:44 `INVALID_RESPONSE` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:273']",
+  "core-rslink.md:52 `nextCoreRouteRequestId` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:294']",
+  "core-rslink.md:52 `CORE_INTERNAL_TARGET` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:294']",
+  "core-rslink.md:55 `wrapper.call` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:340']",
+  "core-rslink.md:56 `PEER_LINK_CLOSED` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:372']",
+  "core-rslink.md:56 `PEER_RESPONSE_CLOSED` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:372']",
+  "core-rslink.md:56 `PEER_SEND_FAILED` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:372']",
+  "core-rslink.md:56 `PEER_WATCH_SOURCE_CLOSED` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:372']",
+  "core-rslink.md:57 `core-proxy-{millis}` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:1399']",
+  "core-rslink.md:67 `withCoreStreamCaptureSync` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:411']",
+  "core-rslink.md:92 `Serialize` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:317']",
+  "core-rslink.md:92 `Send` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:317']",
+  "core-rslink.md:102 `close` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:198']",
+  "core-rslink.md:102 `CoreReverseStreamSession::close` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:198']",
+  "core-rslink.md:114 `CORE_STREAM_TARGET` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:927']",
+  "core-rslink.md:114 `propertyName` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:927']",
+  "core-rslink.md:114 `openCoreStream` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:927']",
+  "core-rslink.md:115 `CoreStreamSource` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:972']",
+  "core-rslink.md:117 `INVALID_ARGS` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:1112']",
+  "core-rslink.md:118 `routed_state_flow_embedded_stream_opens_through_route_runtime` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:1688']",
+  "core-rslink.md:119 `stream_pool_keeps_one_source_for_duplicate_logical_stream_id` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:1735']",
+  "core-rslink.md:119 `streamId` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:1735']",
+  "core-rslink.md:125 `streamId` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:1264']",
+  "core-rslink.md:182 `CORE_INTERNAL_TARGET` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:294']",
+  "core-rslink.md:190 `CORE_STREAM_TARGET` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:927']",
+  "core-rslink.md:190 `openCoreStream` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:927']"
+ ],
+ "A": [
+  {
+   "page": "core-rslink",
+   "idx": 24,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:158",
+   "text": "CoreReverseStreamSession::new 以类型化反向流发送端与完成接收端创建会话。",
+   "terms": [
+    "CoreReverseStreamSession"
+   ],
+   "window": "    pub fn new<T>(\n        sender: ReverseStreamSender<T>,\n        completion: oneshot::Receiver<Result<(), CoreLinkError>>,\n    ) -> Self\n    where\n        T: DeserializeOwned + Send + 'static,\n    {",
+   "mapped": 155
+  },
+  {
+   "page": "core-rslink",
+   "idx": 26,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:182",
+   "text": "close 关闭发送端后等待运行时消费者的完成结果。",
+   "terms": [
+    "close"
+   ],
+   "window": "        Err(CoreLinkError::new(\n            \"REVERSE_STREAM_CLOSED\",\n            \"The reverse stream consumer completed before accepting this item\",\n        ))\n    }\n\n    /// Completes the reverse stream and waits for its runtime consumer.",
+   "mapped": 186
+  },
+  {
+   "page": "core-rslink",
+   "idx": 33,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:256",
+   "text": "to_named_core_arg_value 在转换失败的 INVALID_ARGS 错误中带上参数名。",
+   "terms": [
+    "INVALID_ARGS",
+    "to_named_core_arg_value"
+   ],
+   "window": "        serde_json::Value::Object(values) => CoreValue::Map(values.into_iter()\n            .map(|(key, value)| Ok((key, into_core_json_value(value)?)))\n            .collect::<Result<_, CoreLinkError>>()?),\n    })\n}\n\n/// Converts one named caller argument into a Link request value.",
+   "mapped": 260
+  },
+  {
+   "page": "core-rslink",
+   "idx": 39,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:294",
+   "text": "core_route_call_request 以 nextCoreRouteRequestId 生成请求 id、以 CORE_INTERNAL_TARGET 为目标构造 CoreCallRequest。",
+   "terms": [
+    "CORE_INTERNAL_TARGET",
+    "CoreCallRequest",
+    "core_route_call_request",
+    "nextCoreRouteRequestId"
+   ],
+   "window": "\n/// Builds route arguments; transport optimization is owned by Link.\npub fn core_route_args(fields: impl IntoIterator<Item = (String, CoreValue)>) -> CoreValue {\n    core_value_map(fields)\n}\n\n/// Builds the internal Link call request used by annotation-generated routes.",
+   "mapped": 298
+  },
+  {
+   "page": "core-rslink",
+   "idx": 46,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:382",
+   "text": "decode_core_call_unit_response 把成功响应映射为 ()，失败原样返回。",
+   "terms": [
+    "decode_core_call_unit_response"
+   ],
+   "window": "            | \"PEER_RESPONSE_CLOSED\"\n            | \"PEER_SEND_FAILED\"\n            | \"PEER_WATCH_SOURCE_CLOSED\"\n    )\n}\n\n/// Decodes one Core call response whose generated caller return type is unit.",
+   "mapped": 386
+  },
+  {
+   "page": "core-rslink",
+   "idx": 52,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:450",
+   "text": "Flow 订阅以 FlowCancellation 与 subscribeWithCancellation 进行，取消时关闭事件流。",
+   "terms": [
+    "Flow",
+    "FlowCancellation",
+    "subscribeWithCancellation"
+   ],
+   "window": "    let (sender, receiver) = core_event_stream_channel();\n    let request_id = request.requestId;\n    let target_route = request.target.clone();\n    let property_name = request.propertyName;\n    let previous_value = Arc::new(StdMutex::new(None::<CoreValue>));\n    let previous_for_subscriber = previo",
+   "mapped": 454
+  },
+  {
+   "page": "core-rslink",
+   "idx": 56,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:530",
+   "text": "从流重建 StateFlow 时，流提前结束返回 WATCH_STREAM_EMPTY 错误。",
+   "terms": [
+    "StateFlow",
+    "WATCH_STREAM_EMPTY"
+   ],
+   "window": "{\n    AppLogger::trace(\"CoreRouteStream\", \"state_flow.wait_snapshot\");\n    let first = match stream.recv().await {\n        Some(first) => first,\n        None => {\n            AppLogger::e(\"CoreRouteStream\", \"state_flow.closed_before_snapshot\");\n            return Err(CoreLinkError::new(",
+   "mapped": 534
+  },
+  {
+   "page": "core-rslink",
+   "idx": 57,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:570",
+   "text": "从流重建 StateFlow 时，首个事件已完成返回 WATCH_STREAM_COMPLETED 错误。",
+   "terms": [
+    "StateFlow",
+    "WATCH_STREAM_COMPLETED"
+   ],
+   "window": "            core_value_shape(&first.value),\n            core_value_trace_summary(&first.value)\n        ),\n    );\n    if first.kind == CoreEventKind::Completed {\n        AppLogger::e(\"CoreRouteStream\", \"state_flow.completed_before_snapshot\");\n        return Err(CoreLinkError::new(",
+   "mapped": 574
+  },
+  {
+   "page": "core-rslink",
+   "idx": 58,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:577",
+   "text": "从流重建 StateFlow 时，首个事件为增量返回 WATCH_STREAM_DELTA_FIRST 错误。",
+   "terms": [
+    "StateFlow",
+    "WATCH_STREAM_DELTA_FIRST"
+   ],
+   "window": "            \"WATCH_STREAM_COMPLETED\",\n            \"Core watch stream completed before its snapshot\",\n        ));\n    }\n    if first.kind == CoreEventKind::Delta {\n        AppLogger::e(\"CoreRouteStream\", \"state_flow.delta_before_snapshot\");\n        return Err(CoreLinkError::new(",
+   "mapped": 581
+  },
+  {
+   "page": "core-rslink",
+   "idx": 66,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:839",
+   "text": "core_route_state_flow_value_decoder 为路由 StateFlow 值创建带流源注册表的解码器。",
+   "terms": [
+    "StateFlow",
+    "core_route_state_flow_value_decoder"
+   ],
+   "window": "        ),\n    );\n    let stream = runtime.watchWithLocalSource(request, local_stream).await?;\n    core_state_flow_from_stream_with_decoder(stream, decoder).await\n}\n\n/// Creates a decoder that attaches routed stream sources to decoded CoreStream descriptors.",
+   "mapped": 843
+  },
+  {
+   "page": "core-rslink",
+   "idx": 67,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:884",
+   "text": "adopt_core_stream_attachments 把捕获的流源按 streamId 登记进路由流源注册表。",
+   "terms": [
+    "adopt_core_stream_attachments",
+    "streamId"
+   ],
+   "window": "        operit_link::withCoreStreamSourceResolverSync(resolver, || {\n            from_core_response_value::<T>(value)\n        })\n    })\n}\n\n/// Adopts captured stream sources into one routed stream source registry.",
+   "mapped": 888
+  },
+  {
+   "page": "core-rslink",
+   "idx": 68,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:927",
+   "text": "路由内嵌流描述符只解析 target 为 CORE_STREAM_TARGET 且 propertyName 为 openCoreStream 的描述符。",
+   "terms": [
+    "CORE_STREAM_TARGET",
+    "openCoreStream",
+    "propertyName",
+    "target"
+   ],
+   "window": "\n/// Resolves one routed embedded stream descriptor into a stable local source.\nfn routed_core_stream_source_for_descriptor(\n    sources: Arc<StdMutex<HashMap<String, Arc<CoreStreamSource>>>>,\n    runtime: Arc<dyn CoreRouteRuntime>,\n    source_method: &str,\n    source_args: CoreValue,",
+   "mapped": 931
+  },
+  {
+   "page": "core-rslink",
+   "idx": 76,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:1317",
+   "text": "字符串流的每个值转为 CoreEventKind::Changed 事件。",
+   "terms": [
+    "Changed",
+    "CoreEventKind"
+   ],
+   "window": "            Box::new(move || {\n                Box::pin(async move {\n                    let mut collector = |value| {\n                        let _ = sender.send(CoreEvent {\n                            requestId: Some(request.requestId.clone()),\n                            target: request.target.cl",
+   "mapped": 1321
+  },
+  {
+   "page": "core-rslink",
+   "idx": 77,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:1331",
+   "text": "字符串事件流结束时发送 CoreEventKind::Completed 事件。",
+   "terms": [
+    "Completed",
+    "CoreEventKind"
+   ],
+   "window": "                        _ = sender.closed() => return,\n                        _ = stream.collect(&mut collector) => {},\n                    }\n                    let _ = sender.send(CoreEvent {\n                        requestId: Some(request.requestId),\n                        target: request.targe",
+   "mapped": 1335
+  },
+  {
+   "page": "core-rslink",
+   "idx": 78,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:1357",
+   "text": "事件流条目经 to_core_value 编码。",
+   "terms": [
+    "to_core_value"
+   ],
+   "window": "        .scheduleHostRuntimeAsyncTask(\n            \"core-rslinkrs-json-events\",\n            Box::new(move || {\n                Box::pin(async move {\n                    let profile = std::env::var_os(\"OPERIT_PROFILE_COMPOSE_STAGES\").is_some();\n                    let mut collector = |item| {\n       ",
+   "mapped": 1361
+  },
+  {
+   "page": "core-rslink",
+   "idx": 79,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:1369",
+   "text": "编码后的条目以 CoreEventKind::Changed 发出。",
+   "terms": [
+    "Changed",
+    "CoreEventKind"
+   ],
+   "window": "                                request.requestId.0);\n                            let _ = std::io::Write::write_all(&mut std::io::stderr().lock(), line.as_bytes());\n                        }\n                        let _ = sender.send(CoreEvent {\n                            requestId: Some(request.r",
+   "mapped": 1373
+  },
+  {
+   "page": "core-rslink",
+   "idx": 80,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:1381",
+   "text": "事件流结束时发送 CoreEventKind::Completed 事件。",
+   "terms": [
+    "Completed",
+    "CoreEventKind"
+   ],
+   "window": "                        _ = &mut cancelled => return,\n                        _ = stream.collect(&mut collector) => {},\n                    }\n                    let _ = sender.send(CoreEvent {\n                        requestId: Some(request.requestId),\n                        target: request.target",
+   "mapped": 1385
+  },
+  {
+   "page": "core-rslink",
+   "idx": 81,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:1354",
+   "text": "设置 OPERIT_PROFILE_COMPOSE_STAGES 环境变量时，每个事件写一条 stderr 性能行。",
+   "terms": [
+    "OPERIT_PROFILE_COMPOSE_STAGES",
+    "stderr"
+   ],
+   "window": "    let (sender, receiver) = core_event_stream_channel();\n    let (cancel, mut cancelled) = oneshot::channel();\n    defaultHostRuntimeTaskSchedulerHost()\n        .scheduleHostRuntimeAsyncTask(\n            \"core-rslinkrs-json-events\",\n            Box::new(move || {\n                Box::pin(async move",
+   "mapped": 1358
+  },
+  {
+   "page": "core-rslink",
+   "idx": 82,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:1394",
+   "text": "core_reverse_stream_channel 创建一对类型化反向流通道。",
+   "terms": [
+    "core_reverse_stream_channel"
+   ],
+   "window": "        .expect(\"Core JSON event task must be scheduled\");\n    receiver.withOnClose(move || {\n        let _ = cancel.send(());\n    })\n}\n\n/// Creates one typed reverse stream channel for generated Rust-to-Link-to-Rust calls.",
+   "mapped": 1398
+  },
+  {
+   "page": "core-rslink",
+   "idx": 86,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:1688",
+   "text": "routed_state_flow_embedded_stream_opens_through_route_runtime 测试验证路由 StateFlow 值在重序列化时保留内嵌流源。",
+   "terms": [
+    "StateFlow",
+    "routed_state_flow_embedded_stream_opens_through_route_runtime"
+   ],
+   "window": "                    sender\n                        .send(CoreEvent {\n                            requestId: Some(request.requestId),\n                            target: request.target.clone(),\n                            propertyName: request.propertyName,\n                            kind: CoreEvent",
+   "mapped": 1707
+  },
+  {
+   "page": "core-rslink",
+   "idx": 87,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:1735",
+   "text": "stream_pool_keeps_one_source_for_duplicate_logical_stream_id 测试验证同一逻辑 streamId 的重复附件只保留第一个源。",
+   "terms": [
+    "streamId",
+    "stream_pool_keeps_one_source_for_duplicate_logical_stream_id"
+   ],
+   "window": "        let streamPool = Arc::new(CoreStreamPool::new());\n        streamPool.adoptAll(attachments);\n        let mut stream = streamPool\n            .openCoreStreamWatch(CoreWatchRequest::new(\n                CoreRequestId::new(\"embedded-open\").0,\n                streamDescriptor.target,\n            ",
+   "mapped": 1754
+  }
+ ],
+ "B": [],
+ "C": [
+  {
+   "page": "core-rslink",
+   "idx": 19,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:51",
+   "text": "openCoreStreamWatch 从请求参数中解出 streamId 字符串。",
+   "terms": [
+    "openCoreStreamWatch",
+    "streamId"
+   ],
+   "window": "        self: &Arc<Self>,\n        request: CoreWatchRequest,\n    ) -> Result<CoreEventStream, CoreLinkError> {\n        if request.propertyName != \"openCoreStream\" {\n            return Err(CoreLinkError::watchNotFound(&request.registryKey()));\n        }\n        let mut args = object_args(request.args",
+   "mapped": 51,
+   "in_change": false
+  },
+  {
+   "page": "core-rslink",
+   "idx": 85,
+   "ref": "core/crates/rslink/runtime/src/lib.rs:1457",
+   "text": "测试验证 watch 首次发送快照、变化后发送增量，且增量可还原为新值。",
+   "terms": [
+    "watch"
+   ],
+   "window": "            .unwrap();\n\n        let error = session.pushItem(CoreValue::String(\"input\".into())).await.unwrap_err();\n        assert_eq!(error.code, \"SERVICE_ERROR\");\n        assert_eq!(error.message, \"Input target unavailable\");\n    }\n",
+   "mapped": 1476,
+   "in_change": false
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "page": "host-apple",
+ "batch": null,
+ "bad_items": [],
+ "A": [
+  {
+   "page": "host-apple",
+   "idx": 219,
+   "ref": "hosts/macos/src/lib.rs:74",
+   "text": "注册 NativeHttpServerHost、NativeTcpHost 与 NativeSerialPortHost",
+   "terms": [
+    "NativeHttpServerHost",
+    "NativeSerialPortHost",
+    "NativeTcpHost"
+   ],
+   "window": "    .withUiAutomationHost(Arc::new(ui_automation::ScriptUiAutomationHost::new(\n        \"/usr/bin/osascript\", &[\"-l\", \"JavaScript\", \"-e\", include_str!(\"ui_automation.js\")],\n    ).with_surface_capture({\n        let directory = preview_directory.clone();\n        Arc::new(move || window_preview::command",
+   "mapped": 80
+  },
+  {
+   "page": "host-apple",
+   "idx": 221,
+   "ref": "hosts/macos/src/lib.rs:76",
+   "text": "通过 withArchiveStagingHost 注册归档暂存 Host",
+   "terms": [
+    "Host",
+    "withArchiveStagingHost"
+   ],
+   "window": "    ).with_surface_capture({\n        let directory = preview_directory.clone();\n        Arc::new(move || window_preview::command(&directory))\n    }).with_surface_video({\n        let directory = preview_directory.clone();\n        Arc::new(move || window_preview::command(&directory))\n    }).with_windo",
+   "mapped": 82
+  },
+  {
+   "page": "host-apple",
+   "idx": 223,
+   "ref": "hosts/macos/src/lib.rs:80",
+   "text": "注册 MacosHostRuntimeEventHost、MacosHostRuntimeEventSchedulerHost 与 MacosHostJavaScriptRuntimeHost",
+   "terms": [
+    "MacosHostJavaScriptRuntimeHost",
+    "MacosHostRuntimeEventHost",
+    "MacosHostRuntimeEventSchedulerHost"
+   ],
+   "window": "        let directory = preview_directory.clone();\n        Arc::new(move || window_preview::command(&directory))\n    }).with_window_previews(Arc::new(move || window_preview::command(&preview_directory)))))\n    .withHostSecretStore(hostSecretStore)\n    .withWebSocketHost(Arc::new(MacosHttpHost::new()",
+   "mapped": 86
+  }
+ ],
+ "B": [
+  {
+   "page": "host-apple",
+   "idx": 217,
+   "ref": "hosts/macos/src/lib.rs:71",
+   "text": "通过 withHostSecretStore 注册密钥库",
+   "terms": [
+    "withHostSecretStore"
+   ],
+   "window": "        runtimeSqliteHost,\n    )\n    .withLocalInferenceHost(Arc::new(operit_host_local_inference::NativeLocalInferenceHost::new()))\n    .withUiAutomationHost(Arc::new(ui_automation::ScriptUiAutomationHost::new(\n        \"/usr/bin/osascript\", &[\"-l\", \"JavaScript\", \"-e\", include_str!(\"ui_automation.js",
+   "mapped": 71,
+   "in_change": false
+  }
+ ],
+ "C": []
+}

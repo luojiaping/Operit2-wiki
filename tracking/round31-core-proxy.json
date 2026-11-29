@@ -1,0 +1,57 @@
+{
+ "page": "core-proxy",
+ "batch": "batch-03",
+ "bad_items": [
+  "core-proxy.md:119 `BTreeMap` not within ±5 of any ref ['core/crates/proxy/dart-codegen/src/lib.rs:1530']",
+  "core-proxy.md:120 `int` not within ±5 of any ref ['core/crates/proxy/dart-codegen/src/lib.rs:1546']",
+  "core-proxy.md:120 `f32` not within ±5 of any ref ['core/crates/proxy/dart-codegen/src/lib.rs:1546']",
+  "core-proxy.md:120 `f64` not within ±5 of any ref ['core/crates/proxy/dart-codegen/src/lib.rs:1546']",
+  "core-proxy.md:120 `double` not within ±5 of any ref ['core/crates/proxy/dart-codegen/src/lib.rs:1546']"
+ ],
+ "A": [
+  {
+   "page": "core-proxy",
+   "idx": 137,
+   "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1552",
+   "text": "String 与 &str 映射为 String，serde_json::Value 映射为 Object?。",
+   "terms": [
+    "Object",
+    "Value",
+    "serde_json"
+   ],
+   "window": "        \"()\" => \"void\".to_string(),\n        \"bool\" => \"bool\".to_string(),\n        \"i8\" | \"i16\" | \"i32\" | \"i64\" | \"isize\" | \"u8\" | \"u16\" | \"u32\" | \"u64\" | \"usize\" => {\n            \"int\".to_string()\n        }\n        \"f32\" | \"f64\" => \"double\".to_string(),\n        \"String\" | \"&str\" => \"String\".to_strin",
+   "mapped": 1555
+  },
+  {
+   "page": "core-proxy",
+   "idx": 140,
+   "ref": "core/crates/proxy/dart-codegen/src/lib.rs:2084",
+   "text": "生成的 Dart 文件以 // GENERATED CODE - DO NOT MODIFY BY HAND 开头。",
+   "terms": [
+    "CODE",
+    "Dart",
+    "GENERATED",
+    "HAND",
+    "MODIFY"
+   ],
+   "window": "            | \"while\"\n            | \"with\"\n            | \"yield\"\n    )\n}\n\nfn generated_header() -> String {",
+   "mapped": 2087
+  }
+ ],
+ "B": [],
+ "C": [
+  {
+   "page": "core-proxy",
+   "idx": 113,
+   "ref": "core/crates/proxy/dart-codegen/src/lib.rs:299",
+   "text": "每个 schema 命名空间生成一个 Dart 类。",
+   "terms": [
+    "Dart",
+    "schema"
+   ],
+   "window": "    }\n\n    let mut output = String::new();\n    output.push_str(&format!(\"class {class_name} {{\\n\"));\n    output.push_str(&format!(\"  const {class_name}._(this.bridge);\\n\\n\"));\n    output.push_str(\"  final OperitRuntimeBridge bridge;\\n\\n\");\n    for child in children {",
+   "mapped": 299,
+   "in_change": false
+  }
+ ]
+}

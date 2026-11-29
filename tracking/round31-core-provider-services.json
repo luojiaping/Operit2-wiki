@@ -1,0 +1,151 @@
+{
+ "page": "core-provider-services",
+ "batch": null,
+ "bad_items": [],
+ "A": [
+  {
+   "page": "core-provider-services",
+   "idx": 121,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1629",
+   "text": "sendMessage 先检查取消令牌，再解析聊天配置，最后走 sendMessageWithConfiguration。",
+   "terms": [
+    "sendMessage",
+    "sendMessageWithConfiguration"
+   ],
+   "window": "            .cancellationToken\n            .as_ref()\n            .is_some_and(MessageCancellationToken::isCancelled)\n        {\n            return Err(AiServiceError::RequestCancelled);\n        }\n        let configuration = self.resolveChatConfigurationForOptions(&options).await?;",
+   "mapped": 1630
+  }
+ ],
+ "B": [],
+ "C": [
+  {
+   "page": "core-provider-services",
+   "idx": 86,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:299",
+   "text": "ChatGuidanceInbox 的 enqueue 拒绝空消息与已关闭的回合。",
+   "terms": [
+    "ChatGuidanceInbox",
+    "enqueue"
+   ],
+   "window": "        let mut state = self.state.lock().expect(\"chat guidance inbox mutex poisoned\");\n        if !state.accepting {\n            return Err(\"The current chat turn is no longer accepting guidance\".to_string());\n        }\n        state.pending.push_back(message);\n        Ok(())\n    }",
+   "mapped": 299,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 87,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:328",
+   "text": "drainOrClose 在无待处理指导时关闭收件箱，之后 enqueue 全部拒绝；有待处理指导时返回全部条目且保持开放。",
+   "terms": [
+    "drainOrClose",
+    "enqueue"
+   ],
+   "window": "        state.pending.drain(..).collect()\n    }\n\n    /// Drains entries that arrived while a guidance batch was being committed.\n    pub fn drainPending(&self) -> Vec<String> {\n        self.state\n            .lock()",
+   "mapped": 328,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 108,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1149",
+   "text": "prepareConversationHistory 完成后把附件路径改写为相对路径。",
+   "terms": [
+    "prepareConversationHistory"
+   ],
+   "window": "        &mut self,\n        options: SendMessageOptions,\n        configuration: ChatConfigurationResult,\n    ) -> Result<operit_model::ChatMessage::ChatMessage, AiServiceError> {\n        let mut service = self.clone();\n        let (sender, receiver) = tokio::sync::oneshot::channel();\n        defaultH",
+   "mapped": 1149,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 111,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1227",
+   "text": "generateSummaryForConfiguration 在已选定的原生参与者下运行摘要，并走工具运行时上下文。",
+   "terms": [
+    "generateSummaryForConfiguration"
+   ],
+   "window": "            configuration, Some(chatId), options.workspacePath, options.workspaceFolders,\n        )?;\n        let mut manager = self.multi_service_manager.clone();\n        ToolExecutionManager::scopeToolRuntimeContext(context,\n            self.conversation_service.generateSummaryWithProgress(prepare",
+   "mapped": 1227,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 114,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1395",
+   "text": "Full 暴露模式下工具列表取系统工具分类中已在 tool_handler 注册的工具，再追加 package_proxy 代理工具。",
+   "terms": [
+    "Full",
+    "package_proxy",
+    "tool_handler"
+   ],
+   "window": "        chatId: Option<String>,\n        promptFunctionType: PromptFunctionType,\n        workspacePath: Option<String>,\n        workspaceFolders: Vec<String>,\n        runtime: &SendMessageRuntime,\n    ) -> Result<Vec<ToolPrompt>, AiServiceError> {\n        if runtime.textOnly { return Ok(Vec::new()); ",
+   "mapped": 1396,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 115,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1484",
+   "text": "estimateRequestWindowFromMemory 先用 prepareConversationHistory 准备历史，再用 getAvailableToolsForFunction 取工具。",
+   "terms": [
+    "estimateRequestWindowFromMemory",
+    "getAvailableToolsForFunction",
+    "prepareConversationHistory"
+   ],
+   "window": "            FunctionType::CHAT, chatId.clone(), promptFunctionType.clone(),\n            workspacePath.clone(), workspaceFolders, &runtime,\n        ).await?;\n        let modelParameters = self.getModelParametersForFunction(\n            FunctionType::CHAT,\n            chatProviderIdOverride.clone(),\n ",
+   "mapped": 1485,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 149,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3081",
+   "text": "纯思考回复且 disableWarning 为真时，completeResponseRound 直接定稿。",
+   "terms": [
+    "completeResponseRound",
+    "disableWarning"
+   ],
+   "window": "            context\n                .roundManager\n                .appendContent(&format!(\"\\n{pureThinkingWarning}\"));\n            collector.emit_chunk(pureThinkingWarning.clone());\n            return ResponseRoundAction::Continue(ToolResultContinuation {\n                results: Vec::new(),\n       ",
+   "mapped": 3082,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 150,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3085",
+   "text": "纯思考回复且 disableWarning 为假时，completeResponseRound 发出纯思考警告并继续一轮。",
+   "terms": [
+    "completeResponseRound",
+    "disableWarning"
+   ],
+   "window": "            return ResponseRoundAction::Continue(ToolResultContinuation {\n                results: Vec::new(),\n                message: pureThinkingWarning,\n            });\n        }\n\n        let finalContent = self.enhanceToolDetection(&content);",
+   "mapped": 3086,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 152,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3164",
+   "text": "无工具调用时，completeResponseRound 定稿助手回复并结束。",
+   "terms": [
+    "completeResponseRound"
+   ],
+   "window": "                context.roundManager.getDisplayContent().len(),\n                context.conversationHistory.len()\n            ),\n            operit_util::AppLogger::VERBOSE_LEVEL_2,\n        );\n        self.finalizeAssistantResponse(&context.roundManager.getDisplayContent());\n        ResponseRoundAct",
+   "mapped": 3165,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 160,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3464",
+   "text": "setCurrentTurnTokenCounts 把负数 token 计数钳制为 0。",
+   "terms": [
+    "setCurrentTurnTokenCounts",
+    "token"
+   ],
+   "window": "    /// A failed or cancelled turn never falls back to a previous turn's value.\n    #[allow(non_snake_case)]\n    pub fn getLastTurnContextWindow(&self) -> Option<i64> {\n        self.shared_state().last_turn_context_window\n    }\n\n    /// Returns settled request totals for the current turn regardless ",
+   "mapped": 3465,
+   "in_change": false
+  }
+ ]
+}

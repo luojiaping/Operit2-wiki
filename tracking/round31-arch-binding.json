@@ -1,0 +1,38 @@
+{
+ "page": "arch-binding",
+ "batch": null,
+ "bad_items": [],
+ "A": [
+  {
+   "page": "arch-binding",
+   "idx": 70,
+   "ref": "docs/link-access-architecture.md:247",
+   "text": "link-access-architecture.md 把“不可达 Binding 改成本机”列为当前实现的待清理项：本次请求的有效执行节点被静默替换，不符合禁止回退的约束",
+   "terms": [
+    "Binding",
+    "access",
+    "architecture.md",
+    "link"
+   ],
+   "window": "- Transport 只通过 Host API 执行 I/O，不持有配对、Space 策略或业务 dispatch。\n- Peer runtime 只提交 Router 选定的下一跳，业务对象选择和业务授权属于 Router。\n- 应用侧使用类型化 Proxy，不自行拼接远程路由或建立第二套节点通信协议。\n- 目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。\n- 禁止未经明确要求增加失败后替换执行路径或重放请求的回退逻辑。\n- 平台相关能力和地址处理应由 Host 兼容层提供，不在上层复制平台实现。\n",
+   "mapped": 257
+  }
+ ],
+ "B": [],
+ "C": [
+  {
+   "page": "arch-binding",
+   "idx": 71,
+   "ref": "docs/link-access-architecture.md:237",
+   "text": "link-access-architecture.md 要求目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行",
+   "terms": [
+    "access",
+    "architecture.md",
+    "link"
+   ],
+   "window": "Tools.device(nodeId).Edge.execute(...) / Io.execute(...)\n  -> 同一个 DeviceToolRuntime 和路由入口\n  -> 目标 Edge Service / Host capability\n```\n\nJS bridge 与硬件工具共用 `DeviceToolRuntime`。设备工具和硬件 target 不为每种\ntransport 建立独立连接或业务协议。",
+   "mapped": 247,
+   "in_change": false
+  }
+ ]
+}

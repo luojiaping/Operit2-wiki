@@ -1,0 +1,150 @@
+{
+ "page": "arch-routing",
+ "batch": "batch-01",
+ "bad_items": [
+  "arch-routing.md:84 `requestId` not within ±5 of any ref ['docs/link-access-architecture.md:137']",
+  "arch-routing.md:84 `pushId` not within ±5 of any ref ['docs/link-access-architecture.md:137']",
+  "arch-routing.md:86 `target` not within ±5 of any ref ['docs/link-access-architecture.md:144']",
+  "arch-routing.md:198 `FramedPeerConnection` not within ±5 of any ref ['docs/link-access-architecture.md:153']",
+  "arch-routing.md:200 `PeerConnection` not within ±5 of any ref ['docs/link-access-architecture.md:176']",
+  "arch-routing.md:200 `send` not within ±5 of any ref ['docs/link-access-architecture.md:176']",
+  "arch-routing.md:200 `receive` not within ±5 of any ref ['docs/link-access-architecture.md:176']",
+  "arch-routing.md:200 `close` not within ±5 of any ref ['docs/link-access-architecture.md:176']",
+  "arch-routing.md:200 `PeerLink` not within ±5 of any ref ['docs/link-access-architecture.md:176']",
+  "arch-routing.md:200 `connect` not within ±5 of any ref ['docs/link-access-architecture.md:176']",
+  "arch-routing.md:200 `listen` not within ±5 of any ref ['docs/link-access-architecture.md:176']",
+  "arch-routing.md:205 `Binding` not within ±5 of any ref ['docs/link-access-architecture.md:209']",
+  "arch-routing.md:205 `$node.sync` not within ±5 of any ref ['docs/link-access-architecture.md:209']",
+  "arch-routing.md:205 `peer/sync_dispatch.rs` not within ±5 of any ref ['docs/link-access-architecture.md:209']",
+  "arch-routing.md:206 `space_policy::spaceChannelScope` not within ±5 of any ref ['docs/link-access-architecture.md:215']",
+  "arch-routing.md:207 `space_policy::RoutingPolicy` not within ±5 of any ref ['docs/link-access-architecture.md:215']",
+  "arch-routing.md:219 `CoreNodeRouter.rs::effectiveBinding` not within ±5 of any ref ['docs/link-access-architecture.md:247']",
+  "arch-routing.md:220 `route_forwarding.rs::forwardOperation` not within ±5 of any ref ['docs/link-access-architecture.md:248']",
+  "arch-routing.md:221 `peer-link/src/transport/serial.rs::endpointKey` not within ±5 of any ref ['docs/link-access-architecture.md:249']",
+  "arch-routing.md:239 `PeerLink` not within ±5 of any ref ['docs/link-access-architecture.md:176']",
+  "arch-routing.md:239 `PeerConnection` not within ±5 of any ref ['docs/link-access-architecture.md:176']",
+  "arch-routing.md:245 `space_policy::spaceChannelScope` not within ±5 of any ref ['docs/link-access-architecture.md:215']",
+  "arch-routing.md:246 `space_policy::RoutingPolicy` not within ±5 of any ref ['docs/link-access-architecture.md:215']"
+ ],
+ "A": [
+  {
+   "page": "arch-routing",
+   "idx": 80,
+   "ref": "docs/link-access-architecture.md:126",
+   "text": "RoutedCoreRequest<T> 的字段是 spaceId、originNodeId、targetNodeId、ttl、routeKind（Target | SpaceRoute | SpaceBinding）、payload（Co",
+   "terms": [
+    "CoreCallRequest",
+    "CorePushRequest",
+    "CoreWatchRequest",
+    "RoutedCoreRequest",
+    "SpaceBinding",
+    "SpaceRoute",
+    "Target",
+    "originNodeId",
+    "payload",
+    "routeKind",
+    "spaceId",
+    "targetNodeId"
+   ],
+   "window": "因此主动中间人即使分别与两端完成 X25519 交换，也必须通过完整在线交换逐次猜测配对码，\n无法离线验证。确认次数同时受单个 pending 的 5 次上限和跨会话令牌桶（按来源与全局\n两层）限制；`start` 也受创建速率限制，避免通过轮换会话放大猜测窗口。\n\nHTTP 承载统一的 Link 消息。配对、认证和会话管理使用相同的 Call 消息入口，\n由 Peer runtime 校验身份和权限。\n",
+   "mapped": 136
+  },
+  {
+   "page": "arch-routing",
+   "idx": 83,
+   "ref": "docs/link-access-architecture.md:144",
+   "text": "target 是稳定字符串地址；本地 Proxy/SDK 使用 core/<schema_key>，Space route 使用 space/<target_type>/<method>；声明顺序不分配协议地址，改名是破坏性变更。",
+   "terms": [
+    "Proxy",
+    "Space",
+    "core",
+    "method",
+    "route",
+    "schema_key",
+    "space",
+    "target",
+    "target_type"
+   ],
+   "window": "```\n\n`peer/dispatch.rs` 在 Call、Watch、Push Open 的标准请求 args 中编码完整的\n`RoutedCoreRequest`。`RoutedClient` 解码并校验请求关联，再交给 `PeerRouter`。\n原始业务参数仍保留在内层 payload 的 args 中。\n\n路由元数据只在创建操作时提交。Watch Close 使用 requestId；Push Item/Close 使用",
+   "mapped": 154
+  },
+  {
+   "page": "arch-routing",
+   "idx": 84,
+   "ref": "docs/link-access-architecture.md:153",
+   "text": "五种 transport 是 HTTP、WebSocket、TCP、Serial、Bluetooth，共用 FramedPeerConnection；差别只在字节承载，不改变 Call、Watch、Push 的业务消息。",
+   "terms": [
+    "Bluetooth",
+    "Call",
+    "FramedPeerConnection",
+    "HTTP",
+    "Push",
+    "Serial",
+    "Watch",
+    "WebSocket",
+    "transport"
+   ],
+   "window": "`Target` 使用目标节点的本地对象地址；`SpaceRoute` 使用注解生成的 Space 地址；\n`SpaceBinding` 由接入 Router 解析 Binding 后继续执行。逐跳保留 `originNodeId`、\n最终 `targetNodeId` 和 `routeKind`，并处理 TTL、成员资格、撤销和中继权限。\n\n`target` 是稳定字符串地址。本地 Proxy/SDK 使用 `core/<schema_key>`，Space route\n使用 `space/<target_type>/<method>`；声明顺序不分配协议地址，改名是破坏性变更。\n",
+   "mapped": 163
+  },
+  {
+   "page": "arch-routing",
+   "idx": 86,
+   "ref": "docs/link-access-architecture.md:176",
+   "text": "PeerConnection 对外提供 send、receive、close；PeerLink 提供 connect、listen。",
+   "terms": [
+    "PeerConnection",
+    "PeerLink",
+    "close",
+    "connect",
+    "listen",
+    "receive",
+    "send"
+   ],
+   "window": "HTTP 在同一连接标识下用持续 GET 响应体接收字节、用 POST 发送字节；连接标识只\n关联 HTTP 请求，不证明节点身份。WebSocket 同样收发统一 framing 的二进制数据。\n监听能力由安装的 Host API 能力决定。\n\nHTTP、WebSocket、TCP 使用同一个网络监听端口。`peer-link/transport/network.rs`\n按 Host 实例和实际绑定地址管理共享监听；每种 transport 只注册自己的处理器。\n原生 Host 的 `TcpHost` 负责绑定和接收，Core 有界读取连接前缀并完整回放，",
+   "mapped": 186
+  },
+  {
+   "page": "arch-routing",
+   "idx": 88,
+   "ref": "docs/link-access-architecture.md:215",
+   "text": "Space 回连准入由 space_policy::spaceChannelScope 集中判断；space_policy::RoutingPolicy 从控制日志读取断开节点和中继权限。",
+   "terms": [
+    "RoutingPolicy",
+    "Space",
+    "spaceChannelScope",
+    "space_policy"
+   ],
+   "window": "Watch 使用 `CoreRequestId`，Push 使用 pushId 和递增 sequence。`CoreLinkSession`\n维护资源、顺序和关闭；Peer runtime 负责连接中的关联、取消及断线清理。\n嵌入式 Watch 的重新绑定属于 Router 的流逻辑，不能把物理连接结束等同于所有\nRouter 对外逻辑流的业务完成。\n\n## 7. 同步和设备工具\n",
+   "mapped": 225
+  },
+  {
+   "page": "arch-routing",
+   "idx": 91,
+   "ref": "docs/link-access-architecture.md:247",
+   "text": "待清理项：不可达 Binding 改成本机，位置 CoreNodeRouter.rs::effectiveBinding，本次请求的有效执行节点被静默替换，不符合禁止回退的约束。",
+   "terms": [
+    "Binding",
+    "CoreNodeRouter.rs",
+    "effectiveBinding"
+   ],
+   "window": "- Transport 只通过 Host API 执行 I/O，不持有配对、Space 策略或业务 dispatch。\n- Peer runtime 只提交 Router 选定的下一跳，业务对象选择和业务授权属于 Router。\n- 应用侧使用类型化 Proxy，不自行拼接远程路由或建立第二套节点通信协议。\n- 目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。\n- 禁止未经明确要求增加失败后替换执行路径或重放请求的回退逻辑。\n- 平台相关能力和地址处理应由 Host 兼容层提供，不在上层复制平台实现。\n",
+   "mapped": 257
+  },
+  {
+   "page": "arch-routing",
+   "idx": 92,
+   "ref": "docs/link-access-architecture.md:248",
+   "text": "待清理项：部分路由失败后更换下一跳重发，位置 route_forwarding.rs::forwardOperation，普通 target 可重提交，设备工具和硬件 target 被排除，仍需按禁止回退要求整改。",
+   "terms": [
+    "forwardOperation",
+    "route_forwarding.rs",
+    "target"
+   ],
+   "window": "- Peer runtime 只提交 Router 选定的下一跳，业务对象选择和业务授权属于 Router。\n- 应用侧使用类型化 Proxy，不自行拼接远程路由或建立第二套节点通信协议。\n- 目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。\n- 禁止未经明确要求增加失败后替换执行路径或重放请求的回退逻辑。\n- 平台相关能力和地址处理应由 Host 兼容层提供，不在上层复制平台实现。\n\n## 9. 当前实现的待清理项",
+   "mapped": 258
+  }
+ ],
+ "B": [],
+ "C": []
+}

@@ -1,0 +1,34 @@
+{
+  "core-proxy": {
+    "batch": "batch-03",
+    "facts": 140,
+    "bad": 5,
+    "items": [
+      "core-proxy.md:119 `BTreeMap` not within ±5 of any ref ['core/crates/proxy/dart-codegen/src/lib.rs:1530']",
+      "core-proxy.md:120 `int` not within ±5 of any ref ['core/crates/proxy/dart-codegen/src/lib.rs:1546']",
+      "core-proxy.md:120 `f32` not within ±5 of any ref ['core/crates/proxy/dart-codegen/src/lib.rs:1546']",
+      "core-proxy.md:120 `f64` not within ±5 of any ref ['core/crates/proxy/dart-codegen/src/lib.rs:1546']",
+      "core-proxy.md:120 `double` not within ±5 of any ref ['core/crates/proxy/dart-codegen/src/lib.rs:1546']"
+    ]
+  },
+  "core-rslink": {
+    "batch": "batch-03",
+    "facts": 87,
+    "bad": 1,
+    "items": [
+      "core-rslink.md:102 `CoreReverseStreamSession::close` not within ±5 of any ref ['core/crates/rslink/runtime/src/lib.rs:201']"
+    ]
+  },
+  "core-runtime-services": {
+    "batch": "batch-03",
+    "facts": 261,
+    "bad": 5,
+    "items": [
+      "core-runtime-services.md:137 `TerminalHost` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:233']",
+      "core-runtime-services.md:147 `CoreBuffer` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:204']",
+      "core-runtime-services.md:148 `start_terminal_pty_output_reader` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:200']",
+      "core-runtime-services.md:149 `terminalDirectory` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:754', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:761', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:569']",
+      "core-runtime-services.md:220 `TerminalHost` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:233', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:508']"
+    ]
+  }
+}
