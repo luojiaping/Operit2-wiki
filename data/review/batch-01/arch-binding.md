@@ -106,9 +106,9 @@ CoreNode 切换必须发生在工具调用已经完成、工具结果已经持�
 
 当前实现与该规定不一致：目标不可达时 `effectiveBinding` 只把所读记录副本的 `nodeId` 改为本机，不提交 CAS、不持久化新归属、不递增 generation。`core/crates/node/runtime/src/CoreNodeRouter.rs:453`
 
-该行为被列为当前实现的待清理项：本次请求的有效执行节点被静默替换，不符合禁止回退的约束。`docs/link-access-architecture.md:247`
+该行为被列为当前实现的待清理项：本次请求的有效执行节点被静默替换，不符合禁止回退的约束。`docs/link-access-architecture.md:257`
 
-link-access-architecture.md 要求目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。`docs/link-access-architecture.md:237`
+link-access-architecture.md 要求目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。`docs/link-access-architecture.md:247`
 
 ### 单一执行者
 
@@ -216,4 +216,4 @@ upsert 操作的 `payload` 中 `binding.key` 必须与 `entityId` 一致。`core
 - `core/crates/node/runtime/src/CoreNodeRouter.rs`（5991 行；`effectiveBinding` :453-459、`bindingRouteStatus` :462-479 已读）
 - `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4464 行；`resumeFromRouteContext` :870-928、`beforeChangeRoute` :933-947、`afterChangeRoute` :952-962 已读）
 - `core/crates/tool/services/src/runtime_support.rs`（878 行；`CoreRouteResumeContext` :21-35 已读）
-- `docs/link-access-architecture.md`（252 行；架构约束与待清理项 :232-252 已读）
+- `docs/link-access-architecture.md`（262 行；架构约束与待清理项 :242-262 已读）

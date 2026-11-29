@@ -283,8 +283,8 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 4. `withFileSystemWebVisitSystemOperationAndManagedRuntimeHosts` 一次注册文件系统、网页访问、HTTP、系统操作、托管运行时、运行时存储与 SQLite 存储（`hosts/macos/src/lib.rs:61`）。
 5. 链式注册 `NativeLocalInferenceHost` 作本地推理 Host（`hosts/macos/src/lib.rs:67`）。
 6. 链式注册 `ScriptUiAutomationHost` 作 UI 自动化 Host（`hosts/macos/src/lib.rs:68`）。
-7. 链式注册密钥库、WebSocket、HTTP 服务器、TCP 与串口 Host（`hosts/macos/src/lib.rs:72`）。
-8. 链式注册归档暂存、存储写入、运行时事件、事件调度器、JS 运行时、服务发现、任务调度器与插件 SDK IPC Host（`hosts/macos/src/lib.rs:80`）。
+7. 链式注册密钥库、WebSocket、HTTP 服务器、TCP 与串口 Host（`hosts/macos/src/lib.rs:80`）。
+8. 链式注册归档暂存、存储写入、运行时事件、事件调度器、JS 运行时、服务发现、任务调度器与插件 SDK IPC Host（`hosts/macos/src/lib.rs:88`）。
 
 ### 文件打开
 

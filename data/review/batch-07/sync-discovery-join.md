@@ -31,7 +31,7 @@ date: 2026-11-11
 - `CoreLinkResponse` — Link 响应，含 Call、Watch、Push 三个变体。`docs/link-access-architecture.md:62`
 - `CoreLinkClient` — Link 客户端，入口为 `call`、`watchSnapshot`、`watch`、`openPush`。`docs/link-access-architecture.md:69`
 - `CoreLinkSharedClient` — 共享 Link 客户端，入口与 `CoreLinkClient` 相同。`docs/link-access-architecture.md:69`
-- `RoutedCoreRequest<T>` — 带 Space 路由元数据的请求，字段含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。`docs/link-access-architecture.md:126`
+- `RoutedCoreRequest<T>` — 带 Space 路由元数据的请求，字段含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。`docs/link-access-architecture.md:136`
 - `refresh` — 加入请求的轮询入口：提交、查状态、采纳已批准的成员关系。`core/crates/node/runtime/src/peer/space_join.rs:1307`
 - `request` — 加入请求入口，先执行 `prepareRequest`，再执行 `refresh`。`core/crates/node/runtime/src/peer/space_join.rs:556`
 - `prepareSubmission` — 新建加入请求并保存到 OUTBOUND。`core/crates/node/runtime/src/peer/space_join.rs:615`
@@ -101,26 +101,26 @@ date: 2026-11-11
 - 控制目标 `$peer.keepalive` / `ping` 用于会话保活。`docs/link-access-architecture.md:91`
 - 会话先编码内层 `PeerMessage` 并加密，再用 `$peer.session/data` Call 的二进制 args 发送；接收侧检查序号与认证标签，解密后恢复原始 Call、Watch、Push 消息。`docs/link-access-architecture.md:93`
 - 匿名连接不能进入普通业务 dispatch，认证后每个业务入口仍重校授权。`docs/link-access-architecture.md:98`
-- `PeerStateStore` 的 `PAIRING_SERVICE_VERSION` 为 1，是持久化凭据格式，已有配对继续有效。`docs/link-access-architecture.md:103`
-- `Hello` 的 `pairingProtocol` 与 `HelloReply` 的 `pairingProtocol` 协商新配对流程，当前为 2；新建配对要求双方都支持 2。`docs/link-access-architecture.md:105`
-- 旧版本配对收到 `PAIRING_PROTOCOL_UPGRADE_REQUIRED`，需要先升级，而不是静默退回旧确认方式。`docs/link-access-architecture.md:106`
-- finish 阶段把六位配对码作为 SPAKE2（Ed25519 group）口令，不再发送可用 root 离线校验的 HMAC。`docs/link-access-architecture.md:110`
-- 确认次数同时受单个 pending 的 5 次上限与跨会话令牌桶限制，`start` 也受创建速率限制。`docs/link-access-architecture.md:114`
-- `routeKind` 取值为 Target、SpaceRoute、SpaceBinding 三种。`docs/link-access-architecture.md:129`
-- `peer/dispatch.rs` 在 Call、Watch、Push Open 的标准请求 args 中编码完整的 `RoutedCoreRequest`。`docs/link-access-architecture.md:133`
-- HTTP、WebSocket、TCP、Serial、Bluetooth 五种 transport 共用 `FramedPeerConnection` 消息层。`docs/link-access-architecture.md:155`
-- MessagePack 是产品 Link 的统一编码。`docs/link-access-architecture.md:161`
-- HTTP、WebSocket、TCP 使用同一个网络监听端口，每种 transport 只注册自己的处理器。`docs/link-access-architecture.md:167`
-- 端口为 0 时只分配一次，后续 transport 使用实际端口；移除一种 transport 保留其它处理器，最后一种关闭后才释放端口。`docs/link-access-architecture.md:172`
-- 裸 `ip:port` 用一次一次性 TCP 探测连接分类，发送 WebSocket 升级请求后按首个响应判定载体。`docs/link-access-architecture.md:185`
-- 探测判定规则为：`HTTP/… 101` 是 WebSocket，任何其他 `HTTP/…` 状态是 HTTP，无字节即断开是 TCP。`docs/link-access-architecture.md:186`
-- 判定后地址按载体规范化，pending 配对记录保存规范化后的端点，后续重拨与观测地址刷新使用同一路径。`docs/link-access-architecture.md:189`
-- Transport 只通过 Host API 执行 I/O，不持有配对、Space 策略或业务 dispatch。`docs/link-access-architecture.md:234`
-- 目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。`docs/link-access-architecture.md:237`
-- 待清理项：不可达 Binding 改成本机，位置在 `CoreNodeRouter.rs` 的 `effectiveBinding`，本次请求的有效执行节点被静默替换。`docs/link-access-architecture.md:247`
-- 待清理项：部分路由失败后更换下一跳重发，位置在 `route_forwarding.rs` 的 `forwardOperation`，普通 target 可重提交，设备工具与硬件 target 被排除。`docs/link-access-architecture.md:248`
-- 待清理项：串口地址规范化包含平台判断，位置在 `peer-link/src/transport/serial.rs` 的 `endpointKey`，Windows 端口规范化仍位于 transport，Host 边界未完全收敛。`docs/link-access-architecture.md:249`
-- Transport 消息协议与共享 Link 客户端已覆盖 Call、Watch、Push，Router 执行路径与 Host 边界仍需要代码层整改。`docs/link-access-architecture.md:251`
+- `PeerStateStore` 的 `PAIRING_SERVICE_VERSION` 为 1，是持久化凭据格式，已有配对继续有效。`docs/link-access-architecture.md:113`
+- `Hello` 的 `pairingProtocol` 与 `HelloReply` 的 `pairingProtocol` 协商新配对流程，当前为 2；新建配对要求双方都支持 2。`docs/link-access-architecture.md:115`
+- 旧版本配对收到 `PAIRING_PROTOCOL_UPGRADE_REQUIRED`，需要先升级，而不是静默退回旧确认方式。`docs/link-access-architecture.md:116`
+- finish 阶段把六位配对码作为 SPAKE2（Ed25519 group）口令，不再发送可用 root 离线校验的 HMAC。`docs/link-access-architecture.md:120`
+- 确认次数同时受单个 pending 的 5 次上限与跨会话令牌桶限制，`start` 也受创建速率限制。`docs/link-access-architecture.md:124`
+- `routeKind` 取值为 Target、SpaceRoute、SpaceBinding 三种。`docs/link-access-architecture.md:138`
+- `peer/dispatch.rs` 在 Call、Watch、Push Open 的标准请求 args 中编码完整的 `RoutedCoreRequest`。`docs/link-access-architecture.md:143`
+- HTTP、WebSocket、TCP、Serial、Bluetooth 五种 transport 共用 `FramedPeerConnection` 消息层。`docs/link-access-architecture.md:165`
+- MessagePack 是产品 Link 的统一编码。`docs/link-access-architecture.md:171`
+- HTTP、WebSocket、TCP 使用同一个网络监听端口，每种 transport 只注册自己的处理器。`docs/link-access-architecture.md:177`
+- 端口为 0 时只分配一次，后续 transport 使用实际端口；移除一种 transport 保留其它处理器，最后一种关闭后才释放端口。`docs/link-access-architecture.md:182`
+- 裸 `ip:port` 用一次一次性 TCP 探测连接分类，发送 WebSocket 升级请求后按首个响应判定载体。`docs/link-access-architecture.md:195`
+- 探测判定规则为：`HTTP/… 101` 是 WebSocket，任何其他 `HTTP/…` 状态是 HTTP，无字节即断开是 TCP。`docs/link-access-architecture.md:196`
+- 判定后地址按载体规范化，pending 配对记录保存规范化后的端点，后续重拨与观测地址刷新使用同一路径。`docs/link-access-architecture.md:199`
+- Transport 只通过 Host API 执行 I/O，不持有配对、Space 策略或业务 dispatch。`docs/link-access-architecture.md:244`
+- 目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。`docs/link-access-architecture.md:247`
+- 待清理项：不可达 Binding 改成本机，位置在 `CoreNodeRouter.rs` 的 `effectiveBinding`，本次请求的有效执行节点被静默替换。`docs/link-access-architecture.md:257`
+- 待清理项：部分路由失败后更换下一跳重发，位置在 `route_forwarding.rs` 的 `forwardOperation`，普通 target 可重提交，设备工具与硬件 target 被排除。`docs/link-access-architecture.md:258`
+- 待清理项：串口地址规范化包含平台判断，位置在 `peer-link/src/transport/serial.rs` 的 `endpointKey`，Windows 端口规范化仍位于 transport，Host 边界未完全收敛。`docs/link-access-architecture.md:259`
+- Transport 消息协议与共享 Link 客户端已覆盖 Call、Watch、Push，Router 执行路径与 Host 边界仍需要代码层整改。`docs/link-access-architecture.md:261`
 - `subscribeDiscovery` 的回调把每条记录交给 `rememberDiscoveryRecords`。`core/crates/node/runtime/src/peer/discovery.rs:157`
 - `reconnectionEndpoints` 仅在已保存 transport 满足 `isDiscoverableTransport` 时使用已发现记录。`core/crates/node/runtime/src/peer/discovery.rs:263`
 - `discoveredPeerEndpoints` 按 `nodeId` 等于目标节点筛选已发现对端。`core/crates/node/runtime/src/peer/discovery.rs:246`
@@ -189,9 +189,9 @@ date: 2026-11-11
 - `CoreLinkClient` — Link 客户端，入口为 `call`、`watchSnapshot`、`watch`、`openPush`。`docs/link-access-architecture.md:69`
 - `CoreLinkSharedClient` — 共享 Link 客户端，入口与 `CoreLinkClient` 相同。`docs/link-access-architecture.md:69`
 - `SessionSpaceClient` 的 `openPush` — 为输入流分配独立请求 ID，重校绑定的 Space 接入身份，再经同一已认证 Peer runtime 打开 Push。`docs/link-access-architecture.md:73`
-- `RoutedCoreRequest<T>` — 带 Space 路由元数据的请求，字段含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。`docs/link-access-architecture.md:126`
-- `FramedPeerConnection` — 五种 transport 共用的消息层。`docs/link-access-architecture.md:155`
-- `PAIRING_SERVICE_VERSION` — `PeerStateStore` 的持久化凭据格式版本，值为 1。`docs/link-access-architecture.md:103`
+- `RoutedCoreRequest<T>` — 带 Space 路由元数据的请求，字段含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。`docs/link-access-architecture.md:136`
+- `FramedPeerConnection` — 五种 transport 共用的消息层。`docs/link-access-architecture.md:165`
+- `PAIRING_SERVICE_VERSION` — `PeerStateStore` 的持久化凭据格式版本，值为 1。`docs/link-access-architecture.md:113`
 - `LIFETIME_MS` — 加入请求的存活期常量，为 15 分钟。`core/crates/node/runtime/src/peer/space_join.rs:22`
 - `OFFLINE_GRACE_MS` — 评审员离线宽限期常量，为 30000 毫秒。`core/crates/node/runtime/src/peer/space_join.rs:23`
 - `INBOUND` — 入站加入记录的运行时路径常量。`core/crates/node/runtime/src/peer/space_join.rs:18`

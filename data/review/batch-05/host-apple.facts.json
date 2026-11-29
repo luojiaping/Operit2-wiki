@@ -865,15 +865,15 @@
   },
   {
     "fact": "通过 withHostSecretStore 注册密钥库",
-    "ref": "hosts/macos/src/lib.rs:71"
+    "ref": "hosts/macos/src/lib.rs:80"
   },
   {
     "fact": "通过 withWebSocketHost 复用 MacosHttpHost 作 WebSocket Host",
-    "ref": "hosts/macos/src/lib.rs:72"
+    "ref": "hosts/macos/src/lib.rs:81"
   },
   {
     "fact": "注册 NativeHttpServerHost、NativeTcpHost 与 NativeSerialPortHost",
-    "ref": "hosts/macos/src/lib.rs:74"
+    "ref": "hosts/macos/src/lib.rs:82"
   },
   {
     "fact": "archiveStagingHost 由 NativeArchiveStagingHost::new(runtimeRoot) 创建",
@@ -881,27 +881,27 @@
   },
   {
     "fact": "通过 withArchiveStagingHost 注册归档暂存 Host",
-    "ref": "hosts/macos/src/lib.rs:76"
+    "ref": "hosts/macos/src/lib.rs:86"
   },
   {
     "fact": "通过 withRuntimeStorageWriteHost 注册存储写入 Host",
-    "ref": "hosts/macos/src/lib.rs:77"
+    "ref": "hosts/macos/src/lib.rs:87"
   },
   {
     "fact": "注册 MacosHostRuntimeEventHost、MacosHostRuntimeEventSchedulerHost 与 MacosHostJavaScriptRuntimeHost",
-    "ref": "hosts/macos/src/lib.rs:80"
+    "ref": "hosts/macos/src/lib.rs:88"
   },
   {
     "fact": "以 AppleServiceDiscoveryHost::default() 注册服务发现 Host",
-    "ref": "hosts/macos/src/lib.rs:82"
+    "ref": "hosts/macos/src/lib.rs:91"
   },
   {
     "fact": "通过 withHostRuntimeTaskSchedulerHost 注册任务调度器 Host",
-    "ref": "hosts/macos/src/lib.rs:83"
+    "ref": "hosts/macos/src/lib.rs:92"
   },
   {
     "fact": "通过 withPluginSdkIpcHost 注册插件 SDK IPC Host",
-    "ref": "hosts/macos/src/lib.rs:84"
+    "ref": "hosts/macos/src/lib.rs:93"
   },
   {
     "fact": "托管运行时进程实现由 hosts/common 的 managed_runtime_process 共享模块提供",

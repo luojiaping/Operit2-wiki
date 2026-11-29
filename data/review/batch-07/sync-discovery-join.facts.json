@@ -233,87 +233,87 @@
   },
   {
     "fact": "`PeerStateStore` 的 `PAIRING_SERVICE_VERSION` 为 1，是持久化凭据格式，已有配对继续有效",
-    "ref": "docs/link-access-architecture.md:103"
+    "ref": "docs/link-access-architecture.md:113"
   },
   {
     "fact": "`Hello` 的 `pairingProtocol` 与 `HelloReply` 的 `pairingProtocol` 协商新配对流程，当前为 2；新建配对要求双方都支持 2",
-    "ref": "docs/link-access-architecture.md:105"
+    "ref": "docs/link-access-architecture.md:115"
   },
   {
     "fact": "旧版本配对收到 `PAIRING_PROTOCOL_UPGRADE_REQUIRED`，需要先升级，而不是静默退回旧确认方式",
-    "ref": "docs/link-access-architecture.md:106"
+    "ref": "docs/link-access-architecture.md:116"
   },
   {
     "fact": "finish 阶段把六位配对码作为 SPAKE2（Ed25519 group）口令，不再发送可用 root 离线校验的 HMAC",
-    "ref": "docs/link-access-architecture.md:110"
+    "ref": "docs/link-access-architecture.md:120"
   },
   {
     "fact": "确认次数同时受单个 pending 的 5 次上限与跨会话令牌桶限制，`start` 也受创建速率限制",
-    "ref": "docs/link-access-architecture.md:114"
+    "ref": "docs/link-access-architecture.md:124"
   },
   {
     "fact": "`RoutedCoreRequest` 的字段为 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`",
-    "ref": "docs/link-access-architecture.md:126"
+    "ref": "docs/link-access-architecture.md:136"
   },
   {
     "fact": "`routeKind` 取值为 Target、SpaceRoute、SpaceBinding 三种",
-    "ref": "docs/link-access-architecture.md:129"
+    "ref": "docs/link-access-architecture.md:138"
   },
   {
     "fact": "`peer/dispatch.rs` 在 Call、Watch、Push Open 的标准请求 args 中编码完整的 `RoutedCoreRequest`",
-    "ref": "docs/link-access-architecture.md:133"
+    "ref": "docs/link-access-architecture.md:143"
   },
   {
     "fact": "HTTP、WebSocket、TCP、Serial、Bluetooth 五种 transport 共用 `FramedPeerConnection` 消息层",
-    "ref": "docs/link-access-architecture.md:155"
+    "ref": "docs/link-access-architecture.md:165"
   },
   {
     "fact": "MessagePack 是产品 Link 的统一编码",
-    "ref": "docs/link-access-architecture.md:161"
+    "ref": "docs/link-access-architecture.md:171"
   },
   {
     "fact": "HTTP、WebSocket、TCP 使用同一个网络监听端口，每种 transport 只注册自己的处理器",
-    "ref": "docs/link-access-architecture.md:167"
+    "ref": "docs/link-access-architecture.md:177"
   },
   {
     "fact": "端口为 0 时只分配一次，后续 transport 使用实际端口；移除一种 transport 保留其它处理器，最后一种关闭后才释放端口",
-    "ref": "docs/link-access-architecture.md:172"
+    "ref": "docs/link-access-architecture.md:182"
   },
   {
     "fact": "裸 `ip:port` 用一次一次性 TCP 探测连接分类，发送 WebSocket 升级请求后按首个响应判定载体",
-    "ref": "docs/link-access-architecture.md:185"
+    "ref": "docs/link-access-architecture.md:195"
   },
   {
     "fact": "探测判定规则为：`HTTP/… 101` 是 WebSocket，任何其他 `HTTP/…` 状态是 HTTP，无字节即断开是 TCP",
-    "ref": "docs/link-access-architecture.md:186"
+    "ref": "docs/link-access-architecture.md:196"
   },
   {
     "fact": "判定后地址按载体规范化，pending 配对记录保存规范化后的端点，后续重拨与观测地址刷新使用同一路径",
-    "ref": "docs/link-access-architecture.md:189"
+    "ref": "docs/link-access-architecture.md:199"
   },
   {
     "fact": "Transport 只通过 Host API 执行 I/O，不持有配对、Space 策略或业务 dispatch",
-    "ref": "docs/link-access-architecture.md:234"
+    "ref": "docs/link-access-architecture.md:244"
   },
   {
     "fact": "目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行",
-    "ref": "docs/link-access-architecture.md:237"
-  },
-  {
-    "fact": "待清理项：不可达 Binding 改成本机，位置在 `CoreNodeRouter.rs` 的 `effectiveBinding`，本次请求的有效执行节点被静默替换",
     "ref": "docs/link-access-architecture.md:247"
   },
   {
+    "fact": "待清理项：不可达 Binding 改成本机，位置在 `CoreNodeRouter.rs` 的 `effectiveBinding`，本次请求的有效执行节点被静默替换",
+    "ref": "docs/link-access-architecture.md:257"
+  },
+  {
     "fact": "待清理项：部分路由失败后更换下一跳重发，位置在 `route_forwarding.rs` 的 `forwardOperation`，普通 target 可重提交，设备工具与硬件 target 被排除",
-    "ref": "docs/link-access-architecture.md:248"
+    "ref": "docs/link-access-architecture.md:258"
   },
   {
     "fact": "待清理项：串口地址规范化包含平台判断，位置在 `peer-link/src/transport/serial.rs` 的 `endpointKey`，Windows 端口规范化仍位于 transport，Host 边界未完全收敛",
-    "ref": "docs/link-access-architecture.md:249"
+    "ref": "docs/link-access-architecture.md:259"
   },
   {
     "fact": "Transport 消息协议与共享 Link 客户端已覆盖 Call、Watch、Push，Router 执行路径与 Host 边界仍需要代码层整改",
-    "ref": "docs/link-access-architecture.md:251"
+    "ref": "docs/link-access-architecture.md:261"
   },
   {
     "fact": "`subscribeDiscovery` 经 Host 的 `serviceDiscoveryHost` 订阅 `_operit-link._tcp.local.`",
