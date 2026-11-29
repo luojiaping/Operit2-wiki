@@ -1,0 +1,862 @@
+{
+ "A": [],
+ "B": [],
+ "C": [
+  {
+   "page": "arch-binding",
+   "idx": 72,
+   "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1005",
+   "text": "changeRoute 校验目标可达：目标不是本机且 Link 不可达时返回错误",
+   "terms": [
+    "Link",
+    "changeRoute"
+   ],
+   "window": "            ));\n        }\n        if !self.spaceStore.deviceProfiles()?.get(&targetNodeId)\n            .is_some_and(|profile| profile.coreVersion.is_some())\n            || !self.networkControlStore.nodeHasCapability(&targetNodeId, \"runtime.execute\", None)?\n        {\n            return Err(format!(",
+   "mapped": 1022,
+   "in_change": false
+  },
+  {
+   "page": "arch-corenode",
+   "idx": 136,
+   "ref": "core/crates/foundation/host-api/src/HostManager.rs:139",
+   "text": "HostManager 结构的字段包括 serviceDiscoveryHost、httpServerHost、tcpHost。",
+   "terms": [
+    "HostManager",
+    "httpServerHost",
+    "serviceDiscoveryHost",
+    "tcpHost"
+   ],
+   "window": "pub fn setDefaultHostRuntimeTaskSchedulerHost(host: Arc<dyn HostRuntimeTaskSchedulerHost>) {\n    let _ = DEFAULT_RUNTIME_TASK_SCHEDULER_HOST.set(host);\n}\n\n/// Returns the task scheduler configured by runtime initialization.\n#[allow(non_snake_case)]\npub fn defaultHostRuntimeTaskSchedulerHost() -> Arc",
+   "mapped": 139,
+   "in_change": false
+  },
+  {
+   "page": "intro-not-what",
+   "idx": 13,
+   "ref": "README.md:39",
+   "text": "单节点 Agent 的能力并不在所有平台完全相同",
+   "terms": [
+    "Agent"
+   ],
+   "window": "- Web access, browser automation, workspace browsers, and runtime WebView session projections;\n- Memory, summarization, speech recognition, speech synthesis, and other built-in tools.\n\nThese capabilities are not identical across all platforms. Whether an operation can actually be executed depends on",
+   "mapped": 39,
+   "in_change": false
+  },
+  {
+   "page": "intro-overview",
+   "idx": 16,
+   "ref": "README.md:34",
+   "text": "单节点 Agent 已包含工作区、文件操作、项目模板、命令和备份/导入导出。",
+   "terms": [
+    "Agent"
+   ],
+   "window": "\n- Conversations, session branches, message management, attachments, character cards, character groups, and prompt configuration;\n- Provider configuration, model parameters, tool calls, request queues, and downloadable local chat models using embedded llama.cpp and MNN CPU inference;\n- Workspaces, f",
+   "mapped": 34,
+   "in_change": false
+  },
+  {
+   "page": "intro-overview",
+   "idx": 17,
+   "ref": "README.md:35",
+   "text": "单节点 Agent 已包含终端会话、PTY 输入和输出流。",
+   "terms": [
+    "Agent"
+   ],
+   "window": "- Conversations, session branches, message management, attachments, character cards, character groups, and prompt configuration;\n- Provider configuration, model parameters, tool calls, request queues, and downloadable local chat models using embedded llama.cpp and MNN CPU inference;\n- Workspaces, fi",
+   "mapped": 35,
+   "in_change": false
+  },
+  {
+   "page": "intro-overview",
+   "idx": 19,
+   "ref": "README.md:37",
+   "text": "单节点 Agent 已包含记忆、摘要、语音识别、语音合成以及其他内置工具。",
+   "terms": [
+    "Agent"
+   ],
+   "window": "- Workspaces, file operations, project templates, commands, and backup/import/export;\n- Terminal sessions, PTY input, and output streams;\n- Web access, browser automation, workspace browsers, and runtime WebView session projections;\n- Memory, summarization, speech recognition, speech synthesis, and ",
+   "mapped": 37,
+   "in_change": false
+  },
+  {
+   "page": "intro-quickstart",
+   "idx": 35,
+   "ref": "apps/cli/src/main.rs:59",
+   "text": "不带参数运行 operit2 进入 TUI",
+   "terms": [
+    "operit2"
+   ],
+   "window": "            ExitCode::FAILURE\n        }\n    }\n}\n\n/// Dispatches root commands without embedding their runtime state in this frame.\nasync fn run() -> Result<(), CliError> {",
+   "mapped": 66,
+   "in_change": false
+  },
+  {
+   "page": "intro-quickstart",
+   "idx": 84,
+   "ref": "apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart:416",
+   "text": "Flutter 扫码对话框的 Confirm join 按钮确认后返回扫到的连接码",
+   "terms": [
+    "Confirm",
+    "Flutter",
+    "join"
+   ],
+   "window": "      actions: [\n        TextButton(\n          onPressed: () => Navigator.pop(context),\n          child: Text(l10n.cancel),\n        ),\n        if (_mode == PeerQrMode.scan && _candidate != null)\n          FilledButton.icon(",
+   "mapped": 420,
+   "in_change": false
+  },
+  {
+   "page": "intro-quickstart",
+   "idx": 88,
+   "ref": "apps/flutter/app/lib/l10n/generated/app_localizations_zh.dart:5081",
+   "text": "Flutter 扫码确认提示写明确认后直接连接并提交加入，无需输入配对码",
+   "terms": [
+    "Flutter"
+   ],
+   "window": "\n  @override\n  String get deviceSpaceSyncPending => '部分数据尚未处理完成';\n\n  @override\n  String deviceSpaceSyncCurrentFile(String done, String total) {\n    return '当前文件：$done / $total';",
+   "mapped": 5081,
+   "in_change": false
+  },
+  {
+   "page": "core-foundation",
+   "idx": 170,
+   "ref": "core/crates/foundation/host-api/src/HostManager.rs:196",
+   "text": "HostManager::new() 创建不带任何宿主集成的上下文。",
+   "terms": [
+    "HostManager"
+   ],
+   "window": "    /// Installs the platform-owned accessibility and input provider.\n    pub fn withUiAutomationHost(mut self, host: Arc<dyn crate::UiAutomation::UiAutomationHost>) -> Self {\n        self.uiAutomationHost = Some(host);\n        self\n    }\n    /// Returns this runtime's VFS without exposing path reso",
+   "mapped": 197,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 28,
+   "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:70",
+   "text": "ClaudeProvider::new 默认关闭 1 小时提示缓存。",
+   "terms": [
+    "ClaudeProvider"
+   ],
+   "window": "        Self {\n            api_endpoint,\n            key_getter,\n            model_name,\n            provider_type,\n            enable_tool_call,\n            custom_headers,",
+   "mapped": 71,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 60,
+   "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:842",
+   "text": "send_message 非流式时返回冷流，只在首次收集时执行一次请求。",
+   "terms": [
+    "send_message"
+   ],
+   "window": "        let event_channel = empty_revisable_event_channel();\n        let streamEventChannel = event_channel.clone();\n        let terminalFailure = TerminalFailureState::new();\n        let producerTerminalFailure = terminalFailure.clone();\n        let mut ownedProvider = Some(self.clone());\n        l",
+   "mapped": 859,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 63,
+   "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:924",
+   "text": "流式重试时发出 rollback 修订并重置 token 计数。",
+   "terms": [
+    "rollback",
+    "token"
+   ],
+   "window": "                .await;\n            match result {\n                Ok(()) => return Ok(()),\n                Err(AiServiceError::RequestCancelled) => {\n                    return Err(AiServiceError::RequestCancelled)\n                }\n                Err(error) => {",
+   "mapped": 942,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 68,
+   "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1002",
+   "text": "process_streaming_response 对 JSON 媒体类型直接按非流式解析，否则按 SSE 解码。",
+   "terms": [
+    "JSON",
+    "process_streaming_response"
+   ],
+   "window": "            } else {\n                self.apply_usage(json_response.get(\"usage\"))\n            };\n            let _ = token_counts;\n            let content = self.parse_anthropic_non_streaming(&json_response);\n            return Ok(response_stream_from_chunks(vec![content]));\n        }",
+   "mapped": 1020,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 72,
+   "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1159",
+   "text": "content_block_start 的 tool_use 块仅在 enable_tool_call 为真时处理，转为随机标签名的 XML 工具调用标记。",
+   "terms": [
+    "content_block_start",
+    "enable_tool_call",
+    "tool_use"
+   ],
+   "window": "                            chunks.push(format!(\"\\n<{tag} name=\\\"{tool_name}\\\">\"));\n                            *current_tool_parser = Some(StreamingJsonXmlConverter::new());\n                            *is_in_tool_call = true;\n                            if let Some(input) = content_block.get(\"inpu",
+   "mapped": 1177,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 86,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:299",
+   "text": "ChatGuidanceInbox 的 enqueue 拒绝空消息与已关闭的回合。",
+   "terms": [
+    "ChatGuidanceInbox",
+    "enqueue"
+   ],
+   "window": "        let mut state = self.state.lock().expect(\"chat guidance inbox mutex poisoned\");\n        if !state.accepting {\n            return Err(\"The current chat turn is no longer accepting guidance\".to_string());\n        }\n        state.pending.push_back(message);\n        Ok(())\n    }",
+   "mapped": 295,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 87,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:328",
+   "text": "drainOrClose 在无待处理指导时关闭收件箱，之后 enqueue 全部拒绝；有待处理指导时返回全部条目且保持开放。",
+   "terms": [
+    "drainOrClose",
+    "enqueue"
+   ],
+   "window": "        state.pending.drain(..).collect()\n    }\n\n    /// Drains entries that arrived while a guidance batch was being committed.\n    pub fn drainPending(&self) -> Vec<String> {\n        self.state\n            .lock()",
+   "mapped": 324,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 108,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1149",
+   "text": "prepareConversationHistory 完成后把附件路径改写为相对路径。",
+   "terms": [
+    "prepareConversationHistory"
+   ],
+   "window": "        &mut self,\n        options: SendMessageOptions,\n        configuration: ChatConfigurationResult,\n    ) -> Result<operit_model::ChatMessage::ChatMessage, AiServiceError> {\n        let mut service = self.clone();\n        let (sender, receiver) = tokio::sync::oneshot::channel();\n        defaultH",
+   "mapped": 1139,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 111,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1227",
+   "text": "generateSummaryForConfiguration 在已选定的原生参与者下运行摘要，并走工具运行时上下文。",
+   "terms": [
+    "generateSummaryForConfiguration"
+   ],
+   "window": "            configuration, Some(chatId), options.workspacePath, options.workspaceFolders,\n        )?;\n        let mut manager = self.multi_service_manager.clone();\n        ToolExecutionManager::scopeToolRuntimeContext(context,\n            self.conversation_service.generateSummaryWithProgress(prepare",
+   "mapped": 1217,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 114,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1395",
+   "text": "Full 暴露模式下工具列表取系统工具分类中已在 tool_handler 注册的工具，再追加 package_proxy 代理工具。",
+   "terms": [
+    "Full",
+    "package_proxy",
+    "tool_handler"
+   ],
+   "window": "        promptFunctionType: PromptFunctionType,\n        workspacePath: Option<String>,\n        workspaceFolders: Vec<String>,\n        runtime: &SendMessageRuntime,\n    ) -> Result<Vec<ToolPrompt>, AiServiceError> {\n        if runtime.textOnly { return Ok(Vec::new()); }\n        let tools = self.getAv",
+   "mapped": 1381,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 115,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1484",
+   "text": "estimateRequestWindowFromMemory 先用 prepareConversationHistory 准备历史，再用 getAvailableToolsForFunction 取工具。",
+   "terms": [
+    "estimateRequestWindowFromMemory",
+    "getAvailableToolsForFunction",
+    "prepareConversationHistory"
+   ],
+   "window": "            workspacePath.clone(), workspaceFolders, &runtime,\n        ).await?;\n        let modelParameters = self.getModelParametersForFunction(\n            FunctionType::CHAT,\n            chatProviderIdOverride.clone(),\n            chatModelIdOverride.clone(),\n            &runtime,",
+   "mapped": 1470,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 149,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3081",
+   "text": "纯思考回复且 disableWarning 为真时，completeResponseRound 直接定稿。",
+   "terms": [
+    "completeResponseRound",
+    "disableWarning"
+   ],
+   "window": "                .roundManager\n                .appendContent(&format!(\"\\n{pureThinkingWarning}\"));\n            collector.emit_chunk(pureThinkingWarning.clone());\n            return ResponseRoundAction::Continue(ToolResultContinuation {\n                results: Vec::new(),\n                message: pu",
+   "mapped": 3072,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 150,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3085",
+   "text": "纯思考回复且 disableWarning 为假时，completeResponseRound 发出纯思考警告并继续一轮。",
+   "terms": [
+    "completeResponseRound",
+    "disableWarning"
+   ],
+   "window": "                results: Vec::new(),\n                message: pureThinkingWarning,\n            });\n        }\n\n        let finalContent = self.enhanceToolDetection(&content);\n        if finalContent != content {",
+   "mapped": 3076,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 152,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3164",
+   "text": "无工具调用时，completeResponseRound 定稿助手回复并结束。",
+   "terms": [
+    "completeResponseRound"
+   ],
+   "window": "                context.conversationHistory.len()\n            ),\n            operit_util::AppLogger::VERBOSE_LEVEL_2,\n        );\n        self.finalizeAssistantResponse(&context.roundManager.getDisplayContent());\n        ResponseRoundAction::Complete\n    }",
+   "mapped": 3155,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 160,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3464",
+   "text": "setCurrentTurnTokenCounts 把负数 token 计数钳制为 0。",
+   "terms": [
+    "setCurrentTurnTokenCounts",
+    "token"
+   ],
+   "window": "    #[allow(non_snake_case)]\n    pub fn getLastTurnContextWindow(&self) -> Option<i64> {\n        self.shared_state().last_turn_context_window\n    }\n\n    /// Returns settled request totals for the current turn regardless of terminal outcome.\n    #[allow(non_snake_case)]",
+   "mapped": 3450,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 19,
+   "ref": "core/crates/tool/services/src/ToolExecutionManager.rs:173",
+   "text": "toLegacyTool 把 ToolCall 转回 AITool 时，字符串参数原样保留，非字符串参数转成字符串。",
+   "terms": [
+    "AITool",
+    "ToolCall",
+    "toLegacyTool"
+   ],
+   "window": "                name: name.clone(),\n                value: match value {\n                    serde_json::Value::String(text) => text.clone(),\n                    value => value.to_string(),\n                },\n            }).collect(),\n        }",
+   "mapped": 154,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 33,
+   "ref": "core/crates/tool/services/src/ToolExecutionManager.rs:451",
+   "text": "executeInvocations 按顺序逐个执行调用，串行处理整批。",
+   "terms": [
+    "executeInvocations"
+   ],
+   "window": "                TAG,\n                &format!(\n                    \"tool.execution.raw_results tool={} rawResultCount={}\",\n                    displayToolName,\n                    collected.len()\n                ),\n                operit_util::AppLogger::VERBOSE_LEVEL_3,",
+   "mapped": 429,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 34,
+   "ref": "core/crates/tool/services/src/ToolExecutionManager.rs:417",
+   "text": "批处理不再在循环里向调用参数注入包调用上下文；调用方名字由 executeInvocations 存入 ToolRuntimeContext.callerName，随回合上下文提供给 JS 执行侧。",
+   "terms": [
+    "ToolRuntimeContext.callerName",
+    "executeInvocations"
+   ],
+   "window": "            .map(|invocation| invocation.tool.name.clone())\n            .collect::<Vec<_>>()\n            .join(\", \");\n        AppLogger::v_with_level(\n            TAG,\n            &format!(\n                \"tool.execution.batch_start requestedCount={} tools=[{}] callerNameSet={} callerChatIdSet={} c",
+   "mapped": 397,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 45,
+   "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:1085",
+   "text": "AI 策略下 resolveTarget 失败路径仍通知请求与结果 hook。",
+   "terms": [
+    "hook",
+    "resolveTarget"
+   ],
+   "window": "                    return Ok(vec![Self::toolInterceptionResult(tool(), interception)]);\n                }\n            }\n            if !self.getToolExecutorOrActivate(&request.name).await? {\n                let package = request.name.split_once(':').map(|(package, _)| package);\n                let ",
+   "mapped": 1043,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 76,
+   "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:528",
+   "text": "registerBuiltinTool 重复注册同名内置工具时断言失败。",
+   "terms": [
+    "registerBuiltinTool"
+   ],
+   "window": "        let toolName = name.as_str().to_string();\n        let mut guard = self.inner.lock().expect(\"AIToolHandler mutex poisoned\");\n        assert!(\n            !guard.toolExecutors.contains_key(&toolName),\n            \"Built-in tool is registered more than once: {toolName}\"\n        );\n        guard",
+   "mapped": 528,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 88,
+   "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:85",
+   "text": "BuiltinToolName::UsePackage 执行时先准备 MCP 包。",
+   "terms": [
+    "BuiltinToolName",
+    "UsePackage"
+   ],
+   "window": "                    if let Err(error) = RuntimePackageManager::prepareMcpPackage(&usePackageManager, &packageName).await {\n                        return toolErrorResult(tool, error);\n                    }\n                    let (result, selectedPackage) = {\n                        let mut guard = ",
+   "mapped": 82,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 94,
+   "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:226",
+   "text": "unregisterMcpServerTools 按 服务器名: 前缀批量删除该 MCP 服务器的工具。",
+   "terms": [
+    "unregisterMcpServerTools"
+   ],
+   "window": "            .toolExecutors\n            .keys()\n            .filter(|toolName| {\n                matches!(toolName.split_once(':'), Some((name, _)) if name == serverName)\n            })\n            .cloned()\n            .collect::<Vec<_>>();",
+   "mapped": 226,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 111,
+   "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:806",
+   "text": "executeAccessPreflightAsync 读取当前权限模式失败时，返回失败结果而不是抛错。",
+   "terms": [
+    "executeAccessPreflightAsync"
+   ],
+   "window": "                    success: false,\n                    result: stringResultData(\"\"),\n                    error: Some(error),\n                });\n            }\n            self.notifyToolPermissionChecked(tool, true, Some(reason));\n            true",
+   "mapped": 763,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 114,
+   "ref": "core/crates/tool/services/src/ToolExecutionManager.rs:93",
+   "text": "PACKAGE_CALLER_OWNER_PARAM 不再由批处理注入；调用方所有者仍由 ToolRuntimeContext.extensionOwner 承载，并经 toolpkg_caller_context 提供给 JS 执行侧。",
+   "terms": [
+    "PACKAGE_CALLER_OWNER_PARAM",
+    "ToolRuntimeContext.extensionOwner",
+    "toolpkg_caller_context"
+   ],
+   "window": "        match self.callerChatId.as_deref() {\n            Some(id) => operit_store::ChatOutputStore::ChatOutputStore::new(storage).prepare(id),\n            None => Ok(None),\n        }\n    }\n\n    /// Rejects unauthenticated or malformed turn identities before entering any policy dispatch.",
+   "mapped": 79,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-packages-mcp",
+   "idx": 66,
+   "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:282",
+   "text": "调用前从工具定义的 inputSchema.properties 取参数声明。",
+   "terms": [
+    "inputSchema.properties"
+   ],
+   "window": "        toolInfo: Option<&Value>,\n    ) -> BTreeMap<String, Value> {\n        let properties = toolInfo\n            .and_then(|tool| tool.get(\"inputSchema\"))\n            .and_then(|schema| schema.get(\"properties\"))\n            .and_then(Value::as_object);\n        let mut result = BTreeMap::new();",
+   "mapped": 282,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-packages-mcp",
+   "idx": 85,
+   "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:320",
+   "text": "参数值含 U+FFFD 替换字符时视为参数完整性违规。",
+   "terms": [
+    "FFFD"
+   ],
+   "window": "        let parameter = tool\n            .parameters\n            .iter()\n            .find(|parameter| parameter.value.contains(REPLACEMENT_CHARACTER))?;\n        let utf8_byte_offset = parameter.value.find(REPLACEMENT_CHARACTER)?;\n\n        Some(ArgumentIntegrityViolation {",
+   "mapped": 320,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-packages-mcp",
+   "idx": 86,
+   "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:448",
+   "text": "含 U+FFFD 的参数调用在到达 MCP 服务器前被阻止并报错。",
+   "terms": [
+    "FFFD"
+   ],
+   "window": "                    violation.character_offset,\n                    violation.utf8_byte_offset,\n                ),\n            );\n            return ToolValidationResult {\n                valid: false,\n                errorMessage: format!(",
+   "mapped": 448,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 20,
+   "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:127",
+   "text": "Operit1SnapshotPreview.detectedDomains 报告源中实际检测到的域，包括恢复时永不采纳的旧域。",
+   "terms": [
+    "Operit1SnapshotPreview.detectedDomains"
+   ],
+   "window": "    pub importedFileCount: i32,\n    pub importedExternalFileCount: i32,\n    /// Reports domains actually detected in the source, including legacy domains that restoration never adopts.\n    pub detectedDomains: Vec<String>,\n}\n\n#[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize)]",
+   "mapped": 127,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 24,
+   "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:150",
+   "text": "Operit1SnapshotImportResult.importedMemories 计数角色插件实际采纳的记忆记录。",
+   "terms": [
+    "Operit1SnapshotImportResult.importedMemories"
+   ],
+   "window": "    pub importedTokenUsageRecords: i32,\n    pub importedTokenStatsModels: i32,\n    /// Counts actual memory records adopted by the character plugin.\n    pub importedMemories: i32,\n    /// Counts adopted memory links, not the number of links present in the source snapshot.\n    pub importedMemoryLinks",
+   "mapped": 150,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 25,
+   "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:152",
+   "text": "Operit1SnapshotImportResult.importedMemoryLinks 计数采纳的记忆链接数，不是源快照中存在的链接数。",
+   "terms": [
+    "Operit1SnapshotImportResult.importedMemoryLinks"
+   ],
+   "window": "    /// Counts actual memory records adopted by the character plugin.\n    pub importedMemories: i32,\n    /// Counts adopted memory links, not the number of links present in the source snapshot.\n    pub importedMemoryLinks: i32,\n    pub importedFiles: i32,\n    pub importedExternalFiles: i32,\n    pub ",
+   "mapped": 152,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 28,
+   "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:198",
+   "text": "完成导入进度 stage 为 completed，progress 为 1.0，active 为 false。",
+   "terms": [
+    "1.0",
+    "active",
+    "completed",
+    "false",
+    "progress",
+    "stage"
+   ],
+   "window": "            detail: format!(\n                \"已迁移 {} 个聊天、{} 条消息、{} 条统计记录和 {} 个资源文件。角色卡和记忆已导入插件。\",\n                result.importedChats,\n                result.importedMessages,\n                result.importedTokenUsageRecords,\n                result.importedFiles + result.importedExternalFiles + res",
+   "mapped": 198,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 78,
+   "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:939",
+   "text": "暂存条目经 writeArchiveEntryToStorage 写入暂存路径，操作完成后经 storageHost.delete 删除。",
+   "terms": [
+    "storageHost.delete",
+    "writeArchiveEntryToStorage"
+   ],
+   "window": "            self.storageWriteHost.as_ref(),\n            parsed,\n            entryName,\n            storagePath,\n        )?;\n        let result = operation();\n        self.storageHost",
+   "mapped": 939,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 79,
+   "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:956",
+   "text": "SQLite 边车条目仅当快照中存在对应条目时才暂存。",
+   "terms": [
+    "SQLite"
+   ],
+   "window": "        storagePath: &str,\n        operation: impl FnOnce() -> Result<T, String>,\n    ) -> Result<T, String> {\n        if parsed.archive.hasEntry(entryName) {\n            return self.withStagedArchiveEntry(parsed, entryName, storagePath, operation);\n        }\n        operation()",
+   "mapped": 956,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 84,
+   "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2646",
+   "text": "attachUploadedFile 仅当已上传附件已导入当前聊天文件目录且 VFS 定位与存储文件一致时才登记",
+   "terms": [
+    "attachUploadedFile"
+   ],
+   "window": "        {\n            let message = format!(\"已添加附件: {}\", attachment.fileName);\n            self.attachments.push(attachment);\n            self.messageProcessingDelegate.showToast(message);\n        }\n        Ok(())\n    }",
+   "mapped": 2633,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 98,
+   "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2923",
+   "text": "routeProbeChatMessagesFlow 构建带嵌入响应流的路由诊断聊天消息流",
+   "terms": [
+    "routeProbeChatMessagesFlow"
+   ],
+   "window": "                                value: operit_link::toCoreValue(event)\n                                    .expect(\"MarkdownStreamEvent must serialize\"),\n                            })\n                            .expect(\"route probe stream receiver must be open\");\n                    }\n            ",
+   "mapped": 2910,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 109,
+   "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3383",
+   "text": "localChatMessagesFlow 返回本地 Core 上指定聊天的消息流",
+   "terms": [
+    "Core",
+    "localChatMessagesFlow"
+   ],
+   "window": "    }\n\n    /// Returns mutable access to message coordination state when enhanced AI is initialized.\n    pub fn getMessageCoordinationDelegate(&mut self) -> Option<&mut MessageCoordinationDelegate> {\n        self.messageCoordinationDelegate.as_mut()\n    }\n",
+   "mapped": 3370,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 111,
+   "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3321",
+   "text": "localChatStateFlow 返回本地 Core 上指定聊天的运行时状态流",
+   "terms": [
+    "Core",
+    "localChatStateFlow"
+   ],
+   "window": "                    chat.map(|chat| chat.title.clone()).unwrap_or_default(),\n                    chat.and_then(|chat| chat.workspacePrimaryPath.clone()),\n                    directory,\n                )\n            }\n        });\n        let pendingQueueStateFlow = self.pendingQueueStateFlow().asStat",
+   "mapped": 3308,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 115,
+   "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3482",
+   "text": "getChatHistoryDelegate 返回聊天历史操作的可变访问",
+   "terms": [
+    "getChatHistoryDelegate"
+   ],
+   "window": "\n    /// Searches a chat and returns lightweight message previews for navigation.\n    #[allow(non_snake_case)]\n    pub fn loadChatMessageLocatorPreviews(\n        &self,\n        chatId: String,\n        query: String,",
+   "mapped": 3469,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 191,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:306",
+   "text": "synthesizeSpeech 经 TtsSynthesisService 按配置合成语音，未指定配置时用当前 TTS 配置",
+   "terms": [
+    "TtsSynthesisService",
+    "synthesizeSpeech"
+   ],
+   "window": "    /// Resolves the selected voice and starts configured speech with utterance-only overrides.\n    #[allow(non_snake_case)]\n    fn speakSpeech(\n        &self,\n        request: TtsSpeakRequest,\n        owner: Option<String>,\n    ) -> futures_util::future::BoxFuture<'_, Result<TtsSpeakResultData, Str",
+   "mapped": 305,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 198,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:409",
+   "text": "getCurrentTtsConfigId 读取当前规范语音 id",
+   "terms": [
+    "getCurrentTtsConfigId"
+   ],
+   "window": "    /// Validates the exact speech identity before calling the existing canonical persistence setter.\n    #[allow(non_snake_case)]\n    fn setCurrentTtsConfigId(&self, id: String) -> Result<String, String> {\n        if id.trim().is_empty() || id.trim() != id {\n            return Err(\"TTS configuratio",
+   "mapped": 408,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 209,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+   "text": "builtinPluginAssets 返回运行时拥有的内置包资产",
+   "terms": [
+    "builtinPluginAssets"
+   ],
+   "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder",
+   "mapped": 591,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 210,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+   "text": "bundledExternalPluginAssets 返回运行时拥有的捆绑外部包资产",
+   "terms": [
+    "bundledExternalPluginAssets"
+   ],
+   "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder",
+   "mapped": 591,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 211,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+   "text": "bundledExternalSkillAssets 返回运行时拥有的捆绑外部技能资产",
+   "terms": [
+    "bundledExternalSkillAssets"
+   ],
+   "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder",
+   "mapped": 591,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-services",
+   "idx": 212,
+   "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:673",
+   "text": "isSkillVisibleToAi 判断指定技能对 AI 包激活是否可见",
+   "terms": [
+    "isSkillVisibleToAi"
+   ],
+   "window": "    fn switchMainChat<'a>(\n        &'a self,\n        chatId: &'a str,\n    ) -> ToolRuntimeSupportFuture<'a, Result<(), String>> {\n        Box::pin(async move {\n            let mut holder = self.chatRuntimeHolder.lock().await;\n            holder",
+   "mapped": 591,
+   "in_change": false
+  },
+  {
+   "page": "agent-slash",
+   "idx": 86,
+   "ref": "apps/cli/src/cli/mod.rs:1656",
+   "text": "cli_usage_lines 先列固有命令族，再追加插件命令",
+   "terms": [
+    "cli_usage_lines"
+   ],
+   "window": "        if CLI_COMMANDS.iter().any(|(name, _)| *name == command.name) {\n            return Err(format!(\"Plugin command conflicts with CLI command: {}\", command.name));\n        }\n    }\n    Ok(commands)\n}\n",
+   "mapped": 1672,
+   "in_change": false
+  },
+  {
+   "page": "app-cli",
+   "idx": 8,
+   "ref": "apps/cli/src/main.rs:59",
+   "text": "无参数启动 operit2 进入 TUI",
+   "terms": [
+    "operit2"
+   ],
+   "window": "            ExitCode::FAILURE\n        }\n    }\n}\n\n/// Dispatches root commands without embedding their runtime state in this frame.\nasync fn run() -> Result<(), CliError> {",
+   "mapped": 66,
+   "in_change": false
+  },
+  {
+   "page": "app-cli",
+   "idx": 69,
+   "ref": "apps/cli/src/daemon.rs:474",
+   "text": "控制通道的 run 操作在 owner 的 Core 上执行命令",
+   "issue": "ref 文件在新树缺失",
+   "mapped": null,
+   "in_change": true
+  },
+  {
+   "page": "app-cli",
+   "idx": 94,
+   "ref": "apps/cli/src/gateway.rs:1743",
+   "text": "gateway 启动时按显式或保存的监听配置启动入站监听",
+   "terms": [
+    "gateway"
+   ],
+   "window": "}\n\n/// Starts the listeners selected by explicit or saved configuration.\nasync fn start_listeners(\n    core_application: &operit_core_application::CoreApplication,\n    options: &RunOptions,\n) -> Result<(), String> {",
+   "mapped": 4018,
+   "in_change": false
+  },
+  {
+   "page": "app-flutter",
+   "idx": 26,
+   "ref": "apps/flutter/app/ohos/build-profile.json5:3",
+   "text": "OpenHarmony 平台壳包含 ohos/build-profile.json5，其 app 配置块以 app 开头",
+   "terms": [
+    "OpenHarmony",
+    "build",
+    "ohos",
+    "profile.json5"
+   ],
+   "window": "\n{\n  \"app\": {\n    \"signingConfigs\": [],\n    \"products\": [\n      {",
+   "mapped": 3,
+   "in_change": false
+  },
+  {
+   "page": "host-apple",
+   "idx": 102,
+   "ref": "hosts/apple/src/tools/storage/mod.rs:88",
+   "text": "密钥只允许 ASCII 字母数字与 . _ -，空密钥或非法字符报错",
+   "terms": [
+    "ASCII"
+   ],
+   "window": "/// Returns the directory and Keychain namespace for the current Apple application.\npub(super) fn app_storage_name() -> &'static str {\n    if env::var_os(\"OPERIT_DEBUG_VARIANT\").as_deref() == Some(std::ffi::OsStr::new(\"1\")) {\n        \"Operit2 Debug\"\n    } else {\n        \"Operit2\"\n    }",
+   "mapped": 100,
+   "in_change": false
+  },
+  {
+   "page": "host-common",
+   "idx": 199,
+   "ref": "hosts/common/operit-host-native-http/src/lib.rs:547",
+   "text": "downloadToFileAsync 写完临时文件后重命名发布到目标路径",
+   "terms": [
+    "downloadToFileAsync"
+   ],
+   "window": "            output.write_all(&chunk).map_err(httpIoError)?;\n            downloadedBytes = downloadedBytes\n                .checked_add(chunk.len() as u64)\n                .ok_or_else(|| HostError::new(\"HTTP download byte count overflowed\"))?;\n        }\n        output.flush().map_err(httpIoError)?;\n ",
+   "mapped": 551,
+   "in_change": false
+  },
+  {
+   "page": "host-common",
+   "idx": 200,
+   "ref": "hosts/common/operit-host-native-http/src/lib.rs:556",
+   "text": "downloadToFileAsync 失败时删除临时文件",
+   "terms": [
+    "downloadToFileAsync"
+   ],
+   "window": "            finalUrl,\n            targetPath: targetPath.clone(),\n            downloadedBytes,\n        })\n    }\n    .await;\n    if result.is_err() {",
+   "mapped": 560,
+   "in_change": false
+  },
+  {
+   "page": "host-windows",
+   "idx": 92,
+   "ref": "hosts/windows/src/tools/storage/mod.rs:130",
+   "text": "密钥键只允许 ASCII 字母数字与 . _ -",
+   "terms": [
+    "ASCII"
+   ],
+   "window": "    Ok(key.to_string())\n}\n\n/// Builds the Windows Credential Manager target name for a host secret key.\nfn windowsSecretTargetName(key: &str) -> HostResult<Vec<u16>> {\n    let name = validateSecretKey(key)?;\n    widestring(&format!(\"{}:{name}\", app_storage_name()))",
+   "mapped": 130,
+   "in_change": false
+  },
+  {
+   "page": "plugin-mcp",
+   "idx": 64,
+   "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:237",
+   "text": "decodeValidatedImage 只接受 PNG、JPEG、GIF、WebP 四种图片格式",
+   "terms": [
+    "JPEG",
+    "WebP",
+    "decodeValidatedImage"
+   ],
+   "window": "        let bytes = STANDARD.decode(data.trim()).ok()?;\n        let format = image::guess_format(&bytes).ok()?;\n        match format {\n            image::ImageFormat::Png | image::ImageFormat::Jpeg => {\n                image::ImageReader::with_format(std::io::Cursor::new(&bytes), format)\n           ",
+   "mapped": 237,
+   "in_change": false
+  },
+  {
+   "page": "sync-vfs",
+   "idx": 126,
+   "ref": "core/crates/foundation/vfs/src/PathMapper.rs:398",
+   "text": "/app 与 /operitapp 的虚拟条目为 data、workspaces、outputs",
+   "terms": [
+    "data",
+    "operitapp",
+    "outputs",
+    "workspaces"
+   ],
+   "window": "                    .map(|root| directoryEntry(root.name))\n                    .collect())\n            }\n            [ROOT_APP | ROOT_OPERITAPP] => Some(vec![directoryEntry(APP_DATA), directoryEntry(APP_WORKSPACES), directoryEntry(APP_OUTPUTS)]),\n            [ROOT_MNT | ROOT_VIRTUAL] => { let entrie",
+   "mapped": 398,
+   "in_change": false
+  },
+  {
+   "page": "model-chat-send",
+   "idx": 70,
+   "ref": "docs/chat-send-api.md:91",
+   "text": "文档写明 Flutter 引导目前仅支持文本，附件或回复目标会被拒绝且不清空草稿",
+   "terms": [
+    "Flutter"
+   ],
+   "window": "primary action keep the existing **queue** behavior. **Guide current conversation**\ncalls the dedicated internal `steerMessage(chatId, messageText)` Core route.\n**Interrupt and send** is the only composer action that deliberately combines\n`cancelMessage` with a new ordinary send. Guidance is current",
+   "mapped": 91,
+   "in_change": false
+  },
+  {
+   "page": "model-chat-send",
+   "idx": 105,
+   "ref": "docs/chat-send-api.md:203",
+   "text": "文档写明 continuation 终结不会再次增加原始用户提交计数",
+   "terms": [
+    "continuation"
+   ],
+   "window": "Intermediate replies use `summaryPolicy: \"defer\"`; the final planned reply uses\n`\"after_reply\"` and is the only reply eligible for a completion notification.\nEmpty or speak-false plans leave a user-only record and do not check summaries.\nContinuation finalization\ndoes not increment the original user",
+   "mapped": 203,
+   "in_change": false
+  },
+  {
+   "page": "tools-peer-protocol-check",
+   "idx": 29,
+   "ref": "core/crates/node/runtime/build.rs:126",
+   "text": "route_contract 把排序后的路由声明与方法签名编码为一个路由契约字符串，与生成的分发代码文本无关。",
+   "terms": [
+    "route_contract"
+   ],
+   "window": "                let Type::Path(path) = argument.ty.as_ref() else { return None };\n                let segment = path.path.segments.last()?;\n                if segment.ident != \"ReverseStream\" { return None; }\n                let syn::PathArguments::AngleBracketed(args) = &segment.arguments else { re",
+   "mapped": 156,
+   "in_change": false
+  }
+ ]
+}

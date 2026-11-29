@@ -116,7 +116,7 @@ date: 2026-11-11
 
 list_core_nodes 返回包含 `currentNodeId` 与 `nodes` 的对象（`core/crates/tool/services/src/tools/ToolRegistration.rs:190`）。
 
-`nodes` 是对象数组，每项有 `nodeId`、`displayName`、`userName`、`platform`、`model`、`reachable`、`canExecute`（`core/crates/tool/services/src/tools/ToolRegistration.rs:195`）。
+`nodes` 是对象数组，每项有 `nodeId`、`displayName`、`userName`、`platform`、`model`、`reachable`、`canExecute`（`core/crates/tool/services/src/tools/ToolRegistration.rs:192`）。
 
 只有 `relayHops` 或 `relayPath` 有值时才出现在每项里（`core/crates/tool/services/src/tools/ToolRegistration.rs:200`）。
 

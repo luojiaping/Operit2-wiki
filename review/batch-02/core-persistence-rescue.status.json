@@ -1,10 +1,10 @@
 {
   "issue": 17,
-  "source_commit": "48f7887",
+  "source_commit": "abb0515",
   "source_repo": "operit2",
   "status": "approved",
   "summary": "离线便携式数据救援：不启动 Core/数据库，ZIP 归档加 manifest 校验后暂存发布",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "approved_by_comment_id": 6791245460,
   "approved_by": "luojiaping",
   "approved_at": "2026-11-11 09:21 UTC"

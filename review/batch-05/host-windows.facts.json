@@ -49,7 +49,7 @@
  },
  {
   "fact": "运行时组合注册 `NativeHttpServerHost`、`NativeTcpHost` 与 `NativeSerialPortHost`",
-  "ref": "hosts/windows/src/lib.rs:64"
+  "ref": "hosts/windows/src/lib.rs:68"
  },
  {
   "fact": "运行时组合注册 `WindowsAudioPlaybackHost`、`WindowsBluetoothHost`、`WindowsTtsSynthesisHost` 与 `WindowsTtsPlaybackHost`",
@@ -373,67 +373,67 @@
  },
  {
   "fact": "`applicationUpdateTarget` 转发给 application_update 的 `target`",
-  "ref": "hosts/windows/src/tools/system/mod.rs:119"
+  "ref": "hosts/windows/src/tools/system/mod.rs:68"
  },
  {
   "fact": "`installApp` 按 `AppInstallTiming` 分流：Immediate 立即安装，AfterProcessExit 走 application_update 的 `prepare`",
-  "ref": "hosts/windows/src/tools/system/mod.rs:147"
+  "ref": "hosts/windows/src/tools/system/mod.rs:96"
  },
  {
   "fact": "`request_windows_install_app` 先尝试 `installPortableApp` 安装便携应用",
-  "ref": "hosts/windows/src/tools/system/mod.rs:660"
+  "ref": "hosts/windows/src/tools/system/mod.rs:618"
  },
  {
   "fact": ".msix 与 .appx 包经 `Add-AppxPackage` 安装，.msi 包经 msiexec 安装并接受退出码 0、1641 与 3010",
-  "ref": "hosts/windows/src/tools/system/mod.rs:679"
- },
- {
-  "fact": ".exe 安装只打开安装程序，状态记为 `installer_opened`，安装结果未经验证",
-  "ref": "hosts/windows/src/tools/system/mod.rs:685"
- },
- {
-  "fact": "通知经 `ToastNotificationManager` 以 app.operit.operit2 为 ID 创建通知器发出",
-  "ref": "hosts/windows/src/tools/system/mod.rs:241"
- },
- {
-  "fact": "通知激活地址为 operit2://notification/open-app，打开指定会话时带 chatId 参数",
-  "ref": "hosts/windows/src/tools/system/mod.rs:255"
- },
- {
-  "fact": "系统语言经 `GetUserDefaultLocaleName` 读取",
-  "ref": "hosts/windows/src/tools/system/mod.rs:559"
- },
- {
-  "fact": "系统设置命名空间 system、secure、global 映射到 `HKCU` 下 Software\\Operit2 的子键",
   "ref": "hosts/windows/src/tools/system/mod.rs:637"
  },
  {
+  "fact": ".exe 安装只打开安装程序，状态记为 `installer_opened`，安装结果未经验证",
+  "ref": "hosts/windows/src/tools/system/mod.rs:643"
+ },
+ {
+  "fact": "通知经 `ToastNotificationManager` 以 app.operit.operit2 为 ID 创建通知器发出",
+  "ref": "hosts/windows/src/tools/system/mod.rs:195"
+ },
+ {
+  "fact": "通知激活地址为 operit2://notification/open-app，打开指定会话时带 chatId 参数",
+  "ref": "hosts/windows/src/tools/system/mod.rs:211"
+ },
+ {
+  "fact": "系统语言经 `GetUserDefaultLocaleName` 读取",
+  "ref": "hosts/windows/src/tools/system/mod.rs:516"
+ },
+ {
+  "fact": "系统设置命名空间 system、secure、global 映射到 `HKCU` 下 Software\\Operit2 的子键",
+  "ref": "hosts/windows/src/tools/system/mod.rs:605"
+ },
+ {
   "fact": "Windows Host 明确表示不暴露历史前台使用时长且未配置使用记录器",
-  "ref": "hosts/windows/src/tools/system/mod.rs:870"
+  "ref": "hosts/windows/src/tools/system/mod.rs:827"
  },
  {
   "fact": "定位用 WinRT `Geolocator` 完成",
-  "ref": "hosts/windows/src/tools/system/mod.rs:882"
+  "ref": "hosts/windows/src/tools/system/mod.rs:840"
  },
  {
   "fact": "定位结果的 provider 为 `windows-geolocator`",
-  "ref": "hosts/windows/src/tools/system/mod.rs:944"
+  "ref": "hosts/windows/src/tools/system/mod.rs:902"
  },
  {
   "fact": "截图用 PowerShell 的 `CopyFromScreen` 截取整个虚拟桌面",
-  "ref": "hosts/windows/src/tools/system/mod.rs:305"
+  "ref": "hosts/windows/src/tools/system/mod.rs:262"
  },
  {
   "fact": "`captureScreenshotTo` 把截图字节经选定的 VFS 能力写入目标并删除原生暂存文件",
-  "ref": "hosts/windows/src/tools/system/mod.rs:199"
+  "ref": "hosts/windows/src/tools/system/mod.rs:148"
  },
  {
   "fact": "文本识别用 Windows.Media.Ocr 的 `OcrEngine` 的 `TryCreateFromLanguage` 创建引擎",
-  "ref": "hosts/windows/src/tools/system/mod.rs:387"
+  "ref": "hosts/windows/src/tools/system/mod.rs:344"
  },
  {
   "fact": "OCR 语言映射为 en-US、zh-Hans、ja、ko 四种标签",
-  "ref": "hosts/windows/src/tools/system/mod.rs:481"
+  "ref": "hosts/windows/src/tools/system/mod.rs:437"
  },
  {
   "fact": "OCR 高质量模式把图片放大 2 倍，但放大后宽或高超过 4096 时不放大",
@@ -441,27 +441,27 @@
  },
  {
   "fact": "通知历史通过 `UserNotificationListener` 的 Current 实例读取",
-  "ref": "hosts/windows/src/tools/system/mod.rs:775"
+  "ref": "hosts/windows/src/tools/system/mod.rs:733"
  },
  {
   "fact": "读取通知历史前须请求监听权限，未获 Allowed 即报错",
-  "ref": "hosts/windows/src/tools/system/mod.rs:781"
+  "ref": "hosts/windows/src/tools/system/mod.rs:738"
  },
  {
   "fact": "`listInstalledApps` 调用 packages 的 `list` 枚举已安装应用",
-  "ref": "hosts/windows/src/tools/system/mod.rs:159"
+  "ref": "hosts/windows/src/tools/system/mod.rs:108"
  },
  {
   "fact": "`uninstallApp` 转发给 packages 的 `operation`",
-  "ref": "hosts/windows/src/tools/system/mod.rs:155"
+  "ref": "hosts/windows/src/tools/system/mod.rs:104"
  },
  {
   "fact": "`startApp` 转发给 packages 的 `operation`",
-  "ref": "hosts/windows/src/tools/system/mod.rs:163"
+  "ref": "hosts/windows/src/tools/system/mod.rs:112"
  },
  {
   "fact": "`stopApp` 转发给 packages 的 `operation`",
-  "ref": "hosts/windows/src/tools/system/mod.rs:167"
+  "ref": "hosts/windows/src/tools/system/mod.rs:116"
  },
  {
   "fact": "应用目录枚举注册表 Uninstall 项与 `Get-AppxPackage` 的 Appx 包",

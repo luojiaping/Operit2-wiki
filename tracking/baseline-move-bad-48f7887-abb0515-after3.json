@@ -1,0 +1,89 @@
+{
+  "core-provider-services": {
+    "batch": "batch-02",
+    "facts": 203,
+    "bad": 3,
+    "items": [
+      "core-provider-services.md:107 `enable_retry` not within ±5 of any ref ['core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:956', 'core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:968']",
+      "core-provider-services.md:158 `CliToolModeSupport::buildCliPublicToolPrompts` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:1364']",
+      "core-provider-services.md:176 `modelConfig.apiProviderType` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:1758', 'core/crates/provider/services/src/chat/EnhancedAIService.rs:1809']"
+    ]
+  },
+  "core-tool-execution": {
+    "batch": "batch-02",
+    "facts": 124,
+    "bad": 17,
+    "items": [
+      "core-tool-execution.md:20 `ToolExposureMode` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:20 `FULL` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:20 `CLI` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:57 `proxy` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:156']",
+      "core-tool-execution.md:63 `ToolExposureMode` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:63 `FULL` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:63 `CLI` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:66 `CLI_SEARCH_TOOL_NAME` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:613']",
+      "core-tool-execution.md:66 `CLI_PROXY_TOOL_NAME` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:613']",
+      "core-tool-execution.md:72 `executeInvocations` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:404', 'core/crates/tool/services/src/ToolExecutionManager.rs:451']",
+      "core-tool-execution.md:73 `executeInvocations` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:404', 'core/crates/tool/services/src/ToolExecutionManager.rs:417', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1249']",
+      "core-tool-execution.md:73 `toolpkg_caller_context` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:404', 'core/crates/tool/services/src/ToolExecutionManager.rs:417', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1249']",
+      "core-tool-execution.md:87 `resolveTarget` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:1077', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1085']",
+      "core-tool-execution.md:165 `executeAccessPreflightAsync` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:796']",
+      "core-tool-execution.md:171 `toolpkg_caller_context` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:83', 'core/crates/tool/services/src/ToolExecutionManager.rs:93', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1249']",
+      "core-tool-execution.md:189 `ToolExposureMode` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:74']",
+      "core-tool-execution.md:219 `ToolRuntimeContext` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:417']"
+    ]
+  },
+  "core-runtime-services": {
+    "batch": "batch-03",
+    "facts": 261,
+    "bad": 2,
+    "items": [
+      "core-runtime-services.md:88 `chatMessagesWindowFlow` not within ±5 of any ref ['core/crates/runtime/application/src/services/ChatServiceCore.rs:2825']",
+      "core-runtime-services.md:196 `builtinSkillNames` not within ±5 of any ref ['core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:655']"
+    ]
+  },
+  "agent-loop-overview": {
+    "batch": "batch-04",
+    "facts": 135,
+    "bad": 6,
+    "items": [
+      "agent-loop-overview.facts.json#119 `ToolExposureMode` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:66",
+      "agent-loop-overview.facts.json#119 `Full` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:66",
+      "agent-loop-overview.facts.json#119 `Cli` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:66",
+      "agent-loop-overview.md:154 `ToolExposureMode` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:66']",
+      "agent-loop-overview.md:154 `Full` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:66']",
+      "agent-loop-overview.md:154 `Cli` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:66']"
+    ]
+  },
+  "app-cli": {
+    "batch": "batch-05",
+    "facts": 114,
+    "bad": 3,
+    "items": [
+      "app-cli.md:69 `operit` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:653']",
+      "app-cli.md:69 `operit2` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:653']",
+      "app-cli.md:100 `run` not within ±5 of any ref ['apps/cli/src/daemon.rs:474']"
+    ]
+  },
+  "host-apple": {
+    "batch": "batch-05",
+    "facts": 232,
+    "bad": 1,
+    "items": [
+      "host-apple.md:173 `Operit2.HostSecretStore` not within ±5 of any ref ['hosts/apple/src/tools/storage/mod.rs:82']"
+    ]
+  },
+  "migrate-operit1": {
+    "batch": "batch-11",
+    "facts": 70,
+    "bad": 6,
+    "items": [
+      "migrate-operit1.md:19 `Operit1ToOperit2ChatArchiveBridge` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:60 `Operit1ToOperit2ChatArchiveBridge` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:60 `Operit1RoomV10ToOperit2SqliteV30` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:60 `Operit1RoomV20ToOperit2SqliteV30` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:60 `Operit1RoomV21ToOperit2SqliteV30` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:102 `Operit1ToOperit2ChatArchiveBridge` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']"
+    ]
+  }
+}

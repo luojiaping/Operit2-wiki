@@ -176,7 +176,7 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - 运行时存储通过 `delegate_runtime_storage` 宏委托给内部 `storage`（`hosts/apple/src/tools/storage/mod.rs:19`）。
 - `defaultRuntimeRoot` 为 Library/Application Support 下的 Operit2/runtime（`hosts/apple/src/tools/storage/mod.rs:26`）。
 - `defaultWorkspaceRoot` 为 Library/Application Support 下的 Operit2/workspaces（`hosts/apple/src/tools/storage/mod.rs:33`）。
-- Keychain 服务名为 `Operit2.HostSecretStore`（`hosts/apple/src/tools/storage/mod.rs:80`）。
+- Keychain 服务名由 `apple_secret_service` 拼接 `app_storage_name` 与 `HostSecretStore` 生成，默认仍为 Operit2.HostSecretStore（`hosts/apple/src/tools/storage/mod.rs:82`）。
 - `readSecret` 用 `get_generic_password` 读 Keychain，未找到（错误码 `-25300`）时返回 `None`（`hosts/apple/src/tools/storage/mod.rs:50`）。
 - `writeSecret` 用 `set_generic_password` 写 Keychain（`hosts/apple/src/tools/storage/mod.rs:62`）。
 - `deleteSecret` 用 `delete_generic_password` 删 Keychain，未找到时同样视为成功（`hosts/apple/src/tools/storage/mod.rs:69`）。
@@ -284,7 +284,7 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 5. 链式注册 `NativeLocalInferenceHost` 作本地推理 Host（`hosts/macos/src/lib.rs:67`）。
 6. 链式注册 `ScriptUiAutomationHost` 作 UI 自动化 Host（`hosts/macos/src/lib.rs:68`）。
 7. 链式注册密钥库、WebSocket、HTTP 服务器、TCP 与串口 Host（`hosts/macos/src/lib.rs:72`）。
-8. 链式注册归档暂存、存储写入、运行时事件、事件调度器、JS 运行时、服务发现、任务调度器与插件 SDK IPC Host（`hosts/macos/src/lib.rs:79`）。
+8. 链式注册归档暂存、存储写入、运行时事件、事件调度器、JS 运行时、服务发现、任务调度器与插件 SDK IPC Host（`hosts/macos/src/lib.rs:80`）。
 
 ### 文件打开
 

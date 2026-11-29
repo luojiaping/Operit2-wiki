@@ -1,0 +1,698 @@
+{
+  "arch-binding": {
+    "batch": "batch-01",
+    "facts": 73,
+    "bad": 8,
+    "items": [
+      "arch-binding.md:35 `requestChangeRoute` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:947']",
+      "arch-binding.md:175 `requestChangeRoute` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:947']",
+      "arch-binding.md:192 `runtime.execute` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:989']",
+      "arch-binding.md:194 `BeforeChangeRoute` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1005']",
+      "arch-binding.md:196 `bindingStore.compareAndSet` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1069']",
+      "arch-binding.md:197 `installRouteBindingOnTarget` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1089']",
+      "arch-binding.md:198 `installRouteBindingOnTarget` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1135']",
+      "arch-binding.md:199 `AfterChangeRoute` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1110']"
+    ]
+  },
+  "arch-corenode": {
+    "batch": "batch-01",
+    "facts": 141,
+    "bad": 1,
+    "items": [
+      "arch-corenode.md:113 `nodes` not within ±5 of any ref ['core/crates/tool/services/src/tools/ToolRegistration.rs:195']"
+    ]
+  },
+  "arch-routing": {
+    "batch": "batch-01",
+    "facts": 94,
+    "bad": 13,
+    "items": [
+      "arch-routing.md:155 `synchronizeReachablePeerForReason` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1053']",
+      "arch-routing.md:156 `bindingStore.compareAndSet` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1069']",
+      "arch-routing.md:157 `installRouteBindingOnTarget` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1089']",
+      "arch-routing.md:158 `AfterChangeRoute` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1108']",
+      "arch-routing.md:158 `callChatCoreLifecycle` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1108']",
+      "arch-routing.md:158 `AfterChangeRoute` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1108']",
+      "arch-routing.md:162 `runtimeChatHistory` not within ±5 of any ref ['core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:582']",
+      "arch-routing.md:163 `extensionOwner` not within ±5 of any ref ['core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:556']",
+      "arch-routing.md:163 `MODEL_CONFIGURATION_OWNER` not within ±5 of any ref ['core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:556']",
+      "arch-routing.md:163 `extensionOwner` not within ±5 of any ref ['core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:556']",
+      "arch-routing.md:163 `profile.id` not within ±5 of any ref ['core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:556']",
+      "arch-routing.md:271 `AfterChangeRoute` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1108']",
+      "arch-routing.md:275 `runtimeChatHistory` not within ±5 of any ref ['core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:582']"
+    ]
+  },
+  "intro-overview": {
+    "batch": "batch-01",
+    "facts": 75,
+    "bad": 1,
+    "items": [
+      "intro-overview.md:207 `tools/dev_web_access_proxy.mjs` not within ±5 of any ref ['README.md:205', 'README.md:205']"
+    ]
+  },
+  "intro-preview": {
+    "batch": "batch-01",
+    "facts": 46,
+    "bad": 1,
+    "items": [
+      "intro-preview.md:26 `operit2 cli update check` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1741']"
+    ]
+  },
+  "intro-quickstart": {
+    "batch": "batch-01",
+    "facts": 88,
+    "bad": 16,
+    "items": [
+      "intro-quickstart.md:37 `operit2 cli link` not within ±5 of any ref ['apps/cli/src/cli/link.rs:1504']",
+      "intro-quickstart.md:76 `timeout_ms` not within ±5 of any ref ['apps/cli/src/cli/link.rs:871']",
+      "intro-quickstart.md:80 `operit2 cli link listen` not within ±5 of any ref ['README.md:46', 'apps/cli/src/cli/link.rs:1504', 'apps/cli/src/cli/link.rs:1514']",
+      "intro-quickstart.md:127 `runtime/vendor` not within ±5 of any ref ['apps/flutter/app/web/README.md:49']",
+      "intro-quickstart.md:131 `node tools/dev_web_access_proxy.mjs` not within ±5 of any ref ['README.md:208', 'README.md:211', 'apps/flutter/app/web/README.md:22']",
+      "intro-quickstart.md:131 `--upstream-port` not within ±5 of any ref ['README.md:208', 'README.md:211', 'apps/flutter/app/web/README.md:22']",
+      "intro-quickstart.md:131 `tools/dev_web_access_proxy.mjs` not within ±5 of any ref ['README.md:208', 'README.md:211', 'apps/flutter/app/web/README.md:22']",
+      "intro-quickstart.md:171 `run_link_command` not within ±5 of any ref ['apps/cli/src/cli/link.rs:125']",
+      "intro-quickstart.md:178 `operit2 cli link discover` not within ±5 of any ref ['apps/cli/src/cli/link.rs:1509', 'docs/device-space-lan-discovery.md:11']",
+      "intro-quickstart.md:179 `operit2 cli link qr` not within ±5 of any ref ['apps/cli/src/cli/link.rs:1510']",
+      "intro-quickstart.md:180 `operit://` not within ±5 of any ref ['apps/cli/src/cli/link.rs:271']",
+      "intro-quickstart.md:182 `requestDeviceSpaceJoin` not within ±5 of any ref ['apps/cli/src/cli/link.rs:996']",
+      "intro-quickstart.md:183 `incomingDeviceSpaceJoins` not within ±5 of any ref ['apps/cli/src/cli/link.rs:1030']",
+      "intro-quickstart.md:183 `decideDeviceSpaceJoin` not within ±5 of any ref ['apps/cli/src/cli/link.rs:1030']",
+      "intro-quickstart.md:184 `outgoingDeviceSpaceJoins` not within ±5 of any ref ['apps/cli/src/cli/link.rs:1003']",
+      "intro-quickstart.md:185 `refreshDeviceSpaceJoin` not within ±5 of any ref ['apps/cli/src/cli/link.rs:1021']"
+    ]
+  },
+  "core-foundation": {
+    "batch": "batch-02",
+    "facts": 271,
+    "bad": 9,
+    "items": [
+      "core-foundation.md:16 `HostEnvironmentDescriptor` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:103']",
+      "core-foundation.md:17 `HostPlatform` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:483']",
+      "core-foundation.md:18 `HostPrivilege` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:496']",
+      "core-foundation.md:19 `HostIsolation` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:506']",
+      "core-foundation.md:20 `HostCapability` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:532']",
+      "core-foundation.md:21 `HostOnboardingRequirement` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:540']",
+      "core-foundation.md:22 `HostResult` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:52']",
+      "core-foundation.md:23 `HostErrorKind` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:964']",
+      "core-foundation.md:38 `TerminalHost` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:1921']"
+    ]
+  },
+  "core-overview": {
+    "batch": "batch-02",
+    "facts": 102,
+    "bad": 5,
+    "items": [
+      "core-overview.md:29 `ToolRuntimeSupport` not within ±5 of any ref ['core/crates/tool/services/src/runtime_support.rs:397']",
+      "core-overview.md:105 `ToolRuntimeSupport` not within ±5 of any ref ['core/crates/tool/services/src/runtime_support.rs:397', 'core/crates/tool/services/src/runtime_support.rs:397']",
+      "core-overview.md:112 `AIToolHandler` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:1225', 'core/crates/tool/services/Cargo.toml:2']",
+      "core-overview.md:112 `JsExecutionHost` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:1225', 'core/crates/tool/services/Cargo.toml:2']",
+      "core-overview.md:173 `ToolRuntimeSupport` not within ±5 of any ref ['core/crates/tool/services/src/runtime_support.rs:397']"
+    ]
+  },
+  "core-provider-services": {
+    "batch": "batch-02",
+    "facts": 203,
+    "bad": 3,
+    "items": [
+      "core-provider-services.md:107 `enable_retry` not within ±5 of any ref ['core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:956', 'core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:968']",
+      "core-provider-services.md:158 `CliToolModeSupport::buildCliPublicToolPrompts` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:1364']",
+      "core-provider-services.md:176 `modelConfig.apiProviderType` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:1758', 'core/crates/provider/services/src/chat/EnhancedAIService.rs:1809']"
+    ]
+  },
+  "core-tool-execution": {
+    "batch": "batch-02",
+    "facts": 124,
+    "bad": 17,
+    "items": [
+      "core-tool-execution.md:20 `ToolExposureMode` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:20 `FULL` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:20 `CLI` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:57 `proxy` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:156']",
+      "core-tool-execution.md:63 `ToolExposureMode` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:63 `FULL` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:63 `CLI` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:66 `CLI_SEARCH_TOOL_NAME` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:613']",
+      "core-tool-execution.md:66 `CLI_PROXY_TOOL_NAME` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:613']",
+      "core-tool-execution.md:72 `executeInvocations` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:404', 'core/crates/tool/services/src/ToolExecutionManager.rs:451']",
+      "core-tool-execution.md:73 `executeInvocations` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:404', 'core/crates/tool/services/src/ToolExecutionManager.rs:417', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1249']",
+      "core-tool-execution.md:73 `toolpkg_caller_context` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:404', 'core/crates/tool/services/src/ToolExecutionManager.rs:417', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1249']",
+      "core-tool-execution.md:87 `resolveTarget` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:1077', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1085']",
+      "core-tool-execution.md:165 `executeAccessPreflightAsync` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:796']",
+      "core-tool-execution.md:171 `toolpkg_caller_context` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:83', 'core/crates/tool/services/src/ToolExecutionManager.rs:93', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1249']",
+      "core-tool-execution.md:189 `ToolExposureMode` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:74']",
+      "core-tool-execution.md:219 `ToolRuntimeContext` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:417']"
+    ]
+  },
+  "core-command": {
+    "batch": "batch-03",
+    "facts": 94,
+    "bad": 25,
+    "items": [
+      "core-command.facts.json#13 `resolveResourcePath` not within ±5 of core/crates/command/core/src/lib.rs:32",
+      "core-command.facts.json#14 `ToolExposureMode::CLI` not within ±5 of core/crates/command/core/src/lib.rs:60",
+      "core-command.facts.json#20 `value()` not within ±5 of core/crates/command/core/src/commands/chat.rs:61",
+      "core-command.facts.json#24 `core has no active chat` not within ±5 of core/crates/command/core/src/commands/chat.rs:158",
+      "core-command.facts.json#37 `chat branch` not within ±5 of core/crates/command/core/src/commands/chat.rs:484",
+      "core-command.facts.json#39 `--reply-to` not within ±5 of core/crates/command/core/src/commands/chat.rs:540",
+      "core-command.facts.json#40 `AttachmentTransferManager::getInstance` not within ±5 of core/crates/command/core/src/commands/chat.rs:606",
+      "core-command.facts.json#40 `application.hostManager` not within ±5 of core/crates/command/core/src/commands/chat.rs:606",
+      "core-command.facts.json#41 `importNativeAttachment` not within ±5 of core/crates/command/core/src/commands/chat.rs:613",
+      "core-command.facts.json#41 `command_file_path` not within ±5 of core/crates/command/core/src/commands/chat.rs:613",
+      "core-command.facts.json#42 `toolHandler` not within ±5 of core/crates/command/core/src/commands/chat.rs:632",
+      "core-command.facts.json#42 `runtimeSupport()` not within ±5 of core/crates/command/core/src/commands/chat.rs:632",
+      "core-command.facts.json#42 `sendChatMessage` not within ±5 of core/crates/command/core/src/commands/chat.rs:632",
+      "core-command.facts.json#43 `Chat send has no selected conversation` not within ±5 of core/crates/command/core/src/commands/chat.rs:599",
+      "core-command.md:41 `resolveResourcePath` not within ±5 of any ref ['core/crates/command/core/src/lib.rs:32']",
+      "core-command.md:42 `ToolExposureMode::CLI` not within ±5 of any ref ['core/crates/command/core/src/lib.rs:60']",
+      "core-command.md:62 `AttachmentTransferManager::getInstance` not within ±5 of any ref ['core/crates/command/core/src/commands/chat.rs:606']",
+      "core-command.md:62 `application.hostManager` not within ±5 of any ref ['core/crates/command/core/src/commands/chat.rs:606']",
+      "core-command.md:83 `requireChatExists` not within ±5 of any ref ['core/crates/command/core/src/commands/chat.rs:600']",
+      "core-command.md:84 `currentChatIdFlow` not within ±5 of any ref ['core/crates/command/core/src/commands/chat.rs:598']",
+      "core-command.md:102 `print_chat_usage` not within ±5 of any ref ['core/crates/command/core/src/commands/chat.rs:711']",
+      "core-command.md:104 `print_chat_usage` not within ±5 of any ref ['core/crates/command/core/src/commands/chat.rs:709']",
+      "core-command.md:104 `chat new` not within ±5 of any ref ['core/crates/command/core/src/commands/chat.rs:709']",
+      "core-command.md:137 `AttachmentTransferManager` not within ±5 of any ref ['core/crates/command/core/src/commands/chat.rs:606']",
+      "core-command.md:138 `sendChatMessage` not within ±5 of any ref ['core/crates/command/core/src/commands/chat.rs:633']"
+    ]
+  },
+  "core-node-runtime": {
+    "batch": "batch-03",
+    "facts": 243,
+    "bad": 61,
+    "items": [
+      "core-node-runtime.md:30 `callSpaceWithOrigin` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:978']",
+      "core-node-runtime.md:41 `callSpaceWithOrigin` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:978']",
+      "core-node-runtime.md:41 `generated_space_call_route` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:978']",
+      "core-node-runtime.md:42 `generated_core_call_route` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:995']",
+      "core-node-runtime.md:42 `address` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:995']",
+      "core-node-runtime.md:43 `prepareCreationBinding` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:998']",
+      "core-node-runtime.md:45 `shouldRoute` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2356']",
+      "core-node-runtime.md:45 `coreForceLocal` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2356']",
+      "core-node-runtime.md:46 `CORE_BINDING_NOT_FOUND` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2376']",
+      "core-node-runtime.md:47 `shouldRouteWatch` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2389']",
+      "core-node-runtime.md:47 `coreForceLocal` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2389']",
+      "core-node-runtime.md:48 `shouldUseLocalWatchSource` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2424']",
+      "core-node-runtime.md:48 `coreForceLocal` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2424']",
+      "core-node-runtime.md:49 `targetNodeId` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2445']",
+      "core-node-runtime.md:50 `targetNodeId` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2445']",
+      "core-node-runtime.md:57 `requireCallPermission` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2185']",
+      "core-node-runtime.md:58 `watchBindingFlow` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2305']",
+      "core-node-runtime.md:59 `localStream` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2489']",
+      "core-node-runtime.md:72 `nodeId` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:1686']",
+      "core-node-runtime.md:72 `generation` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:1686']",
+      "core-node-runtime.md:73 `prepareCreationBinding` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:940']",
+      "core-node-runtime.md:73 `createBindingCapability` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:940']",
+      "core-node-runtime.md:74 `compareAndSet` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:949']",
+      "core-node-runtime.md:75 `ROUTE_UNAVAILABLE` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:947']",
+      "core-node-runtime.md:76 `sort_by_key` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:952']",
+      "core-node-runtime.md:77 `ROUTE_UNAVAILABLE` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:961']",
+      "core-node-runtime.md:78 `SyncApplyImmediateBindingOperation` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:967']",
+      "core-node-runtime.md:95 `SPACE_TOO_LARGE` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:1869']",
+      "core-node-runtime.md:96 `routeTtl` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:695']",
+      "core-node-runtime.md:97 `CORE_NODE_ROUTE_TTL_EXHAUSTED` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:732']",
+      "core-node-runtime.md:99 `CORE_NODE_UNREACHABLE` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:777']",
+      "core-node-runtime.md:100 `Previous` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:806']",
+      "core-node-runtime.md:100 `Origin` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:806']",
+      "core-node-runtime.md:100 `Target` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:806']",
+      "core-node-runtime.md:101 `SPACE_ID_MISMATCH` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:788']",
+      "core-node-runtime.md:102 `PEER_NOT_AUTHORIZED` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:1910']",
+      "core-node-runtime.md:102 `CORE_NODE_REVOKED` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:1910']",
+      "core-node-runtime.md:103 `NODE_SPACE_TARGET` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:823']",
+      "core-node-runtime.md:104 `peers.call` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:836']",
+      "core-node-runtime.md:127 `DEVICE_TOOL_TARGET` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:1281']",
+      "core-node-runtime.md:127 `DEVICE_TOOL_MODE_INVALID` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:1281']",
+      "core-node-runtime.md:134 `generated_space_watch_route` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:1794']",
+      "core-node-runtime.md:135 `SPACE_ROUTE_NOT_FOUND` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:1812']",
+      "core-node-runtime.md:222 `peerProgress` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:1963']",
+      "core-node-runtime.md:223 `synchronizeRequestedPeer` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:1969']",
+      "core-node-runtime.md:224 `callSpaceWithOrigin` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2004']",
+      "core-node-runtime.md:225 `localCore.callSpace` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2011']",
+      "core-node-runtime.md:297 `callSpaceWithOrigin` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:976']",
+      "core-node-runtime.md:298 `prepareCreationBinding` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:938']",
+      "core-node-runtime.md:299 `callNode` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:817']",
+      "core-node-runtime.md:299 `NODE_SPACE_TARGET` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:817']",
+      "core-node-runtime.md:306 `shouldRoute` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2356']",
+      "core-node-runtime.md:307 `shouldUseLocalWatchSource` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2424']",
+      "core-node-runtime.md:344 `callSpaceWithOrigin` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:978']",
+      "core-node-runtime.md:344 `generated_space_call_route` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:978']",
+      "core-node-runtime.md:345 `generated_core_call_route` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:995']",
+      "core-node-runtime.md:345 `address` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:995']",
+      "core-node-runtime.md:346 `prepareCreationBinding` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:998']",
+      "core-node-runtime.md:352 `CORE_NODE_ROUTE_TTL_EXHAUSTED` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:732']",
+      "core-node-runtime.md:355 `localCore.callSpace` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2004', 'core/crates/node/runtime/src/CoreNodeRouter.rs:2011']",
+      "core-node-runtime.md:357 `watchBindingFlow` not within ±5 of any ref ['core/crates/node/runtime/src/CoreNodeRouter.rs:2305']"
+    ]
+  },
+  "core-proxy": {
+    "batch": "batch-03",
+    "facts": 140,
+    "bad": 9,
+    "items": [
+      "core-proxy.md:129 `spaceRuntime` not within ±5 of any ref ['core/crates/proxy/local/src/lib.rs:131']",
+      "core-proxy.md:134 `operit_command_core::run_core_command` not within ±5 of any ref ['core/crates/proxy/local/src/lib.rs:192']",
+      "core-proxy.md:136 `generatedTargetForType` not within ±5 of any ref ['core/crates/proxy/local/src/lib.rs:76']",
+      "core-proxy.md:137 `toolRuntimeSupport` not within ±5 of any ref ['core/crates/proxy/local/src/lib.rs:87']",
+      "core-proxy.md:146 `CoreCallResponse::ok` not within ±5 of any ref ['core/crates/proxy/local/src/lib.rs:317']",
+      "core-proxy.md:146 `CoreCallResponse::err` not within ±5 of any ref ['core/crates/proxy/local/src/lib.rs:317']",
+      "core-proxy.md:150 `generated_dispatch_core_proxy_watch_snapshot` not within ±5 of any ref ['core/crates/proxy/local/src/lib.rs:445']",
+      "core-proxy.md:156 `generated_open_reverse_stream` not within ±5 of any ref ['core/crates/proxy/local/src/lib.rs:121']",
+      "core-proxy.md:175 `openPushLocal` not within ±5 of any ref ['core/crates/proxy/local/src/lib.rs:413']"
+    ]
+  },
+  "core-runtime-data": {
+    "batch": "batch-03",
+    "facts": 128,
+    "bad": 2,
+    "items": [
+      "core-runtime-data.md:68 `buildChatArchiveFromOperit1ToOperit2DatabaseBridge` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:711']",
+      "core-runtime-data.md:73 `Operit1RoomV21ToOperit2SqliteV30` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:783']"
+    ]
+  },
+  "core-runtime-services": {
+    "batch": "batch-03",
+    "facts": 261,
+    "bad": 2,
+    "items": [
+      "core-runtime-services.md:88 `chatMessagesWindowFlow` not within ±5 of any ref ['core/crates/runtime/application/src/services/ChatServiceCore.rs:2825']",
+      "core-runtime-services.md:196 `builtinSkillNames` not within ±5 of any ref ['core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:655']"
+    ]
+  },
+  "agent-chat-branch": {
+    "batch": "batch-04",
+    "facts": 119,
+    "bad": 6,
+    "items": [
+      "agent-chat-branch.md:180 `historyPolicy` not within ±5 of any ref ['docs/chat-send-api.md:282']",
+      "agent-chat-branch.md:180 `isolateParticipants` not within ±5 of any ref ['docs/chat-send-api.md:282']",
+      "agent-chat-branch.md:180 `labelUserMessages` not within ±5 of any ref ['docs/chat-send-api.md:282']",
+      "agent-chat-branch.md:181 `[From role: name]` not within ±5 of any ref ['docs/chat-send-api.md:289']",
+      "agent-chat-branch.md:182 `[From user]` not within ±5 of any ref ['docs/chat-send-api.md:291']",
+      "agent-chat-branch.md:183 `chat-send-contracts.test.mjs` not within ±5 of any ref ['docs/chat-send-api.md:243']"
+    ]
+  },
+  "agent-hooks": {
+    "batch": "batch-04",
+    "facts": 95,
+    "bad": 9,
+    "items": [
+      "agent-hooks.facts.json#91 `before_prepare_summary_prompt` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:500",
+      "agent-hooks.facts.json#91 `buildSummaryPreparedHistory` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:500",
+      "agent-hooks.facts.json#91 `prepared_history` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:500",
+      "agent-hooks.facts.json#92 `reconcileSummaryPreparedHistory` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:514",
+      "agent-hooks.facts.json#94 `ToolPkgSummaryHookObjectResult` not within ±5 of core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1052",
+      "agent-hooks.md:133 `before_prepare_summary_prompt` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:500']",
+      "agent-hooks.md:133 `buildSummaryPreparedHistory` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:500']",
+      "agent-hooks.md:133 `prepared_history` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:500']",
+      "agent-hooks.md:134 `reconcileSummaryPreparedHistory` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:514']"
+    ]
+  },
+  "agent-loop-overview": {
+    "batch": "batch-04",
+    "facts": 135,
+    "bad": 6,
+    "items": [
+      "agent-loop-overview.facts.json#119 `ToolExposureMode` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:66",
+      "agent-loop-overview.facts.json#119 `Full` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:66",
+      "agent-loop-overview.facts.json#119 `Cli` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:66",
+      "agent-loop-overview.md:154 `ToolExposureMode` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:66']",
+      "agent-loop-overview.md:154 `Full` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:66']",
+      "agent-loop-overview.md:154 `Cli` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:66']"
+    ]
+  },
+  "agent-slash": {
+    "batch": "batch-04",
+    "facts": 90,
+    "bad": 16,
+    "items": [
+      "agent-slash.md:22 `CLI_COMMANDS` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1575']",
+      "agent-slash.md:58 `--json` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1631']",
+      "agent-slash.md:59 `CLI_COMMANDS` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1637']",
+      "agent-slash.md:91 `daemon` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:157']",
+      "agent-slash.md:92 `run_chat_shell_command_with_core` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:178']",
+      "agent-slash.md:93 `shell` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:185']",
+      "agent-slash.md:93 `run_shell_command` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:185']",
+      "agent-slash.md:94 `read_cli_plugin_commands` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:161']",
+      "agent-slash.md:97 `CLI_COMMANDS` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1575']",
+      "agent-slash.md:99 `--json` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1229']",
+      "agent-slash.md:100 `cli_core_command_args` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1219']",
+      "agent-slash.md:100 `--cwd` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1219']",
+      "agent-slash.md:121 `CLI_COMMANDS` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1575']",
+      "agent-slash.md:123 `run_core_command_and_print` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1223']",
+      "agent-slash.md:124 `print_root_usage` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1555']",
+      "agent-slash.md:137 `read_cli_plugin_commands` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:161']"
+    ]
+  },
+  "app-cli": {
+    "batch": "batch-05",
+    "facts": 114,
+    "bad": 3,
+    "items": [
+      "app-cli.md:69 `operit` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:653']",
+      "app-cli.md:69 `operit2` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:653']",
+      "app-cli.md:100 `run` not within ±5 of any ref ['apps/cli/src/daemon.rs:474']"
+    ]
+  },
+  "host-apple": {
+    "batch": "batch-05",
+    "facts": 232,
+    "bad": 1,
+    "items": [
+      "host-apple.md:173 `Operit2.HostSecretStore` not within ±5 of any ref ['hosts/apple/src/tools/storage/mod.rs:80']"
+    ]
+  },
+  "host-common": {
+    "batch": "batch-05",
+    "facts": 202,
+    "bad": 4,
+    "items": [
+      "host-common.facts.json#26 `NativeHostRuntimeTaskSchedulerHost` not within ±5 of hosts/common/operit-host-native-common/src/lib.rs:61",
+      "host-common.facts.json#26 `NativeTaskHandle` not within ±5 of hosts/common/operit-host-native-common/src/lib.rs:61",
+      "host-common.md:60 `NativeHostRuntimeTaskSchedulerHost` not within ±5 of any ref ['hosts/common/operit-host-native-common/src/lib.rs:61']",
+      "host-common.md:60 `NativeTaskHandle` not within ±5 of any ref ['hosts/common/operit-host-native-common/src/lib.rs:61']"
+    ]
+  },
+  "host-linux": {
+    "batch": "batch-05",
+    "facts": 183,
+    "bad": 2,
+    "items": [
+      "host-linux.md:126 `validateSecretKey` not within ±5 of any ref ['hosts/linux/src/tools/storage/mod.rs:190']",
+      "host-linux.md:284 `validateSecretKey` not within ±5 of any ref ['hosts/linux/src/tools/storage/mod.rs:190']"
+    ]
+  },
+  "host-ohos": {
+    "batch": "batch-05",
+    "facts": 179,
+    "bad": 55,
+    "items": [
+      "host-ohos.facts.json#51 `backendForTerminal` not within ±5 of hosts/ohos/src/terminal.rs:262",
+      "host-ohos.facts.json#60 `readRootfsSha256` not within ±5 of hosts/ohos/src/terminal.rs:768",
+      "host-ohos.facts.json#67 `bin/busybox` not within ±5 of hosts/ohos/src/terminal.rs:835",
+      "host-ohos.facts.json#67 `sbin/apk` not within ±5 of hosts/ohos/src/terminal.rs:835",
+      "host-ohos.facts.json#67 `usr/bin/python3` not within ±5 of hosts/ohos/src/terminal.rs:835",
+      "host-ohos.facts.json#67 `usr/bin/node` not within ±5 of hosts/ohos/src/terminal.rs:835",
+      "host-ohos.facts.json#67 `usr/bin/uv` not within ±5 of hosts/ohos/src/terminal.rs:835",
+      "host-ohos.facts.json#67 `usr/bin/pnpm` not within ±5 of hosts/ohos/src/terminal.rs:835",
+      "host-ohos.facts.json#67 `usr/bin/tesseract` not within ±5 of hosts/ohos/src/terminal.rs:835",
+      "host-ohos.facts.json#67 `usr/bin/pdftoppm` not within ±5 of hosts/ohos/src/terminal.rs:835",
+      "host-ohos.facts.json#70 `createVrootShell` not within ±5 of hosts/ohos/src/terminal.rs:675",
+      "host-ohos.facts.json#73 `terminalInfo` not within ±5 of hosts/ohos/src/terminal.rs:447",
+      "host-ohos.facts.json#75 `/bin/sh` not within ±5 of hosts/ohos/src/terminal.rs:463",
+      "host-ohos.facts.json#76 `startPtySession` not within ±5 of hosts/ohos/src/terminal.rs:474",
+      "host-ohos.facts.json#78 `QEMU_VROOT_TERMINAL` not within ±5 of hosts/ohos/src/terminal.rs:562",
+      "host-ohos.facts.json#79 `executeHiddenCommand` not within ±5 of hosts/ohos/src/terminal.rs:624",
+      "host-ohos.facts.json#80 `listSessions` not within ±5 of hosts/ohos/src/terminal.rs:541",
+      "host-ohos.facts.json#81 `closePtySession` not within ±5 of hosts/ohos/src/terminal.rs:534",
+      "host-ohos.md:78 `backendForTerminal` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:262']",
+      "host-ohos.md:82 `terminalInfo` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:447']",
+      "host-ohos.md:84 `/bin/sh` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:463']",
+      "host-ohos.md:86 `startPtySession` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:474']",
+      "host-ohos.md:88 `QEMU_VROOT_TERMINAL` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:562']",
+      "host-ohos.md:89 `executeHiddenCommand` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:624']",
+      "host-ohos.md:90 `listSessions` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:541']",
+      "host-ohos.md:91 `closePtySession` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:534']",
+      "host-ohos.md:101 `readRootfsSha256` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:768']",
+      "host-ohos.md:112 `bin/busybox` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:112 `sbin/apk` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:112 `usr/bin/python3` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:112 `usr/bin/node` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:112 `usr/bin/uv` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:112 `usr/bin/pnpm` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:112 `usr/bin/tesseract` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:112 `usr/bin/pdftoppm` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:113 `createVrootShell` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:675']",
+      "host-ohos.md:242 `readRootfsSha256` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:768']",
+      "host-ohos.md:243 `bin/busybox` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:243 `sbin/apk` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:243 `usr/bin/python3` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:243 `usr/bin/node` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:243 `usr/bin/uv` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:243 `usr/bin/pnpm` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:243 `usr/bin/tesseract` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:243 `usr/bin/pdftoppm` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:244 `createVrootShell` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:675']",
+      "host-ohos.md:245 `terminalInfo` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:447']",
+      "host-ohos.md:268 `bin/busybox` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:268 `sbin/apk` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:268 `usr/bin/python3` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:268 `usr/bin/node` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:268 `usr/bin/uv` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:268 `usr/bin/pnpm` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:268 `usr/bin/tesseract` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']",
+      "host-ohos.md:268 `usr/bin/pdftoppm` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:835']"
+    ]
+  },
+  "host-web": {
+    "batch": "batch-05",
+    "facts": 166,
+    "bad": 14,
+    "items": [
+      "host-web.facts.json#38 `serialPortHost` not within ±5 of core/crates/foundation/host-api/src/HostManager.rs:425",
+      "host-web.facts.json#38 `serviceDiscoveryHost` not within ±5 of core/crates/foundation/host-api/src/HostManager.rs:425",
+      "host-web.facts.json#39 `composeDslWebViewHost` not within ±5 of core/crates/foundation/host-api/src/HostManager.rs:420",
+      "host-web.facts.json#40 `robotFaceHost` not within ±5 of core/crates/foundation/host-api/src/HostManager.rs:434",
+      "host-web.facts.json#40 `ttsSynthesisHost` not within ±5 of core/crates/foundation/host-api/src/HostManager.rs:434",
+      "host-web.facts.json#41 `pluginSdkIpcHost` not within ±5 of core/crates/foundation/host-api/src/HostManager.rs:449",
+      "host-web.facts.json#41 `coreCommandExecutor` not within ±5 of core/crates/foundation/host-api/src/HostManager.rs:449",
+      "host-web.md:71 `serialPortHost` not within ±5 of any ref ['core/crates/foundation/host-api/src/HostManager.rs:425']",
+      "host-web.md:71 `serviceDiscoveryHost` not within ±5 of any ref ['core/crates/foundation/host-api/src/HostManager.rs:425']",
+      "host-web.md:72 `composeDslWebViewHost` not within ±5 of any ref ['core/crates/foundation/host-api/src/HostManager.rs:420']",
+      "host-web.md:73 `robotFaceHost` not within ±5 of any ref ['core/crates/foundation/host-api/src/HostManager.rs:434']",
+      "host-web.md:73 `ttsSynthesisHost` not within ±5 of any ref ['core/crates/foundation/host-api/src/HostManager.rs:434']",
+      "host-web.md:74 `pluginSdkIpcHost` not within ±5 of any ref ['core/crates/foundation/host-api/src/HostManager.rs:449']",
+      "host-web.md:74 `coreCommandExecutor` not within ±5 of any ref ['core/crates/foundation/host-api/src/HostManager.rs:449']"
+    ]
+  },
+  "host-windows": {
+    "batch": "batch-05",
+    "facts": 225,
+    "bad": 62,
+    "items": [
+      "host-windows.facts.json#13 `NativeSerialPortHost` not within ±5 of hosts/windows/src/lib.rs:64",
+      "host-windows.facts.json#94 `applicationUpdateTarget` not within ±5 of hosts/windows/src/tools/system/mod.rs:119",
+      "host-windows.facts.json#94 `target` not within ±5 of hosts/windows/src/tools/system/mod.rs:119",
+      "host-windows.facts.json#95 `installApp` not within ±5 of hosts/windows/src/tools/system/mod.rs:147",
+      "host-windows.facts.json#95 `AppInstallTiming` not within ±5 of hosts/windows/src/tools/system/mod.rs:147",
+      "host-windows.facts.json#95 `prepare` not within ±5 of hosts/windows/src/tools/system/mod.rs:147",
+      "host-windows.facts.json#96 `request_windows_install_app` not within ±5 of hosts/windows/src/tools/system/mod.rs:660",
+      "host-windows.facts.json#96 `installPortableApp` not within ±5 of hosts/windows/src/tools/system/mod.rs:660",
+      "host-windows.facts.json#97 `Add-AppxPackage` not within ±5 of hosts/windows/src/tools/system/mod.rs:679",
+      "host-windows.facts.json#98 `installer_opened` not within ±5 of hosts/windows/src/tools/system/mod.rs:685",
+      "host-windows.facts.json#99 `ToastNotificationManager` not within ±5 of hosts/windows/src/tools/system/mod.rs:241",
+      "host-windows.facts.json#101 `GetUserDefaultLocaleName` not within ±5 of hosts/windows/src/tools/system/mod.rs:559",
+      "host-windows.facts.json#102 `HKCU` not within ±5 of hosts/windows/src/tools/system/mod.rs:637",
+      "host-windows.facts.json#104 `Geolocator` not within ±5 of hosts/windows/src/tools/system/mod.rs:882",
+      "host-windows.facts.json#105 `windows-geolocator` not within ±5 of hosts/windows/src/tools/system/mod.rs:944",
+      "host-windows.facts.json#106 `CopyFromScreen` not within ±5 of hosts/windows/src/tools/system/mod.rs:305",
+      "host-windows.facts.json#107 `captureScreenshotTo` not within ±5 of hosts/windows/src/tools/system/mod.rs:199",
+      "host-windows.facts.json#108 `OcrEngine` not within ±5 of hosts/windows/src/tools/system/mod.rs:387",
+      "host-windows.facts.json#108 `TryCreateFromLanguage` not within ±5 of hosts/windows/src/tools/system/mod.rs:387",
+      "host-windows.facts.json#111 `UserNotificationListener` not within ±5 of hosts/windows/src/tools/system/mod.rs:775",
+      "host-windows.facts.json#113 `listInstalledApps` not within ±5 of hosts/windows/src/tools/system/mod.rs:159",
+      "host-windows.facts.json#113 `list` not within ±5 of hosts/windows/src/tools/system/mod.rs:159",
+      "host-windows.facts.json#114 `uninstallApp` not within ±5 of hosts/windows/src/tools/system/mod.rs:155",
+      "host-windows.facts.json#114 `operation` not within ±5 of hosts/windows/src/tools/system/mod.rs:155",
+      "host-windows.facts.json#115 `startApp` not within ±5 of hosts/windows/src/tools/system/mod.rs:163",
+      "host-windows.facts.json#115 `operation` not within ±5 of hosts/windows/src/tools/system/mod.rs:163",
+      "host-windows.facts.json#116 `stopApp` not within ±5 of hosts/windows/src/tools/system/mod.rs:167",
+      "host-windows.facts.json#116 `operation` not within ±5 of hosts/windows/src/tools/system/mod.rs:167",
+      "host-windows.md:45 `NativeSerialPortHost` not within ±5 of any ref ['hosts/windows/src/lib.rs:64']",
+      "host-windows.md:153 `applicationUpdateTarget` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:119']",
+      "host-windows.md:153 `target` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:119']",
+      "host-windows.md:154 `installApp` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:147']",
+      "host-windows.md:154 `AppInstallTiming` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:147']",
+      "host-windows.md:154 `prepare` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:147']",
+      "host-windows.md:155 `request_windows_install_app` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:660']",
+      "host-windows.md:155 `installPortableApp` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:660']",
+      "host-windows.md:156 `Add-AppxPackage` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:679']",
+      "host-windows.md:157 `installer_opened` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:685']",
+      "host-windows.md:158 `ToastNotificationManager` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:241']",
+      "host-windows.md:160 `GetUserDefaultLocaleName` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:559']",
+      "host-windows.md:161 `HKCU` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:637']",
+      "host-windows.md:163 `Geolocator` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:882']",
+      "host-windows.md:164 `windows-geolocator` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:944']",
+      "host-windows.md:165 `CopyFromScreen` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:305']",
+      "host-windows.md:166 `captureScreenshotTo` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:199']",
+      "host-windows.md:167 `OcrEngine` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:387']",
+      "host-windows.md:167 `TryCreateFromLanguage` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:387']",
+      "host-windows.md:170 `UserNotificationListener` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:775']",
+      "host-windows.md:172 `listInstalledApps` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:159']",
+      "host-windows.md:172 `list` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:159']",
+      "host-windows.md:173 `uninstallApp` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:155']",
+      "host-windows.md:173 `operation` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:155']",
+      "host-windows.md:174 `startApp` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:163']",
+      "host-windows.md:174 `operation` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:163']",
+      "host-windows.md:175 `stopApp` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:167']",
+      "host-windows.md:175 `operation` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:167']",
+      "host-windows.md:337 `applicationUpdateTarget` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:119']",
+      "host-windows.md:337 `target` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:119']",
+      "host-windows.md:340 `captureScreenshotTo` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:199']",
+      "host-windows.md:363 `installApp` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:147']",
+      "host-windows.md:363 `AfterProcessExit` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:147']",
+      "host-windows.md:363 `prepare` not within ±5 of any ref ['hosts/windows/src/tools/system/mod.rs:147']"
+    ]
+  },
+  "sync-progress": {
+    "batch": "batch-07",
+    "facts": 160,
+    "bad": 6,
+    "items": [
+      "sync-progress.facts.json#160 `afterJoined` not within ±5 of core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418",
+      "sync-progress.facts.json#160 `scheduleSynchronization(\"space_joined\")` not within ±5 of core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418",
+      "sync-progress.md:233 `afterJoined` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418']",
+      "sync-progress.md:233 `scheduleSynchronization(\"space_joined\")` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418']",
+      "sync-progress.md:247 `afterJoined` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418']",
+      "sync-progress.md:247 `scheduleSynchronization(\"space_joined\")` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418']"
+    ]
+  },
+  "sync-vfs": {
+    "batch": "batch-07",
+    "facts": 159,
+    "bad": 6,
+    "items": [
+      "sync-vfs.facts.json#143 `backend` not within ±5 of core/crates/foundation/vfs/src/PathMapper.rs:521",
+      "sync-vfs.facts.json#143 `root` not within ±5 of core/crates/foundation/vfs/src/PathMapper.rs:521",
+      "sync-vfs.facts.json#150 `windowsDriveEntries` not within ±5 of core/crates/foundation/vfs/src/PathMapper.rs:786",
+      "sync-vfs.md:85 `windowsDriveEntries` not within ±5 of any ref ['core/crates/foundation/vfs/src/PathMapper.rs:786']",
+      "sync-vfs.md:99 `backend` not within ±5 of any ref ['core/crates/foundation/vfs/src/PathMapper.rs:521']",
+      "sync-vfs.md:99 `root` not within ±5 of any ref ['core/crates/foundation/vfs/src/PathMapper.rs:521']"
+    ]
+  },
+  "ui-display": {
+    "batch": "batch-08",
+    "facts": 86,
+    "bad": 19,
+    "items": [
+      "ui-display.facts.json#77 `AddVisual(visual, FALSE, nullptr)` not within ±5 of docs/webview-rendering.md:67",
+      "ui-display.facts.json#79 `apps/flutter/app/.fvmrc` not within ±5 of docs/webview-rendering.md:70",
+      "ui-display.facts.json#80 `OperitSafeWebView` not within ±5 of docs/webview-rendering.md:82",
+      "ui-display.facts.json#82 `CALayerInvalidGeometry` not within ±5 of docs/webview-rendering.md:84",
+      "ui-display.facts.json#84 `apps/flutter/app` not within ±5 of docs/webview-rendering.md:138",
+      "ui-display.facts.json#84 `fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart` not within ±5 of docs/webview-rendering.md:138",
+      "ui-display.facts.json#85 `windows_native_composition_probe.dart` not within ±5 of docs/webview-rendering.md:142",
+      "ui-display.facts.json#86 `webview_zoom.test.mjs` not within ±5 of docs/webview-rendering.md:144",
+      "ui-display.md:115 `AddVisual(visual, FALSE, nullptr)` not within ±5 of any ref ['docs/webview-rendering.md:67']",
+      "ui-display.md:117 `apps/flutter/app/.fvmrc` not within ±5 of any ref ['docs/webview-rendering.md:70']",
+      "ui-display.md:118 `OperitSafeWebView` not within ±5 of any ref ['docs/webview-rendering.md:82']",
+      "ui-display.md:120 `CALayerInvalidGeometry` not within ±5 of any ref ['docs/webview-rendering.md:84']",
+      "ui-display.md:125 `apps/flutter/app` not within ±5 of any ref ['docs/webview-rendering.md:138']",
+      "ui-display.md:125 `fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart` not within ±5 of any ref ['docs/webview-rendering.md:138']",
+      "ui-display.md:126 `windows_native_composition_probe.dart` not within ±5 of any ref ['docs/webview-rendering.md:142']",
+      "ui-display.md:127 `webview_zoom.test.mjs` not within ±5 of any ref ['docs/webview-rendering.md:144']",
+      "ui-display.md:141 `OperitSafeWebView` not within ±5 of any ref ['docs/webview-rendering.md:82']",
+      "ui-display.md:151 `OperitSafeWebView` not within ±5 of any ref ['docs/webview-rendering.md:84']",
+      "ui-display.md:151 `CALayerInvalidGeometry` not within ±5 of any ref ['docs/webview-rendering.md:84']"
+    ]
+  },
+  "model-chat-send": {
+    "batch": "batch-09",
+    "facts": 128,
+    "bad": 9,
+    "items": [
+      "model-chat-send.md:156 `Consume` not within ±5 of any ref ['docs/chat-send-api.md:273']",
+      "model-chat-send.md:158 `historyPolicy` not within ±5 of any ref ['docs/chat-send-api.md:281']",
+      "model-chat-send.md:158 `isolateParticipants` not within ±5 of any ref ['docs/chat-send-api.md:281']",
+      "model-chat-send.md:158 `labelUserMessages` not within ±5 of any ref ['docs/chat-send-api.md:281']",
+      "model-chat-send.md:163 `autoContinue` not within ±5 of any ref ['docs/chat-send-api.md:296']",
+      "model-chat-send.md:168 `File::lock` not within ±5 of any ref ['docs/chat-send-api.md:303']",
+      "model-chat-send.md:168 `File::try_lock` not within ±5 of any ref ['docs/chat-send-api.md:303']",
+      "model-chat-send.md:168 `fs2` not within ±5 of any ref ['docs/chat-send-api.md:303']",
+      "model-chat-send.md:173 `node --test core/crates/plugin/javascript-bridge/tests/chat-send-contracts.test.mjs` not within ±5 of any ref ['docs/chat-send-api.md:243']"
+    ]
+  },
+  "migrate-operit1": {
+    "batch": "batch-11",
+    "facts": 70,
+    "bad": 8,
+    "items": [
+      "migrate-operit1.md:19 `Operit1ToOperit2ChatArchiveBridge` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:31 `run_import_command` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:180']",
+      "migrate-operit1.md:31 `run_backup_command` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:180']",
+      "migrate-operit1.md:60 `Operit1ToOperit2ChatArchiveBridge` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:60 `Operit1RoomV10ToOperit2SqliteV30` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:60 `Operit1RoomV20ToOperit2SqliteV30` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:60 `Operit1RoomV21ToOperit2SqliteV30` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:102 `Operit1ToOperit2ChatArchiveBridge` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']"
+    ]
+  },
+  "tools-peer-protocol-check": {
+    "batch": "batch-11",
+    "facts": 42,
+    "bad": 3,
+    "items": [
+      "tools-peer-protocol-check.md:36 `operit_core_route` not within ±5 of any ref ['core/crates/node/runtime/build.rs:19', 'core/crates/node/runtime/build.rs:183']",
+      "tools-peer-protocol-check.md:38 `route_contract` not within ±5 of any ref ['core/crates/node/runtime/build.rs:126']",
+      "tools-peer-protocol-check.md:62 `route_contract` not within ±5 of any ref ['core/crates/node/runtime/build.rs:126']"
+    ]
+  },
+  "troubleshoot-desktop": {
+    "batch": "batch-11",
+    "facts": 66,
+    "bad": 37,
+    "items": [
+      "troubleshoot-desktop.md:7 `WebView2` not within ±5 of any ref ['docs/webview-rendering.md:61']",
+      "troubleshoot-desktop.md:22 `WebView2` not within ±5 of any ref ['docs/webview-rendering.md:61']",
+      "troubleshoot-desktop.md:23 `OperitSafeWebView` not within ±5 of any ref ['docs/webview-rendering.md:82']",
+      "troubleshoot-desktop.md:78 `DXGI` not within ±5 of any ref ['docs/webview-rendering.md:63']",
+      "troubleshoot-desktop.md:78 `Flutter` not within ±5 of any ref ['docs/webview-rendering.md:63']",
+      "troubleshoot-desktop.md:79 `ANGLE` not within ±5 of any ref ['docs/webview-rendering.md:66']",
+      "troubleshoot-desktop.md:79 `DirectComposition` not within ±5 of any ref ['docs/webview-rendering.md:66']",
+      "troubleshoot-desktop.md:79 `AddVisual(visual, FALSE, nullptr)` not within ±5 of any ref ['docs/webview-rendering.md:66']",
+      "troubleshoot-desktop.md:81 `apps/flutter/app/.fvmrc` not within ±5 of any ref ['docs/webview-rendering.md:70']",
+      "troubleshoot-desktop.md:81 `apps/flutter/app` not within ±5 of any ref ['docs/webview-rendering.md:70']",
+      "troubleshoot-desktop.md:82 `fvm install --skip-pub-get` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-desktop.md:82 `fvm flutter precache --windows` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-desktop.md:82 `fvm flutter pub get` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-desktop.md:82 `fvm flutter run -d windows` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-desktop.md:83 `OperitSafeWebView` not within ±5 of any ref ['docs/webview-rendering.md:82']",
+      "troubleshoot-desktop.md:84 `CALayerInvalidGeometry` not within ±5 of any ref ['docs/webview-rendering.md:83']",
+      "troubleshoot-desktop.md:86 `apps/flutter/app` not within ±5 of any ref ['docs/webview-rendering.md:138']",
+      "troubleshoot-desktop.md:86 `fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart` not within ±5 of any ref ['docs/webview-rendering.md:138']",
+      "troubleshoot-desktop.md:87 `fvm flutter test test/webview_zoom_browser_test.dart --platform chrome` not within ±5 of any ref ['docs/webview-rendering.md:139']",
+      "troubleshoot-desktop.md:88 `windows_native_composition_probe.dart` not within ±5 of any ref ['docs/webview-rendering.md:142']",
+      "troubleshoot-desktop.md:89 `webview_zoom.test.mjs` not within ±5 of any ref ['docs/webview-rendering.md:144']",
+      "troubleshoot-desktop.md:104 `WebView2` not within ±5 of any ref ['docs/webview-rendering.md:61']",
+      "troubleshoot-desktop.md:105 `DirectComposition` not within ±5 of any ref ['docs/webview-rendering.md:66']",
+      "troubleshoot-desktop.md:106 `OperitSafeWebView` not within ±5 of any ref ['docs/webview-rendering.md:82']",
+      "troubleshoot-desktop.md:107 `windows_native_composition_probe.dart` not within ±5 of any ref ['docs/webview-rendering.md:142']",
+      "troubleshoot-desktop.md:118 `WebView2` not within ±5 of any ref ['docs/webview-rendering.md:61']",
+      "troubleshoot-desktop.md:118 `DXGI` not within ±5 of any ref ['docs/webview-rendering.md:61']",
+      "troubleshoot-desktop.md:119 `ANGLE` not within ±5 of any ref ['docs/webview-rendering.md:66']",
+      "troubleshoot-desktop.md:119 `DirectComposition` not within ±5 of any ref ['docs/webview-rendering.md:66']",
+      "troubleshoot-desktop.md:119 `AddVisual(visual, FALSE, nullptr)` not within ±5 of any ref ['docs/webview-rendering.md:66']",
+      "troubleshoot-desktop.md:120 `fvm install --skip-pub-get` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-desktop.md:120 `fvm flutter precache --windows` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-desktop.md:120 `fvm flutter pub get` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-desktop.md:120 `fvm flutter run -d windows` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-desktop.md:120 `apps/flutter/app` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-desktop.md:121 `fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart` not within ±5 of any ref ['docs/webview-rendering.md:138']",
+      "troubleshoot-desktop.md:121 `fvm flutter test test/webview_zoom_browser_test.dart --platform chrome` not within ±5 of any ref ['docs/webview-rendering.md:138']"
+    ]
+  },
+  "troubleshoot-web": {
+    "batch": "batch-11",
+    "facts": 78,
+    "bad": 19,
+    "items": [
+      "troubleshoot-web.md:22 `OperitSafeWebView` not within ±5 of any ref ['docs/webview-rendering.md:82']",
+      "troubleshoot-web.md:49 `Operit2: Web (isolated)` not within ±5 of any ref ['apps/flutter/app/web/README.md:36']",
+      "troubleshoot-web.md:53 `runtime/vendor/` not within ±5 of any ref ['apps/flutter/app/web/README.md:49']",
+      "troubleshoot-web.md:99 `AddVisual(visual, FALSE, nullptr)` not within ±5 of any ref ['docs/webview-rendering.md:67']",
+      "troubleshoot-web.md:101 `OperitSafeWebView` not within ±5 of any ref ['docs/webview-rendering.md:82']",
+      "troubleshoot-web.md:102 `CALayerInvalidGeometry` not within ±5 of any ref ['docs/webview-rendering.md:84']",
+      "troubleshoot-web.md:109 `apps/flutter/app/.fvmrc` not within ±5 of any ref ['docs/webview-rendering.md:70']",
+      "troubleshoot-web.md:109 `apps/flutter/app` not within ±5 of any ref ['docs/webview-rendering.md:70']",
+      "troubleshoot-web.md:110 `fvm install --skip-pub-get` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-web.md:110 `fvm flutter precache --windows` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-web.md:110 `fvm flutter pub get` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-web.md:110 `fvm flutter run -d windows` not within ±5 of any ref ['docs/webview-rendering.md:74']",
+      "troubleshoot-web.md:111 `fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart` not within ±5 of any ref ['docs/webview-rendering.md:138']",
+      "troubleshoot-web.md:111 `apps/flutter/app` not within ±5 of any ref ['docs/webview-rendering.md:138']",
+      "troubleshoot-web.md:112 `fvm flutter test test/webview_zoom_browser_test.dart --platform chrome` not within ±5 of any ref ['docs/webview-rendering.md:139']",
+      "troubleshoot-web.md:113 `windows_native_composition_probe.dart` not within ±5 of any ref ['docs/webview-rendering.md:142']",
+      "troubleshoot-web.md:114 `webview_zoom.test.mjs` not within ±5 of any ref ['docs/webview-rendering.md:144']",
+      "troubleshoot-web.md:128 `OperitSafeWebView` not within ±5 of any ref ['docs/webview-rendering.md:82']",
+      "troubleshoot-web.md:129 `CALayerInvalidGeometry` not within ±5 of any ref ['docs/webview-rendering.md:84']"
+    ]
+  }
+}

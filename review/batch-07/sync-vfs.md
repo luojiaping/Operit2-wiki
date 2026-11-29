@@ -88,7 +88,7 @@ date: 2026-11-11
 - `normalizeDriveLetter` 要求单个 ASCII 字母盘符并转为小写。`core/crates/foundation/vfs/src/PathMapper.rs:766`
 - Windows 上 `windowsDriveExists` 检查 `盘符:/` 是否存在（Windows）。`core/crates/foundation/host-contract/src/HostFileSystemRoots.rs:93`
 - 非 Windows 上 `windowsDriveExists` 恒为假。`core/crates/foundation/host-contract/src/HostFileSystemRoots.rs:93`
-- `mntMountEntries` 在 `windowsDriveEntries` 非空时列出 Windows 盘符入口（Windows）。`core/crates/foundation/vfs/src/PathMapper.rs:786`
+- `mntMountEntries` 在 `windowsDriveEntries` 非空时列出 Windows 盘符入口（Windows）。`core/crates/foundation/vfs/src/PathMapper.rs:790`
 - `/virtual/android/sdcard` 解析到 `/sdcard`，未挂载时返回错误（Android）。`core/crates/foundation/vfs/src/PathMapper.rs:480`
 - `/virtual/android/root` 解析到 `/`，未挂载时返回错误（Android）。`core/crates/foundation/vfs/src/PathMapper.rs:487`
 - `/virtual/linux` 是 Linux host 在 `POSIX_ROOTS` 中声明的挂载根，当前 host 为 Linux 时解析到 `/`，声明不符时报错（Linux）。`core/crates/foundation/host-contract/src/HostFileSystemRoots.rs:21`
@@ -102,7 +102,7 @@ date: 2026-11-11
 - 非 macOS host 在 `POSIX_ROOTS` 中声明的挂载名不为 `macos`（macOS）。`core/crates/foundation/host-contract/src/HostFileSystemRoots.rs:22`
 - Windows 盘符路径 D:/... 映射为 /virtual/windows/d/...（Windows）。`core/crates/foundation/vfs/src/PathMapper.rs:683`
 - 非 VFS 的绝对宿主路径经 `nativePosixMount` 按当前 host 声明映射：macOS 进 /virtual/macos，Android 进 /virtual/android/root，其余 POSIX host 进各自的平台根，Windows 与浏览器返回错误。`core/crates/foundation/vfs/src/PathMapper.rs:709`
-- `mapPhysicalChildToVfs` 对资源搜索结果校验 `backend` 与 `root` 与基路径一致，否则返回错误。`core/crates/foundation/vfs/src/PathMapper.rs:521`
+- `mapPhysicalChildToVfs` 对资源搜索结果校验 `backend` 与 `root` 与基路径一致，否则返回错误。`core/crates/foundation/vfs/src/PathMapper.rs:525`
 - 宿主返回的原生子路径不在解析基路径之下时返回错误。`core/crates/foundation/vfs/src/PathMapper.rs:539`
 - Compose DSL 文件选择器返回的 `path` 与 `uri` 是同一个规范 VFS 路径，可直接交给统一文件接口使用。`docs/vfs-mounts.md:11`
 - 原生物理路径、文档提供者 URI 与浏览器对象 URL 由 host 内部持有。`docs/vfs-mounts.md:11`

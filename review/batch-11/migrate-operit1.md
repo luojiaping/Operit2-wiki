@@ -22,7 +22,7 @@ date: 2026-11-11
 - `importOperit1Snapshot` — 服务层导入入口，导入一份密封快照并发布进度事件。`core/crates/runtime/application/src/services/SnapshotImportManager.rs:152`
 - `Operit1SnapshotPreview` — 导入前预览，含聊天数、消息数与文件数。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:120`
 - `Operit1SnapshotImportResult` — 导入后计数，含聊天、消息、记忆与文件数。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:145`
-- `Operit1ToOperit2ChatArchiveBridge` — 聊天桥接枚举，Room V10/V20/V21 桥接到 Operit2 SQLite V30。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32`
+- `Operit1RoomSchemaVersion` — 源 schema 枚举，含 `V10`、`V20`、`V21` 三个变体，目标 SQLite 迁移属于 store 层。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:9`
 - `exportToBackupDir` — Operit1 侧导出快照的入口。（一代）app/src/main/java/com/ai/assistance/operit/data/backup/RawSnapshotBackupManager.kt:105
 - 主入口函数：`import_operit1_snapshot`。`apps/cli/src/cli/transfer.rs:257`
 - 数据流向：Operit1 快照包 → 预检 → 模型配置 → 语音、偏好、文件、聊天、统计 → Operit2 运行时存储。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:410`
@@ -34,7 +34,7 @@ date: 2026-11-11
 - `operit2 cli backup inspect-operit1-snapshot <snapshot-zip-path>` 调用 `inspectOperit1Snapshot` 做导入前预检。`apps/cli/src/cli/transfer.rs:153`
 - `operit2 cli import operit1-snapshot <snapshot-zip-path>` 由 `import_operit1_snapshot` 处理。`apps/cli/src/cli/transfer.rs:106`
 - 导入时先调 `inspectOperit1Snapshot` 预览，再调 `importOperit1Snapshot` 写入。`apps/cli/src/cli/transfer.rs:263`
-- CLI 的 import 子命令分发到 `run_import_command`，backup 子命令分发到 `run_backup_command`。`apps/cli/src/cli/mod.rs:180`
+- CLI 的 import 子命令分发到 `run_import_command`，backup 子命令分发到 `run_backup_command`。`apps/cli/src/cli/mod.rs:190`
 - 预检输出打印 Package、Chats、Messages 三项计数。`apps/cli/src/cli/transfer.rs:160`
 - 预检输出打印 `Detected domains`，即源快照中检测到的数据域。`apps/cli/src/cli/transfer.rs:168`
 - Detected domains 收集 `model_configs`、`chat_history` 等数据域。`core/crates/runtime/application/src/data/backup/operit1/Operit1ModelMigration.rs:162`
@@ -63,8 +63,8 @@ date: 2026-11-11
 - 导入随后执行 `importSnapshotFiles`，复制快照文件。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:450`
 - 导入随后执行 `importChatDatabase`，导入聊天数据库。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:458`
 - 导入最后执行 `importTokenStatistics`，导入 token 统计。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:460`
-- 聊天桥接枚举 `Operit1ToOperit2ChatArchiveBridge` 含 `Operit1RoomV10ToOperit2SqliteV30`、`Operit1RoomV20ToOperit2SqliteV30`、`Operit1RoomV21ToOperit2SqliteV30` 三个变体。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32`
-- 三个聊天桥接变体的 Operit2 目标 SQLite schema 版本均为 30。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:41`
+- 源 schema 以 `Operit1RoomSchemaVersion` 枚举区分，含 `V10`、`V20`、`V21` 三个变体。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:9`
+- 导入时先由 `prepareOperit1RoomImport` 校验源 schema，目标 SQLite 迁移属于 store 层，不再由该层按源版本选择。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:16`
 - Room V10 走 `buildChatArchiveFromOperit1RoomV10Database` 构建，Room V20 与 V21 走 `buildChatArchiveFromOperit1RoomV20Database` 构建。`core/crates/runtime/application/src/data/backup/operit1/Operit1ChatMigration.rs:13`
 - `buildOperit2CharacterCards` 从解析后的快照构建 Operit2 角色卡。`core/crates/runtime/application/src/data/backup/operit1/Operit1CharacterCards.rs:44`
 - `buildOperit2CharacterGroups` 构建 Operit2 角色组。`core/crates/runtime/application/src/data/backup/operit1/Operit1CharacterCards.rs:569`
@@ -89,7 +89,7 @@ date: 2026-11-11
 - rescue 帮助列出 describe、export、inspect、import、resume 五条命令，import 与 resume 带 --confirm。`apps/cli/src/rescue.rs:85`
 - rescue 的 export、inspect、import、resume 接受公共的 `--runtime-root` 与 `--workspace-root` 选项。`apps/cli/src/rescue.rs:22`
 - `--confirm` 仅对 import 与 resume 有效，export 或 inspect 传 `--confirm` 报错。`apps/cli/src/rescue.rs:35`
-- 顶层帮助把 `operit2 rescue <command>` 列为导出、检查、导入或恢复数据救援的入口。`apps/cli/src/cli/mod.rs:1566`
+- 顶层帮助把 `operit2 rescue <command>` 列为导出、检查、导入或恢复数据救援的入口。`apps/cli/src/cli/mod.rs:1582`
 - Flutter 维护界面是独立路由，不构造 `CoreApplicationService`、`RuntimeBootstrapManager`、常规日志路径与常规业务 UI。`docs/data-rescue.md:16`
 - 原生平台用 `operit.files.v1` 归档布局，浏览器用 `operit.browser.v1` 归档布局；归档是普通 ZIP 文件，不需要密码；每次恢复前按声明大小与 SHA-256 校验每个 payload。`docs/data-rescue.md:20`
 - 恢复先暂存校验再发布，原目录保留在生成的 `.operit-retained-*` 路径（原生平台）与 `data-rescue/retained-*`（浏览器）。`docs/data-rescue.md:34`
@@ -105,7 +105,7 @@ date: 2026-11-11
 - `importOperit1Snapshot` — 服务层导入入口，导入一份密封快照并发布进度事件。`core/crates/runtime/application/src/services/SnapshotImportManager.rs:152`
 - `Operit1SnapshotPreview` — 导入前预览，含 formatVersion、packageName、createdAt、chatCount、messageCount。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:120`
 - `Operit1SnapshotImportResult` — 导入后计数，含聊天、消息、记忆与文件数。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:145`
-- `Operit1ToOperit2ChatArchiveBridge` — 聊天桥接枚举，Room V10/V20/V21 桥接到 Operit2 SQLite V30。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32`
+- `Operit1RoomSchemaVersion` — 源 schema 枚举，含 `V10`、`V20`、`V21` 三个变体，目标 SQLite 迁移属于 store 层。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:9`
 - `FORMAT_VERSION` — Operit1 快照格式版本，值为 1。`core/crates/runtime/application/src/data/backup/operit1/Operit1SnapshotArchive.rs:13`
 - `ENTRY_MANIFEST` — 快照清单条目，为 manifest.json。`core/crates/runtime/application/src/data/backup/operit1/Operit1SnapshotArchive.rs:14`
 - `isDataStoreEntry` — 判定条目是否为 Operit1 DataStore 偏好 payload。`core/crates/runtime/application/src/data/backup/operit1/Operit1DataStorePreferences.rs:31`

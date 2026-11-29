@@ -116,21 +116,21 @@ date: 2026-11-11
 
 ### Windows 复合与 iOS 几何
 
-- Windows 上 WebView2 直接向 Windows 引擎提供 composition visual，原生浏览器显示使用 composition visual，不用 Flutter Texture 或连续截屏。`docs/webview-rendering.md:64`
-- Windows 后端存储使用预乘 alpha 的 DXGI swapchain。`docs/webview-rendering.md:63`
-- DirectComposition 用 `AddVisual(visual, FALSE, nullptr)` 按 Flutter 由后向前的绘制顺序追加图层。`docs/webview-rendering.md:67`
-- Flutter 对话框与模态屏障必须覆盖浏览器并拦截指针输入。`docs/webview-rendering.md:68`
-- SDK 版本钉在 `apps/flutter/app/.fvmrc`。`docs/webview-rendering.md:70`
-- iOS 后端用 `OperitSafeWebView` 在 UIKit 布局前校验有限的 frame 与 bounds 值。`docs/webview-rendering.md:82`
+- Windows 上 WebView2 直接向 Windows 引擎提供 composition visual，原生浏览器显示使用 composition visual，不用 Flutter Texture 或连续截屏。`docs/webview-rendering.md:85`
+- Windows 后端存储使用预乘 alpha 的 DXGI swapchain。`docs/webview-rendering.md:84`
+- DirectComposition 用 `AddVisual(visual, FALSE, nullptr)` 按 Flutter 由后向前的绘制顺序追加图层。`docs/webview-rendering.md:88`
+- Flutter 对话框与模态屏障必须覆盖浏览器并拦截指针输入。`docs/webview-rendering.md:89`
+- SDK 版本钉在 `apps/flutter/app/.fvmrc`。`docs/webview-rendering.md:91`
+- iOS 后端用 `OperitSafeWebView` 在 UIKit 布局前校验有限的 frame 与 bounds 值。`docs/webview-rendering.md:103`
 - `OperitSafeWebView` 是 `WKWebView` 的子类。`apps/flutter/thirdparty/webview_flutter_wkwebview/darwin/webview_flutter_wkwebview/Sources/OperitWebViewSafety/include/OperitSafeWebView.h:11`
-- 非法几何停用受影响的原生视图，`CALayerInvalidGeometry` 在 Objective-C 边界隔离，布局调用结束后经现有导航错误通道上报一次。`docs/webview-rendering.md:84`
-- 失败的视图不再布局或复用。`docs/webview-rendering.md:86`
+- 非法几何停用受影响的原生视图，`CALayerInvalidGeometry` 在 Objective-C 边界隔离，布局调用结束后经现有导航错误通道上报一次。`docs/webview-rendering.md:105`
+- 失败的视图不再布局或复用。`docs/webview-rendering.md:107`
 
 ### 维护检查
 
-- 维护检查从 `apps/flutter/app` 运行 `fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart`。`docs/webview-rendering.md:138`
-- `windows_native_composition_probe.dart` 是裁剪、排序、对话框与指针路由的独立验收夹具。`docs/webview-rendering.md:142`
-- `webview_zoom.test.mjs` 检查脚本与通道契约。`docs/webview-rendering.md:144`
+- 维护检查从 `apps/flutter/app` 运行 `fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart`。`docs/webview-rendering.md:159`
+- `windows_native_composition_probe.dart` 是裁剪、排序、对话框与指针路由的独立验收夹具。`docs/webview-rendering.md:163`
+- `webview_zoom.test.mjs` 检查脚本与通道契约。`docs/webview-rendering.md:165`
 
 ## 关键符号
 
@@ -144,7 +144,7 @@ date: 2026-11-11
 - `WebViewScaleScope` — 应用缩放作用域，不改变 host DPR。`docs/webview-rendering.md:10`
 - `requiresNativeApplicationZoom` — 后端能力开关，默认 `false`。`apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:421`
 - `NativeWebViewZoom` — 双因子缩放组合器，校验输入并串行化原生更新。`apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/native_webview_zoom.dart:6`
-- `OperitSafeWebView` — iOS 安全 WebView，布局前校验几何值。`docs/webview-rendering.md:82`
+- `OperitSafeWebView` — iOS 安全 WebView，布局前校验几何值。`docs/webview-rendering.md:103`
 
 ## 调用链
 
@@ -154,7 +154,7 @@ date: 2026-11-11
 4. 模型侧：提供给模型的工具结果及历史序列化排除 `display`、`result_data` 和 `model_content`。`docs/tool-display-semantics.md:80`
 5. WebView 缩放：`WebViewScaleScope` 提供应用缩放 `apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:24` → `WebViewWidget` `apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:67`（现为 `StatefulWidget`，`build` 位于其 state `_WebViewWidgetState` `apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:167`）按 `requiresNativeApplicationZoom` 决定是否包 `_NativeZoomWebViewViewport` `apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:210`。
 6. 乘积发给原生页面 API：原生覆盖后端经 `NativeWebViewZoom` 把 `applicationZoom * pageZoom` 发给原生页面 API `docs/webview-rendering.md:26`，复合后端保留应用绘制缩放。
-7. iOS 几何：`OperitSafeWebView` 在 UIKit 布局前校验 frame 与 bounds → 非法几何停用原生视图，`CALayerInvalidGeometry` 经导航错误通道上报一次。`docs/webview-rendering.md:84`
+7. iOS 几何：`OperitSafeWebView` 在 UIKit 布局前校验 frame 与 bounds → 非法几何停用原生视图，`CALayerInvalidGeometry` 经导航错误通道上报一次。`docs/webview-rendering.md:105`
 
 ## 来源
 
@@ -173,4 +173,4 @@ date: 2026-11-11
 - `apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart`（核验：OHOS 只发页面缩放）
 - `apps/flutter/thirdparty/webview_flutter_wkwebview/darwin/webview_flutter_wkwebview/Sources/OperitWebViewSafety/include/OperitSafeWebView.h`（核验：`OperitSafeWebView` 为 `WKWebView` 子类）
 - 本页不涉及主题快照字段数，未写任何快照字段数字；大纲问的三个问题（展示信息由谁声明、内置声明与 `tool_display_labels.json` 如何配合、应用缩放与页面缩放为何独立）均在正文回答。
-- docs/webview-rendering.md 在新基线新增「Android legacy WebView scripts」一节（新 :41–:59），讲 Android 旧版 WebView 的用户脚本注入，与本页三问无关，未立事实。
+- docs/webview-rendering.md 在新基线 abb0515 新增「JavaScript completion values」一节（新 :41–:61），讲 `runJavaScriptReturningResult` / `evaluateJavascript` 对 JavaScript null/undefined/void 完成值返回 Dart null，及 Apple host 对 `WKErrorCode.javaScriptResultTypeIsUnsupported` 的归一化，与本页三问无关，未立事实；原「Android legacy WebView scripts」一节顺延至 :62–:79。

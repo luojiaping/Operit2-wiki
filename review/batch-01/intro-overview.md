@@ -210,7 +210,7 @@ Rust Core、平台 Host、节点连接、持久化同步和插件运行时已经
 3. 浏览器打开 `http://127.0.0.1:4835`（apps/flutter/app/web/README.md:30）
 4. Flutter 原生读取 `web_dev_config.yaml`，不需要单独的 Node 代理进程（apps/flutter/app/web/README.md:18）
 5. 开发服务器地址由 web_dev_config.yaml 配置为 127.0.0.1:4835（apps/flutter/app/web_dev_config.yaml:4）
-6. README.md:205 的双终端加 Node 代理流程引用的 `tools/dev_web_access_proxy.mjs` 在基线中不存在，照做会失败（README.md:205）
+6. 新版 README 已改为单终端方式，不再有双终端加 Node 代理流程：在 `apps/flutter/app` 运行 `fvm flutter run -d web-server`，打开 `http://127.0.0.1:4835`（README.md:209）
 
 ## 来源
 

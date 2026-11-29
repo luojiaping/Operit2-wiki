@@ -1,10 +1,10 @@
 {
   "issue": 60,
-  "source_commit": "48f7887",
+  "source_commit": "abb0515",
   "source_repo": "operit2",
   "status": "approved",
   "summary": "JS/TS 与 Wasm 运行时：QuickJS 类型声明、ToolPkg.wasm 的 JS API、wasmi Rust 宿主、归档加载与注册桥。",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "approved_by_comment_id": 6854353811,
   "approved_by": "luojiaping",
   "approved_at": "2026-11-13 13:33 UTC"

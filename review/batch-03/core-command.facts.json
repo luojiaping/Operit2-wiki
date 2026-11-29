@@ -49,11 +49,11 @@
   },
   {
     "fact": "run_core_command 识别首个 `--cwd` 参数，经 `hostManager` 的 `vfs` 调 `resolveResourcePath` 解析为 VFS 目录后从参数中剥离。",
-    "ref": "core/crates/command/core/src/lib.rs:32"
+    "ref": "core/crates/command/core/src/lib.rs:38"
   },
   {
-    "fact": "带 --cwd 时分发包在 `ToolExecutionManager::scopeToolRuntimeContext` 内执行，`workspacePath` 与 `workspaceFolders` 设为该目录，暴露模式为 `ToolExposureMode::CLI`。",
-    "ref": "core/crates/command/core/src/lib.rs:60"
+    "fact": "带 --cwd 时分发包在 `ToolExecutionManager::scopeToolRuntimeContext` 内执行，`workspacePath` 与 `workspaceFolders` 设为该目录。",
+    "ref": "core/crates/command/core/src/lib.rs:63"
   },
   {
     "fact": "`run_chat_command` 只操作宿主自有的聊天历史、消息、分支、中性统计与发送。",
@@ -77,7 +77,7 @@
   },
   {
     "fact": "`list_chats` 从 `MAIN` 槽取 `chatHistoriesFlow` 的 `value()` 列出会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:61"
+    "ref": "core/crates/command/core/src/commands/chat.rs:62"
   },
   {
     "fact": "先调 `switchChat` 切到目标会话。",
@@ -93,7 +93,7 @@
   },
   {
     "fact": "`delete-message` 先取当前会话 id，无活动会话时报错 `core has no active chat`，再按时间戳删消息。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:158"
+    "ref": "core/crates/command/core/src/commands/chat.rs:159"
   },
   {
     "fact": "`clear_current_chat` 经 `with_main_chat_core` 调 `clearCurrentChat` 清空当前会话。",
@@ -145,7 +145,7 @@
   },
   {
     "fact": "`chat branch` 用 `--up-to` 指定分支截断的消息时间戳。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:484"
+    "ref": "core/crates/command/core/src/commands/chat.rs:483"
   },
   {
     "fact": "布尔参数用 `parse_bool_arg` 解析，只接受 `true` 或 `false`，其他值报错。",
@@ -153,23 +153,23 @@
   },
   {
     "fact": "发送消息支持 `--chat`、`--attachment`（别名 `--attach`）、`--reply-to` 选项，其余位置参数拼成消息正文。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:540"
+    "ref": "core/crates/command/core/src/commands/chat.rs:542"
   },
   {
     "fact": "有附件时经 `AttachmentTransferManager::getInstance` 取传输管理器，传入 `application.hostManager`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:606"
+    "ref": "core/crates/command/core/src/commands/chat.rs:694"
   },
   {
     "fact": "用 `importNativeAttachment` 把经 `command_file_path` 解析的附件路径导入指定会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:613"
+    "ref": "core/crates/command/core/src/commands/chat.rs:701"
   },
   {
     "fact": "发送消息经 `toolHandler` 的 `runtimeSupport()` 调 `sendChatMessage`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:632"
+    "ref": "core/crates/command/core/src/commands/chat.rs:726"
   },
   {
     "fact": "未指定会话且无当前会话时报错 `Chat send has no selected conversation`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:599"
+    "ref": "core/crates/command/core/src/commands/chat.rs:687"
   },
   {
     "fact": "`run_sync_command` 运行持久化同步恢复命令。",

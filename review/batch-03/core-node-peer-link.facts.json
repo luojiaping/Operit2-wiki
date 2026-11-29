@@ -12,8 +12,8 @@
     "ref": "core/crates/node/peer-link/src/lib.rs:18"
   },
   {
-    "fact": "`PeerTransport` 选择 Host 传输方式而非另一种应用协议，含 `Http`、`WebSocket`、`Tcp`、`Serial`、`Bluetooth` 五种载体。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:23"
+    "fact": "`PeerTransport` 选择 Host 传输方式而非另一种应用协议，含 `Http`、`WebSocket`、`Tcp`、`Serial`、`Bluetooth`、`Relay` 六种载体。",
+    "ref": "core/crates/node/peer-link/src/lib.rs:26"
   },
   {
     "fact": "`PeerListenerCapabilities` 列出独立可用的入站 peer 传输与 LAN 发现，含 `transports` 与 `discoveryAdvertisement` 两个字段。",
@@ -37,7 +37,7 @@
   },
   {
     "fact": "MessageDirection 的 `read` 扫描 MessagePack 的 `body` 字段，再查 `result` 字段：存在为 Response，不存在为 Request。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:83"
+    "ref": "core/crates/node/peer-link/src/lib.rs:86"
   },
   {
     "fact": "`PeerConnection` 要求实现保持消息顺序，并在 receive 取消后保留未完整输入。",
@@ -69,11 +69,11 @@
   },
   {
     "fact": "`PeerLink` 是传输契约，I/O 使用显式传入的 Host。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:126"
+    "ref": "core/crates/node/peer-link/src/lib.rs:131"
   },
   {
     "fact": "PeerLink 的 `connect` 接收显式传入的 `HostManager`、`source`、`target` 与 `transport`。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:129"
+    "ref": "core/crates/node/peer-link/src/lib.rs:134"
   },
   {
     "fact": "`listen` 只需本地 endpoint，远端 endpoint 在 accept 时到达。",
@@ -97,7 +97,7 @@
   },
   {
     "fact": "探测 socket 在真实传输连接前关闭；帧式接收方只计一次丢弃的伪造帧。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:158"
+    "ref": "core/crates/node/peer-link/src/lib.rs:163"
   },
   {
     "fact": "`detectTransport` 要求 Host 安装 TCP Host，否则返回 \"TCP Host is not installed\" 错误。",
@@ -105,11 +105,11 @@
   },
   {
     "fact": "探测请求是 `GET /link`，带 `Upgrade: websocket` 与固定的 RFC 6455 示例 `Sec-WebSocket-Key`。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:180"
+    "ref": "core/crates/node/peer-link/src/lib.rs:185"
   },
   {
     "fact": "探测读等待 5 秒超时，超时返回 \"transport detection on {socket} timed out\"。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:191"
+    "ref": "core/crates/node/peer-link/src/lib.rs:196"
   },
   {
     "fact": "对端无字节关闭连接时，判定为 `Tcp`，即帧式接收方丢弃了无法解析的长度头。",
@@ -117,11 +117,11 @@
   },
   {
     "fact": "响应头不是 `HTTP/` 前缀时，判定为 `Tcp`。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:208"
+    "ref": "core/crates/node/peer-link/src/lib.rs:213"
   },
   {
     "fact": "响应状态码 101 时判定为 `WebSocket`，其余 HTTP 状态判定为 `Http`。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:214"
+    "ref": "core/crates/node/peer-link/src/lib.rs:219"
   },
   {
     "fact": "发现来源共享同一缓存与刷新路径，记录只是不可信的拨号提示。",
@@ -129,63 +129,63 @@
   },
   {
     "fact": "`subscribeDiscovery` 通过 `serviceDiscoveryHost` 订阅 `_operit-link._tcp.local.` 服务。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:104"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:152"
   },
   {
     "fact": "`rememberDiscoveryRecords` 把发现记录按 lan、fullName、nodeId 分组存入共享缓存，LAN 记录不过期。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:50"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:97"
   },
   {
     "fact": "订阅失败时记一条 \"Automatic LAN discovery unavailable\" 警告并返回 None。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:114"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:162"
   },
   {
     "fact": "`reconnectionEndpoints` 先试新发现的地址，再试已保存的 endpoint，同时保留非网络载体。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:205"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:260"
   },
   {
-    "fact": "发现地址的传输由地址前缀推导：`http://` 对应 Http，`ws://` 对应 WebSocket，其余对应 Tcp。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:193"
+    "fact": "发现地址的传输由地址 URL scheme 推导：`http`/`https` 对应 Http，`ws`/`wss` 对应 WebSocket，其余对应 Tcp。",
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:248"
   },
   {
     "fact": "已保存的 endpoint 若不在候选列表中，追加在列表末尾。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:218"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:273"
   },
   {
     "fact": "`saveAuthenticatedEndpoint` 只提交已鉴权的地址，`sessionId` 或 `sessionSecret` 不符时返回 `PEER_PAIRING_CHANGED` 错误。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:223"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:278"
   },
   {
     "fact": "并发的操作方编辑优先于正在进行的连接：endpoint 或 transport 已被改动时直接返回 Ok，不做变更。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:230"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:285"
   },
   {
     "fact": "地址与传输已与目标一致时直接返回 Ok，不做任何事。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:231"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:286"
   },
   {
     "fact": "地址更新成功后记一条 \"Authenticated pairing endpoint refreshed\" 日志并调用 `changed()`。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:235"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:290"
   },
   {
     "fact": "`DiscoveryState` 是发现共享缓存：`records` 缓存与 `directory` 目录共用同一缓存与刷新路径。",
     "ref": "core/crates/node/runtime/src/peer/discovery.rs:7"
   },
   {
-    "fact": "`refreshDiscovery` 并行刷新 LAN 与目录发现，交互与后台调用方用同一来源与部分失败语义。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:121"
+    "fact": "`refreshDiscovery` 并行刷新 LAN、目录与中继发现，交互与后台调用方用同一来源与部分失败语义。",
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:169"
   },
   {
     "fact": "目录查询失败时，未过期的目录提示仍可用，扫描结果记为成功。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:146"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:195"
   },
   {
     "fact": "`rememberDirectoryRecords` 把目录公告存入同一缓存，带过期租约。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:59"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:106"
   },
   {
-    "fact": "`discoveredPeerEndpoints` 从共享缓存取回发现记录，按节点过滤并按地址前缀推导传输。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:189"
+    "fact": "`discoveredPeerEndpoints` 从共享缓存与中继快照取回发现记录，按节点过滤，中继地址走 `Relay`、其余按地址 URL scheme 推导传输。",
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:244"
   },
   {
     "fact": "六位配对码只有在攻击者只有少量在线尝试次数时才安全。",
@@ -289,7 +289,7 @@
   },
   {
     "fact": "被注解方法的原实现改名为 `__operit_core_local_` 加原方法名，包装器保留原方法签名。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:239"
+    "ref": "core/crates/node/route-macros/src/lib.rs:245"
   },
   {
     "fact": "被路由方法最多接受一个 `ReverseStream` 输入，否则编译报错。",
@@ -305,43 +305,43 @@
   },
   {
     "fact": "宏生成 `__operit_core_binding_` 加原方法名，返回 binding 名对应的静态字符串。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:295"
+    "ref": "core/crates/node/route-macros/src/lib.rs:301"
   },
   {
     "fact": "宏生成 `__operit_core_permission_` 加原方法名，返回 permission 对应的静态字符串。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:296"
+    "ref": "core/crates/node/route-macros/src/lib.rs:302"
   },
   {
     "fact": "宏生成 `__operit_core_route_call_` 加原方法名的调用辅助函数。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:297"
+    "ref": "core/crates/node/route-macros/src/lib.rs:303"
   },
   {
     "fact": "宏生成 `__operit_core_route_watch_snapshot_` 与 `__operit_core_route_watch_` 加原方法名的两个订阅辅助函数。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:299"
+    "ref": "core/crates/node/route-macros/src/lib.rs:305"
   },
   {
     "fact": "路由参数排除反向流输入，逐个经 `core_arg_entry` 序列化。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:306"
+    "ref": "core/crates/node/route-macros/src/lib.rs:312"
   },
   {
     "fact": "反向流路由包装器先问 `shouldRoute`，命中时走 `core_route_reverse_stream`。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:319"
+    "ref": "core/crates/node/route-macros/src/lib.rs:325"
   },
   {
     "fact": "返回状态流的包装器用 `shouldRouteWatch` 与 `shouldUseLocalWatchSource` 决定走远端订阅还是本地源订阅。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:368"
+    "ref": "core/crates/node/route-macros/src/lib.rs:374"
   },
   {
     "fact": "远端订阅经 `core_route_state_flow` 建立。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:331"
+    "ref": "core/crates/node/route-macros/src/lib.rs:337"
   },
   {
     "fact": "本地源订阅经 `core_route_state_flow_with_local_source` 建立，本地实现作为数据源传入。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:346"
+    "ref": "core/crates/node/route-macros/src/lib.rs:352"
   },
   {
     "fact": "异步调用包装器先问 `shouldRoute`，命中时经 `core_route_call_response` 发起远端调用并按声明的返回类型解码。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:388"
+    "ref": "core/crates/node/route-macros/src/lib.rs:394"
   },
   {
     "fact": "同步方法不走路由，包装器直接调本地实现。",
@@ -349,15 +349,15 @@
   },
   {
     "fact": "反向流方法生成 `__operit_core_route_push_` 加原方法名的推送辅助函数。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:408"
+    "ref": "core/crates/node/route-macros/src/lib.rs:414"
   },
   {
     "fact": "对 `ReverseStream` 方法做值调用时返回 `REVERSE_STREAM_REQUIRES_PUSH` 错误，要求改走 Push 传输。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:439"
+    "ref": "core/crates/node/route-macros/src/lib.rs:445"
   },
   {
     "fact": "被路由方法返回 owned future（impl Future + 'static）时，`expand_core_route` 改走 `expand_owned_core_route` 展开。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:235"
+    "ref": "core/crates/node/route-macros/src/lib.rs:241"
   },
   {
     "fact": "`expand_owned_core_route` 同步捕获路由操作，只暴露不依赖服务借用的 future。",
@@ -369,23 +369,23 @@
   },
   {
     "fact": "`operit_core_internal` 原样返回被注解项，只做内部方法标记。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:752"
+    "ref": "core/crates/node/route-macros/src/lib.rs:782"
   },
   {
     "fact": "`before_change_route` 标记在 Core 路由变更前立即调用的生命周期回调。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:758"
+    "ref": "core/crates/node/route-macros/src/lib.rs:788"
   },
   {
     "fact": "`after_change_route` 标记在 Core 路由到达目标后调用的生命周期回调。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:764"
+    "ref": "core/crates/node/route-macros/src/lib.rs:794"
   },
   {
     "fact": "unit 返回值编码为 `CoreValue::Null`。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:615"
+    "ref": "core/crates/node/route-macros/src/lib.rs:645"
   },
   {
     "fact": "成功时经 `to_core_value` 编码，失败时转为 `CoreLinkError::internal`。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:625"
+    "ref": "core/crates/node/route-macros/src/lib.rs:655"
   },
   {
     "fact": "peer-protocol.json 只剩 `revisions` 一项，sources 与 schemaRoots 已删除。",
@@ -396,19 +396,19 @@
     "ref": "core/peer-protocol.json:2"
   },
   {
-    "fact": "截至基线 e1aebc1，最新修订为 version 32，hash 前缀 3228b217。",
-    "ref": "core/peer-protocol.json:128"
+    "fact": "截至基线 abb0515，最新修订为 version 34，hash 前缀 4ac3892c。",
+    "ref": "core/peer-protocol.json:136"
   },
   {
     "fact": "StateFlow 远端订阅失败时，生成的包装器以 panic 报错，而不是返回错误。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:339"
+    "ref": "core/crates/node/route-macros/src/lib.rs:345"
   },
   {
     "fact": "StateFlow 本地源订阅失败时，生成的包装器同样以 panic 报错。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:355"
+    "ref": "core/crates/node/route-macros/src/lib.rs:361"
   },
   {
     "fact": "远端调用响应解码失败时，`decode_core_call_response` 的结果经 expect 解包，失败即 panic。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:720"
+    "ref": "core/crates/node/route-macros/src/lib.rs:750"
   }
 ]

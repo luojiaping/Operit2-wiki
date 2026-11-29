@@ -117,7 +117,7 @@
   },
   {
     "fact": "nodes 是对象数组，每项包含 nodeId、displayName、userName、platform、model、reachable、canExecute。",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:195"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:192"
   },
   {
     "fact": "nodes 每项只在有值时带 relayHops 或 relayPath。",
@@ -521,11 +521,11 @@
   },
   {
     "fact": "LocalCoreProxy 持有 application、applicationServices、chatRuntimeHolder。",
-    "ref": "core/crates/proxy/local/src/lib.rs:38"
+    "ref": "core/crates/proxy/local/src/lib.rs:42"
   },
   {
     "fact": "还持有 spaceRuntime、hostManager、deviceToolService、toolRuntimeSupport、coreStreamPool。",
-    "ref": "core/crates/proxy/local/src/lib.rs:45"
+    "ref": "core/crates/proxy/local/src/lib.rs:49"
   },
   {
     "fact": "hostManager() 返回该本地代理捕获的 HostManager。",

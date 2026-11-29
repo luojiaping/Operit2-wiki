@@ -129,7 +129,7 @@ Host 密钥根目录优先取 XDG_STATE_HOME 下的 operit2/secrets（`hosts/lin
 `new` 接收显式 `runtimeRoot` 与 `workspaceRoot`（`hosts/linux/src/tools/storage/mod.rs:53`）。
 密钥文件以 0o600 权限与 `O_NOFOLLOW` 标志写入（`hosts/linux/src/tools/storage/mod.rs:90`）。
 密钥根目录以 0o700 权限创建（`hosts/linux/src/tools/storage/mod.rs:122`）。
-`validateSecretKey` 只允许字母数字与 . _ -（`hosts/linux/src/tools/storage/mod.rs:190`）。
+`validateSecretKey` 只允许字母数字与 . _ -（`hosts/linux/src/tools/storage/mod.rs:197`）。
 
 ### 系统操作与包管理
 
@@ -287,7 +287,7 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 - `synthesizeSpeechBytes` — 导出合成音频字节（`hosts/linux/src/tools/tts/mod.rs:199`）
 - `PTY_OUTPUT_LIMIT` — PTY 输出缓冲上限，1024 * 1024 字节（`hosts/linux/src/tools/terminal/mod.rs:23`）
 - `PTY_PROMPT_MARKER_PREFIX` — PTY 提示标记前缀（`hosts/linux/src/tools/terminal/mod.rs:24`）
-- `validateSecretKey` — 校验 Host 密钥 key，只允许字母数字与 . _ -（`hosts/linux/src/tools/storage/mod.rs:190`）
+- `validateSecretKey` — 校验 Host 密钥 key，只允许字母数字与 . _ -（`hosts/linux/src/tools/storage/mod.rs:197`）
 - `bluez_connection` — 建立 BlueZ 系统总线连接（`hosts/linux/src/tools/bluetooth/mod.rs:842`）
 - `rfcomm_channel` — 解析 RFCOMM 通道号（`hosts/linux/src/tools/bluetooth/mod.rs:747`）
 

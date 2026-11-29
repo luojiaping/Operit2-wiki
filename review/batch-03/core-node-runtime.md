@@ -24,7 +24,7 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - `CoreNodeRouter` — 路由决策与跨节点调用的持有者（`core/crates/node/runtime/src/CoreNodeRouter.rs:65`）
 - `CoreNodeLocalRuntime` — 本地执行上下文（`core/crates/node/runtime/src/CoreNodeRouter.rs:82`）
 - `GeneratedSpaceRoute` — 生成的 Space 路由元数据（`core/crates/node/runtime/src/lib.rs:31`）
-- `GeneratedCoreRoute` — Local 与 Binding 两种路由目标（`core/crates/node/runtime/src/lib.rs:8`）
+- `GeneratedCoreRoute` — Local、Node 与 Binding 三种路由目标（`core/crates/node/runtime/src/lib.rs:8`）
 - `GeneratedRoutePermissionSubject` — Caller 与 Target 两种权限主体（`core/crates/node/runtime/src/lib.rs:15`）
 - `GeneratedRouteLifecycle` — Normal、BeforeChangeRoute 与 AfterChangeRoute 三种生命周期（`core/crates/node/runtime/src/lib.rs:22`）
 - `SpaceRuntime` — Space 侧运行时对象注册表与内嵌流池（`core/crates/node/runtime/src/SpaceRuntime.rs:11`）
@@ -33,7 +33,7 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - `NodeSpaceService` — 无应用执行运行时的设备的轻量组装（`core/crates/node/runtime/src/NodeSpaceService.rs:508`）
 - `SpaceJoinRequest` — 设备入群申请（`core/crates/node/runtime/src/NodeSpaceService.rs:315`）
 - `SpaceJoinStatus` — Pending、Approving、Approved、Rejected、Cancelled、Expired 与 Joined 七种状态（`core/crates/node/runtime/src/NodeSpaceService.rs:310`）
-- 主入口：`callSpaceWithOrigin` 解析路由并取绑定键（`core/crates/node/runtime/src/CoreNodeRouter.rs:978`）
+- 主入口：`callSpaceWithOrigin` 解析路由并取绑定键（`core/crates/node/runtime/src/CoreNodeRouter.rs:985`）
 - 主入口：CoreNodeRouter 的 `routedCall` 处理到达本节点的路由调用（`core/crates/node/runtime/src/CoreNodeRouter.rs:1924`）
 - 主入口：SpacePersistenceSyncService 的 `synchronizeOnce` 执行一轮同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:375`）
 - 主入口：NodeSpaceService 的 `dispatchPeerSpaceCall` 分发对端 Space 调用（`core/crates/node/runtime/src/NodeSpaceService.rs:362`）
@@ -44,25 +44,25 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 ### 路由决策：本地还是跨节点
 
 - `CoreNodeRouter` 持有 `deviceToolService`、`peerServices`、`localCore`、`bindingStore`、`localNodeId`、`spaceStore` 与 `networkControlStore`（`core/crates/node/runtime/src/CoreNodeRouter.rs:69`）。
-- `callSpaceWithOrigin` 经 `generated_space_call_route` 解析路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:978`）。
-- 路由解析后经 `generated_core_call_route` 从请求参数取路由地址 `address`（`core/crates/node/runtime/src/CoreNodeRouter.rs:995`）。
-- 路由流程在解析目标前先执行 `prepareCreationBinding`（`core/crates/node/runtime/src/CoreNodeRouter.rs:998`）。
+- `callSpaceWithOrigin` 经 `generated_space_call_route` 解析路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:985`）。
+- 路由解析后经 `generated_core_call_route` 从请求参数取路由地址 `address`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1002`）。
+- 路由流程在解析目标前先执行 `prepareCreationBinding`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1005`）。
 - `routeNodeId` 对 Local 返回本节点，对 Binding 返回 `bindingRouteNodeId`（`core/crates/node/runtime/src/CoreNodeRouter.rs:433`）。
-- `shouldRoute` 在 `coreForceLocal` 或目标为 Local 时不路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:2356`）。
-- 绑定不存在并返回 `CORE_BINDING_NOT_FOUND` 时不路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:2376`）。
-- `shouldRouteWatch` 按 `coreForceLocal`、本地目标、绑定缺失与可达性决定一次 watch 是否跨节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:2389`）。
-- `shouldUseLocalWatchSource` 在 `coreForceLocal` 时返回 false（`core/crates/node/runtime/src/CoreNodeRouter.rs:2424`）。
-- shouldUseLocalWatchSource 在绑定目标 `targetNodeId` 为本节点时返回 true（`core/crates/node/runtime/src/CoreNodeRouter.rs:2445`）。
-- shouldUseLocalWatchSource 在绑定目标 `targetNodeId` 不可达时返回 true（`core/crates/node/runtime/src/CoreNodeRouter.rs:2445`）。
+- `shouldRoute` 在 `coreForceLocal` 或目标为 Local 时不路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:2377`）。
+- 绑定不存在并返回 `CORE_BINDING_NOT_FOUND` 时不路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:2397`）。
+- `shouldRouteWatch` 按 `coreForceLocal`、本地目标、绑定缺失与可达性决定一次 watch 是否跨节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:2410`）。
+- `shouldUseLocalWatchSource` 在 `coreForceLocal` 时返回 false（`core/crates/node/runtime/src/CoreNodeRouter.rs:2445`）。
+- shouldUseLocalWatchSource 在绑定目标 `targetNodeId` 为本节点时返回 true（`core/crates/node/runtime/src/CoreNodeRouter.rs:2466`）。
+- shouldUseLocalWatchSource 在绑定目标 `targetNodeId` 不可达时返回 true（`core/crates/node/runtime/src/CoreNodeRouter.rs:2466`）。
 - 成员可达当且仅当目标为本节点或路由计划 `plan` 存在（`core/crates/node/runtime/src/CoreNodeRouter.rs:1721`）。
 - 只在路由计划多于一跳时填写 `relayHops` 与 `relayPath`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1722`）。
 - `canExecute` 要求 `coreVersion` 存在且具备 `runtime.execute` 能力（`core/crates/node/runtime/src/CoreNodeRouter.rs:1734`）。
 - `nodeIsReachable` 对本节点恒返回 true，其余节点走经活动对端的路由计划判断（`core/crates/node/runtime/src/CoreNodeRouter.rs:626`）。
 - `nodeRoutePlan` 对本节点返回 None，策略断开、Space 外或不可达时也返回 None（`core/crates/node/runtime/src/CoreNodeRouter.rs:641`）。
 - 应用目标走 `callApplication`，其余本地调用在 `withCoreForceLocal` 下执行（`core/crates/node/runtime/src/CoreNodeRouter.rs:1295`）。
-- 共享客户端的 call 在目标为远端节点时要求 `requireCallPermission`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2185`）。
-- Binding 目标的 `watch` 经 `watchBindingFlow` 打开绑定流（`core/crates/node/runtime/src/CoreNodeRouter.rs:2305`）。
-- 目标为本节点时返回 `localStream`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2489`）。
+- 共享客户端的 call 在目标为远端节点时要求 `requireCallPermission`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2192`）。
+- Binding 目标的 `watch` 经 `watchBindingFlow` 打开绑定流（`core/crates/node/runtime/src/CoreNodeRouter.rs:2326`）。
+- 目标为本节点时返回 `localStream`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2510`）。
 - `coreNodeIsReachableThroughPeers` 经活动对端计算节点可达性（`core/crates/node/runtime/src/CoreNodeRouter.rs:1750`）。
 - `coreNodeRoutePlanThroughPeers` 经活动对端计算节点路由计划（`core/crates/node/runtime/src/CoreNodeRouter.rs:1772`）。
 - `CoreNodeRouter` 只在 feature `full` 下编译（`core/crates/node/runtime/src/lib.rs:102`）。
@@ -75,13 +75,13 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - `effectiveBinding` 在属主不可达时把返回记录的 `nodeId` 改为本节点，且不改持久化属主（`core/crates/node/runtime/src/CoreNodeRouter.rs:454`）。
 - 绑定路由状态的 `activeNodeId` 在属主可达时为属主，否则为本节点，同时返回 `activeIsLocal` 与 `ownerNodeId`（`core/crates/node/runtime/src/CoreNodeRouter.rs:470`）。
 - 绑定路由状态返回 `ownerPlatform`、`ownerIsLocal`、`ownerReachable` 与 `generation`（`core/crates/node/runtime/src/CoreNodeRouter.rs:472`）。
-- `bindingStillCurrent` 要求 `nodeId` 相同且 `generation` 相同（`core/crates/node/runtime/src/CoreNodeRouter.rs:1686`）。
-- `prepareCreationBinding` 在 `createBindingCapability` 为空时不做绑定工作直接返回（`core/crates/node/runtime/src/CoreNodeRouter.rs:940`）。
-- 已有绑定目标仍可用时用 `compareAndSet` 保持该绑定（`core/crates/node/runtime/src/CoreNodeRouter.rs:949`）。
-- 已有绑定目标不能承载 Core 执行时返回 `ROUTE_UNAVAILABLE`（`core/crates/node/runtime/src/CoreNodeRouter.rs:947`）。
-- 选新绑定属主时按成员 `sort_by_key` 排序，本节点优先（`core/crates/node/runtime/src/CoreNodeRouter.rs:952`）。
-- 无可达且有执行能力的成员时返回 `ROUTE_UNAVAILABLE`（`core/crates/node/runtime/src/CoreNodeRouter.rs:961`）。
-- 提交属主非本节点时经 `SyncApplyImmediateBindingOperation` 发往该节点安装绑定（`core/crates/node/runtime/src/CoreNodeRouter.rs:967`）。
+- `bindingStillCurrent` 要求 `nodeId` 相同且 `generation` 相同（`core/crates/node/runtime/src/CoreNodeRouter.rs:1693`）。
+- `prepareCreationBinding` 在 `createBindingCapability` 为空时不做绑定工作直接返回（`core/crates/node/runtime/src/CoreNodeRouter.rs:947`）。
+- 已有绑定目标仍可用时用 `compareAndSet` 保持该绑定（`core/crates/node/runtime/src/CoreNodeRouter.rs:956`）。
+- 已有绑定目标不能承载 Core 执行时返回 `ROUTE_UNAVAILABLE`（`core/crates/node/runtime/src/CoreNodeRouter.rs:954`）。
+- 选新绑定属主时按成员 `sort_by_key` 排序，本节点优先（`core/crates/node/runtime/src/CoreNodeRouter.rs:959`）。
+- 无可达且有执行能力的成员时返回 `ROUTE_UNAVAILABLE`（`core/crates/node/runtime/src/CoreNodeRouter.rs:968`）。
+- 提交属主非本节点时经 `SyncApplyImmediateBindingOperation` 发往该节点安装绑定（`core/crates/node/runtime/src/CoreNodeRouter.rs:974`）。
 - `requireRoutePermission` 在 `permissionCapability` 为空时直接放行（`core/crates/node/runtime/src/CoreNodeRouter.rs:522`）。
 - 否则按 Caller 或 Target 主体校验 `nodeHasCapability`（`core/crates/node/runtime/src/CoreNodeRouter.rs:530`）。
 - 路由权限拒绝时返回 `ROUTE_PERMISSION_DENIED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:544`）。
@@ -98,16 +98,16 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 
 ### TTL 与中继
 
-- `routeTtl` 等于 Space 成员数转 u32，溢出时返回 `SPACE_TOO_LARGE`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1869`）。
-- 初始路由在目标为本节点时返回 `CORE_NODE_TARGET_LOCAL`，并要求目标为 Space 成员，ttl 取 `routeTtl`（`core/crates/node/runtime/src/CoreNodeRouter.rs:695`）。
-- 转发时 ttl 为 0 返回 `CORE_NODE_ROUTE_TTL_EXHAUSTED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:732`）。
+- `routeTtl` 等于 Space 成员数转 u32，溢出时返回 `SPACE_TOO_LARGE`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1876`）。
+- 初始路由在目标为本节点时返回 `CORE_NODE_TARGET_LOCAL`，并要求目标为 Space 成员，ttl 取 `routeTtl`（`core/crates/node/runtime/src/CoreNodeRouter.rs:702`）。
+- 转发时 ttl 为 0 返回 `CORE_NODE_ROUTE_TTL_EXHAUSTED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:739`）。
 - 转发时每转发一跳把 `ttl` 减 1（`core/crates/node/runtime/src/CoreNodeRouter.rs:742`）。
-- 无可用下一跳时返回 `CORE_NODE_UNREACHABLE`（`core/crates/node/runtime/src/CoreNodeRouter.rs:777`）。
-- 入站路由校验要求 `Previous`、`Origin` 与 `Target` 均为 Space 成员（`core/crates/node/runtime/src/CoreNodeRouter.rs:806`）。
-- `requireRouteSpace` 在 spaceId 不匹配时返回 `SPACE_ID_MISMATCH`（`core/crates/node/runtime/src/CoreNodeRouter.rs:788`）。
-- `requireDirectPeer` 在无当前配对时返回 `PEER_NOT_AUTHORIZED`，被策略断开时返回 `CORE_NODE_REVOKED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1910`）。
-- 对 `NODE_SPACE_TARGET` 的调用要求当前直接配对，方向不限（`core/crates/node/runtime/src/CoreNodeRouter.rs:823`）。
-- 节点调用经 `peers.call` 直发，ttl 为 0 且 routeKind 为 Target，不中继（`core/crates/node/runtime/src/CoreNodeRouter.rs:836`）。
+- 无可用下一跳时返回 `CORE_NODE_UNREACHABLE`（`core/crates/node/runtime/src/CoreNodeRouter.rs:784`）。
+- 入站路由校验要求 `Previous`、`Origin` 与 `Target` 均为 Space 成员（`core/crates/node/runtime/src/CoreNodeRouter.rs:813`）。
+- `requireRouteSpace` 在 spaceId 不匹配时返回 `SPACE_ID_MISMATCH`（`core/crates/node/runtime/src/CoreNodeRouter.rs:795`）。
+- `requireDirectPeer` 在无当前配对时返回 `PEER_NOT_AUTHORIZED`，被策略断开时返回 `CORE_NODE_REVOKED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1917`）。
+- 对 `NODE_SPACE_TARGET` 的调用要求当前直接配对，方向不限（`core/crates/node/runtime/src/CoreNodeRouter.rs:830`）。
+- 节点调用经 `peers.call` 直发，ttl 为 0 且 routeKind 为 Target，不中继（`core/crates/node/runtime/src/CoreNodeRouter.rs:843`）。
 - `callNodeSpace` 使用 SpaceRoute 路由类型（`core/crates/node/runtime/src/CoreNodeRouter.rs:852`）。
 - 路由调用入口先校验 `requireRoutableTarget`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1932`）。
 - 节点 Space 调用要求目标为本节点、origin 等于 previous、ttl 为 0 且类型为 Target，否则返回 `PEER_DIRECT_CALL_REQUIRED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1943`）。
@@ -130,15 +130,15 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - SpaceRuntime 的 `new` 接收 `ChatRuntimeHolder`（`core/crates/node/runtime/src/SpaceRuntime.rs:43`）。
 - 推送路由解析后，非 `pushToolPkgRoute` 走 `generated_space_push_on_chat_core`，`pushToolPkgRoute` 先验 `requireSpacePackage`（`core/crates/node/runtime/src/SpaceRuntime.rs:223`）。
 - `CoreLinkSharedClient` 的 `call` 委托给 SpaceRuntime 的 `call`（`core/crates/node/runtime/src/SpaceRuntime.rs:204`）。
-- `executeLocalCall` 对 `DEVICE_TOOL_TARGET` 返回 `DEVICE_TOOL_MODE_INVALID`，设备工具要求可取消的 watch（`core/crates/node/runtime/src/CoreNodeRouter.rs:1281`）。
+- `executeLocalCall` 对 `DEVICE_TOOL_TARGET` 返回 `DEVICE_TOOL_MODE_INVALID`，设备工具要求可取消的 watch（`core/crates/node/runtime/src/CoreNodeRouter.rs:1288`）。
 - 对 `NODE_SPACE_APPROVAL_TARGET` 的调用走 `RuntimeRemoteLinkService` 的 `acceptSpaceApprovalCall`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1290`）。
 - 响应 `requestId` 与请求不一致时返回 `CORE_REQUEST_ID_MISMATCH`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1302`）。
 - `watchBindingFlow` 为逻辑 watch 派生一个泵任务（`core/crates/node/runtime/src/CoreNodeRouter.rs:1375`）。
 - 绑定流泵每段开始重新解析 `effectiveBinding`，路由或对端变化时重开底层流（`core/crates/node/runtime/src/CoreNodeRouter.rs:1433`）。
 - 首个 `Snapshot` 已转发后把后续 `Snapshot` 转为 `Changed`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1610`）。
 - 首个 Snapshot 到达时标记 `initialSnapshotForwarded`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1637`）。
-- 内嵌流源路由按模式 call 走 `generated_space_call_route`，按模式 watch 走 `generated_space_watch_route`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1794`）。
-- 内嵌流源路由在路由未知时返回 `SPACE_ROUTE_NOT_FOUND`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1812`）。
+- 内嵌流源路由按模式 call 走 `generated_space_call_route`，按模式 watch 走 `generated_space_watch_route`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1801`）。
+- 内嵌流源路由在路由未知时返回 `SPACE_ROUTE_NOT_FOUND`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1819`）。
 - `openPush` 在打开时固定推送路由，并在 `pushId` 下注册推送会话（`core/crates/node/runtime/src/CoreNodeRouter.rs:371`）。
 - 推送项校验 `pushId` 与 `sequence`，不匹配分别返回 `PUSH_ID_MISMATCH` 与 `PUSH_SEQUENCE_MISMATCH`（`core/crates/node/runtime/src/CoreNodeRouter.rs:398`）。
 - `closePush` 关闭推送会话，已关闭的会话返回 `PUSH_CLOSED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:421`）。
@@ -225,10 +225,10 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - 快照读取与修复校验类型化信封，否则返回 `PEER_SYNC_INVALID_SNAPSHOT`（`core/crates/node/runtime/src/PeerSync.rs:75`）。
 - `PeerSyncPushMethod` 只允许 `SyncReceiveBlob` 一种推送方法（`core/crates/node/runtime/src/PeerSync.rs:102`）。
 - `SyncRequest` 含 limit 与 force 两个字段，且拒绝未知字段（`core/crates/node/runtime/src/PeerSync.rs:9`）。
-- `SyncProgress` 在本地经 `peerProgress` 应答（`core/crates/node/runtime/src/CoreNodeRouter.rs:1963`）。
-- `SyncRequest` 经 `synchronizeRequestedPeer` 处理（`core/crates/node/runtime/src/CoreNodeRouter.rs:1969`）。
-- 对 SpaceBinding 的路由调用走 `callSpaceWithOrigin`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2004`）。
-- 对 SpaceRoute 的路由调用先验权再走 `localCore.callSpace`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2011`）。
+- `SyncProgress` 在本地经 `peerProgress` 应答（`core/crates/node/runtime/src/CoreNodeRouter.rs:1970`）。
+- `SyncRequest` 经 `synchronizeRequestedPeer` 处理（`core/crates/node/runtime/src/CoreNodeRouter.rs:1976`）。
+- 对 SpaceBinding 的路由调用走 `callSpaceWithOrigin`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2011`）。
+- 对 SpaceRoute 的路由调用先验权再走 `localCore.callSpace`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2018`）。
 - 其他路由类型的调用走 `executeLocalCall`，未到达目标时转发（`core/crates/node/runtime/src/CoreNodeRouter.rs:2018`）。
 - 共享客户端的 `call` 解析生成的 Core 调用路由与目标节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:2153`）。
 
@@ -300,23 +300,23 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - CoreNodeRouter 的 `effectiveBinding` — 属主不可达时返回指向本节点的绑定副本（`core/crates/node/runtime/src/CoreNodeRouter.rs:454`）
 - CoreNodeRouter 的 `bindingRouteStatus` — 返回绑定路由的属主与活动节点状态（`core/crates/node/runtime/src/CoreNodeRouter.rs:461`）
 - CoreNodeRouter 的 `requireRoutePermission` — 按 Caller 或 Target 主体校验路由权限（`core/crates/node/runtime/src/CoreNodeRouter.rs:522`）
-- CoreNodeRouter 的 `callSpaceWithOrigin` — 解析路由、取绑定键并决定本地或跨节点执行（`core/crates/node/runtime/src/CoreNodeRouter.rs:976`）
-- CoreNodeRouter 的 `prepareCreationBinding` — 创建或保持执行绑定（`core/crates/node/runtime/src/CoreNodeRouter.rs:938`）
-- CoreNodeRouter 的 `callNode` — 直发节点调用，`NODE_SPACE_TARGET` 不中继（`core/crates/node/runtime/src/CoreNodeRouter.rs:817`）
+- CoreNodeRouter 的 `callSpaceWithOrigin` — 解析路由、取绑定键并决定本地或跨节点执行（`core/crates/node/runtime/src/CoreNodeRouter.rs:983`）
+- CoreNodeRouter 的 `prepareCreationBinding` — 创建或保持执行绑定（`core/crates/node/runtime/src/CoreNodeRouter.rs:945`）
+- CoreNodeRouter 的 `callNode` — 直发节点调用，`NODE_SPACE_TARGET` 不中继（`core/crates/node/runtime/src/CoreNodeRouter.rs:824`）
 - CoreNodeRouter 的 `routedCall` — 处理到达本节点的路由调用（`core/crates/node/runtime/src/CoreNodeRouter.rs:1924`）
 - CoreNodeRouter 的 `routedWatchSnapshot` — 路由 watch 快照的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2030`）
 - CoreNodeRouter 的 `routedWatch` — 路由 watch 流的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2060`）
 - CoreNodeRouter 的 `routedOpenPush` — 路由推送会话的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2111`）
 - CoreNodeRouter 的 `watchBindingFlow` — 为逻辑 watch 派生泵任务（`core/crates/node/runtime/src/CoreNodeRouter.rs:1375`）
 - CoreNodeRouter 的 `pumpBindingFlow` — 每段重解析绑定并泵送事件流（`core/crates/node/runtime/src/CoreNodeRouter.rs:1413`）
-- CoreNodeRouter 的 `shouldRoute` — 决定一次调用是否跨节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:2356`）
-- CoreNodeRouter 的 `shouldUseLocalWatchSource` — 决定一次 watch 是否用本地源（`core/crates/node/runtime/src/CoreNodeRouter.rs:2424`）
+- CoreNodeRouter 的 `shouldRoute` — 决定一次调用是否跨节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:2377`）
+- CoreNodeRouter 的 `shouldUseLocalWatchSource` — 决定一次 watch 是否用本地源（`core/crates/node/runtime/src/CoreNodeRouter.rs:2445`）
 - CoreNodeRouter 的 `nodeIsReachable` — 判断节点可达性（`core/crates/node/runtime/src/CoreNodeRouter.rs:626`）
 - CoreNodeRouter 的 `nodeRoutePlan` — 计算到目标节点的中继计划（`core/crates/node/runtime/src/CoreNodeRouter.rs:641`）
 - CoreNodeRouter 的 `routeTtl` — ttl 等于 Space 成员数（`core/crates/node/runtime/src/CoreNodeRouter.rs:1869`）
 - CoreNodeRouter 的 `requireDirectPeer` — 要求当前直接配对（`core/crates/node/runtime/src/CoreNodeRouter.rs:1910`）
 - `GeneratedSpaceRoute` — 生成的 Space 路由元数据（`core/crates/node/runtime/src/lib.rs:31`）
-- `GeneratedCoreRoute` — Local 与 Binding 两种路由目标（`core/crates/node/runtime/src/lib.rs:8`）
+- `GeneratedCoreRoute` — Local、Node 与 Binding 三种路由目标（`core/crates/node/runtime/src/lib.rs:8`）
 - `GeneratedRoutePermissionSubject` — Caller 与 Target 两种权限主体（`core/crates/node/runtime/src/lib.rs:15`）
 - `GeneratedRouteLifecycle` — Normal、BeforeChangeRoute 与 AfterChangeRoute 三种生命周期（`core/crates/node/runtime/src/lib.rs:22`）
 - GeneratedSpaceRoute 的 `bindingKey` — 从参数 map 取绑定键（`core/crates/node/runtime/src/lib.rs:44`）
@@ -347,20 +347,20 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 
 ## 调用链
 
-1. 调用方发起 Space 调用：`callSpaceWithOrigin` 经 `generated_space_call_route` 解析路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:978`）。
-2. 取路由地址：路由解析后经 `generated_core_call_route` 从请求参数取路由地址 `address`（`core/crates/node/runtime/src/CoreNodeRouter.rs:995`）。
-3. 创建绑定：路由流程在解析目标前先执行 `prepareCreationBinding`（`core/crates/node/runtime/src/CoreNodeRouter.rs:998`）。
+1. 调用方发起 Space 调用：`callSpaceWithOrigin` 经 `generated_space_call_route` 解析路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:985`）。
+2. 取路由地址：路由解析后经 `generated_core_call_route` 从请求参数取路由地址 `address`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1002`）。
+3. 创建绑定：路由流程在解析目标前先执行 `prepareCreationBinding`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1005`）。
 4. 解析目标：`routeNodeId` 对 Local 返回本节点，对 Binding 返回 `bindingRouteNodeId`（`core/crates/node/runtime/src/CoreNodeRouter.rs:433`）。
 5. 验权：`requireRoutePermission` 在 `permissionCapability` 为空时直接放行（`core/crates/node/runtime/src/CoreNodeRouter.rs:522`）。
 6. 验权：否则按 Caller 或 Target 主体校验 `nodeHasCapability`（`core/crates/node/runtime/src/CoreNodeRouter.rs:530`）。
 7. 本地执行：目标为本节点时走 `localCore.callSpace`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1015`）。
 8. 跨节点执行：目标为远端时经 `callNodeWithKindAndOrigin` 以 SpaceRoute 类型发往目标节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:1017`）。
-9. 中继：ttl 为 0 时返回 `CORE_NODE_ROUTE_TTL_EXHAUSTED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:732`）。
+9. 中继：ttl 为 0 时返回 `CORE_NODE_ROUTE_TTL_EXHAUSTED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:739`）。
 10. 中继：每转发一跳把 `ttl` 减 1（`core/crates/node/runtime/src/CoreNodeRouter.rs:742`）。
 11. 到达目标：路由调用入口先校验 `requireRoutableTarget`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1932`）。
-12. 目标执行：对 SpaceBinding 的路由调用走 `callSpaceWithOrigin`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2004`），对 SpaceRoute 先验权再走 `localCore.callSpace`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2011`）。
+12. 目标执行：对 SpaceBinding 的路由调用走 `callSpaceWithOrigin`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2011`），对 SpaceRoute 先验权再走 `localCore.callSpace`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2018`）。
 13. 目标执行：其他路由类型的调用走 `executeLocalCall`，未到达目标时转发（`core/crates/node/runtime/src/CoreNodeRouter.rs:2018`）。
-14. 逻辑监听：Binding 目标的 `watch` 经 `watchBindingFlow` 打开绑定流（`core/crates/node/runtime/src/CoreNodeRouter.rs:2305`）。
+14. 逻辑监听：Binding 目标的 `watch` 经 `watchBindingFlow` 打开绑定流（`core/crates/node/runtime/src/CoreNodeRouter.rs:2326`）。
 15. 泵送：绑定流泵每段开始重新解析 `effectiveBinding`，路由或对端变化时重开底层流（`core/crates/node/runtime/src/CoreNodeRouter.rs:1433`）。
 16. 同步启动：`start` 初始化 Space 存储、订阅同步变更并启动工作区扫描器与对端变化 watcher（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208`）。
 17. 同步一轮：`synchronizeOnce` 先检查被移除设备，再扫描工作区文件、发布本地拓扑并投递离场收据（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:375`）。

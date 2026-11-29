@@ -71,12 +71,12 @@ date: 2026-11-11
 - WAL 与 SHM 边车仅当快照中存在对应条目时才暂存（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:956`）。
 - 暂存的聊天库经 sqliteHost 的 `openSqliteDatabase` 打开，再经 `prepareOperit1RoomImport` 规范化（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:990`）。
 - 暂存条目经 `writeArchiveEntryToStorage` 写入暂存路径，操作完成后经 storageHost 的 `delete` 删除（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:939`）。
-- 聊天解析用 `buildChatArchiveFromOperit1ToOperit2DatabaseBridge` 从旧库构建归档（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:711`）。
+- 聊天解析用 `buildChatArchiveFromOperit1Database` 从旧库构建归档（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:711`）。
 - 角色与记忆导入由 chats 阶段的 importChatDatabase 内调 `importCharactersAndMemory` 完成（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:717`）。
 - 归档绑定由 `resolveOperit1ArchiveBindings` 解析（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:718`）。
 - 归档绑定由 `publishOperit1ArchiveBindings` 发布（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:759`）。
 - 聊天归档经 ChatHistoryManager 的 `importChatArchiveWithProgress` 写入并带进度回调（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:743`）。
-- `importTokenStatistics` 仅当桥为 `Operit1RoomV21ToOperit2SqliteV30` 时导入，否则返回 (0, 0)（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:783`）。
+- `importTokenStatistics` 仅当源 schema 为 `Operit1RoomSchemaVersion::V21` 时导入，否则返回 (0, 0)（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:783`）。
 - token 用量从 `token_usage_records` 表读取（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:794`）。
 - 定价模型从 `token_stats_models` 表读取（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:806`）。
 - 文件复制按 `buildSnapshotFileCopyPlan` 逐条进行（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:870`）。

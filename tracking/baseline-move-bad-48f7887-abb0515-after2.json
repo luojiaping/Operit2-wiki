@@ -1,0 +1,205 @@
+{
+  "arch-corenode": {
+    "batch": "batch-01",
+    "facts": 141,
+    "bad": 1,
+    "items": [
+      "arch-corenode.md:113 `nodes` not within ±5 of any ref ['core/crates/tool/services/src/tools/ToolRegistration.rs:195']"
+    ]
+  },
+  "intro-overview": {
+    "batch": "batch-01",
+    "facts": 75,
+    "bad": 1,
+    "items": [
+      "intro-overview.md:207 `tools/dev_web_access_proxy.mjs` not within ±5 of any ref ['README.md:205', 'README.md:205']"
+    ]
+  },
+  "intro-preview": {
+    "batch": "batch-01",
+    "facts": 46,
+    "bad": 1,
+    "items": [
+      "intro-preview.md:26 `operit2 cli update check` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1741']"
+    ]
+  },
+  "core-overview": {
+    "batch": "batch-02",
+    "facts": 102,
+    "bad": 5,
+    "items": [
+      "core-overview.md:29 `ToolRuntimeSupport` not within ±5 of any ref ['core/crates/tool/services/src/runtime_support.rs:397']",
+      "core-overview.md:105 `ToolRuntimeSupport` not within ±5 of any ref ['core/crates/tool/services/src/runtime_support.rs:397', 'core/crates/tool/services/src/runtime_support.rs:397']",
+      "core-overview.md:112 `AIToolHandler` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:1225', 'core/crates/tool/services/Cargo.toml:2']",
+      "core-overview.md:112 `JsExecutionHost` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:1225', 'core/crates/tool/services/Cargo.toml:2']",
+      "core-overview.md:173 `ToolRuntimeSupport` not within ±5 of any ref ['core/crates/tool/services/src/runtime_support.rs:397']"
+    ]
+  },
+  "core-provider-services": {
+    "batch": "batch-02",
+    "facts": 203,
+    "bad": 3,
+    "items": [
+      "core-provider-services.md:107 `enable_retry` not within ±5 of any ref ['core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:956', 'core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:968']",
+      "core-provider-services.md:158 `CliToolModeSupport::buildCliPublicToolPrompts` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:1364']",
+      "core-provider-services.md:176 `modelConfig.apiProviderType` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:1758', 'core/crates/provider/services/src/chat/EnhancedAIService.rs:1809']"
+    ]
+  },
+  "core-tool-execution": {
+    "batch": "batch-02",
+    "facts": 124,
+    "bad": 17,
+    "items": [
+      "core-tool-execution.md:20 `ToolExposureMode` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:20 `FULL` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:20 `CLI` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:57 `proxy` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:156']",
+      "core-tool-execution.md:63 `ToolExposureMode` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:63 `FULL` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:63 `CLI` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:77']",
+      "core-tool-execution.md:66 `CLI_SEARCH_TOOL_NAME` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:613']",
+      "core-tool-execution.md:66 `CLI_PROXY_TOOL_NAME` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:613']",
+      "core-tool-execution.md:72 `executeInvocations` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:404', 'core/crates/tool/services/src/ToolExecutionManager.rs:451']",
+      "core-tool-execution.md:73 `executeInvocations` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:404', 'core/crates/tool/services/src/ToolExecutionManager.rs:417', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1249']",
+      "core-tool-execution.md:73 `toolpkg_caller_context` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:404', 'core/crates/tool/services/src/ToolExecutionManager.rs:417', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1249']",
+      "core-tool-execution.md:87 `resolveTarget` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:1077', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1085']",
+      "core-tool-execution.md:165 `executeAccessPreflightAsync` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:796']",
+      "core-tool-execution.md:171 `toolpkg_caller_context` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:83', 'core/crates/tool/services/src/ToolExecutionManager.rs:93', 'core/crates/tool/services/src/tools/AIToolHandler.rs:1249']",
+      "core-tool-execution.md:189 `ToolExposureMode` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:74']",
+      "core-tool-execution.md:219 `ToolRuntimeContext` not within ±5 of any ref ['core/crates/tool/services/src/ToolExecutionManager.rs:417']"
+    ]
+  },
+  "core-runtime-data": {
+    "batch": "batch-03",
+    "facts": 128,
+    "bad": 2,
+    "items": [
+      "core-runtime-data.md:68 `buildChatArchiveFromOperit1ToOperit2DatabaseBridge` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:711']",
+      "core-runtime-data.md:73 `Operit1RoomV21ToOperit2SqliteV30` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:783']"
+    ]
+  },
+  "core-runtime-services": {
+    "batch": "batch-03",
+    "facts": 261,
+    "bad": 2,
+    "items": [
+      "core-runtime-services.md:88 `chatMessagesWindowFlow` not within ±5 of any ref ['core/crates/runtime/application/src/services/ChatServiceCore.rs:2825']",
+      "core-runtime-services.md:196 `builtinSkillNames` not within ±5 of any ref ['core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:655']"
+    ]
+  },
+  "agent-chat-branch": {
+    "batch": "batch-04",
+    "facts": 119,
+    "bad": 6,
+    "items": [
+      "agent-chat-branch.md:180 `historyPolicy` not within ±5 of any ref ['docs/chat-send-api.md:282']",
+      "agent-chat-branch.md:180 `isolateParticipants` not within ±5 of any ref ['docs/chat-send-api.md:282']",
+      "agent-chat-branch.md:180 `labelUserMessages` not within ±5 of any ref ['docs/chat-send-api.md:282']",
+      "agent-chat-branch.md:181 `[From role: name]` not within ±5 of any ref ['docs/chat-send-api.md:289']",
+      "agent-chat-branch.md:182 `[From user]` not within ±5 of any ref ['docs/chat-send-api.md:291']",
+      "agent-chat-branch.md:183 `chat-send-contracts.test.mjs` not within ±5 of any ref ['docs/chat-send-api.md:243']"
+    ]
+  },
+  "agent-loop-overview": {
+    "batch": "batch-04",
+    "facts": 135,
+    "bad": 6,
+    "items": [
+      "agent-loop-overview.facts.json#119 `ToolExposureMode` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:66",
+      "agent-loop-overview.facts.json#119 `Full` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:66",
+      "agent-loop-overview.facts.json#119 `Cli` not within ±5 of core/crates/provider/services/src/chat/enhance/ConversationService.rs:66",
+      "agent-loop-overview.md:154 `ToolExposureMode` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:66']",
+      "agent-loop-overview.md:154 `Full` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:66']",
+      "agent-loop-overview.md:154 `Cli` not within ±5 of any ref ['core/crates/provider/services/src/chat/enhance/ConversationService.rs:66']"
+    ]
+  },
+  "app-cli": {
+    "batch": "batch-05",
+    "facts": 114,
+    "bad": 3,
+    "items": [
+      "app-cli.md:69 `operit` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:653']",
+      "app-cli.md:69 `operit2` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:653']",
+      "app-cli.md:100 `run` not within ±5 of any ref ['apps/cli/src/daemon.rs:474']"
+    ]
+  },
+  "host-apple": {
+    "batch": "batch-05",
+    "facts": 232,
+    "bad": 1,
+    "items": [
+      "host-apple.md:173 `Operit2.HostSecretStore` not within ±5 of any ref ['hosts/apple/src/tools/storage/mod.rs:80']"
+    ]
+  },
+  "host-common": {
+    "batch": "batch-05",
+    "facts": 202,
+    "bad": 4,
+    "items": [
+      "host-common.facts.json#26 `NativeHostRuntimeTaskSchedulerHost` not within ±5 of hosts/common/operit-host-native-common/src/lib.rs:61",
+      "host-common.facts.json#26 `NativeTaskHandle` not within ±5 of hosts/common/operit-host-native-common/src/lib.rs:61",
+      "host-common.md:60 `NativeHostRuntimeTaskSchedulerHost` not within ±5 of any ref ['hosts/common/operit-host-native-common/src/lib.rs:61']",
+      "host-common.md:60 `NativeTaskHandle` not within ±5 of any ref ['hosts/common/operit-host-native-common/src/lib.rs:61']"
+    ]
+  },
+  "host-linux": {
+    "batch": "batch-05",
+    "facts": 183,
+    "bad": 2,
+    "items": [
+      "host-linux.md:126 `validateSecretKey` not within ±5 of any ref ['hosts/linux/src/tools/storage/mod.rs:190']",
+      "host-linux.md:284 `validateSecretKey` not within ±5 of any ref ['hosts/linux/src/tools/storage/mod.rs:190']"
+    ]
+  },
+  "sync-progress": {
+    "batch": "batch-07",
+    "facts": 160,
+    "bad": 6,
+    "items": [
+      "sync-progress.facts.json#160 `afterJoined` not within ±5 of core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418",
+      "sync-progress.facts.json#160 `scheduleSynchronization(\"space_joined\")` not within ±5 of core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418",
+      "sync-progress.md:233 `afterJoined` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418']",
+      "sync-progress.md:233 `scheduleSynchronization(\"space_joined\")` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418']",
+      "sync-progress.md:247 `afterJoined` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418']",
+      "sync-progress.md:247 `scheduleSynchronization(\"space_joined\")` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1418']"
+    ]
+  },
+  "sync-vfs": {
+    "batch": "batch-07",
+    "facts": 159,
+    "bad": 6,
+    "items": [
+      "sync-vfs.facts.json#143 `backend` not within ±5 of core/crates/foundation/vfs/src/PathMapper.rs:521",
+      "sync-vfs.facts.json#143 `root` not within ±5 of core/crates/foundation/vfs/src/PathMapper.rs:521",
+      "sync-vfs.facts.json#150 `windowsDriveEntries` not within ±5 of core/crates/foundation/vfs/src/PathMapper.rs:786",
+      "sync-vfs.md:85 `windowsDriveEntries` not within ±5 of any ref ['core/crates/foundation/vfs/src/PathMapper.rs:786']",
+      "sync-vfs.md:99 `backend` not within ±5 of any ref ['core/crates/foundation/vfs/src/PathMapper.rs:521']",
+      "sync-vfs.md:99 `root` not within ±5 of any ref ['core/crates/foundation/vfs/src/PathMapper.rs:521']"
+    ]
+  },
+  "migrate-operit1": {
+    "batch": "batch-11",
+    "facts": 70,
+    "bad": 8,
+    "items": [
+      "migrate-operit1.md:19 `Operit1ToOperit2ChatArchiveBridge` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:31 `run_import_command` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:180']",
+      "migrate-operit1.md:31 `run_backup_command` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:180']",
+      "migrate-operit1.md:60 `Operit1ToOperit2ChatArchiveBridge` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:60 `Operit1RoomV10ToOperit2SqliteV30` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:60 `Operit1RoomV20ToOperit2SqliteV30` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:60 `Operit1RoomV21ToOperit2SqliteV30` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']",
+      "migrate-operit1.md:102 `Operit1ToOperit2ChatArchiveBridge` not within ±5 of any ref ['core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:32']"
+    ]
+  },
+  "tools-peer-protocol-check": {
+    "batch": "batch-11",
+    "facts": 42,
+    "bad": 3,
+    "items": [
+      "tools-peer-protocol-check.md:36 `operit_core_route` not within ±5 of any ref ['core/crates/node/runtime/build.rs:19', 'core/crates/node/runtime/build.rs:183']",
+      "tools-peer-protocol-check.md:38 `route_contract` not within ±5 of any ref ['core/crates/node/runtime/build.rs:126']",
+      "tools-peer-protocol-check.md:62 `route_contract` not within ±5 of any ref ['core/crates/node/runtime/build.rs:126']"
+    ]
+  }
+}

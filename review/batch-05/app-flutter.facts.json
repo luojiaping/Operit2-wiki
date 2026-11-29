@@ -245,15 +245,15 @@
   },
   {
     "fact": "主窗口启动 CoreApplicationService.instance.initialize，ownsRuntime 取 clientOnly 的反值",
-    "ref": "apps/flutter/app/lib/main.dart:161"
+    "ref": "apps/flutter/app/lib/main.dart:165"
   },
   {
     "fact": "主窗口根组件是 OperitDesignCaptureScope 包裹的 OperitApp",
-    "ref": "apps/flutter/app/lib/main.dart:235"
+    "ref": "apps/flutter/app/lib/main.dart:239"
   },
   {
     "fact": "启动流程调用 prepareLiquidGlass 初始化液态玻璃",
-    "ref": "apps/flutter/app/lib/main.dart:113"
+    "ref": "apps/flutter/app/lib/main.dart:117"
   },
   {
     "fact": "main.dart 从 operit_ui 导入 prepareLiquidGlass 与 OperitDesignCaptureScope",
