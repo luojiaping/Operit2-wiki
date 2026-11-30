@@ -1,0 +1,140 @@
+{
+ "page": "tools-overview",
+ "batch": "batch-11",
+ "facts": 154,
+ "bad_count": 42,
+ "bad_items": [
+  "tools-overview.md:30 `run_cli.py` not within ±5 of any ref ['tools/build_scripts/README.md:395']",
+  "tools-overview.md:135 `minSdkVersion` not within ±5 of any ref ['tools/build_scripts/README.md:355']",
+  "tools-overview.md:135 `OPERIT_ANDROID_V8_API_LEVEL` not within ±5 of any ref ['tools/build_scripts/README.md:355']",
+  "tools-overview.md:136 `android.ndkDirectory` not within ±5 of any ref ['tools/build_scripts/README.md:358']",
+  "tools-overview.md:136 `OPERIT_ANDROID_V8_NDK` not within ±5 of any ref ['tools/build_scripts/README.md:358']",
+  "tools-overview.md:137 `OPERIT_ANDROID_V8_NDK` not within ±5 of any ref ['tools/build_scripts/README.md:361']",
+  "tools-overview.md:137 `ANDROID_NDK_HOME` not within ±5 of any ref ['tools/build_scripts/README.md:361']",
+  "tools-overview.md:137 `$ANDROID_HOME/ndk` not within ±5 of any ref ['tools/build_scripts/README.md:361']",
+  "tools-overview.md:137 `~/Android/ndk` not within ±5 of any ref ['tools/build_scripts/README.md:361']",
+  "tools-overview.md:138 `rusty_v8` not within ±5 of any ref ['tools/build_scripts/README.md:363']",
+  "tools-overview.md:139 `android_ndk_root` not within ±5 of any ref ['tools/build_scripts/README.md:364']",
+  "tools-overview.md:140 `ld.lld` not within ±5 of any ref ['tools/build_scripts/README.md:367']",
+  "tools-overview.md:141 `OPERIT_LIBCLANG_DIR` not within ±5 of any ref ['tools/build_scripts/README.md:370']",
+  "tools-overview.md:141 `libclang.dll` not within ±5 of any ref ['tools/build_scripts/README.md:370']",
+  "tools-overview.md:142 `gn` not within ±5 of any ref ['tools/build_scripts/README.md:372']",
+  "tools-overview.md:142 `ninja` not within ±5 of any ref ['tools/build_scripts/README.md:372']",
+  "tools-overview.md:142 `NINJA` not within ±5 of any ref ['tools/build_scripts/README.md:372']",
+  "tools-overview.md:143 `armv7-linux-androideabi` not within ±5 of any ref ['tools/build_scripts/README.md:374']",
+  "tools-overview.md:144 `tools/tests` not within ±5 of any ref ['tools/build_scripts/README.md:379']",
+  "tools-overview.md:144 `test_android_v8_build.py` not within ±5 of any ref ['tools/build_scripts/README.md:379']",
+  "tools-overview.md:146 `run_cli.py` not within ±5 of any ref ['tools/build_scripts/README.md:395']",
+  "tools-overview.md:147 `run_cli.py --release -- cli chat list --json` not within ±5 of any ref ['tools/build_scripts/README.md:397']",
+  "tools-overview.md:148 `run_cli.py --no-build` not within ±5 of any ref ['tools/build_scripts/README.md:399']",
+  "tools-overview.md:149 `OPERIT_MACOS_SIGNING_IDENTITY` not within ±5 of any ref ['tools/build_scripts/README.md:403']",
+  "tools-overview.md:149 `run_cli.py --identity` not within ±5 of any ref ['tools/build_scripts/README.md:403']",
+  "tools-overview.md:149 `tools/build_scripts/cli_macos_signing.local` not within ±5 of any ref ['tools/build_scripts/README.md:403']",
+  "tools-overview.md:150 `com.operit.cli` not within ±5 of any ref ['tools/build_scripts/README.md:410']",
+  "tools-overview.md:151 `cargo build` not within ±5 of any ref ['tools/build_scripts/README.md:411']",
+  "tools-overview.md:158 `python3 tools/tests/character_cards_cli_smoke.py --mock-ai` not within ±5 of any ref ['tools/build_scripts/README.md:427']",
+  "tools-overview.md:159 `build macos` not within ±5 of any ref ['tools/build_scripts/README.md:433']",
+  "tools-overview.md:159 `run -d macos` not within ±5 of any ref ['tools/build_scripts/README.md:433']",
+  "tools-overview.md:159 `apps/flutter/app/macos/Runner/Configs/Signing.local.xcconfig` not within ±5 of any ref ['tools/build_scripts/README.md:433']",
+  "tools-overview.md:160 `Signing.local.xcconfig` not within ±5 of any ref ['tools/build_scripts/README.md:437']",
+  "tools-overview.md:160 `CODE_SIGN_IDENTITY` not within ±5 of any ref ['tools/build_scripts/README.md:437']",
+  "tools-overview.md:160 `OPERIT_CODE_SIGN_STYLE = Manual` not within ±5 of any ref ['tools/build_scripts/README.md:437']",
+  "tools-overview.md:160 `DEVELOPMENT_TEAM` not within ±5 of any ref ['tools/build_scripts/README.md:437']",
+  "tools-overview.md:162 `unsandbox` not within ±5 of any ref ['tools/build_scripts/README.md:443']",
+  "tools-overview.md:193 `run_cli.py` not within ±5 of any ref ['tools/build_scripts/README.md:395']",
+  "tools-overview.md:201 `OPERIT_ANDROID_V8_API_LEVEL` not within ±5 of any ref ['tools/build_scripts/README.md:355']",
+  "tools-overview.md:202 `OPERIT_ANDROID_V8_NDK` not within ±5 of any ref ['tools/build_scripts/README.md:358']",
+  "tools-overview.md:203 `OPERIT_MACOS_SIGNING_IDENTITY` not within ±5 of any ref ['tools/build_scripts/README.md:403']",
+  "tools-overview.md:204 `com.operit.cli` not within ±5 of any ref ['tools/build_scripts/README.md:410']"
+ ],
+ "ab": [
+  {
+   "class": "A",
+   "idx": 118,
+   "ref": "tools/build_scripts/README.md:355",
+   "mapped": 361,
+   "in_change": null,
+   "text": "NDK API 级别默认为 24（与应用的 minSdkVersion 一致），可用 OPERIT_ANDROID_V8_API_LEVEL 提高；该值是缓存标识的一部分。"
+  },
+  {
+   "class": "A",
+   "idx": 119,
+   "ref": "tools/build_scripts/README.md:358",
+   "mapped": 364,
+   "in_change": null,
+   "text": "Gradle 任务把选定的 android.ndkDirectory 作为 OPERIT_ANDROID_V8_NDK 传给辅助脚本。"
+  },
+  {
+   "class": "A",
+   "idx": 121,
+   "ref": "tools/build_scripts/README.md:363",
+   "mapped": 369,
+   "in_change": null,
+   "text": "Linux 上辅助脚本回退为下载 rusty_v8 构建脚本锁定的 NDK。"
+  },
+  {
+   "class": "A",
+   "idx": 127,
+   "ref": "tools/build_scripts/README.md:379",
+   "mapped": 385,
+   "in_change": null,
+   "text": "Android V8 构建/缓存检查使用 tools/tests 下的 test_android_v8_build.py。"
+  },
+  {
+   "class": "A",
+   "idx": 131,
+   "ref": "tools/build_scripts/README.md:399",
+   "mapped": 423,
+   "in_change": null,
+   "text": "run_cli.py --no-build 不重新构建，直接签名/运行已有二进制。"
+  },
+  {
+   "class": "A",
+   "idx": 133,
+   "ref": "tools/build_scripts/README.md:410",
+   "mapped": 434,
+   "in_change": null,
+   "text": "本地运行器与 macOS CLI 打包使用固定标识符 com.operit.cli。"
+  },
+  {
+   "class": "A",
+   "idx": 136,
+   "ref": "tools/build_scripts/README.md:413",
+   "mapped": 437,
+   "in_change": null,
+   "text": "新签名 CLI 的 Keychain 访问须在核对请求程序后才点 Always Allow 批准。"
+  },
+  {
+   "class": "A",
+   "idx": 143,
+   "ref": "tools/build_scripts/README.md:437",
+   "mapped": 461,
+   "in_change": null,
+   "text": "Signing.local.xcconfig 设置 CODE_SIGN_IDENTITY、OPERIT_CODE_SIGN_STYLE = Manual 与 DEVELOPMENT_TEAM。"
+  },
+  {
+   "class": "A",
+   "idx": 144,
+   "ref": "tools/build_scripts/README.md:442",
+   "mapped": 466,
+   "in_change": null,
+   "text": "该配置保留应用自身的 bundle 标识符与选定的分发权限。"
+  },
+  {
+   "class": "A",
+   "idx": 145,
+   "ref": "tools/build_scripts/README.md:443",
+   "mapped": 467,
+   "in_change": null,
+   "text": "直接运行选择 unsandbox；打包脚本选择各自显式的类型。"
+  },
+  {
+   "class": "B",
+   "idx": 117,
+   "ref": "tools/build_scripts/README.md:351",
+   "mapped": 352,
+   "in_change": false,
+   "text": "与 iOS 不同，Android 保留 JIT 并启用 WebAssembly；沙箱、指针压缩与 cppgc caged heap 保持禁用，以使两个移动构建使用同一内存布局。"
+  }
+ ]
+}

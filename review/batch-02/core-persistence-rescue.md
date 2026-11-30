@@ -11,9 +11,9 @@ date: 2026-11-11
 ## 概述
 
 - `DataRescue` 是离线便携式数据救援：不启动 Core 或数据库，直接操作 Host 拥有的存储（core/crates/persistence/rescue/src/lib.rs:1）（core/crates/persistence/rescue/src/lib.rs:98）
-- 输入是 Host 选定的常规文件，输出是 ZIP 归档，清单以 `manifest.json` 条目写入归档（core/crates/persistence/rescue/src/archive.rs:76）
-- 归档清单的 `format` 为 `operit.data-rescue`，`version` 为 1（core/crates/persistence/rescue/src/archive.rs:64）
-- 恢复前对每个 payload 逐条调用 `read_payload` 验证（core/crates/persistence/rescue/src/archive.rs:165）
+- 输入是 Host 选定的常规文件，输出是 ZIP 归档，清单以 `manifest.json` 条目写入归档（core/crates/persistence/rescue/src/archive.rs:72）
+- 归档清单的 `format` 为 `operit.data-rescue`，`version` 为 1（core/crates/persistence/rescue/src/archive.rs:59）
+- 恢复前对每个 payload 逐条调用 `read_payload` 验证（core/crates/persistence/rescue/src/archive.rs:161）
 - 恢复先暂存全部文件，再由 `commit_restore` 一次发布（core/crates/persistence/rescue/src/lib.rs:220）
 - 本 crate 不区分平台：布局由 Host 的 `layout` 提供（core/crates/persistence/rescue/src/lib.rs:72）
 - 上游文档称原生布局为 `operit.files.v1`、浏览器布局为 `operit.browser.v1`（docs/data-rescue.md:20）
@@ -33,18 +33,18 @@ date: 2026-11-11
 - `restore` — 验证归档、暂存全部文件、一次发布（core/crates/persistence/rescue/src/lib.rs:205）
 - `verify_storage_manifest` — 按 Host 重验已暂存 payload（core/crates/persistence/rescue/src/lib.rs:154）
 - `validate_path` — 路径边界校验（core/crates/persistence/rescue/src/lib.rs:242）
-- `read_payload` — payload 流式校验（core/crates/persistence/rescue/src/archive.rs:175）
+- `read_payload` — payload 流式校验（core/crates/persistence/rescue/src/archive.rs:171）
 - `CHUNK_BYTES` — 64 KiB 分块单位（core/crates/persistence/rescue/src/lib.rs:17）
 - `MAX_FILES` — 归档文件数上限 500_000（core/crates/persistence/rescue/src/lib.rs:19）
 - `MAX_METADATA_BYTES` — manifest 上限 16 MiB（core/crates/persistence/rescue/src/lib.rs:18）
 - archive 模块的 `write_archive` — 流式导出 payload 与完整性清单（core/crates/persistence/rescue/src/archive.rs:15）
-- archive 模块的 `inspect_archive` — 验明清单成员、长度与 SHA-256（core/crates/persistence/rescue/src/archive.rs:119）
-- archive 模块的 `read_payload` — 流式读单个 payload 并校验（core/crates/persistence/rescue/src/archive.rs:175）
+- archive 模块的 `inspect_archive` — 验明清单成员、长度与 SHA-256（core/crates/persistence/rescue/src/archive.rs:115）
+- archive 模块的 `read_payload` — 流式读单个 payload 并校验（core/crates/persistence/rescue/src/archive.rs:171）
 - secrets 模块的 `read_secrets` — 只读已注册密钥（core/crates/persistence/rescue/src/secrets.rs:15）
 - secrets 模块的 `restore_secrets` — 按归档精确替换已注册密钥（core/crates/persistence/rescue/src/secrets.rs:70）
 - `SECRET_KEYS` — 两个注册键（core/crates/persistence/rescue/src/secrets.rs:8）
 - 主入口：DataRescue 的 `execute`（core/crates/persistence/rescue/src/lib.rs:105）
-- 数据流向：Host 选定文件 → ZIP 归档（`manifest.json` + `payload/`）→ 验后暂存 → Host 发布（core/crates/persistence/rescue/src/archive.rs:34）（core/crates/persistence/rescue/src/archive.rs:76）
+- 数据流向：Host 选定文件 → ZIP 归档（`manifest.json` + `payload/`）→ 验后暂存 → Host 发布（core/crates/persistence/rescue/src/archive.rs:33）（core/crates/persistence/rescue/src/archive.rs:72）
 
 ## 核心机制
 
@@ -64,25 +64,25 @@ date: 2026-11-11
 - 导出先上报 `scan` 阶段（core/crates/persistence/rescue/src/lib.rs:181）
 - 再列出文件并按 `path` 排序（core/crates/persistence/rescue/src/archive.rs:24）
 - 导出 ZIP 条目用 Deflate 压缩（core/crates/persistence/rescue/src/archive.rs:29）
-- 导出文件写入 `payload/<path>` 条目（core/crates/persistence/rescue/src/archive.rs:34）
+- 导出文件写入 `payload/<path>` 条目（core/crates/persistence/rescue/src/archive.rs:33）
 - 有明文偏好时用明文替代源内容，并按明文重算 `byte_length` 与 `sha256`（core/crates/persistence/rescue/src/archive.rs:36）
-- 导出分块读到短读时报错：源已变或被截断（core/crates/persistence/rescue/src/archive.rs:50）
-- 导出后源文件多出 1 字节时报错：源在导出期间增长（core/crates/persistence/rescue/src/archive.rs:59）
-- 导出 manifest 的 `format` 为 `operit.data-rescue`，`version` 为 1，`layout` 与 `metadata` 由调用方传入（core/crates/persistence/rescue/src/archive.rs:64）
+- 导出按 `CHUNK_BYTES` 分块读到 EOF 为止，短读不再报错（core/crates/persistence/rescue/src/archive.rs:45）
+- 导出后 `byte_length` 改为实测复制字节数回写，源在导出期间增长或缩短均不报错（core/crates/persistence/rescue/src/archive.rs:56）
+- 导出 manifest 的 `format` 为 `operit.data-rescue`，`version` 为 1，`layout` 与 `metadata` 由调用方传入（core/crates/persistence/rescue/src/archive.rs:59）
 - manifest 的 `layout` 来自 `host.layout()`，`metadata` 来自 `host.describe()`（core/crates/persistence/rescue/src/lib.rs:183）（core/crates/persistence/rescue/src/archive.rs:18）
-- manifest 序列化后超 16 MiB 拒绝导出（core/crates/persistence/rescue/src/archive.rs:71）
+- manifest 序列化后超 16 MiB 拒绝导出（core/crates/persistence/rescue/src/archive.rs:67）
 - `export` 返回 `archiveId`、`byteLength`、`fileReference`、`fileCount`（core/crates/persistence/rescue/src/lib.rs:180）（core/crates/persistence/rescue/src/lib.rs:192）
-- `finalizeExport` 阶段共 3 个计项（core/crates/persistence/rescue/src/archive.rs:74）
+- `finalizeExport` 阶段共 3 个计项（core/crates/persistence/rescue/src/archive.rs:70）
 
 ### 检查
 
-- `inspect` 先封存归档；条目数为 0 或超 `MAX_FILES + 1` 拒绝（core/crates/persistence/rescue/src/archive.rs:91）（core/crates/persistence/rescue/src/archive.rs:119）
-- `inspect` 拒绝加密条目、重复条目、目录与符号链接条目（core/crates/persistence/rescue/src/archive.rs:119）
-- `manifest.json` 超 16 MiB 时拒绝（core/crates/persistence/rescue/src/archive.rs:127）
-- `inspect` 要求 `format` 为 `operit.data-rescue` 且 `version` 为 1（core/crates/persistence/rescue/src/archive.rs:119）（core/crates/persistence/rescue/src/archive.rs:140）
-- `inspect` 要求 `layout` 与 `host.layout()` 一致（core/crates/persistence/rescue/src/archive.rs:143）（core/crates/persistence/rescue/src/lib.rs:199）
-- 归档条目集合与 manifest 精确一致：`manifest.json` 加全部 `payload/<path>`（core/crates/persistence/rescue/src/archive.rs:149）（core/crates/persistence/rescue/src/archive.rs:155）
-- 对每个 payload 逐条调用 `read_payload` 验证（core/crates/persistence/rescue/src/archive.rs:165）
+- `inspect` 先封存归档；条目数为 0 或超 `MAX_FILES + 1` 拒绝（core/crates/persistence/rescue/src/archive.rs:87）（core/crates/persistence/rescue/src/archive.rs:115）
+- `inspect` 拒绝加密条目、重复条目、目录与符号链接条目（core/crates/persistence/rescue/src/archive.rs:115）
+- `manifest.json` 超 16 MiB 时拒绝（core/crates/persistence/rescue/src/archive.rs:123）
+- `inspect` 要求 `format` 为 `operit.data-rescue` 且 `version` 为 1（core/crates/persistence/rescue/src/archive.rs:115）（core/crates/persistence/rescue/src/archive.rs:136）
+- `inspect` 要求 `layout` 与 `host.layout()` 一致（core/crates/persistence/rescue/src/archive.rs:139）（core/crates/persistence/rescue/src/lib.rs:199）
+- 归档条目集合与 manifest 精确一致：`manifest.json` 加全部 `payload/<path>`（core/crates/persistence/rescue/src/archive.rs:143）（core/crates/persistence/rescue/src/archive.rs:151）
+- 对每个 payload 逐条调用 `read_payload` 验证（core/crates/persistence/rescue/src/archive.rs:161）
 
 ### 恢复
 
@@ -98,8 +98,8 @@ date: 2026-11-11
 - `validate_files` 要求 `sha256` 为 64 位十六进制，拒绝重复路径与祖先重叠（core/crates/persistence/rescue/src/lib.rs:256）
 - `validate_source_files` 在摘要计算前验源路径，检查文件数不超过 `MAX_FILES` 上限、路径合法、路径不重复、祖先路径不重叠四类，不验长度与哈希（core/crates/persistence/rescue/src/lib.rs:269）
 - `validate_ancestors` 按 `/` 切分逐段查，祖先与子路径共存时拒绝（core/crates/persistence/rescue/src/lib.rs:280）
-- `read_payload` 用 `CHUNK_BYTES` 大小的缓冲流式读，累计用 `checked_add` 防溢出（core/crates/persistence/rescue/src/archive.rs:175）（core/crates/persistence/rescue/src/archive.rs:185）（core/crates/persistence/rescue/src/archive.rs:192）
-- 累计超声明 `byte_length` 时拒绝；结束时总长与 `sha256` 一致（core/crates/persistence/rescue/src/archive.rs:195）
+- `read_payload` 用 `CHUNK_BYTES` 大小的缓冲流式读，累计用 `checked_add` 防溢出（core/crates/persistence/rescue/src/archive.rs:171）（core/crates/persistence/rescue/src/archive.rs:181）（core/crates/persistence/rescue/src/archive.rs:188）
+- 累计超声明 `byte_length` 时拒绝；结束时总长与 `sha256` 一致（core/crates/persistence/rescue/src/archive.rs:191）（core/crates/persistence/rescue/src/archive.rs:196）
 - `verify_storage_manifest` 要求 format、version、layout 三者一致，否则拒绝（core/crates/persistence/rescue/src/lib.rs:155）
 - 校验暂存 payload 时短读报错：暂存 payload 被截断（core/crates/persistence/rescue/src/lib.rs:167）
 - 校验时在文件末尾多读 1 字节，非空或哈希不符时报完整性失败（core/crates/persistence/rescue/src/lib.rs:172）
@@ -111,9 +111,9 @@ date: 2026-11-11
 - `RescueProgress` 只在对应工作成功后推进，并向 Host 上报（core/crates/persistence/rescue/src/lib.rs:24）（core/crates/persistence/rescue/src/lib.rs:36）
 - `scan` 阶段上报文件枚举，`total` 未知，单位 `files`（core/crates/persistence/rescue/src/lib.rs:181）（core/crates/persistence/rescue/src/lib.rs:27）
 - `export` 阶段按源字节计量（core/crates/persistence/rescue/src/archive.rs:30）
-- `finalizeExport` 阶段共 3 个计项（core/crates/persistence/rescue/src/archive.rs:74）
-- `readManifest` 阶段按归档条目数计量（core/crates/persistence/rescue/src/archive.rs:94）
-- `verifyArchive` 阶段按 payload 总字节计量（core/crates/persistence/rescue/src/archive.rs:159）
+- `finalizeExport` 阶段共 3 个计项（core/crates/persistence/rescue/src/archive.rs:70）
+- `readManifest` 阶段按归档条目数计量（core/crates/persistence/rescue/src/archive.rs:90）
+- `verifyArchive` 阶段按 payload 总字节计量（core/crates/persistence/rescue/src/archive.rs:155）
 - `verifyRestored` 阶段按 payload 总字节计量（core/crates/persistence/rescue/src/lib.rs:159）
 - `restore` 阶段按 payload 总字节计量（core/crates/persistence/rescue/src/lib.rs:227）
 
@@ -153,7 +153,7 @@ date: 2026-11-11
 - `validate_path` — 路径边界校验（core/crates/persistence/rescue/src/lib.rs:242）
 - `validate_files` — manifest 记录校验（core/crates/persistence/rescue/src/lib.rs:251）
 - `validate_ancestors` — 祖先路径重叠校验（core/crates/persistence/rescue/src/lib.rs:278）
-- `read_payload` — payload 流式校验（core/crates/persistence/rescue/src/archive.rs:175）
+- `read_payload` — payload 流式校验（core/crates/persistence/rescue/src/archive.rs:171）
 - `archive_id` — 只接受 UUID 标识（core/crates/persistence/rescue/src/lib.rs:295）
 
 ## 调用链
@@ -164,17 +164,17 @@ date: 2026-11-11
 2. `export` 生成新 UUID 并创建导出归档（core/crates/persistence/rescue/src/lib.rs:142）
 3. `write_export` 上报 `scan`，列出文件并按 `path` 排序（core/crates/persistence/rescue/src/lib.rs:181）
 4. 逐文件写入 `payload/<path>`，有明文偏好时用明文替代（core/crates/persistence/rescue/src/archive.rs:36）
-5. 写 `manifest.json`，超 16 MiB 拒绝（core/crates/persistence/rescue/src/archive.rs:76）
+5. 写 `manifest.json`，超 16 MiB 拒绝（core/crates/persistence/rescue/src/archive.rs:72）
 6. 封存归档并返回 `archiveId`、`byteLength`、`fileReference`、`fileCount`（core/crates/persistence/rescue/src/lib.rs:192）
 
 ### 检查
 
 1. `inspect` 先封存归档（core/crates/persistence/rescue/src/lib.rs:197）
-2. 条目数为 0 或超 `MAX_FILES + 1` 时拒绝（core/crates/persistence/rescue/src/archive.rs:91）
-3. 逐条目检查加密、重复、目录与符号链接（core/crates/persistence/rescue/src/archive.rs:105）
-4. 读 `manifest.json` 并验 format、version、layout（core/crates/persistence/rescue/src/archive.rs:126）（core/crates/persistence/rescue/src/archive.rs:140）
-5. 核对条目集合与 manifest 精确一致（core/crates/persistence/rescue/src/archive.rs:155）
-6. 对每个 payload 逐条调用 `read_payload` 验证（core/crates/persistence/rescue/src/archive.rs:165）
+2. 条目数为 0 或超 `MAX_FILES + 1` 时拒绝（core/crates/persistence/rescue/src/archive.rs:87）
+3. 逐条目检查加密、重复、目录与符号链接（core/crates/persistence/rescue/src/archive.rs:101）
+4. 读 `manifest.json` 并验 format、version、layout（core/crates/persistence/rescue/src/archive.rs:122）（core/crates/persistence/rescue/src/archive.rs:136）
+5. 核对条目集合与 manifest 精确一致（core/crates/persistence/rescue/src/archive.rs:151）
+6. 对每个 payload 逐条调用 `read_payload` 验证（core/crates/persistence/rescue/src/archive.rs:161）
 
 ### 恢复
 
@@ -192,5 +192,5 @@ date: 2026-11-11
 
 ## 来源
 
-- `core/crates/persistence/rescue/src/lib.rs` — seed，373 行，已全读；`archive.rs`（204 行）与 `secrets.rs`（162 行）为同 crate 新模块，事实引用均出自这三个文件。
+- `core/crates/persistence/rescue/src/lib.rs` — seed，377 行，已全读；`archive.rs`（255 行）与 `secrets.rs`（162 行）为同 crate 新模块，事实引用均出自这三个文件。
 - `docs/data-rescue.md` — 交叉引用：上游文档描述各平台入口与布局；本页事实以 lib.rs 为准，文档中的布局名与入口不在本 crate 内定义。

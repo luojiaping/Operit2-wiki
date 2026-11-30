@@ -1,0 +1,296 @@
+{
+ "page": "host-android",
+ "batch": "batch-05",
+ "facts": 190,
+ "bad_count": 62,
+ "bad_items": [
+  "host-android.facts.json#33 `buildAndroidProotPtyCommand` not within ±5 of hosts/android/src/terminal.rs:1544",
+  "host-android.facts.json#33 `--login` not within ±5 of hosts/android/src/terminal.rs:1544",
+  "host-android.facts.json#33 `-i` not within ±5 of hosts/android/src/terminal.rs:1544",
+  "host-android.facts.json#42 `waitForTerminalPrompt` not within ±5 of hosts/android/src/terminal.rs:1042",
+  "host-android.facts.json#43 `findLastAndroidPtyPromptMarker` not within ±5 of hosts/android/src/terminal.rs:822",
+  "host-android.facts.json#45 `b\"\\x03\"` not within ±5 of hosts/android/src/terminal.rs:870",
+  "host-android.facts.json#67 `stripPtyDeviceStatusReports` not within ±5 of hosts/android/src/terminal.rs:1086",
+  "host-android.facts.json#67 `stripPtyPromptMarkers` not within ±5 of hosts/android/src/terminal.rs:1086",
+  "host-android.md:60 `terminalInfo` not within ±5 of any ref ['hosts/android/src/terminal.rs:424', 'hosts/android/src/terminal.rs:441']",
+  "host-android.md:60 `PROOT_TERMINAL` not within ±5 of any ref ['hosts/android/src/terminal.rs:424', 'hosts/android/src/terminal.rs:441']",
+  "host-android.md:60 `PRIMARY_TERMINAL_TYPE` not within ±5 of any ref ['hosts/android/src/terminal.rs:424', 'hosts/android/src/terminal.rs:441']",
+  "host-android.md:61 `ANDROID_SYSTEM_TERMINAL` not within ±5 of any ref ['hosts/android/src/terminal.rs:452']",
+  "host-android.md:62 `PROOT_TERMINAL` not within ±5 of any ref ['hosts/android/src/terminal.rs:1244']",
+  "host-android.md:62 `CHROOT_TERMINAL` not within ±5 of any ref ['hosts/android/src/terminal.rs:1244']",
+  "host-android.md:62 `TERMUX_TERMINAL` not within ±5 of any ref ['hosts/android/src/terminal.rs:1244']",
+  "host-android.md:62 `ANDROID_SYSTEM_TERMINAL` not within ±5 of any ref ['hosts/android/src/terminal.rs:1244']",
+  "host-android.md:63 `normalizeAndroidTerminalType` not within ±5 of any ref ['hosts/android/src/terminal.rs:1230']",
+  "host-android.md:65 `OPERIT_ANDROID_INTERNAL_ROOT` not within ±5 of any ref ['hosts/android/src/terminal.rs:1269']",
+  "host-android.md:66 `buildAndroidProotPtyCommand` not within ±5 of any ref ['hosts/android/src/terminal.rs:1544']",
+  "host-android.md:66 `--login` not within ±5 of any ref ['hosts/android/src/terminal.rs:1544']",
+  "host-android.md:66 `-i` not within ±5 of any ref ['hosts/android/src/terminal.rs:1544']",
+  "host-android.md:68 `exec /system/bin/sh -i` not within ±5 of any ref ['hosts/android/src/terminal.rs:1623']",
+  "host-android.md:70 `system_shell_init.sh` not within ±5 of any ref ['hosts/android/src/terminal.rs:1697']",
+  "host-android.md:72 `androidPtyPromptCommand` not within ±5 of any ref ['hosts/android/src/terminal.rs:1706']",
+  "host-android.md:74 `PTY_OUTPUT_LIMIT` not within ±5 of any ref ['hosts/android/src/terminal.rs:817']",
+  "host-android.md:75 `waitForTerminalPrompt` not within ±5 of any ref ['hosts/android/src/terminal.rs:1042']",
+  "host-android.md:76 `findLastAndroidPtyPromptMarker` not within ±5 of any ref ['hosts/android/src/terminal.rs:822']",
+  "host-android.md:78 `b\"\\x03\"` not within ±5 of any ref ['hosts/android/src/terminal.rs:870']",
+  "host-android.md:80 `PRIMARY_TERMINAL_TYPE` not within ±5 of any ref ['hosts/android/src/terminal.rs:631']",
+  "host-android.md:80 `executorKey` not within ±5 of any ref ['hosts/android/src/terminal.rs:631']",
+  "host-android.md:81 `isNewSession` not within ±5 of any ref ['hosts/android/src/terminal.rs:566']",
+  "host-android.md:82 `createOrGetSession` not within ±5 of any ref ['hosts/android/src/terminal.rs:542']",
+  "host-android.md:82 `PRIMARY_TERMINAL_TYPE` not within ±5 of any ref ['hosts/android/src/terminal.rs:542']",
+  "host-android.md:83 `sessionKind` not within ±5 of any ref ['hosts/android/src/terminal.rs:533']",
+  "host-android.md:86 `stripPtyDeviceStatusReports` not within ±5 of any ref ['hosts/android/src/terminal.rs:1086']",
+  "host-android.md:86 `stripPtyPromptMarkers` not within ±5 of any ref ['hosts/android/src/terminal.rs:1086']",
+  "host-android.md:87 `TerminalWorkingDirectory` not within ±5 of any ref ['hosts/android/src/terminal.rs:397']",
+  "host-android.md:87 `resolveLinuxGuestDirectory` not within ±5 of any ref ['hosts/android/src/terminal.rs:397']",
+  "host-android.md:88 `terminal_privilege` not within ±5 of any ref ['hosts/android/src/terminal.rs:412']",
+  "host-android.md:88 `privileges` not within ±5 of any ref ['hosts/android/src/terminal.rs:412']",
+  "host-android.md:88 `androidSystemShellWorkingDirectory` not within ±5 of any ref ['hosts/android/src/terminal.rs:412']",
+  "host-android.md:92 `forkpty` not within ±5 of any ref ['hosts/android/src/terminal.rs:1977']",
+  "host-android.md:95 `androidPrivilegedPtyOperation` not within ±5 of any ref ['hosts/android/src/terminal.rs:2329']",
+  "host-android.md:97 `pollPidExitCode` not within ±5 of any ref ['hosts/android/src/terminal.rs:2355']",
+  "host-android.md:98 `terminateAndroidPtyProcess` not within ±5 of any ref ['hosts/android/src/terminal.rs:2358']",
+  "host-android.md:99 `setPtyWindowSize` not within ±5 of any ref ['hosts/android/src/terminal.rs:2368']",
+  "host-android.md:100 `forkPtyExecve` not within ±5 of any ref ['hosts/android/src/terminal.rs:2346']",
+  "host-android.md:114 `terminal_privilege` not within ±5 of any ref ['hosts/android/src/terminal.rs:2245']",
+  "host-android.md:114 `call` not within ±5 of any ref ['hosts/android/src/terminal.rs:2245']",
+  "host-android.md:115 `waitpid` not within ±5 of any ref ['hosts/android/src/terminal.rs:2271']",
+  "host-android.md:117 `terminal_privilege` not within ±5 of any ref ['hosts/android/src/terminal.rs:1821']",
+  "host-android.md:117 `call` not within ±5 of any ref ['hosts/android/src/terminal.rs:1821']",
+  "host-android.md:118 `terminal_privilege` not within ±5 of any ref ['hosts/android/src/terminal.rs:1859']",
+  "host-android.md:118 `call` not within ±5 of any ref ['hosts/android/src/terminal.rs:1859']",
+  "host-android.md:256 `terminalInfo` not within ±5 of any ref ['hosts/android/src/terminal.rs:424', 'hosts/android/src/terminal.rs:441']",
+  "host-android.md:256 `PROOT_TERMINAL` not within ±5 of any ref ['hosts/android/src/terminal.rs:424', 'hosts/android/src/terminal.rs:441']",
+  "host-android.md:256 `PRIMARY_TERMINAL_TYPE` not within ±5 of any ref ['hosts/android/src/terminal.rs:424', 'hosts/android/src/terminal.rs:441']",
+  "host-android.md:257 `androidPrivilegedPtyOperation` not within ±5 of any ref ['hosts/android/src/terminal.rs:2329']",
+  "host-android.md:261 `AndroidPtyProcess` not within ±5 of any ref ['hosts/android/src/terminal.rs:2245']",
+  "host-android.md:261 `terminal_privilege` not within ±5 of any ref ['hosts/android/src/terminal.rs:2245']",
+  "host-android.md:261 `call` not within ±5 of any ref ['hosts/android/src/terminal.rs:2245']",
+  "host-android.md:269 `b\"\\x03\"` not within ±5 of any ref ['hosts/android/src/terminal.rs:870']"
+ ],
+ "ab": [
+  {
+   "class": "A",
+   "idx": 27,
+   "ref": "hosts/android/src/terminal.rs:441",
+   "mapped": 470,
+   "in_change": null,
+   "text": "terminalInfo 把 PROOT_TERMINAL 列为默认终端、PRIMARY_TERMINAL_TYPE 列为默认终端类型"
+  },
+  {
+   "class": "A",
+   "idx": 28,
+   "ref": "hosts/android/src/terminal.rs:452",
+   "mapped": 481,
+   "in_change": null,
+   "text": "ANDROID_SYSTEM_TERMINAL 与 shell 列为可用终端类型"
+  },
+  {
+   "class": "A",
+   "idx": 30,
+   "ref": "hosts/android/src/terminal.rs:1230",
+   "mapped": 1259,
+   "in_change": null,
+   "text": "normalizeAndroidTerminalType 只接受 bash 与 shell 两种终端类型"
+  },
+  {
+   "class": "A",
+   "idx": 31,
+   "ref": "hosts/android/src/terminal.rs:1268",
+   "mapped": 1297,
+   "in_change": null,
+   "text": "bash 会话的初始工作目录是 /root（Termux 终端除外，其初始工作目录为 Termux HOME）"
+  },
+  {
+   "class": "A",
+   "idx": 35,
+   "ref": "hosts/android/src/terminal.rs:1623",
+   "mapped": 1652,
+   "in_change": null,
+   "text": "shell 会话执行 exec /system/bin/sh -i"
+  },
+  {
+   "class": "A",
+   "idx": 36,
+   "ref": "hosts/android/src/terminal.rs:1650",
+   "mapped": 1679,
+   "in_change": null,
+   "text": "Root 传输的系统 shell 脚本先校验 id -u 为 0，否则 exit 126"
+  },
+  {
+   "class": "A",
+   "idx": 37,
+   "ref": "hosts/android/src/terminal.rs:1697",
+   "mapped": 1726,
+   "in_change": null,
+   "text": "交互式 shell 会话的启动输入内嵌 system_shell_init.sh 的内容"
+  },
+  {
+   "class": "A",
+   "idx": 39,
+   "ref": "hosts/android/src/terminal.rs:1706",
+   "mapped": 1735,
+   "in_change": null,
+   "text": "androidPtyPromptCommand 在每次提示时输出 base64 编码的 $PWD 与退出码"
+  },
+  {
+   "class": "A",
+   "idx": 41,
+   "ref": "hosts/android/src/terminal.rs:817",
+   "mapped": 846,
+   "in_change": null,
+   "text": "PTY 输出缓冲超过 PTY_OUTPUT_LIMIT 时从队首丢弃旧字节"
+  },
+  {
+   "class": "A",
+   "idx": 46,
+   "ref": "hosts/android/src/terminal.rs:916",
+   "mapped": 945,
+   "in_change": null,
+   "text": "超时命令中断失败时会话关闭并移除，错误文本含 could not be interrupted"
+  },
+  {
+   "class": "A",
+   "idx": 47,
+   "ref": "hosts/android/src/terminal.rs:631",
+   "mapped": 660,
+   "in_change": null,
+   "text": "隐藏命令固定使用 PRIMARY_TERMINAL_TYPE（bash），空 executorKey 记为 default"
+  },
+  {
+   "class": "A",
+   "idx": 48,
+   "ref": "hosts/android/src/terminal.rs:566",
+   "mapped": 595,
+   "in_change": null,
+   "text": "同名会话仍存在时直接复用，返回结果的 isNewSession 为 false"
+  },
+  {
+   "class": "A",
+   "idx": 49,
+   "ref": "hosts/android/src/terminal.rs:542",
+   "mapped": 571,
+   "in_change": null,
+   "text": "createOrGetSession 在默认 PRIMARY_TERMINAL_TYPE 上创建或复用会话"
+  },
+  {
+   "class": "A",
+   "idx": 50,
+   "ref": "hosts/android/src/terminal.rs:533",
+   "mapped": 562,
+   "in_change": null,
+   "text": "会话列表只包含未退出的交互式会话，条目 sessionKind 为 pty"
+  },
+  {
+   "class": "A",
+   "idx": 51,
+   "ref": "hosts/android/src/terminal.rs:717",
+   "mapped": 746,
+   "in_change": null,
+   "text": "会话屏幕输出的 rows 取自内容行数，cols 取自最长行的字符数"
+  },
+  {
+   "class": "A",
+   "idx": 52,
+   "ref": "hosts/android/src/terminal.rs:1781",
+   "mapped": 1810,
+   "in_change": null,
+   "text": "Shizuku PTY 以 operation start 请求创建，响应给出 pid、readFd 与 writeFd"
+  },
+  {
+   "class": "A",
+   "idx": 55,
+   "ref": "hosts/android/src/terminal.rs:2245",
+   "mapped": 2274,
+   "in_change": null,
+   "text": "Shizuku 进程退出码经 terminal_privilege 的 call 发 operation poll 查询"
+  },
+  {
+   "class": "A",
+   "idx": 56,
+   "ref": "hosts/android/src/terminal.rs:2271",
+   "mapped": 2300,
+   "in_change": null,
+   "text": "本地 PTY 进程退出码用 waitpid 加 WNOHANG 轮询"
+  },
+  {
+   "class": "A",
+   "idx": 57,
+   "ref": "hosts/android/src/terminal.rs:1836",
+   "mapped": 1865,
+   "in_change": null,
+   "text": "终止本地 PTY 进程时先发 SIGHUP 再发 SIGKILL"
+  },
+  {
+   "class": "A",
+   "idx": 59,
+   "ref": "hosts/android/src/terminal.rs:1859",
+   "mapped": 1888,
+   "in_change": null,
+   "text": "调整 Shizuku 会话窗口大小经 terminal_privilege 的 call 发 operation resize"
+  },
+  {
+   "class": "A",
+   "idx": 60,
+   "ref": "hosts/android/src/terminal.rs:2329",
+   "mapped": 2358,
+   "in_change": null,
+   "text": "androidPrivilegedPtyOperation 为特权 Binder 服务提供 PTY 原语，不调用应用运行时"
+  },
+  {
+   "class": "A",
+   "idx": 61,
+   "ref": "hosts/android/src/terminal.rs:2340",
+   "mapped": 2369,
+   "in_change": null,
+   "text": "特权 PTY 支持 start 操作"
+  },
+  {
+   "class": "A",
+   "idx": 62,
+   "ref": "hosts/android/src/terminal.rs:2355",
+   "mapped": 2384,
+   "in_change": null,
+   "text": "特权 PTY 的 poll 操作调用 pollPidExitCode 返回 exitCode"
+  },
+  {
+   "class": "A",
+   "idx": 63,
+   "ref": "hosts/android/src/terminal.rs:2358",
+   "mapped": 2387,
+   "in_change": null,
+   "text": "特权 PTY 的 close 操作调用 terminateAndroidPtyProcess 终止本地进程"
+  },
+  {
+   "class": "A",
+   "idx": 64,
+   "ref": "hosts/android/src/terminal.rs:2368",
+   "mapped": 2397,
+   "in_change": null,
+   "text": "特权 PTY 调整窗口时调用 setPtyWindowSize"
+  },
+  {
+   "class": "A",
+   "idx": 65,
+   "ref": "hosts/android/src/terminal.rs:2346",
+   "mapped": 2375,
+   "in_change": null,
+   "text": "特权 PTY 启动以 forkPtyExecve 创建进程，响应含 pid 与 fd"
+  },
+  {
+   "class": "A",
+   "idx": 68,
+   "ref": "hosts/android/src/terminal.rs:397",
+   "mapped": 426,
+   "in_change": null,
+   "text": "bash 工作目录用 TerminalWorkingDirectory 的 resolveLinuxGuestDirectory 解析"
+  },
+  {
+   "class": "A",
+   "idx": 70,
+   "ref": "hosts/android/src/terminal.rs:1581",
+   "mapped": 1610,
+   "in_change": null,
+   "text": "Shizuku 系统 shell 把应用私有目录下的工作目录映射到 /sdcard"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+[
+ {
+  "page": "intro-quickstart",
+  "idx": 88,
+  "ref": "apps/flutter/app/lib/l10n/generated/app_localizations_zh.dart:5081",
+  "text": "Flutter 扫码确认提示写明确认后直接连接并提交加入，无需输入配对码",
+  "terms": [
+   "Flutter"
+  ],
+  "window": "  @override\n  String get localModelsSearchCatalog => '搜索模型名称、标签或推理引擎';\n\n  @override\n  String get deviceSpaceSyncPeer => '空间设备';\n\n  @override"
+ },
+ {
+  "page": "core-foundation",
+  "idx": 136,
+  "ref": "core/crates/foundation/host-contract/src/lib.rs:3348",
+  "text": "TtsPlaybackHost 声明 supportsSystemSpeech 判断宿主能否用平台系统语音朗读。",
+  "terms": [
+   "TtsPlaybackHost",
+   "supportsSystemSpeech"
+  ],
+  "window": "    /// Plays a file capability and returns its portable identity to Core.\n    fn playFile(&self, file: &dyn FileSource) -> HostResult<TtsPlaybackStatus> {\n        let mut status = self.playAudio(&file.nativePath()?)?;\n        status.path = file.vfsPath().into();\n        Ok(status)\n    }\n    /// Ret"
+ },
+ {
+  "page": "core-persistence-rescue",
+  "idx": 58,
+  "ref": "core/crates/persistence/rescue/src/archive.rs:101",
+  "text": "inspect 拒绝加密条目、重复条目、目录与符号链接条目。",
+  "terms": [
+   "inspect"
+  ],
+  "window": "        if !names.insert(file.name().to_owned()) {\n            return Err(\"Duplicate archive entry\".into());\n        }\n        if file.is_dir()\n            || file\n                .unix_mode()\n                .is_some_and(|mode| mode & 0o170000 == 0o120000)"
+ },
+ {
+  "page": "core-persistence-sync",
+  "idx": 10,
+  "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:132",
+  "text": "SyncReceipt 的 validate 拒绝空来源、超过 256 字符的来源、起始不大于 0、结束小于起始、起始不大于前一区间结束的区间。",
+  "terms": [
+   "SyncReceipt",
+   "validate"
+  ],
+  "window": "            if origin.is_empty() || origin.len() > 256 {\n                return Err(\"Invalid synchronization receipt origin\".into());\n            }\n            let mut previous = 0i64;\n            for [start, end] in ranges {\n                if *start <= 0 || end < start || *start <= previous {\n    "
+ },
+ {
+  "page": "core-persistence-sync",
+  "idx": 27,
+  "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1017",
+  "text": "exportFloorFor 未设下限的来源返回 0。",
+  "terms": [
+   "exportFloorFor"
+  ],
+  "window": "        let mut state = lockSyncState(&self.sharedState.exportFloors, \"export floors\")?;\n        Ok(self\n            .loadCachedJson(&mut state, &self.exportFloorsPath())?\n            .get(originDeviceId)\n            .copied()\n            .unwrap_or(0))\n    }"
+ },
+ {
+  "page": "core-persistence-sync",
+  "idx": 32,
+  "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1173",
+  "text": "observeOperations 只在操作序列大于已知序列时推进本地时钟并写回。",
+  "terms": [
+   "observeOperations"
+  ],
+  "window": "            if operation.domain == NETWORK_CONTROL_SYNC_DOMAIN {\n                return Err(SyncOperationStoreError::Message(\"Control operations require their independent clock\".into()));\n            }\n            if operation.sequence > clock.sequenceFor(&operation.originDeviceId) {\n               "
+ },
+ {
+  "page": "core-persistence-sync",
+  "idx": 37,
+  "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1286",
+  "text": "scanOperationLog 逐行把遗留 JSONL 操作日志分类为可解码或损坏，损坏内容只记入 findings，不导致扫描失败。",
+  "terms": [
+   "JSONL",
+   "findings",
+   "scanOperationLog"
+  ],
+  "window": "        deviceId: &str,\n    ) -> Result<OperationLogScan, SyncOperationStoreError> {\n        let mut scan = OperationLogScan {\n            deviceId: deviceId.to_string(),\n            ..Default::default()\n        };\n        let path = self.operationsPath(deviceId);"
+ },
+ {
+  "page": "core-tool-execution",
+  "idx": 45,
+  "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:1085",
+  "text": "AI 策略下 resolveTarget 失败路径仍通知请求与结果 hook。",
+  "terms": [
+   "hook",
+   "resolveTarget"
+  ],
+  "window": "                    return Ok(vec![Self::toolInterceptionResult(tool(), interception)]);\n                }\n            }\n            if !self.getToolExecutorOrActivate(&request.name).await? {\n                let package = request.name.split_once(':').map(|(package, _)| package);\n                let "
+ },
+ {
+  "page": "core-tool-execution",
+  "idx": 76,
+  "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:528",
+  "text": "registerBuiltinTool 重复注册同名内置工具时断言失败。",
+  "terms": [
+   "registerBuiltinTool"
+  ],
+  "window": "        let toolName = name.as_str().to_string();\n        let mut guard = self.inner.lock().expect(\"AIToolHandler mutex poisoned\");\n        assert!(\n            !guard.toolExecutors.contains_key(&toolName),\n            \"Built-in tool is registered more than once: {toolName}\"\n        );\n        guard"
+ },
+ {
+  "page": "core-tool-execution",
+  "idx": 94,
+  "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:226",
+  "text": "unregisterMcpServerTools 按 服务器名: 前缀批量删除该 MCP 服务器的工具。",
+  "terms": [
+   "unregisterMcpServerTools"
+  ],
+  "window": "            .toolExecutors\n            .keys()\n            .filter(|toolName| {\n                matches!(toolName.split_once(':'), Some((name, _)) if name == serverName)\n            })\n            .cloned()\n            .collect::<Vec<_>>();"
+ },
+ {
+  "page": "core-tool-execution",
+  "idx": 111,
+  "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:806",
+  "text": "executeAccessPreflightAsync 读取当前权限模式失败时，返回失败结果而不是抛错。",
+  "terms": [
+   "executeAccessPreflightAsync"
+  ],
+  "window": "                    success: false,\n                    result: stringResultData(\"\"),\n                    error: Some(error),\n                });\n            }\n            self.notifyToolPermissionChecked(tool, true, Some(reason));\n            true"
+ },
+ {
+  "page": "agent-character-cards",
+  "idx": 80,
+  "ref": "plugins/packages/buildin/character_cards/README.md:144",
+  "text": "主题引用为 null 表示保持当前主题，群组不借用成员的主题。",
+  "terms": [
+   "null"
+  ],
+  "window": "not substituted for a failed request. Selecting stages only the editor's\n`themeConfigId`; saving persists it, and activating the character/group applies\nthe exact configuration through `Tools.Theme.applyConfig(id)`.\nNull means keep the current theme, and groups never borrow a member's theme.\nCharact"
+ },
+ {
+  "page": "plugin-catalog-buildin",
+  "idx": 21,
+  "ref": "plugins/packages/buildin/character_cards/manifest.json:13",
+  "text": "character_cards 的中文显示名是角色卡，中文描述是：创建和编辑 AI 角色，或让多个角色一起群聊；每个角色都有自己的记忆库。",
+  "terms": [
+   "character_cards"
+  ],
+  "window": "    \"en\": \"Characters\"\n  },\n  \"description\": {\n    \"zh\": \"创建和编辑 AI 角色，或让多个角色一起群聊；每个角色都有自己的记忆库。\",\n    \"en\": \"Create AI characters or put several in a group chat; each keeps its own memory library.\"\n  },\n  \"logo\": \"package_logo\","
+ },
+ {
+  "page": "sync-workspace-files",
+  "idx": 32,
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:279",
+  "text": "scanUnlocked 中控制路径与定位文件不计入单文件限额与总量预算，直接进入待同步清单",
+  "terms": [
+   "scanUnlocked"
+  ],
+  "window": "                    let control = isControl(&entry.path, &path);\n                    let reference = path.ends_with(REFERENCE_SUFFIX);\n                    let size = u64::try_from(stamp.size).map_err(|_| format!(\"Invalid file size: {path}\"))?;\n                    if control || reference || (size <= "
+ },
+ {
+  "page": "sync-workspace-files",
+  "idx": 64,
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:255",
+  "text": "受管根不可用且清单中仍有该根下文件时，scanUnlocked 报错拒绝批量删除",
+  "terms": [
+   "scanUnlocked"
+  ],
+  "window": "            let Some(exists) = self.scanRead(self.host.exists(root), root, &mut skipped)? else { continue; };\n            if !exists {\n                if state.files.keys().any(|path| path.starts_with(&format!(\"{root}/\"))) {\n                    return Err(format!(\"Managed root {root} is unavailable;"
+ },
+ {
+  "page": "tools-overview",
+  "idx": 129,
+  "ref": "tools/build_scripts/README.md:419",
+  "text": "本地运行器 run_cli.py 在运行 CLI 前构建并恢复 CLI 已配置的签名身份。",
+  "terms": [
+   "run_cli.py"
+  ],
+  "window": "\n## Local CLI development and macOS Keychain authorization\n\nUse the local runner to build and restore the CLI's configured signing identity\nbefore running it:\n\n```bash"
+ }
+]

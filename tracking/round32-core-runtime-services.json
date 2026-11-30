@@ -1,0 +1,134 @@
+{
+ "page": "core-runtime-services",
+ "batch": "batch-03",
+ "facts": 261,
+ "bad_count": 20,
+ "bad_items": [
+  "core-runtime-services.md:138 `startTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:508']",
+  "core-runtime-services.md:139 `enterTerminalDirectory` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:591']",
+  "core-runtime-services.md:140 `terminalPtyOutput` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:608']",
+  "core-runtime-services.md:141 `writeTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:620']",
+  "core-runtime-services.md:142 `closeTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:666']",
+  "core-runtime-services.md:143 `inputTerminalSession` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:683']",
+  "core-runtime-services.md:144 `getTerminalSessionScreen` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:699']",
+  "core-runtime-services.md:145 `ensureTerminalPtyOutputStream` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:721']",
+  "core-runtime-services.md:146 `MutableSharedStreamImpl::new(512)` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:731']",
+  "core-runtime-services.md:149 `resolve_terminal_working_dir` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:759', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:766', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:773', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:574']",
+  "core-runtime-services.md:149 `resolveResourcePath` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:759', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:766', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:773', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:574']",
+  "core-runtime-services.md:149 `terminalDirectory` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:759', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:766', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:773', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:574']",
+  "core-runtime-services.md:149 `resolveWorkingDirectory` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:759', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:766', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:773', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:574']",
+  "core-runtime-services.md:203 `startTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:508']",
+  "core-runtime-services.md:204 `terminalPtyOutput` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:608']",
+  "core-runtime-services.md:220 `startTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:238', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:508']",
+  "core-runtime-services.md:221 `terminalPtyOutput` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:608', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:620']",
+  "core-runtime-services.md:221 `writeTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:608', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:620']",
+  "core-runtime-services.md:222 `pollTerminalPtyExit` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:652', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:666']",
+  "core-runtime-services.md:222 `closeTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:652', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:666']"
+ ],
+ "ab": [
+  {
+   "class": "A",
+   "idx": 240,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:508",
+   "mapped": 546,
+   "in_change": null,
+   "text": "startTerminalPty 返回 Future，在宿主阻塞池上启动 PTY 终端会话并挂接输出流，启动期间不持有 Core proxy 锁"
+  },
+  {
+   "class": "A",
+   "idx": 241,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:596",
+   "mapped": 634,
+   "in_change": null,
+   "text": "startTerminalPty 在 enterTerminalDirectory 失败时关闭已建会话并返回错误"
+  },
+  {
+   "class": "A",
+   "idx": 242,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:613",
+   "mapped": 651,
+   "in_change": null,
+   "text": "terminalPtyOutput 返回指定 PTY 会话的共享输出流"
+  },
+  {
+   "class": "A",
+   "idx": 243,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:625",
+   "mapped": 663,
+   "in_change": null,
+   "text": "writeTerminalPty 向 PTY 会话直接写入二进制字节并返回写入字节数"
+  },
+  {
+   "class": "A",
+   "idx": 244,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:641",
+   "mapped": 679,
+   "in_change": null,
+   "text": "resizeTerminalPty 调整 PTY 会话的行列数"
+  },
+  {
+   "class": "A",
+   "idx": 245,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:657",
+   "mapped": 695,
+   "in_change": null,
+   "text": "pollTerminalPtyExit 轮询 PTY 会话的退出码"
+  },
+  {
+   "class": "A",
+   "idx": 246,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:671",
+   "mapped": 709,
+   "in_change": null,
+   "text": "closeTerminalPty 关闭 PTY 会话并移除其输出流，随后重新发布会话快照"
+  },
+  {
+   "class": "A",
+   "idx": 247,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:688",
+   "mapped": 726,
+   "in_change": null,
+   "text": "inputTerminalSession 向终端会话发送文本输入并返回接受的字符数"
+  },
+  {
+   "class": "A",
+   "idx": 248,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:704",
+   "mapped": 742,
+   "in_change": null,
+   "text": "getTerminalSessionScreen 读取终端会话的当前屏幕内容"
+  },
+  {
+   "class": "A",
+   "idx": 249,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:726",
+   "mapped": 764,
+   "in_change": null,
+   "text": "ensureTerminalPtyOutputStream 复用已有输出流，不为同一会话重复创建读取器"
+  },
+  {
+   "class": "A",
+   "idx": 250,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:731",
+   "mapped": 769,
+   "in_change": null,
+   "text": "PTY 输出流用 MutableSharedStreamImpl::new(512) 创建，共享缓冲容量为 512"
+  },
+  {
+   "class": "A",
+   "idx": 253,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:759",
+   "mapped": 797,
+   "in_change": null,
+   "text": "resolve_terminal_working_dir 不再按路径分支，全部路径经 VFS 的 resolveResourcePath 解析后由 terminalDirectory 处理"
+  },
+  {
+   "class": "A",
+   "idx": 254,
+   "ref": "core/crates/runtime/application/src/services/RuntimeTerminalService.rs:574",
+   "mapped": 612,
+   "in_change": null,
+   "text": "startTerminalPty 仍先由 TerminalHost::resolveWorkingDirectory 处理所选终端的命名空间，再经 VFS 回调解析工作目录"
+  }
+ ]
+}

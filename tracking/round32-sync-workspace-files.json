@@ -1,0 +1,235 @@
+{
+ "page": "sync-workspace-files",
+ "batch": "batch-07",
+ "facts": 115,
+ "bad_count": 57,
+ "bad_items": [
+  "sync-workspace-files.facts.json#108 `applyToState` not within ±5 of core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:605",
+  "sync-workspace-files.md:20 `trackPaths` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:144']",
+  "sync-workspace-files.md:22 `deferred` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:635']",
+  "sync-workspace-files.md:33 `loadForScan` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:271']",
+  "sync-workspace-files.md:34 `managedDirectory` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:810']",
+  "sync-workspace-files.md:35 `managedVfsPath` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:820']",
+  "sync-workspace-files.md:35 `workspaces/` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:820']",
+  "sync-workspace-files.md:35 `/operitapp/workspaces/` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:820']",
+  "sync-workspace-files.md:36 `managedVfsPath` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:821']",
+  "sync-workspace-files.md:36 `/operitapp/outputs/` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:821']",
+  "sync-workspace-files.md:37 `managedVfsPath` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:822']",
+  "sync-workspace-files.md:37 `runtime/` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:822']",
+  "sync-workspace-files.md:37 `/operitapp/data/` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:822']",
+  "sync-workspace-files.md:38 `Space` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:825']",
+  "sync-workspace-files.md:39 `validateFilePath` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:831']",
+  "sync-workspace-files.md:71 `Workspace synchronization will not follow a link` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:780']",
+  "sync-workspace-files.md:72 `Workspace file/directory conflict` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:777']",
+  "sync-workspace-files.md:80 `wantsBlob` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:628']",
+  "sync-workspace-files.md:81 `wantsBlob` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:629']",
+  "sync-workspace-files.md:82 `deferred` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:635']",
+  "sync-workspace-files.md:82 `deferredBlobs` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:635']",
+  "sync-workspace-files.md:83 `acceptsForScan` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:661', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:669']",
+  "sync-workspace-files.md:84 `maxTotalBytes` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:686']",
+  "sync-workspace-files.md:85 `acceptsForScan` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:661']",
+  "sync-workspace-files.md:87 `Reference path is occupied` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:434']",
+  "sync-workspace-files.md:88 `removeLocalReference` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:444']",
+  "sync-workspace-files.md:92 `writePending` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:729', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:736']",
+  "sync-workspace-files.md:95 `tombstone` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:342']",
+  "sync-workspace-files.md:95 `upsert` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:342']",
+  "sync-workspace-files.md:100 `scanRead` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:410']",
+  "sync-workspace-files.md:100 `NotFound` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:410']",
+  "sync-workspace-files.md:102 `trackPaths` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:144']",
+  "sync-workspace-files.md:131 `scanUnlocked` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:218']",
+  "sync-workspace-files.md:133 `trackPaths` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:144']",
+  "sync-workspace-files.md:134 `applyOperation` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:484']",
+  "sync-workspace-files.md:135 `materializeOperations` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:499']",
+  "sync-workspace-files.md:136 `applyUnlocked` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:597', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:608']",
+  "sync-workspace-files.md:137 `wantsBlob` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:628']",
+  "sync-workspace-files.md:138 `deferredBlobs` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:635']",
+  "sync-workspace-files.md:139 `acceptsForScan` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:661']",
+  "sync-workspace-files.md:140 `finishPending` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:707']",
+  "sync-workspace-files.md:141 `writePending` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:729', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:736']",
+  "sync-workspace-files.md:142 `removeEmptyParents` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:752']",
+  "sync-workspace-files.md:143 `checkDestination` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:769']",
+  "sync-workspace-files.md:144 `captureReference` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:427']",
+  "sync-workspace-files.md:145 `removeLocalReference` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:444']",
+  "sync-workspace-files.md:146 `managedDirectory` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:810']",
+  "sync-workspace-files.md:147 `managedVfsPath` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:819']",
+  "sync-workspace-files.md:148 `Space` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:825']",
+  "sync-workspace-files.md:149 `validateFilePath` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:831']",
+  "sync-workspace-files.md:172 `trackPaths` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:144']",
+  "sync-workspace-files.md:174 `scanUnlocked` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:218']",
+  "sync-workspace-files.md:175 `loadForScan` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:271']",
+  "sync-workspace-files.md:179 `wantsBlob` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:628']",
+  "sync-workspace-files.md:180 `applyOperation` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:484']",
+  "sync-workspace-files.md:181 `writePending` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:729', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:736']",
+  "sync-workspace-files.md:182 `finishPending` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:707']"
+ ],
+ "ab": [
+  {
+   "class": "A",
+   "idx": 8,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:271",
+   "mapped": 263,
+   "in_change": null,
+   "text": "scanUnlocked 对每个受管根下的目录条目调用 FileSyncPolicy 的 loadForScan 加载该目录的策略"
+  },
+  {
+   "class": "A",
+   "idx": 37,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:780",
+   "mapped": 772,
+   "in_change": null,
+   "text": "目标路径上某组件已存在但不在目录列表中时，接收端报错 Workspace synchronization will not follow a link"
+  },
+  {
+   "class": "A",
+   "idx": 38,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:777",
+   "mapped": 769,
+   "in_change": null,
+   "text": "checkDestination 在目标路径出现文件与目录类型冲突时报错 Workspace file/directory conflict"
+  },
+  {
+   "class": "A",
+   "idx": 49,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:635",
+   "mapped": 627,
+   "in_change": null,
+   "text": "被策略推迟的文件进入 deferred，策略放宽后 deferredBlobs 重新变得可传输"
+  },
+  {
+   "class": "A",
+   "idx": 51,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:686",
+   "mapped": 678,
+   "in_change": null,
+   "text": "acceptsForScan 把待接收文件大小与同目录下已收文件大小相加后与 maxTotalBytes 比较"
+  },
+  {
+   "class": "A",
+   "idx": 53,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:444",
+   "mapped": 436,
+   "in_change": null,
+   "text": "removeLocalReference 只删除本节点自己生成的定位文件"
+  },
+  {
+   "class": "A",
+   "idx": 60,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:342",
+   "mapped": 334,
+   "in_change": null,
+   "text": "扫描时先为被替换路径记 tombstone 再发布 upsert"
+  },
+  {
+   "class": "A",
+   "idx": 66,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:144",
+   "mapped": 136,
+   "in_change": null,
+   "text": "trackPaths 在写入前登记重扫意图，不直接扫描；应用写入由定时扫描发现"
+  },
+  {
+   "class": "A",
+   "idx": 82,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:810",
+   "mapped": 802,
+   "in_change": null,
+   "text": "managedDirectory 取受管根下第一段作为拥有该文件的受管目录"
+  },
+  {
+   "class": "A",
+   "idx": 83,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:820",
+   "mapped": 812,
+   "in_change": null,
+   "text": "managedVfsPath 把 workspaces/ 前缀映射为 /operitapp/workspaces/"
+  },
+  {
+   "class": "A",
+   "idx": 84,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:821",
+   "mapped": 813,
+   "in_change": null,
+   "text": "managedVfsPath 把 chat_outputs 前缀映射为 /operitapp/outputs/"
+  },
+  {
+   "class": "A",
+   "idx": 85,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:822",
+   "mapped": 814,
+   "in_change": null,
+   "text": "managedVfsPath 把其余 runtime/ 前缀映射为 /operitapp/data/"
+  },
+  {
+   "class": "A",
+   "idx": 100,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:218",
+   "mapped": 210,
+   "in_change": null,
+   "text": "WorkspaceFileSyncStore 的 scanUnlocked 执行一次完整扫描并返回变化数"
+  },
+  {
+   "class": "A",
+   "idx": 101,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:459",
+   "mapped": 451,
+   "in_change": null,
+   "text": "WorkspaceFileSyncStore 的 collect 遍历每个受管子目录并按策略收集文件"
+  },
+  {
+   "class": "A",
+   "idx": 102,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:484",
+   "mapped": 476,
+   "in_change": null,
+   "text": "WorkspaceFileSyncStore 的 applyOperation 落盘操作并追加操作记录"
+  },
+  {
+   "class": "A",
+   "idx": 103,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:499",
+   "mapped": 491,
+   "in_change": null,
+   "text": "WorkspaceFileSyncStore 的 materializeOperations 按批应用操作"
+  },
+  {
+   "class": "A",
+   "idx": 104,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:707",
+   "mapped": 699,
+   "in_change": null,
+   "text": "WorkspaceFileSyncStore 的 finishPending 完成待应用写入并提交清单"
+  },
+  {
+   "class": "A",
+   "idx": 105,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:752",
+   "mapped": 744,
+   "in_change": null,
+   "text": "WorkspaceFileSyncStore 的 removeEmptyParents 删除后清理空的父目录，保留工作区根目录"
+  },
+  {
+   "class": "A",
+   "idx": 106,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:831",
+   "mapped": 823,
+   "in_change": null,
+   "text": "validateFilePath 要求受管文件属于某个受管目录，不接受目录本身作为文件路径"
+  },
+  {
+   "class": "A",
+   "idx": 112,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:661",
+   "mapped": 653,
+   "in_change": null,
+   "text": "acceptsForScan 对非便携路径直接返回假，不核对本地策略限额"
+  },
+  {
+   "class": "A",
+   "idx": 113,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:499",
+   "mapped": 491,
+   "in_change": null,
+   "text": "materializeOperations 对非便携操作记为未应用，不校验路径、不落盘"
+  }
+ ]
+}

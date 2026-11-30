@@ -1,0 +1,24 @@
+{
+ "page": "agent-character-cards",
+ "batch": "batch-04",
+ "facts": 87,
+ "bad_count": 6,
+ "bad_items": [
+  "agent-character-cards.facts.json#78 `Tools.Theme.listConfigs()` not within ±5 of plugins/packages/buildin/character_cards/README.md:131",
+  "agent-character-cards.facts.json#79 `themeConfigId` not within ±5 of plugins/packages/buildin/character_cards/README.md:135",
+  "agent-character-cards.facts.json#79 `Tools.Theme.applyConfig(id)` not within ±5 of plugins/packages/buildin/character_cards/README.md:135",
+  "agent-character-cards.md:117 `Tools.Theme.listConfigs()` not within ±5 of any ref ['plugins/packages/buildin/character_cards/README.md:131']",
+  "agent-character-cards.md:118 `themeConfigId` not within ±5 of any ref ['plugins/packages/buildin/character_cards/README.md:135']",
+  "agent-character-cards.md:118 `Tools.Theme.applyConfig(id)` not within ±5 of any ref ['plugins/packages/buildin/character_cards/README.md:135']"
+ ],
+ "ab": [
+  {
+   "class": "A",
+   "idx": 68,
+   "ref": "plugins/packages/buildin/character_cards/README.md:200",
+   "mapped": 207,
+   "in_change": null,
+   "text": "单卡执行只用卡片自己的 authored 提示词。"
+  }
+ ]
+}

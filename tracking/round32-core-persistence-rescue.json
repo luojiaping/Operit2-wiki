@@ -1,0 +1,91 @@
+{
+ "page": "core-persistence-rescue",
+ "batch": "batch-02",
+ "facts": 96,
+ "bad_count": 1,
+ "bad_items": [
+  "core-persistence-rescue.md:78 `manifest.json` not within ±5 of any ref ['core/crates/persistence/rescue/src/archive.rs:149', 'core/crates/persistence/rescue/src/archive.rs:155']"
+ ],
+ "ab": [
+  {
+   "class": "A",
+   "idx": 47,
+   "ref": "core/crates/persistence/rescue/src/archive.rs:74",
+   "mapped": 70,
+   "in_change": null,
+   "text": "finalizeExport 阶段共 3 个计项。"
+  },
+  {
+   "class": "A",
+   "idx": 56,
+   "ref": "core/crates/persistence/rescue/src/archive.rs:91",
+   "mapped": 87,
+   "in_change": null,
+   "text": "inspect 先封存归档；条目数为 0 或超过 MAX_FILES + 1 时拒绝。"
+  },
+  {
+   "class": "A",
+   "idx": 57,
+   "ref": "core/crates/persistence/rescue/src/archive.rs:94",
+   "mapped": 90,
+   "in_change": null,
+   "text": "readManifest 阶段按归档条目数计量。"
+  },
+  {
+   "class": "A",
+   "idx": 59,
+   "ref": "core/crates/persistence/rescue/src/archive.rs:127",
+   "mapped": 123,
+   "in_change": null,
+   "text": "manifest.json 超过 16 MiB 时拒绝。"
+  },
+  {
+   "class": "A",
+   "idx": 65,
+   "ref": "core/crates/persistence/rescue/src/archive.rs:165",
+   "mapped": 161,
+   "in_change": null,
+   "text": "对每个 payload 逐条调用 read_payload 验证。"
+  },
+  {
+   "class": "A",
+   "idx": 75,
+   "ref": "core/crates/persistence/rescue/src/archive.rs:185",
+   "mapped": 181,
+   "in_change": null,
+   "text": "read_payload 用 CHUNK_BYTES 大小的缓冲流式读 payload。"
+  },
+  {
+   "class": "A",
+   "idx": 76,
+   "ref": "core/crates/persistence/rescue/src/archive.rs:192",
+   "mapped": 188,
+   "in_change": null,
+   "text": "累计时用 checked_add 防溢出。"
+  },
+  {
+   "class": "A",
+   "idx": 78,
+   "ref": "core/crates/persistence/rescue/src/archive.rs:200",
+   "mapped": 196,
+   "in_change": null,
+   "text": "结束时要求总长等于声明 byte_length 且 sha256 一致，否则拒绝。"
+  },
+  {
+   "class": "A",
+   "idx": 91,
+   "ref": "core/crates/persistence/rescue/src/archive.rs:119",
+   "mapped": 115,
+   "in_change": null,
+   "text": "inspect_archive 验明清单成员、文件长度与 SHA-256 后才放行。"
+  },
+  {
+   "class": "A",
+   "idx": 92,
+   "ref": "core/crates/persistence/rescue/src/archive.rs:175",
+   "mapped": 171,
+   "in_change": null,
+   "text": "read_payload 流式读单个文件并校验声明大小、摘要与 ZIP CRC。"
+  }
+ ]
+}

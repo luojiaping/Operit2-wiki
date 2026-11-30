@@ -1,0 +1,127 @@
+{
+ "page": "troubleshoot-mobile",
+ "batch": "batch-11",
+ "facts": 88,
+ "bad_count": 37,
+ "bad_items": [
+  "troubleshoot-mobile.md:17 `execute_privileged_command` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:17 `root` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:17 `root_auto` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:17 `root_libsu` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:17 `root_exec` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:17 `shizuku` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:18 `hosts/android/src/terminal.rs` not within ±5 of any ref ['docs/android-root-shell.md:53']",
+  "troubleshoot-mobile.md:25 `execute_privileged_command` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:46 `execute_privileged_command` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:46 `root` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:46 `root_auto` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:46 `root_libsu` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:46 `root_exec` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:46 `shizuku` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:47 `root_libsu` not within ±5 of any ref ['docs/android-root-shell.md:45']",
+  "troubleshoot-mobile.md:47 `root_exec` not within ±5 of any ref ['docs/android-root-shell.md:45']",
+  "troubleshoot-mobile.md:48 `RootAuto` not within ±5 of any ref ['docs/android-root-shell.md:49']",
+  "troubleshoot-mobile.md:66 `hosts/android/src/terminal.rs` not within ±5 of any ref ['docs/android-root-shell.md:53']",
+  "troubleshoot-mobile.md:67 `id -u` not within ±5 of any ref ['docs/android-root-shell.md:57']",
+  "troubleshoot-mobile.md:69 `/system/bin/sh` not within ±5 of any ref ['docs/android-root-shell.md:71']",
+  "troubleshoot-mobile.md:70 `/sdcard` not within ±5 of any ref ['docs/android-root-shell.md:76']",
+  "troubleshoot-mobile.md:155 `execute_privileged_command` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:155 `root` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:155 `root_auto` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:155 `root_libsu` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:155 `root_exec` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:155 `shizuku` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:156 `hosts/android/src/terminal.rs` not within ±5 of any ref ['docs/android-root-shell.md:53']",
+  "troubleshoot-mobile.md:182 `execute_privileged_command` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:182 `root` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:182 `root_auto` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:182 `root_libsu` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:182 `root_exec` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:182 `shizuku` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+  "troubleshoot-mobile.md:187 `hosts/android/src/terminal.rs` not within ±5 of any ref ['docs/android-root-shell.md:53']",
+  "troubleshoot-mobile.md:188 `id -u` not within ±5 of any ref ['docs/android-root-shell.md:57']",
+  "troubleshoot-mobile.md:190 `/system/bin/sh` not within ±5 of any ref ['docs/android-root-shell.md:71']"
+ ],
+ "ab": [
+  {
+   "class": "A",
+   "idx": 19,
+   "ref": "docs/android-root-shell.md:39",
+   "mapped": 47,
+   "in_change": null,
+   "text": "文档记载，自定义 su 按参数列表解析，支持带空格的路径、引号、转义，不会作为 shell 表达式执行"
+  },
+  {
+   "class": "A",
+   "idx": 22,
+   "ref": "docs/android-root-shell.md:42",
+   "mapped": 50,
+   "in_change": null,
+   "text": "文档记载，默认 su 在 PATH 不可执行时还会尝试存在的常见 su 绝对路径"
+  },
+  {
+   "class": "A",
+   "idx": 23,
+   "ref": "docs/android-root-shell.md:44",
+   "mapped": 52,
+   "in_change": null,
+   "text": "文档记载，Owner execute_privileged_command 支持 root / root_auto，同时保留 root_libsu / root_exec / shizuku"
+  },
+  {
+   "class": "A",
+   "idx": 24,
+   "ref": "docs/android-root-shell.md:45",
+   "mapped": 53,
+   "in_change": null,
+   "text": "文档记载，显式的 root_libsu 和 root_exec 保持指定传输，不会自动切换"
+  },
+  {
+   "class": "A",
+   "idx": 26,
+   "ref": "docs/android-root-shell.md:49",
+   "mapped": 57,
+   "in_change": null,
+   "text": "文档记载，RootAuto 单条命令的传输探测与实际执行共用调用者传入的超时预算"
+  },
+  {
+   "class": "A",
+   "idx": 27,
+   "ref": "docs/android-root-shell.md:53",
+   "mapped": 61,
+   "in_change": null,
+   "text": "文档记载，Super Admin 的非 Linux/proot 终端走 hosts/android/src/terminal.rs，在创建系统 shell 会话时由 Rust 按 Root → Shizuku → 普通 sh 选择身份"
+  },
+  {
+   "class": "A",
+   "idx": 30,
+   "ref": "docs/android-root-shell.md:71",
+   "mapped": 79,
+   "in_change": null,
+   "text": "文档记载，普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 /system/bin/sh"
+  },
+  {
+   "class": "A",
+   "idx": 33,
+   "ref": "docs/android-root-shell.md:110",
+   "mapped": 120,
+   "in_change": null,
+   "text": "文档记载，没有 Kotlin 编译器时 Python 测试显式报告 skipped，不将其视为行为验证通过"
+  },
+  {
+   "class": "A",
+   "idx": 34,
+   "ref": "docs/android-root-shell.md:123",
+   "mapped": 134,
+   "in_change": null,
+   "text": "文档记载，Magisk / KernelSU / APatch 真机验证仍需进行，JVM 测试不能替代设备级兼容性验证"
+  },
+  {
+   "class": "B",
+   "idx": 18,
+   "ref": "docs/android-root-shell.md:38",
+   "mapped": null,
+   "in_change": true,
+   "text": "文档记载，Flutter 模式选择/自定义命令的设置界面尚未新增"
+  }
+ ]
+}

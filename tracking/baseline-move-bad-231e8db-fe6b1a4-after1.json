@@ -1,0 +1,131 @@
+{
+  "core-foundation": {
+    "batch": "batch-02",
+    "facts": 271,
+    "bad": 4,
+    "items": [
+      "core-foundation.md:37 `FileSystemHost` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:3628']",
+      "core-foundation.md:39 `RuntimeStorageHost` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:2100']",
+      "core-foundation.md:40 `SystemOperationHost` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:3545']",
+      "core-foundation.md:41 `UiAutomationHost` not within ±5 of any ref ['core/crates/foundation/host-contract/src/UiAutomation.rs:104']"
+    ]
+  },
+  "core-persistence-rescue": {
+    "batch": "batch-02",
+    "facts": 96,
+    "bad": 1,
+    "items": [
+      "core-persistence-rescue.md:78 `manifest.json` not within ±5 of any ref ['core/crates/persistence/rescue/src/archive.rs:149', 'core/crates/persistence/rescue/src/archive.rs:155']"
+    ]
+  },
+  "core-runtime-services": {
+    "batch": "batch-03",
+    "facts": 261,
+    "bad": 20,
+    "items": [
+      "core-runtime-services.md:138 `startTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:508']",
+      "core-runtime-services.md:139 `enterTerminalDirectory` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:591']",
+      "core-runtime-services.md:140 `terminalPtyOutput` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:608']",
+      "core-runtime-services.md:141 `writeTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:620']",
+      "core-runtime-services.md:142 `closeTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:666']",
+      "core-runtime-services.md:143 `inputTerminalSession` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:683']",
+      "core-runtime-services.md:144 `getTerminalSessionScreen` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:699']",
+      "core-runtime-services.md:145 `ensureTerminalPtyOutputStream` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:721']",
+      "core-runtime-services.md:146 `MutableSharedStreamImpl::new(512)` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:731']",
+      "core-runtime-services.md:149 `resolve_terminal_working_dir` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:759', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:766', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:773', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:574']",
+      "core-runtime-services.md:149 `resolveResourcePath` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:759', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:766', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:773', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:574']",
+      "core-runtime-services.md:149 `terminalDirectory` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:759', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:766', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:773', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:574']",
+      "core-runtime-services.md:149 `resolveWorkingDirectory` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:759', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:766', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:773', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:574']",
+      "core-runtime-services.md:203 `startTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:508']",
+      "core-runtime-services.md:204 `terminalPtyOutput` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:608']",
+      "core-runtime-services.md:220 `startTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:238', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:508']",
+      "core-runtime-services.md:221 `terminalPtyOutput` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:608', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:620']",
+      "core-runtime-services.md:221 `writeTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:608', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:620']",
+      "core-runtime-services.md:222 `pollTerminalPtyExit` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:652', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:666']",
+      "core-runtime-services.md:222 `closeTerminalPty` not within ±5 of any ref ['core/crates/runtime/application/src/services/RuntimeTerminalService.rs:652', 'core/crates/runtime/application/src/services/RuntimeTerminalService.rs:666']"
+    ]
+  },
+  "agent-character-cards": {
+    "batch": "batch-04",
+    "facts": 87,
+    "bad": 6,
+    "items": [
+      "agent-character-cards.facts.json#78 `Tools.Theme.listConfigs()` not within ±5 of plugins/packages/buildin/character_cards/README.md:131",
+      "agent-character-cards.facts.json#79 `themeConfigId` not within ±5 of plugins/packages/buildin/character_cards/README.md:135",
+      "agent-character-cards.facts.json#79 `Tools.Theme.applyConfig(id)` not within ±5 of plugins/packages/buildin/character_cards/README.md:135",
+      "agent-character-cards.md:117 `Tools.Theme.listConfigs()` not within ±5 of any ref ['plugins/packages/buildin/character_cards/README.md:131']",
+      "agent-character-cards.md:118 `themeConfigId` not within ±5 of any ref ['plugins/packages/buildin/character_cards/README.md:135']",
+      "agent-character-cards.md:118 `Tools.Theme.applyConfig(id)` not within ±5 of any ref ['plugins/packages/buildin/character_cards/README.md:135']"
+    ]
+  },
+  "host-ohos": {
+    "batch": "batch-05",
+    "facts": 179,
+    "bad": 2,
+    "items": [
+      "host-ohos.facts.json#68 `OhosTerminalHost` not within ±5 of hosts/ohos/src/terminal.rs:259",
+      "host-ohos.md:80 `OhosTerminalHost` not within ±5 of any ref ['hosts/ohos/src/terminal.rs:259']"
+    ]
+  },
+  "sync-overview": {
+    "batch": "batch-07",
+    "facts": 225,
+    "bad": 10,
+    "items": [
+      "sync-overview.facts.json#58 `importLegacyJournal` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1807",
+      "sync-overview.facts.json#59 `receiveOperations` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1953",
+      "sync-overview.facts.json#59 `storeOriginals` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1953",
+      "sync-overview.facts.json#60 `storeOriginals` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1870",
+      "sync-overview.facts.json#60 `Journal::put` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1870",
+      "sync-overview.md:115 `importLegacyJournal` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1807']",
+      "sync-overview.md:116 `receiveOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1953']",
+      "sync-overview.md:116 `storeOriginals` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1953']",
+      "sync-overview.md:117 `storeOriginals` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1870']",
+      "sync-overview.md:117 `Journal::put` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1870']"
+    ]
+  },
+  "troubleshoot-mobile": {
+    "batch": "batch-11",
+    "facts": 88,
+    "bad": 37,
+    "items": [
+      "troubleshoot-mobile.md:17 `execute_privileged_command` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:17 `root` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:17 `root_auto` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:17 `root_libsu` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:17 `root_exec` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:17 `shizuku` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:18 `hosts/android/src/terminal.rs` not within ±5 of any ref ['docs/android-root-shell.md:53']",
+      "troubleshoot-mobile.md:25 `execute_privileged_command` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:46 `execute_privileged_command` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:46 `root` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:46 `root_auto` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:46 `root_libsu` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:46 `root_exec` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:46 `shizuku` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:47 `root_libsu` not within ±5 of any ref ['docs/android-root-shell.md:45']",
+      "troubleshoot-mobile.md:47 `root_exec` not within ±5 of any ref ['docs/android-root-shell.md:45']",
+      "troubleshoot-mobile.md:48 `RootAuto` not within ±5 of any ref ['docs/android-root-shell.md:49']",
+      "troubleshoot-mobile.md:66 `hosts/android/src/terminal.rs` not within ±5 of any ref ['docs/android-root-shell.md:53']",
+      "troubleshoot-mobile.md:67 `id -u` not within ±5 of any ref ['docs/android-root-shell.md:57']",
+      "troubleshoot-mobile.md:69 `/system/bin/sh` not within ±5 of any ref ['docs/android-root-shell.md:71']",
+      "troubleshoot-mobile.md:70 `/sdcard` not within ±5 of any ref ['docs/android-root-shell.md:76']",
+      "troubleshoot-mobile.md:155 `execute_privileged_command` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:155 `root` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:155 `root_auto` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:155 `root_libsu` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:155 `root_exec` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:155 `shizuku` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:156 `hosts/android/src/terminal.rs` not within ±5 of any ref ['docs/android-root-shell.md:53']",
+      "troubleshoot-mobile.md:182 `execute_privileged_command` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:182 `root` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:182 `root_auto` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:182 `root_libsu` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:182 `root_exec` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:182 `shizuku` not within ±5 of any ref ['docs/android-root-shell.md:44']",
+      "troubleshoot-mobile.md:187 `hosts/android/src/terminal.rs` not within ±5 of any ref ['docs/android-root-shell.md:53']",
+      "troubleshoot-mobile.md:188 `id -u` not within ±5 of any ref ['docs/android-root-shell.md:57']",
+      "troubleshoot-mobile.md:190 `/system/bin/sh` not within ±5 of any ref ['docs/android-root-shell.md:71']"
+    ]
+  }
+}

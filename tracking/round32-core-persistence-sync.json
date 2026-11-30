@@ -1,0 +1,435 @@
+{
+ "page": "core-persistence-sync",
+ "batch": "batch-02",
+ "facts": 168,
+ "bad_count": 105,
+ "bad_items": [
+  "core-persistence-sync.md:20 `appendLocalOperation` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1881', 'core/crates/persistence/store/src/SyncOperationStore.rs:826', 'core/crates/persistence/store/src/RuntimeFileSyncStore.rs:120', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:110']",
+  "core-persistence-sync.md:20 `operationsSinceWithInventory` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1881', 'core/crates/persistence/store/src/SyncOperationStore.rs:826', 'core/crates/persistence/store/src/RuntimeFileSyncStore.rs:120', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:110']",
+  "core-persistence-sync.md:32 `withJournal` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1720']",
+  "core-persistence-sync.md:32 `importLegacyJournal` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1720']",
+  "core-persistence-sync.md:33 `importLegacyJournal` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1806']",
+  "core-persistence-sync.md:35 `storageSafeId` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1596']",
+  "core-persistence-sync.md:36 `appendLocalOperation` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1885']",
+  "core-persistence-sync.md:36 `withJournal` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1885']",
+  "core-persistence-sync.md:37 `appendLocalOperation` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1885']",
+  "core-persistence-sync.md:37 `opId` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1885']",
+  "core-persistence-sync.md:38 `appendLocalOperation` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1881', 'core/crates/persistence/store/src/SyncOperationStore.rs:1896']",
+  "core-persistence-sync.md:41 `cleanLegacyJournal` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1431', 'core/crates/persistence/store/src/SyncOperationStore.rs:1751']",
+  "core-persistence-sync.md:43 `encryptedPreferenceSyncOperation` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1611']",
+  "core-persistence-sync.md:43 `domain` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1611']",
+  "core-persistence-sync.md:43 `preferences` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1611']",
+  "core-persistence-sync.md:43 `set` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1611']",
+  "core-persistence-sync.md:43 `transaction` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1611']",
+  "core-persistence-sync.md:43 `payload` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1611']",
+  "core-persistence-sync.md:43 `encrypted` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1611']",
+  "core-persistence-sync.md:43 `true` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1611']",
+  "core-persistence-sync.md:44 `scanOperationLog` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1306', 'core/crates/persistence/store/src/SyncOperationStore.rs:1331']",
+  "core-persistence-sync.md:45 `quarantineOperationLines` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1483']",
+  "core-persistence-sync.md:57 `currentLocalClock` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:952']",
+  "core-persistence-sync.md:58 `publishPreferenceOutboxes` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:721']",
+  "core-persistence-sync.md:60 `observeOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1182', 'core/crates/persistence/store/src/SyncOperationStore.rs:1193']",
+  "core-persistence-sync.md:61 `observeNetworkControlOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1211', 'core/crates/persistence/store/src/NetworkControlStore.rs:53']",
+  "core-persistence-sync.md:62 `observeNetworkControlOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1211', 'core/crates/persistence/store/src/SyncOperationStore.rs:1712']",
+  "core-persistence-sync.md:62 `{originDeviceId}:control` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1211', 'core/crates/persistence/store/src/SyncOperationStore.rs:1712']",
+  "core-persistence-sync.md:63 `networkControlClockKey` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1711']",
+  "core-persistence-sync.md:63 `{originDeviceId}:control` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1711']",
+  "core-persistence-sync.md:65 `setExportFloor` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1014']",
+  "core-persistence-sync.md:66 `exportFloorFor` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1037']",
+  "core-persistence-sync.md:67 `markLocalOperationsUnexportable` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1003']",
+  "core-persistence-sync.md:67 `preferences` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1003']",
+  "core-persistence-sync.md:68 `receiveOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1958']",
+  "core-persistence-sync.md:68 `storeOriginals` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1958']",
+  "core-persistence-sync.md:69 `operationsSinceWithInventory` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:826']",
+  "core-persistence-sync.md:69 `preferences` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:826']",
+  "core-persistence-sync.md:72 `boundSyncOperationPage` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1647']",
+  "core-persistence-sync.md:78 `syncEntityVersionKey` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1700']",
+  "core-persistence-sync.md:78 `domain` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1700']",
+  "core-persistence-sync.md:78 `entityType` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1700']",
+  "core-persistence-sync.md:78 `entityId` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1700']",
+  "core-persistence-sync.md:80 `shouldApplyOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1100']",
+  "core-persistence-sync.md:82 `recordAppliedOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1136']",
+  "core-persistence-sync.md:84 `preferences` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:2100']",
+  "core-persistence-sync.md:84 `EntityState` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:2100']",
+  "core-persistence-sync.md:85 `compactSyncOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1667', 'core/crates/persistence/store/src/SyncOperationStore.rs:1679']",
+  "core-persistence-sync.md:85 `preferences` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1667', 'core/crates/persistence/store/src/SyncOperationStore.rs:1679']",
+  "core-persistence-sync.md:86 `preferences` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1670', 'core/crates/persistence/store/src/SyncOperationStore.rs:1682']",
+  "core-persistence-sync.md:86 `Transaction` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1670', 'core/crates/persistence/store/src/SyncOperationStore.rs:1682']",
+  "core-persistence-sync.md:86 `EntityState` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1670', 'core/crates/persistence/store/src/SyncOperationStore.rs:1682']",
+  "core-persistence-sync.md:141 `prepareSpaceJoin` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:125']",
+  "core-persistence-sync.md:142 `stranded` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:124']",
+  "core-persistence-sync.md:143 `ScanState::default()` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:134']",
+  "core-persistence-sync.md:144 `trackPaths` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:144']",
+  "core-persistence-sync.md:145 `applyOperation` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:486']",
+  "core-persistence-sync.md:146 `materializeOperations` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:502']",
+  "core-persistence-sync.md:146 `file` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:502']",
+  "core-persistence-sync.md:147 `materializeOperations` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:499', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:519']",
+  "core-persistence-sync.md:147 `shouldApplyOperation` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:499', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:519']",
+  "core-persistence-sync.md:148 `applyUnlocked` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:597', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:605']",
+  "core-persistence-sync.md:150 `wantsBlob` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:628']",
+  "core-persistence-sync.md:150 `upsert` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:628']",
+  "core-persistence-sync.md:151 `deferredBlobs` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:635']",
+  "core-persistence-sync.md:152 `recoverPending` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:690']",
+  "core-persistence-sync.md:153 `finishPending` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:707']",
+  "core-persistence-sync.md:154 `writePending` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:608', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:734']",
+  "core-persistence-sync.md:154 `upsert` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:608', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:734']",
+  "core-persistence-sync.md:155 `writePending` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:729', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:742']",
+  "core-persistence-sync.md:155 `delete` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:729', 'core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:742']",
+  "core-persistence-sync.md:156 `checkDestination` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:769']",
+  "core-persistence-sync.md:157 `managedDirectory` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:810']",
+  "core-persistence-sync.md:158 `managedVfsPath` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:821']",
+  "core-persistence-sync.md:158 `workspaces/` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:821']",
+  "core-persistence-sync.md:158 `/operitapp/workspaces/` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:821']",
+  "core-persistence-sync.md:158 `/operitapp/outputs/` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:821']",
+  "core-persistence-sync.md:158 `runtime/` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:821']",
+  "core-persistence-sync.md:158 `/operitapp/data/` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:821']",
+  "core-persistence-sync.md:160 `captureReference` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:427', 'core/crates/persistence/store/src/FileSyncPolicy.rs:12']",
+  "core-persistence-sync.md:222 `appendLocalOperation` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1881']",
+  "core-persistence-sync.md:223 `operationsSinceWithInventory` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:826']",
+  "core-persistence-sync.md:224 `receiveOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1958']",
+  "core-persistence-sync.md:225 `localDeviceId` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:783']",
+  "core-persistence-sync.md:226 `scanOperationLog` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1306']",
+  "core-persistence-sync.md:227 `quarantineOperationLines` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1483']",
+  "core-persistence-sync.md:228 `preferenceDatasets` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:903']",
+  "core-persistence-sync.md:229 `preferenceMergeHistory` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:871']",
+  "core-persistence-sync.md:230 `preferenceHistory` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:855']",
+  "core-persistence-sync.md:258 `prepareSpaceJoin` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:125']",
+  "core-persistence-sync.md:259 `materializeOperations` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:499']",
+  "core-persistence-sync.md:260 `deferredBlobs` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:635']",
+  "core-persistence-sync.md:261 `managedDirectory` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:810']",
+  "core-persistence-sync.md:262 `managedVfsPath` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:821']",
+  "core-persistence-sync.md:278 `appendLocalOperation` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1885']",
+  "core-persistence-sync.md:278 `opId` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1885']",
+  "core-persistence-sync.md:279 `observeOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1182', 'core/crates/persistence/store/src/SyncOperationStore.rs:1193', 'core/crates/persistence/store/src/SyncOperationStore.rs:1424']",
+  "core-persistence-sync.md:279 `clocks.json` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1182', 'core/crates/persistence/store/src/SyncOperationStore.rs:1193', 'core/crates/persistence/store/src/SyncOperationStore.rs:1424']",
+  "core-persistence-sync.md:280 `operationsSinceWithInventory` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:826']",
+  "core-persistence-sync.md:280 `preferences` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:826']",
+  "core-persistence-sync.md:282 `preferences` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:2100']",
+  "core-persistence-sync.md:282 `EntityState` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:2100']",
+  "core-persistence-sync.md:284 `receiveOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1958']",
+  "core-persistence-sync.md:285 `recordAppliedOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1136']",
+  "core-persistence-sync.md:288 `finishPending` not within ±5 of any ref ['core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:707']"
+ ],
+ "ab": [
+  {
+   "class": "A",
+   "idx": 13,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1896",
+   "mapped": 1876,
+   "in_change": null,
+   "text": "appendLocalOperation 生成的操作 schemaVersion 为 1，createdAt 取当前墙钟毫秒与日志最高业务时间加一的较大者（混合逻辑时钟下限）。"
+  },
+  {
+   "class": "A",
+   "idx": 14,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:783",
+   "mapped": 763,
+   "in_change": null,
+   "text": "本地设备标识格式是 core-{毫秒}-{UUID 简写}，首次生成后持久保存。"
+  },
+  {
+   "class": "A",
+   "idx": 17,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1442",
+   "mapped": 1422,
+   "in_change": null,
+   "text": "已应用的实体版本存在 {root}/entity_versions.jsonl 文件中，每行一条 JSON。"
+  },
+  {
+   "class": "A",
+   "idx": 24,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:952",
+   "mapped": 932,
+   "in_change": null,
+   "text": "currentLocalClock 只读缓存的本地时钟，不发布偏好 outbox。"
+  },
+  {
+   "class": "A",
+   "idx": 25,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1003",
+   "mapped": 983,
+   "in_change": null,
+   "text": "markLocalOperationsUnexportable 把本地设备及其 preferences 派生来源的当前序列设为导出下限。"
+  },
+  {
+   "class": "A",
+   "idx": 26,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1014",
+   "mapped": 994,
+   "in_change": null,
+   "text": "setExportFloor 只提高导出下限不降低，已有值大于等于传入序列时直接返回。"
+  },
+  {
+   "class": "A",
+   "idx": 28,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1100",
+   "mapped": 1080,
+   "in_change": null,
+   "text": "shouldApplyOperations 比较新操作与已记录的实体版本。"
+  },
+  {
+   "class": "A",
+   "idx": 30,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1136",
+   "mapped": 1116,
+   "in_change": null,
+   "text": "recordAppliedOperations 把已应用的操作批量记入实体版本日志。"
+  },
+  {
+   "class": "A",
+   "idx": 33,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1211",
+   "mapped": 1191,
+   "in_change": null,
+   "text": "observeNetworkControlOperations 只接受 domain 为 network_control 的操作。"
+  },
+  {
+   "class": "A",
+   "idx": 34,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1220",
+   "mapped": 1200,
+   "in_change": null,
+   "text": "observeNetworkControlOperations 用 {originDeviceId}:control 作为独立时钟键确认，不推进业务序列。"
+  },
+  {
+   "class": "A",
+   "idx": 35,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1611",
+   "mapped": 1591,
+   "in_change": null,
+   "text": "encryptedPreferenceSyncOperation 只在 domain 为 preferences、操作为 set 或 transaction、且 payload 的 encrypted 为 true 时成立。"
+  },
+  {
+   "class": "A",
+   "idx": 38,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1483",
+   "mapped": 1463,
+   "in_change": null,
+   "text": "quarantineOperationLines 只处理遗留 JSONL 日志，把损坏行移入隔离边车，不删除任何内容，每行保留原始偏移、哈希与隔离时间戳。"
+  },
+  {
+   "class": "A",
+   "idx": 39,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1596",
+   "mapped": 1576,
+   "in_change": null,
+   "text": "遗留 JSONL 路径用的 storageSafeId 把设备标识中非字母数字且非连字符、下划线的字符替换为下划线。"
+  },
+  {
+   "class": "A",
+   "idx": 40,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1647",
+   "mapped": 1627,
+   "in_change": null,
+   "text": "boundSyncOperationPage 按序列化字节预算截断同步操作页。"
+  },
+  {
+   "class": "A",
+   "idx": 42,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1667",
+   "mapped": 1647,
+   "in_change": null,
+   "text": "compactSyncOperations 压缩同步操作页，保留 preferences 历史用于身份重放。"
+  },
+  {
+   "class": "A",
+   "idx": 43,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1682",
+   "mapped": 1662,
+   "in_change": null,
+   "text": "压缩时保留全部 preferences 域操作与全部 Transaction 语义操作，EntityState 语义每实体只保留最新序列。"
+  },
+  {
+   "class": "A",
+   "idx": 44,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1700",
+   "mapped": 1680,
+   "in_change": null,
+   "text": "syncEntityVersionKey 把操作身份编码为 domain、entityType、entityId 三元组的 JSON 字符串。"
+  },
+  {
+   "class": "A",
+   "idx": 45,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1711",
+   "mapped": 1691,
+   "in_change": null,
+   "text": "networkControlClockKey 的格式是 {originDeviceId}:control。"
+  },
+  {
+   "class": "A",
+   "idx": 47,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:721",
+   "mapped": 701,
+   "in_change": null,
+   "text": "publishPreferenceOutboxes 逐个发布已注册偏好数据集的 outbox。"
+  },
+  {
+   "class": "A",
+   "idx": 49,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:903",
+   "mapped": 883,
+   "in_change": null,
+   "text": "preferenceDatasets 返回已注册的偏好数据集路径与加密标志，含插件在界面关闭时准备的数据集。"
+  },
+  {
+   "class": "A",
+   "idx": 50,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:871",
+   "mapped": 851,
+   "in_change": null,
+   "text": "preferenceMergeHistory 只读跨数据集的合并声明与身份决策，不读业务历史。"
+  },
+  {
+   "class": "A",
+   "idx": 51,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:855",
+   "mapped": 835,
+   "in_change": null,
+   "text": "preferenceHistory 返回偏好域的穷尽历史。"
+  },
+  {
+   "class": "A",
+   "idx": 53,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2100",
+   "mapped": 2080,
+   "in_change": null,
+   "text": "导出时非 preferences 域的 EntityState 操作每实体只导出最新一条胜者。"
+  },
+  {
+   "class": "A",
+   "idx": 105,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:125",
+   "mapped": 117,
+   "in_change": null,
+   "text": "prepareSpaceJoin 在加入 Space 前恢复未完成写入。"
+  },
+  {
+   "class": "A",
+   "idx": 106,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:124",
+   "mapped": 116,
+   "in_change": null,
+   "text": "加入 Space 时本地文件保留，只重新清点清单，避免本设备独有的文件被 stranded。"
+  },
+  {
+   "class": "A",
+   "idx": 107,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:134",
+   "mapped": 126,
+   "in_change": null,
+   "text": "加入 Space 时工作区清单重置为 ScanState 的 default()。"
+  },
+  {
+   "class": "A",
+   "idx": 109,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:144",
+   "mapped": 136,
+   "in_change": null,
+   "text": "trackPaths 在变更前校验路径属于托管范围并提交重扫意图，不再在变更前后各扫描一次工作区。"
+  },
+  {
+   "class": "A",
+   "idx": 110,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:486",
+   "mapped": 478,
+   "in_change": null,
+   "text": "applyOperation 在落库后把操作追加到操作日志。"
+  },
+  {
+   "class": "A",
+   "idx": 111,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:502",
+   "mapped": 494,
+   "in_change": null,
+   "text": "materializeOperations 对非 file 实体或非本页拥有的操作报错。"
+  },
+  {
+   "class": "A",
+   "idx": 112,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:519",
+   "mapped": 511,
+   "in_change": null,
+   "text": "materializeOperations 在 bootstrap 时跳过 shouldApplyOperation 判断。"
+  },
+  {
+   "class": "A",
+   "idx": 115,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:628",
+   "mapped": 620,
+   "in_change": null,
+   "text": "wantsBlob 按策略判断一个 upsert 操作是否需要其 blob。"
+  },
+  {
+   "class": "A",
+   "idx": 116,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:635",
+   "mapped": 627,
+   "in_change": null,
+   "text": "deferredBlobs 返回策略变化后重新符合条件的已延迟文件的引用。"
+  },
+  {
+   "class": "A",
+   "idx": 117,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:690",
+   "mapped": 682,
+   "in_change": null,
+   "text": "recoverPending 在任何扫描前先完成中断的传入写入。"
+  },
+  {
+   "class": "A",
+   "idx": 118,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:707",
+   "mapped": 699,
+   "in_change": null,
+   "text": "finishPending 先写已验证的字节，再提交清单。"
+  },
+  {
+   "class": "A",
+   "idx": 120,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:742",
+   "mapped": 734,
+   "in_change": null,
+   "text": "writePending 的 delete 只在文件存在时删除。"
+  },
+  {
+   "class": "A",
+   "idx": 121,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:769",
+   "mapped": 761,
+   "in_change": null,
+   "text": "checkDestination 拒绝目标路径上的符号链接与文件/目录类型冲突。"
+  },
+  {
+   "class": "A",
+   "idx": 122,
+   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:810",
+   "mapped": 802,
+   "in_change": null,
+   "text": "managedDirectory 取托管根下的第一段目录作为文件所属目录。"
+  },
+  {
+   "class": "A",
+   "idx": 165,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1720",
+   "mapped": 1700,
+   "in_change": null,
+   "text": "withJournal 是当前 Journal 的打开入口，首次打开时经 importLegacyJournal 把已退休文件式 ledger 做一次原子导入。"
+  },
+  {
+   "class": "A",
+   "idx": 166,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1806",
+   "mapped": 1786,
+   "in_change": null,
+   "text": "importLegacyJournal 是当前 Journal 的一次性迁移入口，只做一次原子导入。"
+  },
+  {
+   "class": "A",
+   "idx": 167,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1455",
+   "mapped": 1435,
+   "in_change": null,
+   "text": "已退休的文件式 ledger 按来源设备存在 {root}/operations/{safeId}.jsonl，safeId 把非字母数字字符（除连字符与下划线）替换为下划线。"
+  }
+ ]
+}

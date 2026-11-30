@@ -1,0 +1,622 @@
+{
+ "page": "core-foundation",
+ "batch": "batch-02",
+ "facts": 271,
+ "bad_count": 4,
+ "bad_items": [
+  "core-foundation.md:37 `FileSystemHost` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:3628']",
+  "core-foundation.md:39 `RuntimeStorageHost` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:2100']",
+  "core-foundation.md:40 `SystemOperationHost` not within ±5 of any ref ['core/crates/foundation/host-contract/src/lib.rs:3545']",
+  "core-foundation.md:41 `UiAutomationHost` not within ±5 of any ref ['core/crates/foundation/host-contract/src/UiAutomation.rs:104']"
+ ],
+ "ab": [
+  {
+   "class": "A",
+   "idx": 10,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3955",
+   "mapped": 3975,
+   "in_change": null,
+   "text": "声明 ServiceDiscovery 模块。"
+  },
+  {
+   "class": "A",
+   "idx": 44,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3811",
+   "mapped": 3831,
+   "in_change": null,
+   "text": "单测验证 OpenHarmony 入门前置要求的 id 集合是 ohos.location 与 ohos.bluetooth。"
+  },
+  {
+   "class": "A",
+   "idx": 80,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:1969",
+   "mapped": 1989,
+   "in_change": null,
+   "text": "TerminalHost 的 resolveNativeWorkingDirectory 默认拒绝文档与资源挂载路径，拒绝进入 shell。"
+  },
+  {
+   "class": "A",
+   "idx": 81,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:1986",
+   "mapped": 2006,
+   "in_change": null,
+   "text": "startPtySession 创建会话。"
+  },
+  {
+   "class": "A",
+   "idx": 82,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:1996",
+   "mapped": 2016,
+   "in_change": null,
+   "text": "readPtySession、writePtySession、resizePtySession、pollPtyExitCode、closePtySession 覆盖会话的读写、尺寸调整、退出码轮询与关闭。"
+  },
+  {
+   "class": "A",
+   "idx": 83,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2002",
+   "mapped": 2022,
+   "in_change": null,
+   "text": "listSessions 列出会话。"
+  },
+  {
+   "class": "A",
+   "idx": 84,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2004",
+   "mapped": 2024,
+   "in_change": null,
+   "text": "createOrGetSession 在宿主默认终端创建或复用命名会话。"
+  },
+  {
+   "class": "A",
+   "idx": 85,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2021",
+   "mapped": 2041,
+   "in_change": null,
+   "text": "executeInSession 在会话中执行命令。"
+  },
+  {
+   "class": "A",
+   "idx": 86,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2033",
+   "mapped": 2053,
+   "in_change": null,
+   "text": "executeInSessionStreaming 默认返回不支持错误。"
+  },
+  {
+   "class": "A",
+   "idx": 87,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2071",
+   "mapped": 2091,
+   "in_change": null,
+   "text": "executeHiddenCommand 执行隐藏命令。"
+  },
+  {
+   "class": "A",
+   "idx": 88,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2089",
+   "mapped": 2109,
+   "in_change": null,
+   "text": "getSessionScreen 读取会话屏幕。"
+  },
+  {
+   "class": "A",
+   "idx": 89,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2104",
+   "mapped": 2124,
+   "in_change": null,
+   "text": "RuntimeStorageHost 的 openWriteSession 默认返回 None，允许小型旧宿主走普通有界写入路径。"
+  },
+  {
+   "class": "A",
+   "idx": 90,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2111",
+   "mapped": 2131,
+   "in_change": null,
+   "text": "openTransactionDatabase 默认返回不支持错误。"
+  },
+  {
+   "class": "A",
+   "idx": 91,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2118",
+   "mapped": 2138,
+   "in_change": null,
+   "text": "retainPreferencesCache 默认返回 true。"
+  },
+  {
+   "class": "A",
+   "idx": 92,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2121",
+   "mapped": 2141,
+   "in_change": null,
+   "text": "nodeLocalApplicationHistoryLimit 默认返回 None。"
+  },
+  {
+   "class": "A",
+   "idx": 93,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2127",
+   "mapped": 2147,
+   "in_change": null,
+   "text": "readBytes 从虚拟运行时存储路径读字节。"
+  },
+  {
+   "class": "A",
+   "idx": 94,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2129",
+   "mapped": 2149,
+   "in_change": null,
+   "text": "readBytesRange 默认返回不支持错误。"
+  },
+  {
+   "class": "A",
+   "idx": 95,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2136",
+   "mapped": 2156,
+   "in_change": null,
+   "text": "writeBytes 向虚拟运行时存储路径写字节。"
+  },
+  {
+   "class": "A",
+   "idx": 96,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2147",
+   "mapped": 2167,
+   "in_change": null,
+   "text": "writeBytesAtomically 默认返回不支持错误。"
+  },
+  {
+   "class": "A",
+   "idx": 97,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2166",
+   "mapped": 2186,
+   "in_change": null,
+   "text": "appendBytes、delete、exists、list 分别追加、删除、判存与列出虚拟运行时存储条目。"
+  },
+  {
+   "class": "A",
+   "idx": 98,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2254",
+   "mapped": 2274,
+   "in_change": null,
+   "text": "RuntimeStorageWriteSession 声明 writeChunk、commit、commitFile、commitFast。"
+  },
+  {
+   "class": "A",
+   "idx": 99,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2275",
+   "mapped": 2295,
+   "in_change": null,
+   "text": "discard 丢弃待发布文件。"
+  },
+  {
+   "class": "A",
+   "idx": 100,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2279",
+   "mapped": 2299,
+   "in_change": null,
+   "text": "RuntimeStorageWriteHost 声明 createWriteSession 创建顺序写入器。"
+  },
+  {
+   "class": "A",
+   "idx": 101,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2285",
+   "mapped": 2305,
+   "in_change": null,
+   "text": "ArchiveStagingHost 声明 createArchive 创建空暂存归档。"
+  },
+  {
+   "class": "A",
+   "idx": 102,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2302",
+   "mapped": 2322,
+   "in_change": null,
+   "text": "sealArchive 定稿归档并返回持久化字节长度。"
+  },
+  {
+   "class": "A",
+   "idx": 103,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2312",
+   "mapped": 2332,
+   "in_change": null,
+   "text": "HostSecretStore 声明 readSecret、writeSecret、deleteSecret。"
+  },
+  {
+   "class": "A",
+   "idx": 104,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2318",
+   "mapped": 2338,
+   "in_change": null,
+   "text": "SqliteValue 有 Null、Integer、Real、Text、Blob 五个变体。"
+  },
+  {
+   "class": "A",
+   "idx": 105,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2367",
+   "mapped": 2387,
+   "in_change": null,
+   "text": "valueAt 按下标取值，越界报错。"
+  },
+  {
+   "class": "A",
+   "idx": 106,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2373",
+   "mapped": 2393,
+   "in_change": null,
+   "text": "valueNamed 按列名取值，未找到列报错。"
+  },
+  {
+   "class": "A",
+   "idx": 107,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2393",
+   "mapped": 2413,
+   "in_change": null,
+   "text": "RuntimeSqliteConnection 声明 executeBatch、execute、query。"
+  },
+  {
+   "class": "A",
+   "idx": 108,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2407",
+   "mapped": 2427,
+   "in_change": null,
+   "text": "lastInsertRowId 与 beginTransaction 分别读最后插入行 id 与开始事务。"
+  },
+  {
+   "class": "A",
+   "idx": 109,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2384",
+   "mapped": 2404,
+   "in_change": null,
+   "text": "visit_sqlite_pages 按 LIMIT 1 OFFSET 逐页访问行。"
+  },
+  {
+   "class": "A",
+   "idx": 110,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2430",
+   "mapped": 2450,
+   "in_change": null,
+   "text": "RuntimeSqliteHost 声明 openSqliteDatabase 打开数据库。"
+  },
+  {
+   "class": "A",
+   "idx": 111,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2438",
+   "mapped": 2458,
+   "in_change": null,
+   "text": "HostRuntimeEventHost 声明 startHostRuntimeEventStream 启动宿主运行时事件流。"
+  },
+  {
+   "class": "A",
+   "idx": 112,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2453",
+   "mapped": 2473,
+   "in_change": null,
+   "text": "HostRuntimeEventSchedule 的字段包括 scheduleId、containerPackageName、hookId、kind、delayMs、intervalMs。"
+  },
+  {
+   "class": "A",
+   "idx": 113,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2469",
+   "mapped": 2489,
+   "in_change": null,
+   "text": "HostRuntimeEventSchedulerHost 声明 replaceHostRuntimeEventSchedules 替换全部活动 ToolPkg 定时并安装触发回调。"
+  },
+  {
+   "class": "A",
+   "idx": 115,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2725",
+   "mapped": 2745,
+   "in_change": null,
+   "text": "HostRuntimeTaskSchedulerHost 声明 monotonicTimeMillis 读取与墙钟变化无关的单调毫秒。"
+  },
+  {
+   "class": "A",
+   "idx": 116,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2733",
+   "mapped": 2753,
+   "in_change": null,
+   "text": "scheduleHostRuntimeTask 调度命名一次性运行时任务。"
+  },
+  {
+   "class": "A",
+   "idx": 117,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2797",
+   "mapped": 2817,
+   "in_change": null,
+   "text": "AppInstallState 有 PermissionRequired、InstallerOpened、RestartRequired、Completed 四个变体。"
+  },
+  {
+   "class": "A",
+   "idx": 118,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3517",
+   "mapped": 3537,
+   "in_change": null,
+   "text": "AppInstallTiming 有 Immediate、AfterProcessExit 两个变体，默认 Immediate。"
+  },
+  {
+   "class": "A",
+   "idx": 119,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3523",
+   "mapped": 3543,
+   "in_change": null,
+   "text": "requireImmediate 对 AfterProcessExit 返回不支持错误。"
+  },
+  {
+   "class": "A",
+   "idx": 121,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3584",
+   "mapped": 3604,
+   "in_change": null,
+   "text": "startAppWithActivity 在指定 activity 时返回不支持错误，否则调用 startApp。"
+  },
+  {
+   "class": "A",
+   "idx": 122,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3580",
+   "mapped": 3600,
+   "in_change": null,
+   "text": "installApp、uninstallApp、listInstalledApps、startApp 覆盖应用安装、卸载、列表与启动。"
+  },
+  {
+   "class": "A",
+   "idx": 123,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3590",
+   "mapped": 3610,
+   "in_change": null,
+   "text": "stopApp 与 getNotifications 分别停止应用与读取通知。"
+  },
+  {
+   "class": "A",
+   "idx": 124,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3600",
+   "mapped": 3620,
+   "in_change": null,
+   "text": "getDeviceLocation 与 getDeviceInfo 分别读取设备位置与设备信息。"
+  },
+  {
+   "class": "A",
+   "idx": 125,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3608",
+   "mapped": 3628,
+   "in_change": null,
+   "text": "captureScreenshot 截屏；recognizeText 对指定图片能力做 OCR 识别文本。"
+  },
+  {
+   "class": "A",
+   "idx": 126,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3608",
+   "mapped": 3628,
+   "in_change": null,
+   "text": "captureScreenshotTo 把截屏字节发布到选定的 VFS 目标，默认返回不支持错误。"
+  },
+  {
+   "class": "A",
+   "idx": 127,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:2965",
+   "mapped": 2985,
+   "in_change": null,
+   "text": "AudioPlaybackHost 声明 playFile、playAudio、playMusicFile、playMusic、pauseMusic、resumeMusic、stopMusic、seekMusic、setMusicVolum"
+  },
+  {
+   "class": "A",
+   "idx": 128,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3160",
+   "mapped": 3180,
+   "in_change": null,
+   "text": "BluetoothHost 声明 supportsClassicListening 声明入站 RFCOMM 支持。"
+  },
+  {
+   "class": "A",
+   "idx": 129,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3167",
+   "mapped": 3187,
+   "in_change": null,
+   "text": "scanBluetoothDevices 扫描设备。"
+  },
+  {
+   "class": "A",
+   "idx": 130,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3243",
+   "mapped": 3263,
+   "in_change": null,
+   "text": "DeviceIoHost 声明 setDigitalOutput 写数字输出并返回已提交状态。"
+  },
+  {
+   "class": "A",
+   "idx": 131,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3251",
+   "mapped": 3271,
+   "in_change": null,
+   "text": "getDigitalOutput 读一个数字输出的最后已提交状态。"
+  },
+  {
+   "class": "A",
+   "idx": 132,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3267",
+   "mapped": 3287,
+   "in_change": null,
+   "text": "RobotFaceHost 声明 setExpression 写一个机器人表情并返回已提交显示状态。"
+  },
+  {
+   "class": "A",
+   "idx": 133,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3267",
+   "mapped": 3287,
+   "in_change": null,
+   "text": "RobotFaceHost 声明 getExpression 读当前机器人表情显示状态。"
+  },
+  {
+   "class": "A",
+   "idx": 134,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3294",
+   "mapped": 3314,
+   "in_change": null,
+   "text": "TtsSynthesisHost 声明 synthesizeSpeech 合成一次语音。"
+  },
+  {
+   "class": "A",
+   "idx": 135,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3296",
+   "mapped": 3316,
+   "in_change": null,
+   "text": "synthesizeSpeechBytes 直接返回合成音频字节，默认返回不支持错误。"
+  },
+  {
+   "class": "A",
+   "idx": 136,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3322",
+   "mapped": 3342,
+   "in_change": null,
+   "text": "TtsPlaybackHost 声明 supportsSystemSpeech 判断宿主能否用平台系统语音朗读。"
+  },
+  {
+   "class": "A",
+   "idx": 137,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3335",
+   "mapped": 3355,
+   "in_change": null,
+   "text": "speakText 发起一次平台系统语音请求。"
+  },
+  {
+   "class": "A",
+   "idx": 138,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3323",
+   "mapped": 3343,
+   "in_change": null,
+   "text": "playFile 播放文件能力并把可移植标识返回给 Core。"
+  },
+  {
+   "class": "A",
+   "idx": 140,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3419",
+   "mapped": 3439,
+   "in_change": null,
+   "text": "synthesizeLocalSpeech 通过平台推理引擎合成语音。"
+  },
+  {
+   "class": "A",
+   "idx": 141,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3389",
+   "mapped": 3409,
+   "in_change": null,
+   "text": "generateLocalChat 用平台宿主解析的模型能力生成聊天文本，默认返回不可用错误。"
+  },
+  {
+   "class": "A",
+   "idx": 142,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3393",
+   "mapped": 3413,
+   "in_change": null,
+   "text": "unloadLocalChat 释放宿主上的原生模型缓存。"
+  },
+  {
+   "class": "A",
+   "idx": 143,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3395",
+   "mapped": 3415,
+   "in_change": null,
+   "text": "transcribeLocalFiles 转录文件能力指向的本地音频，原生位置不出宿主。"
+  },
+  {
+   "class": "A",
+   "idx": 144,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3402",
+   "mapped": 3422,
+   "in_change": null,
+   "text": "synthesizeLocalFiles 把语音合成进 VFS 输出能力并保留其公开标识。"
+  },
+  {
+   "class": "A",
+   "idx": 145,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3441",
+   "mapped": 3461,
+   "in_change": null,
+   "text": "ToastHost 声明 toast 在前端内呈现一条短暂消息。"
+  },
+  {
+   "class": "A",
+   "idx": 146,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3446",
+   "mapped": 3466,
+   "in_change": null,
+   "text": "ClipboardHost 声明 setClipboardText 替换系统剪贴板文本并返回已存文本。"
+  },
+  {
+   "class": "A",
+   "idx": 147,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3473",
+   "mapped": 3493,
+   "in_change": null,
+   "text": "FloatingWindowHost 声明 command 处理一条浮窗命令。"
+  },
+  {
+   "class": "A",
+   "idx": 148,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3628",
+   "mapped": 3648,
+   "in_change": null,
+   "text": "FileSystemHost 声明 envLabel 与 environmentDescriptor。"
+  },
+  {
+   "class": "A",
+   "idx": 149,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3633",
+   "mapped": 3653,
+   "in_change": null,
+   "text": "FileSystemHost 声明 readFile、readFileWithLimit、readFileBytes。"
+  },
+  {
+   "class": "A",
+   "idx": 150,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3643",
+   "mapped": 3663,
+   "in_change": null,
+   "text": "writeFile 与 writeFileBytes 分别写文本与字节。"
+  },
+  {
+   "class": "A",
+   "idx": 151,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3658",
+   "mapped": 3678,
+   "in_change": null,
+   "text": "deleteFile、fileExists、moveFile、copyFile、makeDirectory 覆盖删除、判存、移动、复制与建目录。"
+  },
+  {
+   "class": "A",
+   "idx": 152,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3663",
+   "mapped": 3683,
+   "in_change": null,
+   "text": "findFiles、fileInfo、grepCode、zipFiles、unzipFiles、openFile、shareFile 覆盖查找、元信息、代码检索、压缩、解压、打开与分享。"
+  },
+  {
+   "class": "A",
+   "idx": 153,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3637",
+   "mapped": 3657,
+   "in_change": null,
+   "text": "readFileBytesRange 默认返回不支持错误。"
+  },
+  {
+   "class": "A",
+   "idx": 154,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3647",
+   "mapped": 3667,
+   "in_change": null,
+   "text": "openAppendFile 默认返回不支持错误。"
+  },
+  {
+   "class": "A",
+   "idx": 155,
+   "ref": "core/crates/foundation/host-contract/src/lib.rs:3653",
+   "mapped": 3673,
+   "in_change": null,
+   "text": "appendFileBytes 默认返回不支持错误。"
+  },
+  {
+   "class": "B",
+   "idx": 177,
+   "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:106",
+   "mapped": 121,
+   "in_change": false,
+   "text": "UiAutomationHost 声明 list_windows、get_page_info、capture_screenshot、perform_action 四个方法。"
+  }
+ ]
+}

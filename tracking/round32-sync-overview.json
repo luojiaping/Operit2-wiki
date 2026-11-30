@@ -1,0 +1,19 @@
+{
+ "page": "sync-overview",
+ "batch": "batch-07",
+ "facts": 225,
+ "bad_count": 10,
+ "bad_items": [
+  "sync-overview.facts.json#58 `importLegacyJournal` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1807",
+  "sync-overview.facts.json#59 `receiveOperations` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1953",
+  "sync-overview.facts.json#59 `storeOriginals` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1953",
+  "sync-overview.facts.json#60 `storeOriginals` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1870",
+  "sync-overview.facts.json#60 `Journal::put` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1870",
+  "sync-overview.md:115 `importLegacyJournal` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1807']",
+  "sync-overview.md:116 `receiveOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1953']",
+  "sync-overview.md:116 `storeOriginals` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1953']",
+  "sync-overview.md:117 `storeOriginals` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1870']",
+  "sync-overview.md:117 `Journal::put` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1870']"
+ ],
+ "ab": []
+}
