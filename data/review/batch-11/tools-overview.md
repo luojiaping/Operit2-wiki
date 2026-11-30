@@ -33,7 +33,7 @@ date: 2026-11-11
 - `release_artifacts.py` — 校验共享的 App 运行时版本与 CLI 版本。`tools/build_scripts/README.md:13`
 - `prepare_plugin_assets()` — 生成并同步 ToolPkg 资产。`tools/build_scripts/README.md:88`
 - `verify_cli_plugin_assets()` — 校验打包 CLI 的资产完整性。`tools/build_scripts/README.md:96`
-- `run_cli.py` — 本地运行 CLI 并恢复已配置的签名身份。`tools/build_scripts/README.md:395`
+- `run_cli.py` — 本地运行 CLI 并恢复已配置的签名身份。`tools/build_scripts/README.md:419`
 - `sign_macos.py` — macOS 沙箱与非沙箱应用签名。`tools/build_scripts/README.md:190`
 - 主入口：本地分发是 `build_local.py`。`tools/build_scripts/README.md:28`
 - 数据流向：入口脚本 → 平台构建 → 中间产物进 `tools/release/work`，发布包进 `tools/release/dist`，凭据进 `tools/release/secrets`。`tools/build_scripts/README.md:7`
@@ -134,40 +134,40 @@ date: 2026-11-11
 - Gradle 设置 `CMAKE` 并把该包的 `bin` 目录加入 Cargo 任务的 PATH；嵌入式本地推理引擎不需要全局 PATH 改动。`tools/build_scripts/README.md:331`
 - 本地推理 CMake 工作树位于仓库根的 `target/local-llm/<build-id>/`；构建 ID 对完整 Cargo `OUT_DIR` 做哈希。`tools/build_scripts/README.md:335`
 - 共享引擎仍落在 Cargo 桥产物旁边，供已有的打包任务使用。`tools/build_scripts/README.md:338`
-- `rusty_v8` 不为 Android 目标发布预编译静态库，crate 的默认 GitHub 下载会 404 失败。`tools/build_scripts/README.md:341`
-- Android Gradle 构建在编译 Rust 之前运行 `prepare_android_v8.py`，并把 `RUSTY_V8_ARCHIVE`、`RUSTY_V8_ARCHIVE_SHA256` 与 `RUSTY_V8_SRC_BINDING_PATH` 写入 env 文件，由 Cargo 编译任务应用。`tools/build_scripts/README.md:346`
-- Android V8 缓存复用位置为 `tools/release/work/android-v8/<v8-version>/<rust-target>/`。`tools/build_scripts/README.md:349`
-- 与 iOS 不同，Android 保留 JIT 并启用 WebAssembly；沙箱、指针压缩与 cppgc caged heap 保持禁用，以使两个移动构建使用同一内存布局。`tools/build_scripts/README.md:351`
-- NDK API 级别默认为 24（与应用的 `minSdkVersion` 一致），可用 `OPERIT_ANDROID_V8_API_LEVEL` 提高；该值是缓存标识的一部分。`tools/build_scripts/README.md:355`
-- Gradle 任务把选定的 `android.ndkDirectory` 作为 `OPERIT_ANDROID_V8_NDK` 传给辅助脚本。`tools/build_scripts/README.md:358`
-- 独立调用要求 NDK r23+，从 `OPERIT_ANDROID_V8_NDK`、`ANDROID_NDK_HOME`、`$ANDROID_HOME/ndk` 或 `~/Android/ndk` 检测（最新匹配胜出）。`tools/build_scripts/README.md:361`
-- Linux 上辅助脚本回退为下载 `rusty_v8` 构建脚本锁定的 NDK。`tools/build_scripts/README.md:363`
-- 检测到的 NDK 在 crate 源码内暴露在构建脚本守卫与 GN `android_ndk_root` 默认值期望的位置，因此即使 crate 会取 Linux 专用归档也不再额外下载。`tools/build_scripts/README.md:364`
-- Linux 需要 libclang 21.1+ 与 `ld.lld`；macOS 使用 Homebrew LLVM（brew install llvm@23 lld@23）。`tools/build_scripts/README.md:367`
-- Windows 上把 `OPERIT_LIBCLANG_DIR` 设为包含 `libclang.dll` 的目录（Gradle 构建已代劳）。`tools/build_scripts/README.md:370`
-- 辅助脚本在缓存下提供锁定的 `gn` 与 `ninja` 并经 `GN`/`NINJA` 传入，因 crate 自带的下载器打开直连而绕过代理环境设置。`tools/build_scripts/README.md:372`
-- `armv7-linux-androideabi` 不受支持：`rusty_v8` 的构建脚本只映射 x86_64 与 aarch64 两个 Android 目标。`tools/build_scripts/README.md:374`
-- Android V8 构建/缓存检查使用 `tools/tests` 下的 `test_android_v8_build.py`。`tools/build_scripts/README.md:379`
-- 手动构建 Android V8：prepare_android_v8.py --target aarch64-linux-android --env-file tools/release/work/android-v8/aarch64-linux-android.env。`tools/build_scripts/README.md:385`
-- 本地运行器 `run_cli.py` 在运行 CLI 前构建并恢复 CLI 已配置的签名身份。`tools/build_scripts/README.md:395`
-- `run_cli.py --release -- cli chat list --json` 以发布模式运行 CLI。`tools/build_scripts/README.md:397`
-- `run_cli.py --no-build` 不重新构建，直接签名/运行已有二进制。`tools/build_scripts/README.md:399`
-- macOS 上通过 `OPERIT_MACOS_SIGNING_IDENTITY`、`run_cli.py --identity` 或 Git 忽略的 `tools/build_scripts/cli_macos_signing.local` 文件选择已有的真实签名身份。`tools/build_scripts/README.md:403`
-- 本地运行器与 macOS CLI 打包使用固定标识符 `com.operit.cli`。`tools/build_scripts/README.md:410`
-- README 指出，直接 `cargo build` 不执行构建后签名步骤，能把受信任产物替换为新的临时签名二进制。`tools/build_scripts/README.md:411`
-- 此类构建后重新运行本地运行器。`tools/build_scripts/README.md:413`
-- 新签名 CLI 的 Keychain 访问须在核对请求程序后才点 Always Allow 批准。`tools/build_scripts/README.md:413`
-- 辅助脚本不导出证书/私钥、不保存密码、不改 Keychain ACL、不禁用加密偏好设置。`tools/build_scripts/README.md:416`
-- 显式配置的签名失败会停止构建，而不是回退到临时签名。`tools/build_scripts/README.md:418`
-- 本地签名不是公开的发布公证；公开 macOS 分发仍需合适的分发身份及其发布工作流。`tools/build_scripts/README.md:419`
-- 角色卡 CLI 验收测试使用一次性配置文件；其可选 AI 夹具运行在回环地址上，并把每个功能模型（含标题与记忆生成）绑定到该端点。`tools/build_scripts/README.md:422`
-- 该测试用 `python3 tools/tests/character_cards_cli_smoke.py --mock-ai` 运行。`tools/build_scripts/README.md:427`
-- Flutter 直接 `build macos` 与 `run -d macos` 可通过可选的 Git 忽略文件 `apps/flutter/app/macos/Runner/Configs/Signing.local.xcconfig` 使用已有的稳定证书。`tools/build_scripts/README.md:433`
-- `Signing.local.xcconfig` 设置 `CODE_SIGN_IDENTITY`、`OPERIT_CODE_SIGN_STYLE = Manual` 与 `DEVELOPMENT_TEAM`。`tools/build_scripts/README.md:437`
-- 该配置保留应用自身的 bundle 标识符与选定的分发权限。`tools/build_scripts/README.md:442`
-- 直接运行选择 `unsandbox`；打包脚本选择各自显式的类型。`tools/build_scripts/README.md:443`
-- 没有该本地文件时保留工程已有的临时签名行为。`tools/build_scripts/README.md:444`
-- 此前未授权的证书首次 Keychain 访问仍须用户批准，该配置无法绕过这一权限。`tools/build_scripts/README.md:446`
+- `rusty_v8` 不为 Android 目标发布预编译静态库，crate 的默认 GitHub 下载会 404 失败。`tools/build_scripts/README.md:344`
+- Android Gradle 构建在编译 Rust 之前运行 `prepare_android_v8.py`，从 `v8_prebuilts.json` 锁定的 OperitNativePrebuilts 下载匹配的预编译包，并把 `RUSTY_V8_ARCHIVE`、`RUSTY_V8_ARCHIVE_SHA256` 与 `RUSTY_V8_SRC_BINDING_PATH` 写入 env 文件，由 Cargo 编译任务应用；源码编译须显式加 `--from-source`。`tools/build_scripts/README.md:351`
+- Android V8 缓存复用位置为 `tools/release/work/android-v8/<v8-version>/<rust-target>/`。`tools/build_scripts/README.md:353`
+- 与 iOS 不同，Android 保留 JIT 并启用 WebAssembly；沙箱、指针压缩与 cppgc caged heap 保持禁用，以使两个移动构建使用同一内存布局。`tools/build_scripts/README.md:360`
+- NDK API 级别默认为 24（与应用的 `minSdkVersion` 一致），可用 `OPERIT_ANDROID_V8_API_LEVEL` 提高；该值是缓存标识的一部分。`tools/build_scripts/README.md:364`
+- Gradle 任务把选定的 `android.ndkDirectory` 作为 `OPERIT_ANDROID_V8_NDK` 传给辅助脚本。`tools/build_scripts/README.md:367`
+- 独立调用要求 NDK r23+，从 `OPERIT_ANDROID_V8_NDK`、`ANDROID_NDK_HOME`、`$ANDROID_HOME/ndk` 或 `~/Android/ndk` 检测（最新匹配胜出）。`tools/build_scripts/README.md:370`
+- Linux 上辅助脚本回退为下载 `rusty_v8` 构建脚本锁定的 NDK。`tools/build_scripts/README.md:372`
+- 检测到的 NDK 在 crate 源码内暴露在构建脚本守卫与 GN `android_ndk_root` 默认值期望的位置，因此即使 crate 会取 Linux 专用归档也不再额外下载。`tools/build_scripts/README.md:374`
+- 显式源码构建时，Linux 需要 libclang 21.1+ 与 `ld.lld`；macOS 使用 Homebrew LLVM（brew install llvm@23 lld@23）。`tools/build_scripts/README.md:376`
+- Windows 上把 `OPERIT_LIBCLANG_DIR` 设为包含 `libclang.dll` 的目录（Gradle 构建已代劳）。`tools/build_scripts/README.md:379`
+- 辅助脚本在缓存下提供锁定的 `gn` 与 `ninja` 并经 `GN`/`NINJA` 传入，因 crate 自带的下载器打开直连而绕过代理环境设置。`tools/build_scripts/README.md:381`
+- `armv7-linux-androideabi` 不受支持：`rusty_v8` 的构建脚本只映射 x86_64 与 aarch64 两个 Android 目标。`tools/build_scripts/README.md:383`
+- Android V8 构建/缓存检查使用 `tools/tests` 下的 `test_android_v8_build.py`。`tools/build_scripts/README.md:388`
+- 手动构建 Android V8：prepare_android_v8.py --target aarch64-linux-android --env-file tools/release/work/android-v8/aarch64-linux-android.env。`tools/build_scripts/README.md:394`
+- 本地运行器 `run_cli.py` 在运行 CLI 前构建并恢复 CLI 已配置的签名身份。`tools/build_scripts/README.md:419`
+- `run_cli.py --release -- cli chat list --json` 以发布模式运行 CLI。`tools/build_scripts/README.md:424`
+- `run_cli.py --no-build` 不重新构建，直接签名/运行已有二进制。`tools/build_scripts/README.md:426`
+- macOS 上通过 `OPERIT_MACOS_SIGNING_IDENTITY`、`run_cli.py --identity` 或 Git 忽略的 `tools/build_scripts/cli_macos_signing.local` 文件选择已有的真实签名身份。`tools/build_scripts/README.md:430`
+- 本地运行器与 macOS CLI 打包使用固定标识符 `com.operit.cli`。`tools/build_scripts/README.md:438`
+- README 指出，直接 `cargo build` 不执行构建后签名步骤，能把受信任产物替换为新的临时签名二进制。`tools/build_scripts/README.md:438`
+- 此类构建后重新运行本地运行器。`tools/build_scripts/README.md:440`
+- 新签名 CLI 的 Keychain 访问须在核对请求程序后才点 Always Allow 批准。`tools/build_scripts/README.md:441`
+- 辅助脚本不导出证书/私钥、不保存密码、不改 Keychain ACL、不禁用加密偏好设置。`tools/build_scripts/README.md:443`
+- 显式配置的签名失败会停止构建，而不是回退到临时签名。`tools/build_scripts/README.md:445`
+- 本地签名不是公开的发布公证；公开 macOS 分发仍需合适的分发身份及其发布工作流。`tools/build_scripts/README.md:446`
+- 角色卡 CLI 验收测试使用一次性配置文件；其可选 AI 夹具运行在回环地址上，并把每个功能模型（含标题与记忆生成）绑定到该端点。`tools/build_scripts/README.md:449`
+- 该测试用 `python3 tools/tests/character_cards_cli_smoke.py --mock-ai` 运行。`tools/build_scripts/README.md:454`
+- Flutter 直接 `build macos` 与 `run -d macos` 可通过可选的 Git 忽略文件 `apps/flutter/app/macos/Runner/Configs/Signing.local.xcconfig` 使用已有的稳定证书。`tools/build_scripts/README.md:459`
+- `Signing.local.xcconfig` 设置 `CODE_SIGN_IDENTITY`、`OPERIT_CODE_SIGN_STYLE = Manual` 与 `DEVELOPMENT_TEAM`。`tools/build_scripts/README.md:464`
+- 该配置保留应用自身的 bundle 标识符与选定的分发权限。`tools/build_scripts/README.md:469`
+- 直接运行选择 `unsandbox`；打包脚本选择各自显式的类型。`tools/build_scripts/README.md:470`
+- 没有该本地文件时保留工程已有的临时签名行为。`tools/build_scripts/README.md:472`
+- 此前未授权的证书首次 Keychain 访问仍须用户批准，该配置无法绕过这一权限。`tools/build_scripts/README.md:473`
 - `sign_macos.py --type sandbox` 为 App Store Connect 签名沙箱应用（`.pkg`）。`tools/build_scripts/README.md:190`
 - `sign_macos.py --type unsandbox` 用 Developer ID 签名非沙箱应用（`.zip`）。`tools/build_scripts/README.md:193`
 - `sign_macos.py --type unsandbox --notary-profile OperitDeveloperID` 使用已存入钥匙串的凭据做公证。`tools/build_scripts/README.md:195`
@@ -195,8 +195,8 @@ date: 2026-11-11
 - `prepare_plugin_assets()` — 运行 `plugins/tools/sync_plugin_packages.py --source runtime --no-hot-reload`。`tools/build_scripts/README.md:88`
 - `verify_cli_plugin_assets()` — 拒绝资产缺失的打包 CLI。`tools/build_scripts/README.md:96`
 - `prepare_ios_v8.py` — iOS V8 源码构建准备。`tools/build_scripts/README.md:265`
-- `prepare_android_v8.py` — Android V8 源码构建准备。`tools/build_scripts/README.md:346`
-- `run_cli.py` — 本地 CLI 运行器与签名恢复。`tools/build_scripts/README.md:395`
+- `prepare_android_v8.py` — Android V8 预编译包准备。`tools/build_scripts/README.md:346`
+- `run_cli.py` — 本地 CLI 运行器与签名恢复。`tools/build_scripts/README.md:419`
 - `sign_macos.py` — macOS 应用签名与公证。`tools/build_scripts/README.md:190`
 - `validate_appstore.py` — `.ipa`/`.pkg` 校验。`tools/build_scripts/README.md:203`
 - `upload_appstore.py` — `.ipa`/`.pkg` 上传。`tools/build_scripts/README.md:204`
@@ -204,10 +204,10 @@ date: 2026-11-11
 - `RUSTY_V8_ARCHIVE` — V8 归档路径环境变量。`tools/build_scripts/README.md:136`
 - `RUSTY_V8_SRC_BINDING_PATH` — V8 生成 Rust 绑定路径环境变量。`tools/build_scripts/README.md:136`
 - `RUSTY_V8_ARCHIVE_SHA256` — V8 归档 SHA-256 环境变量。`tools/build_scripts/README.md:137`
-- `OPERIT_ANDROID_V8_API_LEVEL` — Android V8 的 NDK API 级别。`tools/build_scripts/README.md:355`
-- `OPERIT_ANDROID_V8_NDK` — Android V8 的 NDK 位置。`tools/build_scripts/README.md:358`
-- `OPERIT_MACOS_SIGNING_IDENTITY` — macOS CLI 签名身份。`tools/build_scripts/README.md:403`
-- `com.operit.cli` — 本地运行器与 macOS CLI 打包的固定标识符。`tools/build_scripts/README.md:410`
+- `OPERIT_ANDROID_V8_API_LEVEL` — Android V8 的 NDK API 级别。`tools/build_scripts/README.md:365`
+- `OPERIT_ANDROID_V8_NDK` — Android V8 的 NDK 位置。`tools/build_scripts/README.md:368`
+- `OPERIT_MACOS_SIGNING_IDENTITY` — macOS CLI 签名身份。`tools/build_scripts/README.md:430`
+- `com.operit.cli` — 本地运行器与 macOS CLI 打包的固定标识符。`tools/build_scripts/README.md:438`
 
 ## 调用链
 
@@ -222,7 +222,7 @@ date: 2026-11-11
 
 ## 来源
 
-- seed 文件：tools/build_scripts/README.md，全文 450 行，已读完。`tools/build_scripts/README.md:1`
+- seed 文件：tools/build_scripts/README.md，全文 474 行，已读完。`tools/build_scripts/README.md:1`
 - 本页只读了该 seed 文件；该文件只说明 build_scripts 的入口与规则，未给出 `tools/` 全树的分类表，正文因此不写 `tools/` 其他子目录的分类。`tools/build_scripts/README.md:1`
 - 源码基线：AAswordman/Operit2 @ ff5373fb6。`tools/build_scripts/README.md:1`
 - 构建脚本入口细节见 [[tools-build-scripts|构建脚本入口]]，发布流程见 [[tools-release|发布流程]]，Windows 安装器见 [[tools-windows-installer|Windows MSI 安装器与卸载数据清理]]。`tools/build_scripts/README.md:1`

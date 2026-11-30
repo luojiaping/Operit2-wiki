@@ -68,72 +68,72 @@
   "ref": "docs/android-root-shell.md:33"
  },
  {
-  "fact": "文档记载，Flutter 模式选择/自定义命令的设置界面尚未新增",
+  "fact": "文档记载，首次引导或「设置 → 工具 → 系统授权 → Root」点击「打开设置」，会显示 Android Host Material 3 配置窗口，界面只编辑 su 可执行文件路径",
   "ref": "docs/android-root-shell.md:38"
  },
  {
   "fact": "文档记载，自定义 su 按参数列表解析，支持带空格的路径、引号、转义，不会作为 shell 表达式执行",
-  "ref": "docs/android-root-shell.md:39"
- },
- {
-  "fact": "文档记载，修改模式或命令会清除旧的用户同意标志，必须通过本次授权探测确认新配置",
-  "ref": "docs/android-root-shell.md:40"
- },
- {
-  "fact": "文档记载，强制模式不会自动切换到另一种执行方式",
-  "ref": "docs/android-root-shell.md:41"
- },
- {
-  "fact": "文档记载，默认 su 在 PATH 不可执行时还会尝试存在的常见 su 绝对路径",
-  "ref": "docs/android-root-shell.md:42"
- },
- {
-  "fact": "文档记载，Owner execute_privileged_command 支持 root / root_auto，同时保留 root_libsu / root_exec / shizuku",
   "ref": "docs/android-root-shell.md:44"
  },
  {
-  "fact": "文档记载，显式的 root_libsu 和 root_exec 保持指定传输，不会自动切换",
-  "ref": "docs/android-root-shell.md:45"
- },
- {
-  "fact": "文档记载，授权请求总预算为 30 秒，已同意后的状态复查总预算为 10 秒，并放到后台线程",
+  "fact": "文档记载，修改模式或命令会清除旧的用户同意标志，必须通过本次授权探测确认新配置",
   "ref": "docs/android-root-shell.md:48"
  },
  {
-  "fact": "文档记载，RootAuto 单条命令的传输探测与实际执行共用调用者传入的超时预算",
+  "fact": "文档记载，强制模式不会自动切换到另一种执行方式",
   "ref": "docs/android-root-shell.md:49"
  },
  {
-  "fact": "文档记载，Super Admin 的非 Linux/proot 终端走 hosts/android/src/terminal.rs，在创建系统 shell 会话时由 Rust 按 Root → Shizuku → 普通 sh 选择身份",
+  "fact": "文档记载，默认 su 在 PATH 不可执行时还会尝试存在的常见 su 绝对路径",
+  "ref": "docs/android-root-shell.md:50"
+ },
+ {
+  "fact": "文档记载，Owner execute_privileged_command 支持 root / root_auto，同时保留 root_libsu / root_exec / shizuku",
+  "ref": "docs/android-root-shell.md:52"
+ },
+ {
+  "fact": "文档记载，显式的 root_libsu 和 root_exec 保持指定传输，不会自动切换",
   "ref": "docs/android-root-shell.md:53"
  },
  {
-  "fact": "文档记载，Root 身份在已有用户同意后重新用 id -u 验证直接 su argv，再通过该 argv 启动持久 PTY",
+  "fact": "文档记载，授权请求总预算为 30 秒，已同意后的状态复查总预算为 10 秒，并放到后台线程",
+  "ref": "docs/android-root-shell.md:56"
+ },
+ {
+  "fact": "文档记载，RootAuto 单条命令的传输探测与实际执行共用调用者传入的超时预算",
   "ref": "docs/android-root-shell.md:57"
  },
  {
-  "fact": "文档记载，Shizuku 身份在 Root 当前不可用且已有 Shizuku 授权时绑定专用 UserService",
-  "ref": "docs/android-root-shell.md:60"
+  "fact": "文档记载，Super Admin 的非 Linux/proot 终端走 hosts/android/src/terminal.rs，在创建系统 shell 会话时由 Rust 按 Root → Shizuku → 普通 sh 选择身份",
+  "ref": "docs/android-root-shell.md:61"
+ },
+ {
+  "fact": "文档记载，Root 身份在已有用户同意后重新用 id -u 验证直接 su argv，再通过该 argv 启动持久 PTY",
+  "ref": "docs/android-root-shell.md:65"
+ },
+ {
+  "fact": "文档记载，Shizuku 身份在 Root 当前不可用且已有 Shizuku 授权时，通过 IShizukuService.newProcess 直接启动终端进程",
+  "ref": "docs/android-root-shell.md:68"
  },
  {
   "fact": "文档记载，普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 /system/bin/sh",
-  "ref": "docs/android-root-shell.md:71"
+  "ref": "docs/android-root-shell.md:79"
  },
  {
   "fact": "文档记载，终端创建不会主动发起新的授权申请，身份在会话创建时确定，后续命令不重新路由",
-  "ref": "docs/android-root-shell.md:73"
+  "ref": "docs/android-root-shell.md:81"
  },
  {
   "fact": "文档记载，Shizuku 的默认工作目录从应用私有目录调整为 /sdcard，不携带应用私有动态库路径",
-  "ref": "docs/android-root-shell.md:76"
+  "ref": "docs/android-root-shell.md:84"
  },
  {
   "fact": "文档记载，没有 Kotlin 编译器时 Python 测试显式报告 skipped，不将其视为行为验证通过",
-  "ref": "docs/android-root-shell.md:110"
+  "ref": "docs/android-root-shell.md:132"
  },
  {
   "fact": "文档记载，Magisk / KernelSU / APatch 真机验证仍需进行，JVM 测试不能替代设备级兼容性验证",
-  "ref": "docs/android-root-shell.md:123"
+  "ref": "docs/android-root-shell.md:134"
  },
  {
   "fact": "文档记载，iOS 性能采样对象是 iPhone 18 Pro Max / iOS 27 模拟器，进程 PID 31239，沿用 lib/main.dart 与 deepseek-flash 配置",

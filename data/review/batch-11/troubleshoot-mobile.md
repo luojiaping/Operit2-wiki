@@ -20,16 +20,16 @@ date: 2026-11-11
 - `AndroidPrivilegeAuthorization` — 显式用户同意加当前 UID 验证，不把持久化 `true` 当作永久授权。`docs/android-root-shell.md:12`
 - `RootAuto` — Android 授权检查和截图默认使用的自动模式，遵循同一套设置。`docs/android-root-shell.md:15`
 - `hostOnboardingRequestPermission` — 对 `android.root` 新增两个可选字段的 MethodChannel。`docs/android-root-shell.md:26`
-- `execute_privileged_command` — Owner 特权命令入口，支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。`docs/android-root-shell.md:44`
-- `hosts/android/src/terminal.rs` — Super Admin 非 Linux/proot 终端的 Rust 路由点，按 Root → Shizuku → 普通 sh 选择身份。`docs/android-root-shell.md:53`
+- `execute_privileged_command` — Owner 特权命令入口，支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。`docs/android-root-shell.md:52`
+- `hosts/android/src/terminal.rs` — Super Admin 非 Linux/proot 终端的 Rust 路由点，按 Root → Shizuku → 普通 sh 选择身份。`docs/android-root-shell.md:61`
 - `notify_waiters` — iOS 工具链中出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 原生运行样本中的广播通知。`docs/performance-ios-2026-10-27.md:45`
 - `PipelineOwner.flushLayout` — 流式阶段 Dart 样本占比 28.40% 的布局入口。`docs/performance-ios-2026-10-27.md:75`
 - `ChatArea` — 流式高度变化、逐帧底部跟随的界面组件，`_beginBottomFollowCompletion → _tickBottomFollow → jumpTo` 路径允许回复完成后继续逐帧追赶底部。`docs/performance-ios-2026-10-27.md:97`
 - `installMarketArtifact` — 市场认证安装链路的入口，文件入口及字节入口均走该链路。`docs/testflight-feedback-investigation-2026-11-09.md:102`
 - `themePrivateFontMaxBytes` — 私有字体上限，256 MiB，同时用于本地导入和保存后重新加载。`docs/testflight-feedback-investigation-2026-11-09.md:84`
 - `RuntimeStorageRepository.writeBytesStream` — 至多 1 MiB 二进制块的分块写入入口。`docs/testflight-feedback-investigation-2026-11-09.md:85`
-- 主入口：Android 特权命令走 `execute_privileged_command`。`docs/android-root-shell.md:44`
-- 数据流向：Android 上用户命令 → 身份探测 → Root / Shizuku / 普通 sh 传输执行。`docs/android-root-shell.md:53`
+- 主入口：Android 特权命令走 `execute_privileged_command`。`docs/android-root-shell.md:52`
+- 数据流向：Android 上用户命令 → 身份探测 → Root / Shizuku / 普通 sh 传输执行。`docs/android-root-shell.md:61`
 - 数据流向：iOS 上工具调用 → `watch` 广播调度 → 界面布局排版渲染。`docs/performance-ios-2026-10-27.md:40`
 
 ## 核心机制
@@ -47,11 +47,11 @@ date: 2026-11-11
 - 文档记载，`MethodChannel` 的 `hostOnboardingRequestPermission` 对 `android.root` 新增两个可选字段。`docs/android-root-shell.md:26`
 - 文档记载，现有 Flutter 调用不传字段时沿用已保存设置，首次默认为自动模式。`docs/android-root-shell.md:27`
 - 文档记载，`rootExecutionMode` 取值 auto / libsu / exec，`suCommand` 接受自定义 su 命令。`docs/android-root-shell.md:33`
-- 文档记载，强制模式不会自动切换到另一种执行方式。`docs/android-root-shell.md:41`
-- 文档记载，默认 `su` 在 PATH 不可执行时还会尝试存在的常见 su 绝对路径。`docs/android-root-shell.md:42`
-- 文档记载，Owner `execute_privileged_command` 支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。`docs/android-root-shell.md:44`
-- 文档记载，显式的 `root_libsu` 和 `root_exec` 保持指定传输，不会自动切换。`docs/android-root-shell.md:45`
-- 文档记载，`RootAuto` 单条命令的传输探测与实际执行共用调用者传入的超时预算。`docs/android-root-shell.md:49`
+- 文档记载，强制模式不会自动切换到另一种执行方式。`docs/android-root-shell.md:49`
+- 文档记载，默认 `su` 在 PATH 不可执行时还会尝试存在的常见 su 绝对路径。`docs/android-root-shell.md:50`
+- 文档记载，Owner `execute_privileged_command` 支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。`docs/android-root-shell.md:52`
+- 文档记载，显式的 `root_libsu` 和 `root_exec` 保持指定传输，不会自动切换。`docs/android-root-shell.md:53`
+- 文档记载，`RootAuto` 单条命令的传输探测与实际执行共用调用者传入的超时预算。`docs/android-root-shell.md:57`
 
 ### Android root shell：风险与防护
 
@@ -61,21 +61,21 @@ date: 2026-11-11
 - 文档记载，授权成功或拒绝不会永久缓存，撤销权限后下次状态查询重新验证，拒绝后能重试。`docs/android-root-shell.md:20`
 - 文档记载，直接 exec 的用户命令在同一 su 进程内再次检查 UID，不允许降级成普通用户执行。`docs/android-root-shell.md:21`
 - 文档记载，用户命令启动后不会换传输重试，避免有副作用的命令执行两次。`docs/android-root-shell.md:22`
-- 文档记载，自定义 su 按参数列表解析，支持带空格的路径、引号、转义，不会作为 shell 表达式执行。`docs/android-root-shell.md:39`
-- 文档记载，修改模式或命令会清除旧的用户同意标志，必须通过本次授权探测确认新配置。`docs/android-root-shell.md:40`
-- 文档记载，授权请求总预算为 30 秒，已同意后的状态复查总预算为 10 秒，并放到后台线程。`docs/android-root-shell.md:48`
-- 文档记载，终端创建不会主动发起新的授权申请，身份在会话创建时确定，后续命令不重新路由。`docs/android-root-shell.md:73`
-- 文档记载，Flutter 模式选择/自定义命令的设置界面尚未新增，原生配置入口已提供。`docs/android-root-shell.md:38`
+- 文档记载，自定义 su 按参数列表解析，支持带空格的路径、引号、转义，不会作为 shell 表达式执行。`docs/android-root-shell.md:44`
+- 文档记载，修改模式或命令会清除旧的用户同意标志，必须通过本次授权探测确认新配置。`docs/android-root-shell.md:48`
+- 文档记载，授权请求总预算为 30 秒，已同意后的状态复查总预算为 10 秒，并放到后台线程。`docs/android-root-shell.md:56`
+- 文档记载，终端创建不会主动发起新的授权申请，身份在会话创建时确定，后续命令不重新路由。`docs/android-root-shell.md:81`
+- 文档记载，首次引导或「设置 → 工具 → 系统授权 → Root」点击「打开设置」，会显示 Android Host Material 3 配置窗口，界面只编辑 su 可执行文件路径，默认为 `su`。`docs/android-root-shell.md:38`
 
 ### Android 系统终端：三身份路由
 
-- 文档记载，Super Admin 的非 Linux/proot 终端走 `hosts/android/src/terminal.rs`，在创建系统 shell 会话时由 Rust 按 Root → Shizuku → 普通 sh 选择身份。`docs/android-root-shell.md:53`
-- 文档记载，Root 身份在已有用户同意后重新用 `id -u` 验证直接 su argv，再通过该 argv 启动持久 PTY。`docs/android-root-shell.md:57`
-- 文档记载，Shizuku 身份在 Root 当前不可用且已有 Shizuku 授权时绑定专用 UserService。`docs/android-root-shell.md:60`
-- 文档记载，普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`。`docs/android-root-shell.md:71`
-- 文档记载，Shizuku 的默认工作目录从应用私有目录调整为 `/sdcard`，不携带应用私有动态库路径。`docs/android-root-shell.md:76`
-- 文档记载，没有 Kotlin 编译器时 Python 测试显式报告 skipped，不将其视为行为验证通过。`docs/android-root-shell.md:110`
-- 文档记载，Magisk / KernelSU / APatch 真机验证仍需进行，JVM 测试不能替代设备级兼容性验证。`docs/android-root-shell.md:123`
+- 文档记载，Super Admin 的非 Linux/proot 终端走 `hosts/android/src/terminal.rs`，在创建系统 shell 会话时由 Rust 按 Root → Shizuku → 普通 sh 选择身份。`docs/android-root-shell.md:61`
+- 文档记载，Root 身份在已有用户同意后重新用 `id -u` 验证直接 su argv，再通过该 argv 启动持久 PTY。`docs/android-root-shell.md:65`
+- 文档记载，Shizuku 身份在 Root 当前不可用且已有 Shizuku 授权时，通过 `IShizukuService.newProcess` 直接启动终端进程。`docs/android-root-shell.md:68`
+- 文档记载，普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`。`docs/android-root-shell.md:79`
+- 文档记载，Shizuku 的默认工作目录从应用私有目录调整为 `/sdcard`，不携带应用私有动态库路径。`docs/android-root-shell.md:84`
+- 文档记载，没有 Kotlin 编译器时 Python 测试显式报告 skipped，不将其视为行为验证通过。`docs/android-root-shell.md:132`
+- 文档记载，Magisk / KernelSU / APatch 真机验证仍需进行，JVM 测试不能替代设备级兼容性验证。`docs/android-root-shell.md:134`
 
 ### iOS 性能定位：采样方法与实测数
 
@@ -142,7 +142,7 @@ date: 2026-11-11
 
 ### 移动端 Host 能力与桌面端的区别
 
-- 文档记载，Android 的 Super Admin 系统终端由 Rust 按 Root → Shizuku → 普通 sh 选择身份。`docs/android-root-shell.md:53`
+- 文档记载，Android 的 Super Admin 系统终端由 Rust 按 Root → Shizuku → 普通 sh 选择身份。`docs/android-root-shell.md:61`
 - 文档记载，iOS 的 WebAssembly 走 V8 DrumBrake，保留关闭 JIT 编译器、指针压缩、sandbox 和 cppgc cage，显式检查每次内存访问边界。`docs/testflight-feedback-investigation-2026-11-09.md:95`
 - 文档记载，电量信息注入在 iOS/macOS 有真实电量来源，Linux/Windows/Web 未知值统一为 unavailable，电量能力按平台区分。`docs/testflight-feedback-investigation-2026-11-09.md:78`
 - 文档记载，分块传输避开的是桌面本地传输的 64 MiB 单帧限制，该限制在文档中按桌面本地传输表述。`docs/testflight-feedback-investigation-2026-11-09.md:85`
@@ -158,8 +158,8 @@ date: 2026-11-11
 - `hostOnboardingRequestPermission` — 对 `android.root` 新增两个可选字段的 MethodChannel。`docs/android-root-shell.md:26`
 - `rootExecutionMode` — 取值 auto / libsu / exec 的 Root 执行模式字段。`docs/android-root-shell.md:33`
 - `suCommand` — 接受自定义 su 命令的字段。`docs/android-root-shell.md:33`
-- `execute_privileged_command` — Owner 特权命令入口，支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。`docs/android-root-shell.md:44`
-- `hosts/android/src/terminal.rs` — Super Admin 非 Linux/proot 终端的 Rust 路由点。`docs/android-root-shell.md:53`
+- `execute_privileged_command` — Owner 特权命令入口，支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。`docs/android-root-shell.md:52`
+- `hosts/android/src/terminal.rs` — Super Admin 非 Linux/proot 终端的 Rust 路由点。`docs/android-root-shell.md:61`
 - `id -u` — 实际授权的验证命令，退出码为 0 且输出恰好为 `0` 才算授权。`docs/android-root-shell.md:18`
 - `notify_waiters` — 工具链调度广播的通知点，出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 的原生运行样本中。`docs/performance-ios-2026-10-27.md:45`
 - `RuntimeTaskQueue::sendMany` — 工具调用链中向 `watch` 广播发送任务的环节。`docs/performance-ios-2026-10-27.md:40`
@@ -185,16 +185,16 @@ date: 2026-11-11
 3. `AndroidPrivilegeAuthorization` 要求显式用户同意加当前 UID 验证，未同意时状态查询不调用 `su`。`docs/android-root-shell.md:12`
 4. 实际授权验证用 `id -u`，退出码为 0 且输出恰好为 `0` 才算授权。`docs/android-root-shell.md:18`
 5. 自动选择优先复查最近成功的传输，首次探测遇到 KernelSU / APatch 的版本标识优先直接 exec，否则优先 libsu。`docs/android-root-shell.md:16`
-6. Owner 经 `execute_privileged_command` 以 `root` / `root_auto` / `root_libsu` / `root_exec` / `shizuku` 指定传输执行。`docs/android-root-shell.md:44`
+6. Owner 经 `execute_privileged_command` 以 `root` / `root_auto` / `root_libsu` / `root_exec` / `shizuku` 指定传输执行。`docs/android-root-shell.md:52`
 7. 用户命令启动后不会换传输重试，避免有副作用的命令执行两次。`docs/android-root-shell.md:22`
 
 ### Android 系统终端：身份选择
 
-1. Super Admin 的非 Linux/proot 终端走 `hosts/android/src/terminal.rs`，创建系统 shell 会话时由 Rust 选择身份。`docs/android-root-shell.md:53`
-2. 已有用户同意时重新用 `id -u` 验证直接 su argv，再通过该 argv 启动持久 PTY，走 Root 身份。`docs/android-root-shell.md:57`
-3. Root 当前不可用且已有 Shizuku 授权时绑定专用 UserService，走 Shizuku 身份。`docs/android-root-shell.md:60`
-4. 两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`，走普通 sh 身份。`docs/android-root-shell.md:71`
-5. 身份在会话创建时确定，后续命令不重新路由，授权变化后需新建会话。`docs/android-root-shell.md:73`
+1. Super Admin 的非 Linux/proot 终端走 `hosts/android/src/terminal.rs`，创建系统 shell 会话时由 Rust 选择身份。`docs/android-root-shell.md:61`
+2. 已有用户同意时重新用 `id -u` 验证直接 su argv，再通过该 argv 启动持久 PTY，走 Root 身份。`docs/android-root-shell.md:65`
+3. Root 当前不可用且已有 Shizuku 授权时通过 `IShizukuService.newProcess` 直接启动终端进程，走 Shizuku 身份。`docs/android-root-shell.md:68`
+4. 两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`，走普通 sh 身份。`docs/android-root-shell.md:79`
+5. 身份在会话创建时确定，后续命令不重新路由，授权变化后需新建会话。`docs/android-root-shell.md:81`
 
 ### iOS 工具调用：调度广播链
 

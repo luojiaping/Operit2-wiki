@@ -9,7 +9,7 @@
   },
   {
     "fact": "插件拥有领域模型、校验、完整记录写入、暂存标签、序列化与互换、命令、公开 API 与编辑请求。",
-    "ref": "plugins/packages/buildin/character_cards/README.md:243"
+    "ref": "plugins/packages/buildin/character_cards/README.md:250"
   },
   {
     "fact": "聊天选择串只有三种形态：`card`、`group`、`model` 加冒号加标识，由 `parseChatSelection` 用正则解析。",
@@ -177,7 +177,7 @@
   },
   {
     "fact": "Core 删会话后经该 API 释放插件绑定，历史快照仍保留，Core 不直接调绑定业务 API。",
-    "ref": "plugins/packages/buildin/character_cards/README.md:205"
+    "ref": "plugins/packages/buildin/character_cards/README.md:212"
   },
   {
     "fact": "`chatsForMemoryOwner` 反查属于某记忆 owner 的全部绑定聊天。",
@@ -265,11 +265,11 @@
   },
   {
     "fact": "群组执行把身份约束与有序成员名加进各参与者的提示词，同一档案冻结进消息快照。",
-    "ref": "plugins/packages/buildin/character_cards/README.md:197"
+    "ref": "plugins/packages/buildin/character_cards/README.md:204"
   },
   {
     "fact": "单卡执行只用卡片自己的 authored 提示词。",
-    "ref": "plugins/packages/buildin/character_cards/README.md:200"
+    "ref": "plugins/packages/buildin/character_cards/README.md:207"
   },
   {
     "fact": "卡片有一个可空的 `themeConfigId` 字段。",
@@ -309,19 +309,19 @@
   },
   {
     "fact": "主题选择器经 `Tools.Theme.listConfigs()` 读真实命名配置。",
-    "ref": "plugins/packages/buildin/character_cards/README.md:131"
+    "ref": "plugins/packages/buildin/character_cards/README.md:138"
   },
   {
     "fact": "选中只暂存编辑器的 `themeConfigId`，保存后才持久化，激活时经 `Tools.Theme.applyConfig(id)` 应用 exact 配置。",
-    "ref": "plugins/packages/buildin/character_cards/README.md:135"
+    "ref": "plugins/packages/buildin/character_cards/README.md:142"
   },
   {
     "fact": "主题引用为 null 表示保持当前主题，群组不借用成员的主题。",
-    "ref": "plugins/packages/buildin/character_cards/README.md:137"
+    "ref": "plugins/packages/buildin/character_cards/README.md:144"
   },
   {
     "fact": "主题引用可编辑，由持久化与互换保留。",
-    "ref": "plugins/packages/buildin/character_cards/README.md:130"
+    "ref": "plugins/packages/buildin/character_cards/README.md:137"
   },
   {
     "fact": "打开会话时，`onChatViewTheme` 在 `view_opened` 事件里调 `activateChatSelection`。",

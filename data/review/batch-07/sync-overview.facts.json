@@ -229,15 +229,15 @@
   },
   {
     "fact": "`importLegacyJournal` 是已退休文件账本的唯一读取者，只在首次打开 SQL 事务账本时导入一次。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1807"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1787"
   },
   {
     "fact": "生产接收由 `receiveOperations` 经 `storeOriginals` 保存操作。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1953"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1935"
   },
   {
     "fact": "`storeOriginals` 在 SQL 事务内调 `Journal::put` 写原始操作。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1870"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1850"
   },
   {
     "fact": "SQL 完整快照仍携带所有表列和原始覆盖凭据，用于条件导出、修复与提交校验。",
