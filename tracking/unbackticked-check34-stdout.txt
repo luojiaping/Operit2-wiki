@@ -1,0 +1,173 @@
+checked: 478, suspects (no key term within ±3 of ref in NEW tree): 86
+core-foundation#136 core/crates/foundation/host-contract/src/lib.rs:3348 :: TtsPlaybackHost 声明 supportsSystemSpeech 判断宿主能否用平台系统语音朗读。
+   terms: ['TtsPlaybackHost', 'supportsSystemSpeech']
+core-provider-services#86 core/crates/provider/services/src/chat/EnhancedAIService.rs:301 :: ChatGuidanceInbox 的 enqueue 拒绝空消息与已关闭的回合。
+   terms: ['ChatGuidanceInbox', 'enqueue']
+core-provider-services#87 core/crates/provider/services/src/chat/EnhancedAIService.rs:330 :: drainOrClose 在无待处理指导时关闭收件箱，之后 enqueue 全部拒绝；有待处理指导时返回全部条目且保持开放。
+   terms: ['drainOrClose', 'enqueue']
+core-provider-services#108 core/crates/provider/services/src/chat/EnhancedAIService.rs:1152 :: prepareConversationHistory 完成后把附件路径改写为相对路径。
+   terms: ['prepareConversationHistory']
+core-provider-services#111 core/crates/provider/services/src/chat/EnhancedAIService.rs:1230 :: generateSummaryForConfiguration 在已选定的原生参与者下运行摘要，并走工具运行时上下文。
+   terms: ['generateSummaryForConfiguration']
+core-provider-services#114 core/crates/provider/services/src/chat/EnhancedAIService.rs:1399 :: Full 暴露模式下工具列表取系统工具分类中已在 tool_handler 注册的工具，再追加 package_proxy 代理工具。
+   terms: ['Full', 'package_proxy', 'tool_handler']
+core-provider-services#115 core/crates/provider/services/src/chat/EnhancedAIService.rs:1488 :: estimateRequestWindowFromMemory 先用 prepareConversationHistory 准备历史，再用 getAvailableToolsFor
+   terms: ['estimateRequestWindowFromMemory', 'getAvailableToolsForFunction', 'prepareConversationHistory']
+core-provider-services#148 core/crates/provider/services/src/chat/EnhancedAIService.rs:3050 :: completeResponseRound 在内容为空且 disableWarning 为真时直接定稿助手回复并结束；disableWarning 为假时发出空回复警告并继续一轮。
+   terms: ['completeResponseRound', 'disableWarning']
+core-provider-services#149 core/crates/provider/services/src/chat/EnhancedAIService.rs:3095 :: 纯思考回复且 disableWarning 为真时，completeResponseRound 直接定稿。
+   terms: ['completeResponseRound', 'disableWarning']
+core-provider-services#150 core/crates/provider/services/src/chat/EnhancedAIService.rs:3099 :: 纯思考回复且 disableWarning 为假时，completeResponseRound 发出纯思考警告并继续一轮。
+   terms: ['completeResponseRound', 'disableWarning']
+core-provider-services#151 core/crates/provider/services/src/chat/EnhancedAIService.rs:3101 :: completeResponseRound 先用 enhanceToolDetection 规范化工具调用 XML。
+   terms: ['completeResponseRound', 'enhanceToolDetection']
+core-provider-services#152 core/crates/provider/services/src/chat/EnhancedAIService.rs:3178 :: 无工具调用时，completeResponseRound 定稿助手回复并结束。
+   terms: ['completeResponseRound']
+core-provider-services#153 core/crates/provider/services/src/chat/EnhancedAIService.rs:3203 :: handleToolInvocation 要求至少一次调用，空列表返回 RequestFailed。
+   terms: ['RequestFailed', 'handleToolInvocation']
+core-provider-services#154 core/crates/provider/services/src/chat/EnhancedAIService.rs:3247 :: handleToolInvocation 对每次调用触发 onToolInvocation 回调，显示名经 resolveToolDisplayName 解析。
+   terms: ['handleToolInvocation', 'onToolInvocation', 'resolveToolDisplayName']
+core-provider-services#156 core/crates/provider/services/src/chat/EnhancedAIService.rs:3287 :: 工具批产生 routeChangeIntent 时，handleToolInvocation 把意图存入 pendingRouteChange 并暂停本轮。
+   terms: ['handleToolInvocation', 'pendingRouteChange', 'routeChangeIntent']
+core-provider-services#157 core/crates/provider/services/src/chat/EnhancedAIService.rs:3381 :: finalizeAssistantResponse 只保存最后回复内容。
+   terms: ['finalizeAssistantResponse']
+core-provider-services#158 core/crates/provider/services/src/chat/EnhancedAIService.rs:3386 :: cancelConversation 使全部执行上下文失效、取消全部流式发送、结束当前 token 请求，并把输入处理状态置回 Idle。
+   terms: ['Idle', 'cancelConversation', 'token']
+core-provider-services#159 core/crates/provider/services/src/chat/EnhancedAIService.rs:3464 :: beginRequestTokenUsage 在上下文不活跃或已取消时返回 RequestCancelled。
+   terms: ['RequestCancelled', 'beginRequestTokenUsage']
+core-provider-services#165 core/crates/provider/services/src/chat/EnhancedAIService.rs:3595 :: package_proxy 有 params 参数，类型 object，必填。
+   terms: ['object', 'package_proxy', 'params']
+core-provider-services#166 core/crates/provider/services/src/chat/EnhancedAIService.rs:4031 :: toolRuntimeContextForConfiguration 先校验 ChatConfigurationResult，再构建 ToolRuntimeContext。
+   terms: ['ChatConfigurationResult', 'ToolRuntimeContext', 'toolRuntimeContextForConfiguration']
+core-provider-services#167 core/crates/provider/services/src/chat/EnhancedAIService.rs:4034 :: 工具运行时上下文含 callerParticipantId（取配置 profile.id）、extensionOwner 与 executionData。
+   terms: ['callerParticipantId', 'executionData', 'extensionOwner', 'profile.id']
+core-provider-services#169 core/crates/provider/services/src/chat/EnhancedAIService.rs:4061 :: prompt_function_type_name 只有 CHAT 与 VOICE 两种。
+   terms: ['CHAT', 'VOICE', 'prompt_function_type_name']
+core-provider-services#170 core/crates/provider/services/src/chat/EnhancedAIService.rs:4165 :: resolve_workspace_path_mappings 先按目录等价去重，再经 VisualFileSystem 校验并规范化路径，返回 WorkspacePathMapp
+   terms: ['VisualFileSystem', 'WorkspacePathMapping', 'resolve_workspace_path_mappings']
+tools-overview#43 tools/build_scripts/README.md:111 :: verify_cli_plugin_assets() 拒绝打包后二进制缺失任一已生成资产名的 CLI。
+   terms: ['verify_cli_plugin_assets']
+tools-overview#45 tools/build_scripts/README.md:143 :: HAP 构建使用 OHOS 工程 local.properties 里配置的 API 18 原生 SDK 与 PATH 上的当前 ld.lld。
+   terms: ['OHOS', 'PATH', 'ld.lld', 'local.properties']
+tools-overview#46 tools/build_scripts/README.md:145 :: V8 的 Chromium 编译器产生 ELF CREL 重定位，SDK 自带的 LLD 15 无法读取。
+   terms: ['CREL', 'Chromium']
+tools-overview#47 tools/build_scripts/README.md:146 :: 最终 Rust 链接使用选定的 LLD 与 SDK sysroot 及编译器内置库，并拒绝未定义符号。
+   terms: ['Rust', 'sysroot']
+tools-overview#49 tools/build_scripts/README.md:152 :: RUSTY_V8_ARCHIVE_SHA256 设为该归档的 SHA-256。
+   terms: ['RUSTY_V8_ARCHIVE_SHA256']
+tools-overview#51 tools/build_scripts/README.md:156 :: 本地原生源码缓存可通过 OPERIT_LLAMA_SOURCE、OPERIT_MNN_SOURCE 与 OPERIT_KLEIDIAI_SOURCE 提供（KleidiAI 1.1
+   terms: ['1.16.0', '3.6.1', 'KleidiAI', 'OPERIT_KLEIDIAI_SOURCE', 'OPERIT_LLAMA_SOURCE', 'OPERIT_MNN_SOURCE']
+tools-overview#52 tools/build_scripts/README.md:158 :: 这些路径使用 CMake 风格的正斜杠。
+   terms: ['CMake']
+tools-overview#55 tools/build_scripts/README.md:161 :: 打包同时包含 liboperit_flutter_bridge.so 与 liboperit_local_llm.so。
+   terms: ['liboperit_flutter_bridge.so', 'liboperit_local_llm.so']
+tools-overview#56 tools/build_scripts/README.md:164 :: 入口模块启用 compressNativeLibs，使 HAP 以压缩方式存放共享库。
+   terms: ['compressNativeLibs']
+tools-overview#57 tools/build_scripts/README.md:165 :: 签名前终端打包在两个已声明包里保留 qemu-harmonix-aarch64、其传递 DT_NEEDED 库与 HNP 元数据。
+   terms: ['DT_NEEDED', 'aarch64', 'harmonix', 'qemu']
+tools-overview#58 tools/build_scripts/README.md:167 :: 依赖检查排除操作系统提供的 libc.so，并拒绝缺失或 ELF 架构与选定目标不符的打包库。
+   terms: ['libc.so']
+tools-overview#59 tools/build_scripts/README.md:171 :: 全系统模拟器、x86 客户程序与 QEMU-vroot 未引用的库不进入 HAP；离线 Alpine 工具仓库仍为终端、OCR 与 PDF 能力打包。
+   terms: ['Alpine', 'QEMU', 'vroot']
+tools-overview#63 tools/build_scripts/README.md:184 :: Hvigor 插件读取 Flutter 的 TARGET_PLATFORM 参数并在内存中设置原生 ABI 过滤器。
+   terms: ['Flutter', 'Hvigor', 'TARGET_PLATFORM']
+tools-overview#68 tools/build_scripts/README.md:194 :: 模拟器构建需在 apps/flutter/app/ohos/entry/hnp/x86_64/ 下提供两个 HNP 文件。
+   terms: ['apps', 'entry', 'flutter', 'ohos', 'x86_64']
+tools-overview#73 tools/build_scripts/README.md:227 :: 沙箱签名使用 App Store 配置文件与分发/安装器证书；非沙箱签名使用 Developer ID Application、Hardened Runtime 且不用 App S
+   terms: ['Application', 'Developer', 'Hardened', 'Runtime', 'Store']
+tools-overview#74 tools/build_scripts/README.md:229 :: 未传 --notary-profile 时，已签名的非沙箱归档尚未公证。
+   terms: ['notary', 'profile']
+tools-overview#76 tools/build_scripts/README.md:256 :: 发布脚本通过临时的 XCODE_XCCONFIG_FILE 覆盖自定义 Runner 设置，不编辑工程，也不给 CocoaPods 框架强加应用权限。
+   terms: ['CocoaPods', 'Runner', 'XCODE_XCCONFIG_FILE']
+tools-overview#77 tools/build_scripts/README.md:258 :: 已有的 xcconfig 覆盖在选定类型之前被包含。
+   terms: ['xcconfig']
+tools-overview#84 tools/build_scripts/README.md:274 :: AI 权限模式与审批同时适用于两者；非沙箱仍受当前账号与 macOS 隐私权限约束。
+   terms: ['macOS']
+tools-overview#85 tools/build_scripts/README.md:275 :: App Store Connect 脚本读取被忽略的文件 tools/release/secrets/appstoreconnect/appstoreconnect.env。
+   terms: ['Connect', 'Store', 'appstoreconnect', 'appstoreconnect.env', 'release', 'secrets', 'tools']
+tools-overview#87 tools/build_scripts/README.md:280 :: iOS Rust 桥在编译 Rust 之前运行 prepare_ios_v8.py，从源码构建桥的 Cargo.lock 里锁定的 V8 版本。
+   terms: ['Cargo.lock', 'Rust', 'prepare_ios_v8.py']
+tools-overview#89 tools/build_scripts/README.md:286 :: iOS 构建使用编译期 jitless 模式，禁用 Sparkplug、Maglev 与 TurboFan；WebAssembly 通过 V8 的 DrumBrake 解释器运行。
+   terms: ['DrumBrake', 'Maglev', 'Sparkplug', 'TurboFan', 'WebAssembly', 'jitless']
+tools-overview#90 tools/build_scripts/README.md:288 :: patches/v8-152.2.0-ios-wasm-interpreter.patch 在无指针压缩下支持全宽引用。
+   terms: ['152.2.0', 'interpreter.patch', 'patches', 'wasm']
+tools-overview#93 tools/build_scripts/README.md:297 :: iOS 上指针压缩、沙箱与 cppgc caged heap 保持禁用。
+   terms: ['caged', 'cppgc', 'heap']
+tools-overview#94 tools/build_scripts/README.md:299 :: Intl 保持启用；Temporal 被禁用，因已发布的源码 crate 省略了它的 Rust vendor 依赖。
+   terms: ['Intl', 'Rust', 'Temporal', 'crate', 'vendor']
+tools-overview#95 tools/build_scripts/README.md:301 :: 当前运行时插件不使用 Temporal；这些设置属于 iOS 构建层，公共 JavaScript 调度器没有 Apple 专用的运行时分支。
+   terms: ['Apple', 'JavaScript', 'Temporal']
+tools-overview#96 tools/build_scripts/README.md:304 :: macOS 上用 brew install llvm@23 lld@23 安装源码构建前置条件；辅助脚本把 Homebrew 的 LLVM/libclang 与 Xcode 的 i
+   terms: ['Homebrew', 'LLVM', 'Xcode', 'brew', 'install', 'libclang', 'llvm', 'macOS']
+tools-overview#97 tools/build_scripts/README.md:307 :: 辅助脚本从 V8 的 DEPS 里的确切修订版下载缺失的 ICU 数据。
+   terms: ['DEPS']
+tools-overview#98 tools/build_scripts/README.md:311 :: 每个 iOS 架构的首次构建耗时明显更长；后续构建复用 tools/release/work/ios-v8/<v8-version>/<rust-target>/ 下的缓存。
+   terms: ['release', 'rust', 'target', 'tools', 'version', 'work']
+tools-overview#105 tools/build_scripts/README.md:334 :: 引擎冒烟检查使用生产宿主 JavaScript 运行时、ToolPkg WASM API、真实 USearch 模块与角色记忆适配器。
+   terms: ['JavaScript', 'ToolPkg', 'USearch', 'WASM']
+tools-overview#106 tools/build_scripts/README.md:338 :: 引擎冒烟检查覆盖标量与 i64 调用、JS 回调、SIMD、内存增长、边界陷阱、GC 引用、包导出权限与重复 realm/进程创建。
+   terms: ['SIMD', 'realm']
+tools-overview#109 tools/build_scripts/README.md:330 :: 运行 run_ios_wasm_engine_smoke.py --baseline-node 与不带该标志的版本各做一次检查。
+   terms: ['baseline', 'node', 'run_ios_wasm_engine_smoke.py']
+tools-overview#110 tools/build_scripts/README.md:344 :: Android Cargo 任务使用 Android SDK 的 cmake;3.22.1 包提供 CMake 与 Ninja。
+   terms: ['3.22.1', 'Android', 'CMake', 'Cargo', 'Ninja', 'cmake']
+tools-overview#111 tools/build_scripts/README.md:346 :: Gradle 设置 CMAKE 并把该包的 bin 目录加入 Cargo 任务的 PATH；嵌入式本地推理引擎不需要全局 PATH 改动。
+   terms: ['CMAKE', 'Cargo', 'Gradle', 'PATH']
+tools-overview#114 tools/build_scripts/README.md:359 :: rusty_v8 不为 Android 目标发布预编译静态库，crate 的默认 GitHub 下载会 404 失败。
+   terms: ['Android', 'GitHub', 'crate', 'rusty_v8']
+tools-overview#118 tools/build_scripts/README.md:379 :: NDK API 级别默认为 24（与应用的 minSdkVersion 一致），可用 OPERIT_ANDROID_V8_API_LEVEL 提高；该值是缓存标识的一部分。
+   terms: ['OPERIT_ANDROID_V8_API_LEVEL', 'minSdkVersion']
+tools-overview#119 tools/build_scripts/README.md:382 :: Gradle 任务把选定的 android.ndkDirectory 作为 OPERIT_ANDROID_V8_NDK 传给辅助脚本。
+   terms: ['Gradle', 'OPERIT_ANDROID_V8_NDK', 'android.ndkDirectory']
+tools-overview#120 tools/build_scripts/README.md:385 :: 独立调用要求 NDK r23+，从 OPERIT_ANDROID_V8_NDK、ANDROID_NDK_HOME、$ANDROID_HOME/ndk 或 ~/Android/ndk
+   terms: ['ANDROID_HOME', 'ANDROID_NDK_HOME', 'Android', 'OPERIT_ANDROID_V8_NDK']
+tools-overview#121 tools/build_scripts/README.md:387 :: Linux 上辅助脚本回退为下载 rusty_v8 构建脚本锁定的 NDK。
+   terms: ['Linux', 'rusty_v8']
+tools-overview#122 tools/build_scripts/README.md:389 :: 检测到的 NDK 在 crate 源码内暴露在构建脚本守卫与 GN android_ndk_root 默认值期望的位置，因此即使 crate 会取 Linux 专用归档也不再额外下
+   terms: ['Linux', 'android_ndk_root', 'crate']
+tools-overview#124 tools/build_scripts/README.md:394 :: Windows 上把 OPERIT_LIBCLANG_DIR 设为包含 libclang.dll 的目录（Gradle 构建已代劳）。
+   terms: ['Gradle', 'OPERIT_LIBCLANG_DIR', 'Windows', 'libclang.dll']
+tools-overview#126 tools/build_scripts/README.md:398 :: armv7-linux-androideabi 不受支持：rusty_v8 的构建脚本只映射 x86_64 与 aarch64 两个 Android 目标。
+   terms: ['Android', 'aarch64', 'androideabi', 'armv7', 'linux', 'rusty_v8', 'x86_64']
+tools-overview#129 tools/build_scripts/README.md:434 :: 本地运行器 run_cli.py 在运行 CLI 前构建并恢复 CLI 已配置的签名身份。
+   terms: ['run_cli.py']
+tools-overview#130 tools/build_scripts/README.md:439 :: run_cli.py --release -- cli chat list --json 以发布模式运行 CLI。
+   terms: ['chat', 'json', 'list', 'release', 'run_cli.py']
+tools-overview#136 tools/build_scripts/README.md:456 :: 新签名 CLI 的 Keychain 访问须在核对请求程序后才点 Always Allow 批准。
+   terms: ['Allow', 'Always', 'Keychain']
+tools-overview#141 tools/build_scripts/README.md:469 :: 该测试用 python3 tools/tests/character_cards_cli_smoke.py --mock-ai 运行。
+   terms: ['character_cards_cli_smoke.py', 'mock', 'python3', 'tests', 'tools']
+tools-overview#142 tools/build_scripts/README.md:474 :: Flutter 直接 build macos 与 run -d macos 可通过可选的 Git 忽略文件 apps/flutter/app/macos/Runner/Config
+   terms: ['Configs', 'Flutter', 'Runner', 'Signing.local', 'apps', 'build', 'flutter', 'macos', 'xcconfig']
+tools-overview#144 tools/build_scripts/README.md:484 :: 该配置保留应用自身的 bundle 标识符与选定的分发权限。
+   terms: ['bundle']
+tools-overview#145 tools/build_scripts/README.md:485 :: 直接运行选择 unsandbox；打包脚本选择各自显式的类型。
+   terms: ['unsandbox']
+tools-overview#147 tools/build_scripts/README.md:488 :: 此前未授权的证书首次 Keychain 访问仍须用户批准，该配置无法绕过这一权限。
+   terms: ['Keychain']
+tools-overview#148 tools/build_scripts/README.md:205 :: sign_macos.py --type sandbox 为 App Store Connect 签名沙箱应用（.pkg）。
+   terms: ['Connect', 'Store', 'sandbox', 'sign_macos.py', 'type']
+tools-overview#152 tools/build_scripts/README.md:215 :: build_apple_release.py 默认构建两种 macOS 类型。
+   terms: ['build_apple_release.py', 'macOS']
+tools-overview#153 tools/build_scripts/README.md:218 :: validate_appstore.py 校验 .ipa/.pkg。
+   terms: ['validate_appstore.py']
+tools-overview#154 tools/build_scripts/README.md:219 :: upload_appstore.py 上传 .ipa/.pkg。
+   terms: ['upload_appstore.py']
+tools-windows-installer#38 tools/windows-installer/Package.wxs:34 :: OperitPrepareRemoval 自定义操作引用 OperitCleanupActions 二进制，入口为 PrepareRemoval，Return 为 check。
+   terms: ['OperitCleanupActions', 'OperitPrepareRemoval', 'PrepareRemoval', 'Return', 'check']
+tools-windows-installer#39 tools/windows-installer/Package.wxs:35 :: OperitFinishRemoval 自定义操作引用 OperitCleanupActions 二进制，入口为 FinishRemoval，Return 为 check。
+   terms: ['FinishRemoval', 'OperitCleanupActions', 'OperitFinishRemoval', 'Return', 'check']
+tools-windows-installer#45 tools/windows-installer/Package.wxs:49 :: INSTALLFOLDER 位于 LocalAppDataFolder 下的 Programs\Operit2 目录。
+   terms: ['INSTALLFOLDER', 'LocalAppDataFolder', 'Operit2', 'Programs']
+tools-windows-installer#47 tools/windows-installer/Package.wxs:65 :: MSI 内嵌界面 EmbeddedUI 的源文件为 $(var.EmbeddedUI)。
+   terms: ['EmbeddedUI', 'var.EmbeddedUI']
+tools-windows-installer#49 tools/windows-installer/Package.wxs:33 :: Package.wxs 声明 OperitCloseApplications 自定义动作，在 InstallValidate 前执行，条件为 NOT UPGRADINGPRODUC
+   terms: ['InstallValidate', 'OperitCloseApplications', 'Package.wxs', 'UPGRADINGPRODUCTCODE']
+tools-windows-installer#135 tools/windows-installer/tests/MsiContractTests.cs:32 :: ReadAction 读取 OperitPrepareRemoval 的执行条件与序号。
+   terms: ['OperitPrepareRemoval', 'ReadAction']
+tools-windows-installer#137 tools/windows-installer/tests/MsiContractTests.cs:39 :: 契约要求 prepare.Sequence 小于 initialize.Sequence，finish.Sequence 大于 finalize.Sequence，complete
+   terms: ['complete.Sequence', 'finalize.Sequence', 'finish.Sequence', 'initialize.Sequence', 'prepare.Sequence']
+tools-windows-installer#149 tools/windows-installer/tests/MsiContractTests.cs:93 :: Evaluate 把 installed、remove、upgrading 依次设为 Installed、REMOVE、UPGRADINGPRODUCTCODE 会话属性，再用 M
+   terms: ['Evaluate', 'Installed', 'MsiEvaluateCondition', 'REMOVE', 'UPGRADINGPRODUCTCODE', 'installed', 'remove', 'upgrading']
+tools-windows-installer#163 tools/build_scripts/build_windows_msi.py:76 :: 载荷中出现符号链接时抛 RuntimeError。
+   terms: ['RuntimeError']

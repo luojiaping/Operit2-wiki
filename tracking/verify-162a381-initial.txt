@@ -1,0 +1,5 @@
+total facts checked: 13601, bad: 166, pages with bad: 4
+  batch-11/tools-overview: 121 bad / 154 facts
+  batch-02/core-provider-services: 39 bad / 203 facts
+  batch-11/troubleshoot-web: 4 bad / 78 facts
+  batch-11/tools-build-scripts: 2 bad / 121 facts

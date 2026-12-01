@@ -1,0 +1,27 @@
+checked: 478, suspects (no key term within ±3 of ref in NEW tree): 13
+core-foundation#136 core/crates/foundation/host-contract/src/lib.rs:3348 :: TtsPlaybackHost 声明 supportsSystemSpeech 判断宿主能否用平台系统语音朗读。
+   terms: ['TtsPlaybackHost', 'supportsSystemSpeech']
+core-provider-services#86 core/crates/provider/services/src/chat/EnhancedAIService.rs:301 :: ChatGuidanceInbox 的 enqueue 拒绝空消息与已关闭的回合。
+   terms: ['ChatGuidanceInbox', 'enqueue']
+core-provider-services#87 core/crates/provider/services/src/chat/EnhancedAIService.rs:330 :: drainOrClose 在无待处理指导时关闭收件箱，之后 enqueue 全部拒绝；有待处理指导时返回全部条目且保持开放。
+   terms: ['drainOrClose', 'enqueue']
+core-provider-services#108 core/crates/provider/services/src/chat/EnhancedAIService.rs:1152 :: prepareConversationHistory 完成后把附件路径改写为相对路径。
+   terms: ['prepareConversationHistory']
+core-provider-services#111 core/crates/provider/services/src/chat/EnhancedAIService.rs:1230 :: generateSummaryForConfiguration 在已选定的原生参与者下运行摘要，并走工具运行时上下文。
+   terms: ['generateSummaryForConfiguration']
+core-provider-services#114 core/crates/provider/services/src/chat/EnhancedAIService.rs:1399 :: Full 暴露模式下工具列表取系统工具分类中已在 tool_handler 注册的工具，再追加 package_proxy 代理工具。
+   terms: ['Full', 'package_proxy', 'tool_handler']
+core-provider-services#115 core/crates/provider/services/src/chat/EnhancedAIService.rs:1488 :: estimateRequestWindowFromMemory 先用 prepareConversationHistory 准备历史，再用 getAvailableToolsFor
+   terms: ['estimateRequestWindowFromMemory', 'getAvailableToolsForFunction', 'prepareConversationHistory']
+core-provider-services#149 core/crates/provider/services/src/chat/EnhancedAIService.rs:3095 :: 纯思考回复且 disableWarning 为真时，completeResponseRound 直接定稿。
+   terms: ['completeResponseRound', 'disableWarning']
+core-provider-services#150 core/crates/provider/services/src/chat/EnhancedAIService.rs:3099 :: 纯思考回复且 disableWarning 为假时，completeResponseRound 发出纯思考警告并继续一轮。
+   terms: ['completeResponseRound', 'disableWarning']
+core-provider-services#152 core/crates/provider/services/src/chat/EnhancedAIService.rs:3178 :: 无工具调用时，completeResponseRound 定稿助手回复并结束。
+   terms: ['completeResponseRound']
+tools-overview#129 tools/build_scripts/README.md:440 :: 本地运行器 run_cli.py 在运行 CLI 前构建并恢复 CLI 已配置的签名身份。
+   terms: ['run_cli.py']
+tools-windows-installer#148 tools/windows-installer/tests/MsiContractTests.cs:47 :: 契约测试校验 OperitCloseApplications 的顺序在 InstallValidate 之前，升级旧产品时其条件为假。
+   terms: ['InstallValidate', 'OperitCloseApplications']
+tools-windows-installer#163 tools/build_scripts/build_windows_msi.py:76 :: 载荷中出现符号链接时抛 RuntimeError。
+   terms: ['RuntimeError']

@@ -1,0 +1,142 @@
+[
+ {
+  "page": "core-foundation",
+  "idx": 136,
+  "ref": "core/crates/foundation/host-contract/src/lib.rs:3348",
+  "text": "TtsPlaybackHost 声明 supportsSystemSpeech 判断宿主能否用平台系统语音朗读。",
+  "terms": [
+   "TtsPlaybackHost",
+   "supportsSystemSpeech"
+  ],
+  "window": "    /// Plays a file capability and returns its portable identity to Core.\n    fn playFile(&self, file: &dyn FileSource) -> HostResult<TtsPlaybackStatus> {\n        let mut status = self.playAudio(&file.nativePath()?)?;\n        status.path = file.vfsPath().into();\n        Ok(status)\n    }\n    /// Ret"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 86,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:301",
+  "text": "ChatGuidanceInbox 的 enqueue 拒绝空消息与已关闭的回合。",
+  "terms": [
+   "ChatGuidanceInbox",
+   "enqueue"
+  ],
+  "window": "        let mut state = self.state.lock().expect(\"chat guidance inbox mutex poisoned\");\n        if !state.accepting {\n            return Err(\"The current chat turn is no longer accepting guidance\".to_string());\n        }\n        state.pending.push_back(message);\n        Ok(())\n    }"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 87,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:330",
+  "text": "drainOrClose 在无待处理指导时关闭收件箱，之后 enqueue 全部拒绝；有待处理指导时返回全部条目且保持开放。",
+  "terms": [
+   "drainOrClose",
+   "enqueue"
+  ],
+  "window": "        state.pending.drain(..).collect()\n    }\n\n    /// Drains entries that arrived while a guidance batch was being committed.\n    pub fn drainPending(&self) -> Vec<String> {\n        self.state\n            .lock()"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 108,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1152",
+  "text": "prepareConversationHistory 完成后把附件路径改写为相对路径。",
+  "terms": [
+   "prepareConversationHistory"
+  ],
+  "window": "        &mut self,\n        options: SendMessageOptions,\n        configuration: ChatConfigurationResult,\n    ) -> Result<operit_model::ChatMessage::ChatMessage, AiServiceError> {\n        let mut service = self.clone();\n        let (sender, receiver) = tokio::sync::oneshot::channel();\n        defaultH"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 111,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1230",
+  "text": "generateSummaryForConfiguration 在已选定的原生参与者下运行摘要，并走工具运行时上下文。",
+  "terms": [
+   "generateSummaryForConfiguration"
+  ],
+  "window": "            configuration, Some(chatId), options.workspacePath, options.workspaceFolders,\n        )?;\n        let mut manager = self.multi_service_manager.clone();\n        ToolExecutionManager::scopeToolRuntimeContext(context,\n            self.conversation_service.generateSummaryWithProgress(prepare"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 114,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1399",
+  "text": "Full 暴露模式下工具列表取系统工具分类中已在 tool_handler 注册的工具，再追加 package_proxy 代理工具。",
+  "terms": [
+   "Full",
+   "package_proxy",
+   "tool_handler"
+  ],
+  "window": "        promptFunctionType: PromptFunctionType,\n        workspacePath: Option<String>,\n        workspaceFolders: Vec<String>,\n        runtime: &SendMessageRuntime,\n    ) -> Result<Vec<ToolPrompt>, AiServiceError> {\n        if runtime.textOnly { return Ok(Vec::new()); }\n        let tools = self.getAv"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 115,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1488",
+  "text": "estimateRequestWindowFromMemory 先用 prepareConversationHistory 准备历史，再用 getAvailableToolsForFunction 取工具。",
+  "terms": [
+   "estimateRequestWindowFromMemory",
+   "getAvailableToolsForFunction",
+   "prepareConversationHistory"
+  ],
+  "window": "            workspacePath.clone(), workspaceFolders, &runtime,\n        ).await?;\n        let modelParameters = self.getModelParametersForFunction(\n            FunctionType::CHAT,\n            chatProviderIdOverride.clone(),\n            chatModelIdOverride.clone(),\n            &runtime,"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 149,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3095",
+  "text": "纯思考回复且 disableWarning 为真时，completeResponseRound 直接定稿。",
+  "terms": [
+   "completeResponseRound",
+   "disableWarning"
+  ],
+  "window": "                TAG,\n                &format!(\n                    \"chat.tool_call.normalized_xml executionId={} round={} beforeChars={} afterChars={}\",\n                    context.executionId,\n                    context.roundManager.roundIndex,\n                    content.len(),\n                  "
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 150,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3099",
+  "text": "纯思考回复且 disableWarning 为假时，completeResponseRound 发出纯思考警告并继续一轮。",
+  "terms": [
+   "completeResponseRound",
+   "disableWarning"
+  ],
+  "window": "                    context.roundManager.roundIndex,\n                    content.len(),\n                    finalContent.len()\n                ),\n                operit_util::AppLogger::VERBOSE_LEVEL_2,\n            );\n            context.streamBuffer.clear();"
+ },
+ {
+  "page": "core-provider-services",
+  "idx": 152,
+  "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3178",
+  "text": "无工具调用时，completeResponseRound 定稿助手回复并结束。",
+  "terms": [
+   "completeResponseRound"
+  ],
+  "window": "        collector: &SharedAiResponseStream,\n        mut toolInvocations: Vec<operit_tools::ToolExecutionManager::ToolInvocation>,\n        context: &mut MessageExecutionContext,\n        isSubTask: bool,\n        participantName: Option<String>,\n        participantId: Option<String>,\n        chatId: Op"
+ },
+ {
+  "page": "tools-overview",
+  "idx": 129,
+  "ref": "tools/build_scripts/README.md:440",
+  "text": "本地运行器 run_cli.py 在运行 CLI 前构建并恢复 CLI 已配置的签名身份。",
+  "terms": [
+   "run_cli.py"
+  ],
+  "window": "\n## Local CLI development and macOS Keychain authorization\n\nUse the local runner to build and restore the CLI's configured signing identity\nbefore running it:\n\n```bash"
+ },
+ {
+  "page": "tools-windows-installer",
+  "idx": 148,
+  "ref": "tools/windows-installer/tests/MsiContractTests.cs:47",
+  "text": "契约测试校验 OperitCloseApplications 的顺序在 InstallValidate 之前，升级旧产品时其条件为假。",
+  "terms": [
+   "InstallValidate",
+   "OperitCloseApplications"
+  ],
+  "window": "                var processComponents = ReadAction(database, \"ProcessComponents\");\n                Require(initialize.Sequence < removeExisting.Sequence && removeExisting.Sequence < processComponents.Sequence);\n                Require(prepare.Sequence < initialize.Sequence && finish.Sequence > final"
+ },
+ {
+  "page": "tools-windows-installer",
+  "idx": 163,
+  "ref": "tools/build_scripts/build_windows_msi.py:76",
+  "text": "载荷中出现符号链接时抛 RuntimeError。",
+  "terms": [
+   "RuntimeError"
+  ],
+  "window": "    directories = {Path(\".\"): directory_ref}\n    paths = sorted(release_dir.rglob(\"*\"), key=lambda item: item.as_posix().casefold())\n    seen = set()\n    for path in paths:\n        relative = path.relative_to(release_dir)\n        if relative.parts[0].casefold() == \"powershell\":\n            continue"
+ }
+]
