@@ -1,6 +1,6 @@
 {
   "issue": 114,
-  "source_commit": "09e8c8c",
+  "source_commit": "162a381",
   "source_repo": "operit2",
   "status": "approved",
   "summary": "排障·移动端（Android / iOS）：Android root shell 能力边界与风险、iOS 性能定位、TestFlight 反馈排查",

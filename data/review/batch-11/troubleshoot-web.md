@@ -148,7 +148,7 @@ date: 2026-11-11
 1. 部署访问：部署服务器或反向代理为每个应用资产发送三个跨域隔离头 → 浏览器打开 `https://web.operit.app/` → 启动时检查跨域隔离前提条件，取得运行时所有权后同步 Host 通道与插件工作线程使用 SharedArrayBuffer。`apps/flutter/app/web/README.md:8` `apps/flutter/app/web/README.md:58`
 2. 开发运行：从 `apps/flutter/app` 执行 `fvm flutter run -d edge`（或 `-d chrome`、`-d web-server`）→ `web_dev_config.yaml` 配置的内置服务器在 `http://127.0.0.1:4835` 发送三个跨域隔离头 → Flutter 调试连接与热重载使用该源。`apps/flutter/app/web/README.md:21` `apps/flutter/app/web/README.md:28`
 3. `browser_*` 工具 → `StandardBrowserAutomationTools` / `BrowserAutomationHost` → `FlutterHostAdapters` → `RuntimeHostInteractionService` → `RuntimeHostInteractionSubscriber` → `BrowserAutomationBridge` → `RuntimeBrowserOwnerHost` → `RuntimeBrowserSessionRegistry` → `RuntimeBrowserOwner` 持有的 `WebViewController`。`docs/browser-session-lifecycle.md:13`
-4. 其他宿主及 Android 独立模块发起的 `visit_web` → `FlutterHostAdapters` → `RuntimeHostInteractionService` → `RuntimeHostInteractionSubscriber` → `WebVisitBridge` → `RuntimeBrowserOwnerHost` → `RuntimeWebVisitRegistry` / `RuntimeWebVisitSession` → `BrowserSessions`（create / evaluate / events / close 协议）→ `RuntimeBrowserService` → 同一个 `RuntimeBrowserOwner`；Android 通用 `visit_web` 改走 `AndroidWebVisitHost` → `HostWebVisitManager` 原生执行，`PlatformWebVisitHost` 观察状态并借用同一个 WebView 给工作区。`docs/browser-session-lifecycle.md:22`
+4. 其他宿主及 Android 独立模块发起的 `visit_web` → `FlutterHostAdapters` → `RuntimeHostInteractionService` → `RuntimeHostInteractionSubscriber` → `WebVisitBridge` → `RuntimeBrowserOwnerHost` → `RuntimeWebVisitRegistry` / `RuntimeWebVisitSession` → `BrowserSessions`（create / evaluate / events / close 协议）→ `RuntimeBrowserService` → 同一个 `RuntimeBrowserOwner`；Android 通用 `visit_web` 改走 `AndroidWebVisitHost` → `HostWebVisitManager` 原生执行，`PlatformWebVisitHost` 观察状态并借用同一个 WebView 给工作区。`docs/browser-session-lifecycle.md:25`
 5. 展示链路：`RuntimeBrowserOwnerSurfaceHost` 为存活会话保留真实 WebView → `WorkspaceBrowserSurface` 经 `RuntimeBrowserSurfaceTarget` 锚点展示，原生展示用锚点，Web 展示用已有合成画面传输。`docs/browser-session-lifecycle.md:38`
 6. 缩放链路（原生覆盖后端）：视口周围抵消应用绘制缩放，按显示尺寸布局视口 → `NativeWebViewZoom` 把 `applicationZoom * pageZoom` 发给原生页面 API。`docs/webview-rendering.md:26`
 7. 超时链路：`visit_web` 总期限 45 秒，单次脚本与清理分别最多 10 秒，为 Rust 宿主现有的 60 秒请求期限留出返回时间。`docs/browser-session-lifecycle.md:65`
@@ -158,7 +158,7 @@ date: 2026-11-11
 - `apps/flutter/app/web/README.md`（78 行）：Web Access 部署、开发运行、运行时布局。`apps/flutter/app/web/README.md:1`
 - `docs/webview-rendering.md`（167 行）：WebView 渲染策略、七后端缩放表、Windows 合成、iOS 几何、维护检查。`docs/webview-rendering.md:1`
 - `docs/webview-rendering.md` 新增「Android legacy WebView scripts」一节（:62–78），属 Android 端内容，不在本页 Web 与桌面端排障范围内，未立事实。`docs/webview-rendering.md:62`
-- `docs/browser-session-lifecycle.md`（158 行）：浏览器会话与工作区展示生命周期、请求链路、超时与回归验证。`docs/browser-session-lifecycle.md:1`
+- `docs/browser-session-lifecycle.md`（161 行）：浏览器会话与工作区展示生命周期、请求链路、超时与回归验证。`docs/browser-session-lifecycle.md:1`
 - 本页事实均引自上述三份文档原文，属于文档声明，未逐项核验对应实现代码。`apps/flutter/app/web/README.md:1`
 - `docs/browser-session-lifecycle.md` 在大纲备注中列为待补测 seed，实测 156 行，已纳入本页 seed。`docs/browser-session-lifecycle.md:1`
 - 否定性核验：2026-11-12 对基线 `364d1d594` 的本地 checkout 执行 `ls docs/openharmony-flutter-adaptation-checklist.md`，返回 No such file or directory，该文件在 HEAD 上不存在，本页未引用它。`docs/browser-session-lifecycle.md:1`
