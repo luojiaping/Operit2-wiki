@@ -74,10 +74,10 @@ TTS 播放 Host 通过 `withTtsPlaybackHost` 注册 `WebTtsPlaybackHost`（`host
 运行时任务调度 Host 通过 `withHostRuntimeTaskSchedulerHost` 注册（`hosts/web/src/lib.rs:67`）。
 JS 运行时 Host 通过 `withHostJavaScriptRuntimeHost` 注册 `WebHostJavaScriptRuntimeHost`（`hosts/web/src/lib.rs:68`）。
 运行时事件 Host 通过 `withHostRuntimeEventHost` 注册 `WebHostRuntimeEventHost`（`hosts/web/src/lib.rs:69`）。
-`httpServerHost`、`tcpHost`、`serialPortHost`、`serviceDiscoveryHost` 在 Web Host 组装后保持为 `None`（`core/crates/foundation/host-api/src/HostManager.rs:430`）。
-`uiAutomationHost`、`browserAutomationHost`、`floatingWindowHost`、`composeDslWebViewHost` 在 Web Host 组装后同样保持为 `None`（`core/crates/foundation/host-api/src/HostManager.rs:425`）。
-`deviceIoHost`、`robotFaceHost`、`ttsSynthesisHost` 在 Web Host 组装后同样保持为 `None`（`core/crates/foundation/host-api/src/HostManager.rs:440`）。
-`pluginSdkIpcHost` 与 `coreCommandExecutor` 在 Web Host 组装后同样保持为 `None`（`core/crates/foundation/host-api/src/HostManager.rs:455`）。
+`httpServerHost`、`tcpHost`、`serialPortHost`、`serviceDiscoveryHost` 在 Web Host 组装后保持为 `None`（`core/crates/foundation/host-api/src/HostManager.rs:436`）。
+`uiAutomationHost`、`browserAutomationHost`、`floatingWindowHost`、`composeDslWebViewHost` 在 Web Host 组装后同样保持为 `None`（`core/crates/foundation/host-api/src/HostManager.rs:431`）。
+`deviceIoHost`、`robotFaceHost`、`ttsSynthesisHost` 在 Web Host 组装后同样保持为 `None`（`core/crates/foundation/host-api/src/HostManager.rs:446`）。
+`pluginSdkIpcHost` 与 `coreCommandExecutor` 在 Web Host 组装后同样保持为 `None`（`core/crates/foundation/host-api/src/HostManager.rs:461`）。
 `call_data_rescue` 调用桥接 `dataRescue` 模块（`hosts/web/src/common.rs:52`）。
 
 ### 插件 JS 执行：浏览器原生引擎

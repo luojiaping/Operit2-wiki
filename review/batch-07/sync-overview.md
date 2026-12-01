@@ -120,7 +120,7 @@ date: 2026-11-11
 - 旧 `receive_state.json` 和 `pending/` 仅供首次迁移读取，提交后清理。`docs/sync-architecture.md:82`
 - `importLegacyJournal` 是已退休文件账本的唯一读取者，只在首次打开 SQL 事务账本时导入一次。`core/crates/persistence/store/src/SyncOperationStore.rs:1787`
 - 生产接收由 `receiveOperations` 经 `storeOriginals` 保存操作。`core/crates/persistence/store/src/SyncOperationStore.rs:1935`
-- `storeOriginals` 在 SQL 事务内调 `Journal::put` 写原始操作。`core/crates/persistence/store/src/SyncOperationStore.rs:1850`
+- `storeOriginals` 在 SQL 事务内调 `Journal::put` 写原始操作。`core/crates/persistence/store/src/SyncOperationStore.rs:1856`
 - SQL 完整快照仍携带所有表列和原始覆盖凭据，用于条件导出、修复与提交校验。`docs/sync-architecture.md:86`
 - 一致性清单只使用 `digest` 判断内容是否相同，由数据所属模块排除本地辅助信息后计算，不设置旧摘要回退或兼容字段。`docs/sync-architecture.md:86`
 - 聊天 owner 比较时排除 SQLite 本地分配的 `messages.messageId` 和 `message_variants.variantId`，按去掉本地列后的内容重新排序。`docs/sync-architecture.md:88`

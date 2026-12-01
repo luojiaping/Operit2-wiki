@@ -1357,7 +1357,7 @@
   },
   {
     "fact": "`withFileSystemWebVisitSystemOperationAndManagedRuntimeHosts` 一次填充文件系统、Web 访问、HTTP、系统操作、托管运行时、运行时存储与 SQLite 七个槽位",
-    "ref": "core/crates/foundation/host-api/src/HostManager.rs:404"
+    "ref": "core/crates/foundation/host-api/src/HostManager.rs:415"
   },
   {
     "fact": "未注册 HTTP server 时 `defaultHttpServerHost` 返回明确错误",

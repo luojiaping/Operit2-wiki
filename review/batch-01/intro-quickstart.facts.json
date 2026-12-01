@@ -261,11 +261,11 @@
 },
 {
 "fact": "ModelConfigManager 的模型配置 store 由 preferenceStore 创建",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:189"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:196"
 },
 {
 "fact": "preferenceStore 用 PreferencesDataStore::newWithStorage 打开偏好 store",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:157"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:162"
 },
 {
 "fact": "writeProvider 把整个 ProviderProfile 以 provider_<id> 为键写入同步偏好",
@@ -277,7 +277,7 @@
 },
 {
 "fact": "PreferencesDataStore::newWithStorage 创建 Space 偏好 store",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2968"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2982"
 },
 {
 "fact": "newSpaceWithResolvedPath 构建一个同步偏好 store",
@@ -285,7 +285,7 @@
 },
 {
 "fact": "同步偏好 store 按存储路径生成 PreferencesSyncDescriptor",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2958"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3013"
 },
 {
 "fact": "print_connection_qr 打印二维码与连接码",

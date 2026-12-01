@@ -1,0 +1,59 @@
+9e02befc69 Merge pull request #605 from AAswordman/codex/pr599-runtime-gateway
+4beee2e9c0 fix(cli): preserve pairing errors across generated Link boundary
+32cdd1bbb3 fix(mcp): decode service metadata through generated CoreLink clients
+77e8a6f240 docs: record multi-identity gateway integration and AOT validation
+04959d9de3 Merge latest main into runtime gateway integration
+d5dc906ef1 Merge PRs #602 and #603 with standard Link multi-identity gateway
+99faf66b2d fix(character-cards): treat unavailable chat bindings as model-only
+20e37db5b4 fix(mcp): simplify transport lifecycle and remove blocking HTTP waits
+6a7e6c71b9 test(gateway): add sustained-call and payload-scaling bench scenarios
+98572a8412 test(bridge): measure the switching wrapper overhead
+d9754718fa feat(app): switch gateway identities without restarting
+a32bada26d feat(bridge): swap the attached gateway identity without a restart
+4d726bf1f6 refactor(gateway): replace proxy protocol with standard binary CoreLink
+cb044f70cb fix: integrate workspace updates across app settings and platform hosts
+98925ec0f2 perf(video): pace Windows presentation and consume encoder events asynchronously
+eb6ee7101c fix(runtime): complete App gateway ownership and validate transport latency
+838150d320 Merge commit '64f98cf58' into feat/gateway-multi-identity
+b6c318a47f fix(android-ui-server): resolve display capture types from framework contract
+8e105fb033 fix(runtime): keep checkinAll and runDueCheckins on the proxy surface
+e5fc95b21b fix(runtime): resolve preference managers through the owning runtime's storage
+90a9521e31 Merge PR #599 into isolated runtime gateway integration
+e01747434d fix(gateway): host newly created identities without an on-disk directory
+64f98cf58b fix(dart): handle the systemVideoRead interaction kind in notifications
+4a8617cc29 fix(dart): handle the systemVideoRead interaction kind in notifications
+324da6539d Merge remote-tracking branch 'upstream/main' into feat/gateway-multi-identity
+19be5d4290 Merge remote-tracking branch 'upstream/main' into refactor/explicit-runtime-storage
+097dfc0059 feat(gateway): host every identity in one device gateway
+a5269311fd Merge remote-tracking branch 'upstream/main' into refactor/explicit-runtime-storage
+1d33908aba fix(runtime): forward compose webview commands to the UI owner
+45ba4106e9 feat(bridge): launch the identity gateway instead of an embedded core
+9a71cb3d75 refactor(runtime): keep the first identity's log binding process-wide
+7c19036c23 refactor(runtime): scope active chat operations to one runtime
+7a27ea5483 refactor(runtime): scope the plugin registry to one runtime
+231e8aeb41 refactor(runtime): scope app lifecycle, host event, and manifest extension bridges to one runtime
+8c6ed41d82 refactor(runtime): scope toolpkg ai providers to one runtime
+d6dfe8fd29 refactor(runtime): scope message processing plugins to one runtime
+ba921b7793 refactor(runtime): scope xml render hooks to one runtime
+a425f2793a refactor(runtime): scope composer slots to one runtime
+778184948a refactor(runtime): scope input menu toggles to one runtime
+d7ca929ff2 refactor(runtime): scope chat view hooks to one runtime
+4553b9acb4 refactor(runtime): scope message transform state to one runtime
+3961094d99 refactor(runtime): scope chat runtime, response, and input hooks to one runtime
+71a7890b2e refactor(runtime): scope chat message hooks to the owning runtime
+9716f82099 refactor(runtime): scope summary and tool lifecycle hooks to one runtime
+56b8d49a6a refactor(runtime): bind each runtime's prompt hooks to its own registry
+ca3d9fb28a refactor(providers): scope prompt hook registries to one runtime context
+fc6a391c2a refactor(runtime): keep the first application owning process-default storage
+a46cef5dd9 refactor(store): add first-writer-wins installs for process-default hosts
+c71a8ff9a6 refactor(runtime): bind quota and Codex services to the caller's host
+aa7a4e120b refactor(command): read chat statistics through the CLI's own hosts
+6316fd8229 refactor(node): authorize plugin routes through the handler's own host
+4683466280 refactor(runtime): pair each chat runtime with its own identity hosts
+6b3edb9f8a refactor(tools): read extension records through the owning runtime host
+1c72f19565 test(store): prove two identities keep separate stores
+5aa26adc1e refactor(store): bind remaining stores to the runtime that owns them
+0e50261bdc refactor(store): key the shared database and chat manager by host
+b65ded356a refactor(runtime): open preferences through explicit runtime storage hosts
+37e16c5664 refactor(store): open preferences stores through explicit hosts
+9a7583a6c3 refactor(tools): take the runtime storage host from the tool context

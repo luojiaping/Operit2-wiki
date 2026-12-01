@@ -128,7 +128,7 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - `openEmbeddedStream` 要求 `propertyName` 为 `openCoreStream`，否则返回 `watchNotFound`（`core/crates/node/runtime/src/SpaceRuntime.rs:165`）。
 - SpaceStreamPool 的 `adopt` 只在 `streamId` 不存在时插入，不覆盖已有流（`core/crates/node/runtime/src/SpaceRuntime.rs:30`）。
 - SpaceRuntime 的 `new` 接收 `ChatRuntimeHolder`（`core/crates/node/runtime/src/SpaceRuntime.rs:43`）。
-- 推送路由解析后，非 `pushToolPkgRoute` 走 `generated_space_push_on_chat_core`，`pushToolPkgRoute` 先验 `requireSpacePackage`（`core/crates/node/runtime/src/SpaceRuntime.rs:223`）。
+- 推送路由解析后，非 `pushToolPkgRoute` 走 `generated_space_push_on_chat_core`，`pushToolPkgRoute` 先验 `requireSpacePackage`（`core/crates/node/runtime/src/SpaceRuntime.rs:227`）。
 - `CoreLinkSharedClient` 的 `call` 委托给 SpaceRuntime 的 `call`（`core/crates/node/runtime/src/SpaceRuntime.rs:204`）。
 - `executeLocalCall` 对 `DEVICE_TOOL_TARGET` 返回 `DEVICE_TOOL_MODE_INVALID`，设备工具要求可取消的 watch（`core/crates/node/runtime/src/CoreNodeRouter.rs:1288`）。
 - 对 `NODE_SPACE_APPROVAL_TARGET` 的调用走 `RuntimeRemoteLinkService` 的 `acceptSpaceApprovalCall`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1290`）。

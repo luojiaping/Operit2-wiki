@@ -115,7 +115,7 @@
 {"fact": "Space watch 快照在路由未注册时返回 SPACE_ROUTE_NOT_FOUND", "ref": "core/crates/node/runtime/src/SpaceRuntime.rs:99"},
 {"fact": "对 CORE_STREAM_TARGET 的 watch 走 openEmbeddedStream", "ref": "core/crates/node/runtime/src/SpaceRuntime.rs:128"},
 {"fact": "openEmbeddedStream 要求 propertyName 为 openCoreStream，否则返回 watchNotFound", "ref": "core/crates/node/runtime/src/SpaceRuntime.rs:165"},
-{"fact": "推送路由解析后，非 pushToolPkgRoute 走 generated_space_push_on_chat_core，pushToolPkgRoute 先验 requireSpacePackage", "ref": "core/crates/node/runtime/src/SpaceRuntime.rs:223"},
+{"fact": "推送路由解析后，非 pushToolPkgRoute 走 generated_space_push_on_chat_core，pushToolPkgRoute 先验 requireSpacePackage", "ref": "core/crates/node/runtime/src/SpaceRuntime.rs:227"},
 {"fact": "CoreLinkSharedClient 的 call 委托给 SpaceRuntime 的 call", "ref": "core/crates/node/runtime/src/SpaceRuntime.rs:204"},
 {"fact": "NODE_SYNC_TARGET 是 $node.sync", "ref": "core/crates/node/runtime/src/PeerSync.rs:5"},
 {"fact": "SyncRequest 含 limit 与 force 两个字段，且拒绝未知字段", "ref": "core/crates/node/runtime/src/PeerSync.rs:9"},

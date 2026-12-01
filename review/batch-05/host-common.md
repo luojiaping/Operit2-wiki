@@ -63,7 +63,7 @@ operit-host-native-common 的 `serial` feature 重导出 `NativeSerialPortHost`�
 `SerialPort` 模块在 iOS、espidf 与 wasm32 上不编译（启用 `serial` feature 时）（`hosts/common/operit-host-native-common/src/lib.rs:21`）。
 `ServiceDiscovery` 模块在 espidf 与 wasm32 上不编译（`hosts/common/operit-host-native-common/src/lib.rs:50`）。
 `Tcp` 模块在 espidf 与 wasm32 上不编译（启用 `tcp` feature 时）（`hosts/common/operit-host-native-common/src/lib.rs:56`）。
-operit-host-native-common 重导出调度器的 `scheduleNativeBlockingTask`、`scheduleNativeServiceTask`、`scheduleNativeServiceTasks`、`NativeHostRuntimeTaskSchedulerHost` 与 `NativeTaskHandle`（`hosts/common/operit-host-native-common/src/lib.rs:67`）。
+operit-host-native-common 重导出调度器的 `scheduleNativeBlockingTask`、`scheduleNativeServiceTask`、`scheduleNativeServiceTasks`、`NativeHostRuntimeTaskSchedulerHost` 与 `NativeTaskHandle`（`hosts/common/operit-host-native-common/src/lib.rs:71`）。
 
 ### 文件系统
 

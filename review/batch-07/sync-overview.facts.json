@@ -237,7 +237,7 @@
   },
   {
     "fact": "`storeOriginals` 在 SQL 事务内调 `Journal::put` 写原始操作。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1850"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1856"
   },
   {
     "fact": "SQL 完整快照仍携带所有表列和原始覆盖凭据，用于条件导出、修复与提交校验。",

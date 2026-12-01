@@ -45,15 +45,15 @@
   },
   {
     "fact": "appendLocalOperation 生成的 opId 是 originDeviceId 与序列号以冒号连接，序列号是本地时钟与日志最高值加一。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1865"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1869"
   },
   {
     "fact": "appendLocalOperation 生成的操作 schemaVersion 为 1，createdAt 取当前墙钟毫秒与日志最高业务时间加一的较大者（混合逻辑时钟下限）。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1876"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1880"
   },
   {
     "fact": "本地设备标识格式是 core-{毫秒}-{UUID 简写}，首次生成后持久保存。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:763"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:767"
   },
   {
     "fact": "本地设备标识存在 {root}/local_device_id 文件中。",
@@ -61,7 +61,7 @@
   },
   {
     "fact": "向量时钟存在 {root}/clocks.json 文件中。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1404"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1408"
   },
   {
     "fact": "已应用的实体版本存在 {root}/entity_versions.jsonl 文件中，每行一条 JSON。",
@@ -89,7 +89,7 @@
   },
   {
     "fact": "localClock 读本地时钟前先发布偏好 outbox。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:923"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:927"
   },
   {
     "fact": "currentLocalClock 只读缓存的本地时钟，不发布偏好 outbox。",
@@ -137,7 +137,7 @@
   },
   {
     "fact": "encryptedPreferenceSyncOperation 只在 domain 为 preferences、操作为 set 或 transaction、且 payload 的 encrypted 为 true 时成立。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1591"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1595"
   },
   {
     "fact": "加密偏好同步载荷的存储格式标识是 operit.sync.encrypted_payload。",
@@ -153,11 +153,11 @@
   },
   {
     "fact": "遗留 JSONL 路径用的 storageSafeId 把设备标识中非字母数字且非连字符、下划线的字符替换为下划线。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1576"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1580"
   },
   {
     "fact": "boundSyncOperationPage 按序列化字节预算截断同步操作页。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1627"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1631"
   },
   {
     "fact": "截断超预算页面时始终保留第一条操作，单个超大记录不阻塞导出。",
@@ -165,7 +165,7 @@
   },
   {
     "fact": "compactSyncOperations 压缩同步操作页，保留 preferences 历史用于身份重放。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1647"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1651"
   },
   {
     "fact": "压缩时保留全部 preferences 域操作与全部 Transaction 语义操作，EntityState 语义每实体只保留最新序列。",
@@ -181,11 +181,11 @@
   },
   {
     "fact": "receiveOperations 经 storeOriginals 把接收到的操作以 pending 状态存入当前 Journal。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1938"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1939"
   },
   {
     "fact": "publishPreferenceOutboxes 逐个发布已注册偏好数据集的 outbox。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:701"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:705"
   },
   {
     "fact": "单个数据集发布失败只记日志并记录错误，其余数据集继续发布。",
@@ -193,15 +193,15 @@
   },
   {
     "fact": "preferenceDatasets 返回已注册的偏好数据集路径与加密标志，含插件在界面关闭时准备的数据集。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:883"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:887"
   },
   {
     "fact": "preferenceMergeHistory 只读跨数据集的合并声明与身份决策，不读业务历史。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:851"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:855"
   },
   {
     "fact": "preferenceHistory 返回偏好域的穷尽历史。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:835"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:839"
   },
   {
     "fact": "导出时跳过序列号不大于导出下限的记录。",
@@ -209,7 +209,7 @@
   },
   {
     "fact": "导出时非 preferences 域的 EntityState 操作每实体只导出最新一条胜者。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2080"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2084"
   },
   {
     "fact": "RuntimeFileSyncReference 由 contentHash 与 size 两个字段组成。",
@@ -657,11 +657,11 @@
   },
   {
     "fact": "withJournal 是当前 Journal 的打开入口，首次打开时经 importLegacyJournal 把已退休文件式 ledger 做一次原子导入。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1700"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1704"
   },
   {
     "fact": "importLegacyJournal 是当前 Journal 的一次性迁移入口，只做一次原子导入。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1786"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1791"
   },
   {
     "fact": "已退休的文件式 ledger 按来源设备存在 {root}/operations/{safeId}.jsonl，safeId 把非字母数字字符（除连字符与下划线）替换为下划线。",

@@ -1,0 +1,1077 @@
+{
+ "A": [
+  {
+   "page": "core-foundation-util",
+   "idx": 95,
+   "ref": "core/crates/foundation/util/src/AppLogger.rs:596",
+   "text": "append_line 在批处理深度大于 0 时把同文件同宿主的写入合并到线程本地批。",
+   "terms": [
+    "append_line"
+   ],
+   "window": "    let batched =\n        FILE_WRITE_BATCH.with(|batch| {\n            let mut batch = batch.borrow_mut();\n            if batch.depth == 0 {\n                return false;\n            }\n            match batch.writes.iter_mut().find(|write| {",
+   "mapped": 616
+  },
+  {
+   "page": "core-runtime",
+   "idx": 147,
+   "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:423",
+   "text": "插件匹配时 sendMessage 直接返回插件执行流并结束本次操作，不调用 Provider。",
+   "terms": [
+    "Provider",
+    "sendMessage"
+   ],
+   "window": "                operit_util::AppLogger::VERBOSE_LEVEL_3,\n            );\n            Self::finishOperation(&managerState, &chatKey, operationId);\n            return Ok(SharedAiResponseStream::from(with_event_channel_shared(\n                pluginExecution.stream,\n                operit_util::stream::",
+   "mapped": 454
+  },
+  {
+   "page": "core-runtime",
+   "idx": 154,
+   "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:588",
+   "text": "summarizeMemory 只汇总上一次 summary 之后的用户与 AI 消息。",
+   "terms": [
+    "summarizeMemory",
+    "summary"
+   ],
+   "window": "        });\n\n        let messagesToSummarize = match lastSummaryIndex {\n            Some(index) => messages[index + 1..]\n                .iter()\n                .filter(|message| message.sender == \"user\" || message.sender == \"ai\")\n                .cloned()",
+   "mapped": 622
+  },
+  {
+   "page": "model-catalog",
+   "idx": 23,
+   "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:241",
+   "text": "download 的连接超时为 15 秒，读取超时为 60 秒",
+   "terms": [
+    "download"
+   ],
+   "window": "            body: Vec::new(),\n            formFields: Vec::new(),\n            fileParts: Vec::new(),\n            connectTimeoutSeconds: 15,\n            readTimeoutSeconds: 60,\n            followRedirects: true,\n            ignoreSsl: false,",
+   "mapped": 274
+  },
+  {
+   "page": "tools-overview",
+   "idx": 129,
+   "ref": "tools/build_scripts/README.md:449",
+   "text": "本地运行器 run_cli.py 在运行 CLI 前构建并恢复 CLI 已配置的签名身份。",
+   "terms": [
+    "run_cli.py"
+   ],
+   "window": "\n## Local CLI development and macOS Keychain authorization\n\nUse the local runner to build and restore the CLI's configured signing identity\nbefore running it:\n\n```bash",
+   "mapped": 458
+  }
+ ],
+ "B": [],
+ "C": [
+  {
+   "page": "arch-binding",
+   "idx": 72,
+   "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1005",
+   "text": "changeRoute 校验目标可达：目标不是本机且 Link 不可达时返回错误",
+   "terms": [
+    "Link",
+    "changeRoute"
+   ],
+   "window": "        let space = self.spaceStore.initialize()?;\n        if !space.members.iter().any(|member| member == &targetNodeId) {\n            return Err(format!(\n                \"route change target is not a member of the current device space: {targetNodeId}\"\n            ));\n        }\n        if !self.spa",
+   "mapped": 1009,
+   "in_change": false
+  },
+  {
+   "page": "arch-corenode",
+   "idx": 136,
+   "ref": "core/crates/foundation/host-api/src/HostManager.rs:139",
+   "text": "HostManager 结构的字段包括 serviceDiscoveryHost、httpServerHost、tcpHost。",
+   "terms": [
+    "HostManager",
+    "httpServerHost",
+    "serviceDiscoveryHost",
+    "tcpHost"
+   ],
+   "window": "pub fn setDefaultHostRuntimeTaskSchedulerHost(host: Arc<dyn HostRuntimeTaskSchedulerHost>) {\n    let _ = DEFAULT_RUNTIME_TASK_SCHEDULER_HOST.set(host);\n}\n\n/// Returns the task scheduler configured by runtime initialization.\n#[allow(non_snake_case)]\npub fn defaultHostRuntimeTaskSchedulerHost() -> Arc",
+   "mapped": 139,
+   "in_change": false
+  },
+  {
+   "page": "intro-quickstart",
+   "idx": 71,
+   "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2947",
+   "text": "newSpaceWithResolvedPath 构建一个同步偏好 store",
+   "terms": [
+    "newSpaceWithResolvedPath",
+    "store"
+   ],
+   "window": "        };\n        if let Ok(mut subscribers) = signal.subscribers.lock() {\n            subscribers.callbacks.remove(&self.id);\n        }\n        signal.changed.notify_all();\n    }\n}",
+   "mapped": 2949,
+   "in_change": false
+  },
+  {
+   "page": "intro-quickstart",
+   "idx": 88,
+   "ref": "apps/flutter/app/lib/l10n/generated/app_localizations_zh.dart:5081",
+   "text": "Flutter 扫码确认提示写明确认后直接连接并提交加入，无需输入配对码",
+   "terms": [
+    "Flutter"
+   ],
+   "window": "  }\n\n  @override\n  String settingsAppearanceAssetBubbleFailed(String reference) {\n    return '气泡图片无法加载，已使用默认气泡颜色（$reference）。';\n  }\n",
+   "mapped": 5081,
+   "in_change": false
+  },
+  {
+   "page": "core-foundation-util",
+   "idx": 66,
+   "ref": "core/crates/foundation/util/src/AppLogger.rs:314",
+   "text": "任一日志文件准备失败时清空两个 sink、关闭文件日志并返回错误。",
+   "terms": [
+    "sink"
+   ],
+   "window": "        if let Err(error) = ensure_log_file(&file_system_host, &log_file)\n            .and_then(|()| ensure_log_file(&file_system_host, &package_log_file))\n        {\n            guard.log_file = None;\n            guard.package_log_file = None;\n            guard.enable_file_logging = false;\n         ",
+   "mapped": 334,
+   "in_change": false
+  },
+  {
+   "page": "core-foundation-util",
+   "idx": 83,
+   "ref": "core/crates/foundation/util/src/AppLogger.rs:472",
+   "text": "AppLogger::println_with_error 把错误链附加到日志消息。",
+   "terms": [
+    "AppLogger",
+    "println_with_error"
+   ],
+   "window": "        tag: &str,\n        msg: &str,\n        tr: &(dyn std::error::Error),\n    ) -> i32 {\n        let verbose_level = (priority == VERBOSE).then_some(VERBOSE_LEVEL_1);\n        match write_entry(priority, verbose_level, tag, msg, Some(error_chain(tr))) {\n            Ok(()) => 0,",
+   "mapped": 492,
+   "in_change": false
+  },
+  {
+   "page": "core-foundation-util",
+   "idx": 91,
+   "ref": "core/crates/foundation/util/src/AppLogger.rs:533",
+   "text": "write_entry 在保留历史开启时把条目追加到内存历史。",
+   "terms": [
+    "write_entry"
+   ],
+   "window": "    let (enable_console_logging, console_min_level, console_max_verbose_level, write_result) = {\n        let mut guard = state().lock().expect(\"AppLogger mutex poisoned\");\n        if guard.retain_entries {\n            push_entry_capped(&mut guard.entries, entry.clone());\n        }\n\n        // File o",
+   "mapped": 553,
+   "in_change": false
+  },
+  {
+   "page": "core-foundation-util",
+   "idx": 107,
+   "ref": "core/crates/foundation/util/src/AppLogger.rs:708",
+   "text": "evict_log_file_oldest 只在日志文件超过 4 MB 时裁剪。",
+   "terms": [
+    "evict_log_file_oldest"
+   ],
+   "window": "    let metadata = file_system_host\n        .fileExists(path)\n        .map_err(|error| error.to_string())?;\n    if !metadata.exists || metadata.isDirectory || metadata.size <= LOG_FILE_MAX_BYTES {\n        return Ok(());\n    }\n    let content = file_system_host",
+   "mapped": 728,
+   "in_change": false
+  },
+  {
+   "page": "core-foundation-util",
+   "idx": 109,
+   "ref": "core/crates/foundation/util/src/AppLogger.rs:754",
+   "text": "ensure_log_file 在路径是目录时返回错误。",
+   "terms": [
+    "ensure_log_file"
+   ],
+   "window": "        .fileExists(path)\n        .map_err(|error| format!(\"Cannot inspect log file '{path}': {}\", error.to_string()))?;\n    if metadata.exists && metadata.isDirectory {\n        return Err(format!(\"Log file path is a directory: '{path}'\"));\n    }\n    if !metadata.exists {\n        if let Some(parent)",
+   "mapped": 774,
+   "in_change": false
+  },
+  {
+   "page": "core-foundation-util",
+   "idx": 110,
+   "ref": "core/crates/foundation/util/src/AppLogger.rs:764",
+   "text": "ensure_log_file 在路径缺失时建父目录并创建空文件。",
+   "terms": [
+    "ensure_log_file"
+   ],
+   "window": "                    .makeDirectory(&parent, true)\n                    .map_err(|error| {\n                        format!(\"Cannot create log directory '{parent}': {}\", error.to_string())\n                    })?;\n            }\n        }\n        file_system_host",
+   "mapped": 784,
+   "in_change": false
+  },
+  {
+   "page": "core-foundation-util",
+   "idx": 111,
+   "ref": "core/crates/foundation/util/src/AppLogger.rs:772",
+   "text": "ensure_log_file 在绑定时裁剪上次运行留下的超大日志。",
+   "terms": [
+    "ensure_log_file"
+   ],
+   "window": "            .map_err(|error| format!(\"Cannot create log file '{path}': {}\", error.to_string()))?;\n    } else if !metadata.isDirectory {\n        // Trims oversized logs left behind by previous runs at bind time.\n        evict_log_file_oldest(file_system_host, path)?;\n    }\n    Ok(())\n}",
+   "mapped": 792,
+   "in_change": false
+  },
+  {
+   "page": "core-foundation-util",
+   "idx": 153,
+   "ref": "core/crates/foundation/util/src/AppLogger.rs:136",
+   "text": "LogFileWriteBatch 刷入排队写入的结果以 let _ = 丢弃，刷入失败无法回传给此前已结束的日志调用。",
+   "terms": [
+    "LogFileWriteBatch"
+   ],
+   "window": "        }\n        let _state_guard = state().lock().expect(\"AppLogger mutex poisoned\");\n        for write in writes {\n            let _ = append_line_with_rotation_cap(&write.file, &write.content, LOG_ROTATE_BYTES);\n        }\n    }\n}",
+   "mapped": 136,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 52,
+   "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:200",
+   "text": "CoreNodeBindingStore::compareAndSet 在目标与当前相同时直接返回当前记录与最新操作，不写新记录。",
+   "terms": [
+    "CoreNodeBindingStore",
+    "compareAndSet"
+   ],
+   "window": "            return Err(format!(\n                \"Binding conflict for {key}: expected {expectedNodeId}, actual {}\",\n                current.nodeId\n            ));\n        }\n        if current.nodeId == targetNodeId {\n            return Ok(CoreNodeBindingCommit {",
+   "mapped": 202,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 65,
+   "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:18",
+   "text": "Space 记录的 schema 版本是 3。",
+   "terms": [
+    "Space",
+    "schema"
+   ],
+   "window": "use crate::RuntimeStorageHost::defaultRuntimeStorageHost;\n\nconst CORE_SPACE_RECORD_KEY: &str = \"record\";\nconst CORE_SPACE_RECORD_VERSION: u32 = 3;\nconst UNMEASURED_DIRECT_PEER_COST: u64 = 1_000_000_000;\n/// Identifies adjacency announcements that carry no measured link quality yet.\nconst LOCAL_DIREC",
+   "mapped": 18,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 80,
+   "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:227",
+   "text": "mergedProjection 把本地与对端成员合并，新 revision 取两者最大值加 1。",
+   "terms": [
+    "mergedProjection",
+    "revision"
+   ],
+   "window": "        validateCoreSpace(&peerSpace)?;\n        let localSpace = self.initialize()?;\n        Ok(CoreSpace {\n            spaceId: peerSpace.spaceId,\n            spaceName: peerSpace.spaceName,\n            spaceRevision: nextSpaceRevision(localSpace.spaceRevision, peerSpace.spaceRevision)?,\n          ",
+   "mapped": 229,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 95,
+   "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:818",
+   "text": "CoreSpaceStore::setDirectPeers 拒绝把本设备登记为直接对端。",
+   "terms": [
+    "CoreSpaceStore",
+    "setDirectPeers"
+   ],
+   "window": "        let identity = CoreNodeIdentityStore::new(self.storage.clone()).initialize()?;\n        let peerSet = peerNodeIds.into_iter().collect::<BTreeSet<_>>();\n        for peerNodeId in &peerSet {\n            validateNodeId(peerNodeId)?;\n            if peerNodeId == &identity.nodeId {\n               ",
+   "mapped": 820,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 96,
+   "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:859",
+   "text": "CoreSpaceStore::publishLocalLinkAdvertisement 拒绝向非活跃直接对端发布链路广告。",
+   "terms": [
+    "CoreSpaceStore",
+    "publishLocalLinkAdvertisement"
+   ],
+   "window": "        let Some(record) = topology.get(&identity.nodeId) else {\n            return Err(\"Local device topology is not initialized\".to_string());\n        };\n        let peers = record.peers.clone();\n        if !peers.iter().any(|peer| peer == &advertisement.targetNodeId) {\n            return Err(\"Lin",
+   "mapped": 861,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 100,
+   "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1072",
+   "text": "无度量的直连对端在选路时代价为 1_000_000_000。",
+   "terms": [
+    "_000_000_000"
+   ],
+   "window": "                        .find(|link| link.targetNodeId == *peerNodeId && link.expiresAt > now)\n                })\n                .map(linkCost);\n            distances.insert(\n                peerNodeId.clone(),\n                measuredCost.unwrap_or(UNMEASURED_DIRECT_PEER_COST),\n            );",
+   "mapped": 1074,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 102,
+   "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1040",
+   "text": "routePlanThroughPeers 拒绝以本设备为目标、拒绝非成员目标。",
+   "terms": [
+    "routePlanThroughPeers"
+   ],
+   "window": "        transitNodeIds: BTreeSet<String>,\n    ) -> Result<Option<CoreSpaceRoutePlan>, String> {\n        validateNodeId(&targetNodeId)?;\n        let identity = CoreNodeIdentityStore::new(self.storage.clone()).initialize()?;\n        if identity.nodeId == targetNodeId {\n            return Err(\"The rout",
+   "mapped": 1042,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 113,
+   "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1192",
+   "text": "readRecords 读坏的非本地记录时只记警告并跳过，读坏的本地记录时返回错误。",
+   "terms": [
+    "readRecords"
+   ],
+   "window": "            });\n            match record {\n                Ok(record) => { records.insert(nodeId(&record).clone(), record); }\n                Err(error) => {\n                    let error = format!(\"Space record {}: {error}\", entry.path);\n                    if localPath.as_deref() == Some(entry.pat",
+   "mapped": 1194,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 115,
+   "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1439",
+   "text": "migrateRecord 把 schema 2 下以字符串存放的记录解码为对象。",
+   "terms": [
+    "migrateRecord",
+    "schema"
+   ],
+   "window": "        if version >= CORE_SPACE_RECORD_VERSION {\n            return Err(PreferencesDataStoreError::SchemaVersionTooNew {\n                actual: version, expected: CORE_SPACE_RECORD_VERSION,\n            });\n        }\n        let key = stringPreferencesKey(CORE_SPACE_RECORD_KEY);\n        if let Some",
+   "mapped": 1441,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 119,
+   "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1476",
+   "text": "coreSpaceFromRecords 在本地身份无成员记录时报错。",
+   "terms": [
+    "coreSpaceFromRecords"
+   ],
+   "window": "    if records.is_empty() {\n        return Err(\"Device space is not initialized\".to_string());\n    }\n    let identity = records\n        .get(localNodeId)\n        .ok_or_else(|| format!(\"Device space has no membership record for {localNodeId}\"))?;\n    let members = records",
+   "mapped": 1478,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 153,
+   "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3531",
+   "text": "PreferencesDataStore::replace 在内容不变且格式匹配时不写文件。",
+   "terms": [
+    "PreferencesDataStore",
+    "replace"
+   ],
+   "window": "        if let Some(schema) = &self.schema {\n            preferences.set(&Self::schemaVersionKey(), schema.currentVersion);\n        }\n        if !migrated && currentPreferences == preferences && self.storedFormatMatchesWritePolicy()? {\n            self.releaseNodeLocalCacheUnlocked();\n            re",
+   "mapped": 3545,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-store",
+   "idx": 173,
+   "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2709",
+   "text": "schema 元数据键不许作为业务条目同步。",
+   "terms": [
+    "schema"
+   ],
+   "window": "        match payload.formatVersion {\n            1 => {}\n            2 => {\n                if matches!(\n                    payload.key.as_str(),\n                    PREFERENCES_SCHEMA_VERSION_KEY_NAME | PREFERENCES_REPLICATION_KEY\n                ) {",
+   "mapped": 2711,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-sync",
+   "idx": 10,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:132",
+   "text": "SyncReceipt 的 validate 拒绝空来源、超过 256 字符的来源、起始不大于 0、结束小于起始、起始不大于前一区间结束的区间。",
+   "terms": [
+    "SyncReceipt",
+    "validate"
+   ],
+   "window": "            if origin.is_empty() || origin.len() > 256 {\n                return Err(\"Invalid synchronization receipt origin\".into());\n            }\n            let mut previous = 0i64;\n            for [start, end] in ranges {\n                if *start <= 0 || end < start || *start <= previous {\n    ",
+   "mapped": 132,
+   "in_change": false
+  },
+  {
+   "page": "core-persistence-sync",
+   "idx": 32,
+   "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1173",
+   "text": "observeOperations 只在操作序列大于已知序列时推进本地时钟并写回。",
+   "terms": [
+    "observeOperations"
+   ],
+   "window": "        let mut state = lockSyncState(&self.sharedState.clock, \"clock\")?;\n        let mut clock = self.loadCachedJson(&mut state, &self.clockPath())?.clone();\n        let mut changed = false;\n        for operation in operations {\n            if operation.domain == NETWORK_CONTROL_SYNC_DOMAIN {\n     ",
+   "mapped": 1177,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 86,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:301",
+   "text": "ChatGuidanceInbox 的 enqueue 拒绝空消息与已关闭的回合。",
+   "terms": [
+    "ChatGuidanceInbox",
+    "enqueue"
+   ],
+   "window": "        let mut state = self.state.lock().expect(\"chat guidance inbox mutex poisoned\");\n        if !state.accepting {\n            return Err(\"The current chat turn is no longer accepting guidance\".to_string());\n        }\n        state.pending.push_back(message);\n        Ok(())\n    }",
+   "mapped": 301,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 87,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:330",
+   "text": "drainOrClose 在无待处理指导时关闭收件箱，之后 enqueue 全部拒绝；有待处理指导时返回全部条目且保持开放。",
+   "terms": [
+    "drainOrClose",
+    "enqueue"
+   ],
+   "window": "        state.pending.drain(..).collect()\n    }\n\n    /// Drains entries that arrived while a guidance batch was being committed.\n    pub fn drainPending(&self) -> Vec<String> {\n        self.state\n            .lock()",
+   "mapped": 330,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 108,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1156",
+   "text": "prepareConversationHistory 完成后把附件路径改写为相对路径。",
+   "terms": [
+    "prepareConversationHistory"
+   ],
+   "window": "        &mut self,\n        options: SendMessageOptions,\n        configuration: ChatConfigurationResult,\n    ) -> Result<operit_model::ChatMessage::ChatMessage, AiServiceError> {\n        let mut service = self.clone();\n        let (sender, receiver) = tokio::sync::oneshot::channel();\n        defaultH",
+   "mapped": 1160,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 111,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1235",
+   "text": "generateSummaryForConfiguration 在已选定的原生参与者下运行摘要，并走工具运行时上下文。",
+   "terms": [
+    "generateSummaryForConfiguration"
+   ],
+   "window": "            configuration, Some(chatId), options.workspacePath, options.workspaceFolders,\n        )?;\n        let mut manager = self.multi_service_manager.clone();\n        ToolExecutionManager::scopeToolRuntimeContext(context,\n            self.conversation_service.generateSummaryWithProgress(prepare",
+   "mapped": 1240,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 114,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1405",
+   "text": "Full 暴露模式下工具列表取系统工具分类中已在 tool_handler 注册的工具，再追加 package_proxy 代理工具。",
+   "terms": [
+    "Full",
+    "package_proxy",
+    "tool_handler"
+   ],
+   "window": "        promptFunctionType: PromptFunctionType,\n        workspacePath: Option<String>,\n        workspaceFolders: Vec<String>,\n        runtime: &SendMessageRuntime,\n    ) -> Result<Vec<ToolPrompt>, AiServiceError> {\n        if runtime.textOnly { return Ok(Vec::new()); }\n        let tools = self.getAv",
+   "mapped": 1412,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 115,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1495",
+   "text": "estimateRequestWindowFromMemory 先用 prepareConversationHistory 准备历史，再用 getAvailableToolsForFunction 取工具。",
+   "terms": [
+    "estimateRequestWindowFromMemory",
+    "getAvailableToolsForFunction",
+    "prepareConversationHistory"
+   ],
+   "window": "            workspacePath.clone(), workspaceFolders, &runtime,\n        ).await?;\n        let modelParameters = self.getModelParametersForFunction(\n            FunctionType::CHAT,\n            chatProviderIdOverride.clone(),\n            chatModelIdOverride.clone(),\n            &runtime,",
+   "mapped": 1502,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 150,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3098",
+   "text": "纯思考回复且 disableWarning 为假时，completeResponseRound 发出纯思考警告并继续一轮。",
+   "terms": [
+    "completeResponseRound",
+    "disableWarning"
+   ],
+   "window": "                results: Vec::new(),\n                message: pureThinkingWarning,\n            });\n        }\n\n        let finalContent = self.enhanceToolDetection(&content);\n        if finalContent != content {",
+   "mapped": 3109,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 152,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3178",
+   "text": "无工具调用时，completeResponseRound 定稿助手回复并结束。",
+   "terms": [
+    "completeResponseRound"
+   ],
+   "window": "            ),\n            operit_util::AppLogger::VERBOSE_LEVEL_2,\n        );\n        self.finalizeAssistantResponse(&context.roundManager.getDisplayContent());\n        ResponseRoundAction::Complete\n    }\n",
+   "mapped": 3189,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 88,
+   "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:85",
+   "text": "BuiltinToolName::UsePackage 执行时先准备 MCP 包。",
+   "terms": [
+    "BuiltinToolName",
+    "UsePackage"
+   ],
+   "window": "                    if let Err(error) = RuntimePackageManager::prepareMcpPackage(&usePackageManager, &packageName).await {\n                        return toolErrorResult(tool, error);\n                    }\n                    let (result, selectedPackage) = {\n                        let mut guard = ",
+   "mapped": 85,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-packages-mcp",
+   "idx": 10,
+   "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:79",
+   "text": "SkillManager 在 device 与 space 两个位置扫描技能。",
+   "terms": [
+    "SkillManager",
+    "device",
+    "space"
+   ],
+   "window": "                .iter()\n                .map(|record| (record.id.as_str(), record))\n                .collect::<BTreeMap<_, _>>();\n            for scope in operit_store::ExtensionStore::EXTENSION_LOAD_SCOPES {\n                let directory = self.paths.runtime_storage_path(&ExtensionStore::root(\"skil",
+   "mapped": 93,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-packages-mcp",
+   "idx": 15,
+   "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:83",
+   "text": "space 位置磁盘上有目录但不在记录中的技能会被跳过。",
+   "terms": [
+    "space"
+   ],
+   "window": "                let directory = self.paths.runtime_storage_path(&ExtensionStore::root(\"skill\", scope)?);\n                let path = hostPath(&directory);\n                self.filesystem.makeDirectory(&path, true)?;\n                let acceptsSource = selection.sourceFilter(scope);\n                fo",
+   "mapped": 97,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-packages-mcp",
+   "idx": 29,
+   "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:472",
+   "text": "提示词包含技能目录的目录树与 SKILL.md 全文。",
+   "terms": [
+    "SKILL.md"
+   ],
+   "window": "            skill.directory.to_string_lossy()\n        ));\n        prompt.push_str(\"Directory structure:\\n\");\n        prompt.push_str(&buildDirectoryTreeText(\n            self.filesystem.as_ref(),\n            &skill.directory,\n        ));",
+   "mapped": 486,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-packages-mcp",
+   "idx": 36,
+   "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:892",
+   "text": "导入时先找搜索根下的直接 SKILL.md，找不到则递归查找整个子树。",
+   "terms": [
+    "SKILL.md"
+   ],
+   "window": "}\n\n#[allow(non_snake_case)]\nfn findSkillFiles(filesystem: &VisualFileSystem, root: &Path) -> Vec<PathBuf> {\n    let mut result = Vec::new();\n    findSkillFilesInner(filesystem, root, &mut result);\n    result.sort();",
+   "mapped": 906,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-packages-mcp",
+   "idx": 38,
+   "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:629",
+   "text": "导入的技能名优先取 SKILL.md 元数据的 name。",
+   "terms": [
+    "SKILL.md",
+    "name"
+   ],
+   "window": "        let (metaName, metaDesc) = parseSkillMetadata(self.filesystem.as_ref(), selectedSkillFile)\n            .map_err(|error| format!(\"Failed to import skill: {}\", error))?;\n\n        let baseName = if !metaName.trim().is_empty() {\n            metaName.trim().to_string()\n        } else if selectedS",
+   "mapped": 643,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-packages-mcp",
+   "idx": 41,
+   "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:724",
+   "text": "解析技能元数据时先读开头的 --- frontmatter 块。",
+   "terms": [
+    "frontmatter"
+   ],
+   "window": "    let mut name = String::new();\n    let mut description = String::new();\n\n    if lines.first().map(|line| line.trim()) == Some(\"---\") {\n        if let Some(endIndex) = lines.iter().skip(1).position(|line| line.trim() == \"---\") {\n            for lineRaw in &lines[1..endIndex + 1] {\n                ",
+   "mapped": 738,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-packages-mcp",
+   "idx": 44,
+   "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:360",
+   "text": "写入打包技能前，先把旧技能目录移入 previous 备份，再把准备好的新目录移入原位。",
+   "terms": [
+    "previous"
+   ],
+   "window": "            }\n            if let Err(error) = self\n                .filesystem\n                .moveFile(&hostPath(&prepared), &hostPath(&skillRoot))\n            {\n                if hadPrevious {\n                    self.filesystem",
+   "mapped": 374,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-packages-mcp",
+   "idx": 53,
+   "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:69",
+   "text": "getLastConnectionFailureReason 返回某服务器最近一次连接失败的原因。",
+   "terms": [
+    "getLastConnectionFailureReason"
+   ],
+   "window": "        self.inner\n            .lock()\n            .expect(\"mcp manager mutex poisoned\")\n            .connectionFailureReasons\n            .get(serverName)\n            .cloned()\n    }",
+   "mapped": 69,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 20,
+   "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:127",
+   "text": "Operit1SnapshotPreview.detectedDomains 报告源中实际检测到的域，包括恢复时永不采纳的旧域。",
+   "terms": [
+    "Operit1SnapshotPreview.detectedDomains"
+   ],
+   "window": "    pub importedFileCount: i32,\n    pub importedExternalFileCount: i32,\n    /// Reports domains actually detected in the source, including legacy domains that restoration never adopts.\n    pub detectedDomains: Vec<String>,\n}\n\n#[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize)]",
+   "mapped": 127,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 24,
+   "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:150",
+   "text": "Operit1SnapshotImportResult.importedMemories 计数角色插件实际采纳的记忆记录。",
+   "terms": [
+    "Operit1SnapshotImportResult.importedMemories"
+   ],
+   "window": "    pub importedTokenUsageRecords: i32,\n    pub importedTokenStatsModels: i32,\n    /// Counts actual memory records adopted by the character plugin.\n    pub importedMemories: i32,\n    /// Counts adopted memory links, not the number of links present in the source snapshot.\n    pub importedMemoryLinks",
+   "mapped": 150,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 25,
+   "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:152",
+   "text": "Operit1SnapshotImportResult.importedMemoryLinks 计数采纳的记忆链接数，不是源快照中存在的链接数。",
+   "terms": [
+    "Operit1SnapshotImportResult.importedMemoryLinks"
+   ],
+   "window": "    /// Counts actual memory records adopted by the character plugin.\n    pub importedMemories: i32,\n    /// Counts adopted memory links, not the number of links present in the source snapshot.\n    pub importedMemoryLinks: i32,\n    pub importedFiles: i32,\n    pub importedExternalFiles: i32,\n    pub ",
+   "mapped": 152,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 28,
+   "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:198",
+   "text": "完成导入进度 stage 为 completed，progress 为 1.0，active 为 false。",
+   "terms": [
+    "1.0",
+    "active",
+    "completed",
+    "false",
+    "progress",
+    "stage"
+   ],
+   "window": "            detail: format!(\n                \"已迁移 {} 个聊天、{} 条消息、{} 条统计记录和 {} 个资源文件。角色卡和记忆已导入插件。\",\n                result.importedChats,\n                result.importedMessages,\n                result.importedTokenUsageRecords,\n                result.importedFiles + result.importedExternalFiles + res",
+   "mapped": 198,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 79,
+   "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:956",
+   "text": "SQLite 边车条目仅当快照中存在对应条目时才暂存。",
+   "terms": [
+    "SQLite"
+   ],
+   "window": "        entryName: &str,\n        storagePath: &str,\n        operation: impl FnOnce() -> Result<T, String>,\n    ) -> Result<T, String> {\n        if parsed.archive.hasEntry(entryName) {\n            return self.withStagedArchiveEntry(parsed, entryName, storagePath, operation);\n        }",
+   "mapped": 957,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 94,
+   "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:116",
+   "text": "每个插件只安装一次：已安装 id 集合 insert 成功才调 plugin.register()。",
+   "terms": [
+    "insert",
+    "plugin.register"
+   ],
+   "window": "                drop(installed);\n                ChainLogger::verbose_with_level(\n                    PLUGIN_CHAIN,\n                    \"plugin.registry.install.start\",\n                    &[(\"pluginId\", pluginId.clone())],\n                    operit_util::AppLogger::VERBOSE_LEVEL_4,\n               ",
+   "mapped": 142,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 112,
+   "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatLifecycleHookBridge.rs:205",
+   "text": "New 创建不得带 sourceMessageTimestamp。",
+   "terms": [
+    "sourceMessageTimestamp"
+   ],
+   "window": "                return Err(\n                    \"New chat creation must not provide a branch message timestamp\".to_string(),\n                );\n            }\n        }\n        ToolPkgChatCreationKind::Branch => {\n            let source = draft",
+   "mapped": 205,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime-data",
+   "idx": 114,
+   "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatLifecycleHookBridge.rs:233",
+   "text": "collectLifecycleHooks 跳过无钩子的容器，空包名报错。",
+   "terms": [
+    "collectLifecycleHooks"
+   ],
+   "window": ") -> Result<Vec<ToolPkgChatLifecycleHookRegistration>, String> {\n    let mut hooks: Vec<ToolPkgChatLifecycleHookRegistration> = Vec::new();\n    for container in containers {\n        if container.chatLifecycleHooks.is_empty() {\n            continue;\n        }\n        if container.packageName.trim().i",
+   "mapped": 233,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 37,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:343",
+   "text": "onCreate 先配置 OpenMP 环境再清理退出时删除文件，清理失败时返回错误中断启动。",
+   "terms": [
+    "OpenMP",
+    "onCreate"
+   ],
+   "window": "            }\n        }\n        let cleanupStartedAt = currentTimeMillis();\n        self.configureOpenMpEnvironment();\n        self.cleanOnExitFiles()?;\n        AppLogger::v(\n            \"OperitApplication\",",
+   "mapped": 375,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 39,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:366",
+   "text": "onCreate 打开 AppDatabase、迁移主题外观并预加载数据库。",
+   "terms": [
+    "AppDatabase",
+    "onCreate"
+   ],
+   "window": "            RuntimeStorePaths::default(),\n        )\n        .map_err(|error| error.to_string())?;\n        crate::data::preferences::ThemeAppearanceMigration::migrate(\n            self.hostManager.runtimeStorageHost.clone().unwrap_or_else(\n                operit_store::RuntimeStorageHost::defaultRunt",
+   "mapped": 402,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 51,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:499",
+   "text": "dispatchPluginLoading 先认领初始包注册表加载，已被认领时直接返回 Ok。",
+   "terms": [
+    "dispatchPluginLoading"
+   ],
+   "window": "        let packageManager = self.toolHandler.getOrCreatePackageManager();\n        let readiness = {\n            let manager = packageManager.lock().map_err(|error| error.to_string())?;\n            if !manager.claimInitialPackageRegistryLoad()? {\n                return Ok(());\n            }\n        ",
+   "mapped": 544,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 66,
+   "ref": "core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:189",
+   "text": "installMarketArtifact 拒绝含 / 或 \\ 或不是纯文件名的文件名。",
+   "terms": [
+    "installMarketArtifact"
+   ],
+   "window": ") -> Result<String, String> {\n    let file_name = file_name.trim();\n    if file_name.is_empty()\n        || file_name.contains(['/', '\\\\'])\n        || Path::new(file_name).file_name().and_then(|name| name.to_str()) != Some(file_name)\n    {\n        return Err(\"Market artifact file name is invalid\".int",
+   "mapped": 196,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 67,
+   "ref": "core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:195",
+   "text": "installMarketArtifact 要求 SHA-256 为 64 位十六进制字符，输入先统一转小写再校验。",
+   "terms": [
+    "installMarketArtifact"
+   ],
+   "window": "        return Err(\"Market artifact file name is invalid\".into());\n    }\n    let digest = expected_sha256.trim().to_ascii_lowercase();\n    if digest.len() != 64 || !digest.bytes().all(|byte| byte.is_ascii_hexdigit()) {\n        return Err(\"Market artifact SHA-256 is invalid\".into());\n    }\n    let pa",
+   "mapped": 202,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 69,
+   "ref": "core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:205",
+   "text": "installMarketArtifact 下载产物文件后以归一化 SHA-256 登记产物文件。",
+   "terms": [
+    "installMarketArtifact"
+   ],
+   "window": "    let result = async {\n        MarketStatsApiService::new().download_asset_to_file(&asset_id, &target, &fs)?;\n        let import = packages.lock().map_err(|error| error.to_string())?\n            .addMarketArtifactFile(target.clone(), digest);\n        Ok(import.await)\n    }.await;\n    if let Some(d",
+   "mapped": 212,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 84,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1514",
+   "text": "setHostManager 把 HostManager 存入 HOST_MANAGER 静态变量。",
+   "terms": [
+    "HOST_MANAGER",
+    "HostManager",
+    "setHostManager"
+   ],
+   "window": "        );\n        return;\n    }\n    *registered = Some(hostManager);\n}\n\n/// Resolves each owner's declared durable commit boundary for ordered failure isolation.",
+   "mapped": 1593,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 91,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1249",
+   "text": "syncApplyOperations 最后发布已应用变更。",
+   "terms": [
+    "syncApplyOperations"
+   ],
+   "window": "        let pending_owners = pending.iter().filter(|op|report.pending.contains(&op.opId)).map(|op|registry.target(op))\n            .collect::<Result<std::collections::BTreeSet<_>, _>>()?;\n        drop(application);\n        operit_store::SyncAppliedChanges::publish(&storage,&report.applied);\n        ",
+   "mapped": 1317,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 93,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1301",
+   "text": "dispatchSynchronizedChatChanges 对有活跃本地流的聊天跳过刷新。",
+   "terms": [
+    "dispatchSynchronizedChatChanges"
+   ],
+   "window": "                            if let Err(error) = core.applySynchronizedChatDeletion(chatId.clone()).await {\n                                AppLogger::e(\"CoreSyncTrace\", &format!(\"sync_apply.chat_deletion_cleanup chatId={chatId}: {error}\"));\n                            }\n                        } els",
+   "mapped": 1369,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 98,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:76",
+   "text": "ThemePreviewAsset 是只交给预览界面的内存资产，不是库记录，预览 API 从不写入它。",
+   "terms": [
+    "ThemePreviewAsset"
+   ],
+   "window": "use operit_util::RuntimeStorageLayout::RUNTIME_SYNC_DIR_PATH;\n\nuse std::collections::BTreeMap;\nuse std::sync::{Arc, Mutex, OnceLock};\nuse tokio::sync::Mutex as AsyncMutex;\n\n/// One in-memory asset handed to the preview surface. It is not a library",
+   "mapped": 76,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 139,
+   "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:316",
+   "text": "buildUserMessageContent 过滤掉空白部分后用空格连接成最终内容。",
+   "terms": [
+    "buildUserMessageContent"
+   ],
+   "window": "            replyTag,\n        ]\n        .into_iter()\n        .filter(|part| !part.trim().is_empty())\n        .collect::<Vec<_>>()\n        .join(\" \"))\n    }",
+   "mapped": 336,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 141,
+   "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:354",
+   "text": "sendMessage 把本次发送登记进 ChatOperationRegistry 并分配递增的操作 id；无 chatId 时聊天键取默认值。",
+   "terms": [
+    "ChatOperationRegistry",
+    "chatId",
+    "sendMessage"
+   ],
+   "window": "            .operations\n            .lock()\n            .expect(\"active chat operations mutex poisoned\")\n            .register(\n                chatKey.clone(),\n                ActiveChatOperation {\n                    cancellationToken: cancellationToken.clone(),",
+   "mapped": 376,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 145,
+   "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:393",
+   "text": "sendMessage 把历史中的图片与媒体链接上限均取 i32::MAX，不再按 ApiPreferences 的每用户回合数截断。",
+   "terms": [
+    "ApiPreferences",
+    "sendMessage"
+   ],
+   "window": "                .expect(\"Message send requires the runtime storage host\"),\n        );\n        let memoryAfterImageLimit =\n            Self::limitImageLinksInChatHistory(memory, i32::MAX);\n        let memoryForRequest =\n            Self::limitMediaLinksInChatHistory(memoryAfterImageLimit, i32::MAX);\n",
+   "mapped": 424,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 162,
+   "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:724",
+   "text": "isolateParticipants 开启时，AI 消息缺持久化作者或缺展示身份时 getMemoryFromMessages 返回错误。",
+   "terms": [
+    "getMemoryFromMessages",
+    "isolateParticipants"
+   ],
+   "window": "                        .and_then(|identity| identity.get(\"participantId\"))\n                        .and_then(serde_json::Value::as_str)\n                        .filter(|id| !id.trim().is_empty())\n                        .ok_or_else(|| AiServiceError::RequestFailed(format!(\n                         ",
+   "mapped": 758,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 169,
+   "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:885",
+   "text": "buildAttachmentTag 对有 VFS 定位的同步附件先在本地解析物理路径并核对存在性与大小。",
+   "terms": [
+    "buildAttachmentTag"
+   ],
+   "window": "        let replica = filesystem.and_then(|files| {\n            let path = attachment.fileToolPath();\n            if ![\"/operitapp/outputs/\", \"/operitapp/workspaces/\", \"/operitapp/data/data/chat_attachments/\", \"/app/workspaces/\", \"/app/outputs/\", \"/app/data/data/chat_attachments/\"].iter().any(|root|",
+   "mapped": 919,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 185,
+   "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1228",
+   "text": "cancelAllOperations 把各聊天的取消错误用分号连接后返回。",
+   "terms": [
+    "cancelAllOperations"
+   ],
+   "window": "                errors.push(format!(\"{chatKey}: {error}\"));\n            }\n        }\n        if errors.is_empty() { Ok(()) } else { Err(AiServiceError::RequestFailed(errors.join(\"; \"))) }\n    }\n\n}",
+   "mapped": 1253,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 191,
+   "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:204",
+   "text": "logMessageTiming 按“阶段 耗时=Nms”记录阶段耗时。",
+   "terms": [
+    "logMessageTiming"
+   ],
+   "window": "        .unwrap_or_default();\n    AppLogger::v_with_level(\n        MESSAGE_PROCESS_TIMING_TAG,\n        &format!(\"{stage} 耗时={elapsed}ms{suffix}\"),\n        operit_util::AppLogger::VERBOSE_LEVEL_2,\n    );\n}",
+   "mapped": 222,
+   "in_change": false
+  },
+  {
+   "page": "agent-chat-branch",
+   "idx": 56,
+   "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1722",
+   "text": "searchChatIdsByContent 的空查询返回空集",
+   "terms": [
+    "searchChatIdsByContent"
+   ],
+   "window": "    /// Loads hydrated messages inside an inclusive zero-based index range.\n    pub fn loadChatMessagesRange(\n        &self,\n        chatId: String,\n        order: String,\n        start: i32,\n        end: i32,",
+   "mapped": 1793,
+   "in_change": false
+  },
+  {
+   "page": "agent-hooks",
+   "idx": 59,
+   "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:46",
+   "text": "不在名单内的阶段返回 None，不创建截止时间。",
+   "terms": [
+    "None"
+   ],
+   "window": "    }\n\n    /// Creates a deadline only for explicitly declared pre-action hook stages.\n    pub fn forStage(stage: &str, manager: &RuntimePackageManager) -> Result<Option<Self>, String> {\n        if Self::stageCreatesDeadline(stage) {\n            Self::fromPreferences(manager).map(Some)\n        } els",
+   "mapped": 55,
+   "in_change": false
+  },
+  {
+   "page": "agent-hooks",
+   "idx": 92,
+   "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:150",
+   "text": "同文件的测试把 after_generate_summary 列为不创建截止时间的阶段。",
+   "terms": [
+    "after_generate_summary"
+   ],
+   "window": "    /// Keeps after-event notifications and custom notification stages outside the before-hook deadline policy.\n    #[test]\n    fn notification_stages_do_not_create_deadlines() {\n        for stage in [\n            \"after_process\",\n            \"after_prepare_history\",\n            \"after_compose_syste",
+   "mapped": null,
+   "in_change": true
+  },
+  {
+   "page": "app-cli",
+   "idx": 93,
+   "ref": "apps/cli/src/gateway.rs:1945",
+   "text": "gateway 启动时按显式或保存的监听配置启动入站监听",
+   "terms": [
+    "gateway"
+   ],
+   "window": "\n/// Starts the listeners selected by explicit or saved configuration.\nasync fn start_listeners(\n    core_application: &operit_core_application::CoreApplication,\n    options: &RunOptions,\n) -> Result<(), String> {\n    if options.no_listen {",
+   "mapped": 2464,
+   "in_change": false
+  },
+  {
+   "page": "plugin-catalog-buildin",
+   "idx": 21,
+   "ref": "plugins/packages/buildin/character_cards/manifest.json:13",
+   "text": "character_cards 的中文显示名是角色卡，中文描述是：创建和编辑 AI 角色，或让多个角色一起群聊；每个角色都有自己的记忆库。",
+   "terms": [
+    "character_cards"
+   ],
+   "window": "    \"en\": \"Characters\"\n  },\n  \"description\": {\n    \"zh\": \"创建和编辑 AI 角色，或让多个角色一起群聊；每个角色都有自己的记忆库。\",\n    \"en\": \"Create AI characters or put several in a group chat; each keeps its own memory library.\"\n  },\n  \"logo\": \"package_logo\",",
+   "mapped": 13,
+   "in_change": false
+  },
+  {
+   "page": "plugin-mcp",
+   "idx": 14,
+   "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:84",
+   "text": "连接失败时，失败详情写入 connectionFailureReasons 并移除缓存客户端",
+   "terms": [
+    "connectionFailureReasons"
+   ],
+   "window": "\n    /// Returns a connected bridge client for a registered MCP server.\n    #[allow(non_snake_case)]\n    pub async fn getOrCreateClient(&self, serverName: &str) -> Option<MCPBridgeClient> {\n        let client = self.getClientForMetadata(serverName)?;\n        if client.connect().await {\n            l",
+   "mapped": 84,
+   "in_change": false
+  },
+  {
+   "page": "plugin-mcp",
+   "idx": 16,
+   "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:84",
+   "text": "连接成功后，客户端写入 clientCache 并清除该服务器的失败原因",
+   "terms": [
+    "clientCache"
+   ],
+   "window": "\n    /// Returns a connected bridge client for a registered MCP server.\n    #[allow(non_snake_case)]\n    pub async fn getOrCreateClient(&self, serverName: &str) -> Option<MCPBridgeClient> {\n        let client = self.getClientForMetadata(serverName)?;\n        if client.connect().await {\n            l",
+   "mapped": 84,
+   "in_change": false
+  },
+  {
+   "page": "plugin-mcp",
+   "idx": 100,
+   "ref": "core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:131",
+   "text": "MCPLocalServer 的 new 创建时确保 MCP 插件目录并加载全部配置",
+   "terms": [
+    "MCPLocalServer"
+   ],
+   "window": "\n    /// Creates an MCP local server with explicit storage-path mapping, file host access, and\n    /// the runtime storage host that owns the extension records it reads.\n    pub fn new(\n        storePaths: RuntimeStorePaths,\n        filesystem: Arc<VisualFileSystem>,\n        storageHost: Arc<dyn ope",
+   "mapped": 172,
+   "in_change": false
+  },
+  {
+   "page": "plugin-skills",
+   "idx": 42,
+   "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:528",
+   "text": "importSkillArchiveBytes 在导入完成后删除临时目录",
+   "terms": [
+    "importSkillArchiveBytes"
+   ],
+   "window": "            &skillsRoot,\n            &tmpDir,\n        );\n        let _ = self.filesystem.deleteFile(&hostPath(&tmpDir), true);\n        result\n    }\n",
+   "mapped": 542,
+   "in_change": false
+  },
+  {
+   "page": "plugin-skills",
+   "idx": 74,
+   "ref": "core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:274",
+   "text": "importSkillFromDirectInput 写入失败时删除已创建的 Skill 目录",
+   "terms": [
+    "Skill",
+    "importSkillFromDirectInput"
+   ],
+   "window": "            &finalDir,\n            trimmedId,\n            trimmedDescription,\n            trimmedContent,\n            attachmentPaths,\n        );\n        if let Err(error) = result {",
+   "mapped": 278,
+   "in_change": false
+  },
+  {
+   "page": "model-catalog",
+   "idx": 24,
+   "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:237",
+   "text": "download 在 HTTP 状态码不在 200-299 时返回带状态码的错误",
+   "terms": [
+    "HTTP",
+    "download"
+   ],
+   "window": "        .executeHttpRequest(HttpRequestData {\n            url: url.to_string(),\n            method: \"GET\".to_string(),\n            headers: vec![(\"User-Agent\".to_string(), \"Operit\".to_string())],\n            body: Vec::new(),\n            formFields: Vec::new(),\n            fileParts: Vec::new(),",
+   "mapped": 270,
+   "in_change": false
+  },
+  {
+   "page": "model-chat-send",
+   "idx": 70,
+   "ref": "docs/chat-send-api.md:91",
+   "text": "文档写明 Flutter 引导目前仅支持文本，附件或回复目标会被拒绝且不清空草稿",
+   "terms": [
+    "Flutter"
+   ],
+   "window": "primary action keep the existing **queue** behavior. **Guide current conversation**\ncalls the dedicated internal `steerMessage(chatId, messageText)` Core route.\n**Interrupt and send** is the only composer action that deliberately combines\n`cancelMessage` with a new ordinary send. Guidance is current",
+   "mapped": 91,
+   "in_change": false
+  },
+  {
+   "page": "model-chat-send",
+   "idx": 105,
+   "ref": "docs/chat-send-api.md:203",
+   "text": "文档写明 continuation 终结不会再次增加原始用户提交计数",
+   "terms": [
+    "continuation"
+   ],
+   "window": "Intermediate replies use `summaryPolicy: \"defer\"`; the final planned reply uses\n`\"after_reply\"` and is the only reply eligible for a completion notification.\nEmpty or speak-false plans leave a user-only record and do not check summaries.\nContinuation finalization\ndoes not increment the original user",
+   "mapped": 203,
+   "in_change": false
+  }
+ ]
+}

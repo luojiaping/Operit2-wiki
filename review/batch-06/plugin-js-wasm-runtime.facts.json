@@ -189,7 +189,7 @@
   },
   {
     "fact": "loadToolPkgFromExternalFile 已删除，外部文件加载改由调用方直接调 loadToolPkgFromArchiveBytes",
-    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:275"
+    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280"
   },
   {
     "fact": "ToolPkgLoader 不再接收 filesystem 参数，归档字节由调用方直接传入 loadToolPkgFromArchiveBytes",
@@ -197,31 +197,31 @@
   },
   {
     "fact": "外部文件加载以 ToolPkgSourceType::EXTERNAL 标记来源",
-    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:123"
+    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:128"
   },
   {
     "fact": "loadToolPkgFromBundledExternalAsset 已删除，捆绑外部资源加载改由调用方直接调 loadToolPkgFromArchiveBytes",
-    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:275"
+    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280"
   },
   {
     "fact": "捆绑外部资源加载时，归档未声明安装范围默认使用 ToolPkgConfigScope::Device",
-    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:482"
+    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:487"
   },
   {
     "fact": "loadToolPkgFromBuiltInAsset 已删除，内置资源加载改由包注册表扫描直接调 loadToolPkgFromArchiveBytes",
-    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:275"
+    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280"
   },
   {
     "fact": "内置资源加载以 ToolPkgSourceType::ASSET 标记来源",
-    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:65"
+    "ref": "core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:69"
   },
   {
     "fact": "loadToolPkgFromMarketFile 已删除，市场文件加载改由 RuntimePackageManager 的导入路径直接调 loadToolPkgFromArchiveBytes",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5189"
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5211"
   },
   {
     "fact": "市场文件加载以 ToolPkgSourceType::MARKET 标记来源",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5186"
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5208"
   },
   {
     "fact": "非内置加载时，归档要求的安装范围与传入范围不一致时返回错误",

@@ -765,67 +765,67 @@
   },
   {
     "fact": "AppleServiceDiscoveryHost 按服务类型缓存共享 Browser",
-    "ref": "hosts/apple/src/service_discovery.rs:137"
+    "ref": "hosts/apple/src/service_discovery.rs:143"
   },
   {
     "fact": "serviceKind 要求服务类型以 .local. 结尾",
-    "ref": "hosts/apple/src/service_discovery.rs:160"
+    "ref": "hosts/apple/src/service_discovery.rs:163"
   },
   {
     "fact": "DNS-SD 错误码 -65570 表示本地网络访问被拒绝",
-    "ref": "hosts/apple/src/service_discovery.rs:150"
+    "ref": "hosts/apple/src/service_discovery.rs:155"
   },
   {
     "fact": "decodeTxt 按长度前缀切分 TXT 记录",
-    "ref": "hosts/apple/src/service_discovery.rs:179"
+    "ref": "hosts/apple/src/service_discovery.rs:182"
   },
   {
     "fact": "TXT 记录条目以 key=value 形式拆分，缺等号时报错",
-    "ref": "hosts/apple/src/service_discovery.rs:189"
+    "ref": "hosts/apple/src/service_discovery.rs:196"
   },
   {
     "fact": "encodeTxt 以单字节长度前缀编码每条 TXT 属性",
-    "ref": "hosts/apple/src/service_discovery.rs:200"
+    "ref": "hosts/apple/src/service_discovery.rs:204"
   },
   {
     "fact": "同时解码 IPv4（family 2）与 IPv6（family 30）的 Darwin 地址",
-    "ref": "hosts/apple/src/service_discovery.rs:223"
+    "ref": "hosts/apple/src/service_discovery.rs:228"
   },
   {
     "fact": "BrowserState 的 snapshot 在守护进程失败时返回错误而不返回空设备列表",
-    "ref": "hosts/apple/src/service_discovery.rs:36"
+    "ref": "hosts/apple/src/service_discovery.rs:34"
   },
   {
     "fact": "Worker 启动时以 recv_timeout 等待最长 3 秒的操作初始化",
-    "ref": "hosts/apple/src/service_discovery.rs:76"
+    "ref": "hosts/apple/src/service_discovery.rs:82"
   },
   {
     "fact": "discover 要求 timeoutMs 为正，超时为 0 时报错",
-    "ref": "hosts/apple/src/service_discovery.rs:666"
+    "ref": "hosts/apple/src/service_discovery.rs:701"
   },
   {
     "fact": "discover 刷新浏览器后等待 timeoutMs 再返回快照",
-    "ref": "hosts/apple/src/service_discovery.rs:669"
+    "ref": "hosts/apple/src/service_discovery.rs:701"
   },
   {
     "fact": "已有记录通过 callback(record) 立即回放给订阅者",
-    "ref": "hosts/apple/src/service_discovery.rs:700"
+    "ref": "hosts/apple/src/service_discovery.rs:737"
   },
   {
     "fact": "取消订阅时 Drop 实现只移除本次订阅的回调",
-    "ref": "hosts/apple/src/service_discovery.rs:124"
+    "ref": "hosts/apple/src/service_discovery.rs:129"
   },
   {
     "fact": "supportsAdvertisement 返回 true",
-    "ref": "hosts/apple/src/service_discovery.rs:630"
+    "ref": "hosts/apple/src/service_discovery.rs:666"
   },
   {
     "fact": "调用 DNSServiceRegister 向 Bonjour 守护进程注册服务",
-    "ref": "hosts/apple/src/service_discovery.rs:583"
+    "ref": "hosts/apple/src/service_discovery.rs:620"
   },
   {
     "fact": "localAddresses 委托给 operit_host_native_common 的 localNetworkAddresses",
-    "ref": "hosts/apple/src/service_discovery.rs:625"
+    "ref": "hosts/apple/src/service_discovery.rs:661"
   },
   {
     "fact": "hosts/macos 把 AppleFileSystemHost 重命名为 MacosFileSystemHost 导出",

@@ -33,7 +33,7 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - `AppleTtsSynthesisHost` — TTS 合成 Host（`hosts/apple/src/tools/tts/mod.rs:20`）。
 - `AppleTtsPlaybackHost` — TTS 播放 Host（`hosts/apple/src/tools/tts/mod.rs:25`）。
 - `AppleLocalInferenceHost` — 本地推理 Host（`hosts/apple/src/tools/local_inference/mod.rs:20`）。
-- `AppleServiceDiscoveryHost` — Bonjour 服务发现 Host（`hosts/apple/src/service_discovery.rs:136`）。
+- `AppleServiceDiscoveryHost` — Bonjour 服务发现 Host（`hosts/apple/src/service_discovery.rs:142`）。
 - 主入口：`createRuntimeHostManager`（`hosts/macos/src/lib.rs:46`）。
 - 数据流向：Core 调 `HostManager` 注册的 Host → Host 调系统命令、系统框架或应用方回调 → 结果返回 Core（`hosts/macos/src/lib.rs:55`）。
 
@@ -185,22 +185,22 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 ### 服务发现：Bonjour
 
 - Apple 服务发现走 Bonjour 守护进程，遵循系统本地网络权限（`hosts/apple/src/service_discovery.rs:1`）。
-- `AppleServiceDiscoveryHost` 按服务类型缓存共享 `Browser`（`hosts/apple/src/service_discovery.rs:137`）。
-- `serviceKind` 要求服务类型以 `.local.` 结尾（`hosts/apple/src/service_discovery.rs:160`）。
-- DNS-SD 错误码 `-65570` 表示本地网络访问被拒绝（`hosts/apple/src/service_discovery.rs:150`）。
-- `decodeTxt` 按长度前缀切分 TXT 记录（`hosts/apple/src/service_discovery.rs:179`）。
-- TXT 记录条目以 key=value 形式拆分，缺等号时报错（`hosts/apple/src/service_discovery.rs:189`）。
-- `encodeTxt` 以单字节长度前缀编码每条 TXT 属性（`hosts/apple/src/service_discovery.rs:200`）。
-- 同时解码 IPv4（family 2）与 IPv6（family 30）的 Darwin 地址（`hosts/apple/src/service_discovery.rs:223`）。
-- `BrowserState` 的 `snapshot` 在守护进程失败时返回错误而不返回空设备列表（`hosts/apple/src/service_discovery.rs:36`）。
-- Worker 启动时以 `recv_timeout` 等待最长 3 秒的操作初始化（`hosts/apple/src/service_discovery.rs:76`）。
-- `discover` 要求 `timeoutMs` 为正，超时为 0 时报错（`hosts/apple/src/service_discovery.rs:666`）。
-- `discover` 刷新浏览器后等待 `timeoutMs` 再返回快照（`hosts/apple/src/service_discovery.rs:669`）。
-- 已有记录通过 `callback(record)` 立即回放给订阅者（`hosts/apple/src/service_discovery.rs:700`）。
-- 取消订阅时 `Drop` 实现只移除本次订阅的回调（`hosts/apple/src/service_discovery.rs:124`）。
-- `supportsAdvertisement` 返回 `true`（`hosts/apple/src/service_discovery.rs:630`）。
-- 调用 `DNSServiceRegister` 向 Bonjour 守护进程注册服务（`hosts/apple/src/service_discovery.rs:583`）。
-- `localAddresses` 委托给 `operit_host_native_common` 的 `localNetworkAddresses`（`hosts/apple/src/service_discovery.rs:625`）。
+- `AppleServiceDiscoveryHost` 按服务类型缓存共享 `Browser`（`hosts/apple/src/service_discovery.rs:143`）。
+- `serviceKind` 要求服务类型以 `.local.` 结尾（`hosts/apple/src/service_discovery.rs:163`）。
+- DNS-SD 错误码 `-65570` 表示本地网络访问被拒绝（`hosts/apple/src/service_discovery.rs:155`）。
+- `decodeTxt` 按长度前缀切分 TXT 记录（`hosts/apple/src/service_discovery.rs:182`）。
+- TXT 记录条目以 key=value 形式拆分，缺等号时报错（`hosts/apple/src/service_discovery.rs:196`）。
+- `encodeTxt` 以单字节长度前缀编码每条 TXT 属性（`hosts/apple/src/service_discovery.rs:204`）。
+- 同时解码 IPv4（family 2）与 IPv6（family 30）的 Darwin 地址（`hosts/apple/src/service_discovery.rs:228`）。
+- `BrowserState` 的 `snapshot` 在守护进程失败时返回错误而不返回空设备列表（`hosts/apple/src/service_discovery.rs:34`）。
+- Worker 启动时以 `recv_timeout` 等待最长 3 秒的操作初始化（`hosts/apple/src/service_discovery.rs:82`）。
+- `discover` 要求 `timeoutMs` 为正，超时为 0 时报错（`hosts/apple/src/service_discovery.rs:701`）。
+- `discover` 刷新浏览器后等待 `timeoutMs` 再返回快照（`hosts/apple/src/service_discovery.rs:701`）。
+- 已有记录通过 `callback(record)` 立即回放给订阅者（`hosts/apple/src/service_discovery.rs:737`）。
+- 取消订阅时 `Drop` 实现只移除本次订阅的回调（`hosts/apple/src/service_discovery.rs:129`）。
+- `supportsAdvertisement` 返回 `true`（`hosts/apple/src/service_discovery.rs:666`）。
+- 调用 `DNSServiceRegister` 向 Bonjour 守护进程注册服务（`hosts/apple/src/service_discovery.rs:620`）。
+- `localAddresses` 委托给 `operit_host_native_common` 的 `localNetworkAddresses`（`hosts/apple/src/service_discovery.rs:661`）。
 
 ### 浏览器（macOS 专属）
 
@@ -268,7 +268,7 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - `AppleLocalInferenceHost` — 本地推理 Host（`hosts/apple/src/tools/local_inference/mod.rs:20`）。
 - `AppleLocalInferenceCommand` — 本地推理命令，含方法名与请求 JSON（`hosts/apple/src/tools/local_inference/mod.rs:14`）。
 - `AppleTtsPlaybackCommand` — TTS 播放命令，含命令名、音频路径与播放请求（`hosts/apple/src/tools/tts/mod.rs:13`）。
-- `AppleServiceDiscoveryHost` — Bonjour 服务发现 Host（`hosts/apple/src/service_discovery.rs:136`）。
+- `AppleServiceDiscoveryHost` — Bonjour 服务发现 Host（`hosts/apple/src/service_discovery.rs:142`）。
 - `AppleFileOpener` — 打开单个文件的回调函数类型（`hosts/apple/src/tools/fs/mod.rs:22`）。
 - `createRuntimeHostManager` — macOS 的运行时 Host 管理器组装入口（`hosts/macos/src/lib.rs:46`）。
 - `processIsolation` — 进程沙盒状态判定（`hosts/apple/src/sandbox.rs:6`）。
@@ -302,9 +302,9 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 
 ### 服务发现订阅
 
-1. 调用方调 `subscribe`，按服务类型取共享浏览器（`hosts/apple/src/service_discovery.rs:683`）。
-2. 已有记录通过 `callback(record)` 立即回放给订阅者（`hosts/apple/src/service_discovery.rs:700`）。
-3. 取消订阅时 `Drop` 实现只移除本次订阅的回调（`hosts/apple/src/service_discovery.rs:124`）。
+1. 调用方调 `subscribe`，按服务类型取共享浏览器（`hosts/apple/src/service_discovery.rs:720`）。
+2. 已有记录通过 `callback(record)` 立即回放给订阅者（`hosts/apple/src/service_discovery.rs:737`）。
+3. 取消订阅时 `Drop` 实现只移除本次订阅的回调（`hosts/apple/src/service_discovery.rs:129`）。
 
 ### 应用安装（macOS）
 

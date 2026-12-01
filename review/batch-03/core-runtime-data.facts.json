@@ -236,8 +236,8 @@
     "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:618"
   },
   {
-    "fact": "其余偏好文件默认写入 PreferencesDataStore::new(filePath)。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:625"
+    "fact": "其余偏好文件默认写入 PreferencesDataStore::newWithStoragePath(self.storageHost.clone(), filePath)。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:626"
   },
   {
     "fact": "非字符串偏好值经 toTargetNativePreferenceEntry 转为目标原生条目。",
@@ -348,32 +348,32 @@
     "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:10"
   },
   {
-    "fact": "插件注册表用 PLUGINS、INSTALLED_PLUGIN_IDS、BUILTINS_INITIALIZED 三个 OnceLock 全局静态量保存状态。",
+    "fact": "插件注册表按运行时分状态：PluginRegistryState 含 plugins、installedIds、builtinsInitialized 三个 Mutex 字段，各运行时状态由 PLUGIN_REGISTRY_STATES 全局映射保存。",
     "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:19"
   },
   {
     "fact": "PluginRegistry::register 按 id 去重替换：先 retain 掉同 id 的已注册插件再 push。",
-    "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:27"
+    "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:51"
   },
   {
     "fact": "register 记录 plugin.registry.register 日志并带 pluginId。",
-    "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:34"
-  },
-  {
-    "fact": "initializeBuiltins 用 BUILTINS_INITIALIZED 布尔门控保证内置插件只初始化一次。",
-    "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:46"
-  },
-  {
-    "fact": "注册 ToolboxPlugin 与 ToolPkgCommonBridgePlugin::new(toolpkg_runtime)，随后调 installAll。",
     "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:59"
   },
   {
+    "fact": "initializeBuiltins 用 builtinsInitialized 布尔门控保证每个运行时内置插件只初始化一次。",
+    "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:67"
+  },
+  {
+    "fact": "注册 ToolboxPlugin 与 ToolPkgCommonBridgePlugin::new(toolpkg_runtime)，随后调 installAll。",
+    "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:84"
+  },
+  {
     "fact": "克隆插件列表并记录 plugin.registry.install.scan 日志，含 pluginCount。",
-    "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:75"
+    "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:102"
   },
   {
     "fact": "每个插件只安装一次：已安装 id 集合 insert 成功才调 plugin.register()。",
-    "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:90"
+    "ref": "core/crates/runtime/application/src/plugins/PluginRegistry.rs:116"
   },
   {
     "fact": "BuiltinPluginAssets.rs 全文件只有一行 include!，引入构建期生成的 builtin_plugin_assets.rs。",
@@ -421,7 +421,7 @@
   },
   {
     "fact": "无钩子时直接返回空 BTreeMap。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatLifecycleHookBridge.rs:104"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatLifecycleHookBridge.rs:102"
   },
   {
     "fact": "钩子超时预算取自 ApiPreferences::getToolPkgPreHookTimeoutSeconds，经 ToolPkgPreHookTimeout::fromSeconds 换算。",
