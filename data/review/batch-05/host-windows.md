@@ -110,7 +110,7 @@ Terminal 动作启动 `cmd.exe` 加 /k（`hosts/windows/src/tools/runtime/mod.rs
 ### daemon：命名管道控制端点
 
 `control_endpoint` 把身份控制端点解析为命名管道路径，不使用文件系统 socket 探测（`hosts/windows/src/daemon.rs:29`）。
-控制端点路径格式为 operit2- 加身份哈希加 -control 的命名管道名（`hosts/windows/src/daemon.rs:30`）。
+控制端点路径格式为 operit2- 加目录哈希前 20 位加身份哈希加 -control 的命名管道名（`hosts/windows/src/daemon.rs:32`）。
 `ensure_private_dir` 用 `create_dir_all` 创建 daemon 目录（`hosts/windows/src/daemon.rs:35`）。
 `private_open_options` 返回未附加额外权限设置的 `OpenOptions`，daemon 文件继承身份目录的 Windows 权限（`hosts/windows/src/daemon.rs:39`）。
 `cleanup_endpoint` 直接返回成功，把命名管道生命周期留给内核与打开的句柄（`hosts/windows/src/daemon.rs:45`）。

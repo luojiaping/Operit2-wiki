@@ -25,7 +25,7 @@ date: 2026-11-11
 ## AI 速览
 
 - `CoreNode` — 一个运行 Operit Core 的应用实例（`docs/core-node-space-binding-architecture.md:39`）
-- `OperitApplication` — 单节点业务运行时（`core/crates/runtime/application/src/core/application/OperitApplication.rs:120`）
+- `OperitApplication` — 单节点业务运行时（`core/crates/runtime/application/src/core/application/OperitApplication.rs:126`）
 - `LocalCoreProxy` — 本机类型化代理，包起 OperitApplication（`core/crates/proxy/local/src/lib.rs:34`）
 - `HostManager` — 本节点宿主能力集（`core/crates/foundation/host-api/src/HostManager.rs:139`）
 - `CoreApplication` — 组装根，拥有一棵运行中的 Core 树（`core/crates/application/core/src/lib.rs:69`）
@@ -313,7 +313,7 @@ Router 在比较写入前验证目标属于 `Space` 且 `Link` 路由可达（`d
 | 符号 | 职责 | 引用 |
 | --- | --- | --- |
 | `CoreNode` | 一个运行 Operit Core 的应用实例（架构概念，代码中无同名 struct） | `docs/core-node-space-binding-architecture.md:39` |
-| `OperitApplication` | 单节点业务运行时 | `core/crates/runtime/application/src/core/application/OperitApplication.rs:120` |
+| `OperitApplication` | 单节点业务运行时 | `core/crates/runtime/application/src/core/application/OperitApplication.rs:126` |
 | `LocalCoreProxy` | 本机类型化代理，包起 OperitApplication | `core/crates/proxy/local/src/lib.rs:34` |
 | `HostManager` | 本节点宿主能力集 | `core/crates/foundation/host-api/src/HostManager.rs:139` |
 | `CoreApplication` | 组装根，拥有一棵运行中的 Core 树 | `core/crates/application/core/src/lib.rs:69` |

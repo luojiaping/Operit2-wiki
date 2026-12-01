@@ -16,7 +16,7 @@ date: 2026-11-11
 
 技能不走冒号命名：调用方用 use_package 工具传 `package_name` 参数激活（core/crates/tool/services/src/tools/ToolRegistration.rs:84）。
 
-命中技能时，激活返回 `getSkillSystemPrompt` 生成的指令提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:434）。
+命中技能时，激活返回 `getSkillSystemPrompt` 生成的指令提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:448）。
 
 JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_execution_provider()` 创建（core/crates/tool/services/src/tools/PackageToolExecutor.rs:81），具体 JS 引擎随 Host 而异；Core 侧的适配与调度逻辑本身是平台无关的 Rust 代码。
 
@@ -32,7 +32,7 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 - `materializeToolPkgResource` — 把 ToolPkg 资源物化为文件并返回 VFS 路径（core/crates/tool/services/src/tools/ToolJsRuntime.rs:110）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:178）
 - `invokeToolPkgIpc` — 调用 ToolPkg IPC 目标，带分阶段计时（core/crates/tool/services/src/tools/ToolJsRuntime.rs:243）
 - `inferToolPkgRuntime` — 按上下文键前缀推断 ToolPkg 运行时种类（core/crates/tool/services/src/tools/ToolJsRuntime.rs:552）
-- 主入口函数：包工具 PackageToolExecutor 的 `invokeAndStreamAsync`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:80），技能 SkillManager 的 `refreshAvailableSkills`（core/crates/tool/services/src/tools/skill/SkillManager.rs:53），MCP MCPToolExecutor 的 `invoke`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:337）
+- 主入口函数：包工具 PackageToolExecutor 的 `invokeAndStreamAsync`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:80），技能 SkillManager 的 `refreshAvailableSkills`（core/crates/tool/services/src/tools/skill/SkillManager.rs:67），MCP MCPToolExecutor 的 `invoke`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:337）
 - 数据流向一句话：模型发 `packageName:toolName` 或 `server_name:tool_name` 调用 → 对应执行器校验 → 包调用进 Host JS 执行器或技能提示词进上下文、MCP 调用经桥接客户端发往服务器 → 结构化结果转回 `ToolResult`。
 
 ## 核心机制
@@ -52,51 +52,51 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 ### 技能加载与管理
 
 - `SkillPackage` 由 `name`、`description`、`directory` 与 `skillFile` 四个字段组成，`directory` 与 `skillFile` 均为 `PathBuf`（core/crates/tool/services/src/tools/skill/SkillPackage.rs:6）（core/crates/tool/services/src/tools/skill/SkillPackage.rs:13）
-- SkillManager 在 device 与 space 两个位置扫描技能（core/crates/tool/services/src/tools/skill/SkillManager.rs:65）
-- 同一技能名在另一 scope 已有属主记录时，该 scope 的扫描结果被跳过（core/crates/tool/services/src/tools/skill/SkillManager.rs:83）
-- device 位置的技能会登记到 ExtensionStore，元数据 `visible` 为 `true`（core/crates/tool/services/src/tools/skill/SkillManager.rs:94）
-- 登记记录的 `sourceName` 与扫描结果不一致时，技能不予加载并报错 `Skill content does not match its registered location`（core/crates/tool/services/src/tools/skill/SkillManager.rs:87）
-- 扫描某位置时，属主记录的 `scope` 与该位置不一致的技能会被跳过（core/crates/tool/services/src/tools/skill/SkillManager.rs:83）
-- space 位置磁盘上有目录但不在记录中的技能会被跳过（core/crates/tool/services/src/tools/skill/SkillManager.rs:69）
-- 技能文件优先取 `SKILL.md`，不存在时改用 `skill.md`（core/crates/tool/services/src/tools/skill/SkillManager.rs:127）
-- 两个文件都不存在时报错 Missing SKILL.md in {目录}（core/crates/tool/services/src/tools/skill/SkillManager.rs:134）
-- `SKILL.md` 前置元数据中 `name` 为空时，用目录名作为技能名（core/crates/tool/services/src/tools/skill/SkillManager.rs:137）
-- 同名技能重复扫描时报错 `Duplicate scanned skill name`（core/crates/tool/services/src/tools/skill/SkillManager.rs:99）
-- `getAvailableSkills` 返回 `refreshAvailableSkills` 扫描到的有效技能包集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:174）
-- `getSkillLoadErrors` 返回扫描过程的错误集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:188）
-- `getBundledExternalSkillCandidates` 列出已打包但尚未安装的外部技能（core/crates/tool/services/src/tools/skill/SkillManager.rs:212）
-- `importBundledExternalSkill` 导入已安装的技能时就地更新：新版先写入暂存目录，旧版移入 previous 备份后再替换，并保留原有设置（core/crates/tool/services/src/tools/skill/SkillManager.rs:288）（core/crates/tool/services/src/tools/skill/SkillManager.rs:301）
+- SkillManager 在 device 与 space 两个位置扫描技能（core/crates/tool/services/src/tools/skill/SkillManager.rs:79）
+- 同一技能名在另一 scope 已有属主记录时，该 scope 的扫描结果被跳过（core/crates/tool/services/src/tools/skill/SkillManager.rs:97）
+- device 位置的技能会登记到 ExtensionStore，元数据 `visible` 为 `true`（core/crates/tool/services/src/tools/skill/SkillManager.rs:108）
+- 登记记录的 `sourceName` 与扫描结果不一致时，技能不予加载并报错 `Skill content does not match its registered location`（core/crates/tool/services/src/tools/skill/SkillManager.rs:101）
+- 扫描某位置时，属主记录的 `scope` 与该位置不一致的技能会被跳过（core/crates/tool/services/src/tools/skill/SkillManager.rs:97）
+- space 位置磁盘上有目录但不在记录中的技能会被跳过（core/crates/tool/services/src/tools/skill/SkillManager.rs:83）
+- 技能文件优先取 `SKILL.md`，不存在时改用 `skill.md`（core/crates/tool/services/src/tools/skill/SkillManager.rs:141）
+- 两个文件都不存在时报错 Missing SKILL.md in {目录}（core/crates/tool/services/src/tools/skill/SkillManager.rs:148）
+- `SKILL.md` 前置元数据中 `name` 为空时，用目录名作为技能名（core/crates/tool/services/src/tools/skill/SkillManager.rs:151）
+- 同名技能重复扫描时报错 `Duplicate scanned skill name`（core/crates/tool/services/src/tools/skill/SkillManager.rs:113）
+- `getAvailableSkills` 返回 `refreshAvailableSkills` 扫描到的有效技能包集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:188）
+- `getSkillLoadErrors` 返回扫描过程的错误集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:202）
+- `getBundledExternalSkillCandidates` 列出已打包但尚未安装的外部技能（core/crates/tool/services/src/tools/skill/SkillManager.rs:226）
+- `importBundledExternalSkill` 导入已安装的技能时就地更新：新版先写入暂存目录，旧版移入 previous 备份后再替换，并保留原有设置（core/crates/tool/services/src/tools/skill/SkillManager.rs:302）
 - 快速插件创建所用的内置技能名为 `PackageBuilder`（core/crates/tool/services/src/tools/skill/SkillManager.rs:15）
-- `ensureQuickPluginCreatorBundledSkill` 在 `PackageBuilder` 技能不存在时导入它，已存在则直接返回（core/crates/tool/services/src/tools/skill/SkillManager.rs:409）（core/crates/tool/services/src/tools/skill/SkillManager.rs:15）
-- `readSkillContent` 读取已安装技能的 `SKILL.md` 文件内容（core/crates/tool/services/src/tools/skill/SkillManager.rs:424）
-- `getSkillSystemPrompt` 生成的提示词以 `Using package (Skill):` 技能名与 `Use Time` 开头，并写明执行策略与描述（core/crates/tool/services/src/tools/skill/SkillManager.rs:434）（core/crates/tool/services/src/tools/skill/SkillManager.rs:445）
-- 提示词包含 `SKILL.md` 路径与技能目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:450）
+- `ensureQuickPluginCreatorBundledSkill` 在 `PackageBuilder` 技能不存在时导入它，已存在则直接返回（core/crates/tool/services/src/tools/skill/SkillManager.rs:423）（core/crates/tool/services/src/tools/skill/SkillManager.rs:15）
+- `readSkillContent` 读取已安装技能的 `SKILL.md` 文件内容（core/crates/tool/services/src/tools/skill/SkillManager.rs:438）
+- `getSkillSystemPrompt` 生成的提示词以 `Using package (Skill):` 技能名与 `Use Time` 开头，并写明执行策略与描述（core/crates/tool/services/src/tools/skill/SkillManager.rs:448）（core/crates/tool/services/src/tools/skill/SkillManager.rs:456）
+- 提示词包含 `SKILL.md` 路径与技能目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:464）
 - 提示词包含技能目录的目录树与 `SKILL.md` 全文（core/crates/tool/services/src/tools/skill/SkillManager.rs:461）
-- `deleteSkill` 删除 `ExtensionStore` 中的 `skill` 记录，返回删除是否成功（core/crates/tool/services/src/tools/skill/SkillManager.rs:470）
-- 技能根目录取自 `paths.skills_dir()`（core/crates/tool/services/src/tools/skill/SkillManager.rs:684）
+- `deleteSkill` 通过 `extensionStore()` 删除 `skill` 记录，返回删除是否成功（core/crates/tool/services/src/tools/skill/SkillManager.rs:484）
+- 技能根目录取自 `paths.skills_dir()`（core/crates/tool/services/src/tools/skill/SkillManager.rs:698）
 
 ### 技能压缩包导入
 
-- 导入技能压缩包时先解压到技能根目录父目录下的 .import_tmp_{uuid} 暂存目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:498）
-- 导入完成后删除临时目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:514）
-- 导入时压缩包内只有一个子目录，则以它为搜索根（core/crates/tool/services/src/tools/skill/SkillManager.rs:536）
-- 导入时可指定压缩包内的子目录作为搜索起点（core/crates/tool/services/src/tools/skill/SkillManager.rs:541）
-- `safeChildPath` 只接受 `Normal` 路径组件，其他组件报错 `Invalid import path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:908）
-- 导入时先找搜索根下的直接 `SKILL.md`，找不到则递归查找整个子树（core/crates/tool/services/src/tools/skill/SkillManager.rs:860）（core/crates/tool/services/src/tools/skill/SkillManager.rs:878）
-- 递归查找不到 `SKILL.md` 时，导入报错 `No SKILL.md found in the imported zip`（core/crates/tool/services/src/tools/skill/SkillManager.rs:558）
-- 指定子目录导入时找不到 `SKILL.md`，报错 `No SKILL.md found in the selected import path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:556）
-- 导入的技能名优先取 `SKILL.md` 元数据的 `name`（core/crates/tool/services/src/tools/skill/SkillManager.rs:612）（core/crates/tool/services/src/tools/skill/SkillManager.rs:136）
-- 导入命名都为空时用 `skill` 作为目录名（core/crates/tool/services/src/tools/skill/SkillManager.rs:634）
-- 导入目标已存在同名技能时报错 `Skill already exists in an installation location`（core/crates/tool/services/src/tools/skill/SkillManager.rs:641）
+- 导入技能压缩包时先解压到技能根目录父目录下的 .import_tmp_{uuid} 暂存目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:512）
+- 导入完成后删除临时目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:528）
+- 导入时压缩包内只有一个子目录，则以它为搜索根（core/crates/tool/services/src/tools/skill/SkillManager.rs:550）
+- 导入时可指定压缩包内的子目录作为搜索起点（core/crates/tool/services/src/tools/skill/SkillManager.rs:555）
+- `safeChildPath` 只接受 `Normal` 路径组件，其他组件报错 `Invalid import path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:922）
+- 导入时先找搜索根下的直接 `SKILL.md`，找不到则递归查找整个子树（core/crates/tool/services/src/tools/skill/SkillManager.rs:874）（core/crates/tool/services/src/tools/skill/SkillManager.rs:892）
+- 递归查找不到 `SKILL.md` 时，导入报错 `No SKILL.md found in the imported zip`（core/crates/tool/services/src/tools/skill/SkillManager.rs:572）
+- 指定子目录导入时找不到 `SKILL.md`，报错 `No SKILL.md found in the selected import path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:570）
+- 导入的技能名优先取 `SKILL.md` 元数据的 `name`（core/crates/tool/services/src/tools/skill/SkillManager.rs:626）（core/crates/tool/services/src/tools/skill/SkillManager.rs:150）
+- 导入命名都为空时用 `skill` 作为目录名（core/crates/tool/services/src/tools/skill/SkillManager.rs:648）
+- 导入目标已存在同名技能时报错 `Skill already exists in an installation location`（core/crates/tool/services/src/tools/skill/SkillManager.rs:655）
 
 ### 技能元数据解析
 
-- 解析技能元数据时先读开头的 `---` frontmatter 块（core/crates/tool/services/src/tools/skill/SkillManager.rs:710）
-- frontmatter 中 `name` 或 `description` 缺失时，扫描文件前 40 行补齐（core/crates/tool/services/src/tools/skill/SkillManager.rs:719）
-- 导入打包技能资产时，相对路径只接受 `Normal` 组件，否则报错 `Invalid plugin type asset path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:762）
-- 写入打包技能前，先把旧技能目录移入 previous 备份，再把准备好的新目录移入原位（core/crates/tool/services/src/tools/skill/SkillManager.rs:346）
-- 目录树文本按目录在前、文件在后排序，同类按名称不区分大小写排序（core/crates/tool/services/src/tools/skill/SkillManager.rs:793）
-- 解压 zip 时拒绝 `enclosed_name` 为空的条目，报错 `Zip entry is outside target dir`（core/crates/tool/services/src/tools/skill/SkillManager.rs:825）
+- 解析技能元数据时先读开头的 `---` frontmatter 块（core/crates/tool/services/src/tools/skill/SkillManager.rs:724）
+- frontmatter 中 `name` 或 `description` 缺失时，扫描文件前 40 行补齐（core/crates/tool/services/src/tools/skill/SkillManager.rs:733）
+- 导入打包技能资产时，相对路径只接受 `Normal` 组件，否则报错 `Invalid plugin type asset path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:776）
+- 写入打包技能前，先把旧技能目录移入 previous 备份，再把准备好的新目录移入原位（core/crates/tool/services/src/tools/skill/SkillManager.rs:360）
+- 目录树文本按目录在前、文件在后排序，同类按名称不区分大小写排序（core/crates/tool/services/src/tools/skill/SkillManager.rs:807）
+- 解压 zip 时拒绝 `enclosed_name` 为空的条目，报错 `Zip entry is outside target dir`（core/crates/tool/services/src/tools/skill/SkillManager.rs:839）
 
 ### MCP 服务器注册与连接
 
@@ -107,13 +107,13 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 - `getRegisteredServers` 返回全部已注册 MCP 服务器配置的克隆（core/crates/tool/services/src/tools/mcp/MCPManager.rs:55）
 - `getLastConnectionFailureReason` 返回某服务器最近一次连接失败的原因（core/crates/tool/services/src/tools/mcp/MCPManager.rs:69）
 - `getClientForMetadata` 不发起网络 I/O，未缓存时新建一个未连接的 `MCPBridgeClient` 返回（core/crates/tool/services/src/tools/mcp/MCPManager.rs:79）
-- `getOrCreateClient` 优先返回 `ping` 成功的缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:84）（core/crates/tool/services/src/tools/mcp/MCPManager.rs:92）
-- 重连失败时记录失败原因并从缓存移除客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:110）
-- 未注册的服务器名返回 `None` 并记录 `Server is not registered in MCPManager.`（core/crates/tool/services/src/tools/mcp/MCPManager.rs:130）
-- `registerServer` 注册或替换配置，同时清除失败原因与缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:162）
-- `registerServerFromEndpoint` 用 `capabilities` ["tools"] 注册服务器（core/crates/tool/services/src/tools/mcp/MCPManager.rs:170）（core/crates/tool/services/src/tools/mcp/MCPManager.rs:182）
-- `unregisterServer` 移除配置与失败原因并断开缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:192）
-- `shutdown` 断开全部缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:201）
+- `getOrCreateClient` 不再走 ping 缓存快返：它取缓存或新建的客户端后直接调 `connect()`，成功才入缓存返回，失败则从缓存移除并记录失败原因（core/crates/tool/services/src/tools/mcp/MCPManager.rs:84）
+- 连接失败时记录失败原因并从缓存移除客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:94）
+- 未注册的服务器名，`getOrCreateClient` 返回 `None`，且不再记录失败原因（core/crates/tool/services/src/tools/mcp/MCPManager.rs:84）（core/crates/tool/services/src/tools/mcp/MCPManager.rs:96）
+- `registerServer` 注册或替换配置，同时清除失败原因与缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:104）
+- `registerServerFromEndpoint` 用 `capabilities` ["tools"] 注册服务器（core/crates/tool/services/src/tools/mcp/MCPManager.rs:112）（core/crates/tool/services/src/tools/mcp/MCPManager.rs:124）
+- `unregisterServer` 移除配置与失败原因并断开缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:134）
+- `shutdown` 断开全部缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:143）
 
 ### MCP 工具调用
 
@@ -208,12 +208,12 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 
 ### 技能激活
 
-1. SkillManager 的 `refreshAvailableSkills` 扫描 device 与 space 两个位置（core/crates/tool/services/src/tools/skill/SkillManager.rs:53）
-2. 扫描按 `SKILL.md` 优先、`skill.md` 兜底解析元数据，冲突与缺失记入错误集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:127）
+1. SkillManager 的 `refreshAvailableSkills` 扫描 device 与 space 两个位置（core/crates/tool/services/src/tools/skill/SkillManager.rs:67）
+2. 扫描按 `SKILL.md` 优先、`skill.md` 兜底解析元数据，冲突与缺失记入错误集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:141）
 3. 模型调用 use_package 工具，`package_name` 参数指定技能名（core/crates/tool/services/src/tools/ToolRegistration.rs:84）
-4. `executeUsePackageTool` 调 `usePackage` 执行激活（core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1117）（core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1065）
-5. 命中技能时返回 `getSkillSystemPrompt` 生成的提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:434）
-6. `getSkillSystemPrompt` 生成含目录树与 `SKILL.md` 全文的激活提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:434）（core/crates/tool/services/src/tools/skill/SkillManager.rs:465）
+4. `executeUsePackageTool` 调 `usePackage` 执行激活（core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1137）（core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1084）
+5. 命中技能时返回 `getSkillSystemPrompt` 生成的提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:448）
+6. `getSkillSystemPrompt` 生成含目录树与 `SKILL.md` 全文的激活提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:448）（core/crates/tool/services/src/tools/skill/SkillManager.rs:476）
 
 ### MCP 工具调用
 

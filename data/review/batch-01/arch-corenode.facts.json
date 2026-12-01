@@ -545,11 +545,11 @@
   },
   {
     "fact": "OperitApplication 是应用实例的结构。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:120"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:126"
   },
   {
     "fact": "newWithContext(hostManager) 从 HostManager 创建应用实例。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:143"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:150"
   },
   {
     "fact": "普通请求（ordinary request）进入 LocalCoreProxy。",

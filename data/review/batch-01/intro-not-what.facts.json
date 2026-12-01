@@ -85,23 +85,23 @@
   },
   {
     "fact": "ModelConfigManager 经 preferenceStore 用 PreferencesDataStore::newWithStorage 打开模型配置存储",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:156"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:162"
   },
   {
     "fact": "PreferencesDataStore::newWithStorage 创建 Space 偏好存储",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2968"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2982"
   },
   {
     "fact": "偏好存储为存储路径创建 PreferencesSyncDescriptor 形式的 syncDescriptor",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2999"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3013"
   },
   {
     "fact": "偏好存储挂接 syncOperationStore",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3005"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3019"
   },
   {
     "fact": "writeProvider 把完整 ProviderProfile 作为同步偏好值写入 provider_<id>",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2108"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2107"
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
@@ -109,7 +109,7 @@
   },
   {
     "fact": "Provider 凭证存在随配置同步的路径",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2108"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2107"
   },
   {
     "fact": "Full 只表示 AI 能力限制放宽，不表示 Host 提权，也不能创造操作系统没有的能力",

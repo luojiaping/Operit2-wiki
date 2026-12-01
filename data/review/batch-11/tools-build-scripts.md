@@ -12,7 +12,7 @@ date: 2026-11-11
 - 脚本按 product、platform 或 operation 命名，不设 `_action.py` / `_local.py` 平台包装。`tools/build_scripts/README.md:3`
 - 构建输出与临时日志位于 `tools/release/work` 与 `tools/release/dist`。`tools/build_scripts/README.md:7`
 - 私有凭证位于 `tools/release/secrets`。`tools/build_scripts/README.md:8`
-- 本页依据 11 个 seed 文件；截至基线 ff5373fb6，`build_scripts/` 共 39 个文件，其余 28 个不在本页覆盖范围内。`tools/build_scripts/README.md:62`
+- 本页依据 11 个 seed 文件；截至基线 ff5373fb6，`build_scripts/` 共 39 个文件，其余 28 个不在本页覆盖范围内。`tools/build_scripts/README.md:71`
 - 模型目录打包：`tools/build_scripts/models_dev_bundle.py` 从 `https://models.dev/api.json` 与 `https://models.dev/models.json` 下载模型目录（`download_catalog`，同文件 :17–25）并打包进 `core/crates/runtime/application/assets/models_dev/catalog.json.gz`（`refresh_bundle`，同文件 :28–47）；`common.py`（:42）、`cargo_build.py`（:78）与 `tools/release/build_release.py`（:148）在 Cargo 构建前调用 `prepare_build_catalog`，带 `--release` 的 Cargo 构建必刷新、开发构建仅在本地尚无该文件时刷新。
 
 ## AI 速览
@@ -59,8 +59,8 @@ date: 2026-11-11
 
 ### Flutter 构建入口
 
-- `build_flutter_<platform>.py` 覆盖 Android、iOS、Linux、macOS、OpenHarmony、Windows 六个平台的 Flutter 构建。`tools/build_scripts/README.md:38`
-- `build_flutter_macos.py` 缺省为 `sandbox`。`tools/build_scripts/README.md:231`
+- `build_flutter_<platform>.py` 覆盖 Android、iOS、Linux、macOS、OpenHarmony、Windows 六个平台的 Flutter 构建。`tools/build_scripts/README.md:47`
+- `build_flutter_macos.py` 缺省为 `sandbox`。`tools/build_scripts/README.md:240`
 - Android 构建执行 flutter build apk --release --split-per-abi。`tools/build_scripts/build_flutter_android.py:135`
 - Android 构建限定 --target-platform android-arm64。`tools/build_scripts/build_flutter_android.py:141`
 - Android 构建传入 `--android-project-arg=operitRuntime=app`。`tools/build_scripts/build_flutter_android.py:142`
@@ -79,15 +79,15 @@ date: 2026-11-11
 
 ### CLI 构建入口
 
-- `build_cli_<platform>.py` 覆盖 Linux、macOS、Windows 三个平台的 CLI 构建。`tools/build_scripts/README.md:40`
-- `build_cli_current.py` 构建当前宿主平台的 CLI。`tools/build_scripts/README.md:41`
-- `build_cli_linux_debian12.py` 在 Debian 12 容器内构建 glibc 2.36 兼容的 Linux CLI。`tools/build_scripts/README.md:42`
+- `build_cli_<platform>.py` 覆盖 Linux、macOS、Windows 三个平台的 CLI 构建。`tools/build_scripts/README.md:49`
+- `build_cli_current.py` 构建当前宿主平台的 CLI。`tools/build_scripts/README.md:50`
+- `build_cli_linux_debian12.py` 在 Debian 12 容器内构建 glibc 2.36 兼容的 Linux CLI。`tools/build_scripts/README.md:52`
 - build_cli_windows.py 的 `--arches` 缺省为 `host`，可选 `host`、`all`、`x86_64`、`aarch64`。`tools/build_scripts/build_cli_windows.py:11`
 - build_cli_windows.py 的 `main` 调用 `build_cli_platform`，传入 `"windows"` 与 `parse_cli_arch_mode(args.arches)` 的结果。`tools/build_scripts/build_cli_windows.py:18`
 
 ### ESP32 构建入口
 
-- `build_esp32.py` 是 ESP32 固件构建器。`tools/build_scripts/README.md:45`
+- `build_esp32.py` 是 ESP32 固件构建器。`tools/build_scripts/README.md:55`
 - ESP32 固件默认归档名为 `release_asset_name("firmware", "esp32", "2432s028", "zip")`。`tools/build_scripts/build_esp32.py:18`
 - `IMAGE_SPECS` 定义四张镜像及其烧录偏移。`tools/build_scripts/build_esp32.py:19`
 - `operit-esp32-4mb-full.bin` 烧录于 `0x000000`。`tools/build_scripts/build_esp32.py:20`
@@ -112,7 +112,7 @@ date: 2026-11-11
 
 ### 当前宿主分发器
 
-- `build_local.py` 是当前宿主的 App/CLI/ESP32 分发器。`tools/build_scripts/README.md:43`
+- `build_local.py` 是当前宿主的 App/CLI/ESP32 分发器。`tools/build_scripts/README.md:53`
 - `PRODUCT_CHOICES` 为 `app`、`cli`、`esp32`、`all`。`tools/build_scripts/build_local.py:14`
 - `MACOS_TYPES` 为 `sandbox`、`unsandbox`。`tools/build_scripts/build_local.py:15`
 - build_local.py 的 `--products` 缺省为 `all`。`tools/build_scripts/build_local.py:22`
@@ -130,8 +130,8 @@ date: 2026-11-11
 
 ### 共享 helper 与 Cargo 环境
 
-- `common.py`、`cli_common.py` 与 `appstore_connect_common.py` 是共享 helper。`tools/build_scripts/README.md:49`
-- `check_build_environment.py` 是本地与 CI 共用的环境检查器。`tools/build_scripts/README.md:48`
+- `common.py`、`cli_common.py` 与 `appstore_connect_common.py` 是共享 helper。`tools/build_scripts/README.md:59`
+- `check_build_environment.py` 是本地与 CI 共用的环境检查器。`tools/build_scripts/README.md:58`
 - common.py 的 `DIST_DIR` 指向 `RELEASE_DIR` 下的 `dist` 目录。`tools/build_scripts/common.py:20`
 - common.py 的 `FLUTTER_APP_DIR` 指向 apps/flutter/app。`tools/build_scripts/common.py:18`
 - common.py 的 `REPO_ROOT` 是脚本目录的上两级。`tools/build_scripts/common.py:17`
@@ -140,7 +140,7 @@ date: 2026-11-11
 - `flutter_command` 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:172`
 - `prepare_plugin_assets` 先调用 `prepare_python_command` 再执行同步脚本。`tools/build_scripts/common.py:301`
 - `PLUGIN_SYNC_SCRIPT` 以 --source runtime --no-hot-reload 参数运行。`tools/build_scripts/common.py:309`
-- `prepare_plugin_assets` 在 `common.py` 中运行，CLI 入口在 `cargo build` 前调用它，Flutter 构建从原生钩子触发它。`tools/build_scripts/README.md:103`
+- `prepare_plugin_assets` 在 `common.py` 中运行，CLI 入口在 `cargo build` 前调用它，Flutter 构建从原生钩子触发它。`tools/build_scripts/README.md:112`
 - `verify_cli_plugin_assets` 在打包的 CLI 二进制缺失已生成插件资产时抛错。`tools/build_scripts/common.py:344`
 - `compress_zip` 把目录压缩为 ZIP。`tools/build_scripts/common.py:93`
 - `compress_tar_gz` 以 `"w:gz"` 模式把目录压缩为 tar.gz 归档。`tools/build_scripts/common.py:115`
@@ -156,9 +156,9 @@ date: 2026-11-11
 
 ### 其他入口
 
-- `build_android_module.py` 转发到 `apps/android-module/build.py`，其规范输出是一个模块文件夹。`tools/build_scripts/README.md:46`
-- `build_android_module_release.py` 把模块文件夹构建并打包为 `operit2-module-android-arm64-v8a-<release-version>.zip`。`tools/build_scripts/README.md:47`
-- `build_apple_release.py` 是 Apple 发布资产分发器。`tools/build_scripts/README.md:44`
+- `build_android_module.py` 转发到 `apps/android-module/build.py`，其规范输出是一个模块文件夹。`tools/build_scripts/README.md:56`
+- `build_android_module_release.py` 把模块文件夹构建并打包为 `operit2-module-android-arm64-v8a-<release-version>.zip`。`tools/build_scripts/README.md:57`
+- `build_apple_release.py` 是 Apple 发布资产分发器。`tools/build_scripts/README.md:54`
 
 ## 关键符号
 

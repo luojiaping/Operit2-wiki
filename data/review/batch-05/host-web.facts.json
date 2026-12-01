@@ -149,19 +149,19 @@
  },
  {
   "fact": "`httpServerHost`、`tcpHost`、`serialPortHost`、`serviceDiscoveryHost` 在 Web Host 组装后保持为 `None`",
-  "ref": "core/crates/foundation/host-api/src/HostManager.rs:430"
+  "ref": "core/crates/foundation/host-api/src/HostManager.rs:436"
  },
  {
   "fact": "`uiAutomationHost`、`browserAutomationHost`、`floatingWindowHost`、`composeDslWebViewHost` 在 Web Host 组装后同样保持为 `None`",
-  "ref": "core/crates/foundation/host-api/src/HostManager.rs:425"
+  "ref": "core/crates/foundation/host-api/src/HostManager.rs:431"
  },
  {
   "fact": "`deviceIoHost`、`robotFaceHost`、`ttsSynthesisHost` 在 Web Host 组装后同样保持为 `None`",
-  "ref": "core/crates/foundation/host-api/src/HostManager.rs:440"
+  "ref": "core/crates/foundation/host-api/src/HostManager.rs:446"
  },
  {
   "fact": "`pluginSdkIpcHost` 与 `coreCommandExecutor` 在 Web Host 组装后同样保持为 `None`",
-  "ref": "core/crates/foundation/host-api/src/HostManager.rs:455"
+  "ref": "core/crates/foundation/host-api/src/HostManager.rs:461"
  },
  {
   "fact": "`src/tools/fs/mod.rs` 实现 `FileSystemHost`",
