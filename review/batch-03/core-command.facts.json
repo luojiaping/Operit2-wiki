@@ -229,7 +229,7 @@
   },
   {
     "fact": "`run_model_command` 的首个参数是 `application: &OperitApplication`，命令体内用 `application.hostManager` 取上下文。",
-    "ref": "core/crates/command/core/src/commands/model.rs:36"
+    "ref": "core/crates/command/core/src/commands/model.rs:38"
   },
   {
     "fact": "`ModelCommand` 的 `modelManager` 返回 `ModelConfigManager::default()`。",
@@ -240,139 +240,139 @@
     "ref": "core/crates/command/core/src/commands/model.rs:31"
   },
   {
-    "fact": "`provider-type-list` 调 `ModelCatalog::providers()` 并按 `providerTypeId` 排序输出。",
-    "ref": "core/crates/command/core/src/commands/model.rs:139"
+    "fact": "`provider-type-list` 调 `application.getProviderCatalogEntries()` 并按 `providerTypeId` 排序输出。",
+    "ref": "core/crates/command/core/src/commands/model.rs:140"
   },
   {
     "fact": "`provider-list` 调 `getProviderProfiles` 列出已配置的 Provider。",
-    "ref": "core/crates/command/core/src/commands/model.rs:156"
+    "ref": "core/crates/command/core/src/commands/model.rs:180"
   },
   {
     "fact": "`provider-show` 调 `getProviderProfile` 取指定 Provider 档案。",
-    "ref": "core/crates/command/core/src/commands/model.rs:182"
+    "ref": "core/crates/command/core/src/commands/model.rs:205"
   },
   {
-    "fact": "`provider-create` 调 `createProvider` 创建 Provider，参数为名称、类型 id、`endpoint`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:208"
+    "fact": "provider-create 非 `ToolPkg` 类型时调 `createProvider` 创建 Provider，参数为名称、类型 id、`endpoint`；`ToolPkg` 类型须传 `--auth-method`。",
+    "ref": "core/crates/command/core/src/commands/model.rs:253"
   },
   {
     "fact": "provider-set-key 把 `apiKey` 写入 Provider 档案后调 `updateProviderProfile` 保存。",
-    "ref": "core/crates/command/core/src/commands/model.rs:235"
+    "ref": "core/crates/command/core/src/commands/model.rs:302"
   },
   {
     "fact": "provider-set-key 只输出 API key 长度，不输出 key 本身。",
-    "ref": "core/crates/command/core/src/commands/model.rs:240"
+    "ref": "core/crates/command/core/src/commands/model.rs:310"
   },
   {
     "fact": "provider-set-endpoint 改写 Provider 的 `endpoint` 后保存。",
-    "ref": "core/crates/command/core/src/commands/model.rs:263"
+    "ref": "core/crates/command/core/src/commands/model.rs:333"
   },
   {
     "fact": "provider-model-available-list 默认只保留 `isFetched` 的模型，传 `all` 才含历史。",
-    "ref": "core/crates/command/core/src/commands/model.rs:293"
+    "ref": "core/crates/command/core/src/commands/model.rs:364"
   },
   {
-    "fact": "provider-model-add 直接调 `createProviderModel` 按 id 创建 Provider 模型，不再先查可用列表。",
-    "ref": "core/crates/command/core/src/commands/model.rs:331"
+    "fact": "provider-model-add 先调 `getAvailableProviderModels` 在可用列表里找指定模型，未列出则报错；找到后调 `addProviderModelFromAvailable` 添加。",
+    "ref": "core/crates/command/core/src/commands/model.rs:405"
   },
   {
-    "fact": "`provider-model-create` 调 `createProviderModel` 按 id 创建 Provider 模型。",
-    "ref": "core/crates/command/core/src/commands/model.rs:349"
+    "fact": "provider-model-create 调 `createProviderModel` 按 id 创建 Provider 模型。",
+    "ref": "core/crates/command/core/src/commands/model.rs:433"
   },
   {
     "fact": "catalog-status 与 `catalog-refresh` 共用同一分支，分别调 `getModelCatalogStatus` 与 `refreshModelCatalog`，查 `models.dev` 目录状态。",
-    "ref": "core/crates/command/core/src/commands/model.rs:392"
+    "ref": "core/crates/command/core/src/commands/model.rs:470"
   },
   {
     "fact": "`list` 调 `getAllModelSummaries`，按 `providerName` 再按 `modelId` 排序。",
-    "ref": "core/crates/command/core/src/commands/model.rs:409"
+    "ref": "core/crates/command/core/src/commands/model.rs:489"
   },
   {
     "fact": "`show` 无参数时默认取 `DEFAULT_PROVIDER_ID` 与 `DEFAULT_MODEL_ID` 的解析后配置。",
-    "ref": "core/crates/command/core/src/commands/model.rs:434"
+    "ref": "core/crates/command/core/src/commands/model.rs:512"
   },
   {
     "fact": "`use` 只把 `CHAT` 功能的模型绑定设为指定 provider 与 model。",
-    "ref": "core/crates/command/core/src/commands/model.rs:451"
+    "ref": "core/crates/command/core/src/commands/model.rs:528"
   },
   {
     "fact": "`params` 调 `getModelParametersForModel` 列出模型参数。",
-    "ref": "core/crates/command/core/src/commands/model.rs:476"
+    "ref": "core/crates/command/core/src/commands/model.rs:554"
   },
   {
     "fact": "`parameters` 把 JSON（字面量或 @vfs-file 文件内容）解析为 `Vec<ModelParameter<serde_json::Value>>` 后调 `updateParametersForModel` 更新。",
-    "ref": "core/crates/command/core/src/commands/model.rs:505"
+    "ref": "core/crates/command/core/src/commands/model.rs:586"
   },
   {
     "fact": "builtin-tools 把 JSON（字面量或 @vfs-file 文件内容）解析为 `Vec<ModelBuiltinTool>` 后调 `updateBuiltinToolsForModel` 更新。",
-    "ref": "core/crates/command/core/src/commands/model.rs:536"
+    "ref": "core/crates/command/core/src/commands/model.rs:619"
   },
   {
     "fact": "context-show 取解析后配置的 `context` 打印。",
-    "ref": "core/crates/command/core/src/commands/model.rs:564"
+    "ref": "core/crates/command/core/src/commands/model.rs:642"
   },
   {
-    "fact": "`context-set` 把输入值按千 token 数解析，经 `ModelContextSpec::from_kilo_tokens` 换算为 `maxContextTokens` 装入 `ModelContextSpec`，再调 `updateContextForModel` 更新上下文上限。",
-    "ref": "core/crates/command/core/src/commands/model.rs:588"
+    "fact": "context-set 把输入值按千 token 数解析，经 `ModelContextSpec::from_kilo_tokens` 换算为 `maxContextTokens` 装入 `ModelContextSpec`，再调 `updateContextForModel` 更新上下文上限。",
+    "ref": "core/crates/command/core/src/commands/model.rs:668"
   },
   {
     "fact": "summary-show 取解析后配置的 `summary` 打印。",
-    "ref": "core/crates/command/core/src/commands/model.rs:618"
+    "ref": "core/crates/command/core/src/commands/model.rs:696"
   },
   {
     "fact": "`summary-set` 要求恰好 5 个参数。",
-    "ref": "core/crates/command/core/src/commands/model.rs:626"
+    "ref": "core/crates/command/core/src/commands/model.rs:704"
   },
   {
     "fact": "summary-set 调 `updateSummaryForModel` 更新摘要设置。",
-    "ref": "core/crates/command/core/src/commands/model.rs:637"
+    "ref": "core/crates/command/core/src/commands/model.rs:717"
   },
   {
     "fact": "`thinking` 无档位参数时读当前设置，有参数时用 `ThinkingLevel::fromName` 解析后调 `setThinkingLevelForModel` 设置。",
-    "ref": "core/crates/command/core/src/commands/model.rs:656"
+    "ref": "core/crates/command/core/src/commands/model.rs:734"
   },
   {
     "fact": "`thinking` 档位名限于 `off`、`enabled`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:652"
+    "ref": "core/crates/command/core/src/commands/model.rs:730"
   },
   {
     "fact": "function-list 遍历 `functionTypes()` 的 11 种功能类型，逐个读 `getModelBindingForFunction`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:677"
+    "ref": "core/crates/command/core/src/commands/model.rs:757"
   },
   {
     "fact": "`function-show` 先用 `parseFunctionType` 解析功能类型名。",
-    "ref": "core/crates/command/core/src/commands/model.rs:705"
+    "ref": "core/crates/command/core/src/commands/model.rs:783"
   },
   {
     "fact": "function-set 调 `setModelForFunction` 写指定功能的模型绑定。",
-    "ref": "core/crates/command/core/src/commands/model.rs:742"
+    "ref": "core/crates/command/core/src/commands/model.rs:820"
   },
   {
     "fact": "function-reset 带功能类型时调 `resetFunctionConfig` 重置单个绑定，不带时调 `resetAllFunctionConfigs` 重置全部。",
-    "ref": "core/crates/command/core/src/commands/model.rs:818"
+    "ref": "core/crates/command/core/src/commands/model.rs:896"
   },
   {
     "fact": "model 命令只接受 `CHAT`、`SUMMARY`、`TITLE_GENERATION`、`MEMORY`、`UI_CONTROLLER`、`TRANSLATION`、`GREP`、`ROLE_RESPONSE_PLANNER`、`IMAGE_RECOGNITION`、`AUDIO_RECOGNITION`、`VIDEO_RECOGNITION` 共 11 个功能类型名。",
-    "ref": "core/crates/command/core/src/commands/model.rs:850"
+    "ref": "core/crates/command/core/src/commands/model.rs:943"
   },
   {
     "fact": "`print_provider_profile` 只输出 API key 长度，不输出 key 本身。",
-    "ref": "core/crates/command/core/src/commands/model.rs:895"
+    "ref": "core/crates/command/core/src/commands/model.rs:993"
   },
   {
     "fact": "Provider JSON 只含 `apiKeyLength` 与密钥池元数据，不含 key 值。",
-    "ref": "core/crates/command/core/src/commands/model.rs:1074"
+    "ref": "core/crates/command/core/src/commands/model.rs:1173"
   },
   {
     "fact": "密钥池 JSON 每把 key 只输出 `id`、名称、启用状态、可用状态、使用次数、最后使用时间、错误次数与 `keyLength`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:1125"
+    "ref": "core/crates/command/core/src/commands/model.rs:1224"
   },
   {
     "fact": "`print_model_usage` 的用法列表包含 `operit2 model codex-login <browser|device>`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:1146"
+    "ref": "core/crates/command/core/src/commands/model.rs:1244"
   },
   {
     "fact": "未知 `model` 子命令落到 `print_model_usage`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:829"
+    "ref": "core/crates/command/core/src/commands/model.rs:907"
   }
 ]

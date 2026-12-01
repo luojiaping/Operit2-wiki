@@ -1,6 +1,6 @@
 {
   "issue": 58,
-  "source_commit": "fe6b1a4",
+  "source_commit": "09e8c8c",
   "source_repo": "operit2",
   "status": "approved",
   "summary": "ToolPkg 2.0.0 总览：ZIP 格式、manifest 三版本号、API 2.0.0 与 1.0.x 关系、buildin/external/examples 三类包打包区别",

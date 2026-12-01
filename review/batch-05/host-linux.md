@@ -28,7 +28,7 @@ HTTP 服务器、TCP 与串口 Host 直接取自 operit-host-native-common（`ho
 - `LinuxBluetoothHost` — Linux 蓝牙 Host（`hosts/linux/src/tools/bluetooth/mod.rs:63`）
 - `LinuxTtsSynthesisHost` — 无状态 TTS 合成器（`hosts/linux/src/tools/tts/mod.rs:13`）
 - `LinuxTtsPlaybackHost` — 持有播放状态的 TTS 播放 Host（`hosts/linux/src/tools/tts/mod.rs:23`）
-- `LinuxPluginSdkIpcHost` — Linux 插件 SDK IPC Host（`hosts/linux/src/plugin_sdk_ipc.rs:112`）
+- `LinuxPluginSdkIpcHost` — Linux 插件 SDK IPC Host（`hosts/linux/src/plugin_sdk_ipc.rs:196`）
 - `LinuxWebVisitHost` — Linux 网页访问 Host（`hosts/linux/src/tools/browser/mod.rs:13`）
 - `LinuxBrowserAutomationHost` — Linux 浏览器自动化 Host（`hosts/linux/src/tools/browser/mod.rs:37`）
 - `NativeLocalInferenceHost` — 本地推理 Host（`hosts/linux/src/lib.rs:79`）
@@ -245,17 +245,17 @@ voice 与 locale 不可同时指定（`hosts/linux/src/tools/tts/mod.rs:295`）�
 
 ### 插件 SDK IPC：D-Bus 会话总线传管道
 
-`LinuxPluginSdkIpcHost` 是 Linux 插件 SDK IPC Host（`hosts/linux/src/plugin_sdk_ipc.rs:112`）。
+`LinuxPluginSdkIpcHost` 是 Linux 插件 SDK IPC Host（`hosts/linux/src/plugin_sdk_ipc.rs:196`）。
 D-Bus 服务名为 `org.operit.PluginSdk`，对象路径为 `/org/operit/PluginSdk`（`hosts/linux/src/plugin_sdk_ipc.rs:11`）。
-`new` 从 `OPERIT_PLUGIN_SDK_INSTANCE` 环境变量取实例名（`hosts/linux/src/plugin_sdk_ipc.rs:121`）。
-`withInstance` 为每个应用配置生成独立的 D-Bus 服务名（`hosts/linux/src/plugin_sdk_ipc.rs:127`）。
-`validate` 只接受标准 endpoint 名称（`hosts/linux/src/plugin_sdk_ipc.rs:137`）。
-默认实例调用 `StartServiceByName` 请求 D-Bus 启动服务（`hosts/linux/src/plugin_sdk_ipc.rs:181`）。
-监听器在对象路径上导出 `Endpoint` 并认领服务名（`hosts/linux/src/plugin_sdk_ipc.rs:209`）。
-`Open` 调用返回一对管道文件描述符（`hosts/linux/src/plugin_sdk_ipc.rs:237`）。
-`pipe` 用 `pipe2` 与 `O_CLOEXEC` 创建匿名管道（`hosts/linux/src/plugin_sdk_ipc.rs:85`）。
-`send` 把帧发给会话管道（`hosts/linux/src/plugin_sdk_ipc.rs:254`）。
-`stopListener` 在监听器未启动时报错（`hosts/linux/src/plugin_sdk_ipc.rs:264`）。
+`new` 从 `OPERIT_PLUGIN_SDK_INSTANCE` 环境变量取实例名（`hosts/linux/src/plugin_sdk_ipc.rs:206`）。
+`withInstance` 为每个应用配置生成独立的 D-Bus 服务名（`hosts/linux/src/plugin_sdk_ipc.rs:210`）。
+`validate` 只接受标准 endpoint 名称（`hosts/linux/src/plugin_sdk_ipc.rs:221`）。
+默认实例调用 `StartServiceByName` 请求 D-Bus 启动服务（`hosts/linux/src/plugin_sdk_ipc.rs:266`）。
+监听器在对象路径上导出 `Endpoint` 并认领服务名（`hosts/linux/src/plugin_sdk_ipc.rs:31`）。
+`Open` 调用返回一对管道文件描述符（`hosts/linux/src/plugin_sdk_ipc.rs:348`）。
+`pipe` 用 `pipe2` 与 `O_CLOEXEC` 创建匿名管道（`hosts/linux/src/plugin_sdk_ipc.rs:170`）。
+`send` 把帧发给会话管道（`hosts/linux/src/plugin_sdk_ipc.rs:365`）。
+`stopListener` 在监听器未启动时报错（`hosts/linux/src/plugin_sdk_ipc.rs:375`）。
 
 ### daemon：共享实现，Linux 只引入
 
@@ -278,7 +278,7 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 - `LinuxBluetoothHost` — Linux 蓝牙 Host（`hosts/linux/src/tools/bluetooth/mod.rs:63`）
 - `LinuxTtsSynthesisHost` — Linux TTS 合成 Host（`hosts/linux/src/tools/tts/mod.rs:13`）
 - `LinuxTtsPlaybackHost` — Linux TTS 播放 Host（`hosts/linux/src/tools/tts/mod.rs:23`）
-- `LinuxPluginSdkIpcHost` — Linux 插件 SDK IPC Host（`hosts/linux/src/plugin_sdk_ipc.rs:112`）
+- `LinuxPluginSdkIpcHost` — Linux 插件 SDK IPC Host（`hosts/linux/src/plugin_sdk_ipc.rs:196`）
 - `LinuxWebVisitHost` — Linux 网页访问 Host（`hosts/linux/src/tools/browser/mod.rs:13`）
 - `LinuxBrowserAutomationHost` — Linux 浏览器自动化 Host（`hosts/linux/src/tools/browser/mod.rs:37`）
 - `NativeLocalInferenceHost` — 本地推理 Host（`hosts/linux/src/lib.rs:79`）

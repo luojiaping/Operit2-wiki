@@ -161,103 +161,103 @@
   },
   {
     "fact": "文档称 api.json 是各服务商的模型，models.json 是各厂商的模型，补充没有服务商列出、但账号可以调用的模型（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:9"
+    "ref": "docs/model-catalog.md:81"
   },
   {
     "fact": "文档称目录保存在设备本地 runtime/cache/models_dev/，不参与 Space 同步（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:11"
-  },
-  {
-    "fact": "文档称启动时在后台检查，运行期间每小时检查一次，已下载目录超过 24 小时会更新（文档说法；24 小时过期阈值与每小时检查已由代码验证）",
-    "ref": "docs/model-catalog.md:20"
-  },
-  {
-    "fact": "文档称下载失败只记诊断日志和 getModelCatalogStatus.lastError，界面不显示后台下载失败（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:22"
-  },
-  {
-    "fact": "文档称用户可通过 refreshModelCatalog 手动重试；该符号未出现在本页 seed 代码中（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:24"
-  },
-  {
-    "fact": "文档称进入模型界面、读取配置、添加或列出模型时直接使用当前目录，不等待 models.dev 请求（文档说法；立即返回已由代码验证）",
-    "ref": "docs/model-catalog.md:20"
-  },
-  {
-    "fact": "文档称本地运行的模型不依赖此目录（文档说法，本页 seed 代码未验证）",
-    "ref": "docs/model-catalog.md:25"
-  },
-  {
-    "fact": "文档称没有模型列表接口的服务商（ChatGPT Codex）使用 ModelCatalog.rs 里手工维护的固定列表（文档说法；固定列表面向无模型列表接口的服务商已由代码注释验证）",
-    "ref": "docs/model-catalog.md:26"
-  },
-  {
-    "fact": "文档称模型匹配在 ModelsDevCatalog.rs，按顺序查找，先找到的生效（文档说法；该文件不在本页 seed 清单中，未在代码验证）",
-    "ref": "docs/model-catalog.md:31"
-  },
-  {
-    "fact": "文档称服务商自己在 models.dev 里的条目优先：服务商按接口地址对应到 models.dev 的 api 字段；models.dev 没有记录地址的官方服务商按服务商类型对应，只限接口地址在该厂商自己的服务器上（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:33"
-  },
-  {
-    "fact": "文档称不分服务商按去掉 / 前缀的小写模型 ID 查找，上下文与能力取多数条目的说法，条目的 canonical_model_id 也算该模型的 ID（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:38"
-  },
-  {
-    "fact": "文档称 -pro-max 与 -pro、-mini、:batch、-2507 等变体不会被当成同一个模型；价格只取对应服务商自己的条目，不使用其他服务商的价格（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:45"
-  },
-  {
-    "fact": "文档称模型配置里的 *Override 字段只保存用户改过的值，按字段区分；没改过的字段在读取时按目录计算，目录更新后已添加模型里用户没改过的字段跟着更新（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:64"
-  },
-  {
-    "fact": "文档称保存时和目录值相同的字段不会记为用户设置；上下文按整千 token 比较，因为设置页按整千显示（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:66"
-  },
-  {
-    "fact": "文档称目录识别不了的模型使用添加时服务商列表自带的信息（目前只有 OpenRouter 提供），再使用默认值（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:67"
-  },
-  {
-    "fact": "文档称本机安装的本地模型不参与识别，按本地运行配置描述（文档说法，本页 seed 代码未验证）",
-    "ref": "docs/model-catalog.md:54"
-  },
-  {
-    "fact": "文档称模型能怎么思考取自 models.dev 条目的 reasoning 和 reasoning_options：一个开关、若干 effort 档位、一个 token 预算，或者都没有；厂商目录（models.json）不记录思考控制（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:72"
-  },
-  {
-    "fact": "文档称思考档位统一成 off、enabled、minimal、low、medium、high、xhigh、max，界面在各种语言下都显示这些写法（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:80"
-  },
-  {
-    "fact": "文档称档位按模型保存为 ModelProfile.thinkingLevel；没设置过的模型沿用最近一次在任意模型上设置的档位，换成该模型最接近的一档（文档说法，未在代码验证）",
     "ref": "docs/model-catalog.md:83"
   },
   {
-    "fact": "文档称目录没有或说得不对的模型，用户可自己描述为 ModelProfile.thinkingOverride，描述整体替换目录的说法（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:86"
+    "fact": "文档称启动时在后台检查，运行期间每小时检查一次，已下载目录超过 24 小时会更新（文档说法；24 小时过期阈值与每小时检查已由代码验证）",
+    "ref": "docs/model-catalog.md:92"
   },
   {
-    "fact": "文档称本机运行的本地模型由内置运行时处理，每个模型都可开关思考（文档说法，本页 seed 代码未验证）",
-    "ref": "docs/model-catalog.md:73"
+    "fact": "文档称下载失败只记诊断日志和 getModelCatalogStatus.lastError，界面不显示后台下载失败（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:94"
   },
   {
-    "fact": "文档给出命令行 operit2 model catalog-status、operit2 model catalog-refresh 与 operit2 model thinking <provider-id> <model-id> [档位]（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:121"
+    "fact": "文档称用户可通过 refreshModelCatalog 手动重试；该符号未出现在本页 seed 代码中（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:96"
   },
   {
-    "fact": "文档称 provider-model-available-list 的输出列出每个模型识别成的目录模型（文档说法，未在代码验证）",
+    "fact": "文档称进入模型界面、读取配置、添加或列出模型时直接使用当前目录，不等待 models.dev 请求（文档说法；立即返回已由代码验证）",
+    "ref": "docs/model-catalog.md:92"
+  },
+  {
+    "fact": "文档称本地运行的模型不依赖此目录（文档说法，本页 seed 代码未验证）",
+    "ref": "docs/model-catalog.md:97"
+  },
+  {
+    "fact": "文档称没有模型列表接口的服务商（ChatGPT Codex）使用 ModelCatalog.rs 里手工维护的固定列表（文档说法；固定列表面向无模型列表接口的服务商已由代码注释验证）",
+    "ref": "docs/model-catalog.md:98"
+  },
+  {
+    "fact": "文档称模型匹配在 ModelsDevCatalog.rs，按顺序查找，先找到的生效（文档说法；该文件不在本页 seed 清单中，未在代码验证）",
+    "ref": "docs/model-catalog.md:106"
+  },
+  {
+    "fact": "文档称服务商自己在 models.dev 里的条目优先：服务商按接口地址对应到 models.dev 的 api 字段；models.dev 没有记录地址的官方服务商按服务商类型对应，只限接口地址在该厂商自己的服务器上（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:108"
+  },
+  {
+    "fact": "文档称不分服务商按去掉 / 前缀的小写模型 ID 查找，上下文与能力取多数条目的说法，条目的 canonical_model_id 也算该模型的 ID（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:113"
+  },
+  {
+    "fact": "文档称 -pro-max 与 -pro、-mini、:batch、-2507 等变体不会被当成同一个模型；价格只取对应服务商自己的条目，不使用其他服务商的价格（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:120"
+  },
+  {
+    "fact": "文档称模型配置里的 *Override 字段只保存用户改过的值，按字段区分；没改过的字段在读取时按目录计算，目录更新后已添加模型里用户没改过的字段跟着更新（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:136"
+  },
+  {
+    "fact": "文档称保存时和目录值相同的字段不会记为用户设置；上下文按整千 token 比较，因为设置页按整千显示（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:138"
+  },
+  {
+    "fact": "文档称目录识别不了的模型使用添加时服务商列表自带的信息（目前只有 OpenRouter 提供），再使用默认值（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:139"
+  },
+  {
+    "fact": "文档称本机安装的本地模型不参与识别，按本地运行配置描述（文档说法，本页 seed 代码未验证）",
     "ref": "docs/model-catalog.md:126"
   },
   {
-    "fact": "OPENAI_CODEX 跳过服务商列表抓取",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:498"
+    "fact": "文档称模型能怎么思考取自 models.dev 条目的 reasoning 和 reasoning_options：一个开关、若干 effort 档位、一个 token 预算，或者都没有；厂商目录（models.json）不记录思考控制（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:144"
   },
   {
-    "fact": "ModelSpecResolver 的 new 对非 LOCAL_MODEL 服务商先要求完整目录",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:96"
+    "fact": "文档称思考档位统一成 off、enabled、minimal、low、medium、high、xhigh、max，界面在各种语言下都显示这些写法（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:152"
+  },
+  {
+    "fact": "文档称档位按模型保存为 ModelProfile.thinkingLevel；没设置过的模型沿用最近一次在任意模型上设置的档位，换成该模型最接近的一档（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:155"
+  },
+  {
+    "fact": "文档称目录没有或说得不对的模型，用户可自己描述为 ModelProfile.thinkingOverride，描述整体替换目录的说法（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:158"
+  },
+  {
+    "fact": "文档称本机运行的本地模型由内置运行时处理，每个模型都可开关思考（文档说法，本页 seed 代码未验证）",
+    "ref": "docs/model-catalog.md:145"
+  },
+  {
+    "fact": "文档给出命令行 operit2 model catalog-status、operit2 model catalog-refresh 与 operit2 model thinking <provider-id> <model-id> [档位]（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:194"
+  },
+  {
+    "fact": "文档称 provider-model-available-list 的输出列出每个模型识别成的目录模型（文档说法，未在代码验证）",
+    "ref": "docs/model-catalog.md:199"
+  },
+  {
+    "fact": "OPENAI_CODEX 跳过服务商列表抓取",
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:779"
+  },
+  {
+    "fact": "ModelSpecResolver 的 new 对非 LOCAL_MODEL 且非 ToolPkg 动态供应商先要求完整目录；ToolPkg 动态供应商的模型由运行时服务描述，不要求 models.dev 目录",
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:97"
   },
   {
     "fact": "BUNDLED_CATALOG 以 include_bytes! 内嵌 assets/models_dev/catalog.json.gz 快照",
@@ -273,26 +273,26 @@
   },
   {
     "fact": "文档称 tools/build_scripts/models_dev_bundle.py 下载两份目录并校验后原子更新 catalog.json.gz，发布构建自动执行，快照不提交上游（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:13"
+    "ref": "docs/model-catalog.md:85"
   },
   {
     "fact": "文档称内置目录只是初始默认数据，不作为最终权威，已完成下载的目录优先使用，下载成功后整份替换，重启也继续读取下载版本（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:18"
+    "ref": "docs/model-catalog.md:90"
   },
   {
     "fact": "文档称下载失败保留当前目录，只记诊断日志，不作为模型配置命令错误上抛，界面不显示后台下载失败（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:22"
+    "ref": "docs/model-catalog.md:94"
   },
   {
     "fact": "文档称两份目录完整下载、解析和保存成功才替换，失败不采用半份目录（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:24"
+    "ref": "docs/model-catalog.md:96"
   },
   {
     "fact": "文档称模型服务商自身的模型列表请求和连接错误仍按原流程处理（文档说法，未在代码验证）",
-    "ref": "docs/model-catalog.md:25"
+    "ref": "docs/model-catalog.md:97"
   },
   {
     "fact": "服务商列表抓取前不再显式调用 requireCatalog 与 refreshCatalogIfStale，目录要求由 ModelSpecResolver::new 在构造时完成",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:488"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:769"
   }
 ]

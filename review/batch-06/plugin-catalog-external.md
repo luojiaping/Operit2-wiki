@@ -2,7 +2,7 @@
 title: 外置（官方可选）插件目录
 module: plugins
 platforms: [all]
-sources: [plugins/README.md, plugins/packages/external/subagents/manifest.json, plugins/packages/external/moss_atelier/manifest.json, plugins/packages/external/worldbook/manifest.json, plugins/packages/external/wechat/manifest.json, plugins/packages/external/subagents/README.md, plugins/packages/external/subagents/src/tools.ts, plugins/packages/external/waifu/manifest.json, plugins/packages/external/qqbot/manifest.json, plugins/packages/external/image_workbench/manifest.json, plugins/packages/external/custom_ai_provider/manifest.json, plugins/packages/external/desktop_widget_demo/manifest.json, plugins/packages/external/dino_runner/manifest.json, plugins/packages/external/floating_window_demo/manifest.json, plugins/packages/external/sidebar_bing_action/manifest.json, plugins/packages/external/template_try/manifest.json, plugins/packages/external/context_limiter/manifest.json, plugins/packages/external/debug_msg_dump/manifest.json, plugins/packages/external/deepseek_dafeiyu/manifest.json, plugins/packages/external/edge_pixel_pet/manifest.json, plugins/packages/external/message_insert/manifest.json, plugins/packages/external/openui/manifest.json, plugins/packages/external/sidebar_model_sites/manifest.json, plugins/packages/external/baidu_map.ts, plugins/packages/external/beeimg_image_uploader.ts, plugins/packages/external/douyin_download.ts, plugins/packages/external/duckduckgo.ts, plugins/packages/external/extended_chat.ts, plugins/packages/external/extended_http_tools.ts, plugins/packages/external/google_search.ts, plugins/packages/external/network_test.ts, plugins/packages/external/tavily.ts, plugins/packages/external/zhipu_search.ts, plugins/packages/external/tsconfig.json, core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs]
+sources: [plugins/README.md, plugins/packages/external/subagents/manifest.json, plugins/packages/external/moss_atelier/manifest.json, plugins/packages/external/worldbook/manifest.json, plugins/packages/external/wechat/manifest.json, plugins/packages/external/subagents/README.md, plugins/packages/external/subagents/src/tools.ts, plugins/packages/external/waifu/manifest.json, plugins/packages/external/qqbot/manifest.json, plugins/packages/external/image_workbench/manifest.json, plugins/packages/external/desktop_widget_demo/manifest.json, plugins/packages/external/dino_runner/manifest.json, plugins/packages/external/floating_window_demo/manifest.json, plugins/packages/external/sidebar_bing_action/manifest.json, plugins/packages/external/template_try/manifest.json, plugins/packages/external/context_limiter/manifest.json, plugins/packages/external/debug_msg_dump/manifest.json, plugins/packages/external/deepseek_dafeiyu/manifest.json, plugins/packages/external/edge_pixel_pet/manifest.json, plugins/packages/external/message_insert/manifest.json, plugins/packages/external/openui/manifest.json, plugins/packages/external/sidebar_model_sites/manifest.json, plugins/packages/external/baidu_map.ts, plugins/packages/external/beeimg_image_uploader.ts, plugins/packages/external/douyin_download.ts, plugins/packages/external/duckduckgo.ts, plugins/packages/external/extended_chat.ts, plugins/packages/external/extended_http_tools.ts, plugins/packages/external/google_search.ts, plugins/packages/external/network_test.ts, plugins/packages/external/tavily.ts, plugins/packages/external/zhipu_search.ts, plugins/packages/external/tsconfig.json, core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs]
 date: 2026-11-11
 ---
 
@@ -35,17 +35,16 @@ moss_atelier 的 enabled_by_default 为 false（`plugins/packages/external/moss_
 worldbook 的 enabled_by_default 为 false（`plugins/packages/external/worldbook/manifest.json:21`）。
 wechat 的 enabled_by_default 为 false，installation_scope 为 device（`plugins/packages/external/wechat/manifest.json:12`）。
 message_insert 的 enabled_by_default 为 true（`plugins/packages/external/message_insert/manifest.json:15`）；显式声明为 true 的仅 message_insert，另有 debug_msg_dump 因省略该字段而缺省为 true。
-debug_msg_dump 的 manifest 省略 enabled_by_default，按宿主缺省规则实际默认启用（`plugins/packages/external/debug_msg_dump/manifest.json:1`；`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:668`）。
+debug_msg_dump 的 manifest 省略 enabled_by_default，按宿主缺省规则实际默认启用（`plugins/packages/external/debug_msg_dump/manifest.json:1`；`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:788`）。
 context_limiter 的 ctx_limiter 子包 enabled_by_default 为 true（`plugins/packages/external/context_limiter/manifest.json:14`）。
 edge_pixel_pet 的 edge_pixel_pet 子包 enabled_by_default 为 true（`plugins/packages/external/edge_pixel_pet/manifest.json:14`）。
 subagents 工具子包的默认启用声明位于 src/tools.ts 的 METADATA 中，容器本身仍默认关闭（`plugins/packages/external/subagents/README.md:66`）。
 
-### 目录清单（20 个目录插件）
+### 目录清单（19 个目录插件）
 
 | 目录 | toolpkg_id | 版本 | 引用 |
 | --- | --- | --- | --- |
 | context_limiter | com.operit.context_limiter | 1.0.0 | `plugins/packages/external/context_limiter/manifest.json:4` |
-| custom_ai_provider | com.operit.custom_ai_provider_example | 0.1.0 | `plugins/packages/external/custom_ai_provider/manifest.json:3` |
 | debug_msg_dump | com.operit.debug_msg_dump | 1.0.0 | `plugins/packages/external/debug_msg_dump/manifest.json:3` |
 | deepseek_dafeiyu | com.operit.deepseek_dafeiyu | 0.2.0 | `plugins/packages/external/deepseek_dafeiyu/manifest.json:3` |
 | desktop_widget_demo | com.operit.desktop_widget_demo | 0.1.0 | `plugins/packages/external/desktop_widget_demo/manifest.json:3` |
@@ -85,7 +84,6 @@ tsconfig.json 的 include 覆盖 *.ts，松散 .ts 文件随 external 一起编�
 
 ### 演示性质的插件（manifest 称演示或示例）
 
-custom_ai_provider 演示如何通过 ToolPkg.registerAiProvider 注册自定义 AI 供应商（`plugins/packages/external/custom_ai_provider/manifest.json:12`）。
 desktop_widget_demo 演示如何通过 ToolPkg 注册可配置的桌面小组件，并点击打开对应的 compose_dsl 页面（`plugins/packages/external/desktop_widget_demo/manifest.json:13`）。
 dino_runner 是以 Chrome 小恐龙为主题的 WebView 示例，页面本体是全屏小游戏（`plugins/packages/external/dino_runner/manifest.json:13`）。
 floating_window_demo 演示透明实时悬浮窗、桌宠交互、移动和显示生命周期（`plugins/packages/external/floating_window_demo/manifest.json:8`）。
@@ -182,7 +180,6 @@ worldbook 依赖 com.operit.character_cards，最低版本 0.1.0（`plugins/pack
 - `plugins/packages/external/waifu/manifest.json`
 - `plugins/packages/external/qqbot/manifest.json`
 - `plugins/packages/external/image_workbench/manifest.json`
-- `plugins/packages/external/custom_ai_provider/manifest.json`
 - `plugins/packages/external/desktop_widget_demo/manifest.json`
 - `plugins/packages/external/dino_runner/manifest.json`
 - `plugins/packages/external/floating_window_demo/manifest.json`

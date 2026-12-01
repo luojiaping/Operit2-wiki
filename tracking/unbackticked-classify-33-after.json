@@ -1,0 +1,1619 @@
+{
+ "A": [
+  {
+   "page": "app-cli",
+   "idx": 69,
+   "ref": "apps/cli/src/gateway.rs:530",
+   "text": "控制通道的 run 操作在 owner 的 Core 上执行命令",
+   "terms": [
+    "Core",
+    "owner"
+   ],
+   "window": "                Err(error) => ControlResponse::error(error),\n            }\n        }\n        \"run\" => {\n            if request.argv.is_empty() {\n                return ControlResponse::error(\"run requires argv\");\n            }",
+   "mapped": 459
+  }
+ ],
+ "B": [],
+ "C": [
+  {
+   "page": "intro-quickstart",
+   "idx": 35,
+   "ref": "apps/cli/src/lib.rs:81",
+   "text": "不带参数运行 operit2 进入 TUI",
+   "terms": [
+    "operit2"
+   ],
+   "window": "async fn run() -> Result<(), CliError> {\n    AppLogger::set_enable_console_logging(false);\n    let args = env::args().skip(1).collect::<Vec<_>>();\n    if args.is_empty() {\n        return Box::pin(tui::run_tui_command(&[]))\n            .await\n            .map_err(map_tui_error);",
+   "mapped": 207,
+   "in_change": false
+  },
+  {
+   "page": "intro-quickstart",
+   "idx": 88,
+   "ref": "apps/flutter/app/lib/l10n/generated/app_localizations_zh.dart:5081",
+   "text": "Flutter 扫码确认提示写明确认后直接连接并提交加入，无需输入配对码",
+   "terms": [
+    "Flutter"
+   ],
+   "window": "  }\n\n  @override\n  String settingsAppearanceAssetBubbleFailed(String reference) {\n    return '气泡图片无法加载，已使用默认气泡颜色（$reference）。';\n  }\n",
+   "mapped": 5215,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 86,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:301",
+   "text": "ChatGuidanceInbox 的 enqueue 拒绝空消息与已关闭的回合。",
+   "terms": [
+    "ChatGuidanceInbox",
+    "enqueue"
+   ],
+   "window": "        let mut state = self.state.lock().expect(\"chat guidance inbox mutex poisoned\");\n        if !state.accepting {\n            return Err(\"The current chat turn is no longer accepting guidance\".to_string());\n        }\n        state.pending.push_back(message);\n        Ok(())\n    }",
+   "mapped": 303,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 87,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:330",
+   "text": "drainOrClose 在无待处理指导时关闭收件箱，之后 enqueue 全部拒绝；有待处理指导时返回全部条目且保持开放。",
+   "terms": [
+    "drainOrClose",
+    "enqueue"
+   ],
+   "window": "        state.pending.drain(..).collect()\n    }\n\n    /// Drains entries that arrived while a guidance batch was being committed.\n    pub fn drainPending(&self) -> Vec<String> {\n        self.state\n            .lock()",
+   "mapped": 332,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 108,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1152",
+   "text": "prepareConversationHistory 完成后把附件路径改写为相对路径。",
+   "terms": [
+    "prepareConversationHistory"
+   ],
+   "window": "        &mut self,\n        options: SendMessageOptions,\n        configuration: ChatConfigurationResult,\n    ) -> Result<operit_model::ChatMessage::ChatMessage, AiServiceError> {\n        let mut service = self.clone();\n        let (sender, receiver) = tokio::sync::oneshot::channel();\n        defaultH",
+   "mapped": 1155,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 111,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1230",
+   "text": "generateSummaryForConfiguration 在已选定的原生参与者下运行摘要，并走工具运行时上下文。",
+   "terms": [
+    "generateSummaryForConfiguration"
+   ],
+   "window": "            configuration, Some(chatId), options.workspacePath, options.workspaceFolders,\n        )?;\n        let mut manager = self.multi_service_manager.clone();\n        ToolExecutionManager::scopeToolRuntimeContext(context,\n            self.conversation_service.generateSummaryWithProgress(prepare",
+   "mapped": 1233,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 114,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1399",
+   "text": "Full 暴露模式下工具列表取系统工具分类中已在 tool_handler 注册的工具，再追加 package_proxy 代理工具。",
+   "terms": [
+    "Full",
+    "package_proxy",
+    "tool_handler"
+   ],
+   "window": "        promptFunctionType: PromptFunctionType,\n        workspacePath: Option<String>,\n        workspaceFolders: Vec<String>,\n        runtime: &SendMessageRuntime,\n    ) -> Result<Vec<ToolPrompt>, AiServiceError> {\n        if runtime.textOnly { return Ok(Vec::new()); }\n        let tools = self.getAv",
+   "mapped": 1402,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 115,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1488",
+   "text": "estimateRequestWindowFromMemory 先用 prepareConversationHistory 准备历史，再用 getAvailableToolsForFunction 取工具。",
+   "terms": [
+    "estimateRequestWindowFromMemory",
+    "getAvailableToolsForFunction",
+    "prepareConversationHistory"
+   ],
+   "window": "            workspacePath.clone(), workspaceFolders, &runtime,\n        ).await?;\n        let modelParameters = self.getModelParametersForFunction(\n            FunctionType::CHAT,\n            chatProviderIdOverride.clone(),\n            chatModelIdOverride.clone(),\n            &runtime,",
+   "mapped": 1491,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 149,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3095",
+   "text": "纯思考回复且 disableWarning 为真时，completeResponseRound 直接定稿。",
+   "terms": [
+    "completeResponseRound",
+    "disableWarning"
+   ],
+   "window": "                .roundManager\n                .appendContent(&format!(\"\\n{pureThinkingWarning}\"));\n            collector.emit_chunk(pureThinkingWarning.clone());\n            return ResponseRoundAction::Continue(ToolResultContinuation {\n                results: Vec::new(),\n                message: pu",
+   "mapped": 3108,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 150,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3099",
+   "text": "纯思考回复且 disableWarning 为假时，completeResponseRound 发出纯思考警告并继续一轮。",
+   "terms": [
+    "completeResponseRound",
+    "disableWarning"
+   ],
+   "window": "                results: Vec::new(),\n                message: pureThinkingWarning,\n            });\n        }\n\n        let finalContent = self.enhanceToolDetection(&content);\n        if finalContent != content {",
+   "mapped": 3112,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 152,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3178",
+   "text": "无工具调用时，completeResponseRound 定稿助手回复并结束。",
+   "terms": [
+    "completeResponseRound"
+   ],
+   "window": "                context.conversationHistory.len()\n            ),\n            operit_util::AppLogger::VERBOSE_LEVEL_2,\n        );\n        self.finalizeAssistantResponse(&context.roundManager.getDisplayContent());\n        ResponseRoundAction::Complete\n    }",
+   "mapped": 3191,
+   "in_change": false
+  },
+  {
+   "page": "core-provider-services",
+   "idx": 160,
+   "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:3478",
+   "text": "setCurrentTurnTokenCounts 把负数 token 计数钳制为 0。",
+   "terms": [
+    "setCurrentTurnTokenCounts",
+    "token"
+   ],
+   "window": "    #[allow(non_snake_case)]\n    pub fn getLastTurnContextWindow(&self) -> Option<i64> {\n        self.shared_state().last_turn_context_window\n    }\n\n    /// Returns settled request totals for the current turn regardless of terminal outcome.\n    #[allow(non_snake_case)]",
+   "mapped": 3491,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 45,
+   "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:1108",
+   "text": "AI 策略下 resolveTarget 失败路径仍通知请求与结果 hook。",
+   "terms": [
+    "hook",
+    "resolveTarget"
+   ],
+   "window": "                    return Ok(vec![Self::toolInterceptionResult(tool(), interception)]);\n                }\n            }\n            if !self.getToolExecutorOrActivate(&request.name).await? {\n                let package = request.name.split_once(':').map(|(package, _)| package);\n                let ",
+   "mapped": 1131,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 94,
+   "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:249",
+   "text": "unregisterMcpServerTools 按 服务器名: 前缀批量删除该 MCP 服务器的工具。",
+   "terms": [
+    "unregisterMcpServerTools"
+   ],
+   "window": "            .toolExecutors\n            .keys()\n            .filter(|toolName| {\n                matches!(toolName.split_once(':'), Some((name, _)) if name == serverName)\n            })\n            .cloned()\n            .collect::<Vec<_>>();",
+   "mapped": 272,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 111,
+   "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:829",
+   "text": "executeAccessPreflightAsync 读取当前权限模式失败时，返回失败结果而不是抛错。",
+   "terms": [
+    "executeAccessPreflightAsync"
+   ],
+   "window": "                    success: false,\n                    result: stringResultData(\"\"),\n                    error: Some(error),\n                });\n            }\n            self.notifyToolPermissionChecked(tool, true, Some(reason));\n            true",
+   "mapped": 852,
+   "in_change": false
+  },
+  {
+   "page": "core-tool-execution",
+   "idx": 115,
+   "ref": "core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:3736",
+   "text": "包调用上下文绑定不再按包名判定是否为包工具；JS 执行时直接取回合上下文绑定 __operit_package_* 参数。",
+   "terms": [
+    "__operit_package_"
+   ],
+   "window": "\n/// Binds neutral native identity for all SDK versions; only the v1 adapter interprets card IDs.\n#[allow(non_snake_case)]\nfn bindCallerContext(params: &mut BTreeMap<String, Value>, host: Option<&dyn JsExecutionHost>) {\n    let Some(context) = host.and_then(JsExecutionHost::toolpkg_caller_context) e",
+   "mapped": 3867,
+   "in_change": false
+  },
+  {
+   "page": "core-plugin-codegen",
+   "idx": 84,
+   "ref": "core/crates/plugin/codegen/src/client_codegen.rs:105",
+   "text": "collect_objects 对同名方法只保留第一个。",
+   "terms": [
+    "collect_objects"
+   ],
+   "window": "                        MethodProtocol::ReverseStream(_) => SdkMode::Push,\n                        MethodProtocol::Unsupported(_) => return None,\n                    };\n                    if !names.insert(method.name.clone()) {\n                        return None;\n                    }\n            ",
+   "mapped": 105,
+   "in_change": false
+  },
+  {
+   "page": "core-plugin-codegen",
+   "idx": 86,
+   "ref": "core/crates/plugin/codegen/src/client_codegen.rs:119",
+   "text": "collect_objects 丢弃方法为空的对象。",
+   "terms": [
+    "collect_objects"
+   ],
+   "window": "                    })\n                })\n                .collect::<Vec<_>>();\n            (!methods.is_empty()).then(|| SdkObject {\n                object_id: object.object_id.clone(),\n                schema_key: object.schema_key.clone(),\n                class_name: class_name(&object.schema_key)",
+   "mapped": 119,
+   "in_change": false
+  },
+  {
+   "page": "core-plugin-codegen",
+   "idx": 90,
+   "ref": "core/crates/plugin/codegen/src/client_codegen.rs:208",
+   "text": "method_name 把非字母数字字符换成下划线，数字开头补下划线，空名返回 method。",
+   "terms": [
+    "method",
+    "method_name"
+   ],
+   "window": "    for (index, ch) in name.chars().enumerate() {\n        if !(ch.is_ascii_alphanumeric() || ch == '_') {\n            value.push('_');\n        } else if index == 0 && ch.is_ascii_digit() {\n            value.push('_');\n            value.push(ch);\n        } else {",
+   "mapped": 208,
+   "in_change": false
+  },
+  {
+   "page": "core-plugin-codegen",
+   "idx": 105,
+   "ref": "core/crates/plugin/codegen/src/client_codegen.rs:461",
+   "text": "dart_class_name 取 Rust 全限定名的最后一段，按 _ 与 - 切分后首字母大写拼接，空结果返回 PluginSdkModel。",
+   "terms": [
+    "PluginSdkModel",
+    "Rust",
+    "dart_class_name"
+   ],
+   "window": "    let raw = ty.rsplit(\"::\").next().unwrap_or(ty);\n    let mut out = String::new();\n    for part in raw.split(['_', '-']) {\n        if part.is_empty() { continue; }\n        let mut chars = part.chars();\n        if let Some(first) = chars.next() { out.push(first.to_ascii_uppercase()); out.extend(cha",
+   "mapped": 461,
+   "in_change": false
+  },
+  {
+   "page": "core-plugin-sdk",
+   "idx": 64,
+   "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2826",
+   "text": "schema_version 省略时默认 1。",
+   "terms": [
+    "schema_version"
+   ],
+   "window": "        return Err(format!(\n            \"manifest.logo must reference a file resource: {key}\"\n        ));\n    }\n    let extension = resource\n        .path\n        .rsplit_once('.')",
+   "mapped": 3040,
+   "in_change": false
+  },
+  {
+   "page": "core-plugin-sdk",
+   "idx": 67,
+   "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2045",
+   "text": "validateProtectedEntryPolicy 的函数体直接返回 Ok，未执行保护策略校验。",
+   "terms": [
+    "validateProtectedEntryPolicy"
+   ],
+   "window": "    /// Extracts normalized ToolPkg entries from an external ZIP file.\n    #[allow(non_snake_case)]\n    pub fn extractZipEntriesFromExternal(\n        filesystem: &VisualFileSystem,\n        zipFilePath: &str,\n        destinationDir: &str,\n    ) -> bool {",
+   "mapped": 2113,
+   "in_change": false
+  },
+  {
+   "page": "core-plugin-sdk",
+   "idx": 131,
+   "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:231",
+   "text": "decodeToolPkgHookResult 把空串当字符串返回，能解析为 JSON 的返回 JSON 值，否则返回原字符串。",
+   "terms": [
+    "JSON",
+    "decodeToolPkgHookResult"
+   ],
+   "window": "    let text = raw?;\n    let normalized = text.trim();\n    if normalized.is_empty() {\n        return Some(Value::String(text));\n    }\n    match serde_json::from_str::<Value>(normalized) {\n        Ok(value) => Some(value),",
+   "mapped": 236,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 20,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:167",
+   "text": "日志文件配置失败时只记警告，应用继续使用控制台与内存日志。截至基线 364d1d594，日志配置失败后只记警告、继续使用控制台与内存日志；上游 053c6686 已改为 hostManager.vfs().expect(...)（Operi",
+   "terms": [
+    "OperitApplication.rs",
+    "Runtime",
+    "c6686",
+    "configure_log_files",
+    "d1d594",
+    "expect",
+    "files",
+    "hostManager.vfs",
+    "must",
+    "panic",
+    "writable"
+   ],
+   "window": "        }\n        if let Some(httpHost) = hostManager.httpHost.clone() {\n            setDefaultHttpHost(httpHost);\n        }\n        setDefaultGitHubTokenSource(Arc::new(GitHubLoginTokenSource));\n        if let Some(webSocketHost) = hostManager.webSocketHost.clone() {\n            setDefaultWebSocket",
+   "mapped": 170,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 22,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:189",
+   "text": "HostManager 携带 httpHost 与 webSocketHost 时，newWithContext 把两者注册为默认值。",
+   "terms": [
+    "HostManager",
+    "httpHost",
+    "newWithContext",
+    "webSocketHost"
+   ],
+   "window": "        }\n        #[cfg(feature = \"javascript\")]\n        setDefaultHostJavaScriptRuntimeHost(\n            hostManager\n                .hostJavaScriptRuntimeHost\n                .clone()\n                .expect(\"JavaScript runtime requires a HostJavaScriptRuntimeHost\"),",
+   "mapped": 192,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 23,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:196",
+   "text": "HostManager 携带 serviceDiscoveryHost 与 httpServerHost 时，newWithContext 把两者注册为默认值。",
+   "terms": [
+    "HostManager",
+    "httpServerHost",
+    "newWithContext",
+    "serviceDiscoveryHost"
+   ],
+   "window": "        );\n        let chatFilesystem = Arc::new(hostManager.vfs().expect(\"Chat runtime requires VFS\"));\n        let chatRuntimeHolder = Arc::new(AsyncMutex::new(ChatRuntimeHolder::new(\n            chatFilesystem.clone(),\n        )));\n        let runtimeToolSupport =\n            ToolRuntimeSupportSe",
+   "mapped": 199,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 24,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:203",
+   "text": "HostManager 携带 tcpHost、serialPortHost 与 hostRuntimeTaskSchedulerHost 时，newWithContext 把三者注册为默认值。",
+   "terms": [
+    "HostManager",
+    "hostRuntimeTaskSchedulerHost",
+    "newWithContext",
+    "serialPortHost",
+    "tcpHost"
+   ],
+   "window": "        #[cfg(feature = \"javascript\")]\n        let toolRuntimeDependencies = ToolRuntimeDependencies::new(\n            runtimeToolSupport.clone(),\n            Arc::new(HostJsExecutionProvider::new()),\n        );\n        let toolHandler = AIToolHandler::new(hostManager.clone(), toolRuntimeDependencie",
+   "mapped": 206,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 26,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:229",
+   "text": "开启 javascript 特性时，工具运行时依赖使用 HostJsExecutionProvider 作为 JS 执行提供方。",
+   "terms": [
+    "HostJsExecutionProvider",
+    "javascript"
+   ],
+   "window": "        runtimeToolSupport\n            .bindChatProcessingState(initializedChatRuntimeHolder.processingState())\n            .expect(\"tool runtime must bind live chat processing state exactly once\");\n        runtimeToolSupport\n            .bindChatHistoryManager(\n                initializedChatRuntim",
+   "mapped": 241,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 27,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:225",
+   "text": "newWithContext 创建 ToolRuntimeSupportService 作为运行时工具支持。",
+   "terms": [
+    "ToolRuntimeSupportService",
+    "newWithContext"
+   ],
+   "window": "            chatFilesystem,\n            toolHandler.clone(),\n            providerRuntimeContext.clone(),\n        );\n        runtimeToolSupport\n            .bindChatProcessingState(initializedChatRuntimeHolder.processingState())\n            .expect(\"tool runtime must bind live chat processing state e",
+   "mapped": 237,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 28,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:233",
+   "text": "newWithContext 创建 AIToolHandler、ToolPkgBridgeRuntime 与 ProviderRuntimeSupportService，分别作为工具处理器、ToolPkg 桥运行时与 Provider 运行",
+   "terms": [
+    "AIToolHandler",
+    "Provider",
+    "ProviderRuntimeSupportService",
+    "ToolPkg",
+    "ToolPkgBridgeRuntime",
+    "newWithContext"
+   ],
+   "window": "            .bindChatHistoryManager(\n                initializedChatRuntimeHolder\n                    .chatHistoryManager()\n                    .expect(\"initialized chat runtime must expose its actual main record manager\")\n                    .clone(),\n            )\n            .expect(\"tool runtime",
+   "mapped": 245,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 30,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:247",
+   "text": "newWithContext 用带运行时依赖的 ChatRuntimeHolder 替换初始 holder，并把其主聊天记录管理器绑定给工具运行时支持，同样只绑定一次。",
+   "terms": [
+    "ChatRuntimeHolder",
+    "holder",
+    "newWithContext"
+   ],
+   "window": "            chatRuntimeHolder,\n            toolRuntimeDependencies,\n            toolHandler,\n            toolPkgBridgeRuntime,\n            providerRuntimeContext,\n            toolPkgProviderAuthService,\n            initialized: false,",
+   "mapped": 260,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 31,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:271",
+   "text": "sharedCoreCommandRuntime 共享同一批服务供命令使用，不创建第二个运行时或生命周期。",
+   "terms": [
+    "sharedCoreCommandRuntime"
+   ],
+   "window": "            toolPkgBridgeRuntime: self.toolPkgBridgeRuntime.clone(),\n            providerRuntimeContext: self.providerRuntimeContext.clone(),\n            toolPkgProviderAuthService: self.toolPkgProviderAuthService.clone(),\n            initialized: self.initialized,\n            // The original applic",
+   "mapped": 285,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 32,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:284",
+   "text": "sharedCoreCommandRuntime 返回的副本不持有 extensionChanges 与 hostRuntimeEventRegistration，原始应用仍是唯一的生命周期与订阅持有者。",
+   "terms": [
+    "extensionChanges",
+    "hostRuntimeEventRegistration",
+    "sharedCoreCommandRuntime"
+   ],
+   "window": "    fn cleanOnExitFiles(&self) -> Result<(), String> {\n        let fileSystem = self.runtimeFileSystem()?;\n        const CLEAN_ON_EXIT_PATH: &str = \"/operitapp/data/temp/clean_on_exit\";\n        fileSystem.makeDirectory(CLEAN_ON_EXIT_PATH, true)?;\n        for entry in fileSystem.listFiles(CLEAN_ON_EX",
+   "mapped": 298,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 33,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:293",
+   "text": "cleanOnExitFiles 清理 /operitapp/data/temp/clean_on_exit 下的文件。",
+   "terms": [
+    "cleanOnExitFiles",
+    "clean_on_exit",
+    "data",
+    "operitapp",
+    "temp"
+   ],
+   "window": "    }\n\n    /// Builds the virtual file system backed by the configured runtime hosts.\n    fn runtimeFileSystem(&self) -> Result<VisualFileSystem, String> {\n        self.hostManager.vfs()\n    }\n",
+   "mapped": 307,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 34,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:306",
+   "text": "runtimeFileSystem 在缺少 RuntimeStorageHost 时返回错误。",
+   "terms": [
+    "RuntimeStorageHost",
+    "runtimeFileSystem"
+   ],
+   "window": "    #[allow(non_snake_case)]\n    pub fn onCreate(&mut self) -> Result<(), String> {\n        self.appStartupTimeMs = currentTimeMillis();\n        AppLogger::v(\"OperitApplication\", \"runtime initialization start\");\n        setHostManager(self.hostManager.clone());\n        if let Some(storage) = self.ho",
+   "mapped": 320,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 35,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:341",
+   "text": "onCreate 首先记录 appStartupTimeMs 并把 HostManager 存入进程级静态变量。",
+   "terms": [
+    "HostManager",
+    "appStartupTimeMs",
+    "onCreate"
+   ],
+   "window": "        )\n        .map_err(|error| error.to_string())?;\n        self.preloadDatabase();\n        AppLogger::v(\n            \"OperitApplication\",\n            &format!(\n                \"database preload done elapsedMs={}\",",
+   "mapped": 355,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 36,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:345",
+   "text": "runtimeStorageHost 存在时，onCreate 调用 PreferenceSpaceMerge::prepareLayout 准备偏好布局，失败时只记错误日志不中断启动。",
+   "terms": [
+    "PreferenceSpaceMerge",
+    "onCreate",
+    "prepareLayout",
+    "runtimeStorageHost"
+   ],
+   "window": "            \"OperitApplication\",\n            &format!(\n                \"database preload done elapsedMs={}\",\n                currentTimeMillis() - databaseStartedAt\n            ),\n        );\n        let mut toolHandler = self.toolHandler.clone();",
+   "mapped": 359,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 37,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:353",
+   "text": "onCreate 先配置 OpenMP 环境再清理退出时删除文件，清理失败时返回错误中断启动。",
+   "terms": [
+    "OpenMP",
+    "onCreate"
+   ],
+   "window": "        AppLogger::v(\"OperitApplication\", \"default tool registration start\");\n        toolHandler.registerDefaultTools();\n        AppLogger::v(\n            \"OperitApplication\",\n            &format!(\n                \"default tool registration done elapsedMs={}\",\n                currentTimeMillis() - ",
+   "mapped": 367,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 38,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:363",
+   "text": "onCreate 依次初始化 WorkManager、AIMessageManager、JSON 序列化器、应用语言与 Android 权限偏好。",
+   "terms": [
+    "AIMessageManager",
+    "Android",
+    "JSON",
+    "WorkManager",
+    "onCreate"
+   ],
+   "window": "        AppLogger::v(\"OperitApplication\", \"built-in plugin initialization start\");\n        PluginRegistry::initializeBuiltins(self.toolPkgBridgeRuntime.clone());\n        crate::plugins::toolpkg::ToolPkgChatLifecycleHookBridge::ToolPkgChatLifecycleHookBridge::register(self.toolPkgBridgeRuntime.clone(",
+   "mapped": 377,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 39,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:372",
+   "text": "onCreate 打开 AppDatabase、迁移主题外观并预加载数据库。",
+   "terms": [
+    "AppDatabase",
+    "onCreate"
+   ],
+   "window": "                currentTimeMillis() - pluginInitializationStartedAt\n            ),\n        );\n        ToolPkgAppLifecycleHookBridge::dispatchEvent(\n            &self.toolPkgBridgeRuntime,\n            operit_plugin_sdk::toolpkg::ToolPkgCommonPluginConstants::TOOLPKG_EVENT_APPLICATION_ON_CREATE,\n     ",
+   "mapped": 386,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 40,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:387",
+   "text": "onCreate 调用 toolHandler.registerDefaultTools 注册默认工具。",
+   "terms": [
+    "onCreate",
+    "toolHandler.registerDefaultTools"
+   ],
+   "window": "        self.hostRuntimeEventRegistration =\n            crate::services::RuntimeEventIngressService::RuntimeEventIngressService::startHostRuntimeEventSupport(\n                self.hostManager.clone(),\n                self.toolPkgBridgeRuntime.clone(),\n            )?\n            .map(|registration| A",
+   "mapped": 401,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 42,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:407",
+   "text": "onCreate 向 ToolPkg 派发 TOOLPKG_EVENT_APPLICATION_ON_CREATE 应用创建事件。",
+   "terms": [
+    "TOOLPKG_EVENT_APPLICATION_ON_CREATE",
+    "ToolPkg",
+    "onCreate"
+   ],
+   "window": "            \"OperitApplication\",\n            &format!(\n                \"runtime initialization done elapsedMs={}\",\n                currentTimeMillis() - self.appStartupTimeMs\n            ),\n        );\n        Ok(())",
+   "mapped": 421,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 43,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:419",
+   "text": "onCreate 启动 Host 运行时事件支持并保存其注册句柄。",
+   "terms": [
+    "Host",
+    "onCreate"
+   ],
+   "window": "        crate::services::RuntimeEventIngressService::RuntimeEventIngressService::getInstance(\n            &self.hostManager,\n            self.toolPkgBridgeRuntime.clone(),\n        )\n        .ingestEvent(event)\n    }\n",
+   "mapped": 433,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 44,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:431",
+   "text": "onCreate 启动 ExtensionRuntimeService 并调度插件加载。",
+   "terms": [
+    "ExtensionRuntimeService",
+    "onCreate"
+   ],
+   "window": "    #[allow(non_snake_case)]\n    pub fn ensureWorkManagerInitialized(&self) {}\n\n    /// Registers JSON serialization rules used by generated bridge payloads.\n    #[allow(non_snake_case)]\n    pub fn initializeJsonSerializer(&self) {}\n",
+   "mapped": 445,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 45,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:436",
+   "text": "onCreate 启动 ModelCatalogService 的持续保鲜并把 initialized 置为 true。",
+   "terms": [
+    "ModelCatalogService",
+    "initialized",
+    "onCreate",
+    "true"
+   ],
+   "window": "    pub fn initializeJsonSerializer(&self) {}\n\n    /// Initializes application language resources before user-facing services are created.\n    #[allow(non_snake_case)]\n    pub fn initializeAppLanguage(&self) {}\n\n    /// Initializes platform permission preference state used by Android-facing tools.",
+   "mapped": 450,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 47,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:460",
+   "text": "configureOpenMpEnvironment 与 ensureWorkManagerInitialized 在本 seed 内是空实现。",
+   "terms": [
+    "configureOpenMpEnvironment",
+    "ensureWorkManagerInitialized",
+    "seed"
+   ],
+   "window": "            let manager = packageManager.lock().map_err(|error| error.to_string())?;\n            if !manager.claimInitialPackageRegistryLoad()? {\n                return Ok(());\n            }\n            manager.packageRegistryReadiness()\n        };\n        let taskScheduler = self",
+   "mapped": 474,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 48,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:472",
+   "text": "initializeJsonSerializer、initializeAppLanguage 与 initAndroidPermissionPreferences 在本 seed 内是空实现。",
+   "terms": [
+    "initAndroidPermissionPreferences",
+    "initializeAppLanguage",
+    "initializeJsonSerializer",
+    "seed"
+   ],
+   "window": "                    \"runtime task scheduler host must be configured for plugin startup\".to_string();\n                readiness.fail(error.clone());\n                error\n            })?;\n        let hostManager = self.hostManager.clone();\n        let taskReadiness = readiness.clone();\n        let st",
+   "mapped": 486,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 49,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:480",
+   "text": "preloadDatabase 在本 seed 内是空实现。",
+   "terms": [
+    "preloadDatabase",
+    "seed"
+   ],
+   "window": "                let loadingGeneration = showPluginLoading();\n                AppLogger::trace(\"PluginStartup\", &format!(\n                    \"event=registry_start generation={loadingGeneration}\",\n                ));\n                let loadOutcome = RuntimePackageManager::reloadRegistry(packageManag",
+   "mapped": 494,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 50,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:485",
+   "text": "initMcpPlugins 直接调用 dispatchPluginLoading。",
+   "terms": [
+    "dispatchPluginLoading",
+    "initMcpPlugins"
+   ],
+   "window": "                if let Err(error) = loadOutcome {\n                    taskReadiness.fail(error.clone());\n                    completePluginLoadingSession(loadingGeneration);\n                    AppLogger::e(\"OperitApplication\", &error);\n                    return;\n                }\n                A",
+   "mapped": 499,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 51,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:493",
+   "text": "dispatchPluginLoading 先认领初始包注册表加载，已被认领时直接返回 Ok。",
+   "terms": [
+    "dispatchPluginLoading"
+   ],
+   "window": "                ));\n                let starter = MCPStarter::new(hostManager);\n                let timeoutSeconds = ApiPreferences::getInstance()\n                    .getMcpStartupTimeoutSeconds()\n                    .expect(\"api preferences must provide mcp startup timeout seconds\");\n             ",
+   "mapped": 511,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 52,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:501",
+   "text": "dispatchPluginLoading 在缺少 hostRuntimeTaskSchedulerHost 时把 readiness 标记为失败并返回错误。",
+   "terms": [
+    "dispatchPluginLoading",
+    "hostRuntimeTaskSchedulerHost",
+    "readiness"
+   ],
+   "window": "                let (started, total, status) = starter\n                    .startAllDeployedPluginsWithTimeout(timeoutSeconds)\n                    .await;\n                AppLogger::trace(\"PluginStartup\", &format!(\n                    \"event=mcp_complete generation={loadingGeneration} started={start",
+   "mapped": 519,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 54,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:528",
+   "text": "插件启动任务用 MCPStarter::startAllDeployedPluginsWithTimeout 启动已部署插件，超时秒数取自 ApiPreferences::getMcpStartupTimeoutSeconds。",
+   "terms": [
+    "ApiPreferences",
+    "MCPStarter",
+    "getMcpStartupTimeoutSeconds",
+    "startAllDeployedPluginsWithTimeout"
+   ],
+   "window": "    }\n\n    /// Hides the package and plugin loading overlay without stopping the load session.\n    #[allow(non_snake_case)]\n    pub fn skipPluginLoading(&self) {\n        operit_tools::tools::PackageLoadingProgress::skipPluginLoading();\n    }",
+   "mapped": 546,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 56,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:548",
+   "text": "pluginLoadingProgressFlow 返回包与插件加载进度流。",
+   "terms": [
+    "pluginLoadingProgressFlow"
+   ],
+   "window": "    #[allow(non_snake_case)]\n    pub fn mcpRepository(&self) -> MCPRepository {\n        MCPRepository::getInstance(&self.hostManager, self.toolHandler.runtimeSupport())\n    }\n\n    /// Imports portable A2A connection definitions into the extension/package registry.\n    #[allow(non_snake_case)]",
+   "mapped": 566,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 57,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:553",
+   "text": "skipPluginLoading 隐藏加载遮罩但不停止加载会话。",
+   "terms": [
+    "skipPluginLoading"
+   ],
+   "window": "    /// Imports portable A2A connection definitions into the extension/package registry.\n    #[allow(non_snake_case)]\n    pub fn importA2AConfig(&self, configJson: String) -> Result<Vec<String>, String> {\n        let ids = operit_tools::tools::a2a::A2ARepository::A2ARepository::new(self.hostManager.",
+   "mapped": 571,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 58,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:560",
+   "text": "aiToolHandler 返回本运行时拥有的工具处理器。",
+   "terms": [
+    "aiToolHandler"
+   ],
+   "window": "\n    /// Reads the saved connection manifest for editing or export.\n    #[allow(non_snake_case)]\n    pub fn getA2AConfig(&self, id: String) -> Result<String, String> {\n        let config = operit_tools::tools::a2a::A2ARepository::A2ARepository::new(self.hostManager.clone())?.config(&id)?;\n        se",
+   "mapped": 578,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 59,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:566",
+   "text": "mcpRepository 用本运行时 Host 与工具支持创建 MCPRepository。",
+   "terms": [
+    "Host",
+    "MCPRepository",
+    "mcpRepository"
+   ],
+   "window": "    }\n\n    /// Fetches and validates an Agent Card before the user saves a connection.\n    #[allow(non_snake_case)]\n    pub async fn discoverA2AAgent(&self, configJson: String) -> Result<String, String> {\n        let config = serde_json::from_str(&configJson).map_err(|e| e.to_string())?;\n        let",
+   "mapped": 584,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 60,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:619",
+   "text": "skillRepository 用本运行时 Host 与工具支持创建 SkillRepository。",
+   "terms": [
+    "Host",
+    "SkillRepository",
+    "skillRepository"
+   ],
+   "window": "    }\n\n    /// Checks installed marketplace entries against their latest published versions.\n    #[allow(non_snake_case)]\n    pub fn checkExtensionCatalogUpdates(\n        &self,\n    ) -> impl std::future::Future<Output = Result<Vec<ExtensionCatalogUpdateCheck>, String>> + 'static {",
+   "mapped": 637,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 61,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:634",
+   "text": "getExtensionCatalogSnapshot 返回一份归一化本地扩展目录快照。",
+   "terms": [
+    "getExtensionCatalogSnapshot"
+   ],
+   "window": "    ) -> Result<bool, String> {\n        super::ExtensionCatalogSupport::delete_diagnostic(self, diagnostic)\n    }\n\n    /// Lists explicit installation scopes, including subpackages that inherit their container scope.\n    #[allow(non_snake_case)]\n    pub fn getExtensionScopes(&self, kind: String) -> ",
+   "mapped": 652,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 63,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:674",
+   "text": "getExtensionScopes 对 package、skill、mcp、a2a 之外的 kind 返回 Unknown extension kind 错误。",
+   "terms": [
+    "Unknown",
+    "extension",
+    "getExtensionScopes",
+    "kind",
+    "package",
+    "skill"
+   ],
+   "window": "    }\n\n    /// Creates an independent theme manager over this application's actual ordinary preference host.\n    #[allow(non_snake_case)]\n    pub fn themeConfigManager(&self) -> Result<ThemeConfigManager, String> {\n        let storageHost = self.hostManager.runtimeStorageHost.clone().ok_or_else(|| {",
+   "mapped": 692,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 64,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:741",
+   "text": "themeConfigManager 在缺少 RuntimeStorageHost 时返回错误。",
+   "terms": [
+    "RuntimeStorageHost",
+    "themeConfigManager"
+   ],
+   "window": "                .map_err(|error| error.to_string())?\n                .packageRegistryReadiness();\n            readiness.wait_until_ready().await?;\n            let mut providers = models.getProviderCatalogEntries().map_err(|error| error.to_string())?;\n            let active = ToolPkgAiProviderRegistr",
+   "mapped": 867,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 65,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:749",
+   "text": "packageManager 返回工具处理器拥有的共享包管理器。",
+   "terms": [
+    "packageManager"
+   ],
+   "window": "            Ok(providers)\n        }\n    }\n\n    /// Creates a provider profile atomically, including its selected plugin auth method and key.\n    #[allow(non_snake_case)]\n    pub fn createProviderProfile(",
+   "mapped": 875,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 66,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:763",
+   "text": "installMarketArtifact 拒绝含 / 或 \\ 或不是纯文件名的文件名。",
+   "terms": [
+    "installMarketArtifact"
+   ],
+   "window": "\n    /// Lists provider models through the active provider runtime. ToolPkg providers use\n    /// their registered JavaScript service; built-in providers retain the existing route.\n    #[allow(non_snake_case)]\n    pub fn getAvailableProviderModels(\n        &self,\n        providerId: String,",
+   "mapped": 889,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 67,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:774",
+   "text": "installMarketArtifact 要求 SHA-256 为 64 位十六进制字符，输入先统一转小写再校验。",
+   "terms": [
+    "installMarketArtifact"
+   ],
+   "window": "            models.getAvailableProviderModelsWithRuntime(&providerId, runtime)\n                .await\n                .map_err(|error| error.to_string())\n        }\n    }\n\n    /// Synchronizes provider models through the active provider runtime.",
+   "mapped": 900,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 68,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:784",
+   "text": "installMarketArtifact 先调用 prepareMarketArtifactDownload 准备下载目标。",
+   "terms": [
+    "installMarketArtifact",
+    "prepareMarketArtifactDownload"
+   ],
+   "window": "        providerId: String,\n    ) -> impl std::future::Future<Output = Result<operit_model::ModelConfigData::ProviderModelSyncResult, String>> + 'static {\n        let runtime = self.providerRuntimeContext.clone();\n        let models = self.toolPkgProviderAuthService.modelConfig();\n        async move",
+   "mapped": 910,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 69,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:791",
+   "text": "installMarketArtifact 下载产物文件后以归一化 SHA-256 登记产物文件。",
+   "terms": [
+    "installMarketArtifact"
+   ],
+   "window": "                .map_err(|error| error.to_string())\n        }\n    }\n\n    /// Tests one model connection using this application's provider runtime.\n    pub fn test_model_connection(\n        &self,",
+   "mapped": 917,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 70,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:822",
+   "text": "active_package_names 返回本应用运行时中启用的包名。",
+   "terms": [
+    "active_package_names"
+   ],
+   "window": "                .await.map_err(|error| error.to_string())\n        }\n    }\n\n    /// Returns public authorization state for one saved ToolPkg provider profile.\n    #[allow(non_snake_case)]\n    pub fn getToolPkgProviderAuthStatus(",
+   "mapped": 948,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 71,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:834",
+   "text": "test_model_connection 使用 providerRuntimeContext 测试一个模型连接。",
+   "terms": [
+    "providerRuntimeContext",
+    "test_model_connection"
+   ],
+   "window": "\n    /// Starts a Core-owned ToolPkg provider browser or device-code authorization session.\n    #[allow(non_snake_case)]\n    pub fn startToolPkgProviderAuth(\n        &self,\n        providerId: String,\n    ) -> impl std::future::Future<Output = Result<crate::services::ToolPkgProviderAuthService::Tool",
+   "mapped": 960,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 72,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:849",
+   "text": "checkApplicationUpdate 使用 ApplicationUpdateManager 与 systemOperationHost 检查应用更新。",
+   "terms": [
+    "ApplicationUpdateManager",
+    "checkApplicationUpdate",
+    "systemOperationHost"
+   ],
+   "window": "        sessionId: String,\n        code: Option<String>,\n    ) -> impl std::future::Future<Output = Result<crate::services::ToolPkgProviderAuthService::ToolPkgProviderAuthStatus, String>> + 'static {\n        let auth = self.toolPkgProviderAuthService.clone();\n        async move { auth.completeAuth(s",
+   "mapped": 975,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 74,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:860",
+   "text": "downloadApplicationUpdate 下载选定版本并返回不透明原生回执。",
+   "terms": [
+    "downloadApplicationUpdate"
+   ],
+   "window": "    }\n\n    /// Clears the selected ToolPkg provider's node-local credential and pending sessions.\n    #[allow(non_snake_case)]\n    pub fn clearToolPkgProviderAuth(&self, providerId: String) -> Result<(), String> {\n        self.toolPkgProviderAuthService.clearAuth(&providerId)\n    }",
+   "mapped": 986,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 77,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:892",
+   "text": "logEntries 与 logText 分别返回内存中的应用日志条目与日志文件文本。",
+   "terms": [
+    "logEntries",
+    "logText"
+   ],
+   "window": "        let manager = self.applicationUpdate.clone();\n        let context = self.hostManager.clone();\n        async move { manager.download(version, context).await }\n    }\n\n    /// Calculates full and incremental availability before starting a transfer.\n    pub fn planApplicationUpdate(&self, versio",
+   "mapped": 1018,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 78,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:902",
+   "text": "packageLogText 返回包管理器日志文件文本。",
+   "terms": [
+    "packageLogText"
+   ],
+   "window": "    }\n\n    /// Verifies a selected old original against the authenticated patch declaration.\n    pub fn supplyApplicationUpdateBase(&self, version: String, sourcePath: String) -> impl std::future::Future<Output = Result<ApplicationUpdatePlan, String>> + 'static {\n        let manager = self.applicati",
+   "mapped": 1028,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 79,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:910",
+   "text": "logFilePath 与 packageLogFilePath 返回两个日志文件路径。",
+   "terms": [
+    "logFilePath",
+    "packageLogFilePath"
+   ],
+   "window": "\n    /// Selects the available full package after the user declines to supply an original.\n    pub fn selectApplicationUpdateFull(&self, version: String) -> Result<ApplicationUpdatePlan, String> {\n        self.applicationUpdate.chooseFull(version)\n    }\n\n    /// Cancels the current package download ",
+   "mapped": 1036,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 80,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:920",
+   "text": "operitRootPath 返回用户可见的 Operit 根目录路径并确保目录存在。",
+   "terms": [
+    "Operit",
+    "operitRootPath"
+   ],
+   "window": "\n    /// Resolves the receipt inside core and prepares installation through the local host.\n    pub fn installApplicationUpdate(\n        &self,\n        receipt: String,\n    ) -> impl std::future::Future<Output = Result<ApplicationUpdateInstallResult, String>> + 'static {\n        let manager = self.a",
+   "mapped": 1046,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 81,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:928",
+   "text": "exportsPath 返回导出用户产物的目录路径并确保目录存在。",
+   "terms": [
+    "exportsPath"
+   ],
+   "window": "        async move { manager.install(receipt, context).await }\n    }\n\n    /// Returns the Cargo package version compiled into the runtime crate.\n    #[allow(non_snake_case)]\n    pub fn coreVersion(&self) -> String {\n        crate::CORE_VERSION.to_string()",
+   "mapped": 1054,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 82,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:936",
+   "text": "cleanOnExitPath 返回退出时清理维护所用文件的目录路径并确保目录存在。",
+   "terms": [
+    "cleanOnExitPath"
+   ],
+   "window": "\n    /// Returns structured in-memory application log entries.\n    #[allow(non_snake_case)]\n    pub fn logEntries(&self) -> serde_json::Value {\n        AppLogger::entries_json()\n    }\n",
+   "mapped": 1062,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 83,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:953",
+   "text": "hostManager() 静态方法返回启动后全局注册的 HostManager，未初始化时 panic。",
+   "terms": [
+    "HostManager",
+    "hostManager",
+    "panic"
+   ],
+   "window": "    }\n\n    /// Returns the active application log file path.\n    #[allow(non_snake_case)]\n    pub fn logFilePath(&self) -> Result<String, String> {\n        AppLogger::get_log_file_path()\n    }",
+   "mapped": 1079,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 84,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1457",
+   "text": "setHostManager 把 HostManager 存入 HOST_MANAGER 静态变量。",
+   "terms": [
+    "HOST_MANAGER",
+    "HostManager",
+    "setHostManager"
+   ],
+   "window": "    match operation.entityType.as_str() {\n        \"chat\" | \"messages\" => Some(operation.entityId.clone()),\n        \"message\" => operation\n            .entityId\n            .split_once(':')\n            .map(|(chatId, _)| chatId.to_string()),\n        _ => None,",
+   "mapped": 1583,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 85,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:948",
+   "text": "syncClock 返回 protocolVersion 1、consistencyVersion 9 与 stateSummary 摘要。",
+   "terms": [
+    "consistencyVersion",
+    "protocolVersion",
+    "stateSummary",
+    "syncClock"
+   ],
+   "window": "\n    /// Reads the package-manager log file as text.\n    #[allow(non_snake_case)]\n    pub fn packageLogText(&self) -> Result<String, String> {\n        AppLogger::package_text()\n    }\n",
+   "mapped": 1074,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 87,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:994",
+   "text": "syncClockDigest 返回 protocolVersion 1 与同步摘要。",
+   "terms": [
+    "protocolVersion",
+    "syncClockDigest"
+   ],
+   "window": "        AppLogger::reset_log_file();\n    }\n\n    /// Returns the globally registered host manager after startup has completed.\n    #[allow(non_snake_case)]\n    pub fn hostManager() -> HostManager {\n        HOST_MANAGER",
+   "mapped": 1120,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 91,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1068",
+   "text": "syncApplyOperations 最后发布已应用变更。",
+   "terms": [
+    "syncApplyOperations"
+   ],
+   "window": "    }\n\n    /// Rebuilds local synchronization transactions from the current materialized business data.\n    pub fn syncResetTransactions(&self) -> Result<serde_json::Value, String> {\n        let journal = self.runtimeSyncOperationStore()?;\n        let _application = journal.lockApplication().map_err",
+   "mapped": 1194,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 92,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1085",
+   "text": "syncApplyImmediateBindingOperation 对单个路由传输的 Binding 操作直接应用，不移动持久同步时钟。",
+   "terms": [
+    "Binding",
+    "syncApplyImmediateBindingOperation"
+   ],
+   "window": "    pub fn syncConsistency(&self) -> Result<serde_json::Value, String> {\n        self.consistencyManifest()\n    }\n\n    pub fn syncReadSnapshot(&self, owner: serde_json::Value, token: String) -> Result<serde_json::Value, String> {\n        self.exportConsistencySnapshot(serde_json::from_value(owner).m",
+   "mapped": 1211,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 93,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1214",
+   "text": "refreshSynchronizedChatFlows 对有活跃本地流的聊天记 chat_flow_skip 并跳过。",
+   "terms": [
+    "chat_flow_skip",
+    "refreshSynchronizedChatFlows"
+   ],
+   "window": "        );\n        Ok(serde_json::json!({ \"applied\": true }))\n    }\n\n    /// Consumes committed chat changes through the runtime queue, independently of sync results.\n    fn dispatchSynchronizedChatChanges(&self, chatIds: std::collections::BTreeSet<String>) -> Result<(), String> {\n        if chatIds",
+   "mapped": 1340,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 95,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1247",
+   "text": "dispatchSynchronizedChatDeletions 在缺少任务调度 Host 时返回错误。",
+   "terms": [
+    "Host",
+    "dispatchSynchronizedChatDeletions"
+   ],
+   "window": "    #[allow(non_snake_case)]\n    pub fn syncBlobExists(&self, references: serde_json::Value) -> Result<serde_json::Value, String> {\n        let references: Vec<RuntimeFileSyncReference> = serde_json::from_value(references).map_err(|e|e.to_string())?;\n        let store = self.runtimeFileSyncStore()?;",
+   "mapped": 1373,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 96,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1273",
+   "text": "syncBlobExists 检查本地 blob 是否存在而不读内容，保留各文件的独立失败。",
+   "terms": [
+    "blob",
+    "syncBlobExists"
+   ],
+   "window": "    ) -> Result<ThemePreviewReceipt, String> {\n        let package = self.validateThemeArchive(&archiveBytes, &themeId)?;\n        let themeJson = String::from_utf8(package.theme().canonical_bytes())\n            .map_err(|error| error.to_string())?;\n        let assets = package\n            .receipt()",
+   "mapped": 1399,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 97,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1286",
+   "text": "syncReadBlobChunk 读取一个有界同步 blob 分块供传给另一 CoreNode。",
+   "terms": [
+    "CoreNode",
+    "blob",
+    "syncReadBlobChunk"
+   ],
+   "window": "                Ok(ThemePreviewAsset {\n                    path: file.path.clone(),\n                    bytes: bytes.to_vec(),\n                })\n            })\n            .collect::<Result<Vec<_>, String>>()?;\n        Ok(ThemePreviewReceipt {",
+   "mapped": 1412,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 98,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:76",
+   "text": "ThemePreviewAsset 是只交给预览界面的内存资产，不是库记录，预览 API 从不写入它。",
+   "terms": [
+    "ThemePreviewAsset"
+   ],
+   "window": "use operit_util::RuntimeStorageLayout::RUNTIME_SYNC_DIR_PATH;\n\nuse std::collections::BTreeMap;\nuse std::sync::{Arc, Mutex, OnceLock};\nuse tokio::sync::Mutex as AsyncMutex;\n\n/// One in-memory asset handed to the preview surface. It is not a library",
+   "mapped": 78,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 102,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1355",
+   "text": "validateThemeArchive 在归档中按 theme_id 查找模板，找不到时返回 Selected theme template is not declared by this ToolPkg 错误。",
+   "terms": [
+    "Selected",
+    "ToolPkg",
+    "declared",
+    "template",
+    "theme",
+    "theme_id",
+    "this",
+    "validateThemeArchive"
+   ],
+   "window": "    #[allow(non_snake_case)]\n    pub(super) fn runtimeNetworkControlStore(&self) -> Result<NetworkControlStore, String> {\n        let storageHost = self.hostManager.runtimeStorageHost.clone().ok_or_else(|| {\n            \"RuntimeStorageHost is not registered for network control storage\".to_string()\n ",
+   "mapped": 1481,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 103,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1307",
+   "text": "previewThemeArchive 只把 preview.png 与 assets/ 下的文件收进预览资产。",
+   "terms": [
+    "assets",
+    "preview.png",
+    "previewThemeArchive"
+   ],
+   "window": "    ) -> Result<ThemePreviewReceipt, String> {\n        let bytes = {\n            let manager = self.packageManager();\n            let manager = manager.lock().map_err(|error| error.to_string())?;\n            let runtime = manager.getToolPkgContainerRuntime(&packageName)\n                .ok_or(\"ToolP",
+   "mapped": 1433,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 104,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1364",
+   "text": "runtimeSyncOperationStore 用 RUNTIME_SYNC_DIR_PATH 创建本应用实例拥有的持久同步操作存储。",
+   "terms": [
+    "RUNTIME_SYNC_DIR_PATH",
+    "runtimeSyncOperationStore"
+   ],
+   "window": "        &self,\n    ) -> Result<operit_store::WorkspaceFileSyncStore::WorkspaceFileSyncStore, String> {\n        let host = self.hostManager.runtimeStorageHost.clone().ok_or_else(|| {\n            \"RuntimeStorageHost is not registered for workspace synchronization\".to_string()\n        })?;\n        Ok(\n",
+   "mapped": 1490,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 105,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1376",
+   "text": "runtimeBindingStore 创建本应用实例拥有的 Binding 存储。",
+   "terms": [
+    "Binding",
+    "runtimeBindingStore"
+   ],
+   "window": "\n    /// Creates the content-addressed runtime file store owned by this application instance.\n    #[allow(non_snake_case)]\n    pub(super) fn runtimeFileSyncStore(&self) -> Result<RuntimeFileSyncStore, String> {\n        let storageHost = self.hostManager.runtimeStorageHost.clone().ok_or_else(|| {\n   ",
+   "mapped": 1502,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 106,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1385",
+   "text": "runtimeNetworkControlStore 创建本应用实例拥有的同步 Space 授权与控制存储。",
+   "terms": [
+    "Space",
+    "runtimeNetworkControlStore"
+   ],
+   "window": "            RUNTIME_SYNC_DIR_PATH.to_string(),\n        ))\n    }\n\n    /// Requires the existing runtime SQLite Host for plugin storage synchronization.\n    #[allow(non_snake_case)]\n    pub(super) fn pluginSqliteHost(",
+   "mapped": 1511,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 107,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1408",
+   "text": "runtimeFileSyncStore 创建本应用实例拥有的内容寻址运行时文件存储。",
+   "terms": [
+    "runtimeFileSyncStore"
+   ],
+   "window": "            (RUNTIME_FILE_SYNC_DOMAIN, \"file\", \"upsert\" | \"delete\") => {\n                let storageHost = self.hostManager.runtimeStorageHost.clone().ok_or_else(|| {\n                    \"RuntimeStorageHost is not registered for persistent sync\".to_string()\n                })?;\n                Runti",
+   "mapped": 1534,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 108,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1420",
+   "text": "pluginSqliteHost 要求已注册的运行时 SQLite Host，用于插件存储同步。",
+   "terms": [
+    "Host",
+    "SQLite",
+    "pluginSqliteHost"
+   ],
+   "window": "            (domain, _, _)\n                if domain == operit_store::repository::UsageStatisticsStore::USAGE_SYNC_DOMAIN =>\n            {\n                operit_store::repository::UsageStatisticsStore::applySyncedUsageOperation(operation)\n            }\n            (domain, entityType, operationName",
+   "mapped": 1546,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 109,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1436",
+   "text": "applyNonPreferenceSyncOperation 只处理 RUNTIME_FILE_SYNC_DOMAIN 下 file 实体的 upsert 与 delete 操作。",
+   "terms": [
+    "RUNTIME_FILE_SYNC_DOMAIN",
+    "applyNonPreferenceSyncOperation",
+    "delete",
+    "file",
+    "upsert"
+   ],
+   "window": "        .get_or_init(|| Mutex::new(None))\n        .lock()\n        .expect(\"HostManager context mutex poisoned\") = Some(hostManager);\n}\n\n/// Resolves each owner's declared durable commit boundary for ordered failure isolation.\npub(super) fn synchronizationDataset(operation: &SyncOperation) -> Result<",
+   "mapped": 1562,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 111,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1467",
+   "text": "synchronizationDataset 按域解析数据集：聊天走 synchronizedChatId，插件存储走 PluginStorage::syncDatasetPath，网络控制走 spaceId，其余用 (entityType",
+   "terms": [
+    "PluginStorage",
+    "entityId",
+    "entityType",
+    "spaceId",
+    "syncDatasetPath",
+    "synchronizationDataset",
+    "synchronizedChatId"
+   ],
+   "window": "impl Default for OperitApplication {\n    fn default() -> Self {\n        Self::new()\n    }\n}\n\n/// Returns a short log prefix without panicking on malformed or multibyte content hashes.",
+   "mapped": 1593,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 112,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1483",
+   "text": "synchronizedChatId 只在 CHAT_SYNC_DOMAIN 下返回聊天 id；message 实体按冒号切分出聊天 id。",
+   "terms": [
+    "CHAT_SYNC_DOMAIN",
+    "message",
+    "synchronizedChatId"
+   ],
+   "window": "    fn long_hash_uses_first_twelve_bytes() {\n        assert_eq!(syncTraceHashPrefix(\"0123456789abcdef0123\"), \"0123456789ab\");\n    }\n\n    #[test]\n    fn short_or_empty_hash_is_returned_whole() {\n        assert_eq!(syncTraceHashPrefix(\"abc\"), \"abc\");",
+   "mapped": 1609,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 113,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1489",
+   "text": "OperitApplication 的 Default 实现直接调用 new()。",
+   "terms": [
+    "Default",
+    "OperitApplication"
+   ],
+   "window": "        assert_eq!(syncTraceHashPrefix(\"abc\"), \"abc\");\n        assert_eq!(syncTraceHashPrefix(\"\"), \"\");\n    }\n\n    #[test]\n    fn multibyte_hash_falls_back_to_whole_value() {\n        let hash = \"a\".repeat(11) + \"中\";",
+   "mapped": 1615,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 116,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:572",
+   "text": "importA2AConfig 把可移植 A2A 连接定义导入扩展与包注册表。",
+   "terms": [
+    "importA2AConfig"
+   ],
+   "window": "        let config = operit_tools::tools::a2a::A2ARepository::A2ARepository::new(self.hostManager.clone())?.discover(config).await?;\n        serde_json::to_string(&config).map_err(|e| e.to_string())\n    }\n\n    /// Enables or disables an installed A2A package through its canonical owner record.\n    #",
+   "mapped": 590,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 117,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:580",
+   "text": "getA2AConfig 读取已保存的连接清单供编辑或导出。",
+   "terms": [
+    "getA2AConfig"
+   ],
+   "window": "        self.packageManager().lock().map_err(|e| e.to_string())?.reloadA2APackages();\n        Ok(())\n    }\n\n    /// Deletes an A2A installation and removes its package tools.\n    #[allow(non_snake_case)]\n    pub fn deleteA2A(&self, id: String) -> Result<(), String> {",
+   "mapped": 598,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 118,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:587",
+   "text": "discoverA2AAgent 在用户保存连接前获取并校验 Agent Card。",
+   "terms": [
+    "Agent",
+    "Card",
+    "discoverA2AAgent"
+   ],
+   "window": "        operit_tools::tools::a2a::A2ARepository::A2ARepository::new(self.hostManager.clone())?.delete(&id)?;\n        self.packageManager().lock().map_err(|e| e.to_string())?.reloadA2APackages();\n        Ok(())\n    }\n\n    /// Executes the same A2A operations used by the installed package's tools.\n   ",
+   "mapped": 605,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 119,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:595",
+   "text": "setA2AEnabled 通过规范的归属记录启用或禁用已安装的 A2A 包。",
+   "terms": [
+    "setA2AEnabled"
+   ],
+   "window": "        let arguments = serde_json::from_str(&argumentsJson).map_err(|e| e.to_string())?;\n        let result = operit_tools::tools::a2a::A2ARepository::A2ARepository::new(self.hostManager.clone())?.invoke(&id, &operation, arguments).await?;\n        serde_json::to_string(&result).map_err(|e| e.to_str",
+   "mapped": 613,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 120,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:603",
+   "text": "deleteA2A 删除 A2A 安装并移除其包工具。",
+   "terms": [
+    "deleteA2A"
+   ],
+   "window": "        SkillRepository::getInstance(&self.hostManager, self.toolHandler.runtimeSupport())\n    }\n\n    /// Observes extension catalog changes from both local operations and device-space synchronization.\n    #[allow(non_snake_case)]\n    pub fn extensionCatalogRevisionFlow(&self) -> StateFlow<i64> {\n  ",
+   "mapped": 621,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 121,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:611",
+   "text": "invokeA2A 执行已安装包的工具所用的同一批 A2A 操作。",
+   "terms": [
+    "invokeA2A"
+   ],
+   "window": "\n    /// Returns one normalized local catalog for the redesigned package manager.\n    #[allow(non_snake_case)]\n    #[operit_route_macros::operit_plugin_sdk_expose]\n    pub fn getExtensionCatalogSnapshot(\n        &self,\n    ) -> impl std::future::Future<Output = Result<ExtensionCatalogSnapshot, Strin",
+   "mapped": 629,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 122,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:625",
+   "text": "extensionCatalogRevisionFlow 观测本地操作与设备空间同步带来的扩展目录变更。",
+   "terms": [
+    "extensionCatalogRevisionFlow"
+   ],
+   "window": "    ) -> impl std::future::Future<Output = Result<Vec<ExtensionCatalogUpdateCheck>, String>> + 'static {\n        super::ExtensionCatalogSupport::run(self.toolHandler.clone(), \"operit-extension-updates\", super::ExtensionCatalogSupport::check_updates)\n    }\n\n    /// Deletes one package-manager diagnos",
+   "mapped": 643,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 123,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:640",
+   "text": "checkExtensionCatalogUpdates 把已安装市场条目与最新发布版本对照检查。",
+   "terms": [
+    "checkExtensionCatalogUpdates"
+   ],
+   "window": "    pub fn getExtensionScopes(&self, kind: String) -> Result<BTreeMap<String, String>, String> {\n        super::ExtensionCatalogSupport::extension_scopes(&self.toolHandler, &kind)\n    }\n\n    /// Moves an existing extension; local MCP is rejected by the owning store before content changes.\n    #[allo",
+   "mapped": 658,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 124,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:648",
+   "text": "deleteExtensionCatalogDiagnostic 在重新设计的卡片确认后删除一条包管理器诊断。",
+   "terms": [
+    "deleteExtensionCatalogDiagnostic"
+   ],
+   "window": "            \"package\" => self\n                .packageManager()\n                .lock()\n                .map_err(|e| e.to_string())?\n                .setPackageScope(&id, &scope),\n            \"skill\" => {\n                self.skillRepository().getAvailableSkillPackages();",
+   "mapped": 666,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 125,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:728",
+   "text": "inputMenuToggleBridge 创建由本应用工具包运行时支撑的输入菜单桥。",
+   "terms": [
+    "inputMenuToggleBridge"
+   ],
+   "window": "            .getActivePackageNames()\n    }\n\n    /// Waits for the canonical package snapshot and reads providers for this Core.\n    #[allow(non_snake_case)]\n    pub fn getProviderCatalogEntries(\n        &self,",
+   "mapped": 811,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 126,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:734",
+   "text": "chatComposerSlotBridge 创建由 Host 组合的聊天输入框槽位桥。",
+   "terms": [
+    "Host",
+    "chatComposerSlotBridge"
+   ],
+   "window": "        &self,\n    ) -> impl std::future::Future<Output = Result<Vec<operit_model::ModelConfigData::ProviderCatalogEntry>, String>> + 'static {\n        let packageManager = self.packageManager();\n        let models = self.toolPkgProviderAuthService.modelConfig();\n        async move {\n            let",
+   "mapped": null,
+   "in_change": true
+  },
+  {
+   "page": "core-runtime",
+   "idx": 127,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:805",
+   "text": "getInstalledMarketVersions 返回仍已安装插件的市场条目与版本标记。",
+   "terms": [
+    "getInstalledMarketVersions"
+   ],
+   "window": "            models\n                .testModelConnection(&provider_id, &model_id, runtime)\n                .await\n                .map_err(|error| error.to_string())\n        }\n    }\n",
+   "mapped": 931,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 128,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:811",
+   "text": "installMarketEntry 安装市场条目并把成功安装的版本持久化进 Core。",
+   "terms": [
+    "Core",
+    "installMarketEntry"
+   ],
+   "window": "\n    /// Tests one draft credential through this application's provider runtime without saving it.\n    pub fn test_provider_api_key(\n        &self,\n        provider: operit_model::ModelConfigData::ProviderProfile,\n        key_id: String,\n    ) -> impl std::future::Future<Output = Result<operit_model",
+   "mapped": 937,
+   "in_change": false
+  },
+  {
+   "page": "core-runtime",
+   "idx": 194,
+   "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:191",
+   "text": "newWithContext 无条件把 GitHub 登录 token 源注册为默认值。",
+   "terms": [
+    "GitHub",
+    "newWithContext",
+    "token"
+   ],
+   "window": "        setDefaultHostJavaScriptRuntimeHost(\n            hostManager\n                .hostJavaScriptRuntimeHost\n                .clone()\n                .expect(\"JavaScript runtime requires a HostJavaScriptRuntimeHost\"),\n        );\n        let chatFilesystem = Arc::new(hostManager.vfs().expect(\"Chat",
+   "mapped": 194,
+   "in_change": false
+  },
+  {
+   "page": "app-cli",
+   "idx": 8,
+   "ref": "apps/cli/src/lib.rs:81",
+   "text": "无参数启动 operit2 进入 TUI",
+   "terms": [
+    "operit2"
+   ],
+   "window": "async fn run() -> Result<(), CliError> {\n    AppLogger::set_enable_console_logging(false);\n    let args = env::args().skip(1).collect::<Vec<_>>();\n    if args.is_empty() {\n        return Box::pin(tui::run_tui_command(&[]))\n            .await\n            .map_err(map_tui_error);",
+   "mapped": 207,
+   "in_change": false
+  },
+  {
+   "page": "app-cli",
+   "idx": 94,
+   "ref": "apps/cli/src/gateway.rs:1410",
+   "text": "gateway 启动时按显式或保存的监听配置启动入站监听",
+   "terms": [
+    "gateway"
+   ],
+   "window": "\n/// Starts the listeners selected by explicit or saved configuration.\nasync fn start_listeners(\n    core_application: &operit_core_application::CoreApplication,\n    options: &RunOptions,\n) -> Result<(), String> {\n    if options.no_listen {",
+   "mapped": 1076,
+   "in_change": false
+  },
+  {
+   "page": "plugin-manifest",
+   "idx": 44,
+   "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2726",
+   "text": "兼容 requires 只对 api_version 主版本为 1 的包追加",
+   "terms": [
+    "api_version",
+    "requires"
+   ],
+   "window": "fn applyCompatibilityRequirements(\n    apiVersion: ToolPkgApiVersion,\n    packageId: &str,\n    requirements: &mut Vec<ToolPkgManifestRequirement>,\n) -> Result<(), String> {\n    if apiVersion.major != 1 {\n        return Ok(());",
+   "mapped": 2940,
+   "in_change": false
+  },
+  {
+   "page": "plugin-manifest",
+   "idx": 56,
+   "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1443",
+   "text": "子包脚本声明的环境变量名会传给 main 注册解析",
+   "terms": [
+    "main"
+   ],
+   "window": "                apiVersionText.clone(),\n                subpackagePackages\n                    .iter()\n                    .flat_map(|package| package.env.iter().map(|variable| variable.name.clone()))\n                    .collect::<Vec<_>>(),\n            ).await {\n                ToolPkgMainRegistra",
+   "mapped": 1511,
+   "in_change": false
+  },
+  {
+   "page": "model-catalog",
+   "idx": 47,
+   "ref": "docs/model-catalog.md:97",
+   "text": "文档称本地运行的模型不依赖此目录（文档说法，本页 seed 代码未验证）",
+   "terms": [
+    "seed"
+   ],
+   "window": "- 下载失败保留当前目录，只记诊断日志和 `getModelCatalogStatus.lastError`，不作为模型配置命令\n  错误上抛，界面也不显示后台下载失败。30 分钟内不会自动重试；界面「更新」按钮可手动重试\n  （`refreshModelCatalog`）。两份目录完整下载、解析和保存成功才替换，失败不会采用半份目录。\n- 本地运行的模型不依赖此目录。模型服务商自身的模型列表请求和连接错误仍按原流程处理。\n- 没有模型列表接口的服务商（ChatGPT Codex）使用 `core/crates/foundation/model/collects/ModelCatalog.rs",
+   "mapped": 169,
+   "in_change": false
+  },
+  {
+   "page": "model-catalog",
+   "idx": 56,
+   "ref": "docs/model-catalog.md:126",
+   "text": "文档称本机安装的本地模型不参与识别，按本地运行配置描述（文档说法，本页 seed 代码未验证）",
+   "terms": [
+    "seed"
+   ],
+   "window": "价格查询同样对服务商模型 ID 和官方 `canonical_model_id` 建立规范化哈希索引，统一大小写、\n分隔符、版本号写法和末尾快照日期。例如目录里的 `deepseek-v4-1-flash-economy-261017`\n也可以用 `DeepSeek V4.1 Flash Economy` 查询，仍然使用该服务商的 economy 报价；`economy`\n不会被删除，也不会混用普通 flash 的价格。完整 ID 命中的条目保持原来的优先级。多个条目\n规范化后同名且报价不同的，不能仅凭规范化名称选价，仍需完整 ID。\n\n索引随目录解析一次性建立。每次查询只规范化当前名称并查哈",
+   "mapped": 199,
+   "in_change": false
+  },
+  {
+   "page": "model-catalog",
+   "idx": 61,
+   "ref": "docs/model-catalog.md:145",
+   "text": "文档称本机运行的本地模型由内置运行时处理，每个模型都可开关思考（文档说法，本页 seed 代码未验证）",
+   "terms": [
+    "seed"
+   ],
+   "window": "## 思考档位\n\n- 模型能怎么思考取自 models.dev 条目的 `reasoning` 和 `reasoning_options`：一个开关、若干 effort\n  档位、一个 token 预算，或者都没有（总是思考，不能调）。这些按服务商（托管方）记录，所以先取\n  服务商自己的条目，再取多数条目的说法；厂商目录（`models.json`）不记录思考控制。\n- 档位怎么写进请求由接口协议决定，写在 `core/crates/provider/services/src/chat/llmprovider/ThinkingDialect.rs`：\n  OpenAI Chat 的 `rea",
+   "mapped": 218,
+   "in_change": false
+  },
+  {
+   "page": "tools-overview",
+   "idx": 129,
+   "ref": "tools/build_scripts/README.md:434",
+   "text": "本地运行器 run_cli.py 在运行 CLI 前构建并恢复 CLI 已配置的签名身份。",
+   "terms": [
+    "run_cli.py"
+   ],
+   "window": "\n## Local CLI development and macOS Keychain authorization\n\nUse the local runner to build and restore the CLI's configured signing identity\nbefore running it:\n\n```bash",
+   "mapped": 449,
+   "in_change": false
+  },
+  {
+   "page": "tools-release",
+   "idx": 106,
+   "ref": "tools/release/build_release.py:499",
+   "text": "ensure_android_signing 把本地属性写回 android/local.properties。",
+   "terms": [
+    "android",
+    "ensure_android_signing",
+    "local.properties"
+   ],
+   "window": "        if key not in signing:\n            raise RuntimeError(f\"Android signing property missing from {signing_properties}: {key}\")\n        local[key] = signing[key]\n    write_properties(ANDROID_LOCAL_PROPERTIES, local)\n\n\n# Reads the Android release keystore path from signing properties.",
+   "mapped": 499,
+   "in_change": false
+  },
+  {
+   "page": "tools-windows-installer",
+   "idx": 163,
+   "ref": "tools/build_scripts/build_windows_msi.py:76",
+   "text": "载荷中出现符号链接时抛 RuntimeError。",
+   "terms": [
+    "RuntimeError"
+   ],
+   "window": "    directories = {Path(\".\"): directory_ref}\n    paths = sorted(release_dir.rglob(\"*\"), key=lambda item: item.as_posix().casefold())\n    seen = set()\n    for path in paths:\n        relative = path.relative_to(release_dir)\n        if relative.parts[0].casefold() == \"powershell\":\n            continue",
+   "mapped": 77,
+   "in_change": false
+  }
+ ]
+}

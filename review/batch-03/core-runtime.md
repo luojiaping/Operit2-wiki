@@ -14,7 +14,7 @@ README 要求 Runtime 只向节点运行时暴露窄的本地能力，不自行�
 基线时 Runtime 域只有一个 application crate，README 把 application 称为当前聚合运行时 crate（`core/crates/runtime/README.md:11`）。
 同一份 README 把 contracts、chat、preferences、workspace、host、transfer、plugin-host、events 与 application 共 9 个 crate 列为目标布局（`core/crates/runtime/README.md:13`）。
 application crate 包含 OperitApplication、聊天服务、工作区服务、Provider 与工具运行时支持、插件运行时支持、运行时事件服务（`core/crates/runtime/README.md:11`）。
-OperitApplication 是拥有进程级运行时初始化并暴露面向 Host 的应用操作的结构体（`core/crates/runtime/application/src/core/application/OperitApplication.rs:118`）。
+OperitApplication 是拥有进程级运行时初始化并暴露面向 Host 的应用操作的结构体（`core/crates/runtime/application/src/core/application/OperitApplication.rs:120`）。
 AIMessageManager 是无字段的单元 struct，负责聊天消息的发送、摘要与取消（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:43`）。
 CORE_VERSION 是编译进 runtime crate 的 Cargo 包版本，供 CoreNode 兼容检查使用（`core/crates/runtime/application/src/lib.rs:10`）。
 
@@ -51,7 +51,7 @@ HostManager 携带 httpHost 与 webSocketHost 时，newWithContext 把两者注�
 newWithContext 无条件把 GitHub 登录 token 源注册为默认值（`core/crates/runtime/application/src/core/application/OperitApplication.rs:191`）。
 HostManager 携带 serviceDiscoveryHost 与 httpServerHost 时，newWithContext 把两者注册为默认值（`core/crates/runtime/application/src/core/application/OperitApplication.rs:196`）。
 HostManager 携带 tcpHost、serialPortHost 与 hostRuntimeTaskSchedulerHost 时，newWithContext 把三者注册为默认值（`core/crates/runtime/application/src/core/application/OperitApplication.rs:203`）。
-开启 javascript 特性时，newWithContext 要求 HostManager 提供 HostJavaScriptRuntimeHost，缺失时 expect 直接 panic（`core/crates/runtime/application/src/core/application/OperitApplication.rs:215`）。
+开启 javascript 特性时，newWithContext 要求 HostManager 提供 HostJavaScriptRuntimeHost，缺失时 expect 直接 panic（`core/crates/runtime/application/src/core/application/OperitApplication.rs:192`）。
 开启 javascript 特性时，工具运行时依赖使用 HostJsExecutionProvider 作为 JS 执行提供方（`core/crates/runtime/application/src/core/application/OperitApplication.rs:229`）。
 FileSystemHost 缺失时，newWithContext 在 chatFileSystemHost 处用 expect 直接 panic（无条件）（`core/crates/runtime/application/src/core/application/OperitApplication.rs:220`）。截至基线，聊天初始化直接要求 FileSystemHost；上游 053c6686 已改为 hostManager.vfs().expect("Chat runtime requires VFS")（OperitApplication.rs:185）。
 newWithContext 创建 ToolRuntimeSupportService 作为运行时工具支持（`core/crates/runtime/application/src/core/application/OperitApplication.rs:225`）。
@@ -74,7 +74,7 @@ cleanOnExitFiles 清理 /operitapp/data/temp/clean_on_exit 下的文件（`core/
 onCreate 依次初始化 WorkManager、AIMessageManager、JSON 序列化器、应用语言与 Android 权限偏好（`core/crates/runtime/application/src/core/application/OperitApplication.rs:363`）。
 onCreate 打开 AppDatabase、迁移主题外观并预加载数据库（`core/crates/runtime/application/src/core/application/OperitApplication.rs:372`）。
 onCreate 调用 toolHandler.registerDefaultTools 注册默认工具（`core/crates/runtime/application/src/core/application/OperitApplication.rs:387`）。
-onCreate 初始化内置插件并注册 ToolPkg 聊天生命周期钩子桥（`core/crates/runtime/application/src/core/application/OperitApplication.rs:397`）。
+onCreate 初始化内置插件并注册 ToolPkg 聊天生命周期钩子桥（`core/crates/runtime/application/src/core/application/OperitApplication.rs:361`）。
 onCreate 向 ToolPkg 派发 TOOLPKG_EVENT_APPLICATION_ON_CREATE 应用创建事件（`core/crates/runtime/application/src/core/application/OperitApplication.rs:407`）。
 onCreate 启动 Host 运行时事件支持并保存其注册句柄（`core/crates/runtime/application/src/core/application/OperitApplication.rs:419`）。
 onCreate 启动 ExtensionRuntimeService 并调度插件加载（`core/crates/runtime/application/src/core/application/OperitApplication.rs:431`）。
@@ -83,7 +83,7 @@ configureOpenMpEnvironment 与 ensureWorkManagerInitialized 在本 seed 内是�
 initializeJsonSerializer、initializeAppLanguage 与 initAndroidPermissionPreferences 在本 seed 内是空实现（`core/crates/runtime/application/src/core/application/OperitApplication.rs:472`）。
 preloadDatabase 在本 seed 内是空实现（`core/crates/runtime/application/src/core/application/OperitApplication.rs:480`）。
 runtimeFileSystem 在缺少 RuntimeStorageHost 时返回错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:306`）。
-ingestRuntimeEvent 把一个归一化 Host 事件交给 RuntimeEventIngressService 派发给已注册的 ToolPkg Host 事件钩子（`core/crates/runtime/application/src/core/application/OperitApplication.rs:450`）。
+ingestRuntimeEvent 把一个归一化 Host 事件交给 RuntimeEventIngressService 派发给已注册的 ToolPkg Host 事件钩子（`core/crates/runtime/application/src/core/application/OperitApplication.rs:415`）。
 
 ### CORE_VERSION 与节点兼容检查
 
@@ -100,7 +100,7 @@ R.rs 只有一行，定义空 struct R（`core/crates/runtime/application/src/R.
 initMcpPlugins 直接调用 dispatchPluginLoading（`core/crates/runtime/application/src/core/application/OperitApplication.rs:485`）。
 dispatchPluginLoading 先认领初始包注册表加载，已被认领时直接返回 Ok（`core/crates/runtime/application/src/core/application/OperitApplication.rs:493`）。
 dispatchPluginLoading 在缺少 hostRuntimeTaskSchedulerHost 时把 readiness 标记为失败并返回错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:501`）。
-插件启动任务以 operit-plugin-startup 为名提交给 Host 运行时任务调度器（`core/crates/runtime/application/src/core/application/OperitApplication.rs:537`）。
+插件启动任务以 operit-plugin-startup 为名提交给 Host 运行时任务调度器（`core/crates/runtime/application/src/core/application/OperitApplication.rs:512`）。
 插件启动任务先调用 loadAvailablePackages 再要求 readiness 就绪，失败时标记 readiness 失败并记错误日志（`core/crates/runtime/application/src/core/application/OperitApplication.rs:518`）。
 插件启动任务用 MCPStarter::startAllDeployedPluginsWithTimeout 启动已部署插件，超时秒数取自 ApiPreferences::getMcpStartupTimeoutSeconds（`core/crates/runtime/application/src/core/application/OperitApplication.rs:528`）。
 pluginLoadingProgressFlow 返回包与插件加载进度流（`core/crates/runtime/application/src/core/application/OperitApplication.rs:548`）。
@@ -191,11 +191,11 @@ cancelAllOperations 把各聊天的取消错误用分号连接后返回（`core/
 ### 同步入口
 
 syncClock 返回 protocolVersion 1、consistencyVersion 9 与 stateSummary 摘要（`core/crates/runtime/application/src/core/application/OperitApplication.rs:948`）。
-syncClock 还返回待处理操作数与 id、待传 blob 与错误列表（`core/crates/runtime/application/src/core/application/OperitApplication.rs:916`）。
+syncClock 还返回待处理操作数与 id、待传 blob 与错误列表（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1042`）。
 syncClockDigest 返回 protocolVersion 1 与同步摘要（`core/crates/runtime/application/src/core/application/OperitApplication.rs:994`）。
-syncOperationsSince 从 clock JSON 读取 includeProgress 标志并校验 receipt（`core/crates/runtime/application/src/core/application/OperitApplication.rs:981`）。
+syncOperationsSince 从 clock JSON 读取 includeProgress 标志并校验 receipt（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1107`）。
 syncApplyOperations 先经 RuntimeFileSyncStore 把文件类操作水合为原始操作，失败的记入 errors 并列入 deferred（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1039`）。
-syncApplyOperations 把操作接收进 journal 后应用待处理操作（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1012`）。
+syncApplyOperations 把操作接收进 journal 后应用待处理操作（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1138`）。
 syncApplyOperations 最后发布已应用变更（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1068`）。
 syncApplyImmediateBindingOperation 对单个路由传输的 Binding 操作直接应用，不移动持久同步时钟（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1085`）。
 refreshSynchronizedChatFlows 对有活跃本地流的聊天记 chat_flow_skip 并跳过（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1214`）。
@@ -237,9 +237,9 @@ installMarketArtifact 要求 SHA-256 为 64 位十六进制字符，输入先统
 installMarketArtifact 先调用 prepareMarketArtifactDownload 准备下载目标（`core/crates/runtime/application/src/core/application/OperitApplication.rs:784`）。
 installMarketArtifact 下载产物文件后以归一化 SHA-256 登记产物文件（`core/crates/runtime/application/src/core/application/OperitApplication.rs:791`）。
 checkApplicationUpdate 使用 ApplicationUpdateManager 与 systemOperationHost 检查应用更新（`core/crates/runtime/application/src/core/application/OperitApplication.rs:849`）。
-applicationUpdateProgressFlow 观测 Host 下载进度而不暴露 URL 或原生文件路径（`core/crates/runtime/application/src/core/application/OperitApplication.rs:749`）。
+applicationUpdateProgressFlow 观测 Host 下载进度而不暴露 URL 或原生文件路径（`core/crates/runtime/application/src/core/application/OperitApplication.rs:875`）。
 downloadApplicationUpdate 下载选定版本并返回不透明原生回执（`core/crates/runtime/application/src/core/application/OperitApplication.rs:860`）。
-installApplicationUpdate 在 Core 内解析回执并经本地 Host 准备安装（`core/crates/runtime/application/src/core/application/OperitApplication.rs:792`）。
+installApplicationUpdate 在 Core 内解析回执并经本地 Host 准备安装（`core/crates/runtime/application/src/core/application/OperitApplication.rs:918`）。
 ThemePreviewAsset 是只交给预览界面的内存资产，不是库记录，预览 API 从不写入它（`core/crates/runtime/application/src/core/application/OperitApplication.rs:76`）。
 ThemePreviewAsset 的 bytes 经 serde_bytes 以 MessagePack 二进制穿越 CoreLink 边界（`core/crates/runtime/application/src/core/application/OperitApplication.rs:85`）。
 ThemePreviewReceipt 携带校验回执、theme_id、version、theme_json 与 assets，不带选择或持久化结果（`core/crates/runtime/application/src/core/application/OperitApplication.rs:93`）。
@@ -289,7 +289,7 @@ logMessageTiming 按“阶段 耗时=Nms”记录阶段耗时（`core/crates/run
 5. onCreate 在 runtimeStorageHost 存在时准备偏好布局（失败只记日志），清理退出时删除文件（失败返回错误中断启动），打开数据库并注册默认工具（`core/crates/runtime/application/src/core/application/OperitApplication.rs:387`）。
 6. onCreate 初始化内置插件并派发 TOOLPKG_EVENT_APPLICATION_ON_CREATE 事件（`core/crates/runtime/application/src/core/application/OperitApplication.rs:407`）。
 7. onCreate 启动 Host 运行时事件支持、ExtensionRuntimeService 并调度插件加载（`core/crates/runtime/application/src/core/application/OperitApplication.rs:431`）。
-8. dispatchPluginLoading 认领初始加载并以 operit-plugin-startup 为名提交异步任务（`core/crates/runtime/application/src/core/application/OperitApplication.rs:537`）。
+8. dispatchPluginLoading 认领初始加载并以 operit-plugin-startup 为名提交异步任务（`core/crates/runtime/application/src/core/application/OperitApplication.rs:512`）。
 9. 异步任务加载可用包并启动已部署的 MCP 插件（`core/crates/runtime/application/src/core/application/OperitApplication.rs:528`）。
 10. onCreate 启动 ModelCatalogService 的持续保鲜并把 initialized 置为 true（`core/crates/runtime/application/src/core/application/OperitApplication.rs:436`）。
 

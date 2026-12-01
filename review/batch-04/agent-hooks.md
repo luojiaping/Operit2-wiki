@@ -15,9 +15,9 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 
 ## AI 速览
 
-- `ToolPkgHookInvocation` — 调用一个 ToolPkg hook 的完整输入（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:192`）
-- `ToolPkgHookDispatcher` — 按已启用包名集合分发 hook 的 trait（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:211`）
-- `decodeToolPkgHookResult` — hook 输出解码，合法 JSON 解码、其余原样返回字符串（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:226`）
+- `ToolPkgHookInvocation` — 调用一个 ToolPkg hook 的完整输入（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:194`）
+- `ToolPkgHookDispatcher` — 按已启用包名集合分发 hook 的 trait（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:213`）
+- `decodeToolPkgHookResult` — hook 输出解码，合法 JSON 解码、其余原样返回字符串（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:227`）
 - `ToolPkgChatRuntimeHookBridge` — 聊天运行时状态 hook 桥（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:20`）
 - `ToolPkgSummaryHookBridge` — 摘要 hook 桥，把 ToolPkg 摘要 hook 接入 Core 摘要管线（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:26`）
 - `SummaryHookRegistry` — Core 侧摘要 hook 注册表（`core/crates/provider/services/src/chat/hooks/SummaryHookRegistry.rs:61`）
@@ -33,7 +33,7 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 
 ### 注册类型
 
-- ToolPkgHooks.rs 共定义 16 个 Registration 结构体，其中 14 个是 hook 注册，另有菜单对话框子结构与 AI Provider 注册各 1 个（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:176`）。
+- ToolPkgHooks.rs 共定义 16 个 Registration 结构体，其中 14 个是 hook 注册，另有菜单对话框子结构与 AI Provider 注册各 1 个（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:181`）。
 - 应用生命周期 hook 由 `ToolPkgAppLifecycleHookRegistration` 登记，含事件名 `event`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:9`）。
 - 消息处理插件由 `ToolPkgMessageProcessingHookRegistration` 登记，以 `pluginId` 标识插件（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:20`）。
 - XML 渲染插件由 `ToolPkgXmlRenderHookRegistration` 登记，以 `pluginId` 加 `tag` 标识渲染目标（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:30`）。
@@ -47,21 +47,21 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 - 聊天运行时状态 hook 由 `ToolPkgChatRuntimeHookRegistration` 登记（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:114`）。
 - 工具生命周期 hook 由 `ToolPkgToolLifecycleHookRegistration` 登记（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:124`）。
 - prompt hook 与 summary hook 共用 `ToolPkgPromptHookRegistration` 登记，文档写明该结构覆盖两者（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:134`）。
-- 创建初始化器由 `ToolPkgChatLifecycleHookRegistration` 登记，文档写明 `containerPackageName` 标识真实注册包而非插件返回的 owner（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:162`）。
-- 宿主来源事件 hook 由 `ToolPkgHostEventRegistration` 登记，含 `source`、`trigger` 与 `enabled` 开关（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:178`）。
+- 创建初始化器由 `ToolPkgChatLifecycleHookRegistration` 登记，文档写明 `containerPackageName` 标识真实注册包而非插件返回的 owner（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:167`）。
+- 宿主来源事件 hook 由 `ToolPkgHostEventRegistration` 登记，含 `source`、`trigger` 与 `enabled` 开关（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:184`）。
 - 多数 hook 注册用 `hookId` 标识一次注册（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:11`）。
 - 消息处理、XML 渲染与输入菜单开关三类用 `pluginId` 标识插件（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:22`）。
 - `ToolPkgAiProviderRegistration` 是 ToolPkg 支撑的 AI Provider 注册结构，不是 hook 注册（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:144`）。
-- 14 个 hook 注册结构都有 `containerPackageName`、`functionName` 与可选的 `functionSource`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:12`）；菜单对话框子结构只含 `screen` 与 `title`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:91`）；AI Provider 注册 `ToolPkgAiProviderRegistration`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:144`）是四组独立方法字段 `listModelsFunctionName`/`listModelsFunctionSource`、`sendMessageFunctionName`/`sendMessageFunctionSource`、`testConnectionFunctionName`/`testConnectionFunctionSource`、`calculateInputTokensFunctionName`/`calculateInputTokensFunctionSource`，无通用函数名与函数来源（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:151`）。
+- 14 个 hook 注册结构都有 `containerPackageName`、`functionName` 与可选的 `functionSource`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:12`）；菜单对话框子结构只含 `screen` 与 `title`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:91`）；AI Provider 注册 `ToolPkgAiProviderRegistration`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:144`）是六组独立方法字段 `listModelsFunctionName`/`listModelsFunctionSource`、`sendMessageFunctionName`/`sendMessageFunctionSource`、`testConnectionFunctionName`/`testConnectionFunctionSource`、`calculateInputTokensFunctionName`/`calculateInputTokensFunctionSource`、`usageFunctionName`/`usageFunctionSource`、`checkinFunctionName`/`checkinFunctionSource`，无通用函数名与函数来源（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:152`、`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:158`）。
 
 ### 调用输入与结果解码
 
-- 调用一个 ToolPkg hook 的完整输入是 `ToolPkgHookInvocation`，含包名、函数名、事件、事件名、插件 id 与事件载荷（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:192`）。
-- ToolPkgHookInvocation 的 `timeoutMillis` 是可选的毫秒超时（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:200`）。
-- `timeoutMillis` 的文档写明它只约束显式定时的 before hook，普通 hook 等待完成（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:201`）。
-- `ToolPkgHookDispatcher` 规定 `dispatchToolPkgHook` 按已启用包名集合调用一个 ToolPkg hook（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:211`）。
-- `decodeToolPkgHookResult` 把 hook 输出为空或非 JSON 时原样返回字符串，合法 JSON 则解码为 JSON 值（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:226`）。
-- `decodeToolPkgHookResult` 输入为 None 时返回 None（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:223`）。
+- 调用一个 ToolPkg hook 的完整输入是 `ToolPkgHookInvocation`，含包名、函数名、事件、事件名、插件 id 与事件载荷（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:194`）。
+- ToolPkgHookInvocation 的 `timeoutMillis` 是可选的毫秒超时（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:207`）。
+- `timeoutMillis` 的文档写明它只约束显式定时的 before hook，普通 hook 等待完成（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:206`）。
+- `ToolPkgHookDispatcher` 规定 `dispatchToolPkgHook` 按已启用包名集合调用一个 ToolPkg hook（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:216`）。
+- `decodeToolPkgHookResult` 把 hook 输出为空或非 JSON 时原样返回字符串，合法 JSON 则解码为 JSON 值（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:227`）。
+- `decodeToolPkgHookResult` 输入为 None 时返回 None（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:228`）。
 
 ### hook 结果模型
 
@@ -76,8 +76,8 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 - `ToolPkgChatRuntimeHookBridge` 的 `register` 把应用运行时存入 `CHAT_RUNTIME`，供后续分发取用（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:24`）。
 - `syncToolPkgRegistrations` 从已启用容器的 `chatRuntimeHooks` 同步聊天运行时 hook 注册（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:32`）。
 - 同步时每个注册的包名取容器 `packageName`，hook 标识取 hook 的 id，函数名取 hook 的 function（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:39`）。
-- 各桥只注册一次，由 `INSTALLED` 原子标志保证（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgCommonBridgePlugin.rs:45`）。
-- 注册时订阅包目录变更监听，目录变化时重同步全部桥的注册（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgCommonBridgePlugin.rs:63`）。
+- 各桥只注册一次，由 `INSTALLED` 原子标志保证（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgCommonBridgePlugin.rs:43`）。
+- 注册时订阅包目录变更监听，目录变化时重同步全部桥的注册（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgCommonBridgePlugin.rs:62`）。
 - 聊天执行状态更新的发布路径调用 `dispatchToolPkgChatRuntimeStateChange`（`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1196`）。
 - `dispatchToolPkgChatRuntimeStateChange` 把聊天执行状态变更交给聊天运行时桥（`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1163`）。
 - `dispatchStateChanged` 接收聊天 id、新状态、活跃聊天 id 与三组计数、当前轮次与任务标题，通知经 `scheduleToolPkgNotification` 异步发出（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:53`、`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:65`）。
@@ -94,7 +94,7 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 - `stateToolName` 只对 ExecutingTool、ToolProgress、ProcessingToolResult 三种状态返回工具名（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:215`）。
 - `stateProgress` 只对 ToolProgress 返回进度值（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:226`）。
 - `stateIsActive` 在 Idle、Completed、Error 时为 false，其余状态为 true（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:235`）。
-- 聊天运行时 hook 用不限时的 `runToolPkgMainHook` 执行，未传入超时预算（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:4706`）。
+- 聊天运行时 hook 用不限时的 `runToolPkgMainHook` 执行，未传入超时预算（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:4727`）。
 
 ### hook 超时
 
@@ -140,14 +140,14 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 - 分发后用 `reconcileSummaryPreparedHistory` 对账，取 hook 改动后的 preparedHistory（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:505`）。
 - before_prepare_summary_prompt 与 before_send_to_model 在超时名单内（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:30`）。
 - after_generate_summary 不在名单内、不创建截止时间（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:150`）。
-- JS 侧摘要 hook 对象结果是 `ToolPkgSummaryHookObjectResult`，字段与摘要上下文对应（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1044`）。
+- JS 侧摘要 hook 对象结果是 `ToolPkgSummaryHookObjectResult`，字段与摘要上下文对应（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1092`）。
 - 摘要机制的完整说明见 [[agent-compaction|上下文压缩与摘要]]。
 
 ## 关键符号
 
-- `ToolPkgHookInvocation` — 调用一个 ToolPkg hook 的完整输入（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:189`）
-- `ToolPkgHookDispatcher` — 按已启用包名集合分发 hook 的 trait（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:208`）
-- `decodeToolPkgHookResult` — hook 输出解码（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:222`）
+- `ToolPkgHookInvocation` — 调用一个 ToolPkg hook 的完整输入（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:194`）
+- `ToolPkgHookDispatcher` — 按已启用包名集合分发 hook 的 trait（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:213`）
+- `decodeToolPkgHookResult` — hook 输出解码（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:227`）
 - `ToolPkgChatRuntimeHookRegistration` — 聊天运行时状态 hook 的注册结构（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:114`）
 - `ToolPkgPromptHookRegistration` — prompt hook 或 summary hook 的注册结构（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:134`）
 - `ToolPkgChatRuntimeHookBridge` — 聊天运行时状态 hook 桥（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:20`）

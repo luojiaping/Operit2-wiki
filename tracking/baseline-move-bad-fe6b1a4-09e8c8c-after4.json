@@ -1,0 +1,26 @@
+{
+  "intro-preview": {
+    "batch": "batch-01",
+    "facts": 46,
+    "bad": 1,
+    "items": [
+      "intro-preview.md:26 `operit2 cli update check` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1757']"
+    ]
+  },
+  "core-tool-packages-mcp": {
+    "batch": "batch-02",
+    "facts": 126,
+    "bad": 1,
+    "items": [
+      "core-tool-packages-mcp.md:165 `main` not within ±5 of any ref ['core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:2282']"
+    ]
+  },
+  "plugin-toolpkg-overview": {
+    "batch": "batch-06",
+    "facts": 69,
+    "bad": 1,
+    "items": [
+      "plugin-toolpkg-overview.md:67 `HostJavaScriptExecutionInterrupt::unlimited()` not within ±5 of any ref ['core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:637']"
+    ]
+  }
+}

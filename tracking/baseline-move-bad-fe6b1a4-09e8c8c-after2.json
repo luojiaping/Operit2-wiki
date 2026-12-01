@@ -1,0 +1,241 @@
+{
+  "arch-overview": {
+    "batch": "batch-01",
+    "facts": 110,
+    "bad": 8,
+    "items": [
+      "arch-overview.md:153 `ModelConfigManager` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:133']",
+      "arch-overview.md:153 `preferenceStore` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:133']",
+      "arch-overview.md:153 `PreferencesDataStore::newWithStorage` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:133']",
+      "arch-overview.md:155 `writeProvider` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "arch-overview.md:155 `ProviderProfile` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "arch-overview.md:157 `ProviderProfile` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']",
+      "arch-overview.md:157 `apiKey` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']",
+      "arch-overview.md:157 `apiKeyPool` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']"
+    ]
+  },
+  "arch-routing": {
+    "batch": "batch-01",
+    "facts": 94,
+    "bad": 1,
+    "items": [
+      "arch-routing.md:164 `MODEL_CONFIGURATION_OWNER` not within ±5 of any ref ['core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:37']"
+    ]
+  },
+  "intro-not-what": {
+    "batch": "batch-01",
+    "facts": 63,
+    "bad": 9,
+    "items": [
+      "intro-not-what.md:40 `preferenceStore` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:132']",
+      "intro-not-what.md:40 `PreferencesDataStore::newWithStorage` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:132']",
+      "intro-not-what.md:44 `writeProvider` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "intro-not-what.md:44 `ProviderProfile` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "intro-not-what.md:45 `ProviderProfile` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']",
+      "intro-not-what.md:45 `apiKey` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']",
+      "intro-not-what.md:45 `apiKeyPool` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']",
+      "intro-not-what.md:46 `Provider` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "intro-not-what.md:46 `Provider` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']"
+    ]
+  },
+  "intro-overview": {
+    "batch": "batch-01",
+    "facts": 75,
+    "bad": 7,
+    "items": [
+      "intro-overview.md:145 `default` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:156']",
+      "intro-overview.md:146 `preferenceStore` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:133']",
+      "intro-overview.md:146 `PreferencesDataStore::newWithStorage` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:133']",
+      "intro-overview.md:150 `ProviderProfile` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "intro-overview.md:151 `ProviderProfile` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:698']",
+      "intro-overview.md:151 `apiKey` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:698']",
+      "intro-overview.md:151 `apiKeyPool` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:698']"
+    ]
+  },
+  "intro-preview": {
+    "batch": "batch-01",
+    "facts": 46,
+    "bad": 1,
+    "items": [
+      "intro-preview.md:26 `operit2 cli update check` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1757']"
+    ]
+  },
+  "intro-quickstart": {
+    "batch": "batch-01",
+    "facts": 88,
+    "bad": 12,
+    "items": [
+      "intro-quickstart.md:28 `ProviderProfile` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:694']",
+      "intro-quickstart.md:29 `preferenceStore` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:128']",
+      "intro-quickstart.md:146 `preferenceStore` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:128']",
+      "intro-quickstart.md:147 `preferenceStore` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:132']",
+      "intro-quickstart.md:147 `newWithStorage` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:132']",
+      "intro-quickstart.md:149 `writeProvider` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "intro-quickstart.md:149 `ProviderProfile` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "intro-quickstart.md:150 `ProviderProfile` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:698']",
+      "intro-quickstart.md:150 `apiKey` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:698']",
+      "intro-quickstart.md:150 `apiKeyPool` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:698']",
+      "intro-quickstart.md:165 `ProviderProfile` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:694']",
+      "intro-quickstart.md:166 `preferenceStore` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:128']"
+    ]
+  },
+  "core-overview": {
+    "batch": "batch-02",
+    "facts": 102,
+    "bad": 12,
+    "items": [
+      "core-overview.md:108 `RuntimeProviderSupport` not within ±5 of any ref ['core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:443', 'core/crates/runtime/application/Cargo.toml:2']",
+      "core-overview.md:108 `ProviderRuntimeSupport` not within ±5 of any ref ['core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:443', 'core/crates/runtime/application/Cargo.toml:2']",
+      "core-overview.md:112 `AIToolHandler` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:1183', 'core/crates/tool/services/Cargo.toml:2']",
+      "core-overview.md:112 `JsExecutionHost` not within ±5 of any ref ['core/crates/tool/services/src/tools/AIToolHandler.rs:1183', 'core/crates/tool/services/Cargo.toml:2']",
+      "core-overview.md:113 `JsExecutionProvider` not within ±5 of any ref ['core/crates/plugin/sdk/src/javascript.rs:451', 'core/crates/plugin/sdk/src/javascript.rs:451']",
+      "core-overview.md:115 `JsPackageExecutor` not within ±5 of any ref ['core/crates/plugin/sdk/src/javascript.rs:434', 'core/crates/plugin/sdk/src/javascript.rs:434']",
+      "core-overview.md:116 `JsExecutionEngine` not within ±5 of any ref ['core/crates/plugin/sdk/src/javascript.rs:705', 'core/crates/plugin/sdk/src/javascript.rs:705']",
+      "core-overview.md:178 `JsExecutionProvider` not within ±5 of any ref ['core/crates/plugin/sdk/src/javascript.rs:451']",
+      "core-overview.md:179 `JsPackageExecutor` not within ±5 of any ref ['core/crates/plugin/sdk/src/javascript.rs:434']",
+      "core-overview.md:180 `JsExecutionEngine` not within ±5 of any ref ['core/crates/plugin/sdk/src/javascript.rs:705']",
+      "core-overview.md:188 `RuntimeProviderSupport` not within ±5 of any ref ['core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:443', 'core/crates/runtime/application/Cargo.toml:2']",
+      "core-overview.md:188 `ProviderRuntimeSupport` not within ±5 of any ref ['core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:443', 'core/crates/runtime/application/Cargo.toml:2']"
+    ]
+  },
+  "core-tool-packages-mcp": {
+    "batch": "batch-02",
+    "facts": 126,
+    "bad": 1,
+    "items": [
+      "core-tool-packages-mcp.md:165 `main` not within ±5 of any ref ['core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:2282']"
+    ]
+  },
+  "agent-compaction": {
+    "batch": "batch-04",
+    "facts": 90,
+    "bad": 24,
+    "items": [
+      "agent-compaction.facts.json#25 `ModelSummarySettings` not within ±5 of core/crates/foundation/model/src/ModelConfigData.rs:382",
+      "agent-compaction.facts.json#25 `enableSummary` not within ±5 of core/crates/foundation/model/src/ModelConfigData.rs:382",
+      "agent-compaction.facts.json#25 `summaryTokenThreshold` not within ±5 of core/crates/foundation/model/src/ModelConfigData.rs:382",
+      "agent-compaction.facts.json#26 `DEFAULT_SUMMARY_TOKEN_THRESHOLD` not within ±5 of core/crates/foundation/model/src/ModelConfigData.rs:153",
+      "agent-compaction.facts.json#27 `tokenThresholdRatio` not within ±5 of core/crates/foundation/model/src/ModelConfigData.rs:406",
+      "agent-compaction.facts.json#38 `usageRatio` not within ±5 of core/crates/provider/services/src/chat/EnhancedAIService.rs:2688",
+      "agent-compaction.facts.json#38 `tokenUsageThreshold` not within ±5 of core/crates/provider/services/src/chat/EnhancedAIService.rs:2688",
+      "agent-compaction.facts.json#38 `chat.token_limit` not within ±5 of core/crates/provider/services/src/chat/EnhancedAIService.rs:2688",
+      "agent-compaction.facts.json#39 `onTokenLimitExceeded` not within ±5 of core/crates/provider/services/src/chat/EnhancedAIService.rs:2708",
+      "agent-compaction.md:20 `ModelSummarySettings` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:382']",
+      "agent-compaction.md:64 `ModelSummarySettings` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:382']",
+      "agent-compaction.md:64 `enableSummary` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:382']",
+      "agent-compaction.md:64 `summaryTokenThreshold` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:382']",
+      "agent-compaction.md:65 `DEFAULT_SUMMARY_TOKEN_THRESHOLD` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:153']",
+      "agent-compaction.md:66 `tokenThresholdRatio` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:406']",
+      "agent-compaction.md:77 `usageRatio` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:2688']",
+      "agent-compaction.md:77 `tokenUsageThreshold` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:2688']",
+      "agent-compaction.md:77 `chat.token_limit` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:2688']",
+      "agent-compaction.md:78 `onTokenLimitExceeded` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:2708']",
+      "agent-compaction.md:160 `ModelSummarySettings` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:382']",
+      "agent-compaction.md:193 `usageRatio` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:2688']",
+      "agent-compaction.md:193 `tokenUsageThreshold` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:2688']",
+      "agent-compaction.md:193 `chat.token_limit` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:2688']",
+      "agent-compaction.md:194 `onTokenLimitExceeded` not within ±5 of any ref ['core/crates/provider/services/src/chat/EnhancedAIService.rs:2708']"
+    ]
+  },
+  "agent-hooks": {
+    "batch": "batch-04",
+    "facts": 95,
+    "bad": 26,
+    "items": [
+      "agent-hooks.facts.json#14 `listModelsFunctionName` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:144",
+      "agent-hooks.facts.json#15 `containerPackageName` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:162",
+      "agent-hooks.facts.json#16 `source` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:178",
+      "agent-hooks.facts.json#16 `trigger` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:178",
+      "agent-hooks.facts.json#16 `enabled` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:178",
+      "agent-hooks.facts.json#19 `eventName` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:192",
+      "agent-hooks.facts.json#19 `pluginId` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:192",
+      "agent-hooks.facts.json#19 `eventPayload` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:192",
+      "agent-hooks.facts.json#20 `timeoutMillis` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:200",
+      "agent-hooks.facts.json#20 `dispatchIntermediateOnMain` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:200",
+      "agent-hooks.facts.json#21 `timeoutMillis` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:201",
+      "agent-hooks.facts.json#31 `metadata` not within ±5 of core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:74",
+      "agent-hooks.facts.json#94 `ToolPkgSummaryHookObjectResult` not within ±5 of core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1048",
+      "agent-hooks.facts.json#94 `chatHistory` not within ±5 of core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1048",
+      "agent-hooks.facts.json#94 `preparedHistory` not within ±5 of core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1048",
+      "agent-hooks.facts.json#94 `systemPrompt` not within ±5 of core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1048",
+      "agent-hooks.facts.json#95 `summaryPrompt` not within ±5 of core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1054",
+      "agent-hooks.facts.json#95 `summaryResult` not within ±5 of core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1054",
+      "agent-hooks.md:44 `containerPackageName` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:162']",
+      "agent-hooks.md:45 `source` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:178']",
+      "agent-hooks.md:45 `trigger` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:178']",
+      "agent-hooks.md:45 `enabled` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:178']",
+      "agent-hooks.md:49 `calculateInputTokensFunctionSource` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:12', 'core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:91', 'core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:144', 'core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:151']",
+      "agent-hooks.md:54 `timeoutMillis` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:200']",
+      "agent-hooks.md:55 `timeoutMillis` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:201']",
+      "agent-hooks.md:137 `ToolPkgSummaryHookObjectResult` not within ±5 of any ref ['core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1044']"
+    ]
+  },
+  "agent-slash": {
+    "batch": "batch-04",
+    "facts": 90,
+    "bad": 14,
+    "items": [
+      "agent-slash.md:21 `read_cli_plugin_commands` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1643']",
+      "agent-slash.md:22 `CLI_COMMANDS` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1591']",
+      "agent-slash.md:58 `plugin` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1647']",
+      "agent-slash.md:58 `commands` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1647']",
+      "agent-slash.md:58 `--json` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1647']",
+      "agent-slash.md:59 `CLI_COMMANDS` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1653']",
+      "agent-slash.md:97 `CLI_COMMANDS` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1591']",
+      "agent-slash.md:99 `--json` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1241']",
+      "agent-slash.md:100 `cli_core_command_args` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1229']",
+      "agent-slash.md:100 `--cwd` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1229']",
+      "agent-slash.md:121 `CLI_COMMANDS` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1591']",
+      "agent-slash.md:122 `read_cli_plugin_commands` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1643']",
+      "agent-slash.md:123 `run_core_command_and_print` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1235']",
+      "agent-slash.md:124 `print_root_usage` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1571']"
+    ]
+  },
+  "host-common": {
+    "batch": "batch-05",
+    "facts": 202,
+    "bad": 2,
+    "items": [
+      "host-common.facts.json#22 `Tcp` not within ±5 of hosts/common/operit-host-native-common/src/lib.rs:50",
+      "host-common.md:59 `Tcp` not within ±5 of any ref ['hosts/common/operit-host-native-common/src/lib.rs:50']"
+    ]
+  },
+  "host-linux": {
+    "batch": "batch-05",
+    "facts": 183,
+    "bad": 10,
+    "items": [
+      "host-linux.md:244 `OPERIT_PLUGIN_SDK_INSTANCE` not within ±5 of any ref ['hosts/linux/src/plugin_sdk_ipc.rs:121']",
+      "host-linux.md:246 `validate` not within ±5 of any ref ['hosts/linux/src/plugin_sdk_ipc.rs:137']",
+      "host-linux.md:247 `StartServiceByName` not within ±5 of any ref ['hosts/linux/src/plugin_sdk_ipc.rs:181']",
+      "host-linux.md:248 `Endpoint` not within ±5 of any ref ['hosts/linux/src/plugin_sdk_ipc.rs:209']",
+      "host-linux.md:249 `Open` not within ±5 of any ref ['hosts/linux/src/plugin_sdk_ipc.rs:237']",
+      "host-linux.md:250 `pipe` not within ±5 of any ref ['hosts/linux/src/plugin_sdk_ipc.rs:85']",
+      "host-linux.md:250 `pipe2` not within ±5 of any ref ['hosts/linux/src/plugin_sdk_ipc.rs:85']",
+      "host-linux.md:250 `O_CLOEXEC` not within ±5 of any ref ['hosts/linux/src/plugin_sdk_ipc.rs:85']",
+      "host-linux.md:251 `send` not within ±5 of any ref ['hosts/linux/src/plugin_sdk_ipc.rs:254']",
+      "host-linux.md:252 `stopListener` not within ±5 of any ref ['hosts/linux/src/plugin_sdk_ipc.rs:264']"
+    ]
+  },
+  "plugin-catalog-buildin": {
+    "batch": "batch-06",
+    "facts": 99,
+    "bad": 6,
+    "items": [
+      "plugin-catalog-buildin.md:20 `defaultEnabledByDefault` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2850']",
+      "plugin-catalog-buildin.md:54 `enabled_by_default` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:720']",
+      "plugin-catalog-buildin.md:54 `defaultEnabledByDefault` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:720']",
+      "plugin-catalog-buildin.md:108 `defaultEnabledByDefault` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2850']",
+      "plugin-catalog-buildin.md:128 `enabled_by_default` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:720']",
+      "plugin-catalog-buildin.md:128 `defaultEnabledByDefault` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:720']"
+    ]
+  },
+  "plugin-toolpkg-overview": {
+    "batch": "batch-06",
+    "facts": 69,
+    "bad": 1,
+    "items": [
+      "plugin-toolpkg-overview.md:67 `HostJavaScriptExecutionInterrupt::unlimited()` not within ±5 of any ref ['core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:637']"
+    ]
+  }
+}

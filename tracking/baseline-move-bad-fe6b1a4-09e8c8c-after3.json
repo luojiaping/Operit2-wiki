@@ -1,0 +1,101 @@
+{
+  "arch-overview": {
+    "batch": "batch-01",
+    "facts": 110,
+    "bad": 8,
+    "items": [
+      "arch-overview.md:153 `ModelConfigManager` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:133']",
+      "arch-overview.md:153 `preferenceStore` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:133']",
+      "arch-overview.md:153 `PreferencesDataStore::newWithStorage` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:133']",
+      "arch-overview.md:155 `writeProvider` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "arch-overview.md:155 `ProviderProfile` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "arch-overview.md:157 `ProviderProfile` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']",
+      "arch-overview.md:157 `apiKey` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']",
+      "arch-overview.md:157 `apiKeyPool` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']"
+    ]
+  },
+  "arch-routing": {
+    "batch": "batch-01",
+    "facts": 94,
+    "bad": 1,
+    "items": [
+      "arch-routing.md:164 `MODEL_CONFIGURATION_OWNER` not within ±5 of any ref ['core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:37']"
+    ]
+  },
+  "intro-not-what": {
+    "batch": "batch-01",
+    "facts": 63,
+    "bad": 9,
+    "items": [
+      "intro-not-what.md:40 `preferenceStore` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:132']",
+      "intro-not-what.md:40 `PreferencesDataStore::newWithStorage` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:132']",
+      "intro-not-what.md:44 `writeProvider` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "intro-not-what.md:44 `ProviderProfile` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "intro-not-what.md:45 `ProviderProfile` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']",
+      "intro-not-what.md:45 `apiKey` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']",
+      "intro-not-what.md:45 `apiKeyPool` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:697']",
+      "intro-not-what.md:46 `Provider` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "intro-not-what.md:46 `Provider` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']"
+    ]
+  },
+  "intro-overview": {
+    "batch": "batch-01",
+    "facts": 75,
+    "bad": 7,
+    "items": [
+      "intro-overview.md:145 `default` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:156']",
+      "intro-overview.md:146 `preferenceStore` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:133']",
+      "intro-overview.md:146 `PreferencesDataStore::newWithStorage` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:133']",
+      "intro-overview.md:150 `ProviderProfile` not within ±5 of any ref ['core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762']",
+      "intro-overview.md:151 `ProviderProfile` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:698']",
+      "intro-overview.md:151 `apiKey` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:698']",
+      "intro-overview.md:151 `apiKeyPool` not within ±5 of any ref ['core/crates/foundation/model/src/ModelConfigData.rs:698']"
+    ]
+  },
+  "intro-preview": {
+    "batch": "batch-01",
+    "facts": 46,
+    "bad": 1,
+    "items": [
+      "intro-preview.md:26 `operit2 cli update check` not within ±5 of any ref ['apps/cli/src/cli/mod.rs:1757']"
+    ]
+  },
+  "core-tool-packages-mcp": {
+    "batch": "batch-02",
+    "facts": 126,
+    "bad": 1,
+    "items": [
+      "core-tool-packages-mcp.md:165 `main` not within ±5 of any ref ['core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:2282']"
+    ]
+  },
+  "host-common": {
+    "batch": "batch-05",
+    "facts": 202,
+    "bad": 2,
+    "items": [
+      "host-common.facts.json#22 `Tcp` not within ±5 of hosts/common/operit-host-native-common/src/lib.rs:50",
+      "host-common.md:59 `Tcp` not within ±5 of any ref ['hosts/common/operit-host-native-common/src/lib.rs:50']"
+    ]
+  },
+  "plugin-catalog-buildin": {
+    "batch": "batch-06",
+    "facts": 99,
+    "bad": 6,
+    "items": [
+      "plugin-catalog-buildin.md:20 `defaultEnabledByDefault` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2850']",
+      "plugin-catalog-buildin.md:54 `enabled_by_default` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:720']",
+      "plugin-catalog-buildin.md:54 `defaultEnabledByDefault` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:720']",
+      "plugin-catalog-buildin.md:108 `defaultEnabledByDefault` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2850']",
+      "plugin-catalog-buildin.md:128 `enabled_by_default` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:720']",
+      "plugin-catalog-buildin.md:128 `defaultEnabledByDefault` not within ±5 of any ref ['core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:720']"
+    ]
+  },
+  "plugin-toolpkg-overview": {
+    "batch": "batch-06",
+    "facts": 69,
+    "bad": 1,
+    "items": [
+      "plugin-toolpkg-overview.md:67 `HostJavaScriptExecutionInterrupt::unlimited()` not within ±5 of any ref ['core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:637']"
+    ]
+  }
+}
