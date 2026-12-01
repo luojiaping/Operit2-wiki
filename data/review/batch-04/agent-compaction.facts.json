@@ -97,15 +97,15 @@
   },
   {
     "fact": "`ModelSummarySettings` 含 `enableSummary` 与 `summaryTokenThreshold` 两个字段",
-    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:382"
+    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:426"
   },
   {
     "fact": "ModelSummarySettings 默认启用摘要，默认阈值 `DEFAULT_SUMMARY_TOKEN_THRESHOLD` 为 0.85",
-    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:153"
+    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:197"
   },
   {
     "fact": "ModelSummarySettings 的 `tokenThresholdRatio` 把大于 1 的旧百分比阈值除以 100，并钳制到 0 到 1",
-    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:406"
+    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:450"
   },
   {
     "fact": "发送前摘要策略的启用条件是 `settings.enableSummary` 与 `turnOptions.persistTurn` 同时成立，禁用时阈值为 `f64::MAX`",
@@ -149,11 +149,11 @@
   },
   {
     "fact": "执行中 `usageRatio` 达到 `tokenUsageThreshold` 时记 `chat.token_limit` 日志",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2688"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2701"
   },
   {
     "fact": "超限后调用 `onTokenLimitExceeded` 回调",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2708"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2721"
   },
   {
     "fact": "handleTokenLimitExceeded 先等 `summaryTaskForChat` 返回的进行中摘要任务完成，再调用 `isCurrentChatTurn` 校验回合归属",

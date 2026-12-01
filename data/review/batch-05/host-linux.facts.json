@@ -673,7 +673,7 @@
  },
  {
   "fact": "LinuxPluginSdkIpcHost 是 Linux 插件 SDK IPC Host",
-  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:112"
+  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:196"
  },
  {
   "fact": "D-Bus 服务名为 org.operit.PluginSdk，对象路径为 /org/operit/PluginSdk",
@@ -681,39 +681,39 @@
  },
  {
   "fact": "new 从 OPERIT_PLUGIN_SDK_INSTANCE 环境变量取实例名",
-  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:121"
+  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:206"
  },
  {
   "fact": "withInstance 为每个应用配置生成独立的 D-Bus 服务名",
-  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:127"
+  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:210"
  },
  {
   "fact": "validate 只接受标准 endpoint 名称",
-  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:137"
+  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:221"
  },
  {
   "fact": "默认实例调用 StartServiceByName 请求 D-Bus 启动服务",
-  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:181"
+  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:266"
  },
  {
   "fact": "监听器在对象路径上导出 Endpoint 并认领服务名",
-  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:209"
+  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:31"
  },
  {
   "fact": "Open 调用返回一对管道文件描述符",
-  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:237"
+  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:348"
  },
  {
   "fact": "pipe 用 pipe2 与 O_CLOEXEC 创建匿名管道",
-  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:85"
+  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:170"
  },
  {
   "fact": "send 把帧发给会话管道",
-  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:254"
+  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:365"
  },
  {
   "fact": "stopListener 在监听器未启动时报错",
-  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:264"
+  "ref": "hosts/linux/src/plugin_sdk_ipc.rs:375"
  },
  {
   "fact": "listSessions 遍历全部 PTY 会话并刷新退出码",

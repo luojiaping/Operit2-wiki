@@ -137,7 +137,7 @@
 },
 {
 "fact": "不带参数运行 operit2 进入 TUI",
-"ref": "apps/cli/src/main.rs:59"
+"ref": "apps/cli/src/lib.rs:81"
 },
 {
 "fact": "operit2 cli version 显示 CLI、Core 与 Link 版本",
@@ -261,19 +261,19 @@
 },
 {
 "fact": "ModelConfigManager 的模型配置 store 由 preferenceStore 创建",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:155"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:189"
 },
 {
 "fact": "preferenceStore 用 PreferencesDataStore::newWithStorage 打开偏好 store",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:132"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:157"
 },
 {
 "fact": "writeProvider 把整个 ProviderProfile 以 provider_<id> 为键写入同步偏好",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1762"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2108"
 },
 {
 "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
-"ref": "core/crates/foundation/model/src/ModelConfigData.rs:698"
+"ref": "core/crates/foundation/model/src/ModelConfigData.rs:775"
 },
 {
 "fact": "PreferencesDataStore::newWithStorage 创建 Space 偏好 store",

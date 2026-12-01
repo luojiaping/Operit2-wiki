@@ -12,7 +12,7 @@ date: 2026-11-11
 - 脚本按 product、platform 或 operation 命名，不设 `_action.py` / `_local.py` 平台包装。`tools/build_scripts/README.md:3`
 - 构建输出与临时日志位于 `tools/release/work` 与 `tools/release/dist`。`tools/build_scripts/README.md:7`
 - 私有凭证位于 `tools/release/secrets`。`tools/build_scripts/README.md:8`
-- 本页依据 11 个 seed 文件；截至基线 ff5373fb6，`build_scripts/` 共 39 个文件，其余 28 个不在本页覆盖范围内。`tools/build_scripts/README.md:47`
+- 本页依据 11 个 seed 文件；截至基线 ff5373fb6，`build_scripts/` 共 39 个文件，其余 28 个不在本页覆盖范围内。`tools/build_scripts/README.md:62`
 - 模型目录打包：`tools/build_scripts/models_dev_bundle.py` 从 `https://models.dev/api.json` 与 `https://models.dev/models.json` 下载模型目录（`download_catalog`，同文件 :17–25）并打包进 `core/crates/runtime/application/assets/models_dev/catalog.json.gz`（`refresh_bundle`，同文件 :28–47）；`common.py`（:42）、`cargo_build.py`（:78）与 `tools/release/build_release.py`（:148）在 Cargo 构建前调用 `prepare_build_catalog`，带 `--release` 的 Cargo 构建必刷新、开发构建仅在本地尚无该文件时刷新。
 
 ## AI 速览
@@ -22,13 +22,13 @@ date: 2026-11-11
 - `validate_release_assets` — 拒绝文件名不在当前版本命名集合内的资产。`tools/build_scripts/release_artifacts.py:88`
 - build_local.py 的 `main` — 当前宿主构建入口。`tools/build_scripts/build_local.py:98`
 - build_flutter_android.py 的 `main` — Android 构建入口。`tools/build_scripts/build_flutter_android.py:119`
-- build_flutter_windows.py 的 `main` — Windows Flutter 构建入口。`tools/build_scripts/build_flutter_windows.py:48`
+- build_flutter_windows.py 的 `main` — Windows Flutter 构建入口。`tools/build_scripts/build_flutter_windows.py:50`
 - build_cli_windows.py 的 `main` — Windows CLI 构建入口。`tools/build_scripts/build_cli_windows.py:16`
 - `build_esp32` — ESP32 固件构建与打包入口。`tools/build_scripts/build_esp32.py:137`
-- `build_windows_msi` — Windows MSI 打包入口。`tools/build_scripts/build_windows_msi.py:110`
+- `build_windows_msi` — Windows MSI 打包入口。`tools/build_scripts/build_windows_msi.py:113`
 - `cargo_build_environment` — 为 Cargo 调用构造环境变量。`tools/build_scripts/cargo_build.py:15`
-- `flutter_command` — 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:157`
-- `package_windows_app` — 以 cmake --install 把 Windows 载荷装进临时目录再打包。`tools/build_scripts/build_flutter_windows.py:22`
+- `flutter_command` — 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:172`
+- `package_windows_app` — 以 cmake --install 把 Windows 载荷装进临时目录再打包。`tools/build_scripts/build_flutter_windows.py:23`
 - `prepare_build_catalog` — Cargo 构建前刷新内嵌模型目录。`tools/build_scripts/models_dev_bundle.py:50`
 - 主入口函数为 build_local.py 的 `main`。`tools/build_scripts/build_local.py:98`
 - 数据流向一句话：Android APK 以 `release_asset_name("app", "android", "arm64-v8a", "apk")` 命名发布到 `dist_dir`。`tools/build_scripts/build_flutter_android.py:112`
@@ -59,8 +59,8 @@ date: 2026-11-11
 
 ### Flutter 构建入口
 
-- `build_flutter_<platform>.py` 覆盖 Android、iOS、Linux、macOS、OpenHarmony、Windows 六个平台的 Flutter 构建。`tools/build_scripts/README.md:23`
-- `build_flutter_macos.py` 缺省为 `sandbox`。`tools/build_scripts/README.md:207`
+- `build_flutter_<platform>.py` 覆盖 Android、iOS、Linux、macOS、OpenHarmony、Windows 六个平台的 Flutter 构建。`tools/build_scripts/README.md:38`
+- `build_flutter_macos.py` 缺省为 `sandbox`。`tools/build_scripts/README.md:225`
 - Android 构建执行 flutter build apk --release --split-per-abi。`tools/build_scripts/build_flutter_android.py:135`
 - Android 构建限定 --target-platform android-arm64。`tools/build_scripts/build_flutter_android.py:141`
 - Android 构建传入 `--android-project-arg=operitRuntime=app`。`tools/build_scripts/build_flutter_android.py:142`
@@ -71,23 +71,23 @@ date: 2026-11-11
 - `ensure_android_signing` 在缺失 Android 签名属性时抛错。`tools/build_scripts/build_flutter_android.py:26`
 - `ensure_android_signing` 读取 `RELEASE_DIR` 下 secrets/android-signing.properties。`tools/build_scripts/build_flutter_android.py:27`
 - `configure_android_flutter_sdk` 把 FVM 选定的 Flutter SDK 写入 `ANDROID_LOCAL_PROPERTIES`。`tools/build_scripts/build_flutter_android.py:46`
-- Windows Flutter 构建执行 flutter build windows --release --no-pub。`tools/build_scripts/build_flutter_windows.py:52`
+- Windows Flutter 构建执行 flutter build windows --release --no-pub。`tools/build_scripts/build_flutter_windows.py:55`
 - Windows 构建以 `cmake` 的 `--install` 把 `build/windows/x64` 的 `Runtime` 组件装进临时 staging 目录。`tools/build_scripts/build_flutter_windows.py:31`
-- Windows App 安装器默认名为 `release_asset_name("app", "windows", "x86_64", "msi")`，不再产出 ZIP 归档。`tools/build_scripts/build_flutter_windows.py:58`
-- Windows MSI 安装器路径缺省为 `DIST_DIR` 下 `release_asset_name("app", "windows", "x86_64", "msi")`。`tools/build_scripts/build_flutter_windows.py:58`
-- Windows Flutter 构建的打包阶段调用 `build_windows_msi` 生成安装器。`tools/build_scripts/build_flutter_windows.py:34`
+- Windows App 安装器默认名为 `release_asset_name("app", "windows", "x86_64", "msi")`，不再产出 ZIP 归档。`tools/build_scripts/build_flutter_windows.py:62`
+- Windows MSI 安装器路径缺省为 `DIST_DIR` 下 `release_asset_name("app", "windows", "x86_64", "msi")`。`tools/build_scripts/build_flutter_windows.py:62`
+- Windows Flutter 构建的打包阶段调用 `build_windows_msi` 生成安装器。`tools/build_scripts/build_flutter_windows.py:35`
 
 ### CLI 构建入口
 
-- `build_cli_<platform>.py` 覆盖 Linux、macOS、Windows 三个平台的 CLI 构建。`tools/build_scripts/README.md:25`
-- `build_cli_current.py` 构建当前宿主平台的 CLI。`tools/build_scripts/README.md:26`
-- `build_cli_linux_debian12.py` 在 Debian 12 容器内构建 glibc 2.36 兼容的 Linux CLI。`tools/build_scripts/README.md:27`
+- `build_cli_<platform>.py` 覆盖 Linux、macOS、Windows 三个平台的 CLI 构建。`tools/build_scripts/README.md:40`
+- `build_cli_current.py` 构建当前宿主平台的 CLI。`tools/build_scripts/README.md:41`
+- `build_cli_linux_debian12.py` 在 Debian 12 容器内构建 glibc 2.36 兼容的 Linux CLI。`tools/build_scripts/README.md:42`
 - build_cli_windows.py 的 `--arches` 缺省为 `host`，可选 `host`、`all`、`x86_64`、`aarch64`。`tools/build_scripts/build_cli_windows.py:11`
 - build_cli_windows.py 的 `main` 调用 `build_cli_platform`，传入 `"windows"` 与 `parse_cli_arch_mode(args.arches)` 的结果。`tools/build_scripts/build_cli_windows.py:18`
 
 ### ESP32 构建入口
 
-- `build_esp32.py` 是 ESP32 固件构建器。`tools/build_scripts/README.md:30`
+- `build_esp32.py` 是 ESP32 固件构建器。`tools/build_scripts/README.md:45`
 - ESP32 固件默认归档名为 `release_asset_name("firmware", "esp32", "2432s028", "zip")`。`tools/build_scripts/build_esp32.py:18`
 - `IMAGE_SPECS` 定义四张镜像及其烧录偏移。`tools/build_scripts/build_esp32.py:19`
 - `operit-esp32-4mb-full.bin` 烧录于 `0x000000`。`tools/build_scripts/build_esp32.py:20`
@@ -101,18 +101,18 @@ date: 2026-11-11
 
 ### Windows MSI 打包
 
-- MSI 打包细节见 [[tools-windows-installer|Windows MSI 安装器与卸载数据清理]]。`tools/build_scripts/build_windows_msi.py:110`
-- `msi_version` 把 SemVer 通道映射为严格递增的 Windows Installer 版本。`tools/build_scripts/build_windows_msi.py:36`
-- 预发布计数器 `counter` 不超过 199。`tools/build_scripts/build_windows_msi.py:44`
-- `build_windows_msi` 独立入口的默认目标为 `release_asset_name("app", "windows", "x86_64", "msi")`。`tools/build_scripts/build_windows_msi.py:153`
+- MSI 打包细节见 [[tools-windows-installer|Windows MSI 安装器与卸载数据清理]]。`tools/build_scripts/build_windows_msi.py:113`
+- `msi_version` 把 SemVer 通道映射为严格递增的 Windows Installer 版本。`tools/build_scripts/build_windows_msi.py:37`
+- 预发布计数器 `counter` 不超过 199。`tools/build_scripts/build_windows_msi.py:45`
+- `build_windows_msi` 独立入口的默认目标为 `release_asset_name("app", "windows", "x86_64", "msi")`。`tools/build_scripts/build_windows_msi.py:154`
 - `REQUIRED_FILES` 列出 MSI 载荷的必需文件。`tools/build_scripts/build_windows_msi.py:23`
-- `DEBUG_ASSET_FILES` 列出三项调试专用 Flutter 资产：`kernel_blob.bin`、`vm_snapshot_data`、`isolate_snapshot_data`。`tools/build_scripts/build_windows_msi.py:29`
+- `DEBUG_ASSET_FILES` 列出三项调试专用 Flutter 资产：`kernel_blob.bin`、`vm_snapshot_data`、`isolate_snapshot_data`。`tools/build_scripts/build_windows_msi.py:30`
 - `write_payload` 在发布目录出现调试专用 Flutter 资产时抛错，拒绝打包 Windows 发布版。`tools/build_scripts/build_windows_msi.py:61`
-- build_windows_msi.py 的 `main` 以共享发布资产命名打包选定的发布目录。`tools/build_scripts/build_windows_msi.py:151`
+- build_windows_msi.py 的 `main` 以共享发布资产命名打包选定的发布目录。`tools/build_scripts/build_windows_msi.py:154`
 
 ### 当前宿主分发器
 
-- `build_local.py` 是当前宿主的 App/CLI/ESP32 分发器。`tools/build_scripts/README.md:28`
+- `build_local.py` 是当前宿主的 App/CLI/ESP32 分发器。`tools/build_scripts/README.md:43`
 - `PRODUCT_CHOICES` 为 `app`、`cli`、`esp32`、`all`。`tools/build_scripts/build_local.py:14`
 - `MACOS_TYPES` 为 `sandbox`、`unsandbox`。`tools/build_scripts/build_local.py:15`
 - build_local.py 的 `--products` 缺省为 `all`。`tools/build_scripts/build_local.py:22`
@@ -130,22 +130,22 @@ date: 2026-11-11
 
 ### 共享 helper 与 Cargo 环境
 
-- `common.py`、`cli_common.py` 与 `appstore_connect_common.py` 是共享 helper。`tools/build_scripts/README.md:34`
-- `check_build_environment.py` 是本地与 CI 共用的环境检查器。`tools/build_scripts/README.md:33`
+- `common.py`、`cli_common.py` 与 `appstore_connect_common.py` 是共享 helper。`tools/build_scripts/README.md:49`
+- `check_build_environment.py` 是本地与 CI 共用的环境检查器。`tools/build_scripts/README.md:48`
 - common.py 的 `DIST_DIR` 指向 `RELEASE_DIR` 下的 `dist` 目录。`tools/build_scripts/common.py:20`
 - common.py 的 `FLUTTER_APP_DIR` 指向 apps/flutter/app。`tools/build_scripts/common.py:18`
 - common.py 的 `REPO_ROOT` 是脚本目录的上两级。`tools/build_scripts/common.py:17`
-- `host_platform` 把 `darwin` 映射为 `macos`，`windows` 映射为 `windows`，`linux` 映射为 `linux`。`tools/build_scripts/common.py:114`
-- `host_arch` 把 `amd64`/`x86_64` 映射为 `x86_64`，把 `arm64`/`aarch64` 映射为 `aarch64`。`tools/build_scripts/common.py:123`
-- `flutter_command` 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:157`
-- `prepare_plugin_assets` 先调用 `prepare_python_command` 再执行同步脚本。`tools/build_scripts/common.py:286`
-- `PLUGIN_SYNC_SCRIPT` 以 --source runtime --no-hot-reload 参数运行。`tools/build_scripts/common.py:294`
-- `prepare_plugin_assets` 在 `common.py` 中运行，CLI 入口在 `cargo build` 前调用它，Flutter 构建从原生钩子触发它。`tools/build_scripts/README.md:88`
-- `verify_cli_plugin_assets` 在打包的 CLI 二进制缺失已生成插件资产时抛错。`tools/build_scripts/common.py:327`
-- `compress_zip` 把目录压缩为 ZIP。`tools/build_scripts/common.py:92`
-- `compress_tar_gz` 以 `"w:gz"` 模式把目录压缩为 tar.gz 归档。`tools/build_scripts/common.py:104`
-- `flutter_pub_get` 用 fvm flutter pub get 解析依赖，支持 `--enforce-lockfile`。`tools/build_scripts/common.py:362`
-- `generate_dart_proxy_artifacts` 先 cargo check proxy 本地 crate 再校验生成的 Dart 代理文件存在。`tools/build_scripts/common.py:343`
+- `host_platform` 把 `darwin` 映射为 `macos`，`windows` 映射为 `windows`，`linux` 映射为 `linux`。`tools/build_scripts/common.py:129`
+- `host_arch` 把 `amd64`/`x86_64` 映射为 `x86_64`，把 `arm64`/`aarch64` 映射为 `aarch64`。`tools/build_scripts/common.py:138`
+- `flutter_command` 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:172`
+- `prepare_plugin_assets` 先调用 `prepare_python_command` 再执行同步脚本。`tools/build_scripts/common.py:301`
+- `PLUGIN_SYNC_SCRIPT` 以 --source runtime --no-hot-reload 参数运行。`tools/build_scripts/common.py:309`
+- `prepare_plugin_assets` 在 `common.py` 中运行，CLI 入口在 `cargo build` 前调用它，Flutter 构建从原生钩子触发它。`tools/build_scripts/README.md:103`
+- `verify_cli_plugin_assets` 在打包的 CLI 二进制缺失已生成插件资产时抛错。`tools/build_scripts/common.py:344`
+- `compress_zip` 把目录压缩为 ZIP。`tools/build_scripts/common.py:93`
+- `compress_tar_gz` 以 `"w:gz"` 模式把目录压缩为 tar.gz 归档。`tools/build_scripts/common.py:115`
+- `flutter_pub_get` 用 fvm flutter pub get 解析依赖，支持 `--enforce-lockfile`。`tools/build_scripts/common.py:379`
+- `generate_dart_proxy_artifacts` 先 cargo check proxy 本地 crate 再校验生成的 Dart 代理文件存在。`tools/build_scripts/common.py:360`
 - `cargo_build_environment` 为 Cargo 调用构造环境变量。`tools/build_scripts/cargo_build.py:17`
 - 路径映射以 `--remap-path-prefix` 标志加入 `flags`。`tools/build_scripts/cargo_build.py:66`
 - 映射后的标志写入 `CARGO_ENCODED_RUSTFLAGS` 并删除 `RUSTFLAGS`。`tools/build_scripts/cargo_build.py:69`
@@ -156,9 +156,9 @@ date: 2026-11-11
 
 ### 其他入口
 
-- `build_android_module.py` 转发到 `apps/android-module/build.py`，其规范输出是一个模块文件夹。`tools/build_scripts/README.md:31`
-- `build_android_module_release.py` 把模块文件夹构建并打包为 `operit2-module-android-arm64-v8a-<release-version>.zip`。`tools/build_scripts/README.md:32`
-- `build_apple_release.py` 是 Apple 发布资产分发器。`tools/build_scripts/README.md:29`
+- `build_android_module.py` 转发到 `apps/android-module/build.py`，其规范输出是一个模块文件夹。`tools/build_scripts/README.md:46`
+- `build_android_module_release.py` 把模块文件夹构建并打包为 `operit2-module-android-arm64-v8a-<release-version>.zip`。`tools/build_scripts/README.md:47`
+- `build_apple_release.py` 是 Apple 发布资产分发器。`tools/build_scripts/README.md:44`
 
 ## 关键符号
 
@@ -172,21 +172,21 @@ date: 2026-11-11
 - `configure_android_flutter_sdk` — 把 FVM 选定的 Flutter SDK 写入 `ANDROID_LOCAL_PROPERTIES`。`tools/build_scripts/build_flutter_android.py:46`
 - `verify_android_runtime_assets` — 校验 APK 运行时资产与请求 ABI 一致。`tools/build_scripts/build_flutter_android.py:84`
 - `publish_android_apk` — 把 APK 复制到 `dist_dir` 并以共享命名发布。`tools/build_scripts/build_flutter_android.py:111`
-- `build_windows_msi` — 把 Windows 发布目录打包为 MSI。`tools/build_scripts/build_windows_msi.py:110`
-- `msi_version` — 把 SemVer 通道映射为严格递增的 Windows Installer 版本。`tools/build_scripts/build_windows_msi.py:36`
+- `build_windows_msi` — 把 Windows 发布目录打包为 MSI。`tools/build_scripts/build_windows_msi.py:113`
+- `msi_version` — 把 SemVer 通道映射为严格递增的 Windows Installer 版本。`tools/build_scripts/build_windows_msi.py:37`
 - `build_esp32` — 依次执行固件构建、清单校验与归档打包。`tools/build_scripts/build_esp32.py:137`
 - `image_metadata` — 校验镜像文件存在且非空并返回包元数据。`tools/build_scripts/build_esp32.py:70`
 - `write_archive` — 把镜像、分区表与清单写入固件归档。`tools/build_scripts/build_esp32.py:108`
 - `sha256_file` — 计算单个固件包文件的 SHA-256 摘要。`tools/build_scripts/build_esp32.py:35`
-- `host_platform` — 把 `darwin` 映射为 `macos`，`windows` 映射为 `windows`，`linux` 映射为 `linux`。`tools/build_scripts/common.py:114`
-- `host_arch` — 把 `amd64`/`x86_64` 映射为 `x86_64`，把 `arm64`/`aarch64` 映射为 `aarch64`。`tools/build_scripts/common.py:123`
-- `flutter_command` — 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:157`
-- `prepare_plugin_assets` — 先调用 `prepare_python_command` 再执行同步脚本。`tools/build_scripts/common.py:286`
-- `verify_cli_plugin_assets` — 在打包的 CLI 二进制缺失已生成插件资产时抛错。`tools/build_scripts/common.py:327`
+- `host_platform` — 把 `darwin` 映射为 `macos`，`windows` 映射为 `windows`，`linux` 映射为 `linux`。`tools/build_scripts/common.py:129`
+- `host_arch` — 把 `amd64`/`x86_64` 映射为 `x86_64`，把 `arm64`/`aarch64` 映射为 `aarch64`。`tools/build_scripts/common.py:138`
+- `flutter_command` — 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:172`
+- `prepare_plugin_assets` — 先调用 `prepare_python_command` 再执行同步脚本。`tools/build_scripts/common.py:301`
+- `verify_cli_plugin_assets` — 在打包的 CLI 二进制缺失已生成插件资产时抛错。`tools/build_scripts/common.py:344`
 - `cargo_build_environment` — 为 Cargo 调用构造环境变量。`tools/build_scripts/cargo_build.py:17`
-- `run` — 执行一条构建命令。`tools/build_scripts/common.py:31`
-- `require_command` — 在命令不可用时抛错。`tools/build_scripts/common.py:71`
-- `copy_required_file` — 在源文件缺失时抛错并复制文件。`tools/build_scripts/common.py:84`
+- `run` — 执行一条构建命令。`tools/build_scripts/common.py:32`
+- `require_command` — 在命令不可用时抛错。`tools/build_scripts/common.py:72`
+- `copy_required_file` — 在源文件缺失时抛错并复制文件。`tools/build_scripts/common.py:85`
 
 ## 调用链
 
@@ -196,7 +196,7 @@ date: 2026-11-11
 4. Android 构建执行 flutter build apk --release --split-per-abi。`tools/build_scripts/build_flutter_android.py:135`
 5. `verify_android_runtime_assets` 校验 APK 运行时资产与请求 ABI 一致。`tools/build_scripts/build_flutter_android.py:84`
 6. `publish_android_apk` 把 APK 复制到 `dist_dir` 并以共享命名发布。`tools/build_scripts/build_flutter_android.py:111`
-7. Windows Flutter 构建的打包阶段调用 `build_windows_msi` 生成安装器。`tools/build_scripts/build_flutter_windows.py:34`
+7. Windows Flutter 构建的打包阶段调用 `build_windows_msi` 生成安装器。`tools/build_scripts/build_flutter_windows.py:35`
 8. `args.products` 为 `esp32` 时调用 `build_esp32()`。`tools/build_scripts/build_local.py:117`
 9. `build_esp32` 依次执行固件构建、清单校验与归档打包。`tools/build_scripts/build_esp32.py:137`
 10. 映射后的标志写入 `CARGO_ENCODED_RUSTFLAGS` 并删除 `RUSTFLAGS`。`tools/build_scripts/cargo_build.py:69`

@@ -217,11 +217,11 @@
   },
   {
     "fact": "loadToolPkgFromMarketFile 已删除，市场文件加载改由 RuntimePackageManager 的导入路径直接调 loadToolPkgFromArchiveBytes",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5168"
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5189"
   },
   {
     "fact": "市场文件加载以 ToolPkgSourceType::MARKET 标记来源",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5165"
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5186"
   },
   {
     "fact": "非内置加载时，归档要求的安装范围与传入范围不一致时返回错误",
@@ -265,11 +265,11 @@
   },
   {
     "fact": "桥脚本模板把 ToolPkgWasmApi.js 内联进来",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:678"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:704"
   },
   {
     "fact": "桥脚本模板把 registrationOnly 占位符替换为 true 或 false 字符串",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:679"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:705"
   },
   {
     "fact": "桥脚本把 capture 对象挂到 __operitToolPkgRegistrationCapture 上",
@@ -281,23 +281,23 @@
   },
   {
     "fact": "ToolPkg.wasm 的值是 __operitCreateToolPkgWasmApi 的返回值",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:667"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:693"
   },
   {
     "fact": "桥脚本经 installGlobal 把 ToolPkg 对象安装为全局",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:674"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:700"
   },
   {
     "fact": "registerApi 要求 definition 的 name 为非空字符串",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:525"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:551"
   },
   {
     "fact": "registerApi 用 normalizeFunctionField 处理 definition 的 function",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:527"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:553"
   },
   {
     "fact": "规范化后的公开 API 定义写入 capture.publicApis",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:530"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:556"
   },
   {
     "fact": "normalizeFunctionField 要求 definition 的目标字段为函数引用，否则抛错",
@@ -313,11 +313,11 @@
   },
   {
     "fact": "registrationOnly 为真时 ToolPkg.readResource 抛错不可用",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:411"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:437"
   },
   {
     "fact": "registrationOnly 为真时浮动窗口命令抛错不可用",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:491"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:517"
   },
   {
     "fact": "导航 surface 清单包含 toolbox、main_sidebar_plugins、app_bar、chat_attachments、chat_sidebar_tabs",
@@ -333,23 +333,23 @@
   },
   {
     "fact": "registerChatLifecycleHook 要求 definition 的 id 为非空字符串",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:620"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:646"
   },
   {
     "fact": "同一包重复注册聊天生命周期钩子时抛 Duplicate chat lifecycle hook owner 错误",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:623"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:649"
   },
   {
     "fact": "captureMarketOrigin 在非注册期调用时直接返回，不改动注册捕获状态",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:335"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:359"
   },
   {
     "fact": "插件配置目录经 __operitNativeGetScopedPluginConfigDir 取回",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:458"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:484"
   },
   {
     "fact": "插件配置目录为绝对 VFS 路径，否则抛错",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:462"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:488"
   },
   {
     "fact": "插件 JS 运行时类型声明文件 quickjs-runtime.d.ts 声明 QuickJsTimerHandler 类型",
@@ -409,10 +409,10 @@
   },
   {
     "fact": "ToolPkg 新增 `registerMessageTransformHook` 注册消息变换钩子",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:616"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:642"
   },
   {
     "fact": "ToolPkg 新增 `registerMessageStreamTransform` 注册消息流变换",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:617"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:643"
   }
 ]

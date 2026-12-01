@@ -53,47 +53,47 @@
   },
   {
     "fact": "`ToolPkgAiProviderRegistration` 是 ToolPkg 支撑的 AI Provider 注册结构，不是 hook 注册，含 `providerId` 与 `listModelsFunctionName`。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:144"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:147"
   },
   {
     "fact": "`ToolPkgChatLifecycleHookRegistration` 是创建初始化器的注册结构，文档写明 `containerPackageName` 标识真实注册包而非插件返回的 owner。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:162"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:167"
   },
   {
     "fact": "`ToolPkgHostEventRegistration` 是宿主来源事件 hook 的注册结构，含 `source`、`trigger` 与 `enabled` 开关。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:178"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:184"
   },
   {
     "fact": "`ToolPkgHostEventRegistration` 所在的 ToolPkgHooks.rs 共定义 16 个 Registration 结构体，其中 14 个是 hook 注册，另有菜单对话框子结构与 AI Provider 注册各 1 个。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:176"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:181"
   },
   {
-    "fact": "14 个 hook 注册结构都有 `containerPackageName`、`functionName` 与可选的 `functionSource`；菜单对话框子结构与 AI Provider 注册不在此列，AI Provider 注册用四组独立方法字段、无通用 `functionName`/`functionSource`。",
+    "fact": "14 个 hook 注册结构都有 `containerPackageName`、`functionName` 与可选的 `functionSource`；菜单对话框子结构与 AI Provider 注册不在此列，AI Provider 注册用六组独立方法字段、无通用 `functionName`/`functionSource`。",
     "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:12"
   },
   {
     "fact": "`ToolPkgHookInvocation` 含 `containerPackageName`、`functionName`、`event`、`eventName`、`pluginId` 与 `eventPayload`。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:192"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:197"
   },
   {
     "fact": "ToolPkgHookInvocation 的 `timeoutMillis` 是可选的毫秒超时，`dispatchIntermediateOnMain` 控制是否在主线程分发中间结果。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:200"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:207"
   },
   {
     "fact": "`timeoutMillis` 的文档写明它只约束显式定时的 before hook，普通 hook 等待完成。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:201"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:206"
   },
   {
     "fact": "`ToolPkgHookDispatcher` 规定 `dispatchToolPkgHook` 按已启用包名集合调用一个 ToolPkg hook。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:211"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:216"
   },
   {
     "fact": "`decodeToolPkgHookResult` 把 hook 输出为空或非 JSON 时原样返回字符串，合法 JSON 则解码为 JSON 值。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:226"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:227"
   },
   {
     "fact": "`decodeToolPkgHookResult` 输入为 None 时返回 None。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:223"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:228"
   },
   {
     "fact": "`ToolPkgXmlRenderHookObjectResult` 是 XML 渲染 hook 的对象结果，含 `handled`、`text`、`content` 与 `composeDsl`。",
@@ -121,7 +121,7 @@
   },
   {
     "fact": "prompt hook 对象结果还含 `systemPrompt`、`toolPrompt`、`availableTools` 与 `metadata`。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:74"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:76"
   },
   {
     "fact": "`CHAT_RUNTIME_EVENT_STATE_CHANGED` 的值是 state_changed，即聊天运行时状态变更事件名。",
@@ -193,15 +193,15 @@
   },
   {
     "fact": "用 `INSTALLED` 原子标志保证各桥只注册一次。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgCommonBridgePlugin.rs:45"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgCommonBridgePlugin.rs:43"
   },
   {
     "fact": "注册时订阅包目录变更监听，目录变化时重同步全部桥的注册。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgCommonBridgePlugin.rs:63"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgCommonBridgePlugin.rs:62"
   },
   {
     "fact": "目录变更时聊天运行时桥随其他桥一起重同步注册。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgCommonBridgePlugin.rs:86"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgCommonBridgePlugin.rs:85"
   },
   {
     "fact": "消息处理委托的 `dispatchToolPkgChatRuntimeStateChange` 把聊天执行状态变更交给聊天运行时桥。",
@@ -261,7 +261,7 @@
   },
   {
     "fact": "`runToolPkgMainHook` 是不限时的主 hook 入口。",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:4706"
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:4727"
   },
   {
     "fact": "摘要桥用 `ToolPkgPreHookTimeout::forStage` 按当前阶段取预算，偏好读取失败时直接返回错误。",
@@ -373,10 +373,10 @@
   },
   {
     "fact": "`ToolPkgSummaryHookObjectResult` 是 JS 侧的摘要 hook 对象结果，含 `chatHistory`、`preparedHistory` 与 `systemPrompt`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1048"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1096"
   },
   {
     "fact": "JS 侧摘要 hook 对象结果还含 `summaryPrompt` 与 `summaryResult`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1054"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1102"
   }
 ]

@@ -213,13 +213,13 @@ date: 2026-11-11
 - render_typescript 的 Call 方法返回 Promise（core/crates/plugin/codegen/src/client_codegen.rs:622）。
 - render_typescript 的 Watch 方法返回 AsyncIterable，Push 方法返回 Promise<OperitPluginSdkPushSink>（core/crates/plugin/codegen/src/client_codegen.rs:630）。
 - `ts_type` 在 Dart 类型映射基础上把 Uint8List 换为 Uint8Array、Object? 换为 unknown、bool 换为 boolean、int/double 换为 number、String 换为 string、可空换为 | null、List 换为 Array、Map 换为 Record（core/crates/plugin/codegen/src/client_codegen.rs:644）。
-- `ts_public_type` 把生成模型类型限定为 models.<模型名>，替换时只匹配完整标识符（core/crates/plugin/codegen/src/client_codegen.rs:651）。
-- render_typescript_models 为结构体生成 interface 加 decode/encode 函数，为纯单元枚举生成字符串联合类型加 decode/encode 函数（core/crates/plugin/codegen/src/client_codegen.rs:710）。
-- `render_kotlin_models` 内置 decodeBoolean、decodeString、decodeInt、decodeDouble、decodeUnit 五个解码辅助函数（core/crates/plugin/codegen/src/client_codegen.rs:740）。
-- render_kotlin_models 为结构体生成 data class 加 decode 函数与 toMessagePackValue（core/crates/plugin/codegen/src/client_codegen.rs:754）。
-- render_kotlin_models 为纯单元枚举生成 enum class 加 decode 与 toMessagePackValue（core/crates/plugin/codegen/src/client_codegen.rs:770）。
-- `kotlin_type` 把 Uint8List 换为 ByteArray、Object? 换为 Any?、bool 换为 Boolean、int 换为 Int、double 换为 Double（core/crates/plugin/codegen/src/client_codegen.rs:783）。
-- `reachable_sdk_types` 从全部对象方法的返回值与参数出发收集可达的可序列化类型集合（core/crates/plugin/codegen/src/client_codegen.rs:812）。
+- `ts_public_type` 把生成模型类型限定为 models.<模型名>，替换时只匹配完整标识符（core/crates/plugin/codegen/src/client_codegen.rs:655）。
+- render_typescript_models 为结构体生成 interface 加 decode/encode 函数，为纯单元枚举生成字符串联合类型加 decode/encode 函数（core/crates/plugin/codegen/src/client_codegen.rs:714）。
+- `render_kotlin_models` 内置 decodeBoolean、decodeString、decodeInt、decodeDouble、decodeUnit 五个解码辅助函数（core/crates/plugin/codegen/src/client_codegen.rs:744）。
+- render_kotlin_models 为结构体生成 data class 加 decode 函数与 toMessagePackValue（core/crates/plugin/codegen/src/client_codegen.rs:758）。
+- render_kotlin_models 为纯单元枚举生成 enum class 加 decode 与 toMessagePackValue（core/crates/plugin/codegen/src/client_codegen.rs:774）。
+- `kotlin_type` 把 Uint8List 换为 ByteArray、Object? 换为 Any?、bool 换为 Boolean、int 换为 Int、double 换为 Double（core/crates/plugin/codegen/src/client_codegen.rs:787）。
+- `reachable_sdk_types` 从全部对象方法的返回值与参数出发收集可达的可序列化类型集合（core/crates/plugin/codegen/src/client_codegen.rs:817）。
 - 客户端生成的扫描源头是 [[core-proxy|代理生成——扫描、发射器与本地代理运行时]] 的 `scan_core_proxy`（core/crates/proxy/local/build.rs:29）。
 
 ### sdk-ipc 的帧与分工
