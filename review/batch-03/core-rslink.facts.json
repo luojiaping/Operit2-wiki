@@ -112,7 +112,7 @@
     "ref": "core/crates/rslink/runtime/src/lib.rs:202"
   },
   {
-    "fact": "object_args 只接受 CoreValue::Map 与 CoreValue::Null，其余值返回 INVALID_ARGS 错误。",
+    "fact": "object_args 先 materialize 参数值，再只接受物化后的 CoreValue::Map 与 CoreValue::Null，其余值（含物化失败）返回 INVALID_ARGS 错误。",
     "ref": "core/crates/rslink/runtime/src/lib.rs:212"
   },
   {
@@ -125,7 +125,7 @@
   },
   {
     "fact": "to_core_arg_value 把调用方参数转为 Link 请求值，失败返回 INVALID_ARGS 错误。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:239"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:253"
   },
   {
     "fact": "to_named_core_arg_value 在转换失败的 INVALID_ARGS 错误中带上参数名。",
@@ -169,7 +169,7 @@
   },
   {
     "fact": "core_route_call_response 用 core_route_call_request 构造请求，并记录 wrapper.call 追踪日志。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:344"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:343"
   },
   {
     "fact": "decode_core_call_response 从 CoreCallResponse 的 result 解码调用方返回类型。",
@@ -193,7 +193,7 @@
   },
   {
     "fact": "send_core_watch_value_with_attachments 在编码 watch 更新时用 withCoreStreamCaptureSync 捕获流附件。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:415"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:414"
   },
   {
     "fact": "watch 值编码用 CoreValue::incrementalEvent 对照上一值生成事件。",
@@ -277,15 +277,15 @@
   },
   {
     "fact": "内嵌流打开参数写入源方法、源模式与源参数三项。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1128"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1127"
   },
   {
     "fact": "core_route_embedded_stream_open_args 在打开参数不是 map 时返回 INVALID_ARGS 错误。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1114"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1113"
   },
   {
-    "fact": "core_value_shape 把 CoreValue 归纳为 null、bool、signed、unsigned、float、string、bytes、list、map 九种粗粒度形状。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1139"
+    "fact": "core_value_shape 把 CoreValue 归纳为 null、bool、signed、unsigned、float、string、snapshot、bytes、list、map 十种粗粒度形状。",
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1138"
   },
   {
     "fact": "core_value_trace_field 把单个 Core 值格式化为紧凑追踪字段字符串。",
@@ -341,10 +341,10 @@
   },
   {
     "fact": "routed_state_flow_embedded_stream_opens_through_route_runtime 测试验证路由 StateFlow 值在重序列化时保留内嵌流源。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1707"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1693"
   },
   {
     "fact": "stream_pool_keeps_one_source_for_duplicate_logical_stream_id 测试验证同一逻辑 streamId 的重复附件只保留第一个源。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1754"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1740"
   }
 ]

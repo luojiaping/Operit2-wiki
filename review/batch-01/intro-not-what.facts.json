@@ -101,7 +101,7 @@
   },
   {
     "fact": "writeProvider 把完整 ProviderProfile 作为同步偏好值写入 provider_<id>",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2107"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2100"
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
@@ -109,7 +109,7 @@
   },
   {
     "fact": "Provider 凭证存在随配置同步的路径",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2107"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2100"
   },
   {
     "fact": "Full 只表示 AI 能力限制放宽，不表示 Host 提权，也不能创造操作系统没有的能力",
@@ -156,7 +156,7 @@
     "ref": "docs/core-node-space-binding-architecture.md:58"
   },
   {
-    "fact": "Space 只负责三件事：确定协作范围、确定可承载 Space 流量的已配对连接、确定持久化数据同步范围",
+    "fact": "Space 只负责三件事：确定协作范围、确定可承载 Space 流量的已认证连接、确定持久化数据同步范围",
     "ref": "docs/core-node-space-binding-architecture.md:69"
   },
   {
@@ -169,75 +169,75 @@
   },
   {
     "fact": "退出设备空间只重写本机成员记录，保留完整业务数据和直接配对记录，并创建新的单设备空间",
-    "ref": "docs/core-node-space-binding-architecture.md:111"
+    "ref": "docs/core-node-space-binding-architecture.md:115"
   },
   {
     "fact": "Binding 只表达一句话：这个 key 对应的下一次路由执行由哪个 CoreNode 完成",
-    "ref": "docs/core-node-space-binding-architecture.md:141"
-  },
-  {
-    "fact": "Binding 不表示业务数据位于目标节点",
     "ref": "docs/core-node-space-binding-architecture.md:146"
   },
   {
+    "fact": "Binding 不表示业务数据位于目标节点",
+    "ref": "docs/core-node-space-binding-architecture.md:151"
+  },
+  {
     "fact": "同一个 Agent 的不同聊天可以绑定不同 CoreNode，切换 Binding 不会移动 Agent，也不会移动其对话",
-    "ref": "docs/core-node-space-binding-architecture.md:150"
+    "ref": "docs/core-node-space-binding-architecture.md:155"
   },
   {
     "fact": "业务副本同步只在双方都具备 storage.provide 且实际提供 Core 存储服务时运行",
-    "ref": "docs/core-node-space-binding-architecture.md:187"
+    "ref": "docs/core-node-space-binding-architecture.md:192"
   },
   {
     "fact": "CoreNode 身份私钥、两两配对密钥和 session、HostManager 平台状态、本机监听地址、应用界面缩放、本机平台能力和临时交互句柄保持节点本地，不进入 Space 持久化同步",
-    "ref": "docs/core-node-space-binding-architecture.md:258"
+    "ref": "docs/core-node-space-binding-architecture.md:263"
   },
   {
     "fact": "实时传输不负责复制持久化业务数据",
-    "ref": "docs/core-node-space-binding-architecture.md:280"
+    "ref": "docs/core-node-space-binding-architecture.md:285"
   },
   {
     "fact": "实时 continuation 的同步时钟只是交接屏障，不表示数据迁移",
-    "ref": "docs/core-node-space-binding-architecture.md:281"
+    "ref": "docs/core-node-space-binding-architecture.md:286"
   },
   {
     "fact": "RoutedLink 外层不携带 chatId、Binding、envId、文件路径或 Host 配置",
-    "ref": "docs/core-node-space-binding-architecture.md:297"
+    "ref": "docs/core-node-space-binding-architecture.md:302"
   },
   {
     "fact": "聊天历史读取、配置编辑和其他持久化数据操作在本地 Core 执行，由持续同步传播，只有模型执行、工具循环、取消当前执行和实时执行状态进入 Binding 路由",
-    "ref": "docs/core-node-space-binding-architecture.md:363"
+    "ref": "docs/core-node-space-binding-architecture.md:368"
   },
   {
     "fact": "整段会话删除属于本地持久化操作，不要求存在 Binding，也不要求执行节点在线",
-    "ref": "docs/core-node-space-binding-architecture.md:365"
+    "ref": "docs/core-node-space-binding-architecture.md:370"
   },
   {
     "fact": "切换 CoreNode 不触发会话总结或上下文压缩，上下文压缩仍由独立的自动阈值或用户手动操作触发",
-    "ref": "docs/core-node-space-binding-architecture.md:379"
+    "ref": "docs/core-node-space-binding-architecture.md:384"
   },
   {
     "fact": "设备身份、配对 secret 和 Host 授权保持节点本地，Space 成员资格不授予其他节点直接读取本机文件或终端的能力",
-    "ref": "docs/core-node-space-binding-architecture.md:472"
+    "ref": "docs/core-node-space-binding-architecture.md:477"
   },
   {
     "fact": "Binding 只决定 chat 的下一步执行节点",
-    "ref": "docs/core-node-space-binding-architecture.md:481"
-  },
-  {
-    "fact": "Binding 改变不移动数据",
-    "ref": "docs/core-node-space-binding-architecture.md:482"
-  },
-  {
-    "fact": "一个 chat 的同一执行轮次只有一个 CoreNode 可以推进",
-    "ref": "docs/core-node-space-binding-architecture.md:484"
-  },
-  {
-    "fact": "两两配对仍是所有直接网络信任的基础",
     "ref": "docs/core-node-space-binding-architecture.md:486"
   },
   {
+    "fact": "Binding 改变不移动数据",
+    "ref": "docs/core-node-space-binding-architecture.md:487"
+  },
+  {
+    "fact": "一个 chat 的同一执行轮次只有一个 CoreNode 可以推进",
+    "ref": "docs/core-node-space-binding-architecture.md:489"
+  },
+  {
+    "fact": "两两配对仍是所有直接网络信任的基础",
+    "ref": "docs/core-node-space-binding-architecture.md:491"
+  },
+  {
     "fact": "架构文档将 Binding 目标不可达时由发起设备原子接管列为必须保持的约束，显式设备调用仍返回明确错误",
-    "ref": "docs/core-node-space-binding-architecture.md:488"
+    "ref": "docs/core-node-space-binding-architecture.md:493"
   },
   {
     "fact": "effectiveBinding 在绑定目标不可达时只修改返回副本的 nodeId，不写回持久化 Binding",

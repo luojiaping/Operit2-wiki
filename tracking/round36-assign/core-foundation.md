@@ -1,0 +1,76 @@
+# core-foundation（batch-02）
+
+事实总数：271，初测坏项：10，盲区 A 48 / B 4 / C 1（C 不动），纯中文无反引号 0。
+
+## 初测坏项（机械核验 ±5 窗口未命中）
+- core-foundation.md:27 `CoreMethodProtocol` not within ±5 of any ref ['core/crates/foundation/link/src/protocol.rs:696']
+- core-foundation.md:28 `CoreCallRequest` not within ±5 of any ref ['core/crates/foundation/link/src/protocol.rs:732']
+- core-foundation.md:29 `CoreCallResponse` not within ±5 of any ref ['core/crates/foundation/link/src/protocol.rs:762']
+- core-foundation.md:30 `CoreLinkRequest` not within ±5 of any ref ['core/crates/foundation/link/src/protocol.rs:906']
+- core-foundation.md:31 `CoreLinkResponse` not within ±5 of any ref ['core/crates/foundation/link/src/protocol.rs:933']
+- core-foundation.md:32 `CoreEventStream` not within ±5 of any ref ['core/crates/foundation/link/src/protocol.rs:488']
+- core-foundation.md:33 `CoreEventKind` not within ±5 of any ref ['core/crates/foundation/link/src/protocol.rs:1027']
+- core-foundation.md:34 `CoreLinkError` not within ±5 of any ref ['core/crates/foundation/link/src/protocol.rs:1040']
+- core-foundation.md:35 `RoutedCoreRequest` not within ±5 of any ref ['core/crates/foundation/link/src/protocol.rs:988']
+- core-foundation.md:36 `LinkDeviceInfo` not within ±5 of any ref ['core/crates/foundation/link/src/protocol.rs:774']
+
+## 盲区 A（旧树有术语、映射后新树也有：跟随改 ref 到 mapped 行，落定义行）
+- #208 core/crates/foundation/link/src/lib.rs:11 -> mapped 15 :: 声明 protocol 与 route_runtime 模块。 | terms: ['protocol', 'route_runtime']
+- #209 core/crates/foundation/link/src/lib.rs:17 -> mapped 21 :: LINK_VERSION 取自 CARGO_PKG_VERSION。 | terms: ['CARGO_PKG_VERSION', 'LINK_VERSION']
+- #210 core/crates/foundation/link/src/lib.rs:19 -> mapped 23 :: link 导出 CoreLinkClient、CoreLinkPushSession、CoreLinkSharedClient。 | terms: ['CoreLinkClient', 'CoreLinkPushSession', 'CoreLinkSharedClient', 'link']
+- #211 core/crates/foundation/link/src/lib.rs:20 -> mapped 24 :: link 导出 encodeLink、decodeLink、decodeLinkOwned、encodeLinkInto、encodedLinkSize、CoreLinkCodecError。 | terms: ['CoreLinkCodecError', 'decodeLink', 'decodeLinkOwned', 'encodeLink', 'encodeLinkInto', 'encodedLinkSize', 'link']
+- #216 core/crates/foundation/link/src/protocol.rs:43 -> mapped 67 :: emptyMap 返回空结构化参数映射。 | terms: ['emptyMap']
+- #218 core/crates/foundation/link/src/protocol.rs:58 -> mapped 82 :: 增量事件在增量更小时返回 Delta，否则返回 Changed。 | terms: ['Changed', 'Delta']
+- #219 core/crates/foundation/link/src/protocol.rs:67 -> mapped 91 :: applyIncrementalDelta 克隆后应用增量。 | terms: ['applyIncrementalDelta']
+- #220 core/crates/foundation/link/src/protocol.rs:74 -> mapped 98 :: intoIncrementalDelta 出错时丢弃已消费的基础值。 | terms: ['intoIncrementalDelta']
+- #221 core/crates/foundation/link/src/protocol.rs:80 -> mapped 104 :: 增量标记常量 CORE_DELTA_MARKER 的值是 $coreDelta。 | terms: ['CORE_DELTA_MARKER', 'coreDelta']
+- #222 core/crates/foundation/link/src/protocol.rs:307 -> mapped 331 :: coreValueSize 给 Null 计 1、Bool 计 2、数值计 9，字符串与字节按长度加 1。 | terms: ['Bool', 'Null', 'coreValueSize']
+- #223 core/crates/foundation/link/src/protocol.rs:473 -> mapped 505 :: toCoreValue 把可序列化 Rust 值转为 Link 值模型。 | terms: ['Link', 'Rust', 'toCoreValue']
+- #224 core/crates/foundation/link/src/protocol.rs:480 -> mapped 512 :: fromCoreValue 把 Link 值转为有类型的 Rust 值。 | terms: ['Link', 'Rust', 'fromCoreValue']
+- #229 core/crates/foundation/link/src/protocol.rs:599 -> mapped 636 :: withOnClose 注册流被丢弃时运行的回调。 | terms: ['withOnClose']
+- #230 core/crates/foundation/link/src/protocol.rs:659 -> mapped 696 :: CoreRequestId 是 String 的包装类型。 | terms: ['CoreRequestId']
+- #231 core/crates/foundation/link/src/protocol.rs:669 -> mapped 706 :: CORE_STREAM_TARGET 的值是 $core.stream.open，标识进程内嵌式流池的固定协议地址。 | terms: ['CORE_STREAM_TARGET', 'core.stream', 'open']
+- #232 core/crates/foundation/link/src/protocol.rs:678 -> mapped 715 :: CoreMethodMode 有 Call、Watch、Push 三个变体。 | terms: ['Call', 'CoreMethodMode', 'Push', 'Watch']
+- #233 core/crates/foundation/link/src/protocol.rs:685 -> mapped 722 :: CorePayloadKind 只有一个变体 Value。 | terms: ['CorePayloadKind', 'Value']
+- #234 core/crates/foundation/link/src/protocol.rs:690 -> mapped 727 :: CoreWatchInitial 有 None、Snapshot 两个变体。 | terms: ['CoreWatchInitial', 'None', 'Snapshot']
+- #235 core/crates/foundation/link/src/protocol.rs:696 -> mapped 733 :: CoreMethodProtocol 的字段是 mode、payload、initial。 | terms: ['CoreMethodProtocol', 'initial', 'mode', 'payload']
+- #236 core/crates/foundation/link/src/protocol.rs:704 -> mapped 741 :: callValue 描述结构化值请求/响应方法调用。 | terms: ['callValue']
+- #237 core/crates/foundation/link/src/protocol.rs:713 -> mapped 750 :: watchValue 描述结构化值订阅，初始事件行为显式指定。 | terms: ['watchValue']
+- #238 core/crates/foundation/link/src/protocol.rs:722 -> mapped 759 :: pushValue 描述客户端拥有的结构化值输入流。 | terms: ['pushValue']
+- #239 core/crates/foundation/link/src/protocol.rs:732 -> mapped 769 :: CoreCallRequest 的字段是 requestId、target、methodName、args。 | terms: ['CoreCallRequest', 'args', 'methodName', 'requestId', 'target']
+- #240 core/crates/foundation/link/src/protocol.rs:756 -> mapped 793 :: registryKey 返回 target::methodName 形式的派发注册键。 | terms: ['methodName', 'registryKey', 'target']
+- #241 core/crates/foundation/link/src/protocol.rs:762 -> mapped 799 :: CoreCallResponse 的字段是 requestId 与 Result<CoreValue, CoreLinkError> 类型的 result。 | terms: ['CoreCallResponse', 'CoreLinkError', 'CoreValue', 'requestId', 'result']
+- #242 core/crates/foundation/link/src/protocol.rs:774 -> mapped 811 :: LinkDeviceInfo 的字段是 platform、model、pairingIncarnation。 | terms: ['LinkDeviceInfo', 'model', 'pairingIncarnation', 'platform']
+- #243 core/crates/foundation/link/src/protocol.rs:785 -> mapped 822 :: nativeCli 把 model 写成 {role}(cli)-{架构} 形式。 | terms: ['model', 'nativeCli', 'role']
+- #245 core/crates/foundation/link/src/protocol.rs:1170 -> mapped 1207 :: 单测验证 LinkDeviceInfo::nativeCliOnHost 在宿主名空白时回落到架构。 | terms: ['LinkDeviceInfo', 'nativeCliOnHost']
+- #246 core/crates/foundation/link/src/protocol.rs:814 -> mapped 851 :: isLegacyCliAutoModel 只认 role 为 client、server、session 且架构等于当前架构的旧自动标签。 | terms: ['client', 'isLegacyCliAutoModel', 'role', 'server', 'session']
+- #248 core/crates/foundation/link/src/protocol.rs:829 -> mapped 866 :: displayName 把 platform 与 model 用 - 连接，空段过滤掉。 | terms: ['displayName', 'model', 'platform']
+- #249 core/crates/foundation/link/src/protocol.rs:857 -> mapped 894 :: CORE_INCREMENTAL_VALUES_ARGUMENT 的值是 $coreIncremental，标记接受通用增量值更新的订阅请求。 | terms: ['CORE_INCREMENTAL_VALUES_ARGUMENT', 'coreIncremental']
+- #250 core/crates/foundation/link/src/protocol.rs:860 -> mapped 897 :: CORE_INTERNAL_TARGET 的值是 $core.internal，标识注解包装器而非 Dart 代理发出的请求。 | terms: ['CORE_INTERNAL_TARGET', 'Dart', 'core.internal']
+- #251 core/crates/foundation/link/src/protocol.rs:863 -> mapped 900 :: CoreWatchRequest 的字段是 requestId、target、propertyName、args。 | terms: ['CoreWatchRequest', 'args', 'propertyName', 'requestId', 'target']
+- #252 core/crates/foundation/link/src/protocol.rs:871 -> mapped 908 :: CorePushRequest 的字段是 requestId、target、methodName、args，args 默认取 CoreValue::emptyMap。 | terms: ['CorePushRequest', 'CoreValue', 'args', 'emptyMap', 'methodName', 'requestId', 'target']
+- #253 core/crates/foundation/link/src/protocol.rs:896 -> mapped 933 :: withArgs 给反向流打开请求附加一次性非流参数。 | terms: ['withArgs']
+- #255 core/crates/foundation/link/src/protocol.rs:915 -> mapped 952 :: CoreLinkWatchRequest 有 Snapshot、Open、Close 三种生命周期消息。 | terms: ['Close', 'CoreLinkWatchRequest', 'Open', 'Snapshot']
+- #256 core/crates/foundation/link/src/protocol.rs:924 -> mapped 961 :: CoreLinkPushRequestMessage 有 Open、Item、Close 三种生命周期消息。 | terms: ['Close', 'CoreLinkPushRequestMessage', 'Item', 'Open']
+- #257 core/crates/foundation/link/src/protocol.rs:933 -> mapped 970 :: CoreLinkResponse 按操作族保留关联，操作失败时也保留。 | terms: ['CoreLinkResponse']
+- #258 core/crates/foundation/link/src/protocol.rs:947 -> mapped 984 :: CoreLinkWatchResponse 有 Snapshot、Opened、Event、Closed 四个变体。 | terms: ['Closed', 'CoreLinkWatchResponse', 'Event', 'Opened', 'Snapshot']
+- #259 core/crates/foundation/link/src/protocol.rs:956 -> mapped 993 :: CoreLinkPushResponse 有 Opened、ItemAccepted、Closed 三个变体。 | terms: ['Closed', 'CoreLinkPushResponse', 'ItemAccepted', 'Opened']
+- #261 core/crates/foundation/link/src/protocol.rs:975 -> mapped 1012 :: RoutedCoreRequestKind 有 Target、SpaceRoute、SpaceBinding 三个变体，默认 Target。 | terms: ['RoutedCoreRequestKind', 'SpaceBinding', 'SpaceRoute', 'Target']
+- #262 core/crates/foundation/link/src/protocol.rs:988 -> mapped 1025 :: RoutedCoreRequest 的字段是 spaceId、originNodeId、targetNodeId、ttl、routeKind、payload。 | terms: ['RoutedCoreRequest', 'originNodeId', 'payload', 'routeKind', 'spaceId', 'targetNodeId']
+- #263 core/crates/foundation/link/src/protocol.rs:1018 -> mapped 1055 :: CoreEvent 的字段是 requestId、target、propertyName、kind、value。 | terms: ['CoreEvent', 'kind', 'propertyName', 'requestId', 'target', 'value']
+- #264 core/crates/foundation/link/src/protocol.rs:1027 -> mapped 1064 :: CoreEventKind 有 Snapshot、Changed、Delta、Completed 四个变体。 | terms: ['Changed', 'Completed', 'CoreEventKind', 'Delta', 'Snapshot']
+- #265 core/crates/foundation/link/src/protocol.rs:1040 -> mapped 1077 :: CoreLinkError 的字段是 code、message、details、location、backtrace。 | terms: ['CoreLinkError', 'backtrace', 'code', 'details', 'location', 'message']
+- #266 core/crates/foundation/link/src/protocol.rs:1082 -> mapped 1119 :: methodNotFound 生成 METHOD_NOT_FOUND 错误。 | terms: ['METHOD_NOT_FOUND', 'methodNotFound']
+- #267 core/crates/foundation/link/src/protocol.rs:1087 -> mapped 1124 :: watchNotFound 生成 WATCH_NOT_FOUND 错误。 | terms: ['WATCH_NOT_FOUND', 'watchNotFound']
+- #269 core/crates/foundation/link/src/protocol.rs:1112 -> mapped 1149 :: internal 捕获调用方位置生成 INTERNAL_ERROR 错误。 | terms: ['INTERNAL_ERROR', 'internal']
+
+## 盲区 B（旧树有、映射后新树无：内容被改动/搬移，人工核对，事实错了就改写文本，事实已不存在且无承接就删事实并注明）
+- #225 core/crates/foundation/link/src/protocol.rs:488 -> mapped None :: CoreEventStream 包装一个事件接收端与可选关闭回调。 | terms: ['CoreEventStream']
+- #226 core/crates/foundation/link/src/protocol.rs:557 -> mapped None :: fromMappedReceiver 在消费方轮询时映射类型化源，不分配转发 worker。 | terms: ['fromMappedReceiver', 'worker']
+- #227 core/crates/foundation/link/src/protocol.rs:572 -> mapped None :: channel 创建进程内 Link 源的发送端与流。 | terms: ['Link', 'channel']
+- #228 core/crates/foundation/link/src/protocol.rs:586 -> mapped None :: boundedChannel 创建有界传输流，停滞的消费方不得耗尽 Edge 内存。 | terms: ['Edge', 'boundedChannel']
+
+## 盲区 C（旧树就无：本轮前已错位，留待独立修复轮次，不动）
+- #244 core/crates/foundation/link/src/protocol.rs:800 :: nativeCliOnHost 用宿主名替代架构，宿主名去控制字符、最多 64 字符。
+
+## 纯中文无反引号事实（ref 文件在本轮 diff 中：逐条对新树 ref 行内容人工核对，锚点随内容移动，文本过时就改写）

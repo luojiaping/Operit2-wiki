@@ -389,43 +389,43 @@
   },
   {
     "fact": "结构体模型提供 fromJson 工厂。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:657"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:672"
   },
   {
     "fact": "结构体模型提供 toJson。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:693"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:708"
   },
   {
-    "fact": "结构体模型提供 fromMessagePack 工厂做直接 MessagePack 解码。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:732"
+    "fact": "结构体模型提供 fromMessagePack 工厂：非空字段经 readCoreLinkStruct 构造 _shared 共享视图，空字段跳过值后返回空实例。",
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:706"
   },
   {
-    "fact": "解码时缺失且无 serde 默认值的字段抛 FormatException。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:762"
+    "fact": "结构体字段 getter 仅为带 serde default 的字段传 missing 回调，无默认值的缺失字段不传 missing。",
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:737"
   },
   {
     "fact": "纯单元枚举生成 Dart enum，各变体带 json 名。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:792"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:757"
   },
   {
     "fact": "未知枚举值抛 ArgumentError。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:816"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:781"
   },
   {
     "fact": "纯单元枚举的 fromMessagePack 委托给 fromJson。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:820"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:785"
   },
   {
     "fact": "带标签枚举的生成类持有 tag 字段，记录当前变体。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:890"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:855"
   },
   {
     "fact": "无字段变体生成无参工厂。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:866"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:831"
   },
   {
     "fact": "带字段变体生成要求传入字段的工厂。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:883"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:848"
   },
   {
     "fact": "非单元的普通枚举（Enum { unit_only: false }）在模型渲染中被跳过，不生成任何内容。",
@@ -529,34 +529,34 @@
   },
   {
     "fact": "dart_type 把 Vec<u8>、CoreBuffer 与 operit_link::CoreBuffer 映射为 Uint8List。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1516"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1481"
   },
   {
     "fact": "dart_type 把 Option<T> 映射为 T?。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1519"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1484"
   },
   {
     "fact": "dart_type 把 Vec 与 HashSet 映射为 List，把 HashMap 与 BTreeMap 映射为 Map。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1533"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1498"
   },
   {
     "fact": "dart_type 把 () 映射为 void、bool 映射为 bool、Rust 整数映射为 int、f32/f64 映射为 double。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1549"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1514"
   },
   {
     "fact": "String 与 &str 映射为 String，serde_json::Value 映射为 Object?。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1555"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1520"
   },
   {
     "fact": "未知类型映射为 Object?。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1580"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1545"
   },
   {
     "fact": "内嵌 Core 流在编码端只读，编码时抛 UnsupportedError。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1743"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1707"
   },
   {
     "fact": "生成的 Dart 文件以 // GENERATED CODE - DO NOT MODIFY BY HAND 开头。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:2087"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:2051"
   }
 ]

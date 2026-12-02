@@ -169,14 +169,14 @@
   },
   {
     "fact": "operit_flutter_bridge_ffi_connect 是 FFI 连接入口，位于 FfiTransport.rs",
-    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:370"
+    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:379"
   },
   {
-    "fact": "Flutter Core 调用与流只用 ABI 版本 4，ABI v1 与 v2 已移除",
-    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:122"
+    "fact": "Flutter Core 调用与流只用 ABI 版本 6，早期 ABI 已移除",
+    "ref": "apps/flutter/native/operit-flutter-bridge/FFI.md:3"
   },
   {
-    "fact": "Dart 拒绝 version 不是 4 的描述符",
+    "fact": "Dart 拒绝 version 不是 6 的描述符",
     "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:122"
   },
   {
@@ -184,20 +184,20 @@
     "ref": "apps/flutter/native/operit-flutter-bridge/FFI.md:10"
   },
   {
-    "fact": "FFI 描述符的 version 字段是整数 4",
-    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:392"
+    "fact": "FFI 描述符的 version 字段是整数 6",
+    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:401"
   },
   {
-    "fact": "ABI v4 新增同步失败上报，独立于 VM 投递会话",
+    "fact": "ABI v6 携带标准 Link 结果并保留编码的源帧",
     "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:2"
   },
   {
-    "fact": "ABI v4 的连接描述符新增 reportFailure 字段",
-    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:405"
+    "fact": "ABI v6 的连接描述符含 reportFailure 字段",
+    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:414"
   },
   {
     "fact": "Web 用 WebWasmCoreProxy、JS interop、Runtime Worker 与 Rust WASM",
-    "ref": "apps/flutter/native/operit-flutter-bridge/FFI.md:153"
+    "ref": "apps/flutter/native/operit-flutter-bridge/FFI.md:197"
   },
   {
     "fact": "FfiCoreTransport 实现 CoreByteTransport",
@@ -208,7 +208,7 @@
     "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:71"
   },
   {
-    "fact": "FfiCoreTransport 校验描述符 version 等于 4 且 NativeApi.majorVersion 等于 2，否则抛错",
+    "fact": "FfiCoreTransport 校验描述符 version 等于 6 且 NativeApi.majorVersion 等于 2，否则抛错",
     "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:122"
   },
   {

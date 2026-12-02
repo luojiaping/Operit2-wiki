@@ -73,7 +73,7 @@ macOS 把 AppleFileSystemHost 重导出为 MacosFileSystemHost (hosts/macos/src/
 - `UiAutomationHost` — 无障碍采集与输入，14 个方法 (core/crates/foundation/host-contract/src/UiAutomation.rs:115)
 - `WebSocketHost` — WebSocket 连接，4 个方法 (core/crates/foundation/host-contract/src/lib.rs:1601)
 - `WebVisitHost` — 网页访问，1 个方法 (core/crates/foundation/host-contract/src/lib.rs:1113)
-- Android 的 `createRuntimeHostManager` 是平台入口 (hosts/android/src/lib.rs:78)
+- Android 的 `createRuntimeHostManager` 是平台入口 (hosts/android/src/lib.rs:84)
 - iOS 的 `createRuntimeHostManager` 是平台入口 (hosts/ios/src/lib.rs:41)
 - Linux 的 `createRuntimeHostManager` 是平台入口 (hosts/linux/src/lib.rs:54)
 - macOS 的 `createRuntimeHostManager` 是平台入口 (hosts/macos/src/lib.rs:46)
@@ -116,14 +116,14 @@ host-contract 的 src 下共定义 53 个 pub trait，数字是生成脚本的�
 支持指 create 函数内以平台实现注册，如 Linux 以 LinuxAudioPlaybackHost 注册 AudioPlaybackHost (hosts/linux/src/lib.rs:93)。
 部分支持(调用方提供)指注册位由调用方传入的 `Arc<dyn Trait>` 参数填充，如 Linux 的 WebVisitHost 由调用方提供 (hosts/linux/src/lib.rs:57)。
 部分支持(依赖调用方回调)指注册的实现由调用方传入的回调构造，如 OHOS 的 SystemOperationHost 依赖调用方回调 (hosts/ohos/src/lib.rs:65)。
-部分支持(仅标准版)指只在 Android 标准版注册，特权版无此注册，如 Android 的 LocalInferenceHost (hosts/android/src/lib.rs:97)。
+部分支持(仅标准版)指只在 Android 标准版注册，特权版无此注册，如 Android 的 LocalInferenceHost (hosts/android/src/lib.rs:103)。
 部分支持(已注册但行为受限)指 iOS 的 SerialPortHost 已注册，但 open 一律返回错误，提示无串口配件提供方 (hosts/ios/src/serial.rs:11)。
 不支持指源码或 README 明确写不支持，本批唯一一例是 OHOS 的 TtsSynthesisHost (hosts/ohos/README.md:29)。
 未查到指取数范围内无注册。
 未查到不等于不支持：Host 能力可由 Flutter native bridge、CLI 等产品方注册 (hosts/README.md:38)。
-取数范围是各平台 lib.rs 内的 createRuntimeHostManager，以 Android 入口为例 (hosts/android/src/lib.rs:78)。
-Android 另有特权版 createPrivilegedRuntimeHostManager (hosts/android/src/lib.rs:109)。
-两个 Android 版本共用 createBaseRuntimeHostManager (hosts/android/src/lib.rs:133)。
+取数范围是各平台 lib.rs 内的 createRuntimeHostManager，以 Android 入口为例 (hosts/android/src/lib.rs:84)。
+Android 另有特权版 createPrivilegedRuntimeHostManager (hosts/android/src/lib.rs:115)。
+两个 Android 版本共用 createBaseRuntimeHostManager (hosts/android/src/lib.rs:139)。
 复合构造器一次填充多个槽位，如 withFileSystemWebVisitSystemOperationAndManagedRuntimeHosts 一次填充七个槽位 (core/crates/foundation/host-api/src/HostManager.rs:415)。
 注册缺失的后果：未注册 HTTP server 时 defaultHttpServerHost 返回明确错误 (core/crates/foundation/host-api/src/HostManager.rs:22)。
 未注册 TCP 时 defaultTcpHost 返回明确错误 (core/crates/foundation/host-api/src/HostManager.rs:32)。
@@ -138,7 +138,7 @@ RuntimeSqliteHost 等格的注册行只含 camelCase 字段名(如 runtimeSqlite
 
 | 能力 | Android | iOS | Linux | macOS | OpenHarmony | Web | Windows |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ArchiveStagingHost | 支持 (hosts/android/src/lib.rs:167) | 支持 (hosts/ios/src/lib.rs:72) | 支持 (hosts/linux/src/lib.rs:91) | 支持 (hosts/macos/src/lib.rs:86) | 支持 (hosts/ohos/src/lib.rs:86) | 支持 (hosts/web/src/lib.rs:56) | 支持 (hosts/windows/src/lib.rs:67) |
+| ArchiveStagingHost | 支持 (hosts/android/src/lib.rs:174) | 支持 (hosts/ios/src/lib.rs:72) | 支持 (hosts/linux/src/lib.rs:91) | 支持 (hosts/macos/src/lib.rs:86) | 支持 (hosts/ohos/src/lib.rs:86) | 支持 (hosts/web/src/lib.rs:56) | 支持 (hosts/windows/src/lib.rs:67) |
 | AudioPlaybackHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:2988) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:2988) | 支持 (hosts/linux/src/lib.rs:93) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:2988) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:2988) | 支持 (hosts/web/src/lib.rs:60) | 支持 (hosts/windows/src/lib.rs:69) |
 | BluetoothHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3183) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3183) | 支持 (hosts/linux/src/lib.rs:94) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3183) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3183) | 支持 (hosts/web/src/lib.rs:61) | 支持 (hosts/windows/src/lib.rs:70) |
 | BrowserAutomationHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1129) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1129) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1129) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1129) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1129) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1129) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1129) |
@@ -146,33 +146,33 @@ RuntimeSqliteHost 等格的注册行只含 camelCase 字段名(如 runtimeSqlite
 | ClipboardHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3469) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3469) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3469) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3469) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3469) | 支持(与 SystemOperationHost 共用同一实现) (hosts/web/src/lib.rs:53) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3469) |
 | ComposeDslWebViewHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1360) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1360) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1360) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1360) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1360) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1360) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1360) |
 | DeviceIoHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3266) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3266) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3266) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3266) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3266) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3266) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3266) |
-| FileSystemHost | 支持 (hosts/android/src/lib.rs:155) | 支持 (hosts/ios/src/lib.rs:58) | 支持 (hosts/linux/src/lib.rs:67) | 支持 (hosts/macos/src/lib.rs:59) | 部分支持(依赖调用方回调) (hosts/ohos/src/lib.rs:72) | 支持 (hosts/web/src/lib.rs:44) | 支持 (hosts/windows/src/lib.rs:49) |
+| FileSystemHost | 支持 (hosts/android/src/lib.rs:161) | 支持 (hosts/ios/src/lib.rs:58) | 支持 (hosts/linux/src/lib.rs:67) | 支持 (hosts/macos/src/lib.rs:59) | 部分支持(依赖调用方回调) (hosts/ohos/src/lib.rs:72) | 支持 (hosts/web/src/lib.rs:44) | 支持 (hosts/windows/src/lib.rs:49) |
 | FloatingWindowHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3496) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3496) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3496) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3496) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3496) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3496) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3496) |
-| HostJavaScriptRuntimeHost | 支持 (hosts/android/src/lib.rs:169) | 支持 (hosts/ios/src/lib.rs:77) | 支持 (hosts/linux/src/lib.rs:99) | 支持 (hosts/macos/src/lib.rs:90) | 支持 (hosts/ohos/src/lib.rs:91) | 支持 (hosts/web/src/lib.rs:68) | 支持 (hosts/windows/src/lib.rs:76) |
+| HostJavaScriptRuntimeHost | 支持 (hosts/android/src/lib.rs:176) | 支持 (hosts/ios/src/lib.rs:77) | 支持 (hosts/linux/src/lib.rs:99) | 支持 (hosts/macos/src/lib.rs:90) | 支持 (hosts/ohos/src/lib.rs:91) | 支持 (hosts/web/src/lib.rs:68) | 支持 (hosts/windows/src/lib.rs:76) |
 | HostRuntimeEventHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:2460) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:2460) | 支持 (hosts/linux/src/lib.rs:97) | 支持 (hosts/macos/src/lib.rs:88) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:2460) | 支持 (hosts/web/src/lib.rs:69) | 支持 (hosts/windows/src/lib.rs:73) |
-| HostRuntimeEventSchedulerHost | 支持 (hosts/android/src/lib.rs:98) | 支持 (hosts/ios/src/lib.rs:75) | 支持 (hosts/linux/src/lib.rs:98) | 支持 (hosts/macos/src/lib.rs:89) | 支持 (hosts/ohos/src/lib.rs:90) | 支持 (hosts/web/src/lib.rs:65) | 支持 (hosts/windows/src/lib.rs:74) |
-| HostRuntimeTaskSchedulerHost | 支持 (hosts/android/src/lib.rs:170) | 支持 (hosts/ios/src/lib.rs:79) | 支持 (hosts/linux/src/lib.rs:101) | 支持 (hosts/macos/src/lib.rs:92) | 支持 (hosts/ohos/src/lib.rs:94) | 支持 (hosts/web/src/lib.rs:67) | 支持 (hosts/windows/src/lib.rs:78) |
-| HostSecretStore | 支持 (hosts/android/src/lib.rs:96) | 支持 (hosts/ios/src/lib.rs:71) | 支持 (hosts/linux/src/lib.rs:85) | 支持 (hosts/macos/src/lib.rs:80) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:2334) | 支持 (hosts/web/src/lib.rs:54) | 支持 (hosts/windows/src/lib.rs:62) |
-| HttpHost | 支持 (hosts/android/src/lib.rs:157) | 支持 (hosts/ios/src/lib.rs:62) | 支持 (hosts/linux/src/lib.rs:69) | 支持 (hosts/macos/src/lib.rs:61) | 支持 (hosts/ohos/src/lib.rs:78) | 支持 (hosts/web/src/lib.rs:46) | 支持 (hosts/windows/src/lib.rs:51) |
-| HttpServerHost | 支持 (hosts/android/src/lib.rs:164) | 支持 (hosts/ios/src/lib.rs:63) | 支持 (hosts/linux/src/lib.rs:87) | 支持 (hosts/macos/src/lib.rs:82) | 支持 (hosts/ohos/src/lib.rs:79) | 未查到 (core/crates/foundation/host-contract/src/HttpServer.rs:57) | 支持 (hosts/windows/src/lib.rs:64) |
-| LocalInferenceHost | 部分支持(仅标准版注册，特权版无此注册) (hosts/android/src/lib.rs:97) | 支持 (hosts/ios/src/lib.rs:70) | 支持 (hosts/linux/src/lib.rs:75) | 支持 (hosts/macos/src/lib.rs:67) | 支持 (hosts/ohos/src/lib.rs:88) | 支持 (hosts/web/src/lib.rs:62) | 支持 (hosts/windows/src/lib.rs:57) |
-| ManagedRuntimeHost | 支持 (hosts/android/src/lib.rs:159) | 部分支持(调用方提供) (hosts/ios/src/lib.rs:45) | 支持 (hosts/linux/src/lib.rs:71) | 支持 (hosts/macos/src/lib.rs:63) | 部分支持(调用方提供) (hosts/ohos/src/lib.rs:53) | 支持 (hosts/web/src/lib.rs:48) | 支持 (hosts/windows/src/lib.rs:53) |
-| PluginSdkIpcHost | 部分支持(仅标准版注册，特权版无此注册) (hosts/android/src/lib.rs:104) | 支持 (hosts/ios/src/lib.rs:80) | 支持 (hosts/linux/src/lib.rs:102) | 支持 (hosts/macos/src/lib.rs:93) | 未查到 (core/crates/foundation/host-contract/src/PluginSdkIpc.rs:58) | 未查到 (core/crates/foundation/host-contract/src/PluginSdkIpc.rs:58) | 支持 (hosts/windows/src/lib.rs:75) |
+| HostRuntimeEventSchedulerHost | 支持 (hosts/android/src/lib.rs:104) | 支持 (hosts/ios/src/lib.rs:75) | 支持 (hosts/linux/src/lib.rs:98) | 支持 (hosts/macos/src/lib.rs:89) | 支持 (hosts/ohos/src/lib.rs:90) | 支持 (hosts/web/src/lib.rs:65) | 支持 (hosts/windows/src/lib.rs:74) |
+| HostRuntimeTaskSchedulerHost | 支持 (hosts/android/src/lib.rs:177) | 支持 (hosts/ios/src/lib.rs:79) | 支持 (hosts/linux/src/lib.rs:101) | 支持 (hosts/macos/src/lib.rs:92) | 支持 (hosts/ohos/src/lib.rs:94) | 支持 (hosts/web/src/lib.rs:67) | 支持 (hosts/windows/src/lib.rs:78) |
+| HostSecretStore | 支持 (hosts/android/src/lib.rs:102) | 支持 (hosts/ios/src/lib.rs:71) | 支持 (hosts/linux/src/lib.rs:85) | 支持 (hosts/macos/src/lib.rs:80) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:2334) | 支持 (hosts/web/src/lib.rs:54) | 支持 (hosts/windows/src/lib.rs:62) |
+| HttpHost | 支持 (hosts/android/src/lib.rs:163) | 支持 (hosts/ios/src/lib.rs:62) | 支持 (hosts/linux/src/lib.rs:69) | 支持 (hosts/macos/src/lib.rs:61) | 支持 (hosts/ohos/src/lib.rs:78) | 支持 (hosts/web/src/lib.rs:46) | 支持 (hosts/windows/src/lib.rs:51) |
+| HttpServerHost | 支持 (hosts/android/src/lib.rs:170) | 支持 (hosts/ios/src/lib.rs:63) | 支持 (hosts/linux/src/lib.rs:87) | 支持 (hosts/macos/src/lib.rs:82) | 支持 (hosts/ohos/src/lib.rs:79) | 未查到 (core/crates/foundation/host-contract/src/HttpServer.rs:57) | 支持 (hosts/windows/src/lib.rs:64) |
+| LocalInferenceHost | 部分支持(仅标准版注册，特权版无此注册) (hosts/android/src/lib.rs:103) | 支持 (hosts/ios/src/lib.rs:70) | 支持 (hosts/linux/src/lib.rs:75) | 支持 (hosts/macos/src/lib.rs:67) | 支持 (hosts/ohos/src/lib.rs:88) | 支持 (hosts/web/src/lib.rs:62) | 支持 (hosts/windows/src/lib.rs:57) |
+| ManagedRuntimeHost | 支持 (hosts/android/src/lib.rs:165) | 部分支持(调用方提供) (hosts/ios/src/lib.rs:45) | 支持 (hosts/linux/src/lib.rs:71) | 支持 (hosts/macos/src/lib.rs:63) | 部分支持(调用方提供) (hosts/ohos/src/lib.rs:53) | 支持 (hosts/web/src/lib.rs:48) | 支持 (hosts/windows/src/lib.rs:53) |
+| PluginSdkIpcHost | 部分支持(仅标准版注册，特权版无此注册) (hosts/android/src/lib.rs:110) | 支持 (hosts/ios/src/lib.rs:80) | 支持 (hosts/linux/src/lib.rs:102) | 支持 (hosts/macos/src/lib.rs:93) | 未查到 (core/crates/foundation/host-contract/src/PluginSdkIpc.rs:58) | 未查到 (core/crates/foundation/host-contract/src/PluginSdkIpc.rs:58) | 支持 (hosts/windows/src/lib.rs:75) |
 | RobotFaceHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3290) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3290) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3290) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3290) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3290) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3290) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3290) |
-| RuntimeSqliteHost | 支持 (hosts/android/src/lib.rs:161) | 支持 (hosts/ios/src/lib.rs:69) | 支持 (hosts/linux/src/lib.rs:73) | 支持 (hosts/macos/src/lib.rs:65) | 支持 (hosts/ohos/src/lib.rs:85) | 支持 (hosts/web/src/lib.rs:50) | 支持 (hosts/windows/src/lib.rs:55) |
-| RuntimeStorageHost | 支持 (hosts/android/src/lib.rs:146) | 支持 (hosts/ios/src/lib.rs:48) | 支持 (hosts/linux/src/lib.rs:62) | 支持 (hosts/macos/src/lib.rs:54) | 支持 (hosts/ohos/src/lib.rs:63) | 支持 (hosts/web/src/lib.rs:37) | 支持 (hosts/windows/src/lib.rs:44) |
-| RuntimeStorageWriteHost | 支持 (hosts/android/src/lib.rs:168) | 支持 (hosts/ios/src/lib.rs:73) | 支持 (hosts/linux/src/lib.rs:92) | 支持 (hosts/macos/src/lib.rs:87) | 支持 (hosts/ohos/src/lib.rs:87) | 支持 (hosts/web/src/lib.rs:55) | 支持 (hosts/windows/src/lib.rs:68) |
-| SerialPortHost | 支持 (hosts/android/src/lib.rs:166) | 部分支持(已注册，open 一律报错、无原生配件提供方) (hosts/ios/src/serial.rs:11) | 支持 (hosts/linux/src/lib.rs:90) | 支持 (hosts/macos/src/lib.rs:85) | 支持 (hosts/ohos/src/lib.rs:81) | 未查到 (core/crates/foundation/host-contract/src/SerialPort.rs:19) | 支持 (hosts/windows/src/lib.rs:66) |
-| ServiceDiscoveryHost | 部分支持(仅标准版注册，特权版无此注册) (hosts/android/src/lib.rs:99) | 支持 (hosts/ios/src/lib.rs:78) | 支持 (hosts/linux/src/lib.rs:100) | 支持 (hosts/macos/src/lib.rs:91) | 支持 (hosts/ohos/src/lib.rs:93) | 未查到 (core/crates/foundation/host-contract/src/ServiceDiscovery.rs:31) | 支持 (hosts/windows/src/lib.rs:77) |
-| SystemOperationHost | 部分支持(调用方提供) (hosts/android/src/lib.rs:138) | 支持 (hosts/ios/src/lib.rs:60) | 支持 (hosts/linux/src/lib.rs:70) | 支持 (hosts/macos/src/lib.rs:62) | 部分支持(依赖调用方回调) (hosts/ohos/src/lib.rs:65) | 支持(与 SystemOperationHost 共用同一实现) (hosts/web/src/lib.rs:47) | 支持 (hosts/windows/src/lib.rs:52) |
-| TcpHost | 支持 (hosts/android/src/lib.rs:165) | 支持 (hosts/ios/src/lib.rs:64) | 支持 (hosts/linux/src/lib.rs:88) | 支持 (hosts/macos/src/lib.rs:83) | 支持 (hosts/ohos/src/lib.rs:80) | 未查到 (core/crates/foundation/host-contract/src/Tcp.rs:26) | 支持 (hosts/windows/src/lib.rs:65) |
+| RuntimeSqliteHost | 支持 (hosts/android/src/lib.rs:167) | 支持 (hosts/ios/src/lib.rs:69) | 支持 (hosts/linux/src/lib.rs:73) | 支持 (hosts/macos/src/lib.rs:65) | 支持 (hosts/ohos/src/lib.rs:85) | 支持 (hosts/web/src/lib.rs:50) | 支持 (hosts/windows/src/lib.rs:55) |
+| RuntimeStorageHost | 支持 (hosts/android/src/lib.rs:152) | 支持 (hosts/ios/src/lib.rs:48) | 支持 (hosts/linux/src/lib.rs:62) | 支持 (hosts/macos/src/lib.rs:54) | 支持 (hosts/ohos/src/lib.rs:63) | 支持 (hosts/web/src/lib.rs:37) | 支持 (hosts/windows/src/lib.rs:44) |
+| RuntimeStorageWriteHost | 支持 (hosts/android/src/lib.rs:175) | 支持 (hosts/ios/src/lib.rs:73) | 支持 (hosts/linux/src/lib.rs:92) | 支持 (hosts/macos/src/lib.rs:87) | 支持 (hosts/ohos/src/lib.rs:87) | 支持 (hosts/web/src/lib.rs:55) | 支持 (hosts/windows/src/lib.rs:68) |
+| SerialPortHost | 支持 (hosts/android/src/lib.rs:173) | 部分支持(已注册，open 一律报错、无原生配件提供方) (hosts/ios/src/serial.rs:11) | 支持 (hosts/linux/src/lib.rs:90) | 支持 (hosts/macos/src/lib.rs:85) | 支持 (hosts/ohos/src/lib.rs:81) | 未查到 (core/crates/foundation/host-contract/src/SerialPort.rs:19) | 支持 (hosts/windows/src/lib.rs:66) |
+| ServiceDiscoveryHost | 部分支持(仅标准版注册，特权版无此注册) (hosts/android/src/lib.rs:105) | 支持 (hosts/ios/src/lib.rs:78) | 支持 (hosts/linux/src/lib.rs:100) | 支持 (hosts/macos/src/lib.rs:91) | 支持 (hosts/ohos/src/lib.rs:93) | 未查到 (core/crates/foundation/host-contract/src/ServiceDiscovery.rs:31) | 支持 (hosts/windows/src/lib.rs:77) |
+| SystemOperationHost | 部分支持(调用方提供) (hosts/android/src/lib.rs:144) | 支持 (hosts/ios/src/lib.rs:60) | 支持 (hosts/linux/src/lib.rs:70) | 支持 (hosts/macos/src/lib.rs:62) | 部分支持(依赖调用方回调) (hosts/ohos/src/lib.rs:65) | 支持(与 SystemOperationHost 共用同一实现) (hosts/web/src/lib.rs:47) | 支持 (hosts/windows/src/lib.rs:52) |
+| TcpHost | 支持 (hosts/android/src/lib.rs:171) | 支持 (hosts/ios/src/lib.rs:64) | 支持 (hosts/linux/src/lib.rs:88) | 支持 (hosts/macos/src/lib.rs:83) | 支持 (hosts/ohos/src/lib.rs:80) | 未查到 (core/crates/foundation/host-contract/src/Tcp.rs:26) | 支持 (hosts/windows/src/lib.rs:65) |
 | TerminalHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1925) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1925) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1925) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1925) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1925) | 支持 (hosts/web/src/lib.rs:59) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:1925) |
 | ToastHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3464) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3464) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3464) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3464) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3464) | 支持(与 SystemOperationHost 共用同一实现) (hosts/web/src/lib.rs:52) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3464) |
 | TtsPlaybackHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3344) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3344) | 支持 (hosts/linux/src/lib.rs:96) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3344) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3344) | 支持 (hosts/web/src/lib.rs:63) | 支持 (hosts/windows/src/lib.rs:72) |
 | TtsSynthesisHost | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3316) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3316) | 支持 (hosts/linux/src/lib.rs:95) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3316) | 不支持(API 18 SDK 无公开系统语音合成接口，不提供 SYSTEM_TTS) (hosts/ohos/README.md:29) | 未查到 (core/crates/foundation/host-contract/src/lib.rs:3316) | 支持 (hosts/windows/src/lib.rs:71) |
 | UiAutomationHost | 未查到 (core/crates/foundation/host-contract/src/UiAutomation.rs:115) | 未查到 (core/crates/foundation/host-contract/src/UiAutomation.rs:115) | 支持 (hosts/linux/src/lib.rs:76) | 支持 (hosts/macos/src/lib.rs:68) | 未查到 (core/crates/foundation/host-contract/src/UiAutomation.rs:115) | 未查到 (core/crates/foundation/host-contract/src/UiAutomation.rs:115) | 支持 (hosts/windows/src/lib.rs:58) |
-| WebSocketHost | 支持 (hosts/android/src/lib.rs:163) | 支持 (hosts/ios/src/lib.rs:66) | 支持 (hosts/linux/src/lib.rs:86) | 支持 (hosts/macos/src/lib.rs:81) | 支持 (hosts/ohos/src/lib.rs:82) | 支持 (hosts/web/src/lib.rs:58) | 支持 (hosts/windows/src/lib.rs:63) |
-| WebVisitHost | 部分支持(调用方提供) (hosts/android/src/lib.rs:137) | 部分支持(调用方提供) (hosts/ios/src/lib.rs:44) | 部分支持(调用方提供) (hosts/linux/src/lib.rs:57) | 部分支持(调用方提供) (hosts/macos/src/lib.rs:49) | 部分支持(调用方提供) (hosts/ohos/src/lib.rs:46) | 支持 (hosts/web/src/lib.rs:45) | 部分支持(调用方提供) (hosts/windows/src/lib.rs:39) |
+| WebSocketHost | 支持 (hosts/android/src/lib.rs:169) | 支持 (hosts/ios/src/lib.rs:66) | 支持 (hosts/linux/src/lib.rs:86) | 支持 (hosts/macos/src/lib.rs:81) | 支持 (hosts/ohos/src/lib.rs:82) | 支持 (hosts/web/src/lib.rs:58) | 支持 (hosts/windows/src/lib.rs:63) |
+| WebVisitHost | 部分支持(调用方提供) (hosts/android/src/lib.rs:143) | 部分支持(调用方提供) (hosts/ios/src/lib.rs:44) | 部分支持(调用方提供) (hosts/linux/src/lib.rs:57) | 部分支持(调用方提供) (hosts/macos/src/lib.rs:49) | 部分支持(调用方提供) (hosts/ohos/src/lib.rs:46) | 支持 (hosts/web/src/lib.rs:45) | 部分支持(调用方提供) (hosts/windows/src/lib.rs:39) |
 
 注 1：OHOS 的 TtsSynthesisHost 判为不支持，不只是未查到：API 18 SDK 无公开系统语音合成接口，OHOS 不提供 `SYSTEM_TTS` (hosts/ohos/README.md:29)。
 
@@ -215,9 +215,9 @@ Web 的 localInference 执行已安装的 Sherpa ONNX Web STT 与 TTS 包 (hosts
 - `withFileSystemWebVisitSystemOperationAndManagedRuntimeHosts` — 一次填充七个槽位的复合构造器 (core/crates/foundation/host-api/src/HostManager.rs:415)
 - `withFileSystemWebVisitAndSystemOperationHosts` — 填充文件系统、Web 访问与系统操作三个槽位 (core/crates/foundation/host-api/src/HostManager.rs:357)
 - `withFileSystemAndWebVisitHosts` — 填充文件系统与 Web 访问两个槽位 (core/crates/foundation/host-api/src/HostManager.rs:307)
-- Android 的 `createRuntimeHostManager` 是平台入口 (hosts/android/src/lib.rs:78)
-- Android 的 `createPrivilegedRuntimeHostManager` 是特权版入口 (hosts/android/src/lib.rs:109)
-- Android 的 `createBaseRuntimeHostManager` 是两版本共用的组装函数 (hosts/android/src/lib.rs:133)
+- Android 的 `createRuntimeHostManager` 是平台入口 (hosts/android/src/lib.rs:84)
+- Android 的 `createPrivilegedRuntimeHostManager` 是特权版入口 (hosts/android/src/lib.rs:115)
+- Android 的 `createBaseRuntimeHostManager` 是两版本共用的组装函数 (hosts/android/src/lib.rs:139)
 - iOS 的 `createRuntimeHostManager` 是平台入口 (hosts/ios/src/lib.rs:41)
 - Linux 的 `createRuntimeHostManager` 是平台入口 (hosts/linux/src/lib.rs:54)
 - macOS 的 `createRuntimeHostManager` 是平台入口 (hosts/macos/src/lib.rs:46)
@@ -227,7 +227,7 @@ Web 的 localInference 执行已安装的 Sherpa ONNX Web STT 与 TTS 包 (hosts
 
 ## 调用链
 
-1. 平台方调用本平台的 `createRuntimeHostManager`，传入运行时根与工作区根 (hosts/android/src/lib.rs:78)
+1. 平台方调用本平台的 `createRuntimeHostManager`，传入运行时根与工作区根 (hosts/android/src/lib.rs:84)
 2. create 函数经复合构造器或单个 with 调用填充 HostManager 槽位，如 `withFileSystemWebVisitSystemOperationAndManagedRuntimeHosts` 一次填充七个槽位 (core/crates/foundation/host-api/src/HostManager.rs:415)
 3. Core 经 `HostManager` 字段取 trait 对象调用平台实现；文件系统、终端、浏览器、HTTP 和平台交互都来自该节点自己的 `HostManager` (docs/core-node-space-binding-architecture.md:51)
 4. 槽位未注册时取用方报错：未注册 HTTP server 时 `defaultHttpServerHost` 返回明确错误 (core/crates/foundation/host-api/src/HostManager.rs:22)

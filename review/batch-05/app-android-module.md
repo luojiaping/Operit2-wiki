@@ -36,7 +36,7 @@ Android 平台能力的具体实现继续放在 `hosts/android`（`apps/android-
 - service.sh — 开机启动 supervisor（`apps/android-module/package/service.sh:6`）
 - action.sh — 执行 operit-host-ctl open 打开 Flutter Activity（`apps/android-module/package/action.sh:4`）
 - uninstall.sh — 仅调用 operit-host-ctl stop 停止 Core（`apps/android-module/package/uninstall.sh:4`）
-- build.py — 模块构建器，默认输出 build/module-arm64-v8a/（`apps/android-module/build.py:22`）
+- build.py — 模块构建器，默认输出 build/module-arm64-v8a/（`apps/android-module/build.py:23`）
 - module.prop — 模块元数据，id 为 `operit2`（`apps/android-module/package/module.prop:1`）
 - 主入口函数是 `ModuleMain` 的 `main`（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:11`）。
 - Core 在回环地址监听临时端口（`apps/android-module/src/Runtime.rs:393`）。
@@ -47,10 +47,10 @@ Android 平台能力的具体实现继续放在 `hosts/android`（`apps/android-
 ### 与 Flutter APK 的关系
 
 Android 模块入口与 Flutter 客户端共享 `liboperit_flutter_bridge.so`（`apps/android-module/README.md:18`）。
-构建报告声明 `separateCoreExecutable` 为 False（`apps/android-module/build.py:159`）。
+构建报告声明 `separateCoreExecutable` 为 False（`apps/android-module/build.py:161`）。
 模块应用不再构建或打包第二份 Core ELF（`apps/android-module/README.md:18`）。
 Android 平台能力的具体实现继续放在 `hosts/android`（`apps/android-module/README.md:18`）。
-构建器以 `--android-project-arg=operitRuntime=module` 构建 APK（`apps/android-module/build.py:59`）。
+构建器以 `--android-project-arg=operitRuntime=module` 构建 APK（`apps/android-module/build.py:60`）。
 构建器通过现有 Android 工程和 FVM 编译共享 Dart 页面与 JNI 库（`apps/android-module/README.md:28`）。
 模块不在 Core 或 Dart 页面中添加模块专属平台判断（`apps/android-module/README.md:3`）。
 
@@ -68,20 +68,20 @@ KernelSU 默认的“卸载模块”策略会让应用进程看不到挂载的�
 
 ### 构建
 
-默认构建输出目录是 apps/android-module/build/module-arm64-v8a（`apps/android-module/build.py:22`）。
-模块应用构建产物是目录，不接受 ZIP 输出（`apps/android-module/build.py:81`）。
-输出目录已存在时构建器拒绝构建（`apps/android-module/build.py:83`）。
-APK 模块标记为 runtime external、protocol 1、app android-module、bootstrap app_process、applicationId app.operit.module（`apps/android-module/build.py:26`）。
-APK 缺少模块标记时构建器拒绝该 APK（`apps/android-module/build.py:98`）。
-APK 的 dex 中缺少 `Lapp/operit/ModuleMain;` 时构建器拒绝该 APK（`apps/android-module/build.py:101`）。
+默认构建输出目录是 apps/android-module/build/module-arm64-v8a（`apps/android-module/build.py:23`）。
+模块应用构建产物是目录，不接受 ZIP 输出（`apps/android-module/build.py:82`）。
+输出目录已存在时构建器拒绝构建（`apps/android-module/build.py:84`）。
+APK 模块标记为 runtime external、protocol 1、app android-module、bootstrap app_process、applicationId app.operit.module（`apps/android-module/build.py:27`）。
+APK 缺少模块标记时构建器拒绝该 APK（`apps/android-module/build.py:99`）。
+APK 的 dex 中缺少 `Lapp/operit/ModuleMain;` 时构建器拒绝该 APK（`apps/android-module/build.py:102`）。
 旧 trial APK 不含新的模块 JVM/JNI 入口，构建器明确拒绝复用它伪造本版产物（`apps/android-module/README.md:34`）。
 旧入口 `tools/build_scripts/build_android_module.py` 仅转发到应用自己的构建器（`apps/android-module/README.md:34`）。
 构建器没有独立 Core 输入，不接收 ZIP 输出（`apps/android-module/README.md:34`）。
 模块要求 8 个原生库，包括 `liboperit_flutter_bridge.so`、`libflutter.so` 与 `libapp.so`（`apps/android-module/build.py:105`）。
-`liboperit_flutter_bridge.so` 缺少 Java_app_operit_ModuleMain_runRuntime 入口时构建器拒绝该 APK（`apps/android-module/build.py:115`）。
-APK 内 rootfs 与其 sha256 标记不一致时构建器拒绝（`apps/android-module/build.py:122`）。
-构建产物 `deployment-manifest.json` 声明 format 3、moduleProtocol 1、abi arm64-v8a（`apps/android-module/build.py:139`）。
-构建器在输出目录旁写与输出目录同名、后缀为 `.verification.json` 的文件（`apps/android-module/build.py:160`）。
+`liboperit_flutter_bridge.so` 缺少 Java_app_operit_ModuleMain_runRuntime 入口时构建器拒绝该 APK（`apps/android-module/build.py:116`）。
+APK 内 rootfs 与其 sha256 标记不一致时构建器拒绝（`apps/android-module/build.py:123`）。
+构建产物 `deployment-manifest.json` 声明 format 3、moduleProtocol 1、abi arm64-v8a（`apps/android-module/build.py:141`）。
+构建器在输出目录旁写与输出目录同名、后缀为 `.verification.json` 的文件（`apps/android-module/build.py:162`）。
 
 ### 发布
 
@@ -91,7 +91,7 @@ App 与全量发布以及 GitHub Actions 的 Android Flutter Build 同时生成�
 模块 `versionCode` 使用本次 Flutter build number（`apps/android-module/README.md:46`）。
 普通 APK 与模块使用相同的签名材料和平台版本（`apps/android-module/README.md:46`）。
 发布脚本不向手机安装模块（`apps/android-module/README.md:46`）。
-发布时 `module.prop` 的 `version` 与 `versionCode` 分别改写为发布版本与 build number，name 改写为 Operit2 Android Module（`apps/android-module/build.py:136`）。
+发布时 `module.prop` 的 `version` 与 `versionCode` 分别改写为发布版本与 build number，name 改写为 Operit2 Android Module（`apps/android-module/build.py:138`）。
 模块 id 为 `operit2`（`apps/android-module/package/module.prop:1`）。
 仓库内 module.prop 的 `version` 为 0.1.0-trial.3，`versionCode` 为 3（`apps/android-module/package/module.prop:3`）。
 模块描述声明需要 mounting metamodule 与重启，且无重复 Core 可执行文件、不执行 `pm install`（`apps/android-module/package/module.prop:6`）。
@@ -179,12 +179,12 @@ uninstall.sh 仅调用 operit-host-ctl stop 停止 Core（`apps/android-module/p
 - PlatformRuntimeFactory 的 `startBridge` — Core 启动（`apps/android-module/src/Runtime.rs:384`）
 - `StartupMetadata::AndroidPrivileged` — 特权启动元数据（`apps/android-module/src/Runtime.rs:387`）
 - LocalRuntimeTransport 的 `serve` — Core 服务循环（`apps/android-module/src/Runtime.rs:472`）
-- `APP_MARKER` — APK 模块标记（`apps/android-module/build.py:26`）
-- `APP_JNI` — 模块 JNI 入口名常量（`apps/android-module/build.py:28`）
-- `DEFAULT_OUTPUT` — 默认构建输出目录（`apps/android-module/build.py:22`）
-- `assemble` — 模块目录组装（`apps/android-module/build.py:76`）
-- `build_apk` — 共享 APK 构建（`apps/android-module/build.py:49`）
-- `deployment-manifest.json` — 模块部署清单（`apps/android-module/build.py:139`）
+- `APP_MARKER` — APK 模块标记（`apps/android-module/build.py:27`）
+- `APP_JNI` — 模块 JNI 入口名常量（`apps/android-module/build.py:29`）
+- `DEFAULT_OUTPUT` — 默认构建输出目录（`apps/android-module/build.py:23`）
+- `assemble` — 模块目录组装（`apps/android-module/build.py:77`）
+- `build_apk` — 共享 APK 构建（`apps/android-module/build.py:50`）
+- `deployment-manifest.json` — 模块部署清单（`apps/android-module/build.py:141`）
 - module.prop — 模块元数据（`apps/android-module/package/module.prop:1`）
 - customize.sh — 安装脚本（`apps/android-module/package/customize.sh:21`）
 - service.sh — 开机 supervisor 启动脚本（`apps/android-module/package/service.sh:6`）
@@ -197,11 +197,11 @@ uninstall.sh 仅调用 operit-host-ctl stop 停止 Core（`apps/android-module/p
 
 ## 调用链
 
-1. 构建器以 `operitRuntime=module` 构建共享 APK（`apps/android-module/build.py:59`）。
-2. 构建器校验 APK 模块标记（`apps/android-module/build.py:98`）。
-3. 构建器校验 dex 含 `ModuleMain` 入口（`apps/android-module/build.py:101`）。
-4. 构建器组装模块目录（`apps/android-module/build.py:76`）。
-5. 构建器写 `deployment-manifest.json`，声明 format 3、moduleProtocol 1、abi arm64-v8a（`apps/android-module/build.py:139`）。
+1. 构建器以 `operitRuntime=module` 构建共享 APK（`apps/android-module/build.py:60`）。
+2. 构建器校验 APK 模块标记（`apps/android-module/build.py:99`）。
+3. 构建器校验 dex 含 `ModuleMain` 入口（`apps/android-module/build.py:102`）。
+4. 构建器组装模块目录（`apps/android-module/build.py:77`）。
+5. 构建器写 `deployment-manifest.json`，声明 format 3、moduleProtocol 1、abi arm64-v8a（`apps/android-module/build.py:141`）。
 6. 发布脚本把模块目录归档为 ZIP，根部为 `module.prop`（`apps/android-module/README.md:46`）。
 7. KernelSU 安装时 customize.sh 校验 mounting metamodule（`apps/android-module/package/customize.sh:14`）。
 8. customize.sh 校验 `payload/archive.sha256`（`apps/android-module/package/customize.sh:21`）。

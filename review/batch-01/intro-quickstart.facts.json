@@ -261,7 +261,7 @@
 },
 {
 "fact": "ModelConfigManager 的模型配置 store 由 preferenceStore 创建",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:196"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:189"
 },
 {
 "fact": "preferenceStore 用 PreferencesDataStore::newWithStorage 打开偏好 store",
@@ -269,7 +269,7 @@
 },
 {
 "fact": "writeProvider 把整个 ProviderProfile 以 provider_<id> 为键写入同步偏好",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2108"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2100"
 },
 {
 "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
@@ -321,11 +321,11 @@
 },
 {
 "fact": "加入审批与配对、同步成员关系是分开的步骤",
-"ref": "core/crates/node/runtime/src/NodeSpaceService.rs:304"
+"ref": "core/crates/node/runtime/src/NodeSpaceService.rs:310"
 },
 {
 "fact": "SpaceJoinStatus 包括 Pending、Approving、Approved、Rejected、Cancelled、Expired、Joined",
-"ref": "core/crates/node/runtime/src/NodeSpaceService.rs:307"
+"ref": "core/crates/node/runtime/src/NodeSpaceService.rs:313"
 },
 {
 "fact": "已批准的加入申请经 adoptApprovedMembership 落为 Joined",

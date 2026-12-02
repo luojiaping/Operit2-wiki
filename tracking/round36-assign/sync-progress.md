@@ -1,0 +1,251 @@
+# sync-progress（batch-07）
+
+事实总数：160，初测坏项：237，盲区 A 0 / B 0 / C 0（C 不动），纯中文无反引号 1。
+
+## 初测坏项（机械核验 ±5 窗口未命中）
+- sync-progress.facts.json#5 `LARGE_SYNC_DELAY_MS` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:44
+- sync-progress.facts.json#5 `LARGE_SYNC_RECORDS` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:44
+- sync-progress.facts.json#5 `LARGE_SYNC_BYTES` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:44
+- sync-progress.facts.json#6 `hasSubstantialWork` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:49
+- sync-progress.facts.json#6 `exchangedRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:49
+- sync-progress.facts.json#6 `totalRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:49
+- sync-progress.facts.json#6 `transferredBytes` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:49
+- sync-progress.facts.json#6 `fileSize` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:49
+- sync-progress.facts.json#7 `SyncProgressSession` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:58
+- sync-progress.facts.json#7 `progress` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:58
+- sync-progress.facts.json#7 `visible` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:58
+- sync-progress.facts.json#7 `workIds` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:58
+- sync-progress.facts.json#7 `pendingBySide` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:58
+- sync-progress.facts.json#7 `errorsBySide` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:58
+- sync-progress.facts.json#8 `SyncProgressTracker` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:66
+- sync-progress.facts.json#8 `StateFlow` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:66
+- sync-progress.facts.json#9 `peer` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:80
+- sync-progress.facts.json#10 `flow` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:86
+- sync-progress.facts.json#11 `retain` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:107
+- sync-progress.facts.json#12 `mirror` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:124
+- sync-progress.facts.json#12 `startedAt` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:124
+- sync-progress.facts.json#13 `visible` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:132
+- sync-progress.facts.json#13 `true` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:132
+- sync-progress.facts.json#14 `Syncing` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:151
+- sync-progress.facts.json#14 `Checking` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:151
+- sync-progress.facts.json#14 `retryAt` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:151
+- sync-progress.facts.json#14 `error` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:151
+- sync-progress.facts.json#15 `false` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:159
+- sync-progress.facts.json#16 `Syncing` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:168
+- sync-progress.facts.json#16 `Checking` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:168
+- sync-progress.facts.json#16 `exchangedRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:168
+- sync-progress.facts.json#16 `completedRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:168
+- sync-progress.facts.json#16 `pendingRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:168
+- sync-progress.facts.json#16 `totalRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:168
+- sync-progress.facts.json#16 `None` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:168
+- sync-progress.facts.json#17 `transferredBytes` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:175
+- sync-progress.facts.json#17 `fileBytes` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:175
+- sync-progress.facts.json#17 `fileSize` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:175
+- sync-progress.facts.json#17 `retryAt` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:175
+- sync-progress.facts.json#17 `None` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:175
+- sync-progress.facts.json#18 `revealDelayMs` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:184
+- sync-progress.facts.json#19 `LARGE_SYNC_DELAY_MS` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:194
+- sync-progress.facts.json#20 `hasSubstantialWork` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:205
+- sync-progress.facts.json#21 `hasSubstantialWork` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:224
+- sync-progress.facts.json#21 `error` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:224
+- sync-progress.facts.json#22 `backlog` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:231
+- sync-progress.facts.json#22 `totalRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:231
+- sync-progress.facts.json#22 `completedRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:231
+- sync-progress.facts.json#23 `report` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:240
+- sync-progress.facts.json#23 `side` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:240
+- sync-progress.facts.json#24 `pendingRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:247
+- sync-progress.facts.json#25 `confirmRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:261
+- sync-progress.facts.json#26 `workIds` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:263
+- sync-progress.facts.json#27 `records` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:279
+- sync-progress.facts.json#27 `exchangedRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:279
+- sync-progress.facts.json#27 `fileBytes` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:279
+- sync-progress.facts.json#27 `fileSize` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:279
+- sync-progress.facts.json#28 `beginFile` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:289
+- sync-progress.facts.json#28 `Files` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:289
+- sync-progress.facts.json#28 `fileBytes` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:289
+- sync-progress.facts.json#28 `fileSize` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:289
+- sync-progress.facts.json#29 `fileOffset` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:300
+- sync-progress.facts.json#30 `fileOffset` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:303
+- sync-progress.facts.json#30 `transferredBytes` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:303
+- sync-progress.facts.json#31 `pending` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:323
+- sync-progress.facts.json#31 `error` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:323
+- sync-progress.facts.json#31 `pendingRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:323
+- sync-progress.facts.json#31 `Waiting` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:323
+- sync-progress.facts.json#31 `Completed` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:323
+- sync-progress.facts.json#32 `Completed` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:330
+- sync-progress.facts.json#32 `error` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:330
+- sync-progress.facts.json#32 `totalRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:330
+- sync-progress.facts.json#32 `completedRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:330
+- sync-progress.facts.json#35 `reveal` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:440
+- sync-progress.facts.json#36 `reveal` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:458
+- sync-progress.facts.json#38 `startedAt` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:509
+- sync-progress.facts.json#38 `exchangedRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:509
+- sync-progress.facts.json#39 `pendingRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:382
+- sync-progress.facts.json#39 `completedRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:382
+- sync-progress.facts.json#39 `totalRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:382
+- sync-progress.facts.json#39 `pendingRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:382
+- sync-progress.facts.json#40 `pending` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:385
+- sync-progress.facts.json#40 `Waiting` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:385
+- sync-progress.facts.json#41 `totalRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:405
+- sync-progress.facts.json#41 `None` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:405
+- sync-progress.facts.json#41 `Waiting` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:405
+- sync-progress.facts.json#42 `fileSize` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:544
+- sync-progress.facts.json#42 `fileBytes` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:544
+- sync-progress.facts.json#42 `transferredBytes` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:544
+- sync-progress.facts.json#43 `fileSize` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:546
+- sync-progress.facts.json#44 `flow` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:561
+- sync-progress.facts.json#44 `flow` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:561
+- sync-progress.facts.json#45 `retain` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:575
+- sync-progress.facts.json#46 `pendingRecords` not within ±5 of core/crates/node/runtime/src/SpaceSyncProgress.rs:394
+- sync-progress.facts.json#160 `afterJoined` not within ±5 of core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1435
+- sync-progress.facts.json#160 `scheduleSynchronization("space_joined")` not within ±5 of core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1435
+- sync-progress.md:19 `SyncProgressTracker` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:66']
+- sync-progress.md:20 `SyncProgressSession` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:58']
+- sync-progress.md:21 `LARGE_SYNC_DELAY_MS` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:44']
+- sync-progress.md:21 `LARGE_SYNC_RECORDS` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:44']
+- sync-progress.md:21 `LARGE_SYNC_BYTES` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:44']
+- sync-progress.md:23 `begin` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:137']
+- sync-progress.md:24 `flow` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:86']
+- sync-progress.md:51 `LARGE_SYNC_DELAY_MS` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:44']
+- sync-progress.md:51 `LARGE_SYNC_RECORDS` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:44']
+- sync-progress.md:51 `LARGE_SYNC_BYTES` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:44']
+- sync-progress.md:52 `hasSubstantialWork` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:49']
+- sync-progress.md:52 `exchangedRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:49']
+- sync-progress.md:52 `totalRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:49']
+- sync-progress.md:52 `transferredBytes` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:49']
+- sync-progress.md:52 `fileSize` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:49']
+- sync-progress.md:53 `hasSubstantialWork` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:205']
+- sync-progress.md:54 `reveal` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:199']
+- sync-progress.md:55 `hasSubstantialWork` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:224']
+- sync-progress.md:55 `error` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:224']
+- sync-progress.md:56 `revealDelayMs` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:184']
+- sync-progress.md:57 `LARGE_SYNC_DELAY_MS` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:194']
+- sync-progress.md:58 `flow` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:86']
+- sync-progress.md:59 `peer` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:80']
+- sync-progress.md:63 `pending` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:63 `error` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:63 `pendingRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:63 `Waiting` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:63 `Completed` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:64 `Completed` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:330']
+- sync-progress.md:64 `error` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:330']
+- sync-progress.md:64 `totalRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:330']
+- sync-progress.md:64 `completedRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:330']
+- sync-progress.md:67 `reveal` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:440']
+- sync-progress.md:68 `reveal` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:458']
+- sync-progress.md:70 `startedAt` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:509']
+- sync-progress.md:70 `exchangedRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:509']
+- sync-progress.md:77 `report` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:240']
+- sync-progress.md:77 `side` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:240']
+- sync-progress.md:78 `pendingRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:247']
+- sync-progress.md:79 `confirmRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:261']
+- sync-progress.md:80 `workIds` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:263']
+- sync-progress.md:81 `backlog` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:231']
+- sync-progress.md:81 `totalRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:231']
+- sync-progress.md:81 `completedRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:231']
+- sync-progress.md:82 `pendingRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:382']
+- sync-progress.md:82 `completedRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:382']
+- sync-progress.md:82 `totalRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:382']
+- sync-progress.md:82 `pendingRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:382']
+- sync-progress.md:83 `pending` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:385']
+- sync-progress.md:83 `Waiting` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:385']
+- sync-progress.md:84 `totalRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:405']
+- sync-progress.md:84 `None` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:405']
+- sync-progress.md:84 `Waiting` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:405']
+- sync-progress.md:85 `pendingRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:394']
+- sync-progress.md:93 `records` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:279']
+- sync-progress.md:93 `exchangedRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:279']
+- sync-progress.md:93 `fileBytes` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:279']
+- sync-progress.md:93 `fileSize` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:279']
+- sync-progress.md:94 `beginFile` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:289']
+- sync-progress.md:94 `Files` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:289']
+- sync-progress.md:94 `fileBytes` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:289']
+- sync-progress.md:94 `fileSize` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:289']
+- sync-progress.md:95 `fileOffset` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:300']
+- sync-progress.md:96 `fileOffset` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:303']
+- sync-progress.md:96 `transferredBytes` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:303']
+- sync-progress.md:97 `fileSize` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:544']
+- sync-progress.md:97 `fileBytes` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:544']
+- sync-progress.md:97 `transferredBytes` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:544']
+- sync-progress.md:98 `fileSize` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:546']
+- sync-progress.md:108 `mirror` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:124']
+- sync-progress.md:108 `startedAt` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:124']
+- sync-progress.md:109 `visible` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:132']
+- sync-progress.md:109 `true` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:132']
+- sync-progress.md:110 `flow` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:561']
+- sync-progress.md:110 `flow` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:561']
+- sync-progress.md:111 `retain` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:575']
+- sync-progress.md:112 `retain` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:107']
+- sync-progress.md:214 `LARGE_SYNC_DELAY_MS` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:44']
+- sync-progress.md:214 `LARGE_SYNC_RECORDS` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:44']
+- sync-progress.md:214 `LARGE_SYNC_BYTES` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:44']
+- sync-progress.md:215 `hasSubstantialWork` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:49']
+- sync-progress.md:216 `SyncProgressSession` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:58']
+- sync-progress.md:217 `SyncProgressTracker` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:66']
+- sync-progress.md:217 `StateFlow` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:66']
+- sync-progress.md:218 `peer` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:80']
+- sync-progress.md:219 `flow` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:86']
+- sync-progress.md:220 `retain` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:107']
+- sync-progress.md:221 `mirror` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:124']
+- sync-progress.md:221 `startedAt` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:124']
+- sync-progress.md:222 `begin` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:137']
+- sync-progress.md:223 `revealDelayMs` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:184']
+- sync-progress.md:224 `reveal` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:199']
+- sync-progress.md:225 `backlog` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:231']
+- sync-progress.md:226 `report` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:240']
+- sync-progress.md:227 `confirmRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:261']
+- sync-progress.md:228 `records` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:279']
+- sync-progress.md:229 `beginFile` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:289']
+- sync-progress.md:229 `Files` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:289']
+- sync-progress.md:230 `fileOffset` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:300']
+- sync-progress.md:231 `pending` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:231 `error` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:231 `pendingRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:231 `Waiting` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:231 `Completed` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:233 `afterJoined` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1435']
+- sync-progress.md:233 `scheduleSynchronization("space_joined")` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1435']
+- sync-progress.md:247 `afterJoined` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1435']
+- sync-progress.md:247 `scheduleSynchronization("space_joined")` not within ±5 of any ref ['core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1435']
+- sync-progress.md:254 `false` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:159']
+- sync-progress.md:255 `Syncing` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:168']
+- sync-progress.md:255 `Checking` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:168']
+- sync-progress.md:255 `exchangedRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:168']
+- sync-progress.md:255 `completedRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:168']
+- sync-progress.md:255 `pendingRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:168']
+- sync-progress.md:255 `totalRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:168']
+- sync-progress.md:255 `None` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:168']
+- sync-progress.md:256 `records` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:279']
+- sync-progress.md:256 `exchangedRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:279']
+- sync-progress.md:257 `beginFile` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:289']
+- sync-progress.md:257 `Files` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:289']
+- sync-progress.md:257 `fileBytes` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:289']
+- sync-progress.md:257 `fileSize` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:289']
+- sync-progress.md:258 `fileOffset` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:300']
+- sync-progress.md:259 `fileOffset` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:303']
+- sync-progress.md:259 `transferredBytes` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:303']
+- sync-progress.md:260 `report` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:240']
+- sync-progress.md:260 `side` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:240']
+- sync-progress.md:261 `pendingRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:247']
+- sync-progress.md:262 `confirmRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:261']
+- sync-progress.md:263 `backlog` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:231']
+- sync-progress.md:264 `hasSubstantialWork` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:224']
+- sync-progress.md:264 `error` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:224']
+- sync-progress.md:265 `pending` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:265 `error` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:265 `pendingRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:265 `Waiting` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:265 `Completed` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:323']
+- sync-progress.md:266 `Completed` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:330']
+- sync-progress.md:266 `error` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:330']
+- sync-progress.md:266 `totalRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:330']
+- sync-progress.md:266 `completedRecords` not within ±5 of any ref ['core/crates/node/runtime/src/SpaceSyncProgress.rs:330']
+
+## 盲区 A（旧树有术语、映射后新树也有：跟随改 ref 到 mapped 行，落定义行）
+
+## 盲区 B（旧树有、映射后新树无：内容被改动/搬移，人工核对，事实错了就改写文本，事实已不存在且无承接就删事实并注明）
+
+## 盲区 C（旧树就无：本轮前已错位，留待独立修复轮次，不动）
+
+## 纯中文无反引号事实（ref 文件在本轮 diff 中：逐条对新树 ref 行内容人工核对，锚点随内容移动，文本过时就改写）
+- #33 core/crates/node/runtime/src/SpaceSyncProgress.rs:338 :: 快速成功的不可见已完成会话在结束后从会话列表中移除，不产生可观察的生命周期。

@@ -1,0 +1,342 @@
+# sync-overview（batch-07）
+
+事实总数：225，初测坏项：319，盲区 A 2 / B 0 / C 1（C 不动），纯中文无反引号 7。
+
+## 初测坏项（机械核验 ±5 窗口未命中）
+- sync-overview.facts.json#58 `importLegacyJournal` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1787
+- sync-overview.facts.json#59 `receiveOperations` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1935
+- sync-overview.facts.json#59 `storeOriginals` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1935
+- sync-overview.facts.json#60 `storeOriginals` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1856
+- sync-overview.facts.json#60 `Journal::put` not within ±5 of core/crates/persistence/store/src/SyncOperationStore.rs:1856
+- sync-overview.facts.json#120 `start` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208
+- sync-overview.facts.json#120 `nodeServices` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208
+- sync-overview.facts.json#120 `initialize` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208
+- sync-overview.facts.json#121 `active` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:219
+- sync-overview.facts.json#122 `sync_mutation` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:230
+- sync-overview.facts.json#124 `service_start` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:261
+- sync-overview.facts.json#125 `stop` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:276
+- sync-overview.facts.json#125 `active` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:276
+- sync-overview.facts.json#126 `mutationSubscription` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:286
+- sync-overview.facts.json#127 `progress` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:290
+- sync-overview.facts.json#127 `clear` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:290
+- sync-overview.facts.json#129 `WORKSPACE_SCAN_ACTIVE_INTERVAL_MS` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:325
+- sync-overview.facts.json#129 `WORKSPACE_SCAN_IDLE_INTERVAL_MS` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:325
+- sync-overview.facts.json#132 `peer_connection_changed` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:363
+- sync-overview.facts.json#133 `synchronizeOnce` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:375
+- sync-overview.facts.json#134 `retireRemovedDevice` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:388
+- sync-overview.facts.json#135 `workspaceFiles` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:397
+- sync-overview.facts.json#135 `scan` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:397
+- sync-overview.facts.json#136 `activePeerNodeIds` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:402
+- sync-overview.facts.json#137 `publishLocalTopology` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:408
+- sync-overview.facts.json#138 `Local Space topology publish failed; multi-hop routing may degrade` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:426
+- sync-overview.facts.json#139 `space_departure` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:434
+- sync-overview.facts.json#139 `synchronize` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:434
+- sync-overview.facts.json#140 `pairedPeers` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:440
+- sync-overview.facts.json#141 `membershipBeforeExchange` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:466
+- sync-overview.facts.json#142 `nodeIsReachable` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:477
+- sync-overview.facts.json#143 `change_gate` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:492
+- sync-overview.facts.json#145 `sync limit must be greater than 0` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:526
+- sync-overview.facts.json#146 `localNodeId` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:527
+- sync-overview.facts.json#147 `execution` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:528
+- sync-overview.facts.json#148 `peerPassRequired` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:532
+- sync-overview.facts.json#149 `sync_pass.start` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:538
+- sync-overview.facts.json#150 `sync_pass.done` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:563
+- sync-overview.facts.json#151 `sync_pass.failed` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:576
+- sync-overview.facts.json#152 `retain` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:583
+- sync-overview.facts.json#153 `synchronizePeer` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588
+- sync-overview.facts.json#153 `nodeIsReachable` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588
+- sync-overview.facts.json#153 `CORE_NODE_UNREACHABLE` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588
+- sync-overview.facts.json#154 `Protocol` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:596
+- sync-overview.facts.json#154 `requireCompatible` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:596
+- sync-overview.facts.json#155 `SyncRequest` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:602
+- sync-overview.facts.json#156 `SyncProgress` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:613
+- sync-overview.facts.json#156 `mirror` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:613
+- sync-overview.facts.json#159 `Device preference response scope changed` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:687
+- sync-overview.facts.json#161 `storageReplicationAllowed` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:673
+- sync-overview.facts.json#162 `validateReachableDeviceSpace` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:662
+- sync-overview.facts.json#163 `storageReplicationAllowed` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706
+- sync-overview.facts.json#163 `requirePeerStorageProviders` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706
+- sync-overview.facts.json#163 `SPACE_STORAGE_PERMISSION_DENIED` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706
+- sync-overview.facts.json#164 `publishPreferenceOutboxes` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:717
+- sync-overview.facts.json#165 `backoffElapsed` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:775
+- sync-overview.facts.json#166 `pendingWork` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:777
+- sync-overview.facts.json#167 `failure_retry` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:782
+- sync-overview.facts.json#168 `authority_only` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:790
+- sync-overview.facts.json#169 `probeRemoteClockSummary` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:793
+- sync-overview.facts.json#170 `probeRemoteClockSummary` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:821
+- sync-overview.facts.json#170 `SyncClockDigest` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:821
+- sync-overview.facts.json#171 `recordPeerPassCompleted` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:838
+- sync-overview.facts.json#173 `Synchronization request targets the wrong coordinator` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:849
+- sync-overview.facts.json#175 `correctionError` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:876
+- sync-overview.facts.json#175 `pendingWork` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:876
+- sync-overview.facts.json#175 `consecutiveFailures` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:876
+- sync-overview.facts.json#176 `validateSyncReceipt` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:942
+- sync-overview.facts.json#177 `synchronizeBlobReferences` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:949
+- sync-overview.facts.json#178 `SyncOperationsSince` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:956
+- sync-overview.facts.json#179 `mergeSyncOperations` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:974
+- sync-overview.facts.json#180 `applySynchronizedOperationBatch` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:978
+- sync-overview.facts.json#181 `MAX_SYNC_PAGES_PER_PASS` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:934
+- sync-overview.facts.json#182 `MAX_SYNC_PAGES_PER_PASS` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:934
+- sync-overview.facts.json#183 `synchronizeRequiredBlobs` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1025
+- sync-overview.facts.json#184 `syncPageChunks` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1032
+- sync-overview.facts.json#186 `SyncApplyOperations` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1038
+- sync-overview.facts.json#187 `failedOperationIds` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1050
+- sync-overview.facts.json#188 `owners` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1059
+- sync-overview.facts.json#188 `failed` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1059
+- sync-overview.facts.json#190 `observePeerSpaceSnapshot` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1093
+- sync-overview.facts.json#191 `observeSpaceProjection` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1106
+- sync-overview.facts.json#191 `observeSpaceSnapshot` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1106
+- sync-overview.facts.json#192 `spaceId` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1120
+- sync-overview.facts.json#194 `members` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1145
+- sync-overview.facts.json#195 `spaceId` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1154
+- sync-overview.facts.json#196 `requiredBlob` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1173
+- sync-overview.facts.json#198 `blobPresence` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1202
+- sync-overview.facts.json#199 `contentHash` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1208
+- sync-overview.facts.json#200 `blobPresence` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1249
+- sync-overview.facts.json#202 `SYNC_BLOB_CHUNK_BYTES` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1286
+- sync-overview.facts.json#204 `blobPresence` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1305
+- sync-overview.facts.json#205 `Invalid synchronization blob chunk: hash={} offset={offset} length={length} size={}` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1295
+- sync-overview.facts.json#206 `Invalid synchronization blob chunk: hash={} offset={offset} length={length} size={}` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1295
+- sync-overview.facts.json#207 `synchronizationReasons` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1313
+- sync-overview.facts.json#209 `core-node-space-persistence-sync` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1325
+- sync-overview.facts.json#210 `sync_cycle.start` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1348
+- sync-overview.facts.json#211 `changes_during_pass` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1387
+- sync-overview.facts.json#212 `activePeerNodeIds` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1478
+- sync-overview.facts.json#212 `hasPairing` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1478
+- sync-overview.facts.json#214 `mergeSyncOperations` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577
+- sync-overview.facts.json#214 `Transaction` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577
+- sync-overview.facts.json#214 `ordered` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577
+- sync-overview.facts.json#215 `SYNC_OPERATION_TOO_LARGE` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1633
+- sync-overview.facts.json#216 `validateSyncReceipt` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1435
+- sync-overview.facts.json#217 `validateSyncReceipt` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1435
+- sync-overview.facts.json#217 `SyncReceipt` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1435
+- sync-overview.facts.json#217 `validate` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1435
+- sync-overview.facts.json#218 `clockStateSummary` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1445
+- sync-overview.facts.json#218 `stateSummary` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1445
+- sync-overview.facts.json#219 `callLocal` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1408
+- sync-overview.facts.json#219 `application` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1408
+- sync-overview.facts.json#220 `callRemote` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1494
+- sync-overview.facts.json#221 `sync_call.slow` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1522
+- sync-overview.facts.json#225 `PeerSyncStatus` not within ±5 of core/crates/node/runtime/src/SpacePersistenceSyncService.rs:857
+- sync-overview.md:28 `storageReplicationAllowed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706']
+- sync-overview.md:28 `requirePeerStorageProviders` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706']
+- sync-overview.md:28 `SPACE_STORAGE_PERMISSION_DENIED` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706']
+- sync-overview.md:29 `backoffElapsed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:775']
+- sync-overview.md:30 `observePeerSpaceSnapshot` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1093']
+- sync-overview.md:31 `validateReachableDeviceSpace` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:662']
+- sync-overview.md:32 `SYNC_BLOB_CHUNK_BYTES` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1286']
+- sync-overview.md:33 `scheduleSynchronization` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1312']
+- sync-overview.md:33 `synchronizationReasons` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1312']
+- sync-overview.md:34 `validateSyncReceipt` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:942']
+- sync-overview.md:35 `mergeSyncOperations` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577']
+- sync-overview.md:35 `Transaction` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577']
+- sync-overview.md:35 `ordered` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577']
+- sync-overview.md:36 `syncPageChunks` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1032']
+- sync-overview.md:37 `blobPresence` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1249']
+- sync-overview.md:38 `start` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:38 `nodeServices` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:38 `initialize` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:48 `SyncRequest` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:602']
+- sync-overview.md:49 `SyncProgress` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:613']
+- sync-overview.md:49 `mirror` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:613']
+- sync-overview.md:51 `storageReplicationAllowed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706']
+- sync-overview.md:51 `requirePeerStorageProviders` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706']
+- sync-overview.md:51 `SPACE_STORAGE_PERMISSION_DENIED` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706']
+- sync-overview.md:52 `storageReplicationAllowed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:673']
+- sync-overview.md:54 `validateReachableDeviceSpace` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:662']
+- sync-overview.md:56 `members` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1145']
+- sync-overview.md:57 `spaceId` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1154']
+- sync-overview.md:58 `spaceId` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1120']
+- sync-overview.md:59 `activePeerNodeIds` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1478']
+- sync-overview.md:59 `hasPairing` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1478']
+- sync-overview.md:61 `synchronizePeer` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588']
+- sync-overview.md:61 `nodeIsReachable` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588']
+- sync-overview.md:61 `CORE_NODE_UNREACHABLE` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588']
+- sync-overview.md:62 `nodeIsReachable` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:477']
+- sync-overview.md:63 `membershipBeforeExchange` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:466']
+- sync-overview.md:64 `pairedPeers` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:440']
+- sync-overview.md:115 `importLegacyJournal` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1787']
+- sync-overview.md:116 `receiveOperations` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1935']
+- sync-overview.md:116 `storeOriginals` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1935']
+- sync-overview.md:117 `storeOriginals` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1856']
+- sync-overview.md:117 `Journal::put` not within ±5 of any ref ['core/crates/persistence/store/src/SyncOperationStore.rs:1856']
+- sync-overview.md:131 `blobPresence` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1202']
+- sync-overview.md:132 `blobPresence` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1249']
+- sync-overview.md:134 `contentHash` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1208']
+- sync-overview.md:135 `requiredBlob` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1173']
+- sync-overview.md:136 `SYNC_BLOB_CHUNK_BYTES` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1286']
+- sync-overview.md:138 `blobPresence` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1305']
+- sync-overview.md:139 `Invalid synchronization blob chunk: hash={} offset={offset} length={length} size={}` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1295']
+- sync-overview.md:140 `Invalid synchronization blob chunk: hash={} offset={offset} length={length} size={}` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1295']
+- sync-overview.md:149 `sync_pass.start` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:538']
+- sync-overview.md:150 `sync_pass.done` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:563']
+- sync-overview.md:151 `sync_pass.failed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:576']
+- sync-overview.md:152 `sync_cycle.start` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1348']
+- sync-overview.md:153 `sync_call.slow` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1522']
+- sync-overview.md:164 `backoffElapsed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:775']
+- sync-overview.md:165 `pendingWork` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:777']
+- sync-overview.md:166 `failure_retry` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:782']
+- sync-overview.md:167 `authority_only` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:790']
+- sync-overview.md:168 `probeRemoteClockSummary` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:793']
+- sync-overview.md:169 `probeRemoteClockSummary` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:821']
+- sync-overview.md:169 `SyncClockDigest` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:821']
+- sync-overview.md:170 `recordPeerPassCompleted` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:838']
+- sync-overview.md:173 `correctionError` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:876']
+- sync-overview.md:173 `pendingWork` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:876']
+- sync-overview.md:173 `consecutiveFailures` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:876']
+- sync-overview.md:178 `Synchronization request targets the wrong coordinator` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:849']
+- sync-overview.md:179 `PeerSyncStatus` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:857']
+- sync-overview.md:190 `mergeSyncOperations` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577']
+- sync-overview.md:190 `Transaction` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577']
+- sync-overview.md:190 `ordered` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577']
+- sync-overview.md:191 `mergeSyncOperations` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:974']
+- sync-overview.md:194 `start` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:194 `nodeServices` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:194 `initialize` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:195 `active` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:219']
+- sync-overview.md:196 `sync_mutation` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:230']
+- sync-overview.md:198 `service_start` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:261']
+- sync-overview.md:199 `stop` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:276']
+- sync-overview.md:199 `active` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:276']
+- sync-overview.md:200 `mutationSubscription` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:286']
+- sync-overview.md:201 `progress` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:290']
+- sync-overview.md:201 `clear` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:290']
+- sync-overview.md:203 `WORKSPACE_SCAN_ACTIVE_INTERVAL_MS` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:325']
+- sync-overview.md:203 `WORKSPACE_SCAN_IDLE_INTERVAL_MS` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:325']
+- sync-overview.md:206 `peer_connection_changed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:363']
+- sync-overview.md:207 `synchronizationReasons` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1313']
+- sync-overview.md:209 `core-node-space-persistence-sync` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1325']
+- sync-overview.md:210 `changes_during_pass` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1387']
+- sync-overview.md:211 `validateSyncReceipt` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:942']
+- sync-overview.md:212 `validateSyncReceipt` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1435']
+- sync-overview.md:213 `validateSyncReceipt` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1435']
+- sync-overview.md:213 `SyncReceipt` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1435']
+- sync-overview.md:213 `validate` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1435']
+- sync-overview.md:214 `clockStateSummary` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1445']
+- sync-overview.md:214 `stateSummary` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1445']
+- sync-overview.md:215 `publishPreferenceOutboxes` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:717']
+- sync-overview.md:216 `synchronizeBlobReferences` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:949']
+- sync-overview.md:217 `SyncOperationsSince` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:956']
+- sync-overview.md:218 `applySynchronizedOperationBatch` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:978']
+- sync-overview.md:219 `MAX_SYNC_PAGES_PER_PASS` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:934']
+- sync-overview.md:220 `MAX_SYNC_PAGES_PER_PASS` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:934']
+- sync-overview.md:221 `synchronizeRequiredBlobs` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1025']
+- sync-overview.md:222 `syncPageChunks` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1032']
+- sync-overview.md:224 `SYNC_OPERATION_TOO_LARGE` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1633']
+- sync-overview.md:225 `SyncApplyOperations` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1038']
+- sync-overview.md:226 `failedOperationIds` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1050']
+- sync-overview.md:227 `owners` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1059']
+- sync-overview.md:227 `failed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1059']
+- sync-overview.md:229 `observePeerSpaceSnapshot` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1093']
+- sync-overview.md:230 `observeSpaceProjection` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1106']
+- sync-overview.md:230 `observeSpaceSnapshot` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1106']
+- sync-overview.md:231 `callLocal` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1408']
+- sync-overview.md:231 `application` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1408']
+- sync-overview.md:232 `callRemote` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1494']
+- sync-overview.md:238 `start` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:238 `nodeServices` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:238 `initialize` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:239 `stop` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:276']
+- sync-overview.md:239 `active` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:276']
+- sync-overview.md:240 `synchronizeOnce` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:375']
+- sync-overview.md:241 `execution` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:528']
+- sync-overview.md:242 `synchronizePeer` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588']
+- sync-overview.md:242 `nodeIsReachable` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588']
+- sync-overview.md:242 `CORE_NODE_UNREACHABLE` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588']
+- sync-overview.md:243 `storageReplicationAllowed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706']
+- sync-overview.md:243 `requirePeerStorageProviders` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706']
+- sync-overview.md:243 `SPACE_STORAGE_PERMISSION_DENIED` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:706']
+- sync-overview.md:244 `publishPreferenceOutboxes` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:717']
+- sync-overview.md:245 `backoffElapsed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:775']
+- sync-overview.md:246 `probeRemoteClockSummary` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:821']
+- sync-overview.md:246 `SyncClockDigest` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:821']
+- sync-overview.md:247 `recordPeerPassCompleted` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:838']
+- sync-overview.md:248 `synchronizeRequestedPeer` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:847']
+- sync-overview.md:248 `Synchronization request targets the wrong coordinator` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:847']
+- sync-overview.md:249 `validateSyncReceipt` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:942']
+- sync-overview.md:250 `synchronizeRequiredBlobs` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1025']
+- sync-overview.md:251 `observePeerSpaceSnapshot` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1093']
+- sync-overview.md:252 `validateReachableDeviceSpace` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:662']
+- sync-overview.md:253 `synchronizeBlobReferences` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:949']
+- sync-overview.md:254 `blobPresence` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1249']
+- sync-overview.md:255 `SYNC_BLOB_CHUNK_BYTES` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1286']
+- sync-overview.md:256 `scheduleSynchronization` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1312']
+- sync-overview.md:256 `synchronizationReasons` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1312']
+- sync-overview.md:257 `projectionProtocol` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1478']
+- sync-overview.md:257 `activePeerNodeIds` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1478']
+- sync-overview.md:257 `hasPairing` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1478']
+- sync-overview.md:258 `mergeSyncOperations` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577']
+- sync-overview.md:258 `Transaction` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577']
+- sync-overview.md:258 `ordered` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1577']
+- sync-overview.md:259 `syncPageChunks` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1032']
+- sync-overview.md:260 `validateSyncReceipt` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1435']
+- sync-overview.md:261 `clockStateSummary` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1445']
+- sync-overview.md:261 `stateSummary` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1445']
+- sync-overview.md:262 `callLocal` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1408']
+- sync-overview.md:262 `application` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1408']
+- sync-overview.md:263 `callRemote` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1494']
+- sync-overview.md:267 `Invalid synchronization blob chunk: hash={} offset={offset} length={length} size={}` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1295']
+- sync-overview.md:284 `start` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:284 `nodeServices` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:284 `initialize` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:208']
+- sync-overview.md:285 `service_start` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:261']
+- sync-overview.md:286 `synchronizationReasons` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1313']
+- sync-overview.md:288 `core-node-space-persistence-sync` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1325']
+- sync-overview.md:289 `sync_cycle.start` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1348']
+- sync-overview.md:290 `synchronizeOnce` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:375']
+- sync-overview.md:291 `retireRemovedDevice` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:388']
+- sync-overview.md:292 `workspaceFiles` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:55', 'core/crates/node/runtime/src/SpacePersistenceSyncService.rs:397']
+- sync-overview.md:292 `scan` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:55', 'core/crates/node/runtime/src/SpacePersistenceSyncService.rs:397']
+- sync-overview.md:293 `activePeerNodeIds` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:402']
+- sync-overview.md:294 `publishLocalTopology` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:408']
+- sync-overview.md:295 `Local Space topology publish failed; multi-hop routing may degrade` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:426']
+- sync-overview.md:296 `space_departure` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:434']
+- sync-overview.md:296 `synchronize` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:434']
+- sync-overview.md:297 `pairedPeers` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:440']
+- sync-overview.md:298 `membershipBeforeExchange` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:466']
+- sync-overview.md:299 `nodeIsReachable` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:477']
+- sync-overview.md:300 `change_gate` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:492']
+- sync-overview.md:301 `sync limit must be greater than 0` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:526']
+- sync-overview.md:302 `localNodeId` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:527']
+- sync-overview.md:303 `execution` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:528']
+- sync-overview.md:304 `peerPassRequired` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:532']
+- sync-overview.md:305 `sync_pass.start` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:538']
+- sync-overview.md:306 `synchronizePeer` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588']
+- sync-overview.md:306 `nodeIsReachable` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588']
+- sync-overview.md:306 `CORE_NODE_UNREACHABLE` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:588']
+- sync-overview.md:307 `Protocol` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:596']
+- sync-overview.md:307 `requireCompatible` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:596']
+- sync-overview.md:308 `SyncRequest` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:602']
+- sync-overview.md:309 `SyncProgress` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:613']
+- sync-overview.md:309 `mirror` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:613']
+- sync-overview.md:312 `Device preference response scope changed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:687']
+- sync-overview.md:313 `storageReplicationAllowed` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:673']
+- sync-overview.md:314 `validateReachableDeviceSpace` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:662']
+- sync-overview.md:315 `validateSyncReceipt` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:942']
+- sync-overview.md:316 `synchronizeBlobReferences` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:949']
+- sync-overview.md:317 `SyncOperationsSince` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:956']
+- sync-overview.md:318 `mergeSyncOperations` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:974']
+- sync-overview.md:319 `synchronizeRequiredBlobs` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1025']
+- sync-overview.md:320 `syncPageChunks` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1032']
+- sync-overview.md:321 `SyncApplyOperations` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1038']
+- sync-overview.md:322 `MAX_SYNC_PAGES_PER_PASS` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:934']
+- sync-overview.md:323 `retain` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:583']
+- sync-overview.md:325 `changes_during_pass` not within ±5 of any ref ['core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1387']
+
+## 盲区 A（旧树有术语、映射后新树也有：跟随改 ref 到 mapped 行，落定义行）
+- #128 core/crates/node/runtime/src/SpacePersistenceSyncService.rs:295 -> mapped 303 :: 工作区扫描器使用 Host 调度器，desktop、mobile 与 Web 共享同一生命周期与停止机制。 | terms: ['Host', 'desktop', 'mobile']
+- #131 core/crates/node/runtime/src/SpacePersistenceSyncService.rs:342 -> mapped 350 :: 对端变化监听器只消费 runtime 的连接变化，不订阅发现端点，不读取或修改配对记录。 | terms: ['runtime']
+
+## 盲区 B（旧树有、映射后新树无：内容被改动/搬移，人工核对，事实错了就改写文本，事实已不存在且无承接就删事实并注明）
+
+## 盲区 C（旧树就无：本轮前已错位，留待独立修复轮次，不动）
+- #117 core/crates/node/runtime/src/SpacePersistenceSyncService.rs:109 :: 退避延迟取基数乘以 2 的倍增次方与上限 60_000 毫秒中的较小值。
+
+## 纯中文无反引号事实（ref 文件在本轮 diff 中：逐条对新树 ref 行内容人工核对，锚点随内容移动，文本过时就改写）
+- #123 core/crates/node/runtime/src/SpacePersistenceSyncService.rs:245 :: 启动时同时启动工作区扫描器与对端变化监听器，任一启动失败只记警告。
+- #130 core/crates/node/runtime/src/SpacePersistenceSyncService.rs:316 :: 工作区扫描失败时不发布缺失文件删除。
+- #157 core/crates/node/runtime/src/SpacePersistenceSyncService.rs:632 :: 授权更新仍到达非存储成员，不推进业务复制时钟。
+- #158 core/crates/node/runtime/src/SpacePersistenceSyncService.rs:670 :: 偏好交换时每个成员都收到自己的配置，存储提供方之间还交换本设备的配置作备份。
+- #160 core/crates/node/runtime/src/SpacePersistenceSyncService.rs:672 :: 准入不是存储授权，业务复制要求两端都提供存储。
+- #185 core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1611 :: 切分时操作保持完整，事务不被切分。
+- #213 core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1476 :: 中继路由上的普通控制与业务同步不依赖投影协议协商。

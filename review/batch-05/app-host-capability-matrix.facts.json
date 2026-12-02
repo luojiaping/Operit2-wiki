@@ -281,7 +281,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `ArchiveStagingHost`",
-    "ref": "hosts/android/src/lib.rs:167"
+    "ref": "hosts/android/src/lib.rs:174"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `ArchiveStagingHost`",
@@ -505,7 +505,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `FileSystemHost`",
-    "ref": "hosts/android/src/lib.rs:45"
+    "ref": "hosts/android/src/lib.rs:161"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `FileSystemHost`",
@@ -561,7 +561,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HostJavaScriptRuntimeHost`",
-    "ref": "hosts/android/src/lib.rs:169"
+    "ref": "hosts/android/src/lib.rs:176"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `HostJavaScriptRuntimeHost`",
@@ -617,7 +617,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HostRuntimeEventSchedulerHost`",
-    "ref": "hosts/android/src/lib.rs:98"
+    "ref": "hosts/android/src/lib.rs:104"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `HostRuntimeEventSchedulerHost`",
@@ -645,7 +645,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HostRuntimeTaskSchedulerHost`",
-    "ref": "hosts/android/src/lib.rs:170"
+    "ref": "hosts/android/src/lib.rs:177"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `HostRuntimeTaskSchedulerHost`",
@@ -673,7 +673,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HostSecretStore`",
-    "ref": "hosts/android/src/lib.rs:96"
+    "ref": "hosts/android/src/lib.rs:102"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `HostSecretStore`",
@@ -701,7 +701,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HttpHost`",
-    "ref": "hosts/android/src/lib.rs:46"
+    "ref": "hosts/android/src/lib.rs:163"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `HttpHost`",
@@ -729,7 +729,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HttpServerHost`",
-    "ref": "hosts/android/src/lib.rs:164"
+    "ref": "hosts/android/src/lib.rs:170"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `HttpServerHost`",
@@ -757,7 +757,7 @@
   },
   {
     "fact": "Android 的 `LocalInferenceHost` 为部分支持：仅标准版注册，特权版无此注册",
-    "ref": "hosts/android/src/lib.rs:97"
+    "ref": "hosts/android/src/lib.rs:103"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `LocalInferenceHost`",
@@ -785,7 +785,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `ManagedRuntimeHost`",
-    "ref": "hosts/android/src/lib.rs:53"
+    "ref": "hosts/android/src/lib.rs:165"
   },
   {
     "fact": "iOS 的 `ManagedRuntimeHost` 为部分支持：调用方提供",
@@ -813,7 +813,7 @@
   },
   {
     "fact": "Android 的 `PluginSdkIpcHost` 为部分支持：仅标准版注册，特权版无此注册",
-    "ref": "hosts/android/src/lib.rs:104"
+    "ref": "hosts/android/src/lib.rs:110"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `PluginSdkIpcHost`",
@@ -869,7 +869,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `runtimeSqliteHost` 槽位",
-    "ref": "hosts/android/src/lib.rs:161"
+    "ref": "hosts/android/src/lib.rs:167"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `runtimeSqliteHost` 槽位",
@@ -897,7 +897,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `RuntimeStorageHost`",
-    "ref": "hosts/android/src/lib.rs:64"
+    "ref": "hosts/android/src/lib.rs:152"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `RuntimeStorageHost`",
@@ -925,7 +925,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `RuntimeStorageWriteHost`",
-    "ref": "hosts/android/src/lib.rs:168"
+    "ref": "hosts/android/src/lib.rs:175"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `RuntimeStorageWriteHost`",
@@ -953,7 +953,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `SerialPortHost`",
-    "ref": "hosts/android/src/lib.rs:166"
+    "ref": "hosts/android/src/lib.rs:173"
   },
   {
     "fact": "iOS 的 `SerialPortHost` 为部分支持：已注册，open 一律报错、无原生配件提供方",
@@ -981,7 +981,7 @@
   },
   {
     "fact": "Android 的 `ServiceDiscoveryHost` 为部分支持：仅标准版注册，特权版无此注册",
-    "ref": "hosts/android/src/lib.rs:99"
+    "ref": "hosts/android/src/lib.rs:105"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `ServiceDiscoveryHost`",
@@ -1009,7 +1009,7 @@
   },
   {
     "fact": "Android 的 `SystemOperationHost` 为部分支持：调用方提供",
-    "ref": "hosts/android/src/lib.rs:138"
+    "ref": "hosts/android/src/lib.rs:144"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `SystemOperationHost`",
@@ -1037,7 +1037,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `TcpHost`",
-    "ref": "hosts/android/src/lib.rs:165"
+    "ref": "hosts/android/src/lib.rs:171"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册 `TcpHost`",
@@ -1205,7 +1205,7 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `WebSocketHost`",
-    "ref": "hosts/android/src/lib.rs:163"
+    "ref": "hosts/android/src/lib.rs:169"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 把 `webSocketHost` 字段设为 `IosHttpHost` 实例",
@@ -1233,7 +1233,7 @@
   },
   {
     "fact": "Android 的 `WebVisitHost` 为部分支持：调用方提供",
-    "ref": "hosts/android/src/lib.rs:137"
+    "ref": "hosts/android/src/lib.rs:143"
   },
   {
     "fact": "iOS 的 `WebVisitHost` 为部分支持：调用方提供",
@@ -1293,7 +1293,7 @@
   },
   {
     "fact": "一个 `CoreNode` 只有一个 `OperitApplication` 和一个 `HostManager`",
-    "ref": "docs/core-node-space-binding-architecture.md:479"
+    "ref": "docs/core-node-space-binding-architecture.md:484"
   },
   {
     "fact": "文件系统、终端、浏览器、HTTP 和平台交互都来自该节点自己的 `HostManager`",
@@ -1329,11 +1329,11 @@
   },
   {
     "fact": "Android 特权版用 `NativeFileSecretStore` 做密钥存储",
-    "ref": "hosts/android/src/lib.rs:123"
+    "ref": "hosts/android/src/lib.rs:129"
   },
   {
     "fact": "Android 标准版以 `AndroidRuntimeStorageHost` 实例构造 `secrets`",
-    "ref": "hosts/android/src/lib.rs:85"
+    "ref": "hosts/android/src/lib.rs:91"
   },
   {
     "fact": "OHOS 的 `OhosFileSystemHost` 由调用方传入的 fileOpener 与 fileSharer 构造",

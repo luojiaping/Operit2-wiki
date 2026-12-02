@@ -145,47 +145,47 @@
   },
   {
     "fact": "`ensure_android_signing` 在缺失 Android 签名属性时抛错。",
-    "ref": "tools/build_scripts/build_flutter_android.py:26"
+    "ref": "tools/build_scripts/build_flutter_android.py:29"
   },
   {
     "fact": "`ensure_android_signing` 读取 `RELEASE_DIR` 下 secrets/android-signing.properties。",
-    "ref": "tools/build_scripts/build_flutter_android.py:27"
+    "ref": "tools/build_scripts/build_flutter_android.py:30"
   },
   {
     "fact": "`configure_android_flutter_sdk` 把 FVM 选定的 Flutter SDK 写入 `ANDROID_LOCAL_PROPERTIES`。",
-    "ref": "tools/build_scripts/build_flutter_android.py:46"
+    "ref": "tools/build_scripts/build_flutter_android.py:49"
   },
   {
     "fact": "Android 构建执行 flutter build apk --release --split-per-abi。",
-    "ref": "tools/build_scripts/build_flutter_android.py:135"
-  },
-  {
-    "fact": "Android 构建限定 --target-platform android-arm64。",
     "ref": "tools/build_scripts/build_flutter_android.py:141"
   },
   {
+    "fact": "Android 构建限定 --target-platform android-arm64。",
+    "ref": "tools/build_scripts/build_flutter_android.py:145"
+  },
+  {
     "fact": "Android 构建传入 `--android-project-arg=operitRuntime=app`。",
-    "ref": "tools/build_scripts/build_flutter_android.py:142"
+    "ref": "tools/build_scripts/build_flutter_android.py:147"
   },
   {
     "fact": "Android 构建产物为 `app-arm64-v8a-release.apk`。",
-    "ref": "tools/build_scripts/build_flutter_android.py:156"
+    "ref": "tools/build_scripts/build_flutter_android.py:162"
   },
   {
     "fact": "普通 Android App 发布包不得包含 `operit-android-module.json`。",
-    "ref": "tools/build_scripts/build_flutter_android.py:87"
+    "ref": "tools/build_scripts/build_flutter_android.py:91"
   },
   {
     "fact": "Android APK 以 `release_asset_name(\"app\", \"android\", \"arm64-v8a\", \"apk\")` 命名发布。",
-    "ref": "tools/build_scripts/build_flutter_android.py:112"
+    "ref": "tools/build_scripts/build_flutter_android.py:116"
   },
   {
     "fact": "`--impeller-backend` 只接受 `vulkan` 或 `opengles`。",
-    "ref": "tools/build_scripts/build_flutter_android.py:75"
+    "ref": "tools/build_scripts/build_flutter_android.py:78"
   },
   {
     "fact": "build_flutter_android.py 的 `main` 是 Android 构建入口。",
-    "ref": "tools/build_scripts/build_flutter_android.py:119"
+    "ref": "tools/build_scripts/build_flutter_android.py:123"
   },
   {
     "fact": "Windows Flutter 构建执行 flutter build windows --release --no-pub。",
@@ -417,11 +417,11 @@
   },
   {
     "fact": "`verify_android_runtime_assets` 校验 APK 运行时资产与请求 ABI 一致。",
-    "ref": "tools/build_scripts/build_flutter_android.py:84"
+    "ref": "tools/build_scripts/build_flutter_android.py:88"
   },
   {
     "fact": "`publish_android_apk` 把 APK 复制到 `dist_dir` 并以共享命名发布。",
-    "ref": "tools/build_scripts/build_flutter_android.py:111"
+    "ref": "tools/build_scripts/build_flutter_android.py:115"
   },
   {
     "fact": "`build_windows_msi` 把 Windows 发布目录打包为 MSI。",

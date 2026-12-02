@@ -120,8 +120,8 @@ date: 2026-11-11
 - 内容相同时仍会生成完整校正计划：correctionPlans 在 `Source::Equal` 且该 owner 在失败清单中，或任一端仍有该 owner 的 `pending` 或 `skipped` 原文时，按内容字节数、业务修订与节点优先序选权威端（`core/crates/node/runtime/src/SyncConsistency.rs:151`）。
 - 确定的能力／数据失败记录日志并封存为 `skip`，在本次任务的最终检查中强制复制该 `owner` 的完整快照；内容已经相同但有失败原件时仍重建该 owner 的初始化基线，健康 owner 不因其他文件失败而重导（`docs/sync-architecture.md:121`）。
 - 内容已经相同但仍有 `skip` 时也完成封存，矫正携带双方当次捕获的 `pending`／`skip` ID 与文件覆盖范围写入初始化事务，然后清理对应旧原文（`docs/sync-architecture.md:123`）。
-- 一致性校正由失败操作清单驱动：本轮失败操作 ID 收集进 `failed` 映射，传入 `synchronizeConsistency`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:996`）。
-- 交换中出现待处理操作或错误时，recordPendingWork 置对端 gate 的 `pendingWork` 为真（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:911`）；整轮同步完成时 pendingWork 清零（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1003`）。
+- 一致性校正由失败操作清单驱动：本轮失败操作 ID 收集进 `failed` 映射，传入 `synchronizeConsistency`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:981`）。
+- 交换中出现待处理操作或错误时，recordPendingWork 置对端 gate 的 `pendingWork` 为真（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:896`）；整轮同步完成时 pendingWork 清零（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:988`）。
 - 权威内容按内容字节数、业务修订、节点优先序依次比较选出：每个 owner 优先选完整且未损坏、同步业务内容字节数 `contentBytes` 更大的一端，大小相同时按业务修订、节点优先序决定（`docs/sync-architecture.md:129`）。
 - 直接复制权威方的完整同步文件，并在两端保存相同初始化事务（`docs/transaction-model.md:146`、`docs/transaction-model.md:150`）。
 - 校正后的覆盖集合取双方已处理身份的并集，校正结果以事务合并封存（`docs/transaction-model.md:153`、`docs/transaction-model.md:160`）。
@@ -164,6 +164,6 @@ date: 2026-11-11
 - docs/transaction-model.md（189 行，全文已读）
 - docs/transaction-sync-contract.md（77 行，全文已读）
 - core/crates/node/runtime/src/SyncConsistency.rs（295 行，全文已读）
-- core/crates/node/runtime/src/SpacePersistenceSyncService.rs（1889 行，节选已读：第 885–910 行 recordPendingWork、第 991–998 行 failed 清单与 pendingWork 清零）
+- core/crates/node/runtime/src/SpacePersistenceSyncService.rs（1871 行，节选已读：第 880–905 行 recordPendingWork、第 978–988 行 failed 清单传入与 pendingWork 清零）
 
 注：`docs/sync-architecture.md:3` 引用了 `docs/edge-architecture.md`，该文件在基线 364d1d594 与 ff5373fb6 上均不存在，本页未采用其中关于 Edge 控制状态边界的说法。

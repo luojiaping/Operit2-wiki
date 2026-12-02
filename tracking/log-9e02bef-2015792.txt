@@ -1,0 +1,22 @@
+2015792d5a feat: localize and refine chat and extension interfaces
+a12db2b1a5 chore(deps): synchronize Core transitive lockfile resolutions
+63deac1ad1 fix(android): validate 16 KB native library alignment
+4883bbfbbc fix(cli): improve unified diff rendering
+3d8503ca0c perf(tools): match and apply file edits in the filesystem tool
+151a4746c0 refactor(runtime): consolidate native host task execution
+170173c208 fix(core): encode shared snapshots for device transport tools
+ff489808bc fix(store): skip unchanged chat extension sync writes
+3afb4380de fix(provider): parse untyped DeepSeek tool parameters
+a971309add feat(models): streamline adding and synchronizing provider models
+2eb0a00557 fix(device-view): improve remote gestures and editing keys
+6d402253e5 feat(sync): show device synchronization on topology routes
+2489e47711 fix(gateway): stop Core after the last client disconnects
+88126d51e5 Merge pull request #606 from luojiaping/pr/chat-composer-and-topology-upstream
+80967dcf13 perf(link): share immutable snapshots and remove duplicate transport paths
+89a45981fd fix(desktop): name Core process and restore platform capabilities
+f87a150902 feat(chat): refine composer popups and attachment menu
+1ffe56b698 feat(chat): collapse offline peers in topology panel
+c626d7e691 fix(runtime): isolate desktop Core and identity-owned services
+6cb3333e57 fix(runtime): require owner-bound preference construction
+fe604f0b2b fix(ui): restore compact device space topology
+0c6f51fcd4 feat: add automatic space connections and scalable topology UI

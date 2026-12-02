@@ -248,71 +248,71 @@
     "ref": "core/crates/node/runtime/src/PeerSync.rs:9"
   },
   {
-    "fact": "PeerSyncMethod 枚举包含 CoreVersion、Protocol、DeviceSpace、SyncClock、SyncClockDigest、SyncRequest、SyncProgress、SyncConsistency",
+    "fact": "PeerSyncMethod 枚举包含 CoreVersion、Protocol、DeviceSpace、SyncClock、SyncClockDigest、SyncRequest、SyncProgress、ObservedSyncProgress、SyncConsistency",
     "ref": "core/crates/node/runtime/src/PeerSync.rs:18"
   },
   {
     "fact": "PeerSyncMethod 枚举包含 SyncReadSnapshot、SyncReadCoverage、SyncRepairSnapshot、SyncOperationsSince、SyncApplyOperations、SyncBlobExists、SyncReadBlobChunk、SyncApplyImmediateBindingOperation",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:26"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:27"
   },
   {
     "fact": "PeerSyncMethod 的 requiresStorageProvider 对 SyncClock、SyncClockDigest、SyncOperationsSince、SyncApplyOperations、SyncBlobExists、SyncReadBlobChunk、SyncConsistency、SyncReadSnapshot、SyncReadCoverage、SyncRepairSnapshot、SyncRequest、SyncProgress 返回 true",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:38"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:39"
   },
   {
     "fact": "设备空间检查与即时执行绑定是控制面调用，不是复制持久业务数据的邀请",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:35"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:36"
   },
   {
     "fact": "PeerSyncMethod 的 request 用 NODE_SYNC_TARGET 与序列化后的方法名构建 CoreCallRequest",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:44"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:45"
   },
   {
     "fact": "PeerSyncMethod 的 fromRequest 校验确切的对端方法与类型化操作信封，未知方法以 PEER_SYNC_METHOD_DENIED 失败",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:56"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:57"
   },
   {
     "fact": "SyncApplyOperations 要求操作数组，参数无效时以 PEER_SYNC_INVALID_OPERATIONS 失败",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:67"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:68"
   },
   {
     "fact": "SyncReadSnapshot 与 SyncReadCoverage 校验 ReadSnapshot 参数，SyncRepairSnapshot 校验 RepairSnapshot 参数，快照参数无效时以 PEER_SYNC_INVALID_SNAPSHOT 失败",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:75"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:76"
   },
   {
     "fact": "ReadSnapshot 的字段为 owner 与 token，且该结构体用 deny_unknown_fields 拒绝未知字段",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:86"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:87"
   },
   {
     "fact": "RepairSnapshot 的字段为 owner、expected 与 reference，且该结构体用 deny_unknown_fields 拒绝未知字段",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:92"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:93"
   },
   {
     "fact": "ApplyOperations 的字段为 operations，类型为 Vec<SyncOperation>，且该结构体用 deny_unknown_fields 拒绝未知字段",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:97"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:98"
   },
   {
     "fact": "PeerSyncPushMethod 只有一个变体 SyncReceiveBlob",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:103"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:104"
   },
   {
     "fact": "PeerSyncPushMethod 的 fromRequest 只接受 syncReceiveBlob 推送，其他推送方法以 PEER_SYNC_METHOD_DENIED 拒绝",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:190"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:191"
   },
   {
     "fact": "测试断言 PeerSyncMethod 经 request 与 fromRequest 往返后相等，且请求目标为 NODE_SYNC_TARGET",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:146"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:147"
   },
   {
     "fact": "测试断言 startPairing 不是对端同步操作，PeerSyncMethod 的 fromRequest 对其返回错误",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:170"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:171"
   },
   {
     "fact": "测试断言 SyncApplyOperations 拒绝含 complete、forceApply、spaceMerge、firstJoin 的参数",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:175"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:176"
   },
   {
     "fact": "测试断言对端同步推送只接受 syncReceiveBlob，startListening 被拒绝",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:191"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:192"
   }
 ]

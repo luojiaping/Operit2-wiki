@@ -85,11 +85,11 @@
   },
   {
     "fact": "syncTokenStatisticsForCurrentChat 把 ChatHistory 的 `inputTokens`、`outputTokens` 同步进 `tokenStatisticsDelegate`，窗口大小优先取已缓存上下文分解对应的窗口、否则取 ChatHistory 的 `currentWindowSize`，并随分解经 `setTokenCountsWithBreakdown` 同步",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:616"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:620"
   },
   {
     "fact": "ChatServiceCore 的 `resetTokenStatistics` 清空 `UsageStatisticsStore` 的全部 token 用量记录",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2218"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2223"
   },
   {
     "fact": "ChatServiceCore 的 `updateCumulativeStatistics` 为当前聊天重算累计 token 统计",
@@ -145,11 +145,11 @@
   },
   {
     "fact": "在已准入回合完成、且回合工作要求回复后摘要（summaryPolicy 为 AfterReply）且结果已提交完成时，ToolRuntimeSupportService 调用 `checkSummaryAfterReply`",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1270"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1251"
   },
   {
     "fact": "执行中 `usageRatio` 达到 `tokenUsageThreshold` 时记 `chat.token_limit` 日志",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2712"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2707"
   },
   {
     "fact": "超限后调用 `onTokenLimitExceeded` 回调",
@@ -209,7 +209,7 @@
   },
   {
     "fact": "ChatHistoryDelegate 的 `findProperSummaryPosition` 返回最新 AI 消息之后的位置",
-    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2498"
+    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2476"
   },
   {
     "fact": "summarizeMemory 只总结 `lastSummaryIndex` 之后的用户与 AI 消息，无上一次摘要时总结全部用户与 AI 消息",
@@ -297,7 +297,7 @@
   },
   {
     "fact": "分发后以 `reconcileSummaryPreparedHistory` 调和 hook 改动：hook 显式改了 `prepared_history` 就保留，否则只在源组件变化时以 `buildSummaryPreparedHistory` 重建",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:960"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:958"
   },
   {
     "fact": "before_prepare_summary_prompt 的元数据含 `providerModel` 与 `sourceMessageCount`",
