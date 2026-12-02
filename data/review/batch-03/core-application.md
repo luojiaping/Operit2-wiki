@@ -25,7 +25,7 @@ Core 整体的 crate 拆分见 [[core-overview|Core 总览与 crate 边界]]；R
 - `OperitPluginSdkIpcBridge` — Plugin SDK IPC 桥，可为空（`core/crates/application/core/src/lib.rs:76`）
 - `Channel` — 一条双工传输通道（`core/crates/application/core/src/device_transport.rs:12`）
 - `ChannelRegistry` — 通道注册表（`core/crates/application/core/src/device_transport.rs:21`）
-- `execute_transport` — 设备传输操作的入口（`core/crates/application/core/src/device_transport.rs:108`）
+- `execute_transport` — 设备传输操作的入口（`core/crates/application/core/src/device_transport.rs:110`）
 
 主入口：CoreApplication 的 `start`（`core/crates/application/core/src/lib.rs:81`）。
 数据流向：Host 以 `HostManager` 与 `LinkDeviceInfo` 组装 `CoreApplicationConfig`（`core/crates/application/core/src/lib.rs:24`）→
@@ -119,35 +119,35 @@ Host 拿 `localClient`() 等句柄使用（`core/crates/application/core/src/lib
 - `ChannelRegistry` 被 `drop` 时向全部通道发送取消信号（`core/crates/application/core/src/device_transport.rs:24`）。
 - `decode` 按 `kind` 标签把 `Value` 译为 `CoreValue`（`core/crates/application/core/src/device_transport.rs:29`）。
 - `kind` 标签的取值含 `null`、`bytes`、`list`、`map`、`bool`、`number`、`string` 七种（`core/crates/application/core/src/device_transport.rs:36`）。
-- `encode` 把 `CoreValue` 编码为带 `kind` 标签的值（`core/crates/application/core/src/device_transport.rs:43`）。
-- `ChannelGuard` 被 `drop` 时把通道从注册表移除（`core/crates/application/core/src/device_transport.rs:57`）。
-- 通道任务用 `tokio::select` 等待取消信号、发送块、接收块三者之一完成（`core/crates/application/core/src/device_transport.rs:91`）。
-- 发送块把值发进输入会话，收到 `None` 时关闭输入（`core/crates/application/core/src/device_transport.rs:70`）。
-- 接收块把远端事件编码后回传，`Completed` 事件后只返回 `done` 为 `true` 的结果（`core/crates/application/core/src/device_transport.rs:83`）。
-- `close_transport_handle` 按 `handle` 关闭单个通道并发送取消信号（`core/crates/application/core/src/device_transport.rs:99`）。
-- `close_transport_owner` 关闭指定 `owner` 的全部通道（`core/crates/application/core/src/device_transport.rs:102`）。
-- `execute_transport` 接收 `JsToolCallRequest` 与 `JsDeviceToolCall`，返回 `JsToolCallResult`（`core/crates/application/core/src/device_transport.rs:108`）。
-- `execute_transport` 要求参数含 `op`，缺失时报 `Missing transport operation` 错误（`core/crates/application/core/src/device_transport.rs:110`）。
-- `execute_transport` 要求参数含 `__transport_owner`，缺失时报 `Missing transport owner` 错误（`core/crates/application/core/src/device_transport.rs:111`）。
-- `call` 与 `open` 共用一个分支（`core/crates/application/core/src/device_transport.rs:113`）。
-- `send`、`finish`、`next`、`close` 共用一个分支（`core/crates/application/core/src/device_transport.rs:143`）。
-- `call` 与 `open` 分支先取 `router`，运行时已释放时报 `Owning Core runtime is no longer available` 错误（`core/crates/application/core/src/device_transport.rs:114`）。
-- 传输 `target` 须非空且不超过 256 字符（`core/crates/application/core/src/device_transport.rs:115`）。
-- 传输 `method` 须非空且不超过 128 字符（`core/crates/application/core/src/device_transport.rs:117`）。
-- `call` 经 `router` 的 `callNode` 发起单次节点调用并编码结果（`core/crates/application/core/src/device_transport.rs:119`）。
-- 打开通道前已有 8 个通道时报 `Too many open device channels` 错误（`core/crates/application/core/src/device_transport.rs:122`）。
-- 通道插入注册表时再次检查 8 通道上限（`core/crates/application/core/src/device_transport.rs:132`）。
-- `open` 用 `router` 的 `watchNode` 建立输出流（`core/crates/application/core/src/device_transport.rs:124`）。
-- `open` 用 `router` 的 `openPushNode` 建立输入会话（`core/crates/application/core/src/device_transport.rs:125`）。
-- 双工通道任务以 `device-duplex-channel` 为名交给 Host 任务调度器（`core/crates/application/core/src/device_transport.rs:136`）。
-- open 成功返回带 `handle` 的值（`core/crates/application/core/src/device_transport.rs:140`）。
-- `send`、`finish`、`next`、`close` 分支要求参数含 `handle`（`core/crates/application/core/src/device_transport.rs:144`）。
-- `close` 一个已不存在的通道返回成功结果，不报错（`core/crates/application/core/src/device_transport.rs:148`）。
-- 通道 `owner` 或 `node` 与请求不符时报 `Device channel owner mismatch` 错误（`core/crates/application/core/src/device_transport.rs:151`）。
-- `close` 从注册表移除通道并发送取消信号（`core/crates/application/core/src/device_transport.rs:154`）。
-- `finish` 不带值，只发关闭信号；`send` 带值（`core/crates/application/core/src/device_transport.rs:157`）。
-- 未知 `op` 返回 `Unknown transport operation` 错误（`core/crates/application/core/src/device_transport.rs:163`）。
-- 成功时返回 `success` 为 `true` 的 `JsToolCallResult`（`core/crates/application/core/src/device_transport.rs:165`）。
+- `encode` 把 `CoreValue` 编码为带 `kind` 标签的值并返回 `Result<Value, String>`，编码错误向上传播（`core/crates/application/core/src/device_transport.rs:44`）。
+- `ChannelGuard` 被 `drop` 时把通道从注册表移除（`core/crates/application/core/src/device_transport.rs:59`）。
+- 通道任务用 `tokio::select` 等待取消信号、发送块、接收块三者之一完成（`core/crates/application/core/src/device_transport.rs:93`）。
+- 发送块把值发进输入会话，收到 `None` 时关闭输入（`core/crates/application/core/src/device_transport.rs:72`）。
+- 接收块把远端事件编码后回传，`Completed` 事件后只返回 `done` 为 `true` 的结果（`core/crates/application/core/src/device_transport.rs:85`）。
+- `close_transport_handle` 按 `handle` 关闭单个通道并发送取消信号（`core/crates/application/core/src/device_transport.rs:101`）。
+- `close_transport_owner` 关闭指定 `owner` 的全部通道（`core/crates/application/core/src/device_transport.rs:104`）。
+- `execute_transport` 接收 `JsToolCallRequest` 与 `JsDeviceToolCall`，返回 `JsToolCallResult`（`core/crates/application/core/src/device_transport.rs:110`）。
+- `execute_transport` 要求参数含 `op`，缺失时报 `Missing transport operation` 错误（`core/crates/application/core/src/device_transport.rs:112`）。
+- `execute_transport` 要求参数含 `__transport_owner`，缺失时报 `Missing transport owner` 错误（`core/crates/application/core/src/device_transport.rs:113`）。
+- `call` 与 `open` 共用一个分支（`core/crates/application/core/src/device_transport.rs:115`）。
+- `send`、`finish`、`next`、`close` 共用一个分支（`core/crates/application/core/src/device_transport.rs:145`）。
+- `call` 与 `open` 分支先取 `router`，运行时已释放时报 `Owning Core runtime is no longer available` 错误（`core/crates/application/core/src/device_transport.rs:116`）。
+- 传输 `target` 须非空且不超过 256 字符（`core/crates/application/core/src/device_transport.rs:117`）。
+- 传输 `method` 须非空且不超过 128 字符（`core/crates/application/core/src/device_transport.rs:119`）。
+- `call` 经 `router` 的 `callNode` 发起单次节点调用并编码结果（`core/crates/application/core/src/device_transport.rs:121`）。
+- 打开通道前已有 8 个通道时报 `Too many open device channels` 错误（`core/crates/application/core/src/device_transport.rs:124`）。
+- 通道插入注册表时再次检查 8 通道上限（`core/crates/application/core/src/device_transport.rs:134`）。
+- `open` 用 `router` 的 `watchNode` 建立输出流（`core/crates/application/core/src/device_transport.rs:126`）。
+- `open` 用 `router` 的 `openPushNode` 建立输入会话（`core/crates/application/core/src/device_transport.rs:127`）。
+- 双工通道任务以 `device-duplex-channel` 为名交给 Host 任务调度器（`core/crates/application/core/src/device_transport.rs:138`）。
+- open 成功返回带 `handle` 的值（`core/crates/application/core/src/device_transport.rs:142`）。
+- `send`、`finish`、`next`、`close` 分支要求参数含 `handle`（`core/crates/application/core/src/device_transport.rs:146`）。
+- `close` 一个已不存在的通道返回成功结果，不报错（`core/crates/application/core/src/device_transport.rs:150`）。
+- 通道 `owner` 或 `node` 与请求不符时报 `Device channel owner mismatch` 错误（`core/crates/application/core/src/device_transport.rs:153`）。
+- `close` 从注册表移除通道并发送取消信号（`core/crates/application/core/src/device_transport.rs:156`）。
+- `finish` 不带值，只发关闭信号；`send` 带值（`core/crates/application/core/src/device_transport.rs:159`）。
+- 未知 `op` 返回 `Unknown transport operation` 错误（`core/crates/application/core/src/device_transport.rs:165`）。
+- 成功时返回 `success` 为 `true` 的 `JsToolCallResult`（`core/crates/application/core/src/device_transport.rs:167`）。
 
 ## 关键符号
 
@@ -164,10 +164,10 @@ Host 拿 `localClient`() 等句柄使用（`core/crates/application/core/src/lib
 - `OperitPluginSdkIpcBridge` — Plugin SDK IPC 桥（`core/crates/application/core/src/lib.rs:76`）
 - `Channel` — 一条双工传输通道（`core/crates/application/core/src/device_transport.rs:12`）
 - `ChannelRegistry` — 通道注册表（`core/crates/application/core/src/device_transport.rs:21`）
-- `ChannelGuard` — 通道析构时从注册表移除的守卫（`core/crates/application/core/src/device_transport.rs:57`）
-- `execute_transport` — 设备传输操作的入口（`core/crates/application/core/src/device_transport.rs:108`）
+- `ChannelGuard` — 通道析构时从注册表移除的守卫（`core/crates/application/core/src/device_transport.rs:59`）
+- `execute_transport` — 设备传输操作的入口（`core/crates/application/core/src/device_transport.rs:110`）
 - `decode` — 按 `kind` 标签把 `Value` 译为 `CoreValue`（`core/crates/application/core/src/device_transport.rs:29`）
-- `encode` — 把 `CoreValue` 编码为带 `kind` 标签的值（`core/crates/application/core/src/device_transport.rs:43`）
+- `encode` — 把 `CoreValue` 编码为带 `kind` 标签的值并返回 `Result<Value, String>`（`core/crates/application/core/src/device_transport.rs:44`）
 
 ## 调用链
 
@@ -188,8 +188,8 @@ Host 拿 `localClient`() 等句柄使用（`core/crates/application/core/src/lib
 15. 使用阶段：Host 经 `accessServices`() 拿 Access 服务门面（`core/crates/application/core/src/lib.rs:234`）。
 16. 停止：`shutdown`() 先停 Space 同步，再停 `peers`，最后调 `shutdownNow()`（`core/crates/application/core/src/lib.rs:239`）。
 17. `shutdownNow`() 停桥、停 Space 同步、关 ToolPkg 执行引擎、清 Core 路由运行时（`core/crates/application/core/src/lib.rs:251`）。
-18. `open` 分支建 `watchNode` 输出流与 `openPushNode` 输入会话（`core/crates/application/core/src/device_transport.rs:124`）。
-19. open 成功返回带 `handle` 的值（`core/crates/application/core/src/device_transport.rs:140`）。
+18. `open` 分支建 `watchNode` 输出流与 `openPushNode` 输入会话（`core/crates/application/core/src/device_transport.rs:126`）。
+19. open 成功返回带 `handle` 的值（`core/crates/application/core/src/device_transport.rs:142`）。
 
 ## 来源
 

@@ -25,14 +25,14 @@ date: 2026-11-11
 - `from_core_response_value` — Link 响应值解码为调用方返回类型（`core/crates/rslink/runtime/src/lib.rs:277`）。
 - `core_route_call_request` — 构造内部 Link 调用请求（`core/crates/rslink/runtime/src/lib.rs:298`）。
 - `core_route_watch_request` — 构造内部 Link watch 请求（`core/crates/rslink/runtime/src/lib.rs:308`）。
-- `core_route_call_response` — 经路由运行时执行调用（`core/crates/rslink/runtime/src/lib.rs:344`）。
+- `core_route_call_response` — 经路由运行时执行调用（`core/crates/rslink/runtime/src/lib.rs:338`）。
 - `core_flow_event_stream` — Flow 转 Link 事件流（`core/crates/rslink/runtime/src/lib.rs:439`）。
 - `core_state_flow_event_stream` — StateFlow 转 Link 事件流（`core/crates/rslink/runtime/src/lib.rs:470`）。
 - `core_state_flow_from_stream` — 事件流重建本地 StateFlow（`core/crates/rslink/runtime/src/lib.rs:511`）。
 - `core_route_proxy_watch` — 路由代理 watch（`core/crates/rslink/runtime/src/lib.rs:673`）。
 - `TypeResolver` — codegen 的类型解析器（`core/crates/rslink/codegen/src/lib.rs:17`）。
 - `collect_type_registry` — codegen 的类型注册表收集（`core/crates/rslink/codegen/src/lib.rs:17`）。
-- 主入口：注解生成的路由调用经 `core_route_call_response` 进入已安装的 `CoreRouteRuntime`（`core/crates/rslink/runtime/src/lib.rs:344`）。
+- 主入口：注解生成的路由调用经 `core_route_call_response` 进入已安装的 `CoreRouteRuntime`（`core/crates/rslink/runtime/src/lib.rs:338`）。
 - 数据流向：Rust 值经 `to_core_value` 编码为 `CoreValue` 发出 Link 请求或事件（`core/crates/rslink/runtime/src/lib.rs:234`）。
 - 数据流向：对端用 `from_core_response_value` 把 Link 响应值解码回 Rust 值（`core/crates/rslink/runtime/src/lib.rs:277`）。
 - 数据流向：流以内嵌描述符往返，源由 `CoreStreamPool` 登记（`core/crates/rslink/runtime/src/lib.rs:27`）。
@@ -42,11 +42,11 @@ date: 2026-11-11
 ### 值转换
 
 - `to_core_value` 把可序列化运行时值转为原生 Link 值模型，失败返回内部错误（`core/crates/rslink/runtime/src/lib.rs:234`）。
-- `to_core_arg_value` 把调用方参数转为 Link 请求值，失败返回 `INVALID_ARGS` 错误（`core/crates/rslink/runtime/src/lib.rs:239`）。
+- `to_core_arg_value` 把调用方参数转为 Link 请求值，失败返回 `INVALID_ARGS` 错误（`core/crates/rslink/runtime/src/lib.rs:253`）。
 - `to_named_core_arg_value` 在转换失败的 `INVALID_ARGS` 错误中带上参数名（`core/crates/rslink/runtime/src/lib.rs:260`）。
 - `core_arg_entry` 把命名调用方参数转为 `(String, CoreValue)` 的 map 条目（`core/crates/rslink/runtime/src/lib.rs:269`）。
 - `decode_core_arg` 从参数 map 中取出并移除指定名参数，缺失时按 `CoreValue::Null` 解码（`core/crates/rslink/runtime/src/lib.rs:224`）。
-- `object_args` 只接受 `CoreValue::Map` 与 `CoreValue::Null`，其余值返回 `INVALID_ARGS` 错误（`core/crates/rslink/runtime/src/lib.rs:212`）。
+- `object_args` 先 `materialize` 参数值，再只接受物化后的 `CoreValue::Map` 与 `CoreValue::Null`，其余值（含物化失败）返回 `INVALID_ARGS` 错误（`core/crates/rslink/runtime/src/lib.rs:212`）。
 - `from_core_response_value` 把 Link 响应值解码为生成调用方的返回类型，失败返回 `INVALID_RESPONSE` 错误（`core/crates/rslink/runtime/src/lib.rs:277`）。
 - `decode_core_call_response` 从 `CoreCallResponse` 的 result 解码调用方返回类型（`core/crates/rslink/runtime/src/lib.rs:367`）。
 - `decode_core_call_unit_response` 把成功响应映射为 `()`，失败原样返回（`core/crates/rslink/runtime/src/lib.rs:386`）。
@@ -58,7 +58,7 @@ date: 2026-11-11
 - `core_route_call_request` 以 `nextCoreRouteRequestId` 生成请求 id、以 `CORE_INTERNAL_TARGET` 为目标构造 `CoreCallRequest`（`core/crates/rslink/runtime/src/lib.rs:298`）。
 - `core_route_watch_request` 以同样方式构造内部 Link watch 请求（`core/crates/rslink/runtime/src/lib.rs:308`）。
 - `core_route_args` 复用 `core_value_map` 构造路由参数，传输优化由 Link 负责（`core/crates/rslink/runtime/src/lib.rs:293`）。
-- `core_route_call_response` 用 `core_route_call_request` 构造请求，并记录 `wrapper.call` 追踪日志（`core/crates/rslink/runtime/src/lib.rs:344`）。
+- `core_route_call_response` 用 `core_route_call_request` 构造请求，并记录 `wrapper.call` 追踪日志（`core/crates/rslink/runtime/src/lib.rs:343`）。
 - `core_route_error_uses_local_source` 在错误码为 `CORE_NODE_UNREACHABLE`、`PEER_LINK_CLOSED`、`PEER_RESPONSE_CLOSED`、`PEER_SEND_FAILED`、`PEER_WATCH_SOURCE_CLOSED` 之一时返回 true（`core/crates/rslink/runtime/src/lib.rs:376`）。
 - `generated_proxy_request_id` 用宿主时钟毫秒生成 `core-proxy-{millis}` 格式的代理请求 id（`core/crates/rslink/runtime/src/lib.rs:1403`）。
 
@@ -70,7 +70,7 @@ date: 2026-11-11
 - `core_state_flow_event_stream` 把 `StateFlow` 转为 Link Core 事件流（`core/crates/rslink/runtime/src/lib.rs:470`）。
 - `core_route_state_flow_event_stream` 把本地路由 `StateFlow` 转为事件流（`core/crates/rslink/runtime/src/lib.rs:500`）。
 - `require_empty_core_stream_attachments` 返回一个断言附件为空的 adopter，路由值不得捕获匿名 Core 流（`core/crates/rslink/runtime/src/lib.rs:400`）。
-- `send_core_watch_value_with_attachments` 在编码 watch 更新时用 `withCoreStreamCaptureSync` 捕获流附件（`core/crates/rslink/runtime/src/lib.rs:415`）。
+- `send_core_watch_value_with_attachments` 在编码 watch 更新时用 `withCoreStreamCaptureSync` 捕获流附件（`core/crates/rslink/runtime/src/lib.rs:414`）。
 - watch 值编码用 `CoreValue::incrementalEvent` 对照上一值生成事件（`core/crates/rslink/runtime/src/lib.rs:423`）。
 - 测试验证 watch 首次发送快照、变化后发送增量，且增量可还原为新值（`core/crates/rslink/runtime/src/lib.rs:1476`）。
 
@@ -119,14 +119,14 @@ date: 2026-11-11
 - `openCoreStreamWatch` 从请求参数中解出 `streamId` 字符串（`core/crates/rslink/runtime/src/lib.rs:51`）。
 - 路由内嵌流描述符只解析 target 为 `CORE_STREAM_TARGET` 且 `propertyName` 为 `openCoreStream` 的描述符（`core/crates/rslink/runtime/src/lib.rs:931`）。
 - `core_route_embedded_stream_source` 创建一个经路由 watch 打开内嵌流的本地 `CoreStreamSource`（`core/crates/rslink/runtime/src/lib.rs:976`）。
-- 内嵌流打开参数写入源方法、源模式与源参数三项（`core/crates/rslink/runtime/src/lib.rs:1128`）。
-- `core_route_embedded_stream_open_args` 在打开参数不是 map 时返回 `INVALID_ARGS` 错误（`core/crates/rslink/runtime/src/lib.rs:1114`）。
-- `routed_state_flow_embedded_stream_opens_through_route_runtime` 测试验证路由流值在重序列化时保留内嵌流源（`core/crates/rslink/runtime/src/lib.rs:1707`）。
-- `stream_pool_keeps_one_source_for_duplicate_logical_stream_id` 测试验证同一逻辑 `streamId` 的重复附件只保留第一个源（`core/crates/rslink/runtime/src/lib.rs:1754`）。
+- 内嵌流打开参数写入源方法、源模式与源参数三项（`core/crates/rslink/runtime/src/lib.rs:1127`）。
+- `core_route_embedded_stream_open_args` 在打开参数不是 map 时返回 `INVALID_ARGS` 错误（`core/crates/rslink/runtime/src/lib.rs:1113`）。
+- `routed_state_flow_embedded_stream_opens_through_route_runtime` 测试验证路由流值在重序列化时保留内嵌流源（`core/crates/rslink/runtime/src/lib.rs:1693`）。
+- `stream_pool_keeps_one_source_for_duplicate_logical_stream_id` 测试验证同一逻辑 `streamId` 的重复附件只保留第一个源（`core/crates/rslink/runtime/src/lib.rs:1740`）。
 
 ### 诊断与事件流
 
-- `core_value_shape` 把 `CoreValue` 归纳为 null、bool、signed、unsigned、float、string、bytes、list、map 九种粗粒度形状（`core/crates/rslink/runtime/src/lib.rs:1139`）。
+- `core_value_shape` 把 `CoreValue` 归纳为 null、bool、signed、unsigned、float、string、snapshot、bytes、list、map 十种粗粒度形状（`core/crates/rslink/runtime/src/lib.rs:1138`）。
 - `core_value_trace_field` 把单个 Core 值格式化为紧凑追踪字段字符串（`core/crates/rslink/runtime/src/lib.rs:1253`）。
 - `core_stream_id_argument` 从 Link 参数 map 中读取 `streamId` 字符串（`core/crates/rslink/runtime/src/lib.rs:1268`）。
 - `forward_core_event_stream` 经宿主运行时调度器把 Core 事件流转发到无界发送端（`core/crates/rslink/runtime/src/lib.rs:1279`）。
@@ -163,7 +163,7 @@ date: 2026-11-11
 - `object_args` — 从请求载荷提取字符串键参数 map（`core/crates/rslink/runtime/src/lib.rs:212`）。
 - `core_route_call_request` — 构造内部 Link 调用请求（`core/crates/rslink/runtime/src/lib.rs:298`）。
 - `core_route_watch_request` — 构造内部 Link watch 请求（`core/crates/rslink/runtime/src/lib.rs:308`）。
-- `core_route_call_response` — 经路由运行时执行调用（`core/crates/rslink/runtime/src/lib.rs:344`）。
+- `core_route_call_response` — 经路由运行时执行调用（`core/crates/rslink/runtime/src/lib.rs:338`）。
 - `decode_core_call_response` — 解码路由调用返回（`core/crates/rslink/runtime/src/lib.rs:367`）。
 - `core_route_error_uses_local_source` — 路由错误是否留本地源判定（`core/crates/rslink/runtime/src/lib.rs:374`）。
 - `core_event_stream_channel` — 无界 Core 事件流通道对（`core/crates/rslink/runtime/src/lib.rs:391`）。
@@ -186,14 +186,14 @@ date: 2026-11-11
 ## 调用链
 
 1. 注解生成的调用方用 `core_route_call_request` 构造指向 `CORE_INTERNAL_TARGET` 的调用请求（`core/crates/rslink/runtime/src/lib.rs:298`）。
-2. `core_route_call_response` 把请求交给已安装的 `CoreRouteRuntime` 执行（`core/crates/rslink/runtime/src/lib.rs:344`）。
+2. `core_route_call_response` 把请求交给已安装的 `CoreRouteRuntime` 执行（`core/crates/rslink/runtime/src/lib.rs:338`）。
 3. `decode_core_call_response` 从响应 result 解码调用方返回类型（`core/crates/rslink/runtime/src/lib.rs:367`）。
 4. 注解生成的 watch 用 `core_route_watch_request` 构造 watch 请求（`core/crates/rslink/runtime/src/lib.rs:308`）。
 5. `core_route_state_flow` 经 CoreRouteRuntime::watch 打开 watch（`core/crates/rslink/runtime/src/lib.rs:744`）。
 6. `core_state_flow_from_stream` 等首个快照事件，重建本地 `StateFlow` 后续增量跟进（`core/crates/rslink/runtime/src/lib.rs:511`）。
 7. 反向流：以 `CorePushRequest` 经 `runtime.openPush` 建 Push 会话，逐项发送后关闭（`core/crates/rslink/runtime/src/lib.rs:327`）。
 8. 内嵌流：值序列化时捕获的流源由 `adoptAll` 收养（`core/crates/rslink/runtime/src/lib.rs:40`）。
-9. 内嵌流：解码遇描述符时，`routed_core_stream_source_for_descriptor` 只解析 `CORE_STREAM_TARGET` 与 `openCoreStream` 的描述符（`core/crates/rslink/runtime/src/lib.rs:931`）。
+9. 内嵌流：解码遇描述符时，`routed_core_stream_source_for_descriptor` 只解析 `CORE_STREAM_TARGET` 与 `openCoreStream` 的描述符（`core/crates/rslink/runtime/src/lib.rs:928`）。
 10. 内嵌流：`core_route_embedded_stream_source` 创建本地源，经路由 watch 重开内嵌流（`core/crates/rslink/runtime/src/lib.rs:976`）。
 11. 生成器侧：`TypeResolver` 与 `collect_type_registry` 等符号供代码生成器消费（`core/crates/rslink/codegen/src/lib.rs:17`）。
 12. 生成器侧：注解生成的路由用运行时辅助发起调用（`core/crates/rslink/runtime/src/lib.rs:293`）。

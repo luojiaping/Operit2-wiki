@@ -53,39 +53,39 @@
   },
   {
     "fact": "create_cli_core_application 启动 CLI 的 CoreApplication",
-    "ref": "apps/cli/src/bootstrap.rs:282"
+    "ref": "apps/cli/src/bootstrap.rs:225"
   },
   {
     "fact": "短命 CLI Core 在 owner 运行时关闭 Space 同步",
-    "ref": "apps/cli/src/bootstrap.rs:292"
+    "ref": "apps/cli/src/bootstrap.rs:235"
   },
   {
     "fact": "带节点服务的 CLI Core 创建入口固定关闭 Space 同步",
-    "ref": "apps/cli/src/bootstrap.rs:312"
+    "ref": "apps/cli/src/bootstrap.rs:255"
   },
   {
     "fact": "create_cli_host_manager 构造 CLI 的 HostManager",
-    "ref": "apps/cli/src/bootstrap.rs:63"
+    "ref": "apps/cli/src/bootstrap.rs:51"
   },
   {
     "fact": "CLI host 只在 Windows、Linux、macOS 上实现",
-    "ref": "apps/cli/src/bootstrap.rs:60"
+    "ref": "apps/cli/src/bootstrap.rs:48"
   },
   {
     "fact": "CLI 设备身份用 LinkDeviceInfo::nativeCliOnHost 构造",
-    "ref": "apps/cli/src/bootstrap.rs:98"
+    "ref": "apps/cli/src/bootstrap.rs:84"
   },
   {
     "fact": "OPERIT_CLI_CONFIG_DIR 环境变量覆盖 CLI 配置目录",
-    "ref": "apps/cli/src/bootstrap.rs:752"
+    "ref": "apps/cli/src/bootstrap.rs:695"
   },
   {
     "fact": "显式 CLI 配置下插件 SDK IPC 实例按身份隔离",
-    "ref": "apps/cli/src/bootstrap.rs:120"
+    "ref": "apps/cli/src/bootstrap.rs:106"
   },
   {
     "fact": "rescue 默认运行时根取自 NativeRuntimeStorageHost 的默认根",
-    "ref": "apps/cli/src/bootstrap.rs:880"
+    "ref": "apps/cli/src/bootstrap.rs:823"
   },
   {
     "fact": "local_cli_core 创建进程内本地 CLI Core",
@@ -105,15 +105,15 @@
   },
   {
     "fact": "有 owner 时 CLI 命令经 try_run_cli_command 走 owner 的控制通道",
-    "ref": "apps/cli/src/gateway.rs:1373"
+    "ref": "apps/cli/src/gateway.rs:1438"
   },
   {
     "fact": "route_supported 把交互与本地命令排除在 owner 路由之外",
-    "ref": "apps/cli/src/gateway.rs:1407"
+    "ref": "apps/cli/src/gateway.rs:1472"
   },
   {
     "fact": "model codex-login 不走 owner 路由",
-    "ref": "apps/cli/src/gateway.rs:1417"
+    "ref": "apps/cli/src/gateway.rs:1482"
   },
   {
     "fact": "run_cli_root 剥离 --json 后分发命令",
@@ -189,7 +189,7 @@
   },
   {
     "fact": "Windows CLI 运行时库包含 operit_local_llm.dll",
-    "ref": "apps/cli/src/cli/host_ops.rs:37"
+    "ref": "apps/cli/src/cli/host_ops.rs:40"
   },
   {
     "fact": "run_link_command 分发 link 的子命令",
@@ -257,23 +257,23 @@
   },
   {
     "fact": "gateway 子命令包含 run、start、restart、status、stop",
-    "ref": "apps/cli/src/gateway.rs:1662"
+    "ref": "apps/cli/src/gateway.rs:1727"
   },
   {
     "fact": "OwnerGuard::acquire 为一个身份抢占排他 Core 所有权锁",
-    "ref": "apps/cli/src/gateway.rs:153"
+    "ref": "apps/cli/src/gateway.rs:194"
   },
   {
     "fact": "OwnerGuard::mark_ready 把 owner 状态发布为 ready",
-    "ref": "apps/cli/src/gateway.rs:232"
+    "ref": "apps/cli/src/gateway.rs:273"
   },
   {
     "fact": "ControlServer::bind 在宿主控制端点上监听",
-    "ref": "apps/cli/src/gateway.rs:701"
+    "ref": "apps/cli/src/gateway.rs:763"
   },
   {
     "fact": "控制通道拒绝关闭 TUI 拥有的身份",
-    "ref": "apps/cli/src/gateway.rs:1172"
+    "ref": "apps/cli/src/gateway.rs:1235"
   },
   {
     "fact": "控制通道读超时为 3600 秒",
@@ -289,7 +289,7 @@
   },
   {
     "fact": "gateway start 用 GATEWAY_READY_TIMEOUT 限时等待就绪",
-    "ref": "apps/cli/src/gateway.rs:2022"
+    "ref": "apps/cli/src/gateway.rs:2095"
   },
   {
     "fact": "mDNS 服务类型是 _operit._tcp.local.",
@@ -341,15 +341,15 @@
   },
   {
     "fact": "交互 shell 支持 /help、/exit、/switch、/resume 等命令",
-    "ref": "apps/cli/src/chat_runtime.rs:694"
+    "ref": "apps/cli/src/chat_runtime.rs:680"
   },
   {
     "fact": "交互 shell 支持 /attach、/send 等命令",
-    "ref": "apps/cli/src/chat_runtime.rs:700"
+    "ref": "apps/cli/src/chat_runtime.rs:686"
   },
   {
     "fact": "shell 发送消息复用 chat send Core 命令并取回执",
-    "ref": "apps/cli/src/chat_runtime.rs:718"
+    "ref": "apps/cli/src/chat_runtime.rs:704"
   },
   {
     "fact": "run_tui_command 是 TUI 入口",
@@ -373,11 +373,11 @@
   },
   {
     "fact": "gateway 启动时加入 --link-join 指定的已配对节点空间",
-    "ref": "apps/cli/src/gateway.rs:1911"
+    "ref": "apps/cli/src/gateway.rs:1984"
   },
   {
     "fact": "工具审批请求等待 60 秒",
-    "ref": "apps/cli/src/gateway.rs:1795"
+    "ref": "apps/cli/src/gateway.rs:1864"
   },
   {
     "fact": "TUI 包含 diff 子模块",
@@ -445,7 +445,7 @@
   },
   {
     "fact": "控制通道新增 link 操作，在 owner 的 Core 上执行 link 管理命令",
-    "ref": "apps/cli/src/gateway.rs:1215"
+    "ref": "apps/cli/src/gateway.rs:1278"
   },
   {
     "fact": "listen、session、qr 由 run_link_owner 统一持有身份并绑定控制服务器",

@@ -5,87 +5,87 @@
   },
   {
     "fact": "服务商目录的下载地址为 https://models.dev/api.json，常量为 PROVIDER_CATALOG_URL",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:21"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:20"
   },
   {
     "fact": "厂商目录的下载地址为 https://models.dev/models.json，常量为 LAB_CATALOG_URL",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:22"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:21"
   },
   {
     "fact": "服务商目录文件名为 api.json，常量为 PROVIDER_CATALOG_FILE",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:23"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:22"
   },
   {
     "fact": "厂商目录文件名为 models.json，常量为 LAB_CATALOG_FILE",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:24"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:23"
   },
   {
     "fact": "完成标记文件名为 downloaded.json，常量为 STAMP_FILE，最后写入",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:26"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:25"
   },
   {
     "fact": "STALE_AFTER_MS 为 24 小时，目录超过该时长视为过期",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:28"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:27"
   },
   {
     "fact": "RETRY_AFTER_MS 为 30 分钟，下载失败后该时长内不自动重试",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:30"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:29"
   },
   {
     "fact": "CHECK_EVERY_MS 为 1 小时，进程运行期间按该间隔检查目录年龄",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:32"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:31"
   },
   {
     "fact": "currentCatalog 首次调用时先读本地存储的完整下载，缺失时以内置快照兜底，不发 HTTP 请求",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:89"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:86"
   },
   {
     "fact": "requireCatalog 立即返回在用目录，不等待下载完成",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:102"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:99"
   },
   {
     "fact": "catalogStatus 返回 ModelCatalogStatus，含 updatedAt 与 lastError",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:113"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:110"
   },
   {
     "fact": "refreshCatalog 立即下载目录并返回状态",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:123"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:120"
   },
   {
     "fact": "refreshCatalogIfStale 仅在本地副本缺失或超过一天时下载",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:134"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:131"
   },
   {
     "fact": "startKeepingFresh 调度名为 model-catalog-refresh 的任务启动定期检查",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:148"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:145"
   },
   {
     "fact": "checkAndReschedule 执行 refreshCatalogIfStale 后按 CHECK_EVERY_MS 安排下一次检查",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:164"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:161"
   },
   {
     "fact": "下载失败后 30 分钟内不自动重试：needsDownload 在 lastFailureAt 距今不足 RETRY_AFTER_MS 时返回 false",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:180"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:182"
   },
   {
     "fact": "本地目录缺失下载时间，或下载时间距今超过 STALE_AFTER_MS 时，需要重新下载",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:192"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:189"
   },
   {
     "fact": "下载失败时记录 lastError 与 lastFailureAt，在用目录保持不变",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:217"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:214"
   },
   {
     "fact": "下载成功时在用目录被替换，updatedAt 更新，lastError 与 lastFailureAt 清空",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:207"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:204"
   },
   {
     "fact": "fetchCatalog 分别下载 PROVIDER_CATALOG_URL 与 LAB_CATALOG_URL，再经 ModelsDevCatalog::parse 解析成目录",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:224"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:221"
   },
   {
     "fact": "download 以 GET 请求拉取目录文件，请求头 User-Agent 为 Operit",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:237"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:229"
   },
   {
     "fact": "download 的连接超时为 15 秒，读取超时为 60 秒",
@@ -97,35 +97,35 @@
   },
   {
     "fact": "storeCatalog 先保存两个目录文件，再写入为目录标注下载时间的 stamp",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:256"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:253"
   },
   {
     "fact": "时间戳文件内容为含 updatedAt 的 JSON",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:270"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:267"
   },
   {
     "fact": "loadStoredCatalog 在时间戳文件不存在时不加载目录，返回空",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:278"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:275"
   },
   {
     "fact": "loadStoredCatalog 从时间戳文件读取 updatedAt 作为目录下载时间",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:297"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:294"
   },
   {
     "fact": "loadStoredCatalog 读回本地保存的两个目录文件，经 ModelsDevCatalog::parse 解析",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:307"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:304"
   },
   {
     "fact": "本地目录读入失败时记录 lastError 并记一条警告日志",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:321"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:318"
   },
   {
     "fact": "cachePath 把目录文件定位在 RUNTIME_MODELS_DEV_CACHE_DIR_PATH 之下",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:327"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:324"
   },
   {
     "fact": "静态 DOWNLOAD 锁串行化下载，后台检查与拉取不会重复下载",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:51"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:50"
   },
   {
     "fact": "MODEL_CATALOG_MODEL_ROWS 的表头注释说明其为无模型列表接口的服务商的固定列表，列依次为 provider、model、billing、input、cached input、output、per request、currency、context K、image、audio、video、builtin web search、tool call、structured tools",
@@ -253,7 +253,7 @@
   },
   {
     "fact": "OPENAI_CODEX 跳过服务商列表抓取",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:788"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:781"
   },
   {
     "fact": "ModelSpecResolver 的 new 对非 LOCAL_MODEL 且非 ToolPkg 动态供应商先要求完整目录；ToolPkg 动态供应商的模型由运行时服务描述，不要求 models.dev 目录",
@@ -261,15 +261,15 @@
   },
   {
     "fact": "BUNDLED_CATALOG 以 include_bytes! 内嵌 assets/models_dev/catalog.json.gz 快照",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:34"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:33"
   },
   {
     "fact": "bundledCatalog 解码内置快照作为初始目录，不把它写成已下载缓存",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:106"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:104"
   },
   {
     "fact": "startKeepingFresh 重复调用直接返回，定期检查只调度一次",
-    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:148"
+    "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:145"
   },
   {
     "fact": "文档称 tools/build_scripts/models_dev_bundle.py 下载两份目录并校验后原子更新 catalog.json.gz，发布构建自动执行，快照不提交上游（文档说法，未在代码验证）",
@@ -293,6 +293,6 @@
   },
   {
     "fact": "服务商列表抓取前不再显式调用 requireCatalog 与 refreshCatalogIfStale，目录要求由 ModelSpecResolver::new 在构造时完成",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:778"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:771"
   }
 ]

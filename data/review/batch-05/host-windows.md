@@ -119,15 +119,15 @@ daemon 管道创建时以 `reject_remote_clients` 为 true 拒绝远程客户端
 `ControlListener` 的 `bind` 独占该身份的管道名（`hosts/windows/src/daemon.rs:143`）。
 `accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例（`hosts/windows/src/daemon.rs:151`）。
 `connect` 在管道忙时等待 20 毫秒后重试连接（`hosts/windows/src/daemon.rs:160`）。
-`spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon，不带控制台且不挂接调用方进程组（`hosts/windows/src/daemon.rs:175`）。
-`termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:181`）。
+`spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon，不带控制台且不挂接调用方进程组（`hosts/windows/src/daemon.rs:180`）。
+`termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:187`）。
 
 ### 与 Unix 平台的不同（Windows 侧事实）
 
 Windows daemon 控制端点是命名管道，不使用文件系统 socket 探测（`hosts/windows/src/daemon.rs:29`）。
 Windows 后台命令以 `CREATE_NO_WINDOW` 创建，不分配控制台窗口（`hosts/windows/src/process.rs:10`）。
-Windows daemon 脱离调用方用 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志（`hosts/windows/src/daemon.rs:175`）。
-Windows 终止信号监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:181`）。
+Windows daemon 脱离调用方用 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志（`hosts/windows/src/daemon.rs:180`）。
+Windows 终止信号监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:187`）。
 Windows Bash 只解析随包提供的 bash/usr/bin/bash.exe（`hosts/windows/src/tools/terminal/mod.rs:1118`）。
 Windows 文件路径校验只接受绝对 Windows 路径（`hosts/windows/src/tools/fs/mod.rs:40`）。
 Windows 密钥经 `CredReadW` 存取 Windows Credential Manager（`hosts/windows/src/tools/storage/mod.rs:53`）。
@@ -330,8 +330,8 @@ Plugin SDK 会话 ID 格式为 `plugin-sdk-windows-` 加序号（`hosts/windows/
 - `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:58`）
 - `control_endpoint` — 把身份控制端点解析为命名管道路径（`hosts/windows/src/daemon.rs:29`）
 - `ControlListener` — 拥有待接受管道实例的 daemon 控制监听器（`hosts/windows/src/daemon.rs:136`）
-- `spawn_detached` — 以脱离标志启动 daemon（`hosts/windows/src/daemon.rs:173`）
-- `termination_signal` — 监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:180`）
+- `spawn_detached` — 以脱离标志启动 daemon（`hosts/windows/src/daemon.rs:180`）
+- `termination_signal` — 监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:187`）
 - `background_command` — 以 `CREATE_NO_WINDOW` 创建后台命令（`hosts/windows/src/process.rs:8`）
 - `createPtySession` — 创建 PTY 会话（`hosts/windows/src/tools/terminal/mod.rs:831`）
 - `normalizeTerminalType` — 只接受 powershell 与 bash 两种终端类型（`hosts/windows/src/tools/terminal/mod.rs:1641`）
@@ -405,8 +405,8 @@ Plugin SDK 会话 ID 格式为 `plugin-sdk-windows-` 加序号（`hosts/windows/
 1. `control_endpoint` 把身份控制端点解析为命名管道路径（`hosts/windows/src/daemon.rs:29`）
 2. `ControlListener` 的 `bind` 独占该身份的管道名（`hosts/windows/src/daemon.rs:143`）
 3. `accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例（`hosts/windows/src/daemon.rs:151`）
-4. `spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon（`hosts/windows/src/daemon.rs:175`）
-5. `termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:181`）
+4. `spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon（`hosts/windows/src/daemon.rs:180`）
+5. `termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:187`）
 
 ## 来源
 

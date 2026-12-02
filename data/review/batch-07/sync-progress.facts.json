@@ -17,171 +17,171 @@
   },
   {
     "fact": "可见进度门槛常量为 `LARGE_SYNC_DELAY_MS` 3000 毫秒、`LARGE_SYNC_RECORDS` 256 条、`LARGE_SYNC_BYTES` 1024×1024 字节。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:44"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:52"
   },
   {
     "fact": "`hasSubstantialWork` 在 `exchangedRecords` 达到 256 条、`totalRecords` 达到 256 条、`transferredBytes` 达到 1 MiB 或 `fileSize` 达到 1 MiB 时返回真。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:49"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:57"
   },
   {
     "fact": "`SyncProgressSession` 含 `progress`、`visible`、`workIds`、`pendingBySide`、`errorsBySide`。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:58"
-  },
-  {
-    "fact": "`SyncProgressTracker` 以 `StateFlow` 持有 `Vec<SyncProgressSession>` 会话列表。",
     "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:66"
   },
   {
+    "fact": "`SyncProgressTracker` 以 `StateFlow` 持有 `Vec<SyncProgressSession>` 会话列表。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:74"
+  },
+  {
     "fact": "`SyncProgressTracker` 的 `peer` 只返回已可见的会话进度，不把隐藏会话或已完成旧会话暴露给调用方。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:80"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:88"
   },
   {
     "fact": "`flow` 只返回 `visible` 为真的会话进度，隐藏会话不越过代理、不重建界面。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:86"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:94"
   },
   {
     "fact": "`retain` 只保留属于指定 `spaceId` 且对端在给定成员列表中的会话。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:107"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:134"
   },
   {
     "fact": "`mirror` 把协调方的实际进度镜像到本端会话，并保留原 `startedAt`。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:124"
-  },
-  {
-    "fact": "镜像后的会话置为可见（`visible` 为 `true`）。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:132"
-  },
-  {
-    "fact": "复用同一对端的未完成会话时，状态重置为 `Syncing`、阶段重置为 `Checking`，并清除 `retryAt` 与 `error`。",
     "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:151"
   },
   {
-    "fact": "新建会话时 `visible` 为 `false`。",
+    "fact": "镜像后的会话置为可见（`visible` 为 `true`）。",
     "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:159"
   },
   {
+    "fact": "复用同一对端的未完成会话时，状态重置为 `Syncing`、阶段重置为 `Checking`，并清除 `retryAt` 与 `error`。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:178"
+  },
+  {
+    "fact": "新建会话时 `visible` 为 `false`。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:186"
+  },
+  {
     "fact": "新建会话的状态为 `Syncing`、阶段为 `Checking`，`exchangedRecords`、`completedRecords`、`pendingRecords` 归零，`totalRecords` 为 `None`。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:168"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:195"
   },
   {
     "fact": "新建会话的 `transferredBytes`、`fileBytes`、`fileSize` 归零，`retryAt` 与 `error` 为 `None`。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:175"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:202"
   },
   {
     "fact": "`revealDelayMs` 返回某对端隐藏会话的剩余揭示延迟毫秒数。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:184"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:211"
   },
   {
     "fact": "剩余延迟等于 `LARGE_SYNC_DELAY_MS` 减去自 `startedAt` 经过的时间，夹在 0 到 3000 之间。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:194"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:221"
   },
   {
     "fact": "仅在会话已有实质工作量（`hasSubstantialWork`）时把会话置为可见。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:205"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:232"
   },
   {
     "fact": "进度更新后，会话在已有实质工作量（`hasSubstantialWork`）且已满 3 秒、或出现 `error` 时变为可见。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:224"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:251"
   },
   {
     "fact": "`backlog` 从实际导出清单刷新总量：`totalRecords` 等于 `completedRecords` 加剩余数再加共享待处理数。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:231"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:258"
   },
   {
     "fact": "`report` 按端（`side`）记录未应用标识与错误。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:240"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:267"
   },
   {
     "fact": "`pendingRecords` 取各端待处理标识集合的并集大小；错误非空时会话置为可见。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:247"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:274"
   },
   {
     "fact": "`confirmRecords` 只在两端都不再把某条原始记录报为未应用后才计入 `completedRecords`，每条原始记录只计一次。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:261"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:288"
   },
   {
     "fact": "计入已完成记录后，`totalRecords` 取原值与已见原始记录数（`workIds` 长度）的较大值。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:263"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:290"
   },
   {
     "fact": "`records` 把阶段切到 `Records`，`exchangedRecords` 累加传入条数，并把 `fileBytes` 与 `fileSize` 清零。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:279"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:306"
   },
   {
     "fact": "`beginFile` 把阶段切到 `Files`，`fileBytes` 清零，`fileSize` 记为传入大小。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:289"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:316"
   },
   {
     "fact": "`fileOffset` 每秒最多发布 5 次文件偏移更新（200 毫秒节流），但始终发布最终偏移。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:300"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:327"
   },
   {
     "fact": "`fileOffset` 把偏移夹在 `fileBytes` 与 `fileSize` 之间，`transferredBytes` 累加偏移增量，重传计入传输量。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:303"
-  },
-  {
-    "fact": "结束时，在 `pending` 为真、有 `error` 或 `pendingRecords` 大于 0 时状态置为 `Waiting`，否则置为 `Completed`。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:323"
-  },
-  {
-    "fact": "结束时状态为 `Completed` 的会话清除 `error`，并把 `totalRecords` 置为 `completedRecords`。",
     "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:330"
   },
   {
+    "fact": "结束时，在 `pending` 为真、有 `error` 或 `pendingRecords` 大于 0 时状态置为 `Waiting`，否则置为 `Completed`。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:350"
+  },
+  {
+    "fact": "结束时状态为 `Completed` 的会话清除 `error`，并把 `totalRecords` 置为 `completedRecords`。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:357"
+  },
+  {
     "fact": "快速成功的不可见已完成会话在结束后从会话列表中移除，不产生可观察的生命周期。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:338"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:368"
   },
   {
     "fact": "测试：连续 20 次小同步只收到 1 次初始空快照事件，`flow` 为空。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:425"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:455"
   },
   {
     "fact": "测试：慢小同步在延迟届满后调用 `reveal` 仍不产生可见进度，`flow` 为空。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:440"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:470"
   },
   {
     "fact": "测试：大库存同步在延迟届满前不揭示，延迟届满后 `reveal` 才让进度可见，`flow` 长度为 1。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:458"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:488"
   },
   {
     "fact": "测试：延迟届满后，记录数、当前文件大小或累计传输量任一跨过门槛，`flow` 长度变为 1。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:491"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:521"
   },
   {
     "fact": "测试：待处理轮次与重试共用同一会话，`startedAt` 不变，`exchangedRecords` 跨轮次累加到 522。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:509"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:539"
   },
   {
     "fact": "测试：同一失败在两端各报一次只计 1 条 `pendingRecords`；512 条原始记录中有 1 条失败时 `completedRecords` 为 511、`totalRecords` 为 10000、`pendingRecords` 为 1。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:382"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:412"
   },
   {
     "fact": "测试：结束时 `pending` 为真则状态为 `Waiting`，并保留应用错误。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:385"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:415"
   },
   {
     "fact": "测试：缺失清单时 `totalRecords` 为 `None`，不凭页面大小编造总量；小错误仍可见，结束时状态为 `Waiting`。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:405"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:435"
   },
   {
     "fact": "测试：两个 1024 字节文件传完后 `fileSize` 为 1024、`fileBytes` 为 1024、`transferredBytes` 为 2048，重传计入传输量。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:544"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:574"
   },
   {
     "fact": "测试：收到一条新记录后，`fileSize` 被清零。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:546"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:576"
   },
   {
     "fact": "测试：镜像到不同空间的会话不进入 `flow`，`flow` 为空。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:561"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:591"
   },
   {
     "fact": "测试：`retain` 以空成员列表清理后，`flow` 为空。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:575"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:605"
   },
   {
     "fact": "测试：失败的原始记录在后续轮次重新上报为空后，`completedRecords` 升到 512，`pendingRecords` 归零。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:394"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:424"
   },
   {
     "fact": "文档写明：`space_join::refresh` 校验审批结果并导入成员、身份和拓扑，发布 `Joined`。",
@@ -637,6 +637,6 @@
   },
   {
     "fact": "RuntimeRemoteLinkService 的 `afterJoined` 只调度后台同步（`scheduleSynchronization(\"space_joined\")`），不等待业务同步。",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1435"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1523"
   }
 ]

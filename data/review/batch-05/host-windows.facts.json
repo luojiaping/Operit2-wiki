@@ -117,11 +117,11 @@
   },
   {
     "fact": "`spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon，不带控制台且不挂接调用方进程组",
-    "ref": "hosts/windows/src/daemon.rs:175"
+    "ref": "hosts/windows/src/daemon.rs:180"
   },
   {
     "fact": "`termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号",
-    "ref": "hosts/windows/src/daemon.rs:181"
+    "ref": "hosts/windows/src/daemon.rs:187"
   },
   {
     "fact": "`background_command` 以 `CREATE_NO_WINDOW` 创建后台命令，不分配 Windows 控制台窗口",

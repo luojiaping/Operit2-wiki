@@ -116,7 +116,7 @@
     "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:472"
   },
   {
-    "fact": "`deleteSkill` 通过 `extensionStore()` 删除 `skill` 记录，返回删除是否成功。",
+    "fact": "`deleteSkill` 接收 `sqlite` 运行时 SQLite Host，通过 `extensionStore()` 删除 `skill` 记录，返回删除是否成功。",
     "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:484"
   },
   {
@@ -176,7 +176,7 @@
     "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:360"
   },
   {
-    "fact": "目录树文本按目录在前、文件在后排序，同类按名称不区分大小写排序。",
+    "fact": "目录树文本按文件在前、目录在后排序，同类按名称不区分大小写排序。",
     "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:807"
   },
   {
@@ -188,12 +188,12 @@
     "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:698"
   },
   {
-    "fact": "MCPManager 是进程内全局单例，INSTANCE 为 OnceLock。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:20"
+    "fact": "`MCPManager` 状态按运行时存储属主隔离，`INSTANCES` 为 `OnceLock` 注册表。",
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:21"
   },
   {
-    "fact": "getInstance 每次调用都用传入的 HostManager 更新共享状态的 context。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:38"
+    "fact": "`getInstance` 按传入 `HostManager` 的 `runtimeStorageHost` 属主共享状态：同一属主返回已有状态且不更新 context，不同属主新建状态；无运行时存储时 panic。",
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:26"
   },
   {
     "fact": "管理器内部状态含 clientCache、serverConfigCache 与 connectionFailureReasons 三个按名索引的表。",
@@ -201,11 +201,11 @@
   },
   {
     "fact": "isServerRegistered 检查服务器名是否在 serverConfigCache 中。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:49"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:48"
   },
   {
     "fact": "getRegisteredServers 返回全部已注册 MCP 服务器配置的克隆。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:55"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:54"
   },
   {
     "fact": "getLastConnectionFailureReason 返回某服务器最近一次连接失败的原因。",
@@ -213,35 +213,35 @@
   },
   {
     "fact": "getClientForMetadata 不发起网络 I/O，未缓存时新建一个未连接的 MCPBridgeClient 返回。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:79"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:78"
   },
   {
     "fact": "`getOrCreateClient` 不再走 ping 缓存快返：它取缓存或新建的客户端后直接调 `connect()`，成功才入缓存返回，失败则从缓存移除并记录失败原因。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:84"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:83"
   },
   {
     "fact": "连接失败时记录失败原因并从缓存移除客户端。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:94"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:93"
   },
   {
     "fact": "`getOrCreateClient` 对未注册的服务器名返回 None，不再记录失败原因。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:84"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:83"
   },
   {
     "fact": "registerServer 注册或替换配置，同时清除失败原因与缓存客户端。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:104"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:103"
   },
   {
     "fact": "registerServerFromEndpoint 用 capabilities [\"tools\"] 注册服务器。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:124"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:123"
   },
   {
     "fact": "unregisterServer 移除配置与失败原因并断开缓存客户端。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:134"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:133"
   },
   {
     "fact": "shutdown 断开全部缓存客户端。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:143"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:142"
   },
   {
     "fact": "MCP 工具名须为 server_name:tool_name，少于两段报错。",

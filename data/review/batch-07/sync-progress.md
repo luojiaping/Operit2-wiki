@@ -22,12 +22,12 @@ date: 2026-11-11
 - `SpaceSyncProgress` — 一次同步任务的本地执行进度，与成员关系和同步 receipt 独立。`core/crates/node/runtime/src/SpaceSyncProgress.rs:23`
 - `SpaceSyncStatus` — `Syncing` / `Waiting` / `Completed`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:8`
 - `SpaceSyncStage` — `Checking` / `Records` / `Files`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:15`
-- `SyncProgressTracker` — 会话表与可见性门禁。`core/crates/node/runtime/src/SpaceSyncProgress.rs:66`
-- `SyncProgressSession` — 一次会话的进度、可见标志与待处理/错误账本。`core/crates/node/runtime/src/SpaceSyncProgress.rs:58`
-- `LARGE_SYNC_DELAY_MS` / `LARGE_SYNC_RECORDS` / `LARGE_SYNC_BYTES` — 3 秒 / 256 条 / 1 MiB 门槛。`core/crates/node/runtime/src/SpaceSyncProgress.rs:44`
+- `SyncProgressTracker` — 会话表与可见性门禁。`core/crates/node/runtime/src/SpaceSyncProgress.rs:74`
+- `SyncProgressSession` — 一次会话的进度、可见标志与待处理/错误账本。`core/crates/node/runtime/src/SpaceSyncProgress.rs:66`
+- `LARGE_SYNC_DELAY_MS` / `LARGE_SYNC_RECORDS` / `LARGE_SYNC_BYTES` — 3 秒 / 256 条 / 1 MiB 门槛。`core/crates/node/runtime/src/SpaceSyncProgress.rs:52`
 - `RuntimeActivityOverlay` — 根部统一订阅大同步状态的全局任务浮层。`docs/device-space-large-sync-progress.md:67`
-- 主入口函数：`begin`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:137`
-- 数据流向一句话：同步执行直接产生进度状态，经可见性门禁后由 `flow` 向界面发布，隐藏会话不越过代理。`core/crates/node/runtime/src/SpaceSyncProgress.rs:86`
+- 主入口函数：`begin`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:164`
+- 数据流向一句话：同步执行直接产生进度状态，经可见性门禁后由 `flow` 向界面发布，隐藏会话不越过代理。`core/crates/node/runtime/src/SpaceSyncProgress.rs:94`
 
 ## 核心机制
 
@@ -54,41 +54,41 @@ date: 2026-11-11
 ### 进度何时向界面发布
 
 - 服务仅在任务持续 3 秒，且达到 256 条交换记录、总量 256 条、1 MiB 实际传输量或当前文件大小后发布可见进度。`docs/device-space-large-sync-progress.md:21`
-- 可见进度门槛常量为 `LARGE_SYNC_DELAY_MS` 3000 毫秒、`LARGE_SYNC_RECORDS` 256 条、`LARGE_SYNC_BYTES` 1024×1024 字节。`core/crates/node/runtime/src/SpaceSyncProgress.rs:44`
-- `hasSubstantialWork` 在 `exchangedRecords` 达到 256 条、`totalRecords` 达到 256 条、`transferredBytes` 达到 1 MiB 或 `fileSize` 达到 1 MiB 时返回真。`core/crates/node/runtime/src/SpaceSyncProgress.rs:49`
-- 仅在会话已有实质工作量（`hasSubstantialWork`）时把会话置为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:205`
-- `reveal` 仅在会话已有实质工作量时把会话置为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:199`
-- 进度更新后，会话在已有实质工作量（`hasSubstantialWork`）且已满 3 秒、或出现 `error` 时变为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:224`
-- `revealDelayMs` 返回某对端隐藏会话的剩余揭示延迟毫秒数。`core/crates/node/runtime/src/SpaceSyncProgress.rs:184`
-- 剩余延迟等于 `LARGE_SYNC_DELAY_MS` 减去自 `startedAt` 经过的时间，夹在 0 到 3000 之间。`core/crates/node/runtime/src/SpaceSyncProgress.rs:194`
-- `flow` 只返回 `visible` 为真的会话进度，隐藏会话不越过代理、不重建界面。`core/crates/node/runtime/src/SpaceSyncProgress.rs:86`
-- `peer` 只返回已可见的会话进度，不把隐藏会话或已完成旧会话暴露给调用方。`core/crates/node/runtime/src/SpaceSyncProgress.rs:80`
+- 可见进度门槛常量为 `LARGE_SYNC_DELAY_MS` 3000 毫秒、`LARGE_SYNC_RECORDS` 256 条、`LARGE_SYNC_BYTES` 1024×1024 字节。`core/crates/node/runtime/src/SpaceSyncProgress.rs:52`
+- `hasSubstantialWork` 在 `exchangedRecords` 达到 256 条、`totalRecords` 达到 256 条、`transferredBytes` 达到 1 MiB 或 `fileSize` 达到 1 MiB 时返回真。`core/crates/node/runtime/src/SpaceSyncProgress.rs:57`
+- 仅在会话已有实质工作量（`hasSubstantialWork`）时把会话置为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:232`
+- `reveal` 仅在会话已有实质工作量时把会话置为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:226`
+- 进度更新后，会话在已有实质工作量（`hasSubstantialWork`）且已满 3 秒、或出现 `error` 时变为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:251`
+- `revealDelayMs` 返回某对端隐藏会话的剩余揭示延迟毫秒数。`core/crates/node/runtime/src/SpaceSyncProgress.rs:211`
+- 剩余延迟等于 `LARGE_SYNC_DELAY_MS` 减去自 `startedAt` 经过的时间，夹在 0 到 3000 之间。`core/crates/node/runtime/src/SpaceSyncProgress.rs:221`
+- `flow` 只返回 `visible` 为真的会话进度，隐藏会话不越过代理、不重建界面。`core/crates/node/runtime/src/SpaceSyncProgress.rs:94`
+- `peer` 只返回已可见的会话进度，不把隐藏会话或已完成旧会话暴露给调用方。`core/crates/node/runtime/src/SpaceSyncProgress.rs:88`
 - 小同步的开始、批次和完成均不产生界面事件，也不额外统计全部待同步数据。`docs/device-space-large-sync-progress.md:21`
 - 进度显示后跨轮次保留，完成后保留 3 秒；界面由根部 `RuntimeActivityOverlay` 统一订阅，页面切换不影响任务展示；仅完成收起使用定时器。`docs/device-space-large-sync-progress.md:21`
 - 权限撤销、成员退出或空间切换时清除不再适用的进度。`docs/device-space-large-sync-progress.md:22`
-- 结束时，在 `pending` 为真、有 `error` 或 `pendingRecords` 大于 0 时状态置为 `Waiting`，否则置为 `Completed`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:323`
-- 结束时状态为 `Completed` 的会话清除 `error`，并把 `totalRecords` 置为 `completedRecords`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:330`
-- 快速成功的不可见已完成会话在结束后从会话列表中移除，不产生可观察的生命周期。`core/crates/node/runtime/src/SpaceSyncProgress.rs:338`
-- 测试：连续 20 次小同步只收到 1 次初始空快照事件，`flow` 为空。`core/crates/node/runtime/src/SpaceSyncProgress.rs:425`
-- 测试：慢小同步在延迟届满后调用 `reveal` 仍不产生可见进度，`flow` 为空。`core/crates/node/runtime/src/SpaceSyncProgress.rs:440`
-- 测试：大库存同步在延迟届满前不揭示，延迟届满后 `reveal` 才让进度可见，`flow` 长度为 1。`core/crates/node/runtime/src/SpaceSyncProgress.rs:458`
-- 测试：延迟届满后，记录数、当前文件大小或累计传输量任一跨过门槛，`flow` 长度变为 1。`core/crates/node/runtime/src/SpaceSyncProgress.rs:491`
-- 测试：待处理轮次与重试共用同一会话，`startedAt` 不变，`exchangedRecords` 跨轮次累加到 522。`core/crates/node/runtime/src/SpaceSyncProgress.rs:509`
+- 结束时，在 `pending` 为真、有 `error` 或 `pendingRecords` 大于 0 时状态置为 `Waiting`，否则置为 `Completed`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:350`
+- 结束时状态为 `Completed` 的会话清除 `error`，并把 `totalRecords` 置为 `completedRecords`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:357`
+- 快速成功的不可见已完成会话在结束后从会话列表中移除，不产生可观察的生命周期。`core/crates/node/runtime/src/SpaceSyncProgress.rs:368`
+- 测试：连续 20 次小同步只收到 1 次初始空快照事件，`flow` 为空。`core/crates/node/runtime/src/SpaceSyncProgress.rs:455`
+- 测试：慢小同步在延迟届满后调用 `reveal` 仍不产生可见进度，`flow` 为空。`core/crates/node/runtime/src/SpaceSyncProgress.rs:470`
+- 测试：大库存同步在延迟届满前不揭示，延迟届满后 `reveal` 才让进度可见，`flow` 长度为 1。`core/crates/node/runtime/src/SpaceSyncProgress.rs:488`
+- 测试：延迟届满后，记录数、当前文件大小或累计传输量任一跨过门槛，`flow` 长度变为 1。`core/crates/node/runtime/src/SpaceSyncProgress.rs:521`
+- 测试：待处理轮次与重试共用同一会话，`startedAt` 不变，`exchangedRecords` 跨轮次累加到 522。`core/crates/node/runtime/src/SpaceSyncProgress.rs:539`
 
 ### 接收成功为什么不等于业务应用成功
 
 - 接收成功不等于业务应用成功；`receipt` 中的 `pending`、`errors` 和缺失文件留给后续轮次。`docs/device-space-large-sync-progress.md:9`
 - `synchronizeDomains` 比较 `receipt`，合并双向差异，按操作数和传输字节分页；先补齐引用文件，再向两端提交操作。`docs/device-space-large-sync-progress.md:8`
 - 一次任务跨多个分页轮次及失败重试；到达页数上限、重复页、业务 `pending` 或错误均不能标记完成。`docs/device-space-large-sync-progress.md:18`
-- `report` 按端（`side`）记录未应用标识与错误。`core/crates/node/runtime/src/SpaceSyncProgress.rs:240`
-- `pendingRecords` 取各端待处理标识集合的并集大小；错误非空时会话置为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:247`
-- `confirmRecords` 只在两端都不再把某条原始记录报为未应用后才计入 `completedRecords`，每条原始记录只计一次。`core/crates/node/runtime/src/SpaceSyncProgress.rs:261`
-- 计入已完成记录后，`totalRecords` 取原值与已见原始记录数（`workIds` 长度）的较大值。`core/crates/node/runtime/src/SpaceSyncProgress.rs:263`
-- `backlog` 从实际导出清单刷新总量：`totalRecords` 等于 `completedRecords` 加剩余数再加共享待处理数。`core/crates/node/runtime/src/SpaceSyncProgress.rs:231`
-- 测试：同一失败在两端各报一次只计 1 条 `pendingRecords`；512 条原始记录中有 1 条失败时 `completedRecords` 为 511、`totalRecords` 为 10000、`pendingRecords` 为 1。`core/crates/node/runtime/src/SpaceSyncProgress.rs:382`
-- 测试：结束时 `pending` 为真则状态为 `Waiting`，并保留应用错误。`core/crates/node/runtime/src/SpaceSyncProgress.rs:385`
-- 测试：缺失清单时 `totalRecords` 为 `None`，不凭页面大小编造总量；小错误仍可见，结束时状态为 `Waiting`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:405`
-- 测试：失败的原始记录在后续轮次重新上报为空后，`completedRecords` 升到 512，`pendingRecords` 归零。`core/crates/node/runtime/src/SpaceSyncProgress.rs:394`
+- `report` 按端（`side`）记录未应用标识与错误。`core/crates/node/runtime/src/SpaceSyncProgress.rs:267`
+- `pendingRecords` 取各端待处理标识集合的并集大小；错误非空时会话置为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:274`
+- `confirmRecords` 只在两端都不再把某条原始记录报为未应用后才计入 `completedRecords`，每条原始记录只计一次。`core/crates/node/runtime/src/SpaceSyncProgress.rs:288`
+- 计入已完成记录后，`totalRecords` 取原值与已见原始记录数（`workIds` 长度）的较大值。`core/crates/node/runtime/src/SpaceSyncProgress.rs:290`
+- `backlog` 从实际导出清单刷新总量：`totalRecords` 等于 `completedRecords` 加剩余数再加共享待处理数。`core/crates/node/runtime/src/SpaceSyncProgress.rs:258`
+- 测试：同一失败在两端各报一次只计 1 条 `pendingRecords`；512 条原始记录中有 1 条失败时 `completedRecords` 为 511、`totalRecords` 为 10000、`pendingRecords` 为 1。`core/crates/node/runtime/src/SpaceSyncProgress.rs:412`
+- 测试：结束时 `pending` 为真则状态为 `Waiting`，并保留应用错误。`core/crates/node/runtime/src/SpaceSyncProgress.rs:415`
+- 测试：缺失清单时 `totalRecords` 为 `None`，不凭页面大小编造总量；小错误仍可见，结束时状态为 `Waiting`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:435`
+- 测试：失败的原始记录在后续轮次重新上报为空后，`completedRecords` 升到 512，`pendingRecords` 归零。`core/crates/node/runtime/src/SpaceSyncProgress.rs:424`
 - 验证范围要求 Rust 检查共享服务、任务跨轮次与重试、真实批次和文件统计、分页退出的 `pending` 语义。`docs/device-space-large-sync-progress.md:26`
 
 ### 文件传输与字节统计
@@ -96,12 +96,12 @@ date: 2026-11-11
 - 双向文件传输共用一段分块循环，保留逐块权限检查和落盘校验。`docs/device-space-large-sync-progress.md:19`
 - 统计已确认交换的记录与实际发送的文件字节；当前文件有真实大小才能显示比例，没有总量时不构造总体百分比。`docs/device-space-large-sync-progress.md:19`
 - 字节统计表示传输量，重传也计入。`docs/device-space-large-sync-progress.md:19`
-- `records` 把阶段切到 `Records`，`exchangedRecords` 累加传入条数，并把 `fileBytes` 与 `fileSize` 清零。`core/crates/node/runtime/src/SpaceSyncProgress.rs:279`
-- `beginFile` 把阶段切到 `Files`，`fileBytes` 清零，`fileSize` 记为传入大小。`core/crates/node/runtime/src/SpaceSyncProgress.rs:289`
-- `fileOffset` 每秒最多发布 5 次文件偏移更新（200 毫秒节流），但始终发布最终偏移。`core/crates/node/runtime/src/SpaceSyncProgress.rs:300`
-- `fileOffset` 把偏移夹在 `fileBytes` 与 `fileSize` 之间，`transferredBytes` 累加偏移增量，重传计入传输量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:303`
-- 测试：两个 1024 字节文件传完后 `fileSize` 为 1024、`fileBytes` 为 1024、`transferredBytes` 为 2048，重传计入传输量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:544`
-- 测试：收到一条新记录后，`fileSize` 被清零。`core/crates/node/runtime/src/SpaceSyncProgress.rs:546`
+- `records` 把阶段切到 `Records`，`exchangedRecords` 累加传入条数，并把 `fileBytes` 与 `fileSize` 清零。`core/crates/node/runtime/src/SpaceSyncProgress.rs:306`
+- `beginFile` 把阶段切到 `Files`，`fileBytes` 清零，`fileSize` 记为传入大小。`core/crates/node/runtime/src/SpaceSyncProgress.rs:316`
+- `fileOffset` 每秒最多发布 5 次文件偏移更新（200 毫秒节流），但始终发布最终偏移。`core/crates/node/runtime/src/SpaceSyncProgress.rs:327`
+- `fileOffset` 把偏移夹在 `fileBytes` 与 `fileSize` 之间，`transferredBytes` 累加偏移增量，重传计入传输量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:330`
+- 测试：两个 1024 字节文件传完后 `fileSize` 为 1024、`fileBytes` 为 1024、`transferredBytes` 为 2048，重传计入传输量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:574`
+- 测试：收到一条新记录后，`fileSize` 被清零。`core/crates/node/runtime/src/SpaceSyncProgress.rs:576`
 
 ### 全局任务浮层与代理复用
 
@@ -111,11 +111,11 @@ date: 2026-11-11
 - 点击展开后在同一个可滚动面板中查看各设备同步、包启动详情和原有日志；卡片支持拖动并约束在安全区域内；跳过包加载只调用原有包加载接口，不中断同步。`docs/device-space-large-sync-progress.md:71`
 - 生成代理每次调用都会重建 facade；原 `localApplicationSharedClient()` 每次创建新的 `Arc`，导致同步服务注册表无法把后台 worker 与进度订阅识别为同一应用。`docs/device-space-large-sync-progress.md:77`
 - `LocalCoreProxy` 现在通过共享 `Weak` 缓存复用仍存活的应用客户端，避免强引用环，同时保留不同应用实例的隔离；原生双端测试实际经过这条代理链路。`docs/device-space-large-sync-progress.md:79`
-- `mirror` 把协调方的实际进度镜像到本端会话，并保留原 `startedAt`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:124`
-- 镜像后的会话置为可见（`visible` 为 `true`）。`core/crates/node/runtime/src/SpaceSyncProgress.rs:132`
-- 测试：镜像到不同空间的会话不进入 `flow`，`flow` 为空。`core/crates/node/runtime/src/SpaceSyncProgress.rs:561`
-- 测试：`retain` 以空成员列表清理后，`flow` 为空。`core/crates/node/runtime/src/SpaceSyncProgress.rs:575`
-- `retain` 只保留属于指定 `spaceId` 且对端在给定成员列表中的会话。`core/crates/node/runtime/src/SpaceSyncProgress.rs:107`
+- `mirror` 把协调方的实际进度镜像到本端会话，并保留原 `startedAt`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:151`
+- 镜像后的会话置为可见（`visible` 为 `true`）。`core/crates/node/runtime/src/SpaceSyncProgress.rs:159`
+- 测试：镜像到不同空间的会话不进入 `flow`，`flow` 为空。`core/crates/node/runtime/src/SpaceSyncProgress.rs:591`
+- 测试：`retain` 以空成员列表清理后，`flow` 为空。`core/crates/node/runtime/src/SpaceSyncProgress.rs:605`
+- `retain` 只保留属于指定 `spaceId` 且对端在给定成员列表中的会话。`core/crates/node/runtime/src/SpaceSyncProgress.rs:134`
 - 测试协调器仅负责阶段屏障与系统截图，不提供业务响应或注入同步进度。`docs/device-space-large-sync-progress.md:43`
 - 包加载预览单独使用示例包状态，文件名以 `package-*-preview` 标注；同步进度与拓扑订阅始终使用原生 Core。`docs/device-space-large-sync-progress.md:44`
 - Flutter 检查小同步静默、慢同步显示、文件进度、完成收起、重试、空间切换及与包加载共用的展开/折叠界面；客户端契约通过真实代理生成工具更新。`docs/device-space-large-sync-progress.md:26`
@@ -217,26 +217,26 @@ date: 2026-11-11
 - `SpaceSyncStage` — `Checking`、`Records`、`Files` 三个阶段。`core/crates/node/runtime/src/SpaceSyncProgress.rs:15`
 - `SpaceSyncProgress` — 一次同步任务的本地执行进度。`core/crates/node/runtime/src/SpaceSyncProgress.rs:26`
 - 进度结构另含 `transferredBytes`、`fileBytes`、`fileSize`、`retryAt`、`error` 字段。`core/crates/node/runtime/src/SpaceSyncProgress.rs:38`
-- `LARGE_SYNC_DELAY_MS` / `LARGE_SYNC_RECORDS` / `LARGE_SYNC_BYTES` — 3000 毫秒 / 256 条 / 1024×1024 字节。`core/crates/node/runtime/src/SpaceSyncProgress.rs:44`
-- `hasSubstantialWork` — 判断会话是否已有实质工作量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:49`
-- `SyncProgressSession` — 一次会话的进度、可见标志与待处理/错误账本。`core/crates/node/runtime/src/SpaceSyncProgress.rs:58`
-- `SyncProgressTracker` — 以 `StateFlow` 持有会话列表。`core/crates/node/runtime/src/SpaceSyncProgress.rs:66`
-- SyncProgressTracker 的 `peer` — 只返回已可见的会话进度。`core/crates/node/runtime/src/SpaceSyncProgress.rs:80`
-- SyncProgressTracker 的 `flow` — 只返回可见会话进度。`core/crates/node/runtime/src/SpaceSyncProgress.rs:86`
-- SyncProgressTracker 的 `retain` — 只保留指定空间与成员的会话。`core/crates/node/runtime/src/SpaceSyncProgress.rs:107`
-- SyncProgressTracker 的 `mirror` — 镜像协调方进度，保留原 `startedAt`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:124`
-- SyncProgressTracker 的 `begin` — 新建或复用会话。`core/crates/node/runtime/src/SpaceSyncProgress.rs:137`
-- SyncProgressTracker 的 `revealDelayMs` — 返回隐藏会话的剩余揭示延迟毫秒数。`core/crates/node/runtime/src/SpaceSyncProgress.rs:184`
-- SyncProgressTracker 的 `reveal` — 仅在已有实质工作量时把会话置为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:199`
-- SyncProgressTracker 的 `backlog` — 从实际导出清单刷新总量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:231`
-- SyncProgressTracker 的 `report` — 按端记录未应用标识与错误。`core/crates/node/runtime/src/SpaceSyncProgress.rs:240`
-- SyncProgressTracker 的 `confirmRecords` — 只在两端都不再报未应用后才计入已完成。`core/crates/node/runtime/src/SpaceSyncProgress.rs:261`
-- SyncProgressTracker 的 `records` — 阶段切到 `Records` 并累加交换记录。`core/crates/node/runtime/src/SpaceSyncProgress.rs:279`
-- SyncProgressTracker 的 `beginFile` — 阶段切到 `Files` 并记录当前文件大小。`core/crates/node/runtime/src/SpaceSyncProgress.rs:289`
-- SyncProgressTracker 的 `fileOffset` — 节流发布文件偏移并累加传输字节。`core/crates/node/runtime/src/SpaceSyncProgress.rs:300`
-- 结束时按 `pending`、`error`、`pendingRecords` 决定 `Waiting` 或 `Completed`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:323`
+- `LARGE_SYNC_DELAY_MS` / `LARGE_SYNC_RECORDS` / `LARGE_SYNC_BYTES` — 3000 毫秒 / 256 条 / 1024×1024 字节。`core/crates/node/runtime/src/SpaceSyncProgress.rs:52`
+- `hasSubstantialWork` — 判断会话是否已有实质工作量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:57`
+- `SyncProgressSession` — 一次会话的进度、可见标志与待处理/错误账本。`core/crates/node/runtime/src/SpaceSyncProgress.rs:66`
+- `SyncProgressTracker` — 以 `StateFlow` 持有会话列表。`core/crates/node/runtime/src/SpaceSyncProgress.rs:74`
+- SyncProgressTracker 的 `peer` — 只返回已可见的会话进度。`core/crates/node/runtime/src/SpaceSyncProgress.rs:88`
+- SyncProgressTracker 的 `flow` — 只返回可见会话进度。`core/crates/node/runtime/src/SpaceSyncProgress.rs:94`
+- SyncProgressTracker 的 `retain` — 只保留指定空间与成员的会话。`core/crates/node/runtime/src/SpaceSyncProgress.rs:134`
+- SyncProgressTracker 的 `mirror` — 镜像协调方进度，保留原 `startedAt`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:151`
+- SyncProgressTracker 的 `begin` — 新建或复用会话。`core/crates/node/runtime/src/SpaceSyncProgress.rs:164`
+- SyncProgressTracker 的 `revealDelayMs` — 返回隐藏会话的剩余揭示延迟毫秒数。`core/crates/node/runtime/src/SpaceSyncProgress.rs:211`
+- SyncProgressTracker 的 `reveal` — 仅在已有实质工作量时把会话置为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:226`
+- SyncProgressTracker 的 `backlog` — 从实际导出清单刷新总量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:258`
+- SyncProgressTracker 的 `report` — 按端记录未应用标识与错误。`core/crates/node/runtime/src/SpaceSyncProgress.rs:267`
+- SyncProgressTracker 的 `confirmRecords` — 只在两端都不再报未应用后才计入已完成。`core/crates/node/runtime/src/SpaceSyncProgress.rs:288`
+- SyncProgressTracker 的 `records` — 阶段切到 `Records` 并累加交换记录。`core/crates/node/runtime/src/SpaceSyncProgress.rs:306`
+- SyncProgressTracker 的 `beginFile` — 阶段切到 `Files` 并记录当前文件大小。`core/crates/node/runtime/src/SpaceSyncProgress.rs:316`
+- SyncProgressTracker 的 `fileOffset` — 节流发布文件偏移并累加传输字节。`core/crates/node/runtime/src/SpaceSyncProgress.rs:327`
+- 结束时按 `pending`、`error`、`pendingRecords` 决定 `Waiting` 或 `Completed`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:350`
 - `space_join::refresh` — 校验审批结果并导入成员、身份和拓扑，发布 `Joined`。`docs/device-space-large-sync-progress.md:5`
-- RuntimeRemoteLinkService 的 `afterJoined` — 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1435`
+- RuntimeRemoteLinkService 的 `afterJoined` — 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1523`
 - `synchronizeOnce` — 先交换空间投影，再通过 change gate 做权限交换、设备偏好交换、版本检查和业务同步。`docs/device-space-large-sync-progress.md:7`
 - `synchronizeDomains` — 比较 `receipt`，合并双向差异，按操作数和传输字节分页。`docs/device-space-large-sync-progress.md:8`
 - `deviceSpaceSnapshotFlow` — 只有成员和拓扑，没有同步执行信息。`docs/device-space-large-sync-progress.md:10`
@@ -250,27 +250,27 @@ date: 2026-11-11
 ## 调用链
 
 1. 加入：`space_join::refresh` 校验审批结果并导入成员、身份和拓扑，发布 `Joined`。`docs/device-space-large-sync-progress.md:5`
-2. 加入后：RuntimeRemoteLinkService 的 `afterJoined` 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务数据同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1435`
+2. 加入后：RuntimeRemoteLinkService 的 `afterJoined` 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务数据同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1523`
 3. 加入完成只唤醒原有后台调度，不等待业务数据全部同步后才向界面返回。`docs/device-space-large-sync-progress.md:16`
 4. 常驻同步由持久化变更、连接变化、每两秒的文件扫描唤醒。`docs/device-space-large-sync-progress.md:6`
 5. 常驻服务 `synchronizeOnce` 先交换空间投影，再通过 change gate 对可达成员执行权限交换、设备偏好交换、版本检查和业务同步；业务同步要求两端都有存储权限。`docs/device-space-large-sync-progress.md:7`
 6. `synchronizeDomains` 比较 `receipt`，合并双向差异，按操作数和传输字节分页；先补齐引用文件，再向两端提交操作。`docs/device-space-large-sync-progress.md:8`
 7. 文件按 64 KiB 分块，关闭传输后再次检查文件是否落盘。`docs/device-space-large-sync-progress.md:8`
 8. 每轮最多 64 页；接收成功不等于业务应用成功，`receipt` 中的 `pending`、`errors` 和缺失文件留给后续轮次。`docs/device-space-large-sync-progress.md:9`
-9. 进度产生：新建会话时 `visible` 为 `false`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:159`
-10. 新建会话的状态为 `Syncing`、阶段为 `Checking`，`exchangedRecords`、`completedRecords`、`pendingRecords` 归零，`totalRecords` 为 `None`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:168`
-11. `records` 把阶段切到 `Records`，`exchangedRecords` 累加传入条数。`core/crates/node/runtime/src/SpaceSyncProgress.rs:279`
-12. `beginFile` 把阶段切到 `Files`，`fileBytes` 清零，`fileSize` 记为传入大小。`core/crates/node/runtime/src/SpaceSyncProgress.rs:289`
-13. `fileOffset` 每秒最多发布 5 次文件偏移更新（200 毫秒节流），但始终发布最终偏移。`core/crates/node/runtime/src/SpaceSyncProgress.rs:300`
-14. `fileOffset` 把偏移夹在 `fileBytes` 与 `fileSize` 之间，`transferredBytes` 累加偏移增量，重传计入传输量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:303`
-15. `report` 按端（`side`）记录未应用标识与错误。`core/crates/node/runtime/src/SpaceSyncProgress.rs:240`
-16. `pendingRecords` 取各端待处理标识集合的并集大小；错误非空时会话置为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:247`
-17. `confirmRecords` 只在两端都不再把某条原始记录报为未应用后才计入 `completedRecords`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:261`
-18. `backlog` 从实际导出清单刷新总量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:231`
-19. 可见性门禁：仅在会话已有实质工作量（`hasSubstantialWork`）且已满 3 秒、或出现 `error` 时，会话变为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:224`
-20. 结束时，在 `pending` 为真、有 `error` 或 `pendingRecords` 大于 0 时状态置为 `Waiting`，否则置为 `Completed`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:323`
-21. 结束时状态为 `Completed` 的会话清除 `error`，并把 `totalRecords` 置为 `completedRecords`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:330`
-22. 快速成功的不可见已完成会话在结束后从会话列表中移除，不产生可观察的生命周期。`core/crates/node/runtime/src/SpaceSyncProgress.rs:338`
+9. 进度产生：新建会话时 `visible` 为 `false`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:186`
+10. 新建会话的状态为 `Syncing`、阶段为 `Checking`，`exchangedRecords`、`completedRecords`、`pendingRecords` 归零，`totalRecords` 为 `None`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:195`
+11. `records` 把阶段切到 `Records`，`exchangedRecords` 累加传入条数。`core/crates/node/runtime/src/SpaceSyncProgress.rs:306`
+12. `beginFile` 把阶段切到 `Files`，`fileBytes` 清零，`fileSize` 记为传入大小。`core/crates/node/runtime/src/SpaceSyncProgress.rs:316`
+13. `fileOffset` 每秒最多发布 5 次文件偏移更新（200 毫秒节流），但始终发布最终偏移。`core/crates/node/runtime/src/SpaceSyncProgress.rs:327`
+14. `fileOffset` 把偏移夹在 `fileBytes` 与 `fileSize` 之间，`transferredBytes` 累加偏移增量，重传计入传输量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:330`
+15. `report` 按端（`side`）记录未应用标识与错误。`core/crates/node/runtime/src/SpaceSyncProgress.rs:267`
+16. `pendingRecords` 取各端待处理标识集合的并集大小；错误非空时会话置为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:274`
+17. `confirmRecords` 只在两端都不再把某条原始记录报为未应用后才计入 `completedRecords`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:288`
+18. `backlog` 从实际导出清单刷新总量。`core/crates/node/runtime/src/SpaceSyncProgress.rs:258`
+19. 可见性门禁：仅在会话已有实质工作量（`hasSubstantialWork`）且已满 3 秒、或出现 `error` 时，会话变为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:251`
+20. 结束时，在 `pending` 为真、有 `error` 或 `pendingRecords` 大于 0 时状态置为 `Waiting`，否则置为 `Completed`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:350`
+21. 结束时状态为 `Completed` 的会话清除 `error`，并把 `totalRecords` 置为 `completedRecords`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:357`
+22. 快速成功的不可见已完成会话在结束后从会话列表中移除，不产生可观察的生命周期。`core/crates/node/runtime/src/SpaceSyncProgress.rs:368`
 23. 界面：根部 `RuntimeActivityOverlay` 统一订阅，页面切换不影响任务展示；进度显示后跨轮次保留，完成后保留 3 秒收起。`docs/device-space-large-sync-progress.md:21`
 24. 联调验证：协调器启动命令为 `python3 apps/flutter/app/integration_test/device_space_sync_coordinator.py` `--output docs/assets/sync-progress-2026-10-25`。`docs/device-space-large-sync-progress.md:50`
 25. 联调验证：两端分别运行 `fvm flutter test integration_test/device_space_sync_native_test.dart -d macos --reporter expanded` 与同一命令的 -d iOS 模拟器 UDID 变体。`docs/device-space-large-sync-progress.md:57`
