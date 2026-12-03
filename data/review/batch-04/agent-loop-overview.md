@@ -36,7 +36,7 @@ ChatServiceCore 是 Runtime 域的聊天服务核心（见 [[core-runtime|Runtim
 - `sendRoutedContinuation` — 路由续发，不先做总结检查（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:559`）
 - `generateLocalLlm` — 只在 Binding 归属节点做模型推理（`core/crates/runtime/application/src/services/ChatServiceCore.rs:479`）
 - `callToolPkgRoute` — 经 Binding 路由执行插件方法（`core/crates/runtime/application/src/services/ChatServiceCore.rs:513`）
-- cancelOperationForId — 先取消令牌再关流、调 cancelConversation（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1179`）
+- cancelOperationForId — 先取消令牌再关流、调 cancelConversation（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1175`）
 - `steerMessage` — 只引导当前逻辑轮次（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1064`）
 
 ## 核心机制
@@ -79,8 +79,8 @@ prepare_conversation_history 对工具结果轮次做模型侧标记归一化（
 工具结果部件转为 `TOOL_RESULT` 轮次（`PromptTurnKind::TOOL_RESULT`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:812`）。
 取消后，若当前轮次要求持久化（`persistTurn`）且有已生成部分消息，经 `commitAssistantMessageSegment` 提交为助手消息段（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1048`）。
 `steerMessage` 只引导当前逻辑轮次，不取消当前模型或工具回合（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1064`）。
-cancelOperationForId 先取消本次操作的取消令牌（`cancellationToken`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1191`）。
-取消操作随后调 `cancelConversation` 取消会话（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1207`）。
+cancelOperationForId 先取消本次操作的取消令牌（`cancellationToken`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1188`）。
+取消操作随后调 `cancelConversation` 取消会话（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1204`）。
 
 ### 切换 CoreNode 的边界
 
@@ -128,7 +128,7 @@ summarizeMemory 只总结上一次总结之后的消息（`lastSummaryIndex`）�
 总结沿用上一次总结的正文作为前序总结（`previousSummary`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:580`）。
 总结经 `generateSummaryForConfiguration` 生成（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:622`）。
 总结正文后附对话回顾（`appendConversationReview`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:631`）。
-对话回顾条数上限 `MAX_CONVERSATION_REVIEW_ENTRIES`（100 条），超限时保留前 `CONVERSATION_REVIEW_HEAD_ENTRIES`（30 条）与后 70 条，中间省略（总条数 − 100）条（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1297`）。
+对话回顾条数上限 `MAX_CONVERSATION_REVIEW_ENTRIES`（100 条），超限时保留前 `CONVERSATION_REVIEW_HEAD_ENTRIES`（30 条）与后 70 条，中间省略（总条数 − 100）条（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1294`）。
 总结消息的 token 数取自摘要生成的真实用量：输入 token 为 `usage.input`、输出 token 为 `usage.output`，另记缓存输入 token `usage.cached_input`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:653`）。
 总结消息的发送方记为 `summary`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:643`）。
 总结消息的角色名是 `system`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:650`）。

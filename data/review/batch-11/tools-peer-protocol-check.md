@@ -45,14 +45,14 @@ tools/check_peer_protocol.py 是检查 `core/peer-protocol.json` 修订记录的
 构建侧 `validate_revisions` 要求 `revisions` 末条的 `hash` 等于构建算出的指纹，否则报错。`core/crates/node/runtime/build_support/peer_protocol.rs:15`
 该报错要求追加 `version` 更高、`hash` 为新指纹的 `revision`，且不得替换已发布 `revision`。`core/crates/node/runtime/build_support/peer_protocol.rs:28`
 校验通过后构建把 `version` 写进 `peer_protocol_identity.rs`，生成 `pub const VERSION: u32`。`core/crates/node/runtime/build_support/peer_protocol.rs:41`
-运行时只比较协议 `version`，指纹只在编译期检查，从不嵌入协议消息。`core/crates/node/runtime/src/PeerProtocol.rs:18`
-`version` 不一致时 `requireCompatible` 返回 `PEER_PROTOCOL_MISMATCH`。`core/crates/node/runtime/src/PeerProtocol.rs:20`
-协议声明缺失时 `requireAdvertised` 返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`core/crates/node/runtime/src/PeerProtocol.rs:35`
+运行时只比较协议 `version`，指纹只在编译期检查，从不嵌入协议消息。`core/crates/node/runtime/src/PeerProtocol.rs:21`
+`version` 不一致时 `requireCompatible` 返回 `PEER_PROTOCOL_MISMATCH`。`core/crates/node/runtime/src/PeerProtocol.rs:23` `core/crates/node/runtime/src/PeerProtocol.rs:13`
+协议声明缺失时 `requireAdvertised` 返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`core/crates/node/runtime/src/PeerProtocol.rs:61` `core/crates/node/runtime/src/PeerProtocol.rs:14`
 替换旧哈希会改变 `revisions` 前缀，传 `--base` 的检查抛 `ValueError`。`tools/check_peer_protocol.py:33`
 替换旧哈希也使末条 `hash` 与构建算出的指纹不一致，构建侧校验报错。`core/crates/node/runtime/build_support/peer_protocol.rs:27`
 唯一合法的变更方式是在末尾追加更高 `version` 与新 `hash` 的 `revision`。`core/crates/node/runtime/build_support/peer_protocol.rs:28`
-清单现状：`revisions` 共 34 条，从 `version` 1 开始。`core/peer-protocol.json:2`
-清单现状：最新 revision 为 `version` 34，`hash` 为 `4ac3892ce0c9b6861df89ce7a234060e497a3a7c3d06558e8bd5f0451b929c1e`。`core/peer-protocol.json:136`
+清单现状：`revisions` 共 42 条，从 `version` 1 开始。`core/peer-protocol.json:2`
+清单现状：最新 revision 为 `version` 42，`hash` 为 `d2dfdb8e68fac795933b0a1d92f04200ea74c5b1ae6130dd7b7ab20295026da7`。`core/peer-protocol.json:168`
 `v23` 是切换至路由签名规则的首次记录，v1–v22 的历史 hash 保持原样。`docs/peer-protocol-versioning.md:21`
 v24 把认证会话分块格式的显式修订标识 `operit-peer-session-fragments-v1` 纳入指纹；v24 端点要求对端同为 v24，原有身份和配对凭据保留。`docs/peer-protocol-versioning.md:34`
 
@@ -67,10 +67,10 @@ v24 把认证会话分块格式的显式修订标识 `operit-peer-session-fragme
 `fingerprint` — 对路由契约字符串算 SHA-256，先写两个域分隔常量。`core/crates/node/runtime/build_support/peer_protocol.rs:6`
 `route_contract` — 把排序后的路由声明与方法签名编码为路由契约字符串。`core/crates/node/runtime/build.rs:160`
 `PeerProtocol` — Core 与 Edge 配对、路由与同步共用的兼容性标识，只含 `version`。`core/crates/node/runtime/src/PeerProtocol.rs:8`
-`requireCompatible` — 本地 `version` 与 `VERSION` 不一致时返回 `PEER_PROTOCOL_MISMATCH`。`core/crates/node/runtime/src/PeerProtocol.rs:20`
-`requireAdvertised` — 协议声明缺失时返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`core/crates/node/runtime/src/PeerProtocol.rs:35`
+`requireCompatible` — 本地 `version` 与 `VERSION` 不一致时返回 `PEER_PROTOCOL_MISMATCH`。`core/crates/node/runtime/src/PeerProtocol.rs:23` `core/crates/node/runtime/src/PeerProtocol.rs:13`
+`requireAdvertised` — 协议声明缺失时返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`core/crates/node/runtime/src/PeerProtocol.rs:61` `core/crates/node/runtime/src/PeerProtocol.rs:14`
 `VERSION` — 构建生成的协议版本号常量，写进 `peer_protocol_identity.rs`。`core/crates/node/runtime/build_support/peer_protocol.rs:41`
-`revisions` — 清单中的版本记录数组，共 34 条。`core/peer-protocol.json:2`
+`revisions` — 清单中的版本记录数组，共 42 条。`core/peer-protocol.json:2`
 
 ## 调用链
 
@@ -87,11 +87,11 @@ v24 把认证会话分块格式的显式修订标识 `operit-peer-session-fragme
 ## 来源
 
 `tools/check_peer_protocol.py`（54 行，全文已读）。`tools/check_peer_protocol.py:2`
-`core/peer-protocol.json`（132 行，全文已读）。`core/peer-protocol.json:2`
+`core/peer-protocol.json`（172 行，全文已读）。`core/peer-protocol.json:2`
 `core/crates/node/runtime/build.rs`（全文已读，与构建时 SHA-256 校验直接相关）。`core/crates/node/runtime/build.rs:25`
 `core/crates/node/runtime/build_support/peer_protocol.rs`（全文已读，与构建时 SHA-256 校验直接相关）。`core/crates/node/runtime/build_support/peer_protocol.rs:15`
 `core/crates/node/runtime/src/PeerProtocol.rs`（全文已读，与运行时版本比较直接相关）。`core/crates/node/runtime/src/PeerProtocol.rs:5`
 `tools/tests/test_peer_protocol.py`（全文已读，与脚本行为断言直接相关）。`tools/tests/test_peer_protocol.py:16`
 `docs/peer-protocol-versioning.md`（全文已读，仅作背景对照，正文事实以代码为准）。`docs/peer-protocol-versioning.md:49`
 否定性结论核验方法：2026-11-15，对基线 AAswordman/Operit2 @ ff5373fb6，用 `grep -n "hashlib\|sha256\|Sha256\|hash(" tools/check_peer_protocol.py` 在脚本全文 56 行内零命中，确认脚本本身不计算源码 SHA-256。`tools/check_peer_protocol.py:5`
-时效：本页事实以基线 7a79245 为准。
+时效：本页事实以基线 8d50e0c 为准。

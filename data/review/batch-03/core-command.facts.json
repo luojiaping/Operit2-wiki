@@ -64,12 +64,12 @@
     "ref": "core/crates/command/core/src/commands/chat.rs:39"
   },
   {
-    "fact": "`chat` 命令分发 `delete-message`、`clear`、`rollback`、`branch`、`branches`、`lock`、`pin`、`send`、`stats` 九个子命令。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:47"
+    "fact": "`chat` 命令分发 `delete-message`、`clear`、`rollback`、`branch`、`branches`、`lock`、`pin`、`send`、`files`、`stats` 十个子命令。",
+    "ref": "core/crates/command/core/src/commands/chat.rs:48"
   },
   {
     "fact": "未知 `chat` 子命令返回包含 `unknown chat command` 的错误。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:53"
+    "ref": "core/crates/command/core/src/commands/chat.rs:54"
   },
   {
     "fact": "`with_main_chat_core` 用 `try_lock` 取聊天运行时持有者，忙时返回 `Chat runtime holder is busy`。",
@@ -77,99 +77,99 @@
   },
   {
     "fact": "`list_chats` 从 `MAIN` 槽取 `chatHistoriesFlow` 的 `value()` 列出会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:62"
+    "ref": "core/crates/command/core/src/commands/chat.rs:80"
   },
   {
     "fact": "先调 `switchChat` 切到目标会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:98"
+    "ref": "core/crates/command/core/src/commands/chat.rs:116"
   },
   {
     "fact": "按 id 查找会话，找不到返回 `chat not found` 错误。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:109"
+    "ref": "core/crates/command/core/src/commands/chat.rs:127"
   },
   {
     "fact": "调 `deleteChatHistory` 删除指定会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:133"
+    "ref": "core/crates/command/core/src/commands/chat.rs:151"
   },
   {
     "fact": "`delete-message` 先取当前会话 id，无活动会话时报错 `core has no active chat`，再按时间戳删消息。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:159"
+    "ref": "core/crates/command/core/src/commands/chat.rs:177"
   },
   {
     "fact": "`clear_current_chat` 经 `with_main_chat_core` 调 `clearCurrentChat` 清空当前会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:182"
+    "ref": "core/crates/command/core/src/commands/chat.rs:200"
   },
   {
     "fact": "调 `rollbackToMessage` 回滚到指定用户消息时间戳。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:208"
+    "ref": "core/crates/command/core/src/commands/chat.rs:226"
   },
   {
     "fact": "回滚未应用时输出提示：消息须存在且为用户消息、工作区快照须仍可用，只保留最新一次编辑轮次，更早的改动用 `Git`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:219"
+    "ref": "core/crates/command/core/src/commands/chat.rs:237"
   },
   {
     "fact": "建分支前把 `core.enhancedAiService` 设为新建的服务，再调 `createBranch`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:245"
+    "ref": "core/crates/command/core/src/commands/chat.rs:263"
   },
   {
     "fact": "调 `core.getBranches` 取指定父会话的分支。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:269"
+    "ref": "core/crates/command/core/src/commands/chat.rs:287"
   },
   {
     "fact": "`lock` 子命令调 `updateChatLocked` 改会话锁定标志。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:294"
+    "ref": "core/crates/command/core/src/commands/chat.rs:312"
   },
   {
     "fact": "`pin` 子命令调 `updateChatPinned` 改会话置顶标志。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:313"
+    "ref": "core/crates/command/core/src/commands/chat.rs:331"
   },
   {
     "fact": "`current` 子命令读 `chatHistoryDelegate.currentChatIdFlow().value()` 输出当前会话 id。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:330"
+    "ref": "core/crates/command/core/src/commands/chat.rs:348"
   },
   {
     "fact": "`switch` 子命令调 `switchChat` 切换当前会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:351"
+    "ref": "core/crates/command/core/src/commands/chat.rs:369"
   },
   {
     "fact": "stats 子命令用上下文的 runtime storage 与 SQLite host 经 `ChatHistoryManager::getInstanceWithStorage` 取管理器，再读 `getTotalChatCount` 与 `getTotalMessageCount`，只输出中性汇总统计。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:380"
+    "ref": "core/crates/command/core/src/commands/chat.rs:398"
   },
   {
     "fact": "调 `core.createNewChat` 创建会话，参数为 `setAsCurrentChat`、`sourceChatId`、`workspaceId`、`input`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:418"
+    "ref": "core/crates/command/core/src/commands/chat.rs:436"
   },
   {
     "fact": "`chat new` 的 `--set-current` 默认值为 `true`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:437"
+    "ref": "core/crates/command/core/src/commands/chat.rs:455"
   },
   {
     "fact": "`chat branch` 用 `--up-to` 指定分支截断的消息时间戳。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:499"
+    "ref": "core/crates/command/core/src/commands/chat.rs:517"
   },
   {
     "fact": "布尔参数用 `parse_bool_arg` 解析，只接受 `true` 或 `false`，其他值报错。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:522"
+    "ref": "core/crates/command/core/src/commands/chat.rs:540"
   },
   {
     "fact": "发送消息支持 `--chat`、`--attachment`（别名 `--attach`）、`--reply-to` 选项，其余位置参数拼成消息正文。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:558"
+    "ref": "core/crates/command/core/src/commands/chat.rs:576"
   },
   {
     "fact": "有附件时经 `AttachmentTransferManager::getInstance` 取传输管理器，传入 `application.hostManager`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:710"
+    "ref": "core/crates/command/core/src/commands/chat.rs:728"
   },
   {
     "fact": "用 `importNativeAttachment` 把经 `command_file_path` 解析的附件路径导入指定会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:717"
+    "ref": "core/crates/command/core/src/commands/chat.rs:735"
   },
   {
     "fact": "发送消息经 `toolHandler` 的 `runtimeSupport()` 调 `sendChatMessage`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:742"
+    "ref": "core/crates/command/core/src/commands/chat.rs:760"
   },
   {
     "fact": "未指定会话且无当前会话时报错 `Chat send has no selected conversation`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:703"
+    "ref": "core/crates/command/core/src/commands/chat.rs:721"
   },
   {
     "fact": "`run_sync_command` 运行持久化同步恢复命令。",
@@ -229,7 +229,7 @@
   },
   {
     "fact": "`run_model_command` 的首个参数是 `application: &OperitApplication`，命令体内用 `application.hostManager` 取上下文。",
-    "ref": "core/crates/command/core/src/commands/model.rs:44"
+    "ref": "core/crates/command/core/src/commands/model.rs:62"
   },
   {
     "fact": "`ModelCommand` 的 `modelManager` 返回以命令持有的 runtime storage 构造的 `ModelConfigManager`（`ModelConfigManager::withStorage`）。",
@@ -241,138 +241,138 @@
   },
   {
     "fact": "`provider-type-list` 调 `application.getProviderCatalogEntries()` 并按 `providerTypeId` 排序输出。",
-    "ref": "core/crates/command/core/src/commands/model.rs:146"
+    "ref": "core/crates/command/core/src/commands/model.rs:164"
   },
   {
     "fact": "`provider-list` 调 `getProviderProfiles` 列出已配置的 Provider。",
-    "ref": "core/crates/command/core/src/commands/model.rs:187"
+    "ref": "core/crates/command/core/src/commands/model.rs:205"
   },
   {
     "fact": "`provider-show` 调 `getProviderProfile` 取指定 Provider 档案。",
-    "ref": "core/crates/command/core/src/commands/model.rs:213"
+    "ref": "core/crates/command/core/src/commands/model.rs:231"
   },
   {
     "fact": "provider-create 非 `ToolPkg` 类型时调 `createProvider` 创建 Provider，参数为名称、类型 id、`endpoint`；`ToolPkg` 类型须传 `--auth-method`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:259"
+    "ref": "core/crates/command/core/src/commands/model.rs:277"
   },
   {
     "fact": "provider-set-key 把 `apiKey` 写入 Provider 档案后调 `updateProviderProfile` 保存。",
-    "ref": "core/crates/command/core/src/commands/model.rs:309"
+    "ref": "core/crates/command/core/src/commands/model.rs:327"
   },
   {
     "fact": "provider-set-key 只输出 API key 长度，不输出 key 本身。",
-    "ref": "core/crates/command/core/src/commands/model.rs:316"
+    "ref": "core/crates/command/core/src/commands/model.rs:334"
   },
   {
     "fact": "provider-set-endpoint 改写 Provider 的 `endpoint` 后保存。",
-    "ref": "core/crates/command/core/src/commands/model.rs:339"
+    "ref": "core/crates/command/core/src/commands/model.rs:357"
   },
   {
     "fact": "provider-model-available-list 默认只保留 `isFetched` 的模型，传 `all` 才含历史。",
-    "ref": "core/crates/command/core/src/commands/model.rs:370"
+    "ref": "core/crates/command/core/src/commands/model.rs:388"
   },
   {
     "fact": "provider-model-add 先调 `getAvailableProviderModels` 在可用列表里找指定模型，未列出则报错；找到后调 `addProviderModelFromAvailable` 添加。",
-    "ref": "core/crates/command/core/src/commands/model.rs:411"
+    "ref": "core/crates/command/core/src/commands/model.rs:429"
   },
   {
     "fact": "provider-model-create 调 `createProviderModel` 按 id 创建 Provider 模型。",
-    "ref": "core/crates/command/core/src/commands/model.rs:439"
+    "ref": "core/crates/command/core/src/commands/model.rs:457"
   },
   {
     "fact": "catalog-status 与 `catalog-refresh` 共用同一分支，分别调 `getModelCatalogStatus` 与 `refreshModelCatalog`，查 `models.dev` 目录状态。",
-    "ref": "core/crates/command/core/src/commands/model.rs:476"
+    "ref": "core/crates/command/core/src/commands/model.rs:494"
   },
   {
     "fact": "`list` 调 `getAllModelSummaries`，按 `providerName` 再按 `modelId` 排序。",
-    "ref": "core/crates/command/core/src/commands/model.rs:493"
+    "ref": "core/crates/command/core/src/commands/model.rs:511"
   },
   {
-    "fact": "`show` 无参数时默认取 `DEFAULT_PROVIDER_ID` 与 `DEFAULT_MODEL_ID` 的解析后配置。",
-    "ref": "core/crates/command/core/src/commands/model.rs:518"
+    "fact": "`queryModelBinding` 未给 provider/model 参数时取 `FunctionType::CHAT` 的当前全局绑定，给齐一对参数时用该显式绑定。",
+    "ref": "core/crates/command/core/src/commands/model.rs:40"
   },
   {
     "fact": "`use` 只把 `CHAT` 功能的模型绑定设为指定 provider 与 model。",
-    "ref": "core/crates/command/core/src/commands/model.rs:539"
+    "ref": "core/crates/command/core/src/commands/model.rs:550"
   },
   {
     "fact": "`params` 调 `getModelParametersForModel` 列出模型参数。",
-    "ref": "core/crates/command/core/src/commands/model.rs:560"
+    "ref": "core/crates/command/core/src/commands/model.rs:562"
   },
   {
     "fact": "`parameters` 把 JSON（字面量或 @vfs-file 文件内容）解析为 `Vec<ModelParameter<serde_json::Value>>` 后调 `updateParametersForModel` 更新。",
-    "ref": "core/crates/command/core/src/commands/model.rs:593"
+    "ref": "core/crates/command/core/src/commands/model.rs:597"
   },
   {
     "fact": "builtin-tools 把 JSON（字面量或 @vfs-file 文件内容）解析为 `Vec<ModelBuiltinTool>` 后调 `updateBuiltinToolsForModel` 更新。",
-    "ref": "core/crates/command/core/src/commands/model.rs:625"
+    "ref": "core/crates/command/core/src/commands/model.rs:629"
   },
   {
     "fact": "context-show 取解析后配置的 `context` 打印。",
-    "ref": "core/crates/command/core/src/commands/model.rs:648"
+    "ref": "core/crates/command/core/src/commands/model.rs:645"
   },
   {
     "fact": "context-set 把输入值按千 token 数解析，经 `ModelContextSpec::from_kilo_tokens` 换算为 `maxContextTokens` 装入 `ModelContextSpec`，再调 `updateContextForModel` 更新上下文上限。",
-    "ref": "core/crates/command/core/src/commands/model.rs:672"
+    "ref": "core/crates/command/core/src/commands/model.rs:669"
   },
   {
     "fact": "summary-show 取解析后配置的 `summary` 打印。",
-    "ref": "core/crates/command/core/src/commands/model.rs:702"
+    "ref": "core/crates/command/core/src/commands/model.rs:692"
   },
   {
     "fact": "`summary-set` 要求恰好 5 个参数。",
-    "ref": "core/crates/command/core/src/commands/model.rs:710"
+    "ref": "core/crates/command/core/src/commands/model.rs:700"
   },
   {
     "fact": "summary-set 调 `updateSummaryForModel` 更新摘要设置。",
-    "ref": "core/crates/command/core/src/commands/model.rs:723"
+    "ref": "core/crates/command/core/src/commands/model.rs:713"
   },
   {
     "fact": "`thinking` 无档位参数时读当前设置，有参数时用 `ThinkingLevel::fromName` 解析后调 `setThinkingLevelForModel` 设置。",
-    "ref": "core/crates/command/core/src/commands/model.rs:742"
+    "ref": "core/crates/command/core/src/commands/model.rs:732"
   },
   {
     "fact": "`thinking` 档位名限于 `off`、`enabled`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:736"
+    "ref": "core/crates/command/core/src/commands/model.rs:726"
   },
   {
     "fact": "function-list 遍历 `functionTypes()` 的 11 种功能类型，逐个读 `getModelBindingForFunction`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:766"
+    "ref": "core/crates/command/core/src/commands/model.rs:756"
   },
   {
     "fact": "`function-show` 先用 `parseFunctionType` 解析功能类型名。",
-    "ref": "core/crates/command/core/src/commands/model.rs:789"
+    "ref": "core/crates/command/core/src/commands/model.rs:779"
   },
   {
     "fact": "function-set 调 `setModelForFunction` 写指定功能的模型绑定。",
-    "ref": "core/crates/command/core/src/commands/model.rs:826"
+    "ref": "core/crates/command/core/src/commands/model.rs:816"
   },
   {
     "fact": "function-reset 带功能类型时调 `resetFunctionConfig` 重置单个绑定，不带时调 `resetAllFunctionConfigs` 重置全部。",
-    "ref": "core/crates/command/core/src/commands/model.rs:902"
+    "ref": "core/crates/command/core/src/commands/model.rs:892"
   },
   {
     "fact": "model 命令只接受 `CHAT`、`SUMMARY`、`TITLE_GENERATION`、`MEMORY`、`UI_CONTROLLER`、`TRANSLATION`、`GREP`、`ROLE_RESPONSE_PLANNER`、`IMAGE_RECOGNITION`、`AUDIO_RECOGNITION`、`VIDEO_RECOGNITION` 共 11 个功能类型名。",
-    "ref": "core/crates/command/core/src/commands/model.rs:949"
+    "ref": "core/crates/command/core/src/commands/model.rs:939"
   },
   {
     "fact": "`print_provider_profile` 只输出 API key 长度，不输出 key 本身。",
-    "ref": "core/crates/command/core/src/commands/model.rs:999"
+    "ref": "core/crates/command/core/src/commands/model.rs:989"
   },
   {
     "fact": "Provider JSON 只含 `apiKeyLength` 与密钥池元数据，不含 key 值。",
-    "ref": "core/crates/command/core/src/commands/model.rs:1179"
+    "ref": "core/crates/command/core/src/commands/model.rs:1169"
   },
   {
     "fact": "密钥池 JSON 每把 key 只输出 `id`、名称、启用状态、可用状态、使用次数、最后使用时间、错误次数与 `keyLength`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:1230"
+    "ref": "core/crates/command/core/src/commands/model.rs:1220"
   },
   {
     "fact": "`print_model_usage` 的用法列表包含 `operit2 model codex-login <browser|device>`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:1250"
+    "ref": "core/crates/command/core/src/commands/model.rs:1240"
   },
   {
     "fact": "未知 `model` 子命令落到 `print_model_usage`。",
-    "ref": "core/crates/command/core/src/commands/model.rs:913"
+    "ref": "core/crates/command/core/src/commands/model.rs:903"
   }
 ]

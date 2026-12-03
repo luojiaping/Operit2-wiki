@@ -52,7 +52,7 @@ Space 组织节点间的协作与持久化同步，Binding 记录哪个节点继
 
 `CoreNode` 由 `nodeId`、`OperitApplication`、`LocalCoreProxy`、`HostManager` 组成（`docs/core-node-space-binding-architecture.md:44`）。
 
-每个 `CoreNode` 只有一个 `OperitApplication` 和一个 `HostManager`（`docs/core-node-space-binding-architecture.md:484`）。
+每个 `CoreNode` 只有一个 `OperitApplication` 和一个 `HostManager`（`docs/core-node-space-binding-architecture.md:494`）。
 
 `CoreNode` 之间地位对等，服务监听方、连接发起方与请求执行方只是一次连接或调用中的角色（`docs/core-node-space-binding-architecture.md:57`）。
 
@@ -84,11 +84,11 @@ Space 组织节点间的协作与持久化同步，Binding 记录哪个节点继
 
 具备存储复制授权、处于正常变更门控状态的可达成员在每个同步周期使用 `syncClockDigest` 探针判断是否需要完整交换（`docs/core-node-space-binding-architecture.md:223`）。
 
-同步门控先处理退避、待处理工作与失败重试，退避未到期时本轮跳过（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:760`）。
+同步门控先处理退避、待处理工作与失败重试，退避未到期时本轮跳过（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:781`）。
 
-未获存储复制授权的成员走 `authority_only` 分支，不调用 `probeRemoteClockSummary`，直接继续控制交换（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:775`）。
+未获存储复制授权的成员走 `authority_only` 分支，不调用 `probeRemoteClockSummary`，直接继续控制交换（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:796`）。
 
-只有正常存储复制门控分支才调用 `probeRemoteClockSummary`，经 `PeerSyncMethod::SyncClockDigest` 读取对端时钟摘要（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:806`）。
+只有正常存储复制门控分支才调用 `probeRemoteClockSummary`，经 `PeerSyncMethod::SyncClockDigest` 读取对端时钟摘要（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:827`）。
 
 同步页单侧一页最多 `DEFAULT_SYNC_PAGE_BYTES`（4 MiB）（`docs/core-node-space-binding-architecture.md:238`）。
 
@@ -122,11 +122,11 @@ Space 组织节点间的协作与持久化同步，Binding 记录哪个节点继
 
 任务交接的边界是工具结果已持久化且下一轮模型请求尚未开始；交接不移动进行中的模型请求、终端进程或浏览器会话（`README.md:22`）。
 
-每轮模型请求开始前，CoreNode 必须确认 Binding(chatId) 指向自己；只有当前执行节点能够提交 Agent 发起的切换（`docs/core-node-space-binding-architecture.md:421`）。
+每轮模型请求开始前，CoreNode 必须确认 Binding(chatId) 指向自己；只有当前执行节点能够提交 Agent 发起的切换（`docs/core-node-space-binding-architecture.md:431`）。
 
-每一跳只接受已配对 Peer 的签名流量（`docs/core-node-space-binding-architecture.md:465`）。
+每一跳只接受已配对 Peer 的签名流量（`docs/core-node-space-binding-architecture.md:475`）。
 
-Space 把多个已配对 CoreNode 组成同一个持续同步网络；Binding 决定一个聊天的下一步在哪个 CoreNode 执行；实时转发层把现有 Link 调用和 Agent continuation 送到该节点（`docs/core-node-space-binding-architecture.md:498`）。
+Space 把多个已配对 CoreNode 组成同一个持续同步网络；Binding 决定一个聊天的下一步在哪个 CoreNode 执行；实时转发层把现有 Link 调用和 Agent continuation 送到该节点（`docs/core-node-space-binding-architecture.md:508`）。
 
 ### 平台入口与能力边界
 
@@ -166,7 +166,7 @@ Space 偏好存储构造时创建同步描述符 `PreferencesSyncDescriptor`（`
 
 Space 偏好存储构造时创建同步日志 `SyncOperationStore`（`core/crates/persistence/store/src/PreferencesDataStore.rs:3019`）。
 
-`localStateSummary` 调用 `publishPreferenceOutboxes` 发布偏好同步 outbox（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:700`）。
+`localStateSummary` 调用 `publishPreferenceOutboxes` 发布偏好同步 outbox（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:721`）。
 
 偏好（`preferences`）属于 Space 持久化同步的载荷类别（`docs/core-node-space-binding-architecture.md:210`）。
 
@@ -222,13 +222,13 @@ application/core 对应当前 crate `operit-core-application`（`core/crates/app
 
 | 模块（现名） | 职责 | 架构文档 §8 写法 |
 | --- | --- | --- |
-| operit-store | 操作日志、收据、`Binding` 与各存储 owner 的提交；拓扑记录与确定性路由计算（`docs/core-node-space-binding-architecture.md:447`） | `operit-store` |
-| operit-link | `Call`、`Watch`、`Push`、事件、错误和流的协议契约（`docs/core-node-space-binding-architecture.md:448`） | `operit-link` |
-| operit-peer-link | 认证连接承载、心跳、请求关联和连接生命周期（`docs/core-node-space-binding-architecture.md:449`） | `node/peer-link` |
-| operit-node-runtime | 配对与成员策略、`CoreNodeRouter`、逐跳转发、共享 Watch 与同步调度（`docs/core-node-space-binding-architecture.md:450`） | `node/runtime` |
-| operit-proxy-local | 本机类型化代理与业务分发（`docs/core-node-space-binding-architecture.md:451`） | `operit-proxy-local` |
-| operit-runtime | 单节点业务运行时、模型工具循环与 handoff（`docs/core-node-space-binding-architecture.md:452`） | `runtime/application` |
-| operit-core-application | 组装 Core、Proxy、Node 与 Host 的应用树（`docs/core-node-space-binding-architecture.md:453`） | `application/core` |
+| operit-store | 操作日志、收据、`Binding` 与各存储 owner 的提交；拓扑记录与确定性路由计算（`docs/core-node-space-binding-architecture.md:457`） | `operit-store` |
+| operit-link | `Call`、`Watch`、`Push`、事件、错误和流的协议契约（`docs/core-node-space-binding-architecture.md:458`） | `operit-link` |
+| operit-peer-link | 认证连接承载、心跳、请求关联和连接生命周期（`docs/core-node-space-binding-architecture.md:459`） | `node/peer-link` |
+| operit-node-runtime | 配对与成员策略、`CoreNodeRouter`、逐跳转发、共享 Watch 与同步调度（`docs/core-node-space-binding-architecture.md:460`） | `node/runtime` |
+| operit-proxy-local | 本机类型化代理与业务分发（`docs/core-node-space-binding-architecture.md:461`） | `operit-proxy-local` |
+| operit-runtime | 单节点业务运行时、模型工具循环与 handoff（`docs/core-node-space-binding-architecture.md:462`） | `runtime/application` |
+| operit-core-application | 组装 Core、Proxy、Node 与 Host 的应用树（`docs/core-node-space-binding-architecture.md:463`） | `application/core` |
 
 ## 关键符号
 
@@ -255,7 +255,7 @@ application/core 对应当前 crate `operit-core-application`（`core/crates/app
 2. 普通请求进入 `LocalCoreProxy`；带注解的 Binding 请求经 `Binding(key)` 路由到目标 CoreNode（`docs/core-node-space-binding-architecture.md:361`）。
 3. 模型工具循环在工具调用边界切换 CoreNode：模型产生 `switch_core`，源节点验证目标是可达的 Space 成员，在一个事务内持久化 assistant 工具调用、工具结果、chat metadata 与同步操作，Router 比较写入 Binding(chatId)，把 Binding record 与 operation 放入 Link route context 发送到目标节点（`docs/core-node-space-binding-architecture.md:400`）。
 4. 目标节点的 Router 在调用业务恢复方法前应用并校验 Binding operation，响应业务等待 `requiredClock`，加载已同步 assistant 消息并使用 switch_core 的工具结果发起下一轮模型请求（`docs/core-node-space-binding-architecture.md:412`）。
-5. 响应流属于一次用户发起的 execution，不属于执行 CoreNode；最初接受请求的 `CoreNodeRouter` 保持上游流，当前执行节点只产生该 execution 的后续事件（`docs/core-node-space-binding-architecture.md:437`）。
+5. 响应流属于一次用户发起的 execution，不属于执行 CoreNode；最初接受请求的 `CoreNodeRouter` 保持上游流，当前执行节点只产生该 execution 的后续事件（`docs/core-node-space-binding-architecture.md:447`）。
 6. `SpacePersistenceSyncService` 经认证路由与可达成员持续交换本地操作日志和向量时钟，同步不依赖当前 Binding（`docs/core-node-space-binding-architecture.md:207`）。
 7. CLI 入口：`operit2 cli link serve`、`operit2 cli link discover`、`operit2 cli link connect`、`operit2 cli link space join`、`operit2 cli link space show`（`README.md:47`）。
 

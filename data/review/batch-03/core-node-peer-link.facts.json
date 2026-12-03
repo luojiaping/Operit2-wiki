@@ -396,8 +396,8 @@
     "ref": "core/peer-protocol.json:2"
   },
   {
-    "fact": "截至基线 2015792，最新修订为 version 41，hash 前缀 d2dfdb8e。",
-    "ref": "core/peer-protocol.json:164"
+    "fact": "截至基线 8d50e0c，最新修订为 version 42，hash 前缀 d2dfdb8e。",
+    "ref": "core/peer-protocol.json:168"
   },
   {
     "fact": "StateFlow 远端订阅失败时，生成的包装器以 panic 报错，而不是返回错误。",

@@ -237,15 +237,15 @@
   },
   {
     "fact": "`buildAttachmentAttributes` 生成附件标记的属性串：id、文件名、类型，节点 id 与大小按需附加",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1040"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1037"
   },
   {
     "fact": "非本节点附件不读本机文件宿主，只保留来源定位符（`isLocalToNode`）",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:894"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:891"
   },
   {
     "fact": "直连图片附件经 `registerDirectImageAttachment` 在进程图片池注册",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:967"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:964"
   },
   {
     "fact": "sendMessage 先在该工具处理器所属运行时的 `chatManagerState` 状态里登记本次发送操作（`operations` 的 `register`），取操作 id",
@@ -285,11 +285,11 @@
   },
   {
     "fact": "cancelOperationForId 先取消本次操作的取消令牌（`cancellationToken`）",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1191"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1188"
   },
   {
     "fact": "取消操作随后调 `cancelConversation` 取消会话",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1207"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1204"
   },
   {
     "fact": "summarizeMemory 只总结上一次总结之后的消息（`lastSummaryIndex`）",
@@ -309,7 +309,7 @@
   },
   {
     "fact": "对话回顾条数上限 `MAX_CONVERSATION_REVIEW_ENTRIES`（100 条），超限时保留前 `CONVERSATION_REVIEW_HEAD_ENTRIES`（30 条）与后 70 条，中间省略（总条数 − 100）条",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1297"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1294"
   },
   {
     "fact": "总结消息的 token 数取自摘要生成的真实用量：输入 token 为 `usage.input`、输出 token 为 `usage.output`，另记缓存输入 token `usage.cached_input`，不再按正文长度估算",
@@ -361,7 +361,7 @@
   },
   {
     "fact": "`cancelCurrentOperation` 取消最后活跃会话的操作",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1168"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1161"
   },
   {
     "fact": "`ChatOperationRegistry` 按会话键保存（操作 id，操作）二元组，操作 id 全局递增（`nextOperationId`）",

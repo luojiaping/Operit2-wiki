@@ -47,8 +47,8 @@ Space 只负责三件事：确定哪些 CoreNode 属于同一个协作范围、�
 
 ### 谁决定执行节点：Binding
 
-`Binding` 只表达一句话：这个 key 对应的下一次路由执行由哪个 CoreNode 完成。（docs/core-node-space-binding-architecture.md:486）
-`Binding` 只决定 chat 的下一步执行节点，`Binding` 改变不移动数据。（docs/core-node-space-binding-architecture.md:486）
+`Binding` 只表达一句话：这个 key 对应的下一次路由执行由哪个 CoreNode 完成。（docs/core-node-space-binding-architecture.md:496）
+`Binding` 只决定 chat 的下一步执行节点，`Binding` 改变不移动数据。（docs/core-node-space-binding-architecture.md:496）
 每个需要路由的业务 key 必须有一条 `Binding`；`Binding` 缺失或指向非 Space 成员时，请求返回明确错误。（docs/core-node-space-binding-architecture.md:177）
 
 聊天路由使用现有 `chatId` 作为 key。（docs/core-node-space-binding-architecture.md:176）
@@ -103,7 +103,7 @@ peer/dispatch.rs 的 `encodeRouted` 用完整的 `RoutedCoreRequest<T>` 编码�
 路由结果随设备投影与 `list_core_nodes` 暴露给上层，非本机直连的状态标记为 `Announced`，表示由其他成员宣告。（docs/core-node-space-binding-architecture.md:325）
 
 转发期间先取得路由和连接句柄，释放互斥锁后再等待网络响应。（docs/core-node-space-binding-architecture.md:330）
-路由和网络等待期间不持有全局 Core 互斥锁。（docs/core-node-space-binding-architecture.md:492）
+路由和网络等待期间不持有全局 Core 互斥锁。（docs/core-node-space-binding-architecture.md:502）
 
 ### 加权路由：选代价最小的活跃路由
 
@@ -156,44 +156,44 @@ Watch 路由在生成的 Core 路由元数据中声明一个分发类：`Unicast
 切换 CoreNode 直接携带当前运行上下文续接，不触发会话总结或上下文压缩，也不以压缩成功作为切换前提。（docs/core-node-space-binding-architecture.md:384）
 切换必须发生在工具调用已经完成、工具结果已经持久化、下一轮模型请求尚未发起的边界上。（docs/core-node-space-binding-architecture.md:392）
 
-实际交接按提交调用链进行：先同步目标节点，再比较写入 `Binding`，安装 Binding operation，最后调用 `AfterChangeRoute`。
+实际交接按提交调用链进行：先准备目标文件，再比较写入 `Binding`，安装 Binding operation，最后调用 `AfterChangeRoute`。
 
-先同步目标节点：RuntimeRemoteLinkService 在提交前调用 `synchronizeReachablePeerForReason` 同步目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1156）
-比较写入 `Binding`：`bindingStore.compareAndSet` 比较写入，提交后校验新归属等于目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1172）
-安装 Binding operation：`installRouteBindingOnTarget` 把 Binding operation 安装到目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1192）
-调用 `AfterChangeRoute`：`callChatCoreLifecycle` 触发目标节点的 `AfterChangeRoute` 生命周期回调，传入交接上下文。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1211）
+先准备目标文件：非离线接管时 RuntimeRemoteLinkService 在比较写入前调用 `prepareRouteFiles` 同步元数据并备齐目标聊天文件；手动选择执行设备且原 owner 为不可达远端节点的离线接管跳过文件准备。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1170）
+比较写入 `Binding`：`bindingStore.compareAndSet` 比较写入，提交后校验新归属等于目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1175）
+安装 Binding operation：`installRouteBindingOnTarget` 把 Binding operation 安装到目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1195）
+调用 `AfterChangeRoute`：`callChatCoreLifecycle` 触发目标节点的 `AfterChangeRoute` 生命周期回调，传入交接上下文。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1214）
 目标接收上下文：`resumeFromRouteContext` 接收 `CoreRouteResumeContext`。（core/crates/runtime/application/src/services/ChatServiceCore.rs:939）
 取得本地执行 lease：目标节点打开聊天历史，并通过 `beginChatExecution` 取得本地执行 lease。（core/crates/runtime/application/src/services/ChatModelBindingService.rs:24）
 交给续接：目标节点把执行 lease 和交接上下文交给 `sendRoutedContinuation` 续接。（core/crates/runtime/application/src/services/ChatServiceCore.rs:986）
-续接使用上下文历史：目标节点续接时使用交接上下文中的 `runtimeChatHistory` 作为聊天历史发起下一轮。（core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:596）
+续接使用上下文历史：目标节点续接时使用交接上下文中的 `runtimeChatHistory` 作为聊天历史发起下一轮。（core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:593）
 续接前校验配置身份：配置身份校验只在 `extensionOwner` 不是 `MODEL_CONFIGURATION_OWNER` 时执行，要求 `extensionOwner` 及 `profile.id` 与交接上下文身份一致，否则返回错误。（core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:570）
 `MODEL_CONFIGURATION_OWNER` 的值是 host.chat.model。（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:64）
 
 实际运输的上下文：`CoreRouteResumeContext` 包含 `runtimeChatHistory`、`workspacePath`、`promptFunctionType`、`participantId` 等字段，没有 requiredClock 或 execution generation 参数。（core/crates/tool/services/src/runtime_support.rs:22）
 
 设计约束（架构文档定义，运行时实现尚未确认）：`requiredClock` 是持久化同步屏障，execution generation 来自 `Binding` 比较写入，不复用模型进程内部的 execution 或 round 身份。（docs/core-node-space-binding-architecture.md:412）
-设计约束（架构文档定义，运行时实现尚未确认）：目标节点按 `(chatId, executionGeneration)` 识别 continuation，启动前读取 assistant 消息的 `completedExecutionGeneration`，已经完成相同或更高 generation 时直接返回，不重复调用模型或工具。（docs/core-node-space-binding-architecture.md:425）
-设计约束（架构文档定义，运行时实现尚未确认）：每轮模型请求开始前，CoreNode 必须确认 `Binding(chatId)` 指向自己；`Binding` 更新使用当前值比较写入，只有当前执行节点能够提交 Agent 发起的切换。（docs/core-node-space-binding-architecture.md:421）
-旧节点观察到 `Binding` 已改变后不得继续下一轮模型请求。（docs/core-node-space-binding-architecture.md:421）
+设计约束（架构文档定义，运行时实现尚未确认）：目标节点按 `(chatId, executionGeneration)` 识别 continuation，启动前读取 assistant 消息的 `completedExecutionGeneration`，已经完成相同或更高 generation 时直接返回，不重复调用模型或工具。（docs/core-node-space-binding-architecture.md:435）
+设计约束（架构文档定义，运行时实现尚未确认）：每轮模型请求开始前，CoreNode 必须确认 `Binding(chatId)` 指向自己；`Binding` 更新使用当前值比较写入，只有当前执行节点能够提交 Agent 发起的切换。（docs/core-node-space-binding-architecture.md:431）
+旧节点观察到 `Binding` 已改变后不得继续下一轮模型请求。（docs/core-node-space-binding-architecture.md:431）
 
-响应流属于一次用户发起的 execution，不属于执行 CoreNode；最初接受请求的 `CoreNodeRouter` 保持上游流，当前执行节点只产生该 execution 的后续事件。（docs/core-node-space-binding-architecture.md:436）
-发生切换时，当前执行节点把 handoff 结果返回给 origin router，origin router 根据新的 `Binding` 打开下一段 continuation，并把事件继续写入同一个上游 stream。（docs/core-node-space-binding-architecture.md:439）
-多次切换不会形成 A -> B -> C 的永久转发链。（docs/core-node-space-binding-architecture.md:439）
+响应流属于一次用户发起的 execution，不属于执行 CoreNode；最初接受请求的 `CoreNodeRouter` 保持上游流，当前执行节点只产生该 execution 的后续事件。（docs/core-node-space-binding-architecture.md:446）
+发生切换时，当前执行节点把 handoff 结果返回给 origin router，origin router 根据新的 `Binding` 打开下一段 continuation，并把事件继续写入同一个上游 stream。（docs/core-node-space-binding-architecture.md:449）
+多次切换不会形成 A -> B -> C 的永久转发链。（docs/core-node-space-binding-architecture.md:449）
 
 当前行为：`Binding` 目标不可达时，`effectiveBinding` 只把本次请求所读记录副本的 `nodeId` 改为本机，不提交 CAS、不持久化新归属、不递增 generation，所有权仍在原目标节点。（core/crates/node/runtime/src/CoreNodeRouter.rs:453）
 持久化归属 `ownerNodeId` 与本次有效执行节点 `activeNodeId` 是两个字段，目标不可达时 `activeNodeId` 为本机，`ownerNodeId` 仍为原目标。（core/crates/node/runtime/src/CoreNodeRouter.rs:469）
 设计约束：目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。（docs/link-access-architecture.md:247）
-架构文档另把“`Binding` 目标不可达时由发起设备原子接管，显式设备调用仍返回明确错误”列为必须保持的约束。（docs/core-node-space-binding-architecture.md:493）
+架构文档另把“`Binding` 目标不可达时由发起设备原子接管，显式设备调用仍返回明确错误”列为必须保持的约束。（docs/core-node-space-binding-architecture.md:503）
 当前行为与上述约束的偏差已列为待清理项，见“当前实现的待清理项”一节。（docs/link-access-architecture.md:257）
 
 ### 安全与审计
 
-每一跳只接受已配对 Peer 的签名流量。（docs/core-node-space-binding-architecture.md:468）
-收到 `RoutedLink` 后必须验证：当前节点属于 `spaceId`、上一跳属于 `spaceId`、`targetNodeId` 属于 `spaceId`、`payload` 类型允许在该 Peer Link 上转发。（docs/core-node-space-binding-architecture.md:468）
+每一跳只接受已配对 Peer 的签名流量。（docs/core-node-space-binding-architecture.md:478）
+收到 `RoutedLink` 后必须验证：当前节点属于 `spaceId`、上一跳属于 `spaceId`、`targetNodeId` 属于 `spaceId`、`payload` 类型允许在该 Peer Link 上转发。（docs/core-node-space-binding-architecture.md:478）
 
-中间节点保留真实上一跳 session 作为审计来源；目标 CoreNode 获得 origin nodeId 和经过的相邻 session 审计记录，不能把所有多跳请求折叠成最后一个中继节点的控制者身份。（docs/core-node-space-binding-architecture.md:474）
-设备身份、配对 secret 和 Host 授权保持节点本地。（docs/core-node-space-binding-architecture.md:477）
-Space 成员资格不授予其他节点直接读取本机文件或终端的能力，只有在该 CoreNode 上执行的 Agent 工具通过本机 HostManager 访问这些能力。（docs/core-node-space-binding-architecture.md:477）
+中间节点保留真实上一跳 session 作为审计来源；目标 CoreNode 获得 origin nodeId 和经过的相邻 session 审计记录，不能把所有多跳请求折叠成最后一个中继节点的控制者身份。（docs/core-node-space-binding-architecture.md:484）
+设备身份、配对 secret 和 Host 授权保持节点本地。（docs/core-node-space-binding-architecture.md:487）
+Space 成员资格不授予其他节点直接读取本机文件或终端的能力，只有在该 CoreNode 上执行的 Agent 工具通过本机 HostManager 访问这些能力。（docs/core-node-space-binding-architecture.md:487）
 
 目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。（docs/link-access-architecture.md:247）
 禁止未经明确要求增加失败后替换执行路径或重放请求的回退逻辑。（docs/link-access-architecture.md:248）
@@ -236,7 +236,7 @@ Transport 消息协议和共享 Link 客户端均已覆盖 Call、Watch、Push�
 - `RouteDecision` — 路由结果：`destinationNodeId`、`nextHopNodeId`、`totalCost`、`topologyGeneration`（docs/device-net-routing-distribution.md:94）
 - `SharedWatchHub` — 共享 Watch 树的所有者（docs/device-net-routing-distribution.md:139）
 - `SharedWatchEntry` — 一条共享上游 Watch 及其下游订阅者（docs/device-net-routing-distribution.md:150）
-- `Binding` — 决定一个 chat 下一步在哪个 CoreNode 执行的不透明 key（docs/core-node-space-binding-architecture.md:486）
+- `Binding` — 决定一个 chat 下一步在哪个 CoreNode 执行的不透明 key（docs/core-node-space-binding-architecture.md:496）
 - `requiredClock` — 架构文档定义的持久化同步屏障概念，实际运输的上下文没有该参数（docs/core-node-space-binding-architecture.md:412）
 - `CoreRouteResumeContext` — 交接时实际运输的运行上下文，含 runtimeChatHistory 等字段（core/crates/tool/services/src/runtime_support.rs:22）
 - `effectiveBinding` — 本次请求的有效 Binding 解析，目标不可达时取本机且不改归属（core/crates/node/runtime/src/CoreNodeRouter.rs:453）
@@ -246,8 +246,8 @@ Transport 消息协议和共享 Link 客户端均已覆盖 Call、Watch、Push�
 - `#[operit_core_route(...)]` — 真实 Core 方法上的路由声明（docs/core-node-space-binding-architecture.md:376）
 - `list_core_nodes` — 读取本机已同步 Space 成员视图的工具（docs/core-node-space-binding-architecture.md:325）
 - `switch_core` — 切换 Binding 目标节点的工具（docs/core-node-space-binding-architecture.md:169）
-- `operit-store` — 操作日志、收据、Binding 与各存储 owner 的提交；拓扑记录与确定性路由计算（docs/core-node-space-binding-architecture.md:447）
-- `node/runtime` — 配对与成员策略、CoreNodeRouter、逐跳转发、共享 Watch 与同步调度（docs/core-node-space-binding-architecture.md:450）
+- `operit-store` — 操作日志、收据、Binding 与各存储 owner 的提交；拓扑记录与确定性路由计算（docs/core-node-space-binding-architecture.md:457）
+- `node/runtime` — 配对与成员策略、CoreNodeRouter、逐跳转发、共享 Watch 与同步调度（docs/core-node-space-binding-architecture.md:460）
 - `space_policy::spaceChannelScope` — Space 回连准入的集中判断入口（docs/link-access-architecture.md:225）
 - `space_policy::RoutingPolicy` — 从控制日志读取断开节点和中继权限（docs/link-access-architecture.md:225）
 - `PEER_WATCH_CONSUMER_SLOW` — 下游订阅者事件队列达到上限时关闭该逻辑订阅的错误（docs/device-net-routing-distribution.md:168）
@@ -260,7 +260,7 @@ Transport 消息协议和共享 Link 客户端均已覆盖 Call、Watch、Push�
 2. `CoreNodeRouter` 按 `#[operit_core_route(...)]` 声明判断请求类型：普通请求走 LocalCoreProxy；标注 Binding 的请求读取 Binding(key) 得到目标 CoreNode。（docs/core-node-space-binding-architecture.md:376）
 3. CoreNodeRouter 用加权路由（Dijkstra + LinkAdvertisement）选出第一跳 nextPeer。（docs/device-net-routing-distribution.md:78）
 4. CoreNodeRouter 把请求包进 `RoutedLink` 外层发往第一跳。（docs/core-node-space-binding-architecture.md:294）
-5. 每一跳验证 `spaceId` 成员资格与 `payload` 类型。（docs/core-node-space-binding-architecture.md:468）
+5. 每一跳验证 `spaceId` 成员资格与 `payload` 类型。（docs/core-node-space-binding-architecture.md:478）
 6. 每一跳向下一跳发起下游 call 并等待结果。（docs/core-node-space-binding-architecture.md:334）
 7. 目标节点解开 `RoutedLink`，把原始 `CoreCallRequest` 交给自己的 `LocalCoreProxy` 执行。（docs/core-node-space-binding-architecture.md:334）
 8. 响应沿正在等待的逐跳调用链返回，`requestId` 全程标识这次逻辑调用。（docs/core-node-space-binding-architecture.md:312）
@@ -271,14 +271,14 @@ Transport 消息协议和共享 Link 客户端均已覆盖 Call、Watch、Push�
 2. node-A 验证 node-D 是可达的 Space 成员。（docs/core-node-space-binding-architecture.md:401）
 3. node-A 在一个事务内持久化 assistant 工具调用、工具结果、chat metadata 和同步操作。（docs/core-node-space-binding-architecture.md:402）
 4. 响应业务向 Router 返回只包含目标和不透明 payload 的 route transition。（docs/core-node-space-binding-architecture.md:403）
-5. Router 先同步目标节点，为提交做准备。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1156）
-6. Router 比较写入 Binding(chat-1) = node-D，提交成功后得到新的 generation 和 operation。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1172）
-7. Router 把 Binding operation 安装到 node-D。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1192）
-8. Router 调用 `AfterChangeRoute`，把交接上下文交给 node-D。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1211）
+5. Router 先调用 `prepareRouteFiles` 备齐目标文件，为提交做准备。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1170）
+6. Router 比较写入 Binding(chat-1) = node-D，提交成功后得到新的 generation 和 operation。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1175）
+7. Router 把 Binding operation 安装到 node-D。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1195）
+8. Router 调用 `AfterChangeRoute`，把交接上下文交给 node-D。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1214）
 9. node-D 的 `resumeFromRouteContext` 接收 `CoreRouteResumeContext`。（core/crates/runtime/application/src/services/ChatServiceCore.rs:939）
 10. node-D 打开聊天历史，并通过 `beginChatExecution` 取得本地执行 lease。（core/crates/runtime/application/src/services/ChatModelBindingService.rs:24）
 11. node-D 把执行 lease 和交接上下文交给 `sendRoutedContinuation` 续接。（core/crates/runtime/application/src/services/ChatServiceCore.rs:986）
-12. sendRoutedContinuation 用交接上下文中的 `runtimeChatHistory` 作为聊天历史发起下一轮模型请求。（core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:596）
+12. sendRoutedContinuation 用交接上下文中的 `runtimeChatHistory` 作为聊天历史发起下一轮模型请求。（core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:593）
 13. node-D 的输出事件继续写入原来的逻辑响应流。（docs/core-node-space-binding-architecture.md:409）
 
 ### 一次共享 Watch 的打开

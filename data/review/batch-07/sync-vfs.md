@@ -21,9 +21,9 @@ date: 2026-11-11
 - `FileSystemHost` — 公开提供者契约，由平台 crate 实现。`docs/filesystem-access-boundary.md:9`
 - `ResolvedVfsPath` — 公开 VFS 路径到宿主定位符的解析结果，含 `vfsPath` 与 `physicalPath`。`core/crates/foundation/vfs/src/PathMapper.rs:48`
 - `VFS_ROOTS` — 六个 VFS 根入口及其隐藏标志。`core/crates/foundation/vfs/src/PathMapper.rs:27`
-- 主入口函数：VisualFileSystem 的 `fromStorage`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:70`
+- 主入口函数：VisualFileSystem 的 `fromStorage`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:83`
 - 文件输入解析入口：`PathMapper` 的 `resolveFileResourcePath`。`docs/filesystem-access-boundary.md:7`
-- 数据流向一句话：调用方 VFS 路径经 resolvePath 映射为物理路径后交给 FileSystemHost 执行，搜索与元数据结果由 `mapPhysicalChildToVfs` 映回 VFS 路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:367`
+- 数据流向一句话：调用方 VFS 路径经 resolvePath 映射为物理路径后交给 FileSystemHost 执行，搜索与元数据结果由 `mapPhysicalChildToVfs` 映回 VFS 路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:380`
 
 ## 核心机制
 
@@ -38,14 +38,14 @@ date: 2026-11-11
 - 文件结果保留调用者使用的 VFS 根目录。`docs/vfs-mounts.md:7`
 - 应用新生成的地址使用 `/operitapp` 与 `/virtual`，已有地址继续有效。`docs/vfs-mounts.md:7`
 - 根入口映射仅存在于应用内，不移动物理文件，也不修改终端中的实际挂载点。`docs/vfs-mounts.md:7`
-- 测试断言经 `/app` 写入的文件可经 `/operitapp` 读出同一内容。`core/crates/foundation/vfs/src/VisualFileSystem.rs:756`
-- 测试断言 `fileInfo` 回显调用者使用的 VFS 根路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:767`
-- 测试断言根目录列表含 `operitapp`，不含 `app`、`mnt`、`sdcard`、`data`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:778`
+- 测试断言经 `/app` 写入的文件可经 `/operitapp` 读出同一内容。`core/crates/foundation/vfs/src/VisualFileSystem.rs:769`
+- 测试断言 `fileInfo` 回显调用者使用的 VFS 根路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:780`
+- 测试断言根目录列表含 `operitapp`，不含 `app`、`mnt`、`sdcard`、`data`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:791`
 - 用 `VisualFileSystem` 的 `fromContext` 构造 VFS，或向服务构造器注入必需的 `VisualFileSystem`。`docs/filesystem-access-boundary.md:5`
 - VFS 使用所属运行时的存储根与已注册挂载。`docs/filesystem-access-boundary.md:5`
 - 不得把 mapper 设为可选，也不得在 VFS 初始化失败时回退到原生 I/O。`docs/filesystem-access-boundary.md:5`
-- `fromStorage` 缺少 `RuntimeStorageHost` 时返回错误。`core/crates/foundation/vfs/src/VisualFileSystem.rs:72`
-- `fromStorage` 要求 `runtimeRootDir` 与 `workspaceRootDir` 均可用。`core/crates/foundation/vfs/src/VisualFileSystem.rs:73`
+- `fromStorage` 缺少 `RuntimeStorageHost` 时返回错误。`core/crates/foundation/vfs/src/VisualFileSystem.rs:85`
+- `fromStorage` 要求 `runtimeRootDir` 与 `workspaceRootDir` 均可用。`core/crates/foundation/vfs/src/VisualFileSystem.rs:86`
 - `PathMapper` 的 `new` 要求传入 `RuntimeStorageHost`。`core/crates/foundation/vfs/src/PathMapper.rs:92`
 - 省略 Host 构造 `PathMapper` 是编译错误。`core/crates/foundation/vfs/src/PathMapper.rs:82`
 - PathMapper 的 `builtinOnly` 明确排除持久挂载，只做内置路径映射，需要已注册挂载的运行时消费者必须用带 Host 的 `new`。`core/crates/foundation/vfs/src/PathMapper.rs:106`
@@ -60,14 +60,14 @@ date: 2026-11-11
 - 新的原生使用者需要明确的模块条目与理由，业务服务应依赖 VFS。`docs/filesystem-access-boundary.md:11`
 - 需要原生归档的包加载器收到经 VFS 解析的路径。`docs/filesystem-access-boundary.md:13`
 - 资源挂载暂存进运行时拥有的存储，导入完成后移除，导入流水线其余部分只见到解析出的原生文件。`docs/filesystem-access-boundary.md:13`
-- 边界与工具测试用 `cd core` 后 `cargo test -p operit-tools --lib --test native_filesystem_boundary` 运行。`docs/filesystem-access-boundary.md:41`
+- 边界与工具测试用 `cd core` 后 `cargo test -p operit-tools --lib --test native_filesystem_boundary` 运行。`docs/filesystem-access-boundary.md:43`
 - PathMapper 的 `resolve` 先查注册挂载，`mountRelativePath` 命中时按挂载解析。`core/crates/foundation/vfs/src/PathMapper.rs:426`
 - `native` 后端挂载把 `mount.root` 与相对路径拼接为物理路径。`core/crates/foundation/vfs/src/PathMapper.rs:433`
 - 非 `native` 后端挂载把挂载编码为 `FileSystemResource` 定位符。`core/crates/foundation/vfs/src/PathMapper.rs:436`
 - /app 或 /operitapp 下的 data 解析到 `runtimeStoreRoot`。`core/crates/foundation/vfs/src/PathMapper.rs:446`
 - /app 或 /operitapp 下的 `outputs` 解析到 `runtimeStoreRoot` 下的 `data/chat_outputs`。`core/crates/foundation/vfs/src/PathMapper.rs:451`
 - /app 或 /operitapp 下的 workspaces 解析到 `workspaceCollectionRoot`。`core/crates/foundation/vfs/src/PathMapper.rs:455`
-- PathMapper 的 `workspaceCollectionPath` 返回 `/operitapp/workspaces`。`core/crates/foundation/vfs/src/PathMapper.rs:128`
+- PathMapper 的 `workspaceCollectionPath` 返回 `VFS_WORKSPACE_ROOT` 常量（即 /operitapp/workspaces）。`core/crates/foundation/vfs/src/PathMapper.rs:128`
 - VFS 根 `/` 与裸挂载根是虚拟目录，resolve 返回错误。`core/crates/foundation/vfs/src/PathMapper.rs:427`
 - 未知 VFS 根返回 `Unknown VFS root` 错误。`core/crates/foundation/vfs/src/PathMapper.rs:511`
 - VFS 路径必须以 `/` 开头，否则返回错误。`core/crates/foundation/vfs/src/PathMapper.rs:550`
@@ -126,7 +126,7 @@ date: 2026-11-11
 - 访问 Termux 私有目录应使用其授权的 SAF 文档树，不能靠 `/virtual/android/root` 绕过权限（Android）。`docs/vfs-mounts.md:37`
 - SAF 是应用级文件访问能力，不是终端的物理工作目录，不能直接作为 shell cwd。`docs/vfs-mounts.md:72`
 - 终端、OCR 等仅支持原生文件路径的调用会明确拒绝文档资源定位符。`docs/vfs-mounts.md:72`
-- 测试经 `storageLocationPath` 把临时目录解析为当前 host 挂载根下的 VFS 路径，写入后断言 `fileInfo` 回显同一路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:881`
+- 测试经 `storageLocationPath` 把临时目录解析为当前 host 挂载根下的 VFS 路径，写入后断言 `fileInfo` 回显同一路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:894`
 - 通用挂载目录记录 `namespace`、`backend`、`root`、`name` 与稳定 ID。`docs/vfs-mounts.md:58`
 - 原生目录使用 `native` 后端，平台文档资源使用专属后端。`docs/vfs-mounts.md:58`
 - 新增非原生后端还需要实现对应宿主文件操作，注册名称本身不会产生访问能力。`docs/vfs-mounts.md:58`
@@ -140,36 +140,36 @@ date: 2026-11-11
 ## 关键符号
 
 - `VisualFileSystem` — 业务代码的文件入口，把 VFS 路径映射后委托给 `FileSystemHost`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:12`
-- VisualFileSystem 的 `fromStorage` — 用宿主文件系统与 `RuntimeStorageHost` 构造 VFS。`core/crates/foundation/vfs/src/VisualFileSystem.rs:70`
-- VisualFileSystem 的 `new` — 用宿主文件系统与 `PathMapper` 构造 VFS 包装。`core/crates/foundation/vfs/src/VisualFileSystem.rs:95`
-- VisualFileSystem 的 `resolvePath` — 经 `mapper.resolve` 把虚拟路径解析为映射宿主路径与 VFS 元数据。`core/crates/foundation/vfs/src/VisualFileSystem.rs:140`
-- VisualFileSystem 的 `runtimePath` — 经 `PathMapper` 的 `runtimeDataPath` 返回声明运行时存储条目的 VFS 地址。`core/crates/foundation/vfs/src/VisualFileSystem.rs:146`
-- VisualFileSystem 的 `downloadFile` — 先把 VFS 目标路径转为文件能力，再用 `downloadToFile` 下载请求。`core/crates/foundation/vfs/src/VisualFileSystem.rs:157`
-- VisualFileSystem 的 `listFiles` — 在 mapper 提供虚拟目录条目时返回这些条目，否则解析路径后委托宿主 `listFiles`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:193`
-- VisualFileSystem 的 `readFile` — 解析路径后读宿主 `physicalPath` 的文本。`core/crates/foundation/vfs/src/VisualFileSystem.rs:219`
-- VisualFileSystem 的 `readFileWithLimit` — 解析路径后按 `maxBytes` 上限读宿主文本。`core/crates/foundation/vfs/src/VisualFileSystem.rs:228`
-- VisualFileSystem 的 `readFileBytes` — 解析路径后读宿主 `physicalPath` 的原始字节。`core/crates/foundation/vfs/src/VisualFileSystem.rs:237`
-- VisualFileSystem 的 `writeFile` — 解析路径后写文本，`append` 控制追加。`core/crates/foundation/vfs/src/VisualFileSystem.rs:259`
-- VisualFileSystem 的 `writeFileBytes` — 解析路径后写原始字节。`core/crates/foundation/vfs/src/VisualFileSystem.rs:269`
-- VisualFileSystem 的 `deleteFile` — 解析路径后删除映射的宿主文件或目录，`recursive` 控制递归。`core/crates/foundation/vfs/src/VisualFileSystem.rs:288`
-- VisualFileSystem 的 `fileExists` — 对虚拟目录直接返回存在、目录、大小 0，其余路径解析后委托宿主 `fileExists`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:298`
-- VisualFileSystem 的 `moveFile` — 先经 `validateTransfer` 校验（拒绝自身或自身子目录转移），再解析路径委托宿主 `moveFile`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:320`
-- VisualFileSystem 的 `copyFile` — 先经 `validateTransfer` 校验（拒绝自身或自身子目录转移），再解析路径委托宿主 `copyFile`，`recursive` 控制递归。`core/crates/foundation/vfs/src/VisualFileSystem.rs:332`
-- VisualFileSystem 的 `makeDirectory` — 解析路径后委托宿主 `makeDirectory`，`createParents` 控制建父目录。`core/crates/foundation/vfs/src/VisualFileSystem.rs:348`
-- VisualFileSystem 的 `findFiles` — 把请求路径解析为物理路径后调用宿主 `findFiles`，结果经 mapPhysicalChildToVfs 映回 VFS 路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:357`
-- VisualFileSystem 的 `fileInfo` — 对虚拟目录返回 `virtualDirectoryInfo` 生成的元数据，否则把宿主元数据的 `path` 改写为解析出的 vfsPath。`core/crates/foundation/vfs/src/VisualFileSystem.rs:374`
-- VisualFileSystem 的 `grepCode` — 把请求路径解析为物理路径后调用宿主 `grepCode`，每个匹配文件路径经 mapPhysicalChildToVfs 改写为 VFS 路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:390`
-- VisualFileSystem 的 `zipFiles` — 解析源与目标后委托宿主 `zipFiles`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:415`
-- VisualFileSystem 的 `unzipFiles` — 解析源与目标后委托宿主 `unzipFiles`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:426`
-- VisualFileSystem 的 `openFile` — 解析路径后用平台文件打开器打开映射的宿主文件。`core/crates/foundation/vfs/src/VisualFileSystem.rs:437`
-- VisualFileSystem 的 `shareFile` — 解析路径后经宿主分享映射的文件，`title` 为分享标题。`core/crates/foundation/vfs/src/VisualFileSystem.rs:446`
-- `hostErrorMessage` — 把 `HostError` 转为桥接侧消息字符串，取 `error.message`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:470`
-- `virtualDirectoryInfo` — 生成合成虚拟目录元数据：存在、类型 `directory`、大小 0、权限 `rwx`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:478`
+- VisualFileSystem 的 `fromStorage` — 用宿主文件系统与 `RuntimeStorageHost` 构造 VFS。`core/crates/foundation/vfs/src/VisualFileSystem.rs:83`
+- VisualFileSystem 的 `new` — 用宿主文件系统与 `PathMapper` 构造 VFS 包装。`core/crates/foundation/vfs/src/VisualFileSystem.rs:108`
+- VisualFileSystem 的 `resolvePath` — 经 `mapper.resolve` 把虚拟路径解析为映射宿主路径与 VFS 元数据。`core/crates/foundation/vfs/src/VisualFileSystem.rs:153`
+- VisualFileSystem 的 `runtimePath` — 经 `PathMapper` 的 `runtimeDataPath` 返回声明运行时存储条目的 VFS 地址。`core/crates/foundation/vfs/src/VisualFileSystem.rs:159`
+- VisualFileSystem 的 `downloadFile` — 先把 VFS 目标路径转为文件能力，再用 `downloadToFile` 下载请求。`core/crates/foundation/vfs/src/VisualFileSystem.rs:170`
+- VisualFileSystem 的 `listFiles` — 在 mapper 提供虚拟目录条目时返回这些条目，否则解析路径后委托宿主 `listFiles`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:206`
+- VisualFileSystem 的 `readFile` — 解析路径后读宿主 `physicalPath` 的文本。`core/crates/foundation/vfs/src/VisualFileSystem.rs:232`
+- VisualFileSystem 的 `readFileWithLimit` — 解析路径后按 `maxBytes` 上限读宿主文本。`core/crates/foundation/vfs/src/VisualFileSystem.rs:241`
+- VisualFileSystem 的 `readFileBytes` — 解析路径后读宿主 `physicalPath` 的原始字节。`core/crates/foundation/vfs/src/VisualFileSystem.rs:250`
+- VisualFileSystem 的 `writeFile` — 解析路径后写文本，`append` 控制追加。`core/crates/foundation/vfs/src/VisualFileSystem.rs:272`
+- VisualFileSystem 的 `writeFileBytes` — 解析路径后写原始字节。`core/crates/foundation/vfs/src/VisualFileSystem.rs:282`
+- VisualFileSystem 的 `deleteFile` — 解析路径后删除映射的宿主文件或目录，`recursive` 控制递归。`core/crates/foundation/vfs/src/VisualFileSystem.rs:301`
+- VisualFileSystem 的 `fileExists` — 对虚拟目录直接返回存在、目录、大小 0，其余路径解析后委托宿主 `fileExists`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:311`
+- VisualFileSystem 的 `moveFile` — 先经 `validateTransfer` 校验（拒绝自身或自身子目录转移），再解析路径委托宿主 `moveFile`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:333`
+- VisualFileSystem 的 `copyFile` — 先经 `validateTransfer` 校验（拒绝自身或自身子目录转移），再解析路径委托宿主 `copyFile`，`recursive` 控制递归。`core/crates/foundation/vfs/src/VisualFileSystem.rs:345`
+- VisualFileSystem 的 `makeDirectory` — 解析路径后委托宿主 `makeDirectory`，`createParents` 控制建父目录。`core/crates/foundation/vfs/src/VisualFileSystem.rs:361`
+- VisualFileSystem 的 `findFiles` — 把请求路径解析为物理路径后调用宿主 `findFiles`，结果经 mapPhysicalChildToVfs 映回 VFS 路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:370`
+- VisualFileSystem 的 `fileInfo` — 对虚拟目录返回 `virtualDirectoryInfo` 生成的元数据，否则把宿主元数据的 `path` 改写为解析出的 vfsPath。`core/crates/foundation/vfs/src/VisualFileSystem.rs:387`
+- VisualFileSystem 的 `grepCode` — 把请求路径解析为物理路径后调用宿主 `grepCode`，每个匹配文件路径经 mapPhysicalChildToVfs 改写为 VFS 路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:403`
+- VisualFileSystem 的 `zipFiles` — 解析源与目标后委托宿主 `zipFiles`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:428`
+- VisualFileSystem 的 `unzipFiles` — 解析源与目标后委托宿主 `unzipFiles`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:439`
+- VisualFileSystem 的 `openFile` — 解析路径后用平台文件打开器打开映射的宿主文件。`core/crates/foundation/vfs/src/VisualFileSystem.rs:450`
+- VisualFileSystem 的 `shareFile` — 解析路径后经宿主分享映射的文件，`title` 为分享标题。`core/crates/foundation/vfs/src/VisualFileSystem.rs:459`
+- `hostErrorMessage` — 把 `HostError` 转为桥接侧消息字符串，取 `error.message`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:483`
+- `virtualDirectoryInfo` — 生成合成虚拟目录元数据：存在、类型 `directory`、大小 0、权限 `rwx`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:491`
 - `PathMapper` — 规范化 VFS 路径并映射到宿主可见存储根。`core/crates/foundation/vfs/src/PathMapper.rs:72`
-- PathMapper 的 `workspaceCollectionPath` — 返回 `/operitapp/workspaces`。`core/crates/foundation/vfs/src/PathMapper.rs:128`
+- PathMapper 的 `workspaceCollectionPath` — 返回 `VFS_WORKSPACE_ROOT` 常量（即 /operitapp/workspaces）。`core/crates/foundation/vfs/src/PathMapper.rs:128`
 - PathMapper 的 `workspacePath` — 在工作区集合根下为工作区 id 构建 VFS 路径。`core/crates/foundation/vfs/src/PathMapper.rs:135`
 - PathMapper 的 `normalizeVfsPath` — 规范化绝对 VFS 路径。`core/crates/foundation/vfs/src/PathMapper.rs:145`
-- PathMapper 的 `runtimeDataPath` — 要求存储路径以 `runtime/` 开头，并把它接在 `/operitapp/data` 之下。`core/crates/foundation/vfs/src/PathMapper.rs:151`
+- PathMapper 的 `runtimeDataPath` — 要求存储路径以 `runtime/` 开头，并把它接在 `VFS_RUNTIME_ROOT` 常量（即 /operitapp/data）之下。`core/crates/foundation/vfs/src/PathMapper.rs:151`
 - PathMapper 的 `canonicalizeVfsPath` — 把 /sdcard 与 /storage/emulated/0 开头的旧共享存储别名转为身份拥有的插件存储路径。`core/crates/foundation/vfs/src/PathMapper.rs:163`
 - PathMapper 的 `normalizeWorkspaceBindingPath` — 接受绝对 VFS 路径或绝对宿主路径。`core/crates/foundation/vfs/src/PathMapper.rs:178`
 - PathMapper 的 `resolveFileToolPath` — 在相对路径且无当前文件目录时返回错误。`core/crates/foundation/vfs/src/PathMapper.rs:273`
@@ -187,14 +187,14 @@ date: 2026-11-11
 
 ## 调用链
 
-1. 构造 VFS：VisualFileSystem 的 `fromStorage` 用宿主文件系统与 `RuntimeStorageHost` 构造 VFS。`core/crates/foundation/vfs/src/VisualFileSystem.rs:70`
+1. 构造 VFS：VisualFileSystem 的 `fromStorage` 用宿主文件系统与 `RuntimeStorageHost` 构造 VFS。`core/crates/foundation/vfs/src/VisualFileSystem.rs:83`
 2. 解析文件输入：用 `PathMapper` 的 `resolveFileResourcePath` 解析文件输入。`docs/filesystem-access-boundary.md:7`
 3. 工具调用的 `directory` 取自 `ToolExecutionManager` 的 `currentToolRuntimeContext` 与 `context` 的 `fileDirectory`。`docs/filesystem-access-boundary.md:7`
-4. 解析 VFS 路径：VisualFileSystem 的 `resolvePath` 经 `mapper.resolve` 把虚拟路径解析为映射宿主路径与 VFS 元数据。`core/crates/foundation/vfs/src/VisualFileSystem.rs:140`
+4. 解析 VFS 路径：VisualFileSystem 的 `resolvePath` 经 `mapper.resolve` 把虚拟路径解析为映射宿主路径与 VFS 元数据。`core/crates/foundation/vfs/src/VisualFileSystem.rs:153`
 5. 注册挂载优先：PathMapper 的 `resolve` 先查注册挂载，`mountRelativePath` 命中时按挂载解析。`core/crates/foundation/vfs/src/PathMapper.rs:426`
-6. 执行文件操作：VisualFileSystem 的 `readFile` 解析路径后读宿主 `physicalPath` 的文本。`core/crates/foundation/vfs/src/VisualFileSystem.rs:219`
-7. 结果回映：搜索结果经 `mapPhysicalChildToVfs` 映回 VFS 路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:367`
-8. 元数据回映：VisualFileSystem 的 `fileInfo` 把宿主返回元数据的 `path` 改写为解析出的 `vfsPath`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:383`
+6. 执行文件操作：VisualFileSystem 的 `readFile` 解析路径后读宿主 `physicalPath` 的文本。`core/crates/foundation/vfs/src/VisualFileSystem.rs:232`
+7. 结果回映：搜索结果经 `mapPhysicalChildToVfs` 映回 VFS 路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:380`
+8. 元数据回映：VisualFileSystem 的 `fileInfo` 把宿主返回元数据的 `path` 改写为解析出的 `vfsPath`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:396`
 9. Host 文件选择：选中的文件经 Flutter `XFile` 分块读取、经运行时 `RuntimeStorageWriteHost` 写入私有暂存文件，字节数验证通过并提交后才返回 `/operitapp/data/temp/clean_on_exit/file_picker/<id>/<name>`。`docs/vfs-mounts.md:13`
 10. 目录选择：选中的目录保留平台适配器提供的授权后端，通过挂载目录注册为 `/virtual/<namespace>/<kind>/<id>`。`docs/vfs-mounts.md:15`
 11. Android 文档树：聊天工作区中使用「选择本机文件夹」时，Android 打开系统 SAF 文档树选择器。`docs/vfs-mounts.md:19`

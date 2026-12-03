@@ -29,27 +29,27 @@
   },
   {
     "fact": "无参数启动 operit2 进入 TUI",
-    "ref": "apps/cli/src/lib.rs:81"
+    "ref": "apps/cli/src/lib.rs:82"
   },
   {
     "fact": "operit2 rescue 把参数交给 rescue::run",
-    "ref": "apps/cli/src/lib.rs:88"
+    "ref": "apps/cli/src/lib.rs:89"
   },
   {
     "fact": "operit2 cli 把参数交给 cli::run_cli_root",
-    "ref": "apps/cli/src/lib.rs:93"
+    "ref": "apps/cli/src/lib.rs:94"
   },
   {
     "fact": "operit2 daemon 是已弃用别名，把参数交给 gateway::run_deprecated",
-    "ref": "apps/cli/src/lib.rs:99"
+    "ref": "apps/cli/src/lib.rs:100"
   },
   {
     "fact": "operit2 tui 把参数交给 tui::run_tui_command",
-    "ref": "apps/cli/src/lib.rs:102"
+    "ref": "apps/cli/src/lib.rs:103"
   },
   {
     "fact": "operit2 install 与 operit2 uninstall 把参数交给 cli::run_cli_root",
-    "ref": "apps/cli/src/lib.rs:105"
+    "ref": "apps/cli/src/lib.rs:106"
   },
   {
     "fact": "create_cli_core_application 启动 CLI 的 CoreApplication",
@@ -89,15 +89,15 @@
   },
   {
     "fact": "local_cli_core 创建进程内本地 CLI Core",
-    "ref": "apps/cli/src/core_proxy.rs:99"
+    "ref": "apps/cli/src/core_proxy.rs:192"
   },
   {
     "fact": "CliCore 的 proxy 是包着 CliCoreBackend 的 GeneratedCoreProxy，本地分支包 SharedLocalCore",
-    "ref": "apps/cli/src/core_proxy.rs:103"
+    "ref": "apps/cli/src/core_proxy.rs:197"
   },
   {
     "fact": "SharedLocalCore 持有 Arc<LocalCoreProxy>",
-    "ref": "apps/cli/src/core_proxy.rs:16"
+    "ref": "apps/cli/src/core_proxy.rs:18"
   },
   {
     "fact": "run_cli_root_inner 在启动自有 Core 之前先调用 try_run_cli_command",
@@ -105,15 +105,15 @@
   },
   {
     "fact": "有 owner 时 CLI 命令经 try_run_cli_command 走 owner 的控制通道",
-    "ref": "apps/cli/src/gateway.rs:1438"
+    "ref": "apps/cli/src/gateway.rs:1443"
   },
   {
     "fact": "route_supported 把交互与本地命令排除在 owner 路由之外",
-    "ref": "apps/cli/src/gateway.rs:1472"
+    "ref": "apps/cli/src/gateway.rs:1477"
   },
   {
     "fact": "model codex-login 不走 owner 路由",
-    "ref": "apps/cli/src/gateway.rs:1482"
+    "ref": "apps/cli/src/gateway.rs:1487"
   },
   {
     "fact": "run_cli_root 剥离 --json 后分发命令",
@@ -257,23 +257,23 @@
   },
   {
     "fact": "gateway 子命令包含 run、start、restart、status、stop",
-    "ref": "apps/cli/src/gateway.rs:1727"
+    "ref": "apps/cli/src/gateway.rs:1732"
   },
   {
     "fact": "OwnerGuard::acquire 为一个身份抢占排他 Core 所有权锁",
-    "ref": "apps/cli/src/gateway.rs:194"
+    "ref": "apps/cli/src/gateway.rs:195"
   },
   {
     "fact": "OwnerGuard::mark_ready 把 owner 状态发布为 ready",
-    "ref": "apps/cli/src/gateway.rs:273"
+    "ref": "apps/cli/src/gateway.rs:274"
   },
   {
     "fact": "ControlServer::bind 在宿主控制端点上监听",
-    "ref": "apps/cli/src/gateway.rs:763"
+    "ref": "apps/cli/src/gateway.rs:765"
   },
   {
     "fact": "控制通道拒绝关闭 TUI 拥有的身份",
-    "ref": "apps/cli/src/gateway.rs:1235"
+    "ref": "apps/cli/src/gateway.rs:1240"
   },
   {
     "fact": "控制通道读超时为 3600 秒",
@@ -281,15 +281,15 @@
   },
   {
     "fact": "单条控制请求上限 16 MiB",
-    "ref": "apps/cli/src/gateway.rs:45"
+    "ref": "apps/cli/src/gateway.rs:46"
   },
   {
     "fact": "GATEWAY_READY_TIMEOUT 是 60 秒",
-    "ref": "apps/cli/src/gateway.rs:50"
+    "ref": "apps/cli/src/gateway.rs:51"
   },
   {
     "fact": "gateway start 用 GATEWAY_READY_TIMEOUT 限时等待就绪",
-    "ref": "apps/cli/src/gateway.rs:2095"
+    "ref": "apps/cli/src/gateway.rs:2100"
   },
   {
     "fact": "mDNS 服务类型是 _operit._tcp.local.",
@@ -369,15 +369,15 @@
   },
   {
     "fact": "gateway 启动时按显式或保存的监听配置启动入站监听",
-    "ref": "apps/cli/src/gateway.rs:1945"
+    "ref": "apps/cli/src/gateway.rs:1950"
   },
   {
     "fact": "gateway 启动时加入 --link-join 指定的已配对节点空间",
-    "ref": "apps/cli/src/gateway.rs:1984"
+    "ref": "apps/cli/src/gateway.rs:1989"
   },
   {
     "fact": "工具审批请求等待 60 秒",
-    "ref": "apps/cli/src/gateway.rs:1864"
+    "ref": "apps/cli/src/gateway.rs:1869"
   },
   {
     "fact": "TUI 包含 diff 子模块",
@@ -445,7 +445,7 @@
   },
   {
     "fact": "控制通道新增 link 操作，在 owner 的 Core 上执行 link 管理命令",
-    "ref": "apps/cli/src/gateway.rs:1278"
+    "ref": "apps/cli/src/gateway.rs:1283"
   },
   {
     "fact": "listen、session、qr 由 run_link_owner 统一持有身份并绑定控制服务器",

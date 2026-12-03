@@ -56,7 +56,7 @@ date: 2026-11-11
 
 文件系统、终端、浏览器、HTTP 和平台交互都来自该节点自己的 `HostManager`（`docs/core-node-space-binding-architecture.md:52`）。
 
-一个 `CoreNode` 只有一个 `OperitApplication` 和一个 `HostManager`（`docs/core-node-space-binding-architecture.md:484`）。
+一个 `CoreNode` 只有一个 `OperitApplication` 和一个 `HostManager`（`docs/core-node-space-binding-architecture.md:494`）。
 
 `CoreNode` 之间地位对等；服务监听方、连接发起方和请求执行方只是一次连接或调用中的角色，不形成主节点和从节点（`docs/core-node-space-binding-architecture.md:57`）。
 
@@ -94,7 +94,7 @@ date: 2026-11-11
 
 同一个 `Agent` 的不同聊天可以绑定不同 `CoreNode`；切换 `Binding` 不会移动 `Agent`，也不会移动其对话（`docs/core-node-space-binding-architecture.md:155`）。
 
-`Binding` 只决定 chat 的下一步执行节点；`Binding` 改变不移动数据（`docs/core-node-space-binding-architecture.md:486`）。
+`Binding` 只决定 chat 的下一步执行节点；`Binding` 改变不移动数据（`docs/core-node-space-binding-architecture.md:496`）。
 
 ### 发现、配对与加入
 
@@ -146,9 +146,9 @@ list_core_nodes 返回包含 `currentNodeId` 与 `nodes` 的对象（`core/crate
 
 全量交换由变更门控调度，空闲设备不重复搬运未变化的状态（`docs/core-node-space-binding-architecture.md:222`）。
 
-同步门控先检查 `backoffElapsed`：退避未到期时本周期不做完整交换；`pendingWork` 或 `consecutiveFailures` 大于 0 时直接安排完整交换（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:760`）。
+同步门控先检查 `backoffElapsed`：退避未到期时本周期不做完整交换；`pendingWork` 或 `consecutiveFailures` 大于 0 时直接安排完整交换（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:781`）。
 
-未获存储复制授权的成员走 `authority_only` 分支，直接继续控制交换，不发摘要探针（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:775`）。
+未获存储复制授权的成员走 `authority_only` 分支，直接继续控制交换，不发摘要探针（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:796`）。
 
 只有具备存储复制授权、处于正常变更门控状态的可达成员，才用 `syncClockDigest` 判断是否需要完整交换（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:72`）。
 
@@ -238,59 +238,59 @@ Router 在比较写入前验证目标属于 `Space` 且 `Link` 路由可达（`d
 
 `Binding` 的比较写入成功后，它就是新的唯一执行位置；后续持久化同步屏障或 continuation 失败必须返回明确错误，不自动把 `Binding` 改回源节点（`docs/core-node-space-binding-architecture.md:416`）。
 
-每轮模型请求开始前，`CoreNode` 必须确认 `Binding(chatId)` 指向自己；`Binding` 更新使用当前值比较写入，只有当前执行节点能够提交 `Agent` 发起的切换（`docs/core-node-space-binding-architecture.md:421`）。
+每轮模型请求开始前，`CoreNode` 必须确认 `Binding(chatId)` 指向自己；`Binding` 更新使用当前值比较写入，只有当前执行节点能够提交 `Agent` 发起的切换（`docs/core-node-space-binding-architecture.md:431`）。
 
-旧节点观察到 `Binding` 已改变后不得继续下一轮模型请求（`docs/core-node-space-binding-architecture.md:423`）。
+旧节点观察到 `Binding` 已改变后不得继续下一轮模型请求（`docs/core-node-space-binding-architecture.md:433`）。
 
-目标节点按 `(chatId, executionGeneration)` 识别 continuation；进程内集合只记录正在执行的 generation（`docs/core-node-space-binding-architecture.md:425`）。
+目标节点按 `(chatId, executionGeneration)` 识别 continuation；进程内集合只记录正在执行的 generation（`docs/core-node-space-binding-architecture.md:435`）。
 
-启动前读取 assistant 消息的 `completedExecutionGeneration`，已经完成相同或更高 generation 时直接返回，不重复调用模型或工具（`docs/core-node-space-binding-architecture.md:427`）。
+启动前读取 assistant 消息的 `completedExecutionGeneration`，已经完成相同或更高 generation 时直接返回，不重复调用模型或工具（`docs/core-node-space-binding-architecture.md:437`）。
 
-正常完成时，`Binding` Store 以不透明 key、当前节点和 generation 建立本地执行门控；门控持有期间，最终 assistant message、结构化 parts、chat metadata、`completedExecutionGeneration` 和同步操作在同一个 `SQLite` 事务内提交（`docs/core-node-space-binding-architecture.md:430`）。
+正常完成时，`Binding` Store 以不透明 key、当前节点和 generation 建立本地执行门控；门控持有期间，最终 assistant message、结构化 parts、chat metadata、`completedExecutionGeneration` 和同步操作在同一个 `SQLite` 事务内提交（`docs/core-node-space-binding-architecture.md:440`）。
 
-`Binding` Store 不读取任何 Chat 类型或表（`docs/core-node-space-binding-architecture.md:433`）。
+`Binding` Store 不读取任何 Chat 类型或表（`docs/core-node-space-binding-architecture.md:443`）。
 
-响应流属于一次用户发起的 execution，不属于执行 `CoreNode`；最初接受请求的 `CoreNodeRouter` 保持上游流，当前执行节点只产生该 execution 的后续事件（`docs/core-node-space-binding-architecture.md:436`）。
+响应流属于一次用户发起的 execution，不属于执行 `CoreNode`；最初接受请求的 `CoreNodeRouter` 保持上游流，当前执行节点只产生该 execution 的后续事件（`docs/core-node-space-binding-architecture.md:446`）。
 
-发生切换时，当前执行节点把 handoff 结果返回给 origin router，origin router 根据新的 `Binding` 打开下一段 continuation，并把事件继续写入同一个上游 stream；多次切换不会形成 A -> B -> C 的永久转发链（`docs/core-node-space-binding-architecture.md:439`）。
+发生切换时，当前执行节点把 handoff 结果返回给 origin router，origin router 根据新的 `Binding` 打开下一段 continuation，并把事件继续写入同一个上游 stream；多次切换不会形成 A -> B -> C 的永久转发链（`docs/core-node-space-binding-architecture.md:449`）。
 
 ### 安全与成员边界
 
-每一跳只接受已配对 Peer 的签名流量；收到 `RoutedLink` 后必须验证：当前节点属于 `spaceId`、上一跳属于 `spaceId`、`targetNodeId` 属于 `spaceId`、`payload` 类型允许在该 Peer Link 上转发（`docs/core-node-space-binding-architecture.md:468`）。
+每一跳只接受已配对 Peer 的签名流量；收到 `RoutedLink` 后必须验证：当前节点属于 `spaceId`、上一跳属于 `spaceId`、`targetNodeId` 属于 `spaceId`、`payload` 类型允许在该 Peer Link 上转发（`docs/core-node-space-binding-architecture.md:478`）。
 
-中间节点保留真实上一跳 session 作为审计来源；目标 `CoreNode` 获得 origin `nodeId` 和经过的相邻 session 审计记录，不能把所有多跳请求折叠成最后一个中继节点的控制者身份（`docs/core-node-space-binding-architecture.md:474`）。
+中间节点保留真实上一跳 session 作为审计来源；目标 `CoreNode` 获得 origin `nodeId` 和经过的相邻 session 审计记录，不能把所有多跳请求折叠成最后一个中继节点的控制者身份（`docs/core-node-space-binding-architecture.md:484`）。
 
-设备身份、配对 secret 和 Host 授权保持节点本地；`Space` 成员资格不授予其他节点直接读取本机文件或终端的能力，只有在该 `CoreNode` 上执行的 `Agent` 工具通过本机 `HostManager` 访问这些能力（`docs/core-node-space-binding-architecture.md:477`）。
+设备身份、配对 secret 和 Host 授权保持节点本地；`Space` 成员资格不授予其他节点直接读取本机文件或终端的能力，只有在该 `CoreNode` 上执行的 `Agent` 工具通过本机 `HostManager` 访问这些能力（`docs/core-node-space-binding-architecture.md:487`）。
 
 ### 必须保持的约束
 
-一个 `CoreNode` 只有一个 `OperitApplication` 和一个 `HostManager`（`docs/core-node-space-binding-architecture.md:484`）。
+一个 `CoreNode` 只有一个 `OperitApplication` 和一个 `HostManager`（`docs/core-node-space-binding-architecture.md:494`）。
 
-`Binding` 只决定 chat 的下一步执行节点；`Binding` 改变不移动数据（`docs/core-node-space-binding-architecture.md:486`）。
+`Binding` 只决定 chat 的下一步执行节点；`Binding` 改变不移动数据（`docs/core-node-space-binding-architecture.md:496`）。
 
-工具结果持久化完成后才能交接下一轮模型调用（`docs/core-node-space-binding-architecture.md:488`）。
+工具结果持久化完成后才能交接下一轮模型调用（`docs/core-node-space-binding-architecture.md:498`）。
 
-一个 chat 的同一执行轮次只有一个 `CoreNode` 可以推进（`docs/core-node-space-binding-architecture.md:489`）。
+一个 chat 的同一执行轮次只有一个 `CoreNode` 可以推进（`docs/core-node-space-binding-architecture.md:499`）。
 
-转发只复用已有 `Link` call/watch/push 身份（`docs/core-node-space-binding-architecture.md:490`）。
+转发只复用已有 `Link` call/watch/push 身份（`docs/core-node-space-binding-architecture.md:500`）。
 
-两两配对仍是所有直接网络信任的基础（`docs/core-node-space-binding-architecture.md:491`）。
+两两配对仍是所有直接网络信任的基础（`docs/core-node-space-binding-architecture.md:501`）。
 
-路由和网络等待期间不持有全局 Core 互斥锁（`docs/core-node-space-binding-architecture.md:492`）。
+路由和网络等待期间不持有全局 Core 互斥锁（`docs/core-node-space-binding-architecture.md:502`）。
 
-`Binding` 目标不可达时由发起设备原子接管，显式设备调用仍返回明确错误（`docs/core-node-space-binding-architecture.md:493`）。
+`Binding` 目标不可达时由发起设备原子接管，显式设备调用仍返回明确错误（`docs/core-node-space-binding-architecture.md:503`）。
 
 ### 模块职责
 
 | 模块 | 职责 |
 | --- | --- |
-| `operit-store` | 操作日志、收据、`Binding` 与各存储 owner 的提交；拓扑记录与确定性路由计算（`docs/core-node-space-binding-architecture.md:447`） |
-| `operit-link` | Call、Watch、Push、事件、错误和流的协议契约（`docs/core-node-space-binding-architecture.md:448`） |
-| `node/peer-link` | 认证连接承载、心跳、请求关联和连接生命周期（`docs/core-node-space-binding-architecture.md:449`） |
-| `node/runtime` | 配对与成员策略、`CoreNodeRouter`、逐跳转发、共享 Watch 与同步调度（`docs/core-node-space-binding-architecture.md:450`） |
-| `operit-proxy-local` | 本机类型化代理与业务分发（`docs/core-node-space-binding-architecture.md:451`） |
-| `runtime/application` | 单节点业务运行时、模型工具循环与 handoff（`docs/core-node-space-binding-architecture.md:452`） |
-| `application/core` | 组装 Core、Proxy、Node 与 Host 的应用树（`docs/core-node-space-binding-architecture.md:453`） |
+| `operit-store` | 操作日志、收据、`Binding` 与各存储 owner 的提交；拓扑记录与确定性路由计算（`docs/core-node-space-binding-architecture.md:457`） |
+| `operit-link` | Call、Watch、Push、事件、错误和流的协议契约（`docs/core-node-space-binding-architecture.md:458`） |
+| `node/peer-link` | 认证连接承载、心跳、请求关联和连接生命周期（`docs/core-node-space-binding-architecture.md:459`） |
+| `node/runtime` | 配对与成员策略、`CoreNodeRouter`、逐跳转发、共享 Watch 与同步调度（`docs/core-node-space-binding-architecture.md:460`） |
+| `operit-proxy-local` | 本机类型化代理与业务分发（`docs/core-node-space-binding-architecture.md:461`） |
+| `runtime/application` | 单节点业务运行时、模型工具循环与 handoff（`docs/core-node-space-binding-architecture.md:462`） |
+| `application/core` | 组装 Core、Proxy、Node 与 Host 的应用树（`docs/core-node-space-binding-architecture.md:463`） |
 
 ### Crate 边界
 
@@ -357,7 +357,7 @@ Router 在比较写入前验证目标属于 `Space` 且 `Link` 路由可达（`d
 
 ## 来源
 
-- docs/core-node-space-binding-architecture.md（499 行，seed）
+- docs/core-node-space-binding-architecture.md（509 行，seed）
 - core/CRATE_BOUNDARIES.md（188 行，seed）
 - core/crates/README.md（26 行，seed）
 - core/crates/application/core/src/lib.rs（组装位置核实）

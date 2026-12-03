@@ -189,11 +189,11 @@
   },
   {
     "fact": "同步门控先检查 backoffElapsed：退避未到期时本周期不做完整交换；pendingWork 或 consecutiveFailures 大于 0 时直接安排完整交换。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:760"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:781"
   },
   {
     "fact": "未获存储复制授权的成员走 authority_only 分支，直接继续控制交换，不发摘要探针。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:775"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:796"
   },
   {
     "fact": "失败按对端指数退避（2 秒起、60 秒封顶），成功后复位。",
@@ -349,107 +349,107 @@
   },
   {
     "fact": "每轮模型请求开始前，CoreNode 必须确认 Binding(chatId) 指向自己；Binding 更新使用当前值比较写入，只有当前执行节点能够提交 Agent 发起的切换。",
-    "ref": "docs/core-node-space-binding-architecture.md:421"
+    "ref": "docs/core-node-space-binding-architecture.md:431"
   },
   {
     "fact": "旧节点观察到 Binding 已改变后不得继续下一轮模型请求。",
-    "ref": "docs/core-node-space-binding-architecture.md:423"
-  },
-  {
-    "fact": "目标节点按 (chatId, executionGeneration) 识别 continuation；进程内集合只记录正在执行的 generation。",
-    "ref": "docs/core-node-space-binding-architecture.md:425"
-  },
-  {
-    "fact": "启动前读取 assistant 消息的 completedExecutionGeneration，已经完成相同或更高 generation 时直接返回，不重复调用模型或工具。",
-    "ref": "docs/core-node-space-binding-architecture.md:427"
-  },
-  {
-    "fact": "正常完成时，Binding Store 以不透明 key、当前节点和 generation 建立本地执行门控；门控持有期间，最终 assistant message、结构化 parts、chat metadata、completedExecutionGeneration 和同步操作在同一个 SQLite 事务内提交。",
-    "ref": "docs/core-node-space-binding-architecture.md:430"
-  },
-  {
-    "fact": "Binding Store 不读取任何 Chat 类型或表。",
     "ref": "docs/core-node-space-binding-architecture.md:433"
   },
   {
+    "fact": "目标节点按 (chatId, executionGeneration) 识别 continuation；进程内集合只记录正在执行的 generation。",
+    "ref": "docs/core-node-space-binding-architecture.md:435"
+  },
+  {
+    "fact": "启动前读取 assistant 消息的 completedExecutionGeneration，已经完成相同或更高 generation 时直接返回，不重复调用模型或工具。",
+    "ref": "docs/core-node-space-binding-architecture.md:437"
+  },
+  {
+    "fact": "正常完成时，Binding Store 以不透明 key、当前节点和 generation 建立本地执行门控；门控持有期间，最终 assistant message、结构化 parts、chat metadata、completedExecutionGeneration 和同步操作在同一个 SQLite 事务内提交。",
+    "ref": "docs/core-node-space-binding-architecture.md:440"
+  },
+  {
+    "fact": "Binding Store 不读取任何 Chat 类型或表。",
+    "ref": "docs/core-node-space-binding-architecture.md:443"
+  },
+  {
     "fact": "响应流属于一次用户发起的 execution，不属于执行 CoreNode；最初接受请求的 CoreNodeRouter 保持上游流，当前执行节点只产生该 execution 的后续事件。",
-    "ref": "docs/core-node-space-binding-architecture.md:436"
+    "ref": "docs/core-node-space-binding-architecture.md:446"
   },
   {
     "fact": "发生切换时，当前执行节点把 handoff 结果返回给 origin router，origin router 根据新的 Binding 打开下一段 continuation，并把事件继续写入同一个上游 stream；多次切换不会形成 A -> B -> C 的永久转发链。",
-    "ref": "docs/core-node-space-binding-architecture.md:439"
-  },
-  {
-    "fact": "收到 RoutedLink 后必须验证：当前节点属于 spaceId、上一跳属于 spaceId、targetNodeId 属于 spaceId、payload 类型允许在该 Peer Link 上转发。",
-    "ref": "docs/core-node-space-binding-architecture.md:468"
-  },
-  {
-    "fact": "中间节点保留真实上一跳 session 作为审计来源；目标 CoreNode 获得 origin nodeId 和经过的相邻 session 审计记录，不能把所有多跳请求折叠成最后一个中继节点的控制者身份。",
-    "ref": "docs/core-node-space-binding-architecture.md:474"
-  },
-  {
-    "fact": "设备身份、配对 secret 和 Host 授权保持节点本地；Space 成员资格不授予其他节点直接读取本机文件或终端的能力，只有在该 CoreNode 上执行的 Agent 工具通过本机 HostManager 访问这些能力。",
-    "ref": "docs/core-node-space-binding-architecture.md:477"
-  },
-  {
-    "fact": "一个 CoreNode 只有一个 OperitApplication 和一个 HostManager。",
-    "ref": "docs/core-node-space-binding-architecture.md:484"
-  },
-  {
-    "fact": "Binding 只决定 chat 的下一步执行节点；Binding 改变不移动数据。",
-    "ref": "docs/core-node-space-binding-architecture.md:486"
-  },
-  {
-    "fact": "工具结果持久化完成后才能交接下一轮模型调用。",
-    "ref": "docs/core-node-space-binding-architecture.md:488"
-  },
-  {
-    "fact": "一个 chat 的同一执行轮次只有一个 CoreNode 可以推进。",
-    "ref": "docs/core-node-space-binding-architecture.md:489"
-  },
-  {
-    "fact": "转发只复用已有 Link call/watch/push 身份。",
-    "ref": "docs/core-node-space-binding-architecture.md:490"
-  },
-  {
-    "fact": "两两配对仍是所有直接网络信任的基础。",
-    "ref": "docs/core-node-space-binding-architecture.md:491"
-  },
-  {
-    "fact": "路由和网络等待期间不持有全局 Core 互斥锁。",
-    "ref": "docs/core-node-space-binding-architecture.md:492"
-  },
-  {
-    "fact": "Binding 目标不可达时由发起设备原子接管，显式设备调用仍返回明确错误。",
-    "ref": "docs/core-node-space-binding-architecture.md:493"
-  },
-  {
-    "fact": "operit-store 负责操作日志、收据、Binding 与各存储 owner 的提交，以及拓扑记录与确定性路由计算。",
-    "ref": "docs/core-node-space-binding-architecture.md:447"
-  },
-  {
-    "fact": "operit-link 负责 Call、Watch、Push、事件、错误和流的协议契约。",
-    "ref": "docs/core-node-space-binding-architecture.md:448"
-  },
-  {
-    "fact": "node/peer-link 负责认证连接承载、心跳、请求关联和连接生命周期。",
     "ref": "docs/core-node-space-binding-architecture.md:449"
   },
   {
+    "fact": "收到 RoutedLink 后必须验证：当前节点属于 spaceId、上一跳属于 spaceId、targetNodeId 属于 spaceId、payload 类型允许在该 Peer Link 上转发。",
+    "ref": "docs/core-node-space-binding-architecture.md:478"
+  },
+  {
+    "fact": "中间节点保留真实上一跳 session 作为审计来源；目标 CoreNode 获得 origin nodeId 和经过的相邻 session 审计记录，不能把所有多跳请求折叠成最后一个中继节点的控制者身份。",
+    "ref": "docs/core-node-space-binding-architecture.md:484"
+  },
+  {
+    "fact": "设备身份、配对 secret 和 Host 授权保持节点本地；Space 成员资格不授予其他节点直接读取本机文件或终端的能力，只有在该 CoreNode 上执行的 Agent 工具通过本机 HostManager 访问这些能力。",
+    "ref": "docs/core-node-space-binding-architecture.md:487"
+  },
+  {
+    "fact": "一个 CoreNode 只有一个 OperitApplication 和一个 HostManager。",
+    "ref": "docs/core-node-space-binding-architecture.md:494"
+  },
+  {
+    "fact": "Binding 只决定 chat 的下一步执行节点；Binding 改变不移动数据。",
+    "ref": "docs/core-node-space-binding-architecture.md:496"
+  },
+  {
+    "fact": "工具结果持久化完成后才能交接下一轮模型调用。",
+    "ref": "docs/core-node-space-binding-architecture.md:498"
+  },
+  {
+    "fact": "一个 chat 的同一执行轮次只有一个 CoreNode 可以推进。",
+    "ref": "docs/core-node-space-binding-architecture.md:499"
+  },
+  {
+    "fact": "转发只复用已有 Link call/watch/push 身份。",
+    "ref": "docs/core-node-space-binding-architecture.md:500"
+  },
+  {
+    "fact": "两两配对仍是所有直接网络信任的基础。",
+    "ref": "docs/core-node-space-binding-architecture.md:501"
+  },
+  {
+    "fact": "路由和网络等待期间不持有全局 Core 互斥锁。",
+    "ref": "docs/core-node-space-binding-architecture.md:502"
+  },
+  {
+    "fact": "Binding 目标不可达时由发起设备原子接管，显式设备调用仍返回明确错误。",
+    "ref": "docs/core-node-space-binding-architecture.md:503"
+  },
+  {
+    "fact": "operit-store 负责操作日志、收据、Binding 与各存储 owner 的提交，以及拓扑记录与确定性路由计算。",
+    "ref": "docs/core-node-space-binding-architecture.md:457"
+  },
+  {
+    "fact": "operit-link 负责 Call、Watch、Push、事件、错误和流的协议契约。",
+    "ref": "docs/core-node-space-binding-architecture.md:458"
+  },
+  {
+    "fact": "node/peer-link 负责认证连接承载、心跳、请求关联和连接生命周期。",
+    "ref": "docs/core-node-space-binding-architecture.md:459"
+  },
+  {
     "fact": "node/runtime 负责配对与成员策略、CoreNodeRouter、逐跳转发、共享 Watch 与同步调度。",
-    "ref": "docs/core-node-space-binding-architecture.md:450"
+    "ref": "docs/core-node-space-binding-architecture.md:460"
   },
   {
     "fact": "operit-proxy-local 负责本机类型化代理与业务分发。",
-    "ref": "docs/core-node-space-binding-architecture.md:451"
+    "ref": "docs/core-node-space-binding-architecture.md:461"
   },
   {
     "fact": "runtime/application 负责单节点业务运行时、模型工具循环与 handoff。",
-    "ref": "docs/core-node-space-binding-architecture.md:452"
+    "ref": "docs/core-node-space-binding-architecture.md:462"
   },
   {
     "fact": "application/core 负责组装 Core、Proxy、Node 与 Host 的应用树。",
-    "ref": "docs/core-node-space-binding-architecture.md:453"
+    "ref": "docs/core-node-space-binding-architecture.md:463"
   },
   {
     "fact": "operit-node-edge 是轻量设备侧 Edge Core 节点，它不是架构文档定义的完整 CoreNode 组合。",

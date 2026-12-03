@@ -2,7 +2,7 @@
 title: Linux Host
 module: hosts
 platforms: [linux]
-sources: [hosts/linux/Cargo.toml, hosts/linux/src/lib.rs, hosts/linux/src/tools/terminal/mod.rs, hosts/linux/src/tools/fs/mod.rs, hosts/linux/src/tools/runtime/mod.rs, hosts/linux/src/tools/storage/mod.rs, hosts/linux/src/tools/system/mod.rs, hosts/linux/src/tools/system/packages.rs, hosts/linux/src/tools/browser/mod.rs, hosts/linux/src/tools/http/mod.rs, hosts/linux/src/tools/audio/mod.rs, hosts/linux/src/tools/bluetooth/mod.rs, hosts/linux/src/tools/tts/mod.rs, hosts/linux/src/plugin_sdk_ipc.rs, hosts/common/managed_runtime_process.rs, hosts/common/ui_automation.rs, hosts/linux/src/ui_automation.py, hosts/linux/src/ui_provider.rs, core/crates/foundation/host-contract/src/TerminalCommand.rs]
+sources: [hosts/linux/Cargo.toml, hosts/linux/src/lib.rs, hosts/linux/src/tools/terminal/mod.rs, hosts/linux/src/tools/fs/mod.rs, hosts/linux/src/tools/runtime/mod.rs, hosts/linux/src/tools/storage/mod.rs, hosts/linux/src/tools/system/mod.rs, hosts/linux/src/tools/system/packages.rs, hosts/linux/src/tools/browser/mod.rs, hosts/linux/src/tools/http/mod.rs, hosts/linux/src/tools/audio/mod.rs, hosts/linux/src/tools/bluetooth/mod.rs, hosts/linux/src/tools/tts/mod.rs, hosts/linux/src/plugin_sdk_ipc.rs, hosts/common/managed_runtime_process.rs, hosts/linux/src/ui_native.rs, hosts/linux/src/ui_provider.rs, core/crates/foundation/host-contract/src/TerminalCommand.rs]
 date: 2026-11-11
 ---
 
@@ -10,11 +10,11 @@ date: 2026-11-11
 
 Linux Host 由 crate `operit-host-linux-native` 提供（`hosts/linux/Cargo.toml:2`）。
 `operit-host-linux-native` 声明 `publish = false`，不对外发布（`hosts/linux/Cargo.toml:6`）。
-`createRuntimeHostManager` 接收 `runtimeRoot`、`workspaceRoot` 与 `webVisitHost` 三个参数（`hosts/linux/src/lib.rs:56`）。
+`createRuntimeHostManager` 接收 `runtimeRoot`、`workspaceRoot` 与 `webVisitHost` 三个参数（`hosts/linux/src/lib.rs:55`）。
 daemon 模块通过 #[path] 指向 hosts/unix/daemon.rs 的共享实现，细节见 [[host-common|Host 公共实现]]（`hosts/linux/src/lib.rs:6`）。
 `daemon` 模块只在启用 `daemon` 特性且目标为 Linux 时编译（`hosts/linux/src/lib.rs:5`）。
-终端、文件系统、系统操作、音频、蓝牙由 Linux 自有实现提供，Android 的同名 tools 见 [[host-android|Android Host]]（`hosts/linux/src/lib.rs:47`）。
-HTTP 服务器、TCP 与串口 Host 直接取自 operit-host-native-common（`hosts/linux/src/lib.rs:85`）。
+终端、文件系统、系统操作、音频、蓝牙由 Linux 自有实现提供，Android 的同名 tools 见 [[host-android|Android Host]]（`hosts/linux/src/lib.rs:46`）。
+HTTP 服务器、TCP 与串口 Host 直接取自 operit-host-native-common（`hosts/linux/src/lib.rs:81`）。
 
 ## AI 速览
 
@@ -31,25 +31,25 @@ HTTP 服务器、TCP 与串口 Host 直接取自 operit-host-native-common（`ho
 - `LinuxPluginSdkIpcHost` — Linux 插件 SDK IPC Host（`hosts/linux/src/plugin_sdk_ipc.rs:196`）
 - `LinuxWebVisitHost` — Linux 网页访问 Host（`hosts/linux/src/tools/browser/mod.rs:13`）
 - `LinuxBrowserAutomationHost` — Linux 浏览器自动化 Host（`hosts/linux/src/tools/browser/mod.rs:37`）
-- `NativeLocalInferenceHost` — 本地推理 Host（`hosts/linux/src/lib.rs:79`）
-- `ScriptUiAutomationHost` — UI 自动化 Host，经 `ui_provider` 落盘 `ui_automation.py` 后用 python3 执行（`hosts/linux/src/lib.rs:80`）（`hosts/linux/src/ui_provider.rs:24`）
-- 主入口是 `createRuntimeHostManager`，接收 `runtimeRoot`、`workspaceRoot` 与 `webVisitHost` 三个参数（`hosts/linux/src/lib.rs:56`）
-- 数据流向：`HostManager` 由 `LinuxFileSystemHost` 等 Linux tools 装配（`hosts/linux/src/lib.rs:70`）
+- `NativeLocalInferenceHost` — 本地推理 Host（`hosts/linux/src/lib.rs:77`）
+- `LinuxUiAutomationHost` — UI 自动化 Host，经 `ui_provider::command` 启动应用自带的原生 provider（`hosts/linux/src/lib.rs:78`）（`hosts/linux/src/ui_native.rs:42`）
+- 主入口是 `createRuntimeHostManager`，接收 `runtimeRoot`、`workspaceRoot` 与 `webVisitHost` 三个参数（`hosts/linux/src/lib.rs:55`）
+- 数据流向：`HostManager` 由 `LinuxFileSystemHost` 等 Linux tools 装配（`hosts/linux/src/lib.rs:68`）
 
 ## 核心机制
 
 ### Host 组装：一个入口与两类 tools
 
-`HostManager` 用 `LinuxFileSystemHost`、`LinuxHttpHost`、`LinuxSystemOperationHost` 与 `LinuxManagedRuntimeHost` 装配（`hosts/linux/src/lib.rs:75`）。
+`HostManager` 用 `LinuxFileSystemHost`、`LinuxHttpHost`、`LinuxSystemOperationHost` 与 `LinuxManagedRuntimeHost` 装配（`hosts/linux/src/lib.rs:68`）。
 同一份 `LinuxRuntimeStorageHost` 实例兼任 Host 密钥库与 `runtimeSqliteHost`（`hosts/linux/src/lib.rs:66`）。
-第二个 `LinuxHttpHost` 实例注册为 WebSocket Host（`hosts/linux/src/lib.rs:84`）。
-运行时组合注册 `NativeLocalInferenceHost` 为本地推理 Host（`hosts/linux/src/lib.rs:79`）。
-运行时组合注册 `ScriptUiAutomationHost` 为 UI 自动化 Host，`ui_provider` 把内嵌的 `ui_automation.py` 写到 runtimeRoot 下 ui-automation 内容哈希命名的子目录后用 python3 执行，窗口预览用同一命令（`hosts/linux/src/lib.rs:80`）（`hosts/linux/src/ui_provider.rs:24`）。
-HTTP 服务器、TCP 与串口 Host 直接取自 operit-host-native-common（`hosts/linux/src/lib.rs:85`）。
-`LinuxHostJavaScriptRuntimeHost` 是 operit-host-native-common 的 `NativeHostJavaScriptRuntimeHost` 的重导出（`hosts/linux/src/lib.rs:34`）。
-`LinuxHostRuntimeEventSchedulerHost` 与 `LinuxHostRuntimeTaskSchedulerHost` 是 operit-host-native-common 的重导出（`hosts/linux/src/lib.rs:36`）。
-服务发现 Host 使用 operit-host-native-common 的 `ServiceDiscoveryProvider`（`hosts/linux/src/lib.rs:97`）。
-`LinuxPluginSdkIpcHost` 注册为插件 SDK IPC Host（`hosts/linux/src/lib.rs:99`）。
+第二个 `LinuxHttpHost` 实例注册为 WebSocket Host（`hosts/linux/src/lib.rs:80`）。
+运行时组合注册 `NativeLocalInferenceHost` 为本地推理 Host（`hosts/linux/src/lib.rs:77`）。
+运行时组合注册 `LinuxUiAutomationHost` 为 UI 自动化 Host，`ui_provider::command` 启动应用目录下 operit-linux-ui 自带的原生 provider 程序（`hosts/linux/src/lib.rs:78`）（`hosts/linux/src/ui_native.rs:42`）（`hosts/linux/src/ui_provider.rs:5`）。
+HTTP 服务器、TCP 与串口 Host 直接取自 operit-host-native-common（`hosts/linux/src/lib.rs:81`）。
+`LinuxHostJavaScriptRuntimeHost` 是 operit-host-native-common 的 `NativeHostJavaScriptRuntimeHost` 的重导出（`hosts/linux/src/lib.rs:33`）。
+`LinuxHostRuntimeEventSchedulerHost` 与 `LinuxHostRuntimeTaskSchedulerHost` 是 operit-host-native-common 的重导出（`hosts/linux/src/lib.rs:35`）。
+服务发现 Host 使用 operit-host-native-common 的 `ServiceDiscoveryProvider`（`hosts/linux/src/lib.rs:94`）。
+`LinuxPluginSdkIpcHost` 注册为插件 SDK IPC Host（`hosts/linux/src/lib.rs:96`）。
 Linux Host crate 依赖 `operit-host-api`（`hosts/linux/Cargo.toml:18`）。
 Linux Host crate 依赖 `operit-host-native-common`，并启用 `tcp`、`serial`、`fs`、`http`、`scheduler`、`storage`、`app-install` 特性（`hosts/linux/Cargo.toml:19`）。
 Linux Host crate 依赖 `operit-host-native-plugin-sdk-ipc`（`hosts/linux/Cargo.toml:20`）。
@@ -60,8 +60,8 @@ Linux Host crate 依赖 `portable-pty` 0.9.0（`hosts/linux/Cargo.toml:21`）。
 
 `LinuxHttpHost` 内部持有 `NativeHttpHost`（`hosts/linux/src/tools/http/mod.rs:12`）。
 存储操作由 `delegate_runtime_storage` 宏转发给共享的 `NativeRuntimeStorageHost`（`hosts/linux/src/tools/storage/mod.rs:18`）。
-终端、文件系统、系统操作、音频、蓝牙由 Linux 自有实现提供（`hosts/linux/src/lib.rs:47`）。
-TTS 由 Linux 自有实现提供（`hosts/linux/src/lib.rs:52`）。
+终端、文件系统、系统操作、音频、蓝牙由 Linux 自有实现提供（`hosts/linux/src/lib.rs:46`）。
+TTS 由 Linux 自有实现提供（`hosts/linux/src/lib.rs:51`）。
 
 ### 终端：只要 bash 的 PTY
 
@@ -267,7 +267,7 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 ## 关键符号
 
 - `operit-host-linux-native` — Linux Host crate（`hosts/linux/Cargo.toml:2`）
-- `createRuntimeHostManager` — 组装 Linux 运行时 `HostManager` 的主入口（`hosts/linux/src/lib.rs:56`）
+- `createRuntimeHostManager` — 组装 Linux 运行时 `HostManager` 的主入口（`hosts/linux/src/lib.rs:55`）
 - `LinuxTerminalHost` — Linux PTY 终端 Host（`hosts/linux/src/tools/terminal/mod.rs:31`）
 - `LinuxFileSystemHost` — Linux 文件系统 Host（`hosts/linux/src/tools/fs/mod.rs:17`）
 - `LinuxManagedRuntimeHost` — Linux 托管运行时 Host（`hosts/linux/src/tools/runtime/mod.rs:17`）
@@ -281,8 +281,8 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 - `LinuxPluginSdkIpcHost` — Linux 插件 SDK IPC Host（`hosts/linux/src/plugin_sdk_ipc.rs:196`）
 - `LinuxWebVisitHost` — Linux 网页访问 Host（`hosts/linux/src/tools/browser/mod.rs:13`）
 - `LinuxBrowserAutomationHost` — Linux 浏览器自动化 Host（`hosts/linux/src/tools/browser/mod.rs:37`）
-- `NativeLocalInferenceHost` — 本地推理 Host（`hosts/linux/src/lib.rs:79`）
-- `ScriptUiAutomationHost` — UI 自动化 Host（`hosts/linux/src/lib.rs:80`）
+- `NativeLocalInferenceHost` — 本地推理 Host（`hosts/linux/src/lib.rs:77`）
+- `LinuxUiAutomationHost` — UI 自动化 Host（`hosts/linux/src/lib.rs:78`）
 - `captureScreenshotTo` — 截图字节经 VFS 能力写出（`hosts/linux/src/tools/system/mod.rs:138`）
 - `synthesizeSpeechBytes` — 导出合成音频字节（`hosts/linux/src/tools/tts/mod.rs:199`）
 - `PTY_OUTPUT_LIMIT` — PTY 输出缓冲上限，1024 * 1024 字节（`hosts/linux/src/tools/terminal/mod.rs:23`）
@@ -345,7 +345,6 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 - `hosts/linux/src/tools/tts/mod.rs`
 - `hosts/linux/src/plugin_sdk_ipc.rs`
 - `hosts/common/managed_runtime_process.rs`
-- `hosts/common/ui_automation.rs`
-- `hosts/linux/src/ui_automation.py`
+- `hosts/linux/src/ui_native.rs`
 - `hosts/linux/src/ui_provider.rs`
 - `core/crates/foundation/host-contract/src/TerminalCommand.rs`
