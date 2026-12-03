@@ -27,8 +27,8 @@ date: 2026-11-11
 - `SharedWatchEntry` — 一个共享 Watch 条目，恰好拥有一个上游 Watch，含最新快照与下游订阅者。`docs/device-net-routing-distribution.md:155`
 - `RoutedCoreRequest.ttl` — 路由请求的硬循环上限，初始值为合格顶点数。`docs/device-net-routing-distribution.md:108`
 - `NODE_SYNC_TARGET` — 对端同步调用的目标，值为 `$node.sync`。`core/crates/node/runtime/src/PeerSync.rs:5`
-- `PeerSyncMethod` — 对端同步的完整远程调用面枚举，含 17 个方法变体。`core/crates/node/runtime/src/PeerSync.rs:18`
-- `PeerSyncPushMethod` — 对端同步推送方法枚举，只有一个变体 `SyncReceiveBlob`。`core/crates/node/runtime/src/PeerSync.rs:104`
+- `PeerSyncMethod` — 对端同步的完整远程调用面枚举，含 19 个方法变体。`core/crates/node/runtime/src/PeerSync.rs:18`
+- `PeerSyncPushMethod` — 对端同步推送方法枚举，只有一个变体 `SyncReceiveBlob`。`core/crates/node/runtime/src/PeerSync.rs:112`
 - 主入口函数：路由决策由路由器按新调用、Watch 打开或 Push 打开触发重算；对端同步调用由 PeerSyncMethod 的 `request` 构建。`core/crates/node/runtime/src/PeerSync.rs:45`
 - 数据流向一句话：链路广告汇聚成链路状态图，Dijkstra 选出代价最小的下一跳，SnapshotShared 的 Watch 在共同中间节点分发，持久同步经路由图做向量时钟交换。`docs/device-net-routing-distribution.md:231`
 
@@ -83,14 +83,14 @@ date: 2026-11-11
 - 文档划分的模块职责表中，`operit-node-runtime/CoreNodeRouter` 为新操作选择路由并拥有 `SharedWatchHub`。`docs/device-net-routing-distribution.md:209`
 - 文档划分的模块职责表中，`operit-link` 与路由代码生成负责为每个真实 Core Watch 路由声明 `Unicast` 或 `SnapshotShared`。`docs/device-net-routing-distribution.md:210`
 - PeerSync.rs 实现类型化的对端同步协议，本地管理目标永不暴露。`core/crates/node/runtime/src/PeerSync.rs:1`
-- PeerSyncMethod 枚举包含 `SyncReadSnapshot`、`SyncReadCoverage`、`SyncRepairSnapshot`、`SyncOperationsSince`、`SyncApplyOperations`、`SyncBlobExists`、`SyncReadBlobChunk`、`SyncApplyImmediateBindingOperation`。`core/crates/node/runtime/src/PeerSync.rs:27`
-- 设备空间检查与即时执行绑定是控制面调用，不是复制持久业务数据的邀请。`core/crates/node/runtime/src/PeerSync.rs:36`
-- `SyncApplyOperations` 要求操作数组，参数无效时以 `PEER_SYNC_INVALID_OPERATIONS` 失败。`core/crates/node/runtime/src/PeerSync.rs:68`
-- `SyncReadSnapshot` 与 `SyncReadCoverage` 校验 `ReadSnapshot` 参数，`SyncRepairSnapshot` 校验 `RepairSnapshot` 参数，快照参数无效时以 `PEER_SYNC_INVALID_SNAPSHOT` 失败。`core/crates/node/runtime/src/PeerSync.rs:76`
-- 测试断言 `PeerSyncMethod` 经 `request` 与 `fromRequest` 往返后相等，且请求目标为 `NODE_SYNC_TARGET`。`core/crates/node/runtime/src/PeerSync.rs:147`
-- 测试断言 `startPairing` 不是对端同步操作，`PeerSyncMethod` 的 `fromRequest` 对其返回错误。`core/crates/node/runtime/src/PeerSync.rs:171`
-- 测试断言 `SyncApplyOperations` 拒绝含 `complete`、`forceApply`、`spaceMerge`、`firstJoin` 的参数。`core/crates/node/runtime/src/PeerSync.rs:176`
-- 测试断言对端同步推送只接受 `syncReceiveBlob`，`startListening` 被拒绝。`core/crates/node/runtime/src/PeerSync.rs:192`
+- PeerSyncMethod 枚举包含 `SyncReadSnapshot`、`SyncReadCoverage`、`SyncRepairSnapshot`、`SyncOperationsSince`、`SyncApplyOperations`、`SyncBlobExists`、`SyncReadBlobChunk`、`SyncApplyImmediateBindingOperation`、`SyncPrepareChatFiles`、`SyncChatFileBoundary`。`core/crates/node/runtime/src/PeerSync.rs:28`
+- 设备空间检查与即时执行绑定是控制面调用，不是复制持久业务数据的邀请。`core/crates/node/runtime/src/PeerSync.rs:37`
+- `SyncApplyOperations` 要求操作数组，参数无效时以 `PEER_SYNC_INVALID_OPERATIONS` 失败。`core/crates/node/runtime/src/PeerSync.rs:70`
+- `SyncReadSnapshot` 与 `SyncReadCoverage` 校验 `ReadSnapshot` 参数，`SyncRepairSnapshot` 校验 `RepairSnapshot` 参数，快照参数无效时以 `PEER_SYNC_INVALID_SNAPSHOT` 失败。`core/crates/node/runtime/src/PeerSync.rs:79`
+- 测试断言 `PeerSyncMethod` 经 `request` 与 `fromRequest` 往返后相等，且请求目标为 `NODE_SYNC_TARGET`。`core/crates/node/runtime/src/PeerSync.rs:155`
+- 测试断言 `startPairing` 不是对端同步操作，`PeerSyncMethod` 的 `fromRequest` 对其返回错误。`core/crates/node/runtime/src/PeerSync.rs:191`
+- 测试断言 `SyncApplyOperations` 拒绝含 `complete`、`forceApply`、`spaceMerge`、`firstJoin` 的参数。`core/crates/node/runtime/src/PeerSync.rs:196`
+- 测试断言对端同步推送只接受 `syncReceiveBlob`，`startListening` 被拒绝。`core/crates/node/runtime/src/PeerSync.rs:212`
 
 ## 关键符号
 
@@ -106,13 +106,13 @@ date: 2026-11-11
 - `PeerSyncMethod` — 对端同步的完整远程调用面枚举。`core/crates/node/runtime/src/PeerSync.rs:18`
 - `PeerSyncMethod` 的 `requiresStorageProvider` — 判断一个同步方法是否需要存储提供者。`core/crates/node/runtime/src/PeerSync.rs:39`
 - PeerSyncMethod 的 `request` — 用目标与序列化方法名构建 `CoreCallRequest`。`core/crates/node/runtime/src/PeerSync.rs:45`
-- PeerSyncMethod 的 `fromRequest` — 校验确切的对端方法与类型化操作信封。`core/crates/node/runtime/src/PeerSync.rs:57`
+- PeerSyncMethod 的 `fromRequest` — 校验确切的对端方法与类型化操作信封。`core/crates/node/runtime/src/PeerSync.rs:59`
 - `SyncRequest` — 同步请求的信封，字段为 `limit` 与 `force`。`core/crates/node/runtime/src/PeerSync.rs:9`
-- `ReadSnapshot` — 快照读取参数，字段为 `owner` 与 `token`。`core/crates/node/runtime/src/PeerSync.rs:87`
-- `RepairSnapshot` — 快照修复参数，字段为 `owner`、`expected` 与 `reference`。`core/crates/node/runtime/src/PeerSync.rs:93`
-- `ApplyOperations` — 操作应用参数，字段 `operations` 的类型为 `Vec<SyncOperation>`。`core/crates/node/runtime/src/PeerSync.rs:98`
-- `PeerSyncPushMethod` — 对端同步推送方法枚举，只有一个变体 `SyncReceiveBlob`。`core/crates/node/runtime/src/PeerSync.rs:104`
-- `PeerSyncPushMethod` 的 `fromRequest` — 只接受 `syncReceiveBlob` 推送。`core/crates/node/runtime/src/PeerSync.rs:191`
+- `ReadSnapshot` — 快照读取参数，字段为 `owner` 与 `token`。`core/crates/node/runtime/src/PeerSync.rs:95`
+- `RepairSnapshot` — 快照修复参数，字段为 `owner`、`expected` 与 `reference`。`core/crates/node/runtime/src/PeerSync.rs:101`
+- `ApplyOperations` — 操作应用参数，字段 `operations` 的类型为 `Vec<SyncOperation>`。`core/crates/node/runtime/src/PeerSync.rs:106`
+- `PeerSyncPushMethod` — 对端同步推送方法枚举，只有一个变体 `SyncReceiveBlob`。`core/crates/node/runtime/src/PeerSync.rs:112`
+- `PeerSyncPushMethod` 的 `fromRequest` — 只接受 `syncReceiveBlob` 推送。`core/crates/node/runtime/src/PeerSync.rs:211`
 
 ## 调用链
 
@@ -132,11 +132,11 @@ date: 2026-11-11
 14. 结束：完成事件关闭全部消费者并移除条目，最后一个消费者取消时关闭上游 Watch 并移除条目。`docs/device-net-routing-distribution.md:164`
 15. 持久同步：worker 先通过直连配对交换已认证的 Space 投影，再枚举经加权路由图可达的每个当前 Space 成员做向量时钟交换。`docs/device-net-routing-distribution.md:231`
 16. 对端同步调用：PeerSyncMethod 的 `request` 用 `NODE_SYNC_TARGET` 与序列化后的方法名构建 `CoreCallRequest`。`core/crates/node/runtime/src/PeerSync.rs:45`
-17. 对端同步校验：PeerSyncMethod 的 `fromRequest` 校验确切的对端方法与类型化操作信封，未知方法以 `PEER_SYNC_METHOD_DENIED` 失败。`core/crates/node/runtime/src/PeerSync.rs:57`
-18. 对端同步推送：`PeerSyncPushMethod` 的 `fromRequest` 只接受 `syncReceiveBlob` 推送。`core/crates/node/runtime/src/PeerSync.rs:191`
+17. 对端同步校验：PeerSyncMethod 的 `fromRequest` 校验确切的对端方法与类型化操作信封，未知方法以 `PEER_SYNC_METHOD_DENIED` 失败。`core/crates/node/runtime/src/PeerSync.rs:59`
+18. 对端同步推送：`PeerSyncPushMethod` 的 `fromRequest` 只接受 `syncReceiveBlob` 推送。`core/crates/node/runtime/src/PeerSync.rs:211`
 
 ## 来源
 
 - `docs/device-net-routing-distribution.md`（241 行，设计文档：定义多设备 Space 的路由与实时数据分发算法、链路状态、加权选路、分发类、共享 Watch 树、控制面与数据面、模块职责划分、验证拓扑与持久同步扇出；正文的路由与分发规则均为该文档的定义，不是逐行代码实现）
-- `core/crates/node/runtime/src/PeerSync.rs`（197 行，对端同步的类型化调用面：`PeerSyncMethod` 与 `PeerSyncPushMethod`、存储提供者判定、请求构建与校验、测试）
+- `core/crates/node/runtime/src/PeerSync.rs`（217 行，对端同步的类型化调用面：`PeerSyncMethod` 与 `PeerSyncPushMethod`、存储提供者判定、请求构建与校验、测试）
 - 否定性结论核验方法：本页对 `SharedWatchHub`、`RouteDecision`、`LinkAdvertisement` 的表述均限定为设计文档 `device-net-routing-distribution.md` 内的定义，不写成已实现的 Rust 符号。核验命令为 `grep -rn 'SharedWatchHub\|RouteDecision\|LinkAdvertisement' --include='*.rs' ~/workspace/Operit2`（2026-11-11，对基线 364d1d594）：`SharedWatchHub` 与 `RouteDecision` 在 Rust 源码中零命中；`LinkAdvertisement` 的 20 处命中全部是 `CoreSpaceLinkAdvertisement` 结构体、`publishLocalLinkAdvertisement` 与 `validateLinkAdvertisement` 函数名中的子串，没有名为 `LinkAdvertisement` 的独立 Rust 类型；另仅 `core/crates/persistence/store/src/CoreSpaceStore.rs:1001` 的注释提及 Dijkstra。

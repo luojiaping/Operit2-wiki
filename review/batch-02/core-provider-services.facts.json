@@ -129,11 +129,11 @@
   },
   {
     "fact": "fit_max_tokens_to_thinking_budget 在思考预算不小于 max_tokens 时，若用户显式设置了 max_tokens 则返回错误，否则把 max_tokens 扩为 budget 加 DEFAULT_MAX_TOKENS。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1326"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1316"
   },
   {
     "fact": "DEFAULT_MAX_TOKENS 是 4096。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1299"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1289"
   },
   {
     "fact": "build_serialized_history 先经 StructuredToolCallBridge::compileHistoryForProvider 编译历史。",
@@ -193,11 +193,11 @@
   },
   {
     "fact": "add_parameters 只写入 isEnabled 的模型参数。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:573"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:563"
   },
   {
     "fact": "请求头固定为 application/json 与 anthropic-version 2023-06-01。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:594"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:584"
   },
   {
     "fact": "x-api-key 请求头改由 key_getter 在 sendHttpRequest 里经 KeyAuthentication::Header 附加，headers 只拼固定头与 custom_headers。",
@@ -205,103 +205,103 @@
   },
   {
     "fact": "OpenAI 兼容口径下，prompt_tokens 需减去缓存 token 才得到 input_base。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:695"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:685"
   },
   {
     "fact": "Anthropic 口径下 input_tokens 本身不含缓存读与缓存创建，缓存创建 token 另行加回 input。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:736"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:726"
   },
   {
     "fact": "cached_input 取 cache_read_input_tokens，依次回退到 prompt_tokens_details/cached_tokens、input_tokens_details/cached_tokens、cached_tokens。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:663"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:653"
   },
   {
     "fact": "无 usage 字段时，token 计数回退到 TokenCacheManager 的本地状态。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:646"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:636"
   },
   {
     "fact": "ClaudeProvider 的 provider_model 返回以冒号拼接的 provider 标识与 model_name，绑定本地网关时 provider 标识为 LOCAL_GATEWAY，否则为 provider_type。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:786"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:776"
   },
   {
     "fact": "reset_token_counts 清零 TokenCacheManager、四项 token 计数，并把服务端上报的用量快照 reportedUsage 置空。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:800"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:790"
   },
   {
     "fact": "cancel_streaming 把 cancelled 置为真。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:808"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:798"
   },
   {
     "fact": "send_message 流式时经 Host 任务调度器以后台任务 \"claude-response-stream\" 发送，RequestCancelled 不视为终端失败，其他错误写入终端失败。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:825"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:815"
   },
   {
     "fact": "send_message 非流式时返回冷流，只在首次收集时执行一次请求。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:842"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:832"
   },
   {
     "fact": "calculate_input_tokens 用与发送时相同的序列化内容做预估，且不更新已存储的 token 计数。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:884"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:874"
   },
   {
     "fact": "send_streaming_message 在发送前发出 savepoint 修订。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:892"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:882"
   },
   {
     "fact": "流式重试时发出 rollback 修订并重置 token 计数。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:924"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:914"
   },
   {
     "fact": "流式重试要求 request.enable_retry 为真且未达 LlmRetryPolicy::MAX_RETRY_ATTEMPTS。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:925"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:915"
   },
   {
     "fact": "非流式重试失败时要求 `request.enable_retry` 为真，且新重试次数超过 `maxRetries` 即返回错误；上限取自 LlmRetryPolicy 的 MAX_RETRY_ATTEMPTS 常量。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:982"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:972"
   },
   {
     "fact": "非流式响应按有无 choices 字段区分 OpenAI 兼容与 Anthropic 两种解析：有 choices 按 OpenAI 口径算 usage，否则按 Anthropic 口径。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:997"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:987"
   },
   {
     "fact": "非流式响应由 parse_anthropic_non_streaming 生成内容，包成单块流返回。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1003"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:993"
   },
   {
     "fact": "process_streaming_response 对 JSON 媒体类型直接按非流式解析，否则按 SSE 解码。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1002"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:992"
   },
   {
     "fact": "\"[DONE]\" 事件标志流式响应完成。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1102"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1092"
   },
   {
     "fact": "message_stop 事件标志流式响应完成。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1235"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1225"
   },
   {
     "fact": "流在完成前结束时返回 ConnectionFailed。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1084"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1074"
   },
   {
     "fact": "content_block_start 的 tool_use 块仅在 enable_tool_call 为真时处理，转为随机标签名的 XML 工具调用标记。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1159"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1137"
   },
   {
     "fact": "thinking 内容块转为 <think> 标记包裹的思考文本。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1169"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1159"
   },
   {
     "fact": "parse_anthropic_non_streaming 把 text 与 thinking 块拼成文本，thinking 包在 <think> 标记内。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1259"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1249"
   },
   {
     "fact": "parse_anthropic_non_streaming 的 tool_use 块仅在 enable_tool_call 为真时转为随机标签名的 XML 标记。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1269"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1259"
   },
   {
     "fact": "无 content 数组时，parse_anthropic_non_streaming 回退读取 choices/0/message/content。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1247"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1237"
   },
   {
     "fact": "EnhancedAIService 持有 multi_service_manager、conversation_service、tool_handler。",
@@ -677,7 +677,7 @@
   },
   {
     "fact": "resolve_workspace_path_mappings 先按目录等价去重，再经 VisualFileSystem 校验并规范化路径，返回 WorkspacePathMapping 列表。",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:4159"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:4150"
   },
   {
     "fact": "ProviderFunctionModelBinding 含 providerId 与 modelId。",

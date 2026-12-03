@@ -64,7 +64,7 @@
     "ref": "tools/check_peer_protocol.py:50"
   },
   {
-    "fact": "core/peer-protocol.json 的 revisions 共 34 条。",
+    "fact": "core/peer-protocol.json 的 revisions 共 42 条。",
     "ref": "core/peer-protocol.json:2"
   },
   {
@@ -76,12 +76,12 @@
     "ref": "core/peer-protocol.json:4"
   },
   {
-    "fact": "core/peer-protocol.json 的最新 revision 为 version 34。",
-    "ref": "core/peer-protocol.json:136"
+    "fact": "core/peer-protocol.json 的最新 revision 为 version 42。",
+    "ref": "core/peer-protocol.json:168"
   },
   {
-    "fact": "core/peer-protocol.json 的最新 revision 的 hash 为 4ac3892ce0c9b6861df89ce7a234060e497a3a7c3d06558e8bd5f0451b929c1e。",
-    "ref": "core/peer-protocol.json:137"
+    "fact": "core/peer-protocol.json 的最新 revision 的 hash 为 d2dfdb8e68fac795933b0a1d92f04200ea74c5b1ae6130dd7b7ab20295026da7。",
+    "ref": "core/peer-protocol.json:169"
   },
   {
     "fact": "node-runtime 的 build.rs 只在启用 CARGO_FEATURE_ROUTE_CATALOG 特性时执行路由目录生成，否则直接返回。",
@@ -141,15 +141,15 @@
   },
   {
     "fact": "运行时只比较协议 version，指纹只在编译期检查，从不嵌入协议消息。",
-    "ref": "core/crates/node/runtime/src/PeerProtocol.rs:18"
+    "ref": "core/crates/node/runtime/src/PeerProtocol.rs:21"
   },
   {
     "fact": "requireCompatible 在本地 version 与 VERSION 不一致时返回 PEER_PROTOCOL_MISMATCH 错误。",
-    "ref": "core/crates/node/runtime/src/PeerProtocol.rs:20"
+    "ref": "core/crates/node/runtime/src/PeerProtocol.rs:23"
   },
   {
     "fact": "requireAdvertised 在协议声明缺失时返回 PEER_PROTOCOL_UPGRADE_REQUIRED 错误。",
-    "ref": "core/crates/node/runtime/src/PeerProtocol.rs:35"
+    "ref": "core/crates/node/runtime/src/PeerProtocol.rs:61"
   },
   {
     "fact": "单元测试确认纯软件发布（新旧清单相同）可以通过 check_revisions。",

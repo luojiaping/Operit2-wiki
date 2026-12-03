@@ -20,120 +20,120 @@
   "ref": "docs/android-root-shell.md:10"
  },
  {
-  "fact": "文档记载，AndroidPrivilegeAuthorization 要求显式用户同意加当前 UID 验证，不把持久化 true 当作永久授权",
+  "fact": "文档记载，AndroidPrivilegeAuthorization 的状态查询直接使用当前 su 配置验证 UID，识别 Root 管理器已授予的权限，不要求先在应用内保存配置，检测结果写入授权标记，持久化 true 本身不能证明当前仍有 Root 权限",
   "ref": "docs/android-root-shell.md:12"
  },
  {
-  "fact": "文档记载，未同意时状态查询不调用 su，以免打开界面就触发授权弹窗",
-  "ref": "docs/android-root-shell.md:13"
+  "fact": "文档记载，状态查询会执行 su 验证 UID，是否允许访问、是否弹出授权确认由 Root 管理器决定",
+  "ref": "docs/android-root-shell.md:12"
  },
  {
   "fact": "文档记载，Android 的授权检查和截图默认使用 RootAuto，遵循同一套设置",
-  "ref": "docs/android-root-shell.md:15"
- },
- {
-  "fact": "文档记载，自动选择优先复查最近成功的传输，首次探测遇到 KernelSU / APatch 的版本标识优先直接 exec，否则优先 libsu",
   "ref": "docs/android-root-shell.md:16"
  },
  {
-  "fact": "文档记载，失败时只在身份探测阶段尝试另一种执行方式",
+  "fact": "文档记载，自动选择优先复查最近成功的传输，首次探测遇到 KernelSU / APatch 的版本标识优先直接 exec，否则优先 libsu",
   "ref": "docs/android-root-shell.md:17"
  },
  {
-  "fact": "文档记载，版本输出、su 文件存在仅是 Root 迹象，实际授权必须满足 id -u 退出码为 0，且输出恰好为 0",
+  "fact": "文档记载，失败时只在身份探测阶段尝试另一种执行方式",
   "ref": "docs/android-root-shell.md:18"
  },
  {
-  "fact": "文档记载，授权成功或拒绝不会永久缓存，撤销权限后下次状态查询重新验证，拒绝后能重试",
-  "ref": "docs/android-root-shell.md:20"
+  "fact": "文档记载，版本输出、su 文件存在仅是 Root 迹象，实际授权必须满足 id -u 退出码为 0，且输出恰好为 0",
+  "ref": "docs/android-root-shell.md:19"
  },
  {
-  "fact": "文档记载，直接 exec 的用户命令在同一 su 进程内再次检查 UID，不允许降级成普通用户执行",
+  "fact": "文档记载，授权成功或拒绝不会永久缓存，撤销权限后下次状态查询重新验证，拒绝后能重试",
   "ref": "docs/android-root-shell.md:21"
  },
  {
-  "fact": "文档记载，用户命令启动后不会换传输重试，避免有副作用的命令执行两次",
+  "fact": "文档记载，直接 exec 的用户命令在同一 su 进程内再次检查 UID，不允许降级成普通用户执行",
   "ref": "docs/android-root-shell.md:22"
  },
  {
-  "fact": "文档记载，MethodChannel hostOnboardingRequestPermission 对 android.root 新增两个可选字段",
-  "ref": "docs/android-root-shell.md:26"
+  "fact": "文档记载，用户命令启动后不会换传输重试，避免有副作用的命令执行两次",
+  "ref": "docs/android-root-shell.md:23"
  },
  {
-  "fact": "文档记载，现有 Flutter 调用不传字段时沿用已保存设置，首次默认为自动模式",
+  "fact": "文档记载，MethodChannel hostOnboardingRequestPermission 对 android.root 新增两个可选字段",
   "ref": "docs/android-root-shell.md:27"
  },
  {
-  "fact": "文档记载，rootExecutionMode 取值 auto / libsu / exec，suCommand 接受自定义 su 命令",
-  "ref": "docs/android-root-shell.md:33"
+  "fact": "文档记载，现有 Flutter 调用不传字段时沿用已保存设置，首次默认为自动模式",
+  "ref": "docs/android-root-shell.md:28"
  },
  {
-  "fact": "文档记载，首次引导或「设置 → 工具 → 系统授权 → Root」点击「打开设置」，会显示 Android Host Material 3 配置窗口，界面只编辑 su 可执行文件路径",
-  "ref": "docs/android-root-shell.md:38"
+  "fact": "文档记载，rootExecutionMode 取值 auto / libsu / exec，suCommand 接受自定义 su 命令",
+  "ref": "docs/android-root-shell.md:34"
+ },
+ {
+  "fact": "文档记载，首次引导和「设置 → 工具 → 系统授权 → Root」自动检测当前配置（默认 su），成功显示「已授权」、失败显示「打开设置」，点击按钮显示 Android Host Material 3 配置窗口，界面只编辑 su 可执行文件路径",
+  "ref": "docs/android-root-shell.md:39"
  },
  {
   "fact": "文档记载，自定义 su 按参数列表解析，支持带空格的路径、引号、转义，不会作为 shell 表达式执行",
-  "ref": "docs/android-root-shell.md:44"
- },
- {
-  "fact": "文档记载，修改模式或命令会清除旧的用户同意标志，必须通过本次授权探测确认新配置",
   "ref": "docs/android-root-shell.md:48"
  },
  {
-  "fact": "文档记载，强制模式不会自动切换到另一种执行方式",
-  "ref": "docs/android-root-shell.md:49"
- },
- {
-  "fact": "文档记载，默认 su 在 PATH 不可执行时还会尝试存在的常见 su 绝对路径",
-  "ref": "docs/android-root-shell.md:50"
- },
- {
-  "fact": "文档记载，Owner execute_privileged_command 支持 root / root_auto，同时保留 root_libsu / root_exec / shizuku",
+  "fact": "文档记载，修改模式或命令会清除旧的授权标记，必须通过本次授权探测确认新配置",
   "ref": "docs/android-root-shell.md:52"
  },
  {
-  "fact": "文档记载，显式的 root_libsu 和 root_exec 保持指定传输，不会自动切换",
+  "fact": "文档记载，强制模式不会自动切换到另一种执行方式",
   "ref": "docs/android-root-shell.md:53"
  },
  {
-  "fact": "文档记载，授权请求总预算为 30 秒，已同意后的状态复查总预算为 10 秒，并放到后台线程",
+  "fact": "文档记载，默认 su 在 PATH 不可执行时还会尝试存在的常见 su 绝对路径",
+  "ref": "docs/android-root-shell.md:54"
+ },
+ {
+  "fact": "文档记载，Owner execute_privileged_command 支持 root / root_auto，同时保留 root_libsu / root_exec / shizuku",
   "ref": "docs/android-root-shell.md:56"
  },
  {
-  "fact": "文档记载，RootAuto 单条命令的传输探测与实际执行共用调用者传入的超时预算",
+  "fact": "文档记载，显式的 root_libsu 和 root_exec 保持指定传输，不会自动切换",
   "ref": "docs/android-root-shell.md:57"
  },
  {
-  "fact": "文档记载，Super Admin 的非 Linux/proot 终端走 hosts/android/src/terminal.rs，在创建系统 shell 会话时由 Rust 按 Root → Shizuku → 普通 sh 选择身份",
+  "fact": "文档记载，授权请求总预算为 30 秒，自动状态检测总预算为 10 秒，并放到后台线程",
+  "ref": "docs/android-root-shell.md:60"
+ },
+ {
+  "fact": "文档记载，RootAuto 单条命令的传输探测与实际执行共用调用者传入的超时预算",
   "ref": "docs/android-root-shell.md:61"
  },
  {
-  "fact": "文档记载，Root 身份在已有用户同意后重新用 id -u 验证直接 su argv，再通过该 argv 启动持久 PTY",
+  "fact": "文档记载，Super Admin 的非 Linux/proot 终端走 hosts/android/src/terminal.rs，在创建系统 shell 会话时由 Rust 按 Root → Shizuku → 普通 sh 选择身份",
   "ref": "docs/android-root-shell.md:65"
  },
  {
+  "fact": "文档记载，Root 身份在已有成功检测的授权标记后重新用 id -u 验证直接 su argv，再通过该 argv 启动持久 PTY",
+  "ref": "docs/android-root-shell.md:69"
+ },
+ {
   "fact": "文档记载，Shizuku 身份在 Root 当前不可用且已有 Shizuku 授权时，通过 IShizukuService.newProcess 直接启动终端进程",
-  "ref": "docs/android-root-shell.md:68"
+  "ref": "docs/android-root-shell.md:72"
  },
  {
   "fact": "文档记载，普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 /system/bin/sh",
-  "ref": "docs/android-root-shell.md:79"
+  "ref": "docs/android-root-shell.md:83"
  },
  {
   "fact": "文档记载，终端创建不会主动发起新的授权申请，身份在会话创建时确定，后续命令不重新路由",
-  "ref": "docs/android-root-shell.md:81"
+  "ref": "docs/android-root-shell.md:85"
  },
  {
   "fact": "文档记载，Shizuku 的默认工作目录从应用私有目录调整为 /sdcard，不携带应用私有动态库路径",
-  "ref": "docs/android-root-shell.md:84"
+  "ref": "docs/android-root-shell.md:88"
  },
  {
   "fact": "文档记载，没有 Kotlin 编译器时 Python 测试显式报告 skipped，不将其视为行为验证通过",
-  "ref": "docs/android-root-shell.md:132"
+  "ref": "docs/android-root-shell.md:136"
  },
  {
   "fact": "文档记载，Magisk / KernelSU / APatch 真机验证仍需进行，JVM 测试不能替代设备级兼容性验证",
-  "ref": "docs/android-root-shell.md:134"
+  "ref": "docs/android-root-shell.md:138"
  },
  {
   "fact": "文档记载，iOS 性能采样对象是 iPhone 18 Pro Max / iOS 27 模拟器，进程 PID 31239，沿用 lib/main.dart 与 deepseek-flash 配置",

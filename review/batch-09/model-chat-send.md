@@ -166,13 +166,13 @@ date: 2026-11-11
 - 文档写明隔离的助手消息按其持久化 participant ID 在已认证配置 owner 下归属，其他 participant 的有序 Markdown 发言成为前缀为 [From role: name] 的用户参考上下文。`docs/chat-send-api.md:295`
 - 文档写明其他 participant 的 thinking、status 与工具协议被排除，群组用户输入前缀为 [From user]。`docs/chat-send-api.md:299`
 - 文档写明投影从最新摘要开始，不从改名卡片、重复显示名或当前群组成员推断历史作者，缺失必需作者或显示身份是错误。`docs/chat-send-api.md:301`
-- 文档写明最终回复后 Core 刷新会话窗口并检查每个已配置模型的已启用摘要阈值，超阈值调度一个已有的规范摘要任务且 `autoContinue` 为 false。`docs/chat-send-api.md:305`
-- 文档写明该 API 不含角色卡群组概念。`docs/chat-send-api.md:309`
+- 文档写明最终回复后 Core 检查已配置的摘要阈值：单参与者用持久化聊天窗口（同发送前检查），多参与者才刷新会话窗口并检查每个已配置模型的阈值，超阈值调度规范摘要任务且 `autoContinue` 为 false。`docs/chat-send-api.md:305`
+- 文档写明该 API 不含角色卡群组概念。`docs/chat-send-api.md:311`
 
 ### 原生存储宿主
 
-- 文档写明原生存储宿主用标准库 `File::lock` 与 `File::try_lock`（Rust 1.89 最低）而不是 `fs2`。`docs/chat-send-api.md:312`
-- 文档写明争用的租约仍归活动进程所有，其他锁错误经宿主 API 传播。`docs/chat-send-api.md:313`
+- 文档写明原生存储宿主用标准库 `File::lock` 与 `File::try_lock`（Rust 1.89 最低）而不是 `fs2`。`docs/chat-send-api.md:315`
+- 文档写明争用的租约仍归活动进程所有，其他锁错误经宿主 API 传播。`docs/chat-send-api.md:316`
 
 ### 验证范围
 

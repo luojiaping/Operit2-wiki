@@ -52,7 +52,7 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 因此 `Provider` 凭证存在随配置同步的路径，不要把 `Provider` 凭证与设备身份、配对密钥、操作系统权限统称不复制，见 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2100`。
 以上同步路径只核对到代码，未做真实双设备同步实验。
 `Full` 只表示 AI 能力限制放宽，不表示 `Host` 提权，也不能创造操作系统没有的能力，见 `README.md:129`。
-设备身份、配对 secret 和 `Host` 授权保持节点本地，`Space` 成员资格不授予其他节点直接读取本机文件或终端的能力，见 `docs/core-node-space-binding-architecture.md:477`。
+设备身份、配对 secret 和 `Host` 授权保持节点本地，`Space` 成员资格不授予其他节点直接读取本机文件或终端的能力，见 `docs/core-node-space-binding-architecture.md:487`。
 
 ### 不搬迁运行中的东西
 
@@ -65,8 +65,8 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 
 ### Binding 只决定下一步，不移动数据
 
-`Binding` 只表达一句话：这个 key 对应的下一次路由执行由哪个 `CoreNode` 完成，见 `docs/core-node-space-binding-architecture.md:146`。`Binding` 不表示业务数据位于目标节点，见 `docs/core-node-space-binding-architecture.md:151`。同一个 Agent 的不同聊天可以绑定不同 `CoreNode`，切换 `Binding` 不会移动 Agent，也不会移动其对话，见 `docs/core-node-space-binding-architecture.md:155`。`Binding` 改变不移动数据，见 `docs/core-node-space-binding-architecture.md:487`。一个 chat 的同一执行轮次只有一个 `CoreNode` 可以推进，见 `docs/core-node-space-binding-architecture.md:489`。
-架构文档把 `Binding` 目标不可达时由发起设备原子接管列为必须保持的约束，显式设备调用仍返回明确错误，见 `docs/core-node-space-binding-architecture.md:493`。
+`Binding` 只表达一句话：这个 key 对应的下一次路由执行由哪个 `CoreNode` 完成，见 `docs/core-node-space-binding-architecture.md:146`。`Binding` 不表示业务数据位于目标节点，见 `docs/core-node-space-binding-architecture.md:151`。同一个 Agent 的不同聊天可以绑定不同 `CoreNode`，切换 `Binding` 不会移动 Agent，也不会移动其对话，见 `docs/core-node-space-binding-architecture.md:155`。`Binding` 改变不移动数据，见 `docs/core-node-space-binding-architecture.md:497`。一个 chat 的同一执行轮次只有一个 `CoreNode` 可以推进，见 `docs/core-node-space-binding-architecture.md:499`。
+架构文档把 `Binding` 目标不可达时由发起设备原子接管列为必须保持的约束，显式设备调用仍返回明确错误，见 `docs/core-node-space-binding-architecture.md:503`。
 `effectiveBinding` 在目标不可达时只修改返回副本的 `nodeId`，不写回持久化 `Binding`，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:452`。
 `generation` 只在比较写入成功后递增，见 `docs/core-node-space-binding-architecture.md:176`。
 因此该基线实现只支持本次选择本地执行，不能承诺持久化 `Binding` 已完成原子接管，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:452`。

@@ -217,27 +217,27 @@
   },
   {
     "fact": "设备身份、配对 secret 和 Host 授权保持节点本地，Space 成员资格不授予其他节点直接读取本机文件或终端的能力",
-    "ref": "docs/core-node-space-binding-architecture.md:477"
-  },
-  {
-    "fact": "Binding 只决定 chat 的下一步执行节点",
-    "ref": "docs/core-node-space-binding-architecture.md:486"
-  },
-  {
-    "fact": "Binding 改变不移动数据",
     "ref": "docs/core-node-space-binding-architecture.md:487"
   },
   {
+    "fact": "Binding 只决定 chat 的下一步执行节点",
+    "ref": "docs/core-node-space-binding-architecture.md:496"
+  },
+  {
+    "fact": "Binding 改变不移动数据",
+    "ref": "docs/core-node-space-binding-architecture.md:497"
+  },
+  {
     "fact": "一个 chat 的同一执行轮次只有一个 CoreNode 可以推进",
-    "ref": "docs/core-node-space-binding-architecture.md:489"
+    "ref": "docs/core-node-space-binding-architecture.md:499"
   },
   {
     "fact": "两两配对仍是所有直接网络信任的基础",
-    "ref": "docs/core-node-space-binding-architecture.md:491"
+    "ref": "docs/core-node-space-binding-architecture.md:501"
   },
   {
     "fact": "架构文档将 Binding 目标不可达时由发起设备原子接管列为必须保持的约束，显式设备调用仍返回明确错误",
-    "ref": "docs/core-node-space-binding-architecture.md:493"
+    "ref": "docs/core-node-space-binding-architecture.md:503"
   },
   {
     "fact": "effectiveBinding 在绑定目标不可达时只修改返回副本的 nodeId，不写回持久化 Binding",

@@ -14,7 +14,7 @@ Apple Host 的 crate 名为 `operit-host-apple-native`（`hosts/apple/Cargo.toml
 浏览器 Host 只在 macOS 下导出（`hosts/apple/src/lib.rs:23`）。
 托管运行时 Host 只在 macOS 下导出（`hosts/apple/src/lib.rs:29`）。
 沙盒状态由 `processIsolation` 在运行时判定，决定文件与终端的可用范围（`hosts/apple/src/sandbox.rs:6`）。
-macOS 壳把 Apple Host 重命名为 Macos* 导出，并以 `createRuntimeHostManager` 组装运行时 Host 管理器（`hosts/macos/src/lib.rs:48`）。
+macOS 壳把 Apple Host 重命名为 Macos* 导出，并以 `createRuntimeHostManager` 组装运行时 Host 管理器（`hosts/macos/src/lib.rs:52`）。
 iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[host-ios|iOS Host 与 ARM64 Linux 运行时]]（`hosts/apple/src/tools/terminal/mod.rs:43`）。
 
 ## AI 速览
@@ -34,8 +34,8 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - `AppleTtsPlaybackHost` — TTS 播放 Host（`hosts/apple/src/tools/tts/mod.rs:25`）。
 - `AppleLocalInferenceHost` — 本地推理 Host（`hosts/apple/src/tools/local_inference/mod.rs:20`）。
 - `AppleServiceDiscoveryHost` — Bonjour 服务发现 Host（`hosts/apple/src/service_discovery.rs:142`）。
-- 主入口：`createRuntimeHostManager`（`hosts/macos/src/lib.rs:46`）。
-- 数据流向：Core 调 `HostManager` 注册的 Host → Host 调系统命令、系统框架或应用方回调 → 结果返回 Core（`hosts/macos/src/lib.rs:55`）。
+- 主入口：`createRuntimeHostManager`（`hosts/macos/src/lib.rs:52`）。
+- 数据流向：Core 调 `HostManager` 注册的 Host → Host 调系统命令、系统框架或应用方回调 → 结果返回 Core（`hosts/macos/src/lib.rs:59`）。
 
 ## 核心机制
 
@@ -47,7 +47,7 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - 托管运行时 Host 只在 macOS 下导出（`hosts/apple/src/lib.rs:29`）。
 - `chromium_browser` 模块只在 macOS 下编译（`hosts/apple/src/lib.rs:5`）。
 - 开启 `arm64-runtime` 特性且目标为 macOS aarch64 时，lib.rs 把 iOS 的桥接模块引入复用（`hosts/apple/src/lib.rs:43`）。
-- macOS 壳把 `AppleFileSystemHost` 重命名为 `MacosFileSystemHost` 导出（`hosts/macos/src/lib.rs:23`）。
+- macOS 壳把 `AppleFileSystemHost` 重命名为 `MacosFileSystemHost` 导出（`hosts/macos/src/lib.rs:29`）。
 
 ### 沙盒判定与文件能力
 
@@ -72,7 +72,7 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - 代码搜索以 `BinaryDetection::quit` 在 NUL 字节处停止，并以 `maxResults` 限制匹配数（`hosts/common/operit-host-native-filesystem/src/grep.rs:38`）。
 - 压缩用 `CompressionMethod::Deflated`（`hosts/apple/src/tools/fs/mod.rs:356`）。
 - 解压用 `enclosed_name` 校验 zip 条目路径（`hosts/apple/src/tools/fs/mod.rs:392`）。
-- 入门要求只有通知一项，`isRequired` 为 `true`，初始状态为 `Missing`（`hosts/apple/src/tools/fs/mod.rs:601`）。
+- 入门要求通知项 `isRequired` 为 `true` 且初始状态 `Missing`，macOS 另加屏幕录制、辅助功能与自动化三项可选要求（`hosts/apple/src/tools/fs/mod.rs:605`）。
 - 能力列表含 `fs.read`、`fs.write`、`fs.search` 与 `fs.archive`（`hosts/apple/src/tools/fs/mod.rs:497`）。
 - 能力列表含 `system.notifications.send`、`system.location` 与 `ocr.recognition`（`hosts/apple/src/tools/fs/mod.rs:509`）。
 - 能力列表含 `runtime.process`、`runtime.storage` 与 `runtime.sqlite`（`hosts/apple/src/tools/fs/mod.rs:512`）。
@@ -270,21 +270,21 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - `AppleTtsPlaybackCommand` — TTS 播放命令，含命令名、音频路径与播放请求（`hosts/apple/src/tools/tts/mod.rs:13`）。
 - `AppleServiceDiscoveryHost` — Bonjour 服务发现 Host（`hosts/apple/src/service_discovery.rs:142`）。
 - `AppleFileOpener` — 打开单个文件的回调函数类型（`hosts/apple/src/tools/fs/mod.rs:22`）。
-- `createRuntimeHostManager` — macOS 的运行时 Host 管理器组装入口（`hosts/macos/src/lib.rs:46`）。
+- `createRuntimeHostManager` — macOS 的运行时 Host 管理器组装入口（`hosts/macos/src/lib.rs:52`）。
 - `processIsolation` — 进程沙盒状态判定（`hosts/apple/src/sandbox.rs:6`）。
 
 ## 调用链
 
 ### macOS 运行时 Host 管理器组装
 
-1. 调用方传入 `runtimeRoot`、`workspaceRoot` 与外部的 `webVisitHost`，调用 `createRuntimeHostManager`（`hosts/macos/src/lib.rs:48`）。
-2. 以 `MacosRuntimeStorageHost::new(runtimeRoot, workspaceRoot)` 创建运行时存储 Host（`hosts/macos/src/lib.rs:54`）。
-3. 同一个存储实例被 `clone` 为存储写入、SQLite 存储与密钥库 Host（`hosts/macos/src/lib.rs:56`）。
-4. `withFileSystemWebVisitSystemOperationAndManagedRuntimeHosts` 一次注册文件系统、网页访问、HTTP、系统操作、托管运行时、运行时存储与 SQLite 存储（`hosts/macos/src/lib.rs:61`）。
-5. 链式注册 `NativeLocalInferenceHost` 作本地推理 Host（`hosts/macos/src/lib.rs:67`）。
-6. 链式注册 `ScriptUiAutomationHost` 作 UI 自动化 Host（`hosts/macos/src/lib.rs:68`）。
-7. 链式注册密钥库、WebSocket、HTTP 服务器、TCP 与串口 Host（`hosts/macos/src/lib.rs:80`）。
-8. 链式注册归档暂存、存储写入、运行时事件、事件调度器、JS 运行时、服务发现、任务调度器与插件 SDK IPC Host（`hosts/macos/src/lib.rs:88`）。
+1. 调用方传入 `runtimeRoot`、`workspaceRoot` 与外部的 `webVisitHost`，调用 `createRuntimeHostManager`（`hosts/macos/src/lib.rs:52`）。
+2. 以 `MacosRuntimeStorageHost::new(runtimeRoot, workspaceRoot)` 创建运行时存储 Host（`hosts/macos/src/lib.rs:61`）。
+3. 同一个存储实例被 `clone` 为存储写入、SQLite 存储与密钥库 Host（`hosts/macos/src/lib.rs:62`）。
+4. `withFileSystemWebVisitSystemOperationAndManagedRuntimeHosts` 一次注册文件系统、网页访问、HTTP、系统操作、托管运行时、运行时存储与 SQLite 存储（`hosts/macos/src/lib.rs:65`）。
+5. 链式注册 `NativeLocalInferenceHost` 作本地推理 Host（`hosts/macos/src/lib.rs:74`）。
+6. 链式注册 `ScriptUiAutomationHost` 作 UI 自动化 Host（`hosts/macos/src/lib.rs:75`）。
+7. 链式注册密钥库、WebSocket、HTTP 服务器、TCP 与串口 Host（`hosts/macos/src/lib.rs:87`）。
+8. 链式注册归档暂存、存储写入、运行时事件、事件调度器、JS 运行时、服务发现、任务调度器与插件 SDK IPC Host（`hosts/macos/src/lib.rs:95`）。
 
 ### 文件打开
 

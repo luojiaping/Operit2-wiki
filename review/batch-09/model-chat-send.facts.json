@@ -488,20 +488,20 @@
     "ref": "docs/chat-send-api.md:301"
   },
   {
-    "fact": "文档写明最终回复后 Core 刷新会话窗口并检查每个已配置模型的已启用摘要阈值，超阈值调度一个已有的规范摘要任务且 autoContinue 为 false",
+    "fact": "文档写明最终回复后 Core 检查已配置的摘要阈值：单参与者用持久化聊天窗口（同发送前检查），多参与者才刷新会话窗口并检查每个已配置模型的阈值，超阈值调度规范摘要任务且 autoContinue 为 false",
     "ref": "docs/chat-send-api.md:305"
   },
   {
     "fact": "文档写明该 API 不含角色卡群组概念",
-    "ref": "docs/chat-send-api.md:309"
+    "ref": "docs/chat-send-api.md:311"
   },
   {
     "fact": "文档写明原生存储宿主用标准库 File::lock 与 File::try_lock（Rust 1.89 最低）而不是 fs2",
-    "ref": "docs/chat-send-api.md:312"
+    "ref": "docs/chat-send-api.md:315"
   },
   {
     "fact": "文档写明争用的租约仍归活动进程所有，其他锁错误经宿主 API 传播",
-    "ref": "docs/chat-send-api.md:313"
+    "ref": "docs/chat-send-api.md:316"
   },
   {
     "fact": "文档写明 `send_message` 工具接受 `hide_user_message: true` 时 Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，同时在持久化历史与模型上下文中保留原始 parts",

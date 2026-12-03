@@ -16,7 +16,7 @@ date: 2026-11-11
 - `core/peer-protocol.json` 是协议版本及 SHA-256 指纹的唯一记录。`docs/peer-protocol-versioning.md:9`
 - 构建只扫描带 `operit_core_route` 注解的方法签名与路由元数据。`docs/peer-protocol-versioning.md:10`
 - 旧的 `sources` 全文扫描与 `schemaRoots` 泛类型扫描已经移除。`docs/peer-protocol-versioning.md:21`
-- 最新协议版本为 `version` 34。`core/peer-protocol.json:136`
+- 最新协议版本为 `version` 42。`core/peer-protocol.json:168`
 - 协议版本不匹配返回 `PEER_PROTOCOL_MISMATCH`。`docs/peer-protocol-versioning.md:91`
 - 缺少协议声明返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`docs/peer-protocol-versioning.md:92`
 - 同步总览见 [[sync-overview|同步总览：Space 持久化同步]]。`docs/peer-protocol-versioning.md:3`
@@ -25,8 +25,8 @@ date: 2026-11-11
 
 - `core/peer-protocol.json` — 协议版本及 SHA-256 指纹的唯一记录。`docs/peer-protocol-versioning.md:9`
 - `operit_core_route` — 构建只提取带此注解的方法签名与路由元数据。`docs/peer-protocol-versioning.md:10`
-- `revisions` — 版本与 hash 的历史记录，共 34 条。`core/peer-protocol.json:2`
-- 最新记录为 `version` 34，hash 为 `4ac3892ce0c9b6861df89ce7a234060e497a3a7c3d06558e8bd5f0451b929c1e`。`core/peer-protocol.json:136`
+- `revisions` — 版本与 hash 的历史记录，共 42 条。`core/peer-protocol.json:2`
+- 最新记录为 `version` 42，hash 为 `d2dfdb8e68fac795933b0a1d92f04200ea74c5b1ae6130dd7b7ab20295026da7`。`core/peer-protocol.json:168`
 - `operit-peer-session-fragments-v1` — v24 纳入指纹的认证会话分块修订标识。`docs/peer-protocol-versioning.md:30`
 - `maxMessageBytes` — 只限制一条物理 Link 报文，不再是认证后逻辑消息的大小上限。`docs/peer-protocol-versioning.md:42`
 - `PEER_PROTOCOL_MISMATCH` — 协议版本不匹配时返回的错误。`docs/peer-protocol-versioning.md:91`
@@ -73,7 +73,7 @@ date: 2026-11-11
 ## 关键符号
 
 - `operit_core_route` — 构建只提取带此注解的方法签名与路由元数据。`docs/peer-protocol-versioning.md:10`
-- `revisions` — 版本与 hash 的历史记录，共 34 条。`core/peer-protocol.json:2`
+- `revisions` — 版本与 hash 的历史记录，共 42 条。`core/peer-protocol.json:2`
 - `operit-peer-session-fragments-v1` — v24 纳入指纹的认证会话分块修订标识。`docs/peer-protocol-versioning.md:30`
 - `maxMessageBytes` — 只限制一条物理 Link 报文。`docs/peer-protocol-versioning.md:42`
 - `$peer.session/data` — 认证会话分块的发送信封。`docs/peer-protocol-versioning.md:47`

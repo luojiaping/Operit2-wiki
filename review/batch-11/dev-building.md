@@ -44,7 +44,7 @@ date: 2026-11-11
 - 通用工具要求 Rust stable 工具链，经 `rustup` 安装。`BUILDING.md:23`
 - 通用工具要求 Python 虚拟环境位于 `.venv`。`BUILDING.md:24`
 - 通用工具要求 Node.js 24 且启用 Corepack。`BUILDING.md:25`
-- `pnpm` 10.7.0 用于 `plugins/packages/buildin/workflow`。`BUILDING.md:26`
+- `pnpm` 12.23.0 用于 `plugins/packages/buildin/workflow`。`BUILDING.md:26`
 - 通用工具要求 Git。`BUILDING.md:27`
 - Windows 桌面 CLI 构建要求 Visual Studio 2022 C++ 构建工具。`BUILDING.md:33`
 - Windows 桌面 CLI 构建要求 MSVC x64 与 ARM64 组件。`BUILDING.md:34`
@@ -62,14 +62,14 @@ date: 2026-11-11
 ### 钉死的构建输入
 
 - BUILDING.md 把下列值称为仓库构建契约（repository build contract），基线于 2026 年 9 月 27 日验证通过；后续依赖变更仍需各自的平台构建与运行时冒烟测试。`BUILDING.md:131`
-- 钉死的 Flutter SDK 是 AAswordman/flutter-ohos 的 3.41.10-ohos-0.0.2-beta.operit.1，来源是 `apps/flutter/app/.fvmrc`，经 FVM 安装。`BUILDING.md:137`
+- 钉死的 Flutter SDK 是 AAswordman/flutter-ohos 的 3.41.10-ohos-0.0.2-beta.operit.14，来源是 `apps/flutter/app/.fvmrc`，经 FVM 安装。`BUILDING.md:137`
 - 钉死的 FVM 是 4.3.0，来源是 Flutter CI 工作流中的 `FVM_VERSION`。`BUILDING.md:138`
 - 钉死的 Dart SDK 是 `^3.10.8`，来源是 `apps/flutter/app/pubspec.yaml`，由钉死的 Flutter SDK 提供。`BUILDING.md:139`
 - 钉死的 Rust 工具链是 1.95.0，来源是 `.github/workflows/` 中的 `RUST_TOOLCHAIN_VERSION`，经 rustup 安装。`BUILDING.md:140`
 - 钉死的 Node.js 是 24，来源是 CI 工作流中的 `actions/setup-node`。`BUILDING.md:141`
 - 钉死的 Java 是 Temurin 17，来源是 `.github/workflows/android-flutter-build.yml` 中的 `actions/setup-java`。`BUILDING.md:142`
 - 钉死的 Gradle 是 8.14，来源是 `apps/flutter/app/android/gradle/wrapper/gradle-wrapper.properties`。`BUILDING.md:143`
-- 钉死的工作流包管理器是 pnpm 10.7.0，来源是 `plugins/packages/buildin/workflow/package.json`。`BUILDING.md:144`
+- 钉死的工作流包管理器是 pnpm 12.23.0，来源是 `plugins/packages/buildin/workflow/package.json`。`BUILDING.md:144`
 - Dart 依赖版本与托管包校验和记录在 `apps/flutter/app/pubspec.lock`；托管包使用 `https://pub.dev`。`BUILDING.md:149`
 - 本地 Dart 包从 `apps/flutter/thirdparty` 解析；Git Dart 包使用 `pubspec.yaml` 与 `pubspec.lock` 中记录的仓库 URL 与提交。`BUILDING.md:151`
 - 工作流 JavaScript 依赖由 `package.json` 钉死、由 `plugins/packages/buildin/workflow/pnpm-lock.yaml` 解析；生成的许可清单 `resources/THIRD_PARTY_NOTICES.txt` 从该 lockfile 重新生成，不得手工编辑。`BUILDING.md:155`
@@ -103,7 +103,7 @@ date: 2026-11-11
 - Flutter 平台构建通过原生构建钩子自动运行该同步；CLI 构建脚本（`build_cli_*.py`、`tools/release/build_release.py`）在 `cargo build` 之前运行它。`BUILDING.md:217`
 - 手工运行 `cargo build --release` 而不做该步骤时，资产缺失或过期会在 `build.rs` 中失败；调试用的 `cargo check` 只警告；CLI 打包还会拒绝遗漏任一生成资产名的二进制。`BUILDING.md:219`
 - 不得在机器之间复制插件资产目录：过期快照构建出的 binary 其插件集与源码树静默不一致。`BUILDING.md:221`
-- 内置工作流插件是 pnpm 项目，其 `package.json` 把包管理器钉死为 pnpm 10.7.0；本地命令使用 Corepack 以遵守该钉死版本。`BUILDING.md:227`
+- 内置工作流插件是 pnpm 项目，其 `package.json` 把包管理器钉死为 pnpm 12.23.0；本地命令使用 Corepack 以遵守该钉死版本。`BUILDING.md:227`
 - pnpm lockfile 是依赖的事实来源；该包内不使用 npm。`BUILDING.md:228`
 - 工作流包目录下的命令是 `corepack pnpm --version`、`corepack pnpm install --frozen-lockfile`、`corepack pnpm run pack:toolpkg` 与 `corepack pnpm run test:web`。`BUILDING.md:234`
 - `plugins/tools/sync_plugin_packages.py` 通过 Corepack 调用该包构建，因此自动化同步使用 `package.json` 中钉死的版本。`BUILDING.md:239`
@@ -180,7 +180,7 @@ date: 2026-11-11
 - Windows 本地 Android 构建要求开启 Developer Mode：FVM 为钉死的 SDK 创建目录符号链接（`.fvm/flutter_sdk`），无此权限时 `fvm install` 以 `errno 1314` 失败；目录 junction 不是替代品，staging 检查使用 `Path.is_symlink()`。`BUILDING.md:598`
 - 构建依赖 crate（`tree-sitter-*`、`ring`）在 `cargo build` 期间为主机编译 C 代码；rustup 自带的 `gcc.exe` 不能编译 C。`BUILDING.md:602`
 - Windows 本地 Android 构建安装完整 MinGW 工具链（例如 `scoop install mingw-winlibs`）或 MSVC Build Tools，并使其在 Gradle 守护进程启动之前位于 PATH 上；守护进程缓存启动时的环境，改 PATH 后重启它（对 `java` 做 `Stop-Process`）。`BUILDING.md:605`
-- 插件同步钩子调用 `corepack pnpm`，项目把 `packageManager` 钉死为 `pnpm@10.7.0`；PATH 上其他 pnpm 安装（scoop/npm shim）会遮蔽 corepack 并以版本检查失败中止。`BUILDING.md:608`
+- 插件同步钩子调用 `corepack pnpm`，项目把 `packageManager` 钉死为 `pnpm@12.23.0`；PATH 上其他 pnpm 安装（scoop/npm shim）会遮蔽 corepack 并以版本检查失败中止。`BUILDING.md:608`
 - 工作流插件依赖在 Gradle 插件同步钩子运行前安装：在 `plugins\packages\buildin\workflow` 目录运行 `corepack pnpm install --frozen-lockfile`。`BUILDING.md:616`
 - Android 运行时（rootfs）产物 `liboperit_busybox.so`、`liboperit_proot.so` 与 `rootfs.tar.gz.bin` 由 CI 经 `tools/android-runtime/build_alpine_rootfs_wsl.sh` 产生且要求 WSL；缺失时 Gradle 检查 `requiredOperitAndroidRuntimeLibraries` 失败。`BUILDING.md:620`
 - Rust 桥构建为 `aarch64-linux-android` 运行 bindgen（`rquickjs-sys` 带 `bindgen` 特性），在构建时加载 `libclang.dll`；CI 从 nuget.org 把它制备进 `target/operit-build-tools`。`BUILDING.md:625`
@@ -200,7 +200,7 @@ date: 2026-11-11
 ### OpenHarmony
 
 - OpenHarmony 构建要求 OpenHarmony Flutter SDK，位于 `https://github.com/AAswordman/flutter-ohos.git`。`BUILDING.md:685`
-- 全部平台使用钉死的 Operit fork 发布 3.41.10-ohos-0.0.2-beta.operit.1，在 `apps/flutter/app/.fvmrc` 中配置；FVM 把带标签的源码安装到 `.fvm/flutter_sdk`。`BUILDING.md:688`
+- 全部平台使用钉死的 Operit fork 发布 3.41.10-ohos-0.0.2-beta.operit.14，在 `apps/flutter/app/.fvmrc` 中配置；FVM 把带标签的源码安装到 `.fvm/flutter_sdk`。`BUILDING.md:688`
 - 检出后在 `apps/flutter/app` 运行 `fvm install --skip-pub-get` 与 `fvm flutter precache --web --ohos`。`BUILDING.md:692`
 - 用户环境提供 FVM 4.3.0（经 Pub 缓存 bin 目录在 PATH 上）、经 Flutter 或 Dart SDK bin 目录在 PATH 上的 `dart`、指向 OpenHarmony SDK 根的 `OHOS_SDK_HOME`，以及在 PATH 上供 `hdc` 使用的所选 OpenHarmony SDK `toolchains` 目录。`BUILDING.md:697`
 - 更改用户环境变量后重启终端或 IDE，使新进程继承它们。`BUILDING.md:703`

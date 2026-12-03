@@ -289,11 +289,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `ArchiveStagingHost`",
-    "ref": "hosts/linux/src/lib.rs:91"
+    "ref": "hosts/linux/src/lib.rs:85"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `ArchiveStagingHost`",
-    "ref": "hosts/macos/src/lib.rs:86"
+    "ref": "hosts/macos/src/lib.rs:93"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `ArchiveStagingHost`",
@@ -317,7 +317,7 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `AudioPlaybackHost`",
-    "ref": "hosts/linux/src/lib.rs:93"
+    "ref": "hosts/linux/src/lib.rs:87"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `AudioPlaybackHost`",
@@ -345,7 +345,7 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `BluetoothHost`",
-    "ref": "hosts/linux/src/lib.rs:94"
+    "ref": "hosts/linux/src/lib.rs:88"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `BluetoothHost`",
@@ -513,11 +513,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `FileSystemHost`",
-    "ref": "hosts/linux/src/lib.rs:44"
+    "ref": "hosts/linux/src/lib.rs:43"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `FileSystemHost`",
-    "ref": "hosts/macos/src/lib.rs:23"
+    "ref": "hosts/macos/src/lib.rs:29"
   },
   {
     "fact": "OpenHarmony 的 `FileSystemHost` 为部分支持：依赖调用方回调",
@@ -569,11 +569,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `HostJavaScriptRuntimeHost`",
-    "ref": "hosts/linux/src/lib.rs:99"
+    "ref": "hosts/linux/src/lib.rs:93"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HostJavaScriptRuntimeHost`",
-    "ref": "hosts/macos/src/lib.rs:90"
+    "ref": "hosts/macos/src/lib.rs:97"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HostJavaScriptRuntimeHost`",
@@ -597,11 +597,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `HostRuntimeEventHost`",
-    "ref": "hosts/linux/src/lib.rs:97"
+    "ref": "hosts/linux/src/lib.rs:91"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HostRuntimeEventHost`",
-    "ref": "hosts/macos/src/lib.rs:88"
+    "ref": "hosts/macos/src/lib.rs:95"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `HostRuntimeEventHost`",
@@ -625,11 +625,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `HostRuntimeEventSchedulerHost`",
-    "ref": "hosts/linux/src/lib.rs:98"
+    "ref": "hosts/linux/src/lib.rs:92"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HostRuntimeEventSchedulerHost`",
-    "ref": "hosts/macos/src/lib.rs:89"
+    "ref": "hosts/macos/src/lib.rs:96"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HostRuntimeEventSchedulerHost`",
@@ -653,11 +653,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `HostRuntimeTaskSchedulerHost`",
-    "ref": "hosts/linux/src/lib.rs:101"
+    "ref": "hosts/linux/src/lib.rs:95"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HostRuntimeTaskSchedulerHost`",
-    "ref": "hosts/macos/src/lib.rs:92"
+    "ref": "hosts/macos/src/lib.rs:99"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HostRuntimeTaskSchedulerHost`",
@@ -681,11 +681,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `HostSecretStore`",
-    "ref": "hosts/linux/src/lib.rs:85"
+    "ref": "hosts/linux/src/lib.rs:79"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HostSecretStore`",
-    "ref": "hosts/macos/src/lib.rs:80"
+    "ref": "hosts/macos/src/lib.rs:87"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `HostSecretStore`",
@@ -709,11 +709,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `HttpHost`",
-    "ref": "hosts/linux/src/lib.rs:45"
+    "ref": "hosts/linux/src/lib.rs:44"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HttpHost`",
-    "ref": "hosts/macos/src/lib.rs:28"
+    "ref": "hosts/macos/src/lib.rs:34"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HttpHost`",
@@ -737,11 +737,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `HttpServerHost`",
-    "ref": "hosts/linux/src/lib.rs:87"
+    "ref": "hosts/linux/src/lib.rs:81"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HttpServerHost`",
-    "ref": "hosts/macos/src/lib.rs:82"
+    "ref": "hosts/macos/src/lib.rs:89"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HttpServerHost`",
@@ -765,11 +765,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `LocalInferenceHost`",
-    "ref": "hosts/linux/src/lib.rs:75"
+    "ref": "hosts/linux/src/lib.rs:72"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `LocalInferenceHost`",
-    "ref": "hosts/macos/src/lib.rs:67"
+    "ref": "hosts/macos/src/lib.rs:74"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `LocalInferenceHost`",
@@ -793,11 +793,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `ManagedRuntimeHost`",
-    "ref": "hosts/linux/src/lib.rs:46"
+    "ref": "hosts/linux/src/lib.rs:45"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `ManagedRuntimeHost`",
-    "ref": "hosts/macos/src/lib.rs:41"
+    "ref": "hosts/macos/src/lib.rs:47"
   },
   {
     "fact": "OpenHarmony 的 `ManagedRuntimeHost` 为部分支持：调用方提供",
@@ -821,11 +821,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `PluginSdkIpcHost`",
-    "ref": "hosts/linux/src/lib.rs:102"
+    "ref": "hosts/linux/src/lib.rs:96"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `PluginSdkIpcHost`",
-    "ref": "hosts/macos/src/lib.rs:93"
+    "ref": "hosts/macos/src/lib.rs:100"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `PluginSdkIpcHost`",
@@ -877,11 +877,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `runtimeSqliteHost` 槽位",
-    "ref": "hosts/linux/src/lib.rs:73"
+    "ref": "hosts/linux/src/lib.rs:70"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `runtimeSqliteHost` 槽位",
-    "ref": "hosts/macos/src/lib.rs:65"
+    "ref": "hosts/macos/src/lib.rs:69"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `runtimeSqliteHost` 槽位",
@@ -905,11 +905,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `RuntimeStorageHost`",
-    "ref": "hosts/linux/src/lib.rs:47"
+    "ref": "hosts/linux/src/lib.rs:46"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `RuntimeStorageHost`",
-    "ref": "hosts/macos/src/lib.rs:30"
+    "ref": "hosts/macos/src/lib.rs:36"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `RuntimeStorageHost`",
@@ -933,11 +933,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `RuntimeStorageWriteHost`",
-    "ref": "hosts/linux/src/lib.rs:92"
+    "ref": "hosts/linux/src/lib.rs:86"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `RuntimeStorageWriteHost`",
-    "ref": "hosts/macos/src/lib.rs:87"
+    "ref": "hosts/macos/src/lib.rs:94"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `RuntimeStorageWriteHost`",
@@ -961,11 +961,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `SerialPortHost`",
-    "ref": "hosts/linux/src/lib.rs:90"
+    "ref": "hosts/linux/src/lib.rs:84"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `SerialPortHost`",
-    "ref": "hosts/macos/src/lib.rs:85"
+    "ref": "hosts/macos/src/lib.rs:92"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `SerialPortHost`",
@@ -989,11 +989,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `ServiceDiscoveryHost`",
-    "ref": "hosts/linux/src/lib.rs:100"
+    "ref": "hosts/linux/src/lib.rs:94"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `ServiceDiscoveryHost`",
-    "ref": "hosts/macos/src/lib.rs:91"
+    "ref": "hosts/macos/src/lib.rs:98"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `ServiceDiscoveryHost`",
@@ -1017,11 +1017,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `SystemOperationHost`",
-    "ref": "hosts/linux/src/lib.rs:48"
+    "ref": "hosts/linux/src/lib.rs:47"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `SystemOperationHost`",
-    "ref": "hosts/macos/src/lib.rs:31"
+    "ref": "hosts/macos/src/lib.rs:37"
   },
   {
     "fact": "OpenHarmony 的 `SystemOperationHost` 为部分支持：依赖调用方回调",
@@ -1045,11 +1045,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `TcpHost`",
-    "ref": "hosts/linux/src/lib.rs:88"
+    "ref": "hosts/linux/src/lib.rs:82"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `TcpHost`",
-    "ref": "hosts/macos/src/lib.rs:83"
+    "ref": "hosts/macos/src/lib.rs:90"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `TcpHost`",
@@ -1129,7 +1129,7 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `TtsPlaybackHost`",
-    "ref": "hosts/linux/src/lib.rs:96"
+    "ref": "hosts/linux/src/lib.rs:90"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `TtsPlaybackHost`",
@@ -1157,7 +1157,7 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `TtsSynthesisHost`",
-    "ref": "hosts/linux/src/lib.rs:95"
+    "ref": "hosts/linux/src/lib.rs:89"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `TtsSynthesisHost`",
@@ -1185,11 +1185,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `UiAutomationHost`",
-    "ref": "hosts/linux/src/lib.rs:76"
+    "ref": "hosts/linux/src/lib.rs:73"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `UiAutomationHost`",
-    "ref": "hosts/macos/src/lib.rs:68"
+    "ref": "hosts/macos/src/lib.rs:75"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `UiAutomationHost`",
@@ -1213,11 +1213,11 @@
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `WebSocketHost`",
-    "ref": "hosts/linux/src/lib.rs:86"
+    "ref": "hosts/linux/src/lib.rs:80"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `WebSocketHost`",
-    "ref": "hosts/macos/src/lib.rs:81"
+    "ref": "hosts/macos/src/lib.rs:88"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 把 `webSocketHost` 字段设为 `OhosHttpHost` 实例",
@@ -1241,11 +1241,11 @@
   },
   {
     "fact": "Linux 的 `WebVisitHost` 为部分支持：调用方提供",
-    "ref": "hosts/linux/src/lib.rs:57"
+    "ref": "hosts/linux/src/lib.rs:56"
   },
   {
     "fact": "macOS 的 `WebVisitHost` 为部分支持：调用方提供",
-    "ref": "hosts/macos/src/lib.rs:49"
+    "ref": "hosts/macos/src/lib.rs:53"
   },
   {
     "fact": "OpenHarmony 的 `WebVisitHost` 为部分支持：调用方提供",
@@ -1269,7 +1269,7 @@
   },
   {
     "fact": "macOS 把 `AppleFileSystemHost` 重导出为 `MacosFileSystemHost`",
-    "ref": "hosts/macos/src/lib.rs:23"
+    "ref": "hosts/macos/src/lib.rs:29"
   },
   {
     "fact": "`hosts/boards` 与 `hosts/server` 列在 hosts/README.md 的目录表中，但基线树中不存在",
@@ -1293,7 +1293,7 @@
   },
   {
     "fact": "一个 `CoreNode` 只有一个 `OperitApplication` 和一个 `HostManager`",
-    "ref": "docs/core-node-space-binding-architecture.md:484"
+    "ref": "docs/core-node-space-binding-architecture.md:494"
   },
   {
     "fact": "文件系统、终端、浏览器、HTTP 和平台交互都来自该节点自己的 `HostManager`",

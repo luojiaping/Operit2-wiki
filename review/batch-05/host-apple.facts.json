@@ -184,8 +184,8 @@
     "ref": "hosts/apple/src/tools/fs/mod.rs:580"
   },
   {
-    "fact": "入门要求只有通知一项，isRequired 为 true，初始状态为 Missing",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:601"
+    "fact": "入门要求通知项 isRequired 为 true 且初始状态 Missing，macOS 另加屏幕录制、辅助功能与自动化三项可选要求",
+    "ref": "hosts/apple/src/tools/fs/mod.rs:605"
   },
   {
     "fact": "非 iOS 与非 macOS 目标上 appleOnboardingRequirements 返回空列表",
@@ -253,11 +253,11 @@
   },
   {
     "fact": "applePlatformName 在 iOS 下返回 ios，在 macOS 下返回 macos",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:625"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:636"
   },
   {
     "fact": "appleHostPlatform 在 iOS 下返回 HostPlatform::Ios，在 macOS 下返回 HostPlatform::Macos",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:611"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:621"
   },
   {
     "fact": "AppleTerminalHost 的 new 先以 processIsolation 判定进程是否处于 OsAppSandbox",
@@ -829,79 +829,79 @@
   },
   {
     "fact": "hosts/macos 把 AppleFileSystemHost 重命名为 MacosFileSystemHost 导出",
-    "ref": "hosts/macos/src/lib.rs:23"
+    "ref": "hosts/macos/src/lib.rs:29"
   },
   {
     "fact": "MacosServiceDiscoveryHost 是 AppleServiceDiscoveryHost 的重命名",
-    "ref": "hosts/macos/src/lib.rs:7"
+    "ref": "hosts/macos/src/lib.rs:13"
   },
   {
     "fact": "浏览器、托管运行时与网页访问 Host 只在 macOS 下以 Macos* 名导出",
-    "ref": "hosts/macos/src/lib.rs:40"
+    "ref": "hosts/macos/src/lib.rs:46"
   },
   {
     "fact": "MacosPluginSdkIpcHost 是 ApplePluginSdkIpcHost 的重命名",
-    "ref": "hosts/macos/src/lib.rs:36"
+    "ref": "hosts/macos/src/lib.rs:42"
   },
   {
     "fact": "开启 daemon 特性时 macOS 壳包含 unix/daemon.rs 作为 daemon 模块",
-    "ref": "hosts/macos/src/lib.rs:10"
+    "ref": "hosts/macos/src/lib.rs:17"
   },
   {
     "fact": "createRuntimeHostManager 接收 runtimeRoot、workspaceRoot 与外部传入的 webVisitHost",
-    "ref": "hosts/macos/src/lib.rs:48"
+    "ref": "hosts/macos/src/lib.rs:52"
   },
   {
     "fact": "运行时存储 Host 由 MacosRuntimeStorageHost::new(runtimeRoot, workspaceRoot) 创建",
-    "ref": "hosts/macos/src/lib.rs:54"
-  },
-  {
-    "fact": "runtimeStorageWriteHost、runtimeSqliteHost 与 hostSecretStore 都是 runtimeStorageHost 的 clone",
-    "ref": "hosts/macos/src/lib.rs:56"
-  },
-  {
-    "fact": "基础 Host 由 withFileSystemWebVisitSystemOperationAndManagedRuntimeHosts 一次注册，含文件系统、网页访问、HTTP、系统操作、托管运行时、运行时存储与 SQLite 存储",
     "ref": "hosts/macos/src/lib.rs:61"
   },
   {
+    "fact": "runtimeStorageWriteHost、runtimeSqliteHost 与 hostSecretStore 都是 runtimeStorageHost 的 clone",
+    "ref": "hosts/macos/src/lib.rs:62"
+  },
+  {
+    "fact": "基础 Host 由 withFileSystemWebVisitSystemOperationAndManagedRuntimeHosts 一次注册，含文件系统、网页访问、HTTP、系统操作、托管运行时、运行时存储与 SQLite 存储",
+    "ref": "hosts/macos/src/lib.rs:65"
+  },
+  {
     "fact": "通过 withHostSecretStore 注册密钥库",
-    "ref": "hosts/macos/src/lib.rs:80"
-  },
-  {
-    "fact": "通过 withWebSocketHost 复用 MacosHttpHost 作 WebSocket Host",
-    "ref": "hosts/macos/src/lib.rs:81"
-  },
-  {
-    "fact": "注册 NativeHttpServerHost、NativeTcpHost 与 NativeSerialPortHost",
-    "ref": "hosts/macos/src/lib.rs:82"
-  },
-  {
-    "fact": "archiveStagingHost 由 NativeArchiveStagingHost::new(runtimeRoot) 创建",
-    "ref": "hosts/macos/src/lib.rs:51"
-  },
-  {
-    "fact": "通过 withArchiveStagingHost 注册归档暂存 Host",
-    "ref": "hosts/macos/src/lib.rs:86"
-  },
-  {
-    "fact": "通过 withRuntimeStorageWriteHost 注册存储写入 Host",
     "ref": "hosts/macos/src/lib.rs:87"
   },
   {
-    "fact": "注册 MacosHostRuntimeEventHost、MacosHostRuntimeEventSchedulerHost 与 MacosHostJavaScriptRuntimeHost",
+    "fact": "通过 withWebSocketHost 复用 MacosHttpHost 作 WebSocket Host",
     "ref": "hosts/macos/src/lib.rs:88"
   },
   {
+    "fact": "注册 NativeHttpServerHost、NativeTcpHost 与 NativeSerialPortHost",
+    "ref": "hosts/macos/src/lib.rs:89"
+  },
+  {
+    "fact": "archiveStagingHost 由 NativeArchiveStagingHost::new(runtimeRoot) 创建",
+    "ref": "hosts/macos/src/lib.rs:58"
+  },
+  {
+    "fact": "通过 withArchiveStagingHost 注册归档暂存 Host",
+    "ref": "hosts/macos/src/lib.rs:93"
+  },
+  {
+    "fact": "通过 withRuntimeStorageWriteHost 注册存储写入 Host",
+    "ref": "hosts/macos/src/lib.rs:94"
+  },
+  {
+    "fact": "注册 MacosHostRuntimeEventHost、MacosHostRuntimeEventSchedulerHost 与 MacosHostJavaScriptRuntimeHost",
+    "ref": "hosts/macos/src/lib.rs:95"
+  },
+  {
     "fact": "以 AppleServiceDiscoveryHost::default() 注册服务发现 Host",
-    "ref": "hosts/macos/src/lib.rs:91"
+    "ref": "hosts/macos/src/lib.rs:98"
   },
   {
     "fact": "通过 withHostRuntimeTaskSchedulerHost 注册任务调度器 Host",
-    "ref": "hosts/macos/src/lib.rs:92"
+    "ref": "hosts/macos/src/lib.rs:99"
   },
   {
     "fact": "通过 withPluginSdkIpcHost 注册插件 SDK IPC Host",
-    "ref": "hosts/macos/src/lib.rs:93"
+    "ref": "hosts/macos/src/lib.rs:100"
   },
   {
     "fact": "托管运行时进程实现由 hosts/common 的 managed_runtime_process 共享模块提供",
@@ -921,10 +921,10 @@
   },
   {
     "fact": "createRuntimeHostManager 注册 NativeLocalInferenceHost 作本地推理 Host",
-    "ref": "hosts/macos/src/lib.rs:67"
+    "ref": "hosts/macos/src/lib.rs:74"
   },
   {
     "fact": "createRuntimeHostManager 注册 ScriptUiAutomationHost 作 UI 自动化 Host",
-    "ref": "hosts/macos/src/lib.rs:68"
+    "ref": "hosts/macos/src/lib.rs:75"
   }
 ]
