@@ -140,12 +140,12 @@
 "ref": "docs/vfs-mounts.md:68"
 },
 {
-"fact": "SAF 是应用级文件访问能力，不是终端的物理工作目录，不能直接作为 shell cwd",
-"ref": "docs/vfs-mounts.md:72"
+"fact": "终端在执行设备校验工作区归属后，将本机 VFS 路径交给选定的终端 Host；Android Host 可将系统外部存储提供者的已授权文档树映射到本地卷，并验证目录的直接文件系统权限",
+"ref": "docs/vfs-mounts.md:76"
 },
 {
-"fact": "终端、OCR 等仅支持原生文件路径的调用会明确拒绝文档资源定位符",
-"ref": "docs/vfs-mounts.md:72"
+"fact": "其他 SAF 提供者仍通过文档树访问，终端会报告该提供者无法提供原生工作目录；OCR 等要求原生文件路径的调用仍会拒绝文档资源定位符",
+"ref": "docs/vfs-mounts.md:76"
 },
 {
 "fact": "文档记录已有 Rust、Flutter 及 Kotlin 本地回归测试，完整 APK 构建、真机 Termux 提供者访问与跨重启授权恢复仍需设备验证",

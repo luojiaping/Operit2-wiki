@@ -1,0 +1,3 @@
+total facts checked: 13581, bad: 19, pages with bad: 2
+  batch-03/core-runtime-services: 13 bad / 259 facts
+  batch-02/core-persistence-store: 6 bad / 181 facts

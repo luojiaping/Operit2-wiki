@@ -124,8 +124,8 @@ date: 2026-11-11
 - `/virtual/android/root` 是路径映射，不是提权或内核挂载（Android）。`docs/vfs-mounts.md:37`
 - 经 `/virtual/android/root` 的访问仍受 Android 的 UID、SELinux 与已有权限限制（Android）。`docs/vfs-mounts.md:37`
 - 访问 Termux 私有目录应使用其授权的 SAF 文档树，不能靠 `/virtual/android/root` 绕过权限（Android）。`docs/vfs-mounts.md:37`
-- SAF 是应用级文件访问能力，不是终端的物理工作目录，不能直接作为 shell cwd。`docs/vfs-mounts.md:72`
-- 终端、OCR 等仅支持原生文件路径的调用会明确拒绝文档资源定位符。`docs/vfs-mounts.md:72`
+- 终端在执行设备校验工作区归属后，将本机 VFS 路径交给选定的终端 Host；Android Host 可将系统外部存储提供者的已授权文档树映射到本地卷，并验证目录的直接文件系统权限。`docs/vfs-mounts.md:76`
+- 其他 SAF 提供者仍通过文档树访问，终端会报告该提供者无法提供原生工作目录；OCR 等要求原生文件路径的调用仍会拒绝文档资源定位符。`docs/vfs-mounts.md:76`
 - 测试经 `storageLocationPath` 把临时目录解析为当前 host 挂载根下的 VFS 路径，写入后断言 `fileInfo` 回显同一路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:895`
 - 通用挂载目录记录 `namespace`、`backend`、`root`、`name` 与稳定 ID。`docs/vfs-mounts.md:58`
 - 原生目录使用 `native` 后端，平台文档资源使用专属后端。`docs/vfs-mounts.md:58`

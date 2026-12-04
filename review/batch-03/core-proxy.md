@@ -76,7 +76,7 @@ Rust 发射器渲染 schema JSON 与生成的 Rust 分发代码，写入 `genera
 - `write_dart_proxy_artifacts` 把生成的 Dart 产物写到生成目录（`core/crates/proxy/dart-codegen/src/lib.rs:44`）。
 - 生成目录为 apps/flutter/app/lib/core/proxy/generated/，仓库根由 manifest 目录上溯四级得到（`core/crates/proxy/dart-codegen/src/lib.rs:48`）
 - 生成的 Dart 产物为 `CoreProxyModels.g.dart` 与 `CoreProxyClients.g.dart`（`core/crates/proxy/dart-codegen/src/lib.rs:55`）
-- 生成的 Dart 文件以 `// GENERATED CODE - DO NOT MODIFY BY HAND` 开头（`core/crates/proxy/dart-codegen/src/lib.rs:2051`）
+- 生成的 Dart 文件以 `// GENERATED CODE - DO NOT MODIFY BY HAND` 开头（`core/crates/proxy/dart-codegen/src/lib.rs:2052`）
 - `render_dart_models` 先收录从对象方法可达的可序列化类型，再经 `include_source_tree_model_types` 额外收录 operit_node_runtime 的源码树模型类型（`core/crates/proxy/dart-codegen/src/lib.rs:76`，同文件 :79 调用该额外收录函数，函数定义在 :338）。
 - 模型类型按 `full_type` 排序（`core/crates/proxy/dart-codegen/src/lib.rs:84`）。
 - 生成的模型文件导入 `dart:async`、`dart:typed_data`、`CoreLinkCodec` 与 `CoreLinkProtocol`（`core/crates/proxy/dart-codegen/src/lib.rs:84`）
@@ -126,7 +126,7 @@ watch 方法经 bridge.watchStream 发起请求，并过滤掉 `Completed` 事�
 - `dart_type` 把 `()` 映射为 `void`、`bool` 映射为 `bool`、Rust 整数映射为 `int`、`f32`/`f64` 映射为 `double`（`core/crates/proxy/dart-codegen/src/lib.rs:1514`）
 - 把 `String` 与 `&str` 映射为 `String`，`serde_json::Value` 映射为 `Object?`（`core/crates/proxy/dart-codegen/src/lib.rs:1520`）
 - 把未知类型映射为 `Object?`（`core/crates/proxy/dart-codegen/src/lib.rs:1545`）
-- 内嵌 Core 流在编码端只读，编码时抛 `UnsupportedError`（`core/crates/proxy/dart-codegen/src/lib.rs:1707`）。
+- 内嵌 Core 流在编码端只读，编码时抛 `UnsupportedError`（`core/crates/proxy/dart-codegen/src/lib.rs:1708`）。
 
 ### 本地代理运行时：分发调用与管理流
 

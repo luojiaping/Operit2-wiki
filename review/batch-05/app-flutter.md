@@ -9,7 +9,7 @@ date: 2026-11-11
 ## 概述
 
 Flutter 应用是 Operit2 的主客户端，包名是 operit2（`apps/flutter/app/pubspec.yaml:1`）。
-Flutter 应用的 version 是 2.0.0+61（`apps/flutter/app/pubspec.yaml:19`）。
+Flutter 应用的 version 是 2.0.0+62（`apps/flutter/app/pubspec.yaml:19`）。
 Flutter 应用的 environment 要求 sdk ^3.10.8（`apps/flutter/app/pubspec.yaml:22`）。
 README 声明全部平台使用 AAswordman/flutter-ohos（`apps/flutter/app/README.md:3`）。
 README 写明的 fork 版本是 3.41.10-ohos-0.0.2-beta.operit.1（`apps/flutter/app/README.md:4`）。

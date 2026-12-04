@@ -1,0 +1,12 @@
+== A: 5
+== B: 0
+== C: 4
+  A core-persistence-store#34 core/crates/persistence/store/src/CoreNodeIdentityStore.rs:74 -> 82 in_change=None :: 新身份的 nodeId 格式是 core-{毫秒时间戳}-{uuid}。
+  A core-persistence-store#37 core/crates/persistence/store/src/CoreNodeIdentityStore.rs:112 -> 120 in_change=None :: CoreNodeIdentityStore::dataStore 把身份存在 RUNTIME_LINK_ACCESS_I
+  A core-persistence-store#38 core/crates/persistence/store/src/CoreNodeIdentityStore.rs:122 -> 130 in_change=None :: 身份 schema 的 v1 迁移接受 JSON 字符串与已解码对象两种旧记录形态。
+  A core-persistence-store#39 core/crates/persistence/store/src/CoreNodeIdentityStore.rs:140 -> 148 in_change=None :: validateNodeId 只要求 nodeId 去空白后非空。
+  A core-plugin-codegen#253 core/crates/proxy/local/build.rs:29 -> 31 in_change=None :: proxy/local 的 build.rs 先用 scan_core_proxy 扫描 Core 代理。
+  C core-proxy#113 core/crates/proxy/dart-codegen/src/lib.rs:299 -> 299 in_change=False :: 每个 schema 命名空间生成一个 Dart 类。
+  C sync-vfs#36 docs/vfs-mounts.md:72 -> 72 in_change=False :: SAF 是应用级文件访问能力，不是终端的物理工作目录，不能直接作为 shell cwd
+  C sync-vfs#38 docs/vfs-mounts.md:74 -> 74 in_change=False :: 文档记录已有 Rust、Flutter 及 Kotlin 本地回归测试，完整 APK 构建、真机 Termux 提供者访
+  C sync-vfs#126 core/crates/foundation/vfs/src/PathMapper.rs:398 -> 398 in_change=False :: /app 与 /operitapp 的虚拟条目为 data、workspaces、outputs

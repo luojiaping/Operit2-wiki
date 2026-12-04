@@ -1,0 +1,49 @@
+{
+ "A": [],
+ "B": [],
+ "C": [
+  {
+   "page": "core-proxy",
+   "idx": 113,
+   "ref": "core/crates/proxy/dart-codegen/src/lib.rs:299",
+   "text": "每个 schema 命名空间生成一个 Dart 类。",
+   "terms": [
+    "Dart",
+    "schema"
+   ],
+   "window": "    }\n\n    let mut output = String::new();\n    output.push_str(&format!(\"class {class_name} {{\\n\"));\n    output.push_str(&format!(\"  const {class_name}._(this.bridge);\\n\\n\"));\n    output.push_str(\"  final OperitRuntimeBridge bridge;\\n\\n\");\n    for child in children {",
+   "mapped": 299,
+   "in_change": false
+  },
+  {
+   "page": "sync-vfs",
+   "idx": 38,
+   "ref": "docs/vfs-mounts.md:74",
+   "text": "文档记录已有 Rust、Flutter 及 Kotlin 本地回归测试，完整 APK 构建、真机 Termux 提供者访问与跨重启授权恢复仍需设备验证",
+   "terms": [
+    "Flutter",
+    "Kotlin",
+    "Rust",
+    "Termux"
+   ],
+   "window": "\n工作区绑定的目录保存为 `nodeId://virtual/...`，其中节点是目录的所属设备，与聊天执行设备无关。文件面板、预览、保存、复制移动和 @ 引用通过现有文件工具定位所属节点，再访问该节点自己的 VFS 与挂载登记表。本机地址仍由本机处理；设备不可达时直接报告错误。文件工具同时接受原有的 `nodeId:/virtual/...` 地址。\n\n已有工作区若只保存了裸挂载路径，跨设备访问前需要在目录所属设备重新绑定，以保存明确归属；不根据聊天执行设备推测旧目录的所有者。\n\n终端在执行设备校验工作区归属后，将本机 VFS 路径交给选定的终端 Host。Android Host 可将系统",
+   "mapped": 74,
+   "in_change": false
+  },
+  {
+   "page": "sync-vfs",
+   "idx": 126,
+   "ref": "core/crates/foundation/vfs/src/PathMapper.rs:398",
+   "text": "/app 与 /operitapp 的虚拟条目为 data、workspaces、outputs",
+   "terms": [
+    "data",
+    "operitapp",
+    "outputs",
+    "workspaces"
+   ],
+   "window": "                    .map(|root| directoryEntry(root.name))\n                    .collect())\n            }\n            [ROOT_APP | ROOT_OPERITAPP] => Some(vec![directoryEntry(APP_DATA), directoryEntry(APP_WORKSPACES), directoryEntry(APP_OUTPUTS)]),\n            [ROOT_MNT | ROOT_VIRTUAL] => { let entrie",
+   "mapped": 398,
+   "in_change": false
+  }
+ ]
+}

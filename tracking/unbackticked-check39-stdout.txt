@@ -1,0 +1,19 @@
+checked: 109, suspects (no key term within ±3 of ref in NEW tree): 9
+core-persistence-store#34 core/crates/persistence/store/src/CoreNodeIdentityStore.rs:74 :: 新身份的 nodeId 格式是 core-{毫秒时间戳}-{uuid}。
+   terms: ['core', 'nodeId', 'uuid']
+core-persistence-store#37 core/crates/persistence/store/src/CoreNodeIdentityStore.rs:112 :: CoreNodeIdentityStore::dataStore 把身份存在 RUNTIME_LINK_ACCESS_IDENTITY_PATH 的 CoreNodeStateSt
+   terms: ['CoreNodeIdentityStore', 'CoreNodeStateStore', 'RUNTIME_LINK_ACCESS_IDENTITY_PATH', 'dataStore', 'schema']
+core-persistence-store#38 core/crates/persistence/store/src/CoreNodeIdentityStore.rs:122 :: 身份 schema 的 v1 迁移接受 JSON 字符串与已解码对象两种旧记录形态。
+   terms: ['JSON', 'schema']
+core-persistence-store#39 core/crates/persistence/store/src/CoreNodeIdentityStore.rs:140 :: validateNodeId 只要求 nodeId 去空白后非空。
+   terms: ['nodeId', 'validateNodeId']
+core-plugin-codegen#253 core/crates/proxy/local/build.rs:29 :: proxy/local 的 build.rs 先用 scan_core_proxy 扫描 Core 代理。
+   terms: ['Core', 'build.rs', 'local', 'proxy', 'scan_core_proxy']
+core-proxy#113 core/crates/proxy/dart-codegen/src/lib.rs:299 :: 每个 schema 命名空间生成一个 Dart 类。
+   terms: ['Dart', 'schema']
+sync-vfs#36 docs/vfs-mounts.md:72 :: SAF 是应用级文件访问能力，不是终端的物理工作目录，不能直接作为 shell cwd
+   terms: ['shell']
+sync-vfs#38 docs/vfs-mounts.md:74 :: 文档记录已有 Rust、Flutter 及 Kotlin 本地回归测试，完整 APK 构建、真机 Termux 提供者访问与跨重启授权恢复仍需设备验证
+   terms: ['Flutter', 'Kotlin', 'Rust', 'Termux']
+sync-vfs#126 core/crates/foundation/vfs/src/PathMapper.rs:398 :: /app 与 /operitapp 的虚拟条目为 data、workspaces、outputs
+   terms: ['data', 'operitapp', 'outputs', 'workspaces']

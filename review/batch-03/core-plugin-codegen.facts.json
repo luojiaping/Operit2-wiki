@@ -1009,11 +1009,11 @@
   },
   {
     "fact": "proxy/local 的 build.rs 先用 scan_core_proxy 扫描 Core 代理。",
-    "ref": "core/crates/proxy/local/build.rs:29"
+    "ref": "core/crates/proxy/local/build.rs:33"
   },
   {
     "fact": "proxy/local 的 build.rs 把客户端写到仓库根的 plugins/sdk/clients，把路由白名单写到 OUT_DIR/plugin_sdk_surface.rs。",
-    "ref": "core/crates/proxy/local/build.rs:52"
+    "ref": "core/crates/proxy/local/build.rs:53"
   },
   {
     "fact": "tool/services 的 build.rs 在每次构建时用 check_tool_registration_contract 校验 tool_types.rs 与 ToolRegistration.rs 的一致性。",

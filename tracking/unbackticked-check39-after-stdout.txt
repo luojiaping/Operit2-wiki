@@ -1,0 +1,7 @@
+checked: 109, suspects (no key term within ±3 of ref in NEW tree): 3
+core-proxy#113 core/crates/proxy/dart-codegen/src/lib.rs:299 :: 每个 schema 命名空间生成一个 Dart 类。
+   terms: ['Dart', 'schema']
+sync-vfs#38 docs/vfs-mounts.md:74 :: 文档记录已有 Rust、Flutter 及 Kotlin 本地回归测试，完整 APK 构建、真机 Termux 提供者访问与跨重启授权恢复仍需设备验证
+   terms: ['Flutter', 'Kotlin', 'Rust', 'Termux']
+sync-vfs#126 core/crates/foundation/vfs/src/PathMapper.rs:398 :: /app 与 /operitapp 的虚拟条目为 data、workspaces、outputs
+   terms: ['data', 'operitapp', 'outputs', 'workspaces']

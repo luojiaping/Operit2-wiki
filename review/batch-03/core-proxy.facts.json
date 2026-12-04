@@ -553,10 +553,10 @@
   },
   {
     "fact": "内嵌 Core 流在编码端只读，编码时抛 UnsupportedError。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1707"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1708"
   },
   {
     "fact": "生成的 Dart 文件以 // GENERATED CODE - DO NOT MODIFY BY HAND 开头。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:2051"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:2052"
   }
 ]
