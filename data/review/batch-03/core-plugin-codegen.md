@@ -36,7 +36,7 @@ date: 2026-11-11
 - 主入口：`codegen` 二进制接受命令、SDK 源码根、声明输出根三个参数（core/crates/plugin/codegen/src/main.rs:12）
 - 主入口：plugin/sdk 的 build.rs 在构建时依次运行 generate_js_tools_runtime、generate_declaration_tree、generate_builtin_tool_names（core/crates/plugin/sdk/build.rs:55）
 - 数据流向：Rust SDK 源码 → codegen → TypeScript 声明树、js_tools.js、builtin_tool_names.rs（core/crates/plugin/sdk/build.rs:55）
-- 数据流向：Core 代理扫描 → 四语言客户端与路由白名单（core/crates/proxy/local/build.rs:52）
+- 数据流向：Core 代理扫描 → 四语言客户端与路由白名单（core/crates/proxy/local/build.rs:53）
 - 数据流向：插件 SDK 客户端 → PluginSdkIpcMessage 帧 → PluginSdkIpcServer → Link 目标（core/crates/plugin/sdk-ipc/src/server.rs:192）
 
 ## 核心机制
@@ -220,7 +220,7 @@ date: 2026-11-11
 - render_kotlin_models 为纯单元枚举生成 enum class 加 decode 与 toMessagePackValue（core/crates/plugin/codegen/src/client_codegen.rs:774）。
 - `kotlin_type` 把 Uint8List 换为 ByteArray、Object? 换为 Any?、bool 换为 Boolean、int 换为 Int、double 换为 Double（core/crates/plugin/codegen/src/client_codegen.rs:787）。
 - `reachable_sdk_types` 从全部对象方法的返回值与参数出发收集可达的可序列化类型集合（core/crates/plugin/codegen/src/client_codegen.rs:817）。
-- 客户端生成的扫描源头是 [[core-proxy|代理生成——扫描、发射器与本地代理运行时]] 的 `scan_core_proxy`（core/crates/proxy/local/build.rs:29）。
+- 客户端生成的扫描源头是 [[core-proxy|代理生成——扫描、发射器与本地代理运行时]] 的 `scan_core_proxy`（core/crates/proxy/local/build.rs:33）。
 
 ### sdk-ipc 的帧与分工
 
@@ -312,8 +312,8 @@ date: 2026-11-11
 - 未知命令返回 unknown codegen command 错误（core/crates/plugin/codegen/src/main.rs:26）。
 - plugin/sdk 的 build.rs 在构建时依次运行 generate_js_tools_runtime（输出 OUT_DIR/js_tools.js）、generate_declaration_tree（输出 OUT_DIR/types）、generate_builtin_tool_names（输出 OUT_DIR/builtin_tool_names.rs）（core/crates/plugin/sdk/build.rs:55）。
 - sdk 的 build.rs 把声明输出目录定为 OUT_DIR/types，源码变化时 cargo 重新运行构建脚本（core/crates/plugin/sdk/build.rs:15）。
-- proxy/local 的 build.rs 先用 scan_core_proxy 扫描 Core 代理（core/crates/proxy/local/build.rs:29）。
-- proxy/local 的 build.rs 把客户端写到仓库根的 plugins/sdk/clients，把路由白名单写到 OUT_DIR/plugin_sdk_surface.rs（core/crates/proxy/local/build.rs:52）。
+- proxy/local 的 build.rs 先用 scan_core_proxy 扫描 Core 代理（core/crates/proxy/local/build.rs:33）。
+- proxy/local 的 build.rs 把客户端写到仓库根的 plugins/sdk/clients，把路由白名单写到 OUT_DIR/plugin_sdk_surface.rs（core/crates/proxy/local/build.rs:53）。
 - tool/services 的 build.rs 在每次构建时用 check_tool_registration_contract 校验 tool_types.rs 与 ToolRegistration.rs 的一致性（core/crates/tool/services/build.rs:16）。
 
 ### 声明宏
@@ -356,7 +356,7 @@ date: 2026-11-11
 ## 调用链
 
 1. 构建时，plugin/sdk 的 build.rs 依次运行 generate_js_tools_runtime、generate_declaration_tree、generate_builtin_tool_names（core/crates/plugin/sdk/build.rs:55）。
-2. 构建时，proxy/local 的 build.rs 用 scan_core_proxy 扫描 Core 代理，生成四语言客户端与路由白名单（core/crates/proxy/local/build.rs:52）。
+2. 构建时，proxy/local 的 build.rs 用 scan_core_proxy 扫描 Core 代理，生成四语言客户端与路由白名单（core/crates/proxy/local/build.rs:53）。
 3. 构建时，tool/services 的 build.rs 用 check_tool_registration_contract 校验工具注册与 Rust SDK 工具映射一致（core/crates/tool/services/build.rs:16）。
 4. 应用启动时，CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge（core/crates/application/core/src/lib.rs:172）。
 5. 桥接器创建后立即启动，start 转发给内部 PluginSdkIpcServer（core/crates/application/core/src/lib.rs:178）。

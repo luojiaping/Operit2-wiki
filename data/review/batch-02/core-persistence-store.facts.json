@@ -133,27 +133,27 @@
   },
   {
     "fact": "新身份的 nodeId 格式是 core-{毫秒时间戳}-{uuid}。",
-    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:74"
+    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:82"
   },
   {
     "fact": "CoreNodeIdentityStore::identity 在身份未初始化时报错 CoreNode identity is not initialized。",
-    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:51"
+    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:59"
   },
   {
     "fact": "CoreNodeIdentityStore::writeNodeId 先校验 nodeId 非空，再重写共享记录的 deviceId，同时保留 Link Access 展示元数据。",
-    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:87"
+    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:95"
   },
   {
     "fact": "CoreNodeIdentityStore::dataStore 把身份存在 RUNTIME_LINK_ACCESS_IDENTITY_PATH 的 CoreNodeStateStore，schema 版本为 2。",
-    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:112"
+    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:120"
   },
   {
     "fact": "身份 schema 的 v1 迁移接受 JSON 字符串与已解码对象两种旧记录形态。",
-    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:122"
+    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:130"
   },
   {
     "fact": "validateNodeId 只要求 nodeId 去空白后非空。",
-    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:140"
+    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:148"
   },
   {
     "fact": "Binding 的同步域是 binding，实体类型是 binding。",

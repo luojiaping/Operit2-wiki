@@ -126,18 +126,18 @@ sqliteParams! 宏把值转成 `SqliteValue` 参数向量。`core/crates/persiste
 
 `IdentityRecord` 只从共享记录解码 `deviceId` 字段。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:23`
 
-新身份的 `nodeId` 格式是 core-{毫秒时间戳}-{uuid}。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:74`
+新身份的 `nodeId` 格式是 core-{毫秒时间戳}-{uuid}。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:82`
 
-CoreNodeIdentityStore::identity 在身份未初始化时报错 `CoreNode identity is not initialized`。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:51`
+CoreNodeIdentityStore::identity 在身份未初始化时报错 `CoreNode identity is not initialized`。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:59`
 
 
-CoreNodeIdentityStore::writeNodeId 先校验 `nodeId` 非空，再重写共享记录的 deviceId，同时保留 Link Access 展示元数据。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:87`
+CoreNodeIdentityStore::writeNodeId 先校验 `nodeId` 非空，再重写共享记录的 deviceId，同时保留 Link Access 展示元数据。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:95`
 
-CoreNodeIdentityStore::dataStore 把身份存在 `RUNTIME_LINK_ACCESS_IDENTITY_PATH` 的 `CoreNodeStateStore`，schema 版本为 2。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:112`
+CoreNodeIdentityStore::dataStore 把身份存在 `RUNTIME_LINK_ACCESS_IDENTITY_PATH` 的 `CoreNodeStateStore`，schema 版本为 2。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:120`
 
-身份 schema 的 v1 迁移接受 JSON 字符串与已解码对象两种旧记录形态。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:122`
+身份 schema 的 v1 迁移接受 JSON 字符串与已解码对象两种旧记录形态。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:130`
 
-`validateNodeId` 只要求 `nodeId` 去空白后非空。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:140`
+`validateNodeId` 只要求 `nodeId` 去空白后非空。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:148`
 
 ### Binding
 
@@ -537,7 +537,7 @@ merge 经 `mergedProjection` 合并本地与对端成员，新 revision 取两�
 - `core/crates/persistence/README.md`（13 行，100% 已读）
 - `core/crates/persistence/store/src/lib.rs`（92 行，100% 已读）
 - `core/crates/persistence/store/src/SqliteStore.rs`（647 行，100% 已读）
-- `core/crates/persistence/store/src/CoreNodeIdentityStore.rs`（147 行，100% 已读）
+- `core/crates/persistence/store/src/CoreNodeIdentityStore.rs`（155 行，100% 已读）
 - `core/crates/persistence/store/src/CoreNodeBindingStore.rs`（487 行，100% 已读）
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3049 行，100% 已读）
 - `core/crates/persistence/store/src/PreferencesDataStore.rs`（4067 行，100% 已读）
