@@ -18,12 +18,12 @@ date: 2026-11-11
 - `SyncReceipt` — 按来源记录确切已收区间的回执（`core/crates/persistence/store/src/SyncOperationStore.rs:121`）
 - `SyncOperationOrder` — 并发实体操作的确定性冲突顺序（`core/crates/persistence/store/src/SyncOperationStore.rs:329`）
 - `RuntimeFileSyncReference` — 内容哈希加大小的 blob 引用（`core/crates/persistence/store/src/SyncBlobIo.rs:9`）
-- `RuntimeFileSyncStore` — 运行时文件的快照、blob 与删除 tombstone 存储（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:33`）
+- `RuntimeFileSyncStore` — 运行时文件的快照、blob 与删除 tombstone 存储（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:55`）
 - `WorkspaceFileSyncStore` — 托管工作区文件的清单、延迟与待完成写入存储（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:59`）
 - `FileSyncPolicy` — 工作区与会话文件的用户可编辑同步策略（`core/crates/persistence/store/src/FileSyncPolicy.rs:17`）
 - `PreferenceMergeSchema` — 偏好合并声明所属存储的集合（`core/crates/persistence/store/src/PreferenceMerge.rs:61`）
 - SyncAppliedChanges — 提交后通知订阅者的 post-commit 通知（`core/crates/persistence/store/src/SyncAppliedChanges.rs:47`）
-- 主入口：SyncOperationStore 的 `appendLocalOperation` 追加本地操作（`core/crates/persistence/store/src/SyncOperationStore.rs:1858`）；SyncOperationStore 的 `operationsSinceWithInventory` 导出同步页（`core/crates/persistence/store/src/SyncOperationStore.rs:800`）；RuntimeFileSyncStore 的 `recordSnapshot` 记录文件快照（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:120`）；WorkspaceFileSyncStore 的 `scan` 扫描工作区清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:204`）。
+- 主入口：SyncOperationStore 的 `appendLocalOperation` 追加本地操作（`core/crates/persistence/store/src/SyncOperationStore.rs:1858`）；SyncOperationStore 的 `operationsSinceWithInventory` 导出同步页（`core/crates/persistence/store/src/SyncOperationStore.rs:800`）；RuntimeFileSyncStore 的 `recordSnapshot` 记录文件快照（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:142`）；WorkspaceFileSyncStore 的 `scan` 扫描工作区清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:216`）。
 - 数据流向：本地写操作 → 追加操作日志并推进向量时钟 → 按导出下限与实体胜者裁剪同步页 → 内容寻址 blob 随页传输 → 对端落库为 pending 并记实体版本 → 偏好按声明合并、文件按清单与策略落盘。
 
 ## 核心机制
@@ -107,33 +107,33 @@ date: 2026-11-11
 ### 运行时文件同步存储
 
 - `RUNTIME_FILE_SYNC_DOMAIN` 的值是 `runtime_file`（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:15`）。
-- `isCompleteState` 要求 `domain` 为 `runtime_file`、`entityType` 为 `file`、`semantics` 为 `EntityState`、操作为 `upsert` 或 `delete`（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:61``core/crates/persistence/store/src/RuntimeFileSyncStore.rs:15`）。
-- `RuntimeFileSnapshot` 由扁平化的 blob 引用与可选的 `modifiedAt` 组成（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:23`）。
-- `FileCoverage` 由 `owner` 与 `covered` 集合组成，失败方只提供覆盖证明而不重发业务内容（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:42`）。
-- `FileCorrectionReference` 由 `source`、`superseded` 与 `skipped` 集合组成，`skipped` 只记录确切失败的原始文件（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:50`）。
-- `recordSnapshot` 由文件内容直接算引用后以本地设备号追加本地操作，`initial` 时设备号加 `:initial` 后缀（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:120`）（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:130`）。
-- `recordDeletion` 只追加 `payload` 为 null 的 `delete` 操作，不动本地文件（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:204``core/crates/persistence/store/src/RuntimeFileSyncStore.rs:216`）。
-- `writeBlob` 先校验引用再写 blob（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:404`）。
-- `readBlob` 读完 blob 后校验哈希与大小（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:454`）。
-- `storeBlob` 计算内容的 SHA-256 并写入 blobs/{hash}，返回引用（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:423`）。
-- `blobPath` 校验哈希后返回 {syncRoot}/blobs/{hash}（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:524`）。
-- `hasBlob` 校验引用后查 blob 是否存在，不存在时再查 live 文件源是否能提供，不读内容也不哈希（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:391`）。
-- `readBlobChunk` 在 `offset` 或 `length` 为负时报错（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:397`）。
-- `requiredBlob` 对任意操作先取 `transaction_reference`，无引用时非 runtime_file 域或非 Space 所有权返回 `None`，`upsert` 从 `payload` 解析引用，`delete` 返回 `None`（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:318`）（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:336`）。
-- 非 `file` 的 `entityType` 在取 blob 引用时报错（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:332`）。
-- `prepareTransactionForTransport` 对无 `transaction_reference` 且序列化后大于 32 KiB 的操作，把载荷换成 `transactionBlob` 信封（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:345`）。
-- 操作大小超过 32 KiB 时 `payload` 换成只含 `transactionBlob` 引用的小信封（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:352`）。
-- `hydrateTransaction` 对无 `transaction_reference` 的操作原样返回，`initialize`/`initialization` 的 `chat` 与 `plugin_storage` 域不读 blob，其余带引用的操作从 blob 还原并校验头部（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:357`）。
-- `requireSpaceFile` 拒绝未注册为 Space 同步的文件进入运行时文件同步（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:537`）。
-- `upsert` 操作读 blob 写文件、恢复 `modifiedAt` 并 `flush` 文件（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:300`）。
-- `delete` 操作只在文件存在时删除，其他操作报错（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:309`）。
-- `writeSnapshot` 把显式变更与初始种子走同一文件同步路径（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:100`）。
-- `writeSnapshot` 在 `initial` 且已有快照时直接返回，不重复写（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:102`）。
-- 插件数据库文件拒绝进入文件同步，要求用记录级存储操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:110`）。
-- `trackChanges` 在变更前后各抓一次文件快照（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:223`）。
-- 变化的文件记录新快照，消失的文件记录删除（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:232`）。
-- `resetTransactions` 重新发布当前字节与删除 `tombstone`（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:145`）。
-- 重新发布后收回已被替换的文件历史（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:166`）。
+- `isCompleteState` 要求 `domain` 为 `runtime_file`、`entityType` 为 `file`、`semantics` 为 `EntityState`、操作为 `upsert` 或 `delete`（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:83``core/crates/persistence/store/src/RuntimeFileSyncStore.rs:15`）。
+- `RuntimeFileSnapshot` 由扁平化的 blob 引用与可选的 `modifiedAt` 组成（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:45`）。
+- `FileCoverage` 由 `owner` 与 `covered` 集合组成，失败方只提供覆盖证明而不重发业务内容（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:64`）。
+- `FileCorrectionReference` 由 `source`、`superseded` 与 `skipped` 集合组成，`skipped` 只记录确切失败的原始文件（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:72`）。
+- `recordSnapshot` 由文件内容直接算引用后以本地设备号追加本地操作，`initial` 时设备号加 `:initial` 后缀（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:142`）（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:152`）。
+- `recordDeletion` 只追加 `payload` 为 null 的 `delete` 操作，不动本地文件（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:226``core/crates/persistence/store/src/RuntimeFileSyncStore.rs:238`）。
+- `writeBlob` 先校验引用再写 blob（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:439`）。
+- `readBlob` 读完 blob 后校验哈希与大小（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:489`）。
+- `storeBlob` 计算内容的 SHA-256 并写入 blobs/{hash}，返回引用（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:458`）。
+- `blobPath` 校验哈希后返回 {syncRoot}/blobs/{hash}（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:559`）。
+- `hasBlob` 校验引用后查 blob 是否存在，不存在时再查 live 文件源是否能提供，不读内容也不哈希（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:426`）。
+- `readBlobChunk` 在 `offset` 或 `length` 为负时报错（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:432`）。
+- `requiredBlob` 对任意操作先取 `transaction_reference`，无引用时非 runtime_file 域或非 Space 所有权返回 `None`，`upsert` 从 `payload` 解析引用，`delete` 返回 `None`（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:353`）（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:371`）。
+- 非 `file` 的 `entityType` 在取 blob 引用时报错（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:367`）。
+- `prepareTransactionForTransport` 对无 `transaction_reference` 且序列化后大于 32 KiB 的操作，把载荷换成 `transactionBlob` 信封（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:380`）。
+- 操作大小超过 32 KiB 时 `payload` 换成只含 `transactionBlob` 引用的小信封（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:387`）。
+- `hydrateTransaction` 对无 `transaction_reference` 的操作原样返回，`initialize`/`initialization` 的 `chat` 与 `plugin_storage` 域不读 blob，其余带引用的操作从 blob 还原并校验头部（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:392`）。
+- `requireSpaceFile` 拒绝未注册为 Space 同步的文件进入运行时文件同步（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:572`）。
+- `upsert` 操作读 blob 写文件、恢复 `modifiedAt` 并 `flush` 文件（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:335`）。
+- `delete` 操作只在文件存在时删除，其他操作报错（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:344`）。
+- `writeSnapshot` 把显式变更与初始种子走同一文件同步路径（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:122`）。
+- `writeSnapshot` 在 `initial` 且已有快照时直接返回，不重复写（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:124`）。
+- 插件数据库文件拒绝进入文件同步，要求用记录级存储操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:132`）。
+- `trackChanges` 在变更前后各抓一次文件快照（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:245`）。
+- 变化的文件记录新快照，消失的文件记录删除（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:255`）。
+- `resetTransactions` 重新发布当前字节与删除 `tombstone`（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:167`）。
+- 重新发布后收回已被替换的文件历史（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:188`）。
 
 ### 工作区文件同步存储
 
@@ -141,30 +141,30 @@ date: 2026-11-11
 - WorkspaceFileSyncStore 的 `owns` 要求 `domain` 为 `runtime_file` 且路径被 `manages` 覆盖（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:111``core/crates/persistence/store/src/RuntimeFileSyncStore.rs:15`）。
 - WorkspaceFileSyncStore 的 `manages` 要求路径以托管根加斜杠开头（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:117`）。
 - `affectedBy` 覆盖托管路径及其祖先与后代路径（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:123`）。
-- 工作区清单存在 {root}/workspace_inventory.json 文件中（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:274`）。
+- 工作区清单存在 {root}/workspace_inventory.json 文件中（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:286`）。
 - `ScanState` 由 `files`、`references`、`deferred`、`pending` 四部分组成（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:49`）。
-- `scan` 只遍历托管根，不查挂载的 VFS 目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:204`）。
-- `prepareSpaceJoin` 在加入 Space 前恢复未完成写入（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:211`）。
-- 加入 Space 时本地文件保留，只重新清点清单，避免本设备独有的文件被 `stranded`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:210`）。
-- 加入 Space 时工作区清单重置为 `ScanState::default()`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:220`）。
-- `trackPaths` 在变更前校验路径属于托管范围并提交重扫意图，不再在变更前后各扫描一次工作区（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:230`）。
-- `applyOperation` 在落库后把操作追加到操作日志（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:588`）。
-- `materializeOperations` 对非 `file` 实体或非本页拥有的操作报错（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:603`）。
-- `materializeOperations` 在 `bootstrap` 时跳过 `shouldApplyOperation` 判断（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:603``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:623`）。
-- `applyUnlocked` 先标记恢复状态，再经 `applyToState` 把 `upsert` 解释为快照、`delete` 解释为空，其他操作报错（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:702` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:710`）。
-- 策略拒绝、目标检查失败或本地尚缺 blob 的传入状态存入 `deferred`，不丢弃（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:718`）。
-- `wantsBlob` 按策略与订阅判断一个 `upsert` 操作是否需要其 blob（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:741`）。
-- `deferredBlobs` 经 `plannedDownloads` 只返回已订阅托管目录中、策略符合且本地尚缺 blob 的已延迟文件引用（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:748`）。
-- `recoverPending` 在任何扫描前先完成中断的传入写入（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:829`）。
-- `finishPending` 先写已验证的字节，再提交清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:846`）。
-- `writePending` 的 `upsert` 写字节、恢复 `modifiedAt` 并 `flush` 文件（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:713``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:875`）。
-- `writePending` 的 `delete` 只在文件存在时删除（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:870``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:883`）。
-- `checkDestination` 拒绝目标路径上的符号链接与文件/目录类型冲突（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:910`）。
-- `managedDirectory` 取托管根下的第一段目录作为文件所属目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:951`）。
-- `managedVfsPath` 按 `MANAGED_FILE_ROOTS` 的 VFS/存储路径对映射托管路径，旧版聊天附件目录映射为 `/operitapp/data/data/chat_attachments`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:960``core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:96`）。
-- `validatePath` 要求托管路径属于 Space 所有权（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:966`）。
-- `captureReference` 为超限文件写 `.operit-ref.json` 边车保存 `FileReference`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:531``core/crates/persistence/store/src/FileSyncPolicy.rs:12`）。
-- 超限大文件只同步边车引用，原始大文件留在来源节点（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:391`）。
+- `scan` 只遍历托管根，不查挂载的 VFS 目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:216`）。
+- `prepareSpaceJoin` 在加入 Space 前恢复未完成写入（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:223`）。
+- 加入 Space 时本地文件保留，只重新清点清单，避免本设备独有的文件被 `stranded`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:222`）。
+- 加入 Space 时工作区清单重置为 `ScanState::default()`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:232`）。
+- `trackPaths` 在变更前校验路径属于托管范围并提交重扫意图，不再在变更前后各扫描一次工作区（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:242`）。
+- `applyOperation` 在落库后把操作追加到操作日志（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:594`）。
+- `materializeOperations` 对非 `file` 实体或非本页拥有的操作报错（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:609`）。
+- `materializeOperations` 在 `bootstrap` 时跳过 `shouldApplyOperation` 判断（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:609``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:629`）。
+- `applyUnlocked` 先标记恢复状态，再经 `applyToState` 把 `upsert` 解释为快照、`delete` 解释为空，其他操作报错（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:708` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:716`）。
+- 策略拒绝、目标检查失败或本地尚缺 blob 的传入状态存入 `deferred`，不丢弃（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:724`）。
+- `wantsBlob` 按策略与订阅判断一个 `upsert` 操作是否需要其 blob（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:747`）。
+- `deferredBlobs` 经 `plannedDownloads` 只返回已订阅托管目录中、策略符合且本地尚缺 blob 的已延迟文件引用（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:754`）。
+- `recoverPending` 在任何扫描前先完成中断的传入写入（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:835`）。
+- `finishPending` 先写已验证的字节，再提交清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:852`）。
+- `writePending` 的 `upsert` 写字节、恢复 `modifiedAt` 并 `flush` 文件（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:719``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:881`）。
+- `writePending` 的 `delete` 只在文件存在时删除（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:876``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:889`）。
+- `checkDestination` 拒绝目标路径上的符号链接与文件/目录类型冲突（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:916`）。
+- `managedDirectory` 取托管根下的第一段目录作为文件所属目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:957`）。
+- `managedVfsPath` 按 `MANAGED_FILE_ROOTS` 的 VFS/存储路径对映射托管路径，旧版聊天附件目录映射为 `/operitapp/data/data/chat_attachments`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:966``core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:96`）。
+- `validatePath` 要求托管路径属于 Space 所有权（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:972`）。
+- `captureReference` 为超限文件写 `.operit-ref.json` 边车保存 `FileReference`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:537``core/crates/persistence/store/src/FileSyncPolicy.rs:12`）。
+- 超限大文件只同步边车引用，原始大文件留在来源节点（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:403`）。
 
 ### 文件同步策略
 
@@ -246,26 +246,26 @@ date: 2026-11-11
 - MergeRules 的 `canonicalContent` — 排除身份与忽略字段后比较完整 JSON 内容（`core/crates/persistence/store/src/MergeRules.rs:6`）
 - MergeRules 的 `canonicalValue` — 对象键排序、数组顺序保留的规范化 JSON（`core/crates/persistence/store/src/MergeRules.rs:18`）
 - MergeRules 的 `uniqueNames` — 冲突时加全角括号数字后缀分配显示名（`core/crates/persistence/store/src/MergeRules.rs:33`）
-- `RuntimeFileSyncStore` — 运行时文件的快照、blob 与删除 tombstone 存储（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:33`）
-- `RuntimeFileSnapshot` — 扁平化 blob 引用加可选 `modifiedAt` 的文件快照（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:23`）
-- `FileCoverage` — 失败方提供的覆盖证明（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:42`）
-- `FileCorrectionReference` — 胜出文件与其取代的历史覆盖（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:50`）
-- RuntimeFileSyncStore 的 `recordSnapshot` — 由内容算引用并以本地设备号追加本地操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:120`）。
-- RuntimeFileSyncStore 的 `recordDeletion` — 追加 `payload` 为 null 的 `delete` 操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:204``core/crates/persistence/store/src/RuntimeFileSyncStore.rs:216`）
-- RuntimeFileSyncStore 的 `storeBlob` — 计算 SHA-256 并写入 blobs/{hash}（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:423`）
-- RuntimeFileSyncStore 的 `readBlob` — 读完 blob 后校验哈希与大小（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:454`）
-- RuntimeFileSyncStore 的 `hasBlob` — 查 blob 是否存在，不存在时查 live 文件源（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:391`）。
-- RuntimeFileSyncStore 的 `requiredBlob` — 取一个操作所需的 blob 引用（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:318`）
-- RuntimeFileSyncStore 的 `prepareTransactionForTransport` — 大操作改走 blob 传输（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:345`）。
-- RuntimeFileSyncStore 的 `hydrateTransaction` — 从 blob 还原带引用的操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:357`）。
-- RuntimeFileSyncStore 的 `applySyncedOperation` — 落库一个已验证的运行时文件操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:280`）
+- `RuntimeFileSyncStore` — 运行时文件的快照、blob 与删除 tombstone 存储（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:55`）
+- `RuntimeFileSnapshot` — 扁平化 blob 引用加可选 `modifiedAt` 的文件快照（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:45`）
+- `FileCoverage` — 失败方提供的覆盖证明（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:64`）
+- `FileCorrectionReference` — 胜出文件与其取代的历史覆盖（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:72`）
+- RuntimeFileSyncStore 的 `recordSnapshot` — 由内容算引用并以本地设备号追加本地操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:142`）。
+- RuntimeFileSyncStore 的 `recordDeletion` — 追加 `payload` 为 null 的 `delete` 操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:226``core/crates/persistence/store/src/RuntimeFileSyncStore.rs:238`）
+- RuntimeFileSyncStore 的 `storeBlob` — 计算 SHA-256 并写入 blobs/{hash}（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:458`）
+- RuntimeFileSyncStore 的 `readBlob` — 读完 blob 后校验哈希与大小（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:489`）
+- RuntimeFileSyncStore 的 `hasBlob` — 查 blob 是否存在，不存在时查 live 文件源（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:426`）。
+- RuntimeFileSyncStore 的 `requiredBlob` — 取一个操作所需的 blob 引用（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:353`）
+- RuntimeFileSyncStore 的 `prepareTransactionForTransport` — 大操作改走 blob 传输（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:380`）。
+- RuntimeFileSyncStore 的 `hydrateTransaction` — 从 blob 还原带引用的操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:392`）。
+- RuntimeFileSyncStore 的 `applySyncedOperation` — 落库一个已验证的运行时文件操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:315`）
 - `WorkspaceFileSyncStore` — 托管工作区文件的清单、延迟与待完成写入存储（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:59`）
-- WorkspaceFileSyncStore 的 `scan` — 只遍历托管根的清单扫描（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:204`）
-- WorkspaceFileSyncStore 的 `prepareSpaceJoin` — 加入 Space 前恢复未完成写入并重置清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:211`）
-- WorkspaceFileSyncStore 的 `materializeOperations` — 批量落库工作区文件操作（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:603`）
-- WorkspaceFileSyncStore 的 `deferredBlobs` — 返回已订阅目录中尚缺 blob 的已延迟文件引用（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:748`）
-- WorkspaceFileSyncStore 的 `managedDirectory` — 取托管根下的第一段目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:951`）
-- WorkspaceFileSyncStore 的 `managedVfsPath` — 托管路径到 VFS 路径的映射（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:960`）
+- WorkspaceFileSyncStore 的 `scan` — 只遍历托管根的清单扫描（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:216`）
+- WorkspaceFileSyncStore 的 `prepareSpaceJoin` — 加入 Space 前恢复未完成写入并重置清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:223`）
+- WorkspaceFileSyncStore 的 `materializeOperations` — 批量落库工作区文件操作（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:609`）
+- WorkspaceFileSyncStore 的 `deferredBlobs` — 返回已订阅目录中尚缺 blob 的已延迟文件引用（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:754`）
+- WorkspaceFileSyncStore 的 `managedDirectory` — 取托管根下的第一段目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:957`）
+- WorkspaceFileSyncStore 的 `managedVfsPath` — 托管路径到 VFS 路径的映射（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:966`）
 - `FileSyncPolicy` — 工作区与会话文件的用户可编辑同步策略（`core/crates/persistence/store/src/FileSyncPolicy.rs:17`）
 - FileSyncPolicy 的 `load` — 读策略文件，不存在返回默认（`core/crates/persistence/store/src/FileSyncPolicy.rs:49`）
 - FileSyncPolicy 的 `ensure` — 只在策略文件不存在时写入默认策略（`core/crates/persistence/store/src/FileSyncPolicy.rs:73`）
@@ -286,12 +286,12 @@ date: 2026-11-11
 3. 导出裁剪：`operationsSinceWithInventory` 在 `domains` 为空或包含 `preferences` 时先发布偏好 outbox 再读日志（`core/crates/persistence/store/src/SyncOperationStore.rs:800`）。
 4. 导出裁剪：导出时跳过序列号不大于导出下限的记录（`core/crates/persistence/store/src/SyncOperationStore.rs:2058`）。
 5. 导出裁剪：非 `preferences` 域的 `EntityState` 操作每实体只导出最新一条胜者（`core/crates/persistence/store/src/SyncOperationStore.rs:2077`）。
-6. 大操作传输：操作大小超过 32 KiB 时 `payload` 换成只含 `transactionBlob` 引用的小信封（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:352`）。
+6. 大操作传输：操作大小超过 32 KiB 时 `payload` 换成只含 `transactionBlob` 引用的小信封（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:387`）。
 7. 接收落库：`receiveOperations` 把接收到的操作以 `pending` 状态存入当前 Journal（`core/crates/persistence/store/src/SyncOperationStore.rs:1932`）。
 8. 实体版本记录：`recordAppliedOperations` 把已应用的操作批量记入实体版本日志（`core/crates/persistence/store/src/SyncOperationStore.rs:1113`）。
-9. 文件快照：`recordSnapshot` 由文件内容直接算引用后以本地设备号追加本地操作，`initial` 时设备号加 `:initial` 后缀（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:120`）（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:130`）。
-10. 工作区扫描：`scan` 只遍历托管根，不查挂载的 VFS 目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:204`）。
-11. 工作区落库：`finishPending` 先写已验证的字节，再提交清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:846`）。
+9. 文件快照：`recordSnapshot` 由文件内容直接算引用后以本地设备号追加本地操作，`initial` 时设备号加 `:initial` 后缀（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:142`）（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:152`）。
+10. 工作区扫描：`scan` 只遍历托管根，不查挂载的 VFS 目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:216`）。
+11. 工作区落库：`finishPending` 先写已验证的字节，再提交清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:852`）。
 12. 提交后通知：SyncAppliedChanges 的 `publish` 在变更为空时直接返回，且只在数据与同步时钟提交后、在 `store` 锁之外调用（`core/crates/persistence/store/src/SyncAppliedChanges.rs:47`）。
 
 ## 来源

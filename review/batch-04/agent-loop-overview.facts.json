@@ -125,39 +125,39 @@
   },
   {
     "fact": "路由变更测试断言：执行中的会话拒绝切换，`beforeChangeRoute` 返回含 Conversation is executing 的错误",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4054"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4044"
   },
   {
     "fact": "路由变更测试断言：切换不总结、不改写会话，且切换后该会话无待处理总结任务（`summaryTaskForChat` 为空）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4100"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4090"
   },
   {
     "fact": "`insertSummary` 只在用户或 AI 消息处插入总结",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1685"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1675"
   },
   {
     "fact": "insertSummary 用 `summarizeMemory` 生成总结",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1744"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1734"
   },
   {
     "fact": "insertSummary 生成有效总结后经 `addSummaryMessage` 插入到选定位置",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1768"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1758"
   },
   {
     "fact": "`compactChat` 手动把当前会话压缩为检查点，不论阈值",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1821"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1811"
   },
   {
     "fact": "`compactChat` 压缩前先为目标会话申请执行租约（`ChatModelBindingService::beginExecution`）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1826"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1816"
   },
   {
     "fact": "compactChat 压缩经 `manuallySummarizeConversationForChat` 执行",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1840"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1830"
   },
   {
     "fact": "compactChat 压缩完成后释放执行租约（`executionLease`）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1847"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1837"
   },
   {
     "fact": "`initializeChatConfiguration` 只恢复一次持久化历史，不解析执行配置",

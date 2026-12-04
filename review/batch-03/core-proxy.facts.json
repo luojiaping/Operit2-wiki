@@ -165,11 +165,11 @@
   },
   {
     "fact": "core 命令执行器以任务名 core-tool-command 调度 operit_command_core::run_core_command。",
-    "ref": "core/crates/proxy/local/src/lib.rs:195"
+    "ref": "core/crates/proxy/local/src/lib.rs:196"
   },
   {
     "fact": "未预设执行器时安装闭包；实际执行 Core 命令时要求 Host 调度器。安装本身只写执行器并返回运行时，不检查调度器；缺少任务调度宿主时，执行已安装的执行器报错 `Core command execution requires a task scheduler host`。",
-    "ref": "core/crates/proxy/local/src/lib.rs:188"
+    "ref": "core/crates/proxy/local/src/lib.rs:189"
   },
   {
     "fact": "generatedTargetForSchema 把 schema 键映射为稳定的目标字符串，generatedTargetForType 把具体运行时类型名映射为生成的本地对象 ID。",
@@ -189,59 +189,59 @@
   },
   {
     "fact": "localApplicationSharedClient 为 core/application 缓存共享客户端，存活时直接复用。",
-    "ref": "core/crates/proxy/local/src/lib.rs:251"
+    "ref": "core/crates/proxy/local/src/lib.rs:255"
   },
   {
     "fact": "coreNodeLocalRuntime 构建共享节点能力容器。",
-    "ref": "core/crates/proxy/local/src/lib.rs:259"
+    "ref": "core/crates/proxy/local/src/lib.rs:263"
   },
   {
     "fact": "组装时用共享客户端、应用客户端、运行时存储宿主与 generatedTargetForSchema 组装 CoreNodeLocalRuntime。",
-    "ref": "core/crates/proxy/local/src/lib.rs:275"
+    "ref": "core/crates/proxy/local/src/lib.rs:279"
   },
   {
     "fact": "组装时挂接 peerServices，并把绑定闭包与 openPush 闭包传入。",
-    "ref": "core/crates/proxy/local/src/lib.rs:281"
+    "ref": "core/crates/proxy/local/src/lib.rs:285"
   },
   {
     "fact": "runtimeStorageHost 在未设置 RuntimeStorageHost 时 panic。",
-    "ref": "core/crates/proxy/local/src/lib.rs:233"
+    "ref": "core/crates/proxy/local/src/lib.rs:237"
   },
   {
     "fact": "`filesystem` 返回 `Arc<operit_vfs::VisualFileSystem::VisualFileSystem>`，由 `hostManager.vfs()` 构建；VFS 未设置时 panic，消息为 `LocalCoreProxy requires VFS`；旧的 fileSystemHost 已删除。",
-    "ref": "core/crates/proxy/local/src/lib.rs:286"
+    "ref": "core/crates/proxy/local/src/lib.rs:290"
   },
   {
     "fact": "CoreLinkSharedClient::call 经 dispatchCall 分发，成功返回 CoreCallResponse::ok，失败返回 CoreCallResponse::err。",
-    "ref": "core/crates/proxy/local/src/lib.rs:320"
+    "ref": "core/crates/proxy/local/src/lib.rs:324"
   },
   {
     "fact": "dispatchCall 把请求交给生成的 generated_dispatch_core_proxy_call，在 isolation::future 中执行，并把捕获的流附件收养进流池。",
-    "ref": "core/crates/proxy/local/src/lib.rs:429"
+    "ref": "core/crates/proxy/local/src/lib.rs:433"
   },
   {
     "fact": "异步 watch 快照在 withCoreStreamCapture 与 isolation::future 中调用生成的 generated_dispatch_core_proxy_watch_snapshot_async，错误消息后追加请求上下文。",
-    "ref": "core/crates/proxy/local/src/lib.rs:336"
+    "ref": "core/crates/proxy/local/src/lib.rs:340"
   },
   {
     "fact": "watch 目标为 CORE_STREAM_TARGET 时从流池打开匿名流源，否则走生成的 watch 分发。",
-    "ref": "core/crates/proxy/local/src/lib.rs:350"
+    "ref": "core/crates/proxy/local/src/lib.rs:354"
   },
   {
     "fact": "dispatchWatchSnapshot 是同步分发器，调用生成的 generated_dispatch_core_proxy_watch_snapshot。",
-    "ref": "core/crates/proxy/local/src/lib.rs:448"
+    "ref": "core/crates/proxy/local/src/lib.rs:452"
   },
   {
     "fact": "dispatchWatch 是同步分发器，目标为 CORE_STREAM_TARGET 时从流池打开，否则调用生成的 generated_dispatch_core_proxy_watch。",
-    "ref": "core/crates/proxy/local/src/lib.rs:458"
+    "ref": "core/crates/proxy/local/src/lib.rs:462"
   },
   {
     "fact": "watchSnapshotSync 对外暴露同步 watch 快照分发。",
-    "ref": "core/crates/proxy/local/src/lib.rs:437"
+    "ref": "core/crates/proxy/local/src/lib.rs:441"
   },
   {
     "fact": "watchSync 对外暴露同步 watch 流分发。",
-    "ref": "core/crates/proxy/local/src/lib.rs:443"
+    "ref": "core/crates/proxy/local/src/lib.rs:447"
   },
   {
     "fact": "openPushLocal 直接在本地 Core 代理上打开调用方拥有的输入流。",
@@ -257,27 +257,27 @@
   },
   {
     "fact": "LocalApplicationBridgeTarget 实现中，callLocalApplication 经 dispatchCall 分发，不重新进入服务端服务对象路由。",
-    "ref": "core/crates/proxy/local/src/lib.rs:374"
+    "ref": "core/crates/proxy/local/src/lib.rs:378"
   },
   {
     "fact": "watchLocalApplicationSnapshot 加锁后用生成的 generated_dispatch_application_watch_snapshot 读取快照，不经过代理分发器。",
-    "ref": "core/crates/proxy/local/src/lib.rs:390"
+    "ref": "core/crates/proxy/local/src/lib.rs:394"
   },
   {
     "fact": "watchLocalApplication 加锁后用生成的 generated_dispatch_application_watch 打开 watch，并传入流附件收养器。",
-    "ref": "core/crates/proxy/local/src/lib.rs:408"
+    "ref": "core/crates/proxy/local/src/lib.rs:412"
   },
   {
     "fact": "openLocalApplicationPush 经 openPushLocal 打开生成的应用输入流。",
-    "ref": "core/crates/proxy/local/src/lib.rs:416"
+    "ref": "core/crates/proxy/local/src/lib.rs:420"
   },
   {
     "fact": "adoptCoreStreamAttachments 把序列化流源转交给代理自有的流池。",
-    "ref": "core/crates/proxy/local/src/lib.rs:467"
+    "ref": "core/crates/proxy/local/src/lib.rs:471"
   },
   {
     "fact": "openCoreStreamWatch 从流池打开匿名流源。",
-    "ref": "core/crates/proxy/local/src/lib.rs:472"
+    "ref": "core/crates/proxy/local/src/lib.rs:476"
   },
   {
     "fact": "shutdownToolPkgExecutionEngines 调用 toolPkgShutdown 释放容器拥有的执行引擎 worker，不占用异步应用锁。",
@@ -285,11 +285,11 @@
   },
   {
     "fact": "测试 generated_factories_ignore_application_lock_and_open_core_stream_pool 覆盖工厂调用与 watch 不依赖应用锁。",
-    "ref": "core/crates/proxy/local/src/lib.rs:497"
+    "ref": "core/crates/proxy/local/src/lib.rs:501"
   },
   {
     "fact": "未知属性的 watch 在解析工厂后失败，错误码为 WATCH_NOT_FOUND。",
-    "ref": "core/crates/proxy/local/src/lib.rs:554"
+    "ref": "core/crates/proxy/local/src/lib.rs:558"
   },
   {
     "fact": "LocalApplicationBridgeTarget 分发应用自有的 Link 请求，不进入服务对象路由。",

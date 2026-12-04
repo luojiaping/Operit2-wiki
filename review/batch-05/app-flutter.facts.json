@@ -4,7 +4,7 @@
     "ref": "apps/flutter/app/pubspec.yaml:1"
   },
   {
-    "fact": "Flutter 应用的 version 是 2.0.0+42",
+    "fact": "Flutter 应用的 version 是 2.0.0+61",
     "ref": "apps/flutter/app/pubspec.yaml:19"
   },
   {
@@ -24,7 +24,7 @@
     "ref": "apps/flutter/app/README.md:4"
   },
   {
-    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.13",
+    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.14",
     "ref": "apps/flutter/app/.fvmrc:2"
   },
   {
@@ -53,27 +53,27 @@
   },
   {
     "fact": "pubspec 声明 path_provider_ohos，来自 openharmony-sig/flutter_packages 的 git 仓库",
-    "ref": "apps/flutter/app/pubspec.yaml:61"
+    "ref": "apps/flutter/app/pubspec.yaml:62"
   },
   {
     "fact": "pubspec 声明 url_launcher_ohos，来自 openharmony-sig/flutter_packages 的 git 仓库",
-    "ref": "apps/flutter/app/pubspec.yaml:78"
+    "ref": "apps/flutter/app/pubspec.yaml:79"
   },
   {
     "fact": "pubspec 声明 record_ohos，来自本地 thirdparty 路径",
-    "ref": "apps/flutter/app/pubspec.yaml:69"
+    "ref": "apps/flutter/app/pubspec.yaml:70"
   },
   {
     "fact": "pubspec 声明 image_picker_ohos，来自本地 thirdparty 路径",
-    "ref": "apps/flutter/app/pubspec.yaml:93"
+    "ref": "apps/flutter/app/pubspec.yaml:98"
   },
   {
     "fact": "pubspec 在 dependency_overrides 中把 webview_all_ohos 指向本地 thirdparty 路径",
-    "ref": "apps/flutter/app/pubspec.yaml:161"
+    "ref": "apps/flutter/app/pubspec.yaml:166"
   },
   {
     "fact": "ffi ^2.2.0 声明在 pubspec 的 dev_dependencies 段",
-    "ref": "apps/flutter/app/pubspec.yaml:132"
+    "ref": "apps/flutter/app/pubspec.yaml:137"
   },
   {
     "fact": "Android 平台壳的清单文件是 AndroidManifest.xml，首行声明 manifest 元素",
@@ -133,31 +133,31 @@
   },
   {
     "fact": "桥接在 Android 上依赖 operit-host-android-native，路径指向 hosts/android",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:53"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:64"
   },
   {
     "fact": "桥接在 Windows 上依赖 operit-host-windows-native，路径指向 hosts/windows",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:56"
-  },
-  {
-    "fact": "桥接在 Linux 上依赖 operit-host-linux-native，路径指向 hosts/linux",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:59"
-  },
-  {
-    "fact": "桥接在 OpenHarmony 上依赖 operit-host-ohos-native，路径指向 hosts/ohos",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:62"
-  },
-  {
-    "fact": "桥接在 iOS 上依赖 operit-host-ios-native，路径指向 hosts/ios",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:65"
-  },
-  {
-    "fact": "桥接在 macOS 上依赖 operit-host-macos-native，带 arm64-runtime 特性",
     "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:68"
   },
   {
+    "fact": "桥接在 Linux 上依赖 operit-host-linux-native，路径指向 hosts/linux",
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:71"
+  },
+  {
+    "fact": "桥接在 OpenHarmony 上依赖 operit-host-ohos-native，路径指向 hosts/ohos",
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:74"
+  },
+  {
+    "fact": "桥接在 iOS 上依赖 operit-host-ios-native，路径指向 hosts/ios",
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:77"
+  },
+  {
+    "fact": "桥接在 macOS 上依赖 operit-host-macos-native，带 arm64-runtime 特性",
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:80"
+  },
+  {
     "fact": "桥接在 wasm32 上依赖 operit-host-web，路径指向 hosts/web",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:73"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:85"
   },
   {
     "fact": "在非 Android、非 OpenHarmony 平台上，BridgeExports 导出 operit_flutter_bridge_create 创建引用计数的 runtime",
@@ -177,7 +177,7 @@
   },
   {
     "fact": "Dart 拒绝 version 不是 6 的描述符",
-    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:122"
+    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:136"
   },
   {
     "fact": "每个 Flutter isolate 在 operit/runtime 平台通道上惰性调用 connectCoreFfi",
@@ -205,18 +205,18 @@
   },
   {
     "fact": "FfiCoreTransport 的 _connect 在 MethodChannel operit/runtime 上调用 connectCoreFfi",
-    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:71"
+    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:86"
   },
   {
     "fact": "FfiCoreTransport 校验描述符 version 等于 6 且 NativeApi.majorVersion 等于 2，否则抛错",
-    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:122"
+    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:136"
   },
   {
     "fact": "PlatformCoreProxy 按 dart.library.html 条件导出原生或 Web 实现",
     "ref": "apps/flutter/app/lib/core/bridge/PlatformCoreProxy.dart:3"
   },
   {
-    "fact": "原生平台的 platformCoreProxy 是 FfiCoreProxy",
+    "fact": "原生平台的 platformCoreProxy 是 BackgroundCoreProxy",
     "ref": "apps/flutter/app/lib/core/bridge/PlatformCoreProxyNative.dart:6"
   },
   {
@@ -225,7 +225,7 @@
   },
   {
     "fact": "PlatformRuntimeHost 声明 dataRescue，CoreProxy 实现该接口",
-    "ref": "apps/flutter/app/lib/core/bridge/CoreProxy.dart:10"
+    "ref": "apps/flutter/app/lib/core/bridge/CoreProxy.dart:8"
   },
   {
     "fact": "应用入口是 lib/main.dart 的 main 函数",
@@ -245,11 +245,11 @@
   },
   {
     "fact": "主窗口启动 CoreApplicationService.instance.initialize，ownsRuntime 取 clientOnly 的反值",
-    "ref": "apps/flutter/app/lib/main.dart:165"
+    "ref": "apps/flutter/app/lib/main.dart:166"
   },
   {
     "fact": "主窗口根组件是 OperitDesignCaptureScope 包裹的 OperitApp",
-    "ref": "apps/flutter/app/lib/main.dart:239"
+    "ref": "apps/flutter/app/lib/main.dart:240"
   },
   {
     "fact": "启动流程调用 prepareLiquidGlass 初始化液态玻璃",
@@ -296,8 +296,8 @@
     "ref": "apps/flutter/packages/operit_ui/README.md:3"
   },
   {
-    "fact": "operit_ui 的 ThemePreferenceSnapshot 有 104 个字段",
-    "ref": "apps/flutter/packages/operit_ui/lib/src/model/theme_preference_snapshot.dart:3"
+    "fact": "operit_ui 的 ThemePreferenceSnapshot 有 113 个字段",
+    "ref": "apps/flutter/packages/operit_ui/lib/src/model/theme_preference_snapshot.dart:5"
   },
   {
     "fact": "operit_ui 的入口 operit_ui.dart 导出 theme_asset_resolver 等模块",

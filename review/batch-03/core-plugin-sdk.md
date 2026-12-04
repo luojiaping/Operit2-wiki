@@ -10,24 +10,24 @@ date: 2026-11-11
 
 Plugin SDK 是 Operit2 插件体系的公开契约层，定义 ToolPkg 包模型、包管理器、hook 注册与 JavaScript SDK 类型（`core/crates/plugin/sdk/src/lib.rs:5`）。
 宿主通过注入执行引擎工厂、资源源、文件系统与包状态解析器四组接口使用它（`core/crates/plugin/sdk/src/PackageManager.rs:34`）。第三组输入为 `filesystem: Arc<VisualFileSystem>`（`core/crates/plugin/sdk/src/PackageManager.rs:37`），同一 VFS 实例传给 ToolPkgManager（ToolPkgManager.rs:102、110）；直接传入旧 Arc<dyn FileSystemHost> 与当前签名不匹配。
-包有两种形态：普通 JavaScript 包（`ToolPackage`）与 ToolPkg 容器（.toolpkg 归档或目录，含 manifest、main 脚本与子包）（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:740`）。
+包有两种形态：普通 JavaScript 包（`ToolPackage`）与 ToolPkg 容器（.toolpkg 归档或目录，含 manifest、main 脚本与子包）（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:743`）。
 ToolPkg 的执行与管理（包工具调用、MCP 桥接）见 [[core-tool-packages-mcp|工具系统——包、技能与 MCP]]。
 本页不展开 `JsExecutionHost` 与 `JsExecutionProvider` 两个 trait 的分工：两者定义于 `core/crates/plugin/sdk/src/javascript.rs`，不在本页 seed 文件内。
 
 ## AI 速览
 
-- `ToolPkgManifest` — ToolPkg 清单文件模型（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:752`）
+- `ToolPkgManifest` — ToolPkg 清单文件模型（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:755`）
 - `ToolPkgContainerRuntime` — ToolPkg 容器的运行时记录（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:623`）
-- `ToolPkgLoadResult` — 解析一条 ToolPkg 的产物：容器包、子包、容器运行时、市场来源（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:740`）
+- `ToolPkgLoadResult` — 解析一条 ToolPkg 的产物：容器包、子包、容器运行时、市场来源（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:743`）
 - `ToolPkgManager` — 容器运行时、资源与执行引擎的管理者（`core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs:105`）
 - `PluginPackageManager` — JavaScript 包与 ToolPkg 状态的对外管理器（`core/crates/plugin/sdk/src/PackageManager.rs:23`）
 - `ToolPkgHookDispatcher` — hook 分发的契约，只有一个方法 `dispatchToolPkgHook`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:216`）
 - `ToolPkgHookInvocation` — 一次 hook 调用的完整输入（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs:195`）
 - `CoreHost` — 插件调用工具与完成执行的宿主契约（`core/crates/plugin/sdk/src/js_sdk/core.rs:191`）
 - `ToolCatalog` — 设备发现返回的公开工具名与模式列表（`core/crates/plugin/sdk/src/js_sdk/core.rs:59`）
-- 主入口函数：ToolPkgArchiveParser 的 `parseToolPkgFromIndexedEntries`（解析）（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1087`）
-- 主入口函数：ToolPkgArchiveParser 的 `readToolPkgManifest`（只读清单）（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:922`）
-- 主入口函数：ToolPkgArchiveParser 的 `readToolPkgCatalog`（只读目录）（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:938`）
+- 主入口函数：ToolPkgArchiveParser 的 `parseToolPkgFromIndexedEntries`（解析）（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1102`）
+- 主入口函数：ToolPkgArchiveParser 的 `readToolPkgManifest`（只读清单）（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:937`）
+- 主入口函数：ToolPkgArchiveParser 的 `readToolPkgCatalog`（只读目录）（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:953`）
 - 主入口函数：PluginPackageManager 的 `registerToolPkg`（注册）（`core/crates/plugin/sdk/src/PackageManager.rs:85`）
 - 主入口函数：ToolPkgManager 的 `dispatchToolPkgHook`（执行 hook）（`core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs:1115`）
 - 数据流向：`.toolpkg` 归档或目录 → manifest 与 main 脚本 → `ToolPkgLoadResult` → 注册进容器与子包两张运行时表 → 依赖排序 → 按需取 main 脚本与 JS 引擎执行 hook 或 Compose DSL 界面。
@@ -36,33 +36,33 @@ ToolPkg 的执行与管理（包工具调用、MCP 桥接）见 [[core-tool-pack
 
 ### 包模型：ToolPkg 清单
 
-- `ToolPkgManifest` 含 `schema_version`、`toolpkg_id`、`version` 与 `api_version`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:759`）。
-- `ToolPkgManifest` 含 `public_api`、`requires` 与 `main`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:765` `core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:771`）。
-- ToolPkgManifest 含 display_name、`description`、`author`、`logo` 与 `license`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:783`）。
-- `ToolPkgManifest` 含 `enabled_by_default`、`market_only` 与 `installation_scope`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:791`）。
-- `ToolPkgManifest` 含 `subpackages`、`themes`、`resources` 与 `wasm_modules`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:797`）。
-- `ToolPkgManifest` 含 `workspace_templates`，并以 `#[serde(flatten)]` 收纳全部扩展字段（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:804`）。
-- schema_version 省略时默认 1（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2826`）。
-- 省略 `api_version` 的清单按 1.0.0 解析（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:759`；缺省值函数见 `core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:65`）。
-- enabled_by_default 省略时默认 true（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:3062`）。
+- `ToolPkgManifest` 含 `schema_version`、`toolpkg_id`、`version` 与 `api_version`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:762`）。
+- `ToolPkgManifest` 含 `public_api`、`requires` 与 `main`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:768` `core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:774`）。
+- ToolPkgManifest 含 display_name、`description`、`author`、`logo` 与 `license`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:786`）。
+- `ToolPkgManifest` 含 `enabled_by_default`、`market_only` 与 `installation_scope`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:794`）。
+- `ToolPkgManifest` 含 `subpackages`、`themes`、`resources` 与 `wasm_modules`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:800`）。
+- `ToolPkgManifest` 含 `workspace_templates`，并以 `#[serde(flatten)]` 收纳全部扩展字段（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:807`）。
+- schema_version 省略时默认 1（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2842`）。
+- 省略 `api_version` 的清单按 1.0.0 解析（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:762`；缺省值函数见 `core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:65`）。
+- enabled_by_default 省略时默认 true（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:3078`）。
 - `ToolPkgSourceType` 只有 `ASSET`、`MARKET`、`EXTERNAL` 三种，默认 `ASSET`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:19`）。
-- `findManifestEntry` 先找根目录的 `manifest.hjson`，找不到再找 `manifest.json`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2952`）。
-- 根目录没有清单时，findManifestEntry 再按子目录 `manifest.hjson`、子目录 manifest.json 的顺序找（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2955`）。
-- `readToolPkgManifest` 只读归档清单并校验 toolpkg_id 非空，不触碰可执行条目（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:922`）。
-- `readToolPkgCatalog` 只读清单、子包元数据与资源路径，产出 `ToolPkgLoadResult`，不评估脚本（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:938`）。
+- `findManifestEntry` 先找根目录的 `manifest.hjson`，找不到再找 `manifest.json`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2968`）。
+- 根目录没有清单时，findManifestEntry 再按子目录 `manifest.hjson`、子目录 manifest.json 的顺序找（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2971`）。
+- `readToolPkgManifest` 只读归档清单并校验 toolpkg_id 非空，不触碰可执行条目（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:937`）。
+- `readToolPkgCatalog` 只读清单、子包元数据与资源路径，产出 `ToolPkgLoadResult`，不评估脚本（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:953`）。
 
 ### 清单校验规则
 
-- 解析时先校验 manifest 的 api_version 是否受支持，不支持直接失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1116`）。
-- `manifest.toolpkg_id` 为空时解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1137`）。
-- `manifest.public_api` 必须引用包内已存在的 TypeScript 文件（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1147`）。
-- `manifest.main` 为空且声明了 public_api 或子包时解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1174`）。
-- 声明了子包但一个都未成功加载时解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1266`）。
-- wasm 模块的 `abi` 只接受 `scalar` 与 `memory`，其他值解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1352`）。
-- 一个 ToolPkg 最多注册一个 chat lifecycle hook，超过一个解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1684`）。
-- v1 契约自动补两条兼容依赖：`com.operit.workflow` 最低 0.2.0、`com.operit.character_cards` 最低 0.1.0（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2715`）。
-- 兼容提供方自身不得使用 v1 契约，否则解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2722`）。
-- validateProtectedEntryPolicy 的函数体直接返回 `Ok`，未执行保护策略校验（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2045`）。
+- 解析时先校验 manifest 的 api_version 是否受支持，不支持直接失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1131`）。
+- `manifest.toolpkg_id` 为空时解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1152`）。
+- `manifest.public_api` 必须引用包内已存在的 TypeScript 文件（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1162`）。
+- `manifest.main` 为空且声明了 public_api 或子包时解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1189`）。
+- 声明了子包但一个都未成功加载时解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1281`）。
+- wasm 模块的 `abi` 只接受 `scalar` 与 `memory`，其他值解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1367`）。
+- 一个 ToolPkg 最多注册一个 chat lifecycle hook，超过一个解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1699`）。
+- v1 契约自动补两条兼容依赖：`com.operit.workflow` 最低 0.2.0、`com.operit.character_cards` 最低 0.1.0（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2731`）。
+- 兼容提供方自身不得使用 v1 契约，否则解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2738`）。
+- validateProtectedEntryPolicy 的函数体直接返回 `Ok`，未执行保护策略校验（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2061`）。
 
 ### 包管理：三层状态与条件状态
 
@@ -97,8 +97,8 @@ ToolPkg 的执行与管理（包工具调用、MCP 桥接）见 [[core-tool-pack
 - 循环或自依赖等无法解析时问题码为 `unresolved`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs:601`）。
 - `getEnabledToolPkgContainerRuntimes` 只返回无依赖问题且自身或任一子包已启用的容器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs:615`）。
 - `isEnabledToolPkgContainer` 只在容器及其传递前置都可执行时返回真（`core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs:479`）。
-- `ToolPkgDependencyIssue` 记录依赖 id、问题码、要求版本上下限、已安装版本与是否启用（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:811`）。
-- `ToolPkgManifestRequirement` 含 `id`、`description`、`min_version` 与 `max_version`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:826`）。
+- `ToolPkgDependencyIssue` 记录依赖 id、问题码、要求版本上下限、已安装版本与是否启用（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:826`）。
+- `ToolPkgManifestRequirement` 含 `id`、`description`、`min_version` 与 `max_version`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:841`）。
 
 ### Hook 系统：挂载点
 
@@ -147,15 +147,15 @@ ToolPkg 的执行与管理（包工具调用、MCP 桥接）见 [[core-tool-pack
 ### Compose DSL：UI 声明
 
 - `ToolPkgUiModuleRuntime` 含 `id`、`runtime`、`screen`、`screenExport`、`title` 与 `keepAlive`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:57`）。
-- 注册的 UI 路由未声明 `runtime` 时，解析器以 `TOOLPKG_RUNTIME_COMPOSE_DSL` 补默认值（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1501`）。
-- 工具箱 UI 模块与导航条目的路由 id 由 `buildToolPkgRouteId` 按容器包名与模块 id 生成（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1464`）。
-- 嵌入式 UI surface 的导航路由 id 必须以 toolpkg:{容器包名}:ui: 开头（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1610`）。
-- 嵌入式 UI surface 的导航路由必须使用 `TOOLPKG_RUNTIME_COMPOSE_DSL` 运行时（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1627`）。
-- 聊天输入框插槽只接受 `TOOLPKG_CHAT_COMPOSER_SLOT_ABOVE_INPUT` 一个 slot 值（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1572`）。
+- 注册的 UI 路由未声明 `runtime` 时，解析器以 `TOOLPKG_RUNTIME_COMPOSE_DSL` 补默认值（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1516`）。
+- 工具箱 UI 模块与导航条目的路由 id 由 `buildToolPkgRouteId` 按容器包名与模块 id 生成（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1479`）。
+- 嵌入式 UI surface 的导航路由 id 必须以 toolpkg:{容器包名}:ui: 开头（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1625`）。
+- 嵌入式 UI surface 的导航路由必须使用 `TOOLPKG_RUNTIME_COMPOSE_DSL` 运行时（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1642`）。
+- 聊天输入框插槽只接受 `TOOLPKG_CHAT_COMPOSER_SLOT_ABOVE_INPUT` 一个 slot 值（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1587`）。
 - `ToolPkgSubpackageRuntime` 含 `packageName`、`containerPackageName`、`subpackageId`、`entryPath` 四个身份字段（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:275`）。
 - ToolPkgSubpackageRuntime 还含 `displayName`、`description`、`enabledByDefault` 与 `toolCount`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:282`）。
-- `ToolPkgManifestSubpackage` 只含 `id` 与 `entry` 两个字段（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:834`）。
-- `ToolPkgManifestTheme` 含 `id`、`path`、`preview` 与 `files`，拒绝未知字段（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:844`）。
+- `ToolPkgManifestSubpackage` 只含 `id` 与 `entry` 两个字段（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:849`）。
+- `ToolPkgManifestTheme` 含 `id`、`path`、`preview` 与 `files`，拒绝未知字段（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:859`）。
 
 ### 执行引擎与租约
 
@@ -204,13 +204,13 @@ ToolPkg 的执行与管理（包工具调用、MCP 桥接）见 [[core-tool-pack
 
 ## 关键符号
 
-- `ToolPkgManifest` — ToolPkg 清单文件模型（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:752`）
+- `ToolPkgManifest` — ToolPkg 清单文件模型（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:755`）
 - `ToolPkgContainerRuntime` — ToolPkg 容器的运行时记录（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:623`）
-- `ToolPkgLoadResult` — 解析一条 ToolPkg 的产物（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:740`）
+- `ToolPkgLoadResult` — 解析一条 ToolPkg 的产物（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:743`）
 - `ToolPkgMainRegistration` — main 脚本注册的全部贡献汇总（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:538`）
 - `ToolPkgMainRegistrationParseResult` — main 注册解析结果，只有 `Success` 与 `Failure`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:613`）
-- `ToolPkgArchiveParser` — ToolPkg 归档解析器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:917`）
-- ToolPkgEntryIndex — 归档条目归一化索引（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:871`）
+- `ToolPkgArchiveParser` — ToolPkg 归档解析器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:932`）
+- ToolPkgEntryIndex — 归档条目归一化索引（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:886`）
 - `ToolPkgManager` — 容器运行时、资源与执行引擎的管理者（`core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs:105`）
 - `PluginPackageManager` — JavaScript 包与 ToolPkg 状态的对外管理器（`core/crates/plugin/sdk/src/PackageManager.rs:23`）
 - `PackageStateResolver` — 解析一个包当前条件状态的宿主接口（`core/crates/plugin/sdk/src/PackageManager.rs:14`）
@@ -224,7 +224,7 @@ ToolPkg 的执行与管理（包工具调用、MCP 桥接）见 [[core-tool-pack
 ## 调用链
 
 1. 宿主创建 `PluginPackageManager`，注入执行引擎工厂、资源源、文件系统与包状态解析器（`core/crates/plugin/sdk/src/PackageManager.rs:34`）。第三组输入为 `filesystem: Arc<VisualFileSystem>`（`core/crates/plugin/sdk/src/PackageManager.rs:37`），同一 VFS 实例传给 ToolPkgManager（ToolPkgManager.rs:102、110）；直接传入旧 Arc<dyn FileSystemHost> 与当前签名不匹配。
-2. 解析 ToolPkg：ToolPkgArchiveParser 的 `parseToolPkgFromIndexedEntries` 建条目索引、找 manifest、校验 api_version 与清单字段、解析子包与 main 注册，产出 ToolPkgLoadResult（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1087`）。
+2. 解析 ToolPkg：ToolPkgArchiveParser 的 `parseToolPkgFromIndexedEntries` 建条目索引、找 manifest、校验 api_version 与清单字段、解析子包与 main 注册，产出 ToolPkgLoadResult（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1102`）。
 3. 注册：PluginPackageManager 的 `registerToolPkg` 先经 `canRegisterToolPkg` 校验名字冲突，再由 ToolPkgManager 的 `registerToolPkg` 登记容器与子包两张运行时表（`core/crates/plugin/sdk/src/PackageManager.rs:85`）。
 4. 启用与依赖排序：setEnabledPackageNames 替换启用集合，`resolveToolPkgDependencies` 做拓扑排序并标注问题码，getEnabledToolPkgContainerRuntimes 取可执行容器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs:543`）。
 5. 执行 hook：ToolPkgManager 的 `dispatchToolPkgHook` 经 prepareToolPkgHook 取 main 脚本、租用执行引擎、组装事件参数，再调脚本函数执行（`core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs:1115`）。

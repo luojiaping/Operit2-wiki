@@ -61,11 +61,11 @@
 },
 {
 "fact": "配置与当前配置相同时返回 Ok 且不重建会话",
-"ref": "edge/boards/esp32/src/standalone_chat.rs:121"
+"ref": "edge/boards/esp32/src/standalone_chat.rs:119"
 },
 {
 "fact": "发送进行中的请求按原配置完成，不被新配置替换",
-"ref": "edge/boards/esp32/src/standalone_chat.rs:124"
+"ref": "edge/boards/esp32/src/standalone_chat.rs:122"
 },
 {
 "fact": "独立聊天快照的 mode 是 direct",
@@ -157,23 +157,23 @@
 },
 {
 "fact": "请求体固定 stream 为 true 且 max_tokens 为 256",
-"ref": "edge/boards/esp32/src/standalone_chat.rs:306"
+"ref": "edge/boards/esp32/src/standalone_chat.rs:307"
 },
 {
 "fact": "独立聊天请求的连接超时是 10 秒",
-"ref": "edge/boards/esp32/src/standalone_chat.rs:311"
-},
-{
-"fact": "独立聊天请求的读取超时是 45 秒",
 "ref": "edge/boards/esp32/src/standalone_chat.rs:312"
 },
 {
+"fact": "独立聊天请求的读取超时是 45 秒",
+"ref": "edge/boards/esp32/src/standalone_chat.rs:313"
+},
+{
 "fact": "非 2xx 状态码时发送结果报错 Chat HTTP 加状态码",
-"ref": "edge/boards/esp32/src/standalone_chat.rs:343"
+"ref": "edge/boards/esp32/src/standalone_chat.rs:344"
 },
 {
 "fact": "流未收到完成标记就关闭时发送结果报错聊天连接提前中断",
-"ref": "edge/boards/esp32/src/standalone_chat.rs:349"
+"ref": "edge/boards/esp32/src/standalone_chat.rs:350"
 },
 {
 "fact": "active 在已配置独立聊天时返回 true",
@@ -181,7 +181,7 @@
 },
 {
 "fact": "测试用例确认迟到回复到达旧会话后新会话的消息列表仍为空",
-"ref": "edge/boards/esp32/src/standalone_chat.rs:525"
+"ref": "edge/boards/esp32/src/standalone_chat.rs:526"
 },
 {
 "fact": "Config 有 endpoint、model、apiKey、systemPrompt 四个字段",

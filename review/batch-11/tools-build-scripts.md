@@ -13,7 +13,7 @@ date: 2026-11-11
 - 构建输出与临时日志位于 `tools/release/work` 与 `tools/release/dist`。`tools/build_scripts/README.md:7`
 - 私有凭证位于 `tools/release/secrets`。`tools/build_scripts/README.md:8`
 - 本页依据 11 个 seed 文件；截至基线 ff5373fb6，`build_scripts/` 共 39 个文件，其余 28 个不在本页覆盖范围内。`tools/build_scripts/README.md:71`
-- 模型目录打包：`tools/build_scripts/models_dev_bundle.py` 从 `https://models.dev/api.json` 与 `https://models.dev/models.json` 下载模型目录（`download_catalog`，同文件 :17–25）并打包进 `core/crates/runtime/application/assets/models_dev/catalog.json.gz`（`refresh_bundle`，同文件 :28–47）；`common.py`（:42）、`cargo_build.py`（:78）与 `tools/release/build_release.py`（:148）在 Cargo 构建前调用 `prepare_build_catalog`，带 `--release` 的 Cargo 构建必刷新、开发构建仅在本地尚无该文件时刷新。
+- 模型目录打包：`tools/build_scripts/models_dev_bundle.py` 从 `https://models.dev/api.json` 与 `https://models.dev/models.json` 下载模型目录（`download_catalog`，同文件 :17–25）并打包进 `core/crates/runtime/application/assets/models_dev/catalog.json.gz`（`refresh_bundle`，同文件 :28–47）；`common.py`（:45）、`cargo_build.py`（:118）与 `tools/release/build_release.py`（:148）在 Cargo 构建前调用 `prepare_build_catalog`，带 `--release` 的 Cargo 构建必刷新、开发构建仅在本地尚无该文件时刷新。
 
 ## AI 速览
 
@@ -26,8 +26,8 @@ date: 2026-11-11
 - build_cli_windows.py 的 `main` — Windows CLI 构建入口。`tools/build_scripts/build_cli_windows.py:16`
 - `build_esp32` — ESP32 固件构建与打包入口。`tools/build_scripts/build_esp32.py:137`
 - `build_windows_msi` — Windows MSI 打包入口。`tools/build_scripts/build_windows_msi.py:113`
-- `cargo_build_environment` — 为 Cargo 调用构造环境变量。`tools/build_scripts/cargo_build.py:15`
-- `flutter_command` — 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:172`
+- `cargo_build_environment` — 为 Cargo 调用构造环境变量。`tools/build_scripts/cargo_build.py:57`
+- `flutter_command` — 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:174`
 - `package_windows_app` — 以 cmake --install 把 Windows 载荷装进临时目录再打包。`tools/build_scripts/build_flutter_windows.py:23`
 - `prepare_build_catalog` — Cargo 构建前刷新内嵌模型目录。`tools/build_scripts/models_dev_bundle.py:50`
 - 主入口函数为 build_local.py 的 `main`。`tools/build_scripts/build_local.py:98`
@@ -132,27 +132,27 @@ date: 2026-11-11
 
 - `common.py`、`cli_common.py` 与 `appstore_connect_common.py` 是共享 helper。`tools/build_scripts/README.md:59`
 - `check_build_environment.py` 是本地与 CI 共用的环境检查器。`tools/build_scripts/README.md:58`
-- common.py 的 `DIST_DIR` 指向 `RELEASE_DIR` 下的 `dist` 目录。`tools/build_scripts/common.py:20`
-- common.py 的 `FLUTTER_APP_DIR` 指向 apps/flutter/app。`tools/build_scripts/common.py:18`
-- common.py 的 `REPO_ROOT` 是脚本目录的上两级。`tools/build_scripts/common.py:17`
-- `host_platform` 把 `darwin` 映射为 `macos`，`windows` 映射为 `windows`，`linux` 映射为 `linux`。`tools/build_scripts/common.py:129`
-- `host_arch` 把 `amd64`/`x86_64` 映射为 `x86_64`，把 `arm64`/`aarch64` 映射为 `aarch64`。`tools/build_scripts/common.py:138`
-- `flutter_command` 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:172`
-- `prepare_plugin_assets` 先调用 `prepare_python_command` 再执行同步脚本。`tools/build_scripts/common.py:301`
-- `PLUGIN_SYNC_SCRIPT` 以 --source runtime --no-hot-reload 参数运行。`tools/build_scripts/common.py:309`
+- common.py 的 `DIST_DIR` 指向 `RELEASE_DIR` 下的 `dist` 目录。`tools/build_scripts/common.py:21`
+- common.py 的 `FLUTTER_APP_DIR` 指向 apps/flutter/app。`tools/build_scripts/common.py:19`
+- common.py 的 `REPO_ROOT` 是脚本目录的上两级。`tools/build_scripts/common.py:18`
+- `host_platform` 把 `darwin` 映射为 `macos`，`windows` 映射为 `windows`，`linux` 映射为 `linux`。`tools/build_scripts/common.py:131`
+- `host_arch` 把 `amd64`/`x86_64` 映射为 `x86_64`，把 `arm64`/`aarch64` 映射为 `aarch64`。`tools/build_scripts/common.py:140`
+- `flutter_command` 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:174`
+- `prepare_plugin_assets` 先调用 `prepare_python_command` 再执行同步脚本。`tools/build_scripts/common.py:303`
+- `PLUGIN_SYNC_SCRIPT` 以 --source runtime --no-hot-reload 参数运行。`tools/build_scripts/common.py:311`
 - `prepare_plugin_assets` 在 `common.py` 中运行，CLI 入口在 `cargo build` 前调用它，Flutter 构建从原生钩子触发它。`tools/build_scripts/README.md:112`
-- `verify_cli_plugin_assets` 在打包的 CLI 二进制缺失已生成插件资产时抛错。`tools/build_scripts/common.py:344`
-- `compress_zip` 把目录压缩为 ZIP。`tools/build_scripts/common.py:93`
-- `compress_tar_gz` 以 `"w:gz"` 模式把目录压缩为 tar.gz 归档。`tools/build_scripts/common.py:115`
-- `flutter_pub_get` 用 fvm flutter pub get 解析依赖，支持 `--enforce-lockfile`。`tools/build_scripts/common.py:379`
-- `generate_dart_proxy_artifacts` 先 cargo check proxy 本地 crate 再校验生成的 Dart 代理文件存在。`tools/build_scripts/common.py:360`
-- `cargo_build_environment` 为 Cargo 调用构造环境变量。`tools/build_scripts/cargo_build.py:17`
-- 路径映射以 `--remap-path-prefix` 标志加入 `flags`。`tools/build_scripts/cargo_build.py:66`
-- 映射后的标志写入 `CARGO_ENCODED_RUSTFLAGS` 并删除 `RUSTFLAGS`。`tools/build_scripts/cargo_build.py:69`
-- `cargo_build.py` 的 `main` 要求至少一个命令行参数，否则打印用法并退出。`tools/build_scripts/cargo_build.py:74`
+- `verify_cli_plugin_assets` 在打包的 CLI 二进制缺失已生成插件资产时抛错。`tools/build_scripts/common.py:346`
+- `compress_zip` 把目录压缩为 ZIP。`tools/build_scripts/common.py:95`
+- `compress_tar_gz` 以 `"w:gz"` 模式把目录压缩为 tar.gz 归档。`tools/build_scripts/common.py:117`
+- `flutter_pub_get` 用 fvm flutter pub get 解析依赖，支持 `--enforce-lockfile`。`tools/build_scripts/common.py:381`
+- `generate_dart_proxy_artifacts` 先 cargo check proxy 本地 crate 再校验生成的 Dart 代理文件存在。`tools/build_scripts/common.py:362`
+- `cargo_build_environment` 为 Cargo 调用构造环境变量。`tools/build_scripts/cargo_build.py:57`
+- 路径映射以 `--remap-path-prefix` 标志加入 `flags`。`tools/build_scripts/cargo_build.py:102`
+- 映射后的标志写入 `CARGO_ENCODED_RUSTFLAGS` 并删除 `RUSTFLAGS`。`tools/build_scripts/cargo_build.py:105`
+- `cargo_build.py` 的 `main` 要求至少一个命令行参数，否则打印用法并退出。`tools/build_scripts/cargo_build.py:113`
 - `download_catalog` 从 `https://models.dev/` 下载指定名称的目录 JSON 并校验其为非空对象。`tools/build_scripts/models_dev_bundle.py:20`
 - `refresh_bundle` 把 `api` 与 `models` 两份目录一起打包进 catalog.json.gz。`tools/build_scripts/models_dev_bundle.py:30`
-- Cargo 构建入口在执行命令前调用 `prepare_build_catalog`；带 --release 的构建必刷新模型目录，开发构建仅在本地尚无该文件时刷新。`tools/build_scripts/cargo_build.py:78`
+- Cargo 构建入口在执行命令前调用 `prepare_build_catalog`；带 --release 的构建必刷新模型目录，开发构建仅在本地尚无该文件时刷新。`tools/build_scripts/cargo_build.py:118`
 
 ### 其他入口
 
@@ -178,15 +178,15 @@ date: 2026-11-11
 - `image_metadata` — 校验镜像文件存在且非空并返回包元数据。`tools/build_scripts/build_esp32.py:70`
 - `write_archive` — 把镜像、分区表与清单写入固件归档。`tools/build_scripts/build_esp32.py:108`
 - `sha256_file` — 计算单个固件包文件的 SHA-256 摘要。`tools/build_scripts/build_esp32.py:35`
-- `host_platform` — 把 `darwin` 映射为 `macos`，`windows` 映射为 `windows`，`linux` 映射为 `linux`。`tools/build_scripts/common.py:129`
-- `host_arch` — 把 `amd64`/`x86_64` 映射为 `x86_64`，把 `arm64`/`aarch64` 映射为 `aarch64`。`tools/build_scripts/common.py:138`
-- `flutter_command` — 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:172`
-- `prepare_plugin_assets` — 先调用 `prepare_python_command` 再执行同步脚本。`tools/build_scripts/common.py:301`
-- `verify_cli_plugin_assets` — 在打包的 CLI 二进制缺失已生成插件资产时抛错。`tools/build_scripts/common.py:344`
-- `cargo_build_environment` — 为 Cargo 调用构造环境变量。`tools/build_scripts/cargo_build.py:17`
-- `run` — 执行一条构建命令。`tools/build_scripts/common.py:32`
-- `require_command` — 在命令不可用时抛错。`tools/build_scripts/common.py:72`
-- `copy_required_file` — 在源文件缺失时抛错并复制文件。`tools/build_scripts/common.py:85`
+- `host_platform` — 把 `darwin` 映射为 `macos`，`windows` 映射为 `windows`，`linux` 映射为 `linux`。`tools/build_scripts/common.py:131`
+- `host_arch` — 把 `amd64`/`x86_64` 映射为 `x86_64`，把 `arm64`/`aarch64` 映射为 `aarch64`。`tools/build_scripts/common.py:140`
+- `flutter_command` — 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:174`
+- `prepare_plugin_assets` — 先调用 `prepare_python_command` 再执行同步脚本。`tools/build_scripts/common.py:303`
+- `verify_cli_plugin_assets` — 在打包的 CLI 二进制缺失已生成插件资产时抛错。`tools/build_scripts/common.py:346`
+- `cargo_build_environment` — 为 Cargo 调用构造环境变量。`tools/build_scripts/cargo_build.py:57`
+- `run` — 执行一条构建命令。`tools/build_scripts/common.py:33`
+- `require_command` — 在命令不可用时抛错。`tools/build_scripts/common.py:74`
+- `copy_required_file` — 在源文件缺失时抛错并复制文件。`tools/build_scripts/common.py:87`
 
 ## 调用链
 
@@ -199,7 +199,7 @@ date: 2026-11-11
 7. Windows Flutter 构建的打包阶段调用 `build_windows_msi` 生成安装器。`tools/build_scripts/build_flutter_windows.py:35`
 8. `args.products` 为 `esp32` 时调用 `build_esp32()`。`tools/build_scripts/build_local.py:117`
 9. `build_esp32` 依次执行固件构建、清单校验与归档打包。`tools/build_scripts/build_esp32.py:137`
-10. 映射后的标志写入 `CARGO_ENCODED_RUSTFLAGS` 并删除 `RUSTFLAGS`。`tools/build_scripts/cargo_build.py:69`
+10. 映射后的标志写入 `CARGO_ENCODED_RUSTFLAGS` 并删除 `RUSTFLAGS`。`tools/build_scripts/cargo_build.py:105`
 
 ## 来源
 

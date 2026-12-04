@@ -160,7 +160,7 @@ README 声明 API 密钥、设备私钥、配对密钥、会话与本地平台�
 
 `writeProvider` 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>` 键（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2100`）。
 
-`ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`（`core/crates/foundation/model/src/ModelConfigData.rs:766` `core/crates/foundation/model/src/ModelConfigData.rs:775`）。
+`ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`（`core/crates/foundation/model/src/ModelConfigData.rs:771` `core/crates/foundation/model/src/ModelConfigData.rs:780`）。
 
 Space 偏好存储构造时创建同步描述符 `PreferencesSyncDescriptor`（`core/crates/persistence/store/src/PreferencesDataStore.rs:3013`）。
 

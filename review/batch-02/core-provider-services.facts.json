@@ -481,7 +481,7 @@
   },
   {
     "fact": "sendMessage 先检查取消令牌，再解析聊天配置，最后走 sendMessageWithConfiguration。",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1638"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1639"
   },
   {
     "fact": "sendMessageWithConfiguration 先校验 ChatConfigurationResult，失败返回 RequestFailed；再把 participantName、executionParticipantId、chatConfiguration 写进 options。",
@@ -501,7 +501,7 @@
   },
   {
     "fact": "resume 直接复用 sendMessage。",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1738"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:1739"
   },
   {
     "fact": "requestCoreRouteChange 转给 tool_handler.runtimeSupport().requestCoreRouteChange。",
@@ -685,130 +685,130 @@
   },
   {
     "fact": "ProviderMessageTiming 只含 startedAtMs。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:35"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:45"
   },
   {
     "fact": "ProviderPackageInfo 含 name 与 description。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:41"
-  },
-  {
-    "fact": "ChatConfigurationPurpose 分 Display 与 Execution：Display 只解析展示，不选执行档案；Execution 解析已认证参与者与执行快照。",
     "ref": "core/crates/provider/services/src/runtime_support.rs:51"
   },
   {
+    "fact": "ChatConfigurationPurpose 分 Display 与 Execution：Display 只解析展示，不选执行档案；Execution 解析已认证参与者与执行快照。",
+    "ref": "core/crates/provider/services/src/runtime_support.rs:61"
+  },
+  {
     "fact": "ChatConfigurationRequest 含 purpose、chatId、chatExtension、participantId、promptFunctionType、defaultModelBinding、defaultTtsConfigId。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:64"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:74"
   },
   {
     "fact": "requirePurpose 拒绝跨目的调用；Display 目的不接受 execution participant。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:77"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:87"
   },
   {
     "fact": "ChatConfigurationDisplayResult 只含展示数据与显式初始消息，不含可执行档案。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:117"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:127"
   },
   {
     "fact": "ChatConfigurationDisplayResult::validate 要求 extensionOwner 已认证。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:132"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:142"
   },
   {
     "fact": "ChatConfigurationDisplayResult::validate 要求 contextKey 与 identity 要么同时绑定、要么同时为空；无绑定时不得声明参与者或初始消息。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:140"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:150"
   },
   {
     "fact": "ChatConfigurationDisplayResult::validate 要求参与者 id 与 name 非空且不重复，初始消息作者必须是已声明参与者。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:152"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:162"
   },
   {
     "fact": "ChatResourceRoute 含 key、readable、writable。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:171"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:181"
   },
   {
     "fact": "ChatToolAccess 含 enabled、allowedBuiltinTools、allowedPackages、allowedSkills、allowedMcpServers。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:182"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:192"
   },
   {
     "fact": "ChatParticipantProfile 含 id、name、avatarUri、introPrompt、userPreferencesText、openingStatement、modelBinding、ttsConfigId、toolAccess、resources。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:198"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:208"
   },
   {
     "fact": "ChatHistoryPolicy 含 isolateParticipants 与 labelUserMessages。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:210"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:220"
   },
   {
     "fact": "ChatConfigurationResult 含 contextKey、historyPolicy、profile、participants、executionData、extensionOwner。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:224"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:234"
   },
   {
     "fact": "ChatConfigurationResult::validate 要求 contextKey 非空、extensionOwner 已认证、participants 非空、executionData 非空。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:238"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:248"
   },
   {
     "fact": "ChatConfigurationResult::validate 要求每位参与者的 modelBinding providerId 与 modelId 以及 ttsConfigId 非空，资源路由 key 非空且不重复。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:255"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:265"
   },
   {
     "fact": "ChatConfigurationResult::validate 要求选定的 profile 必须是已声明参与者中的精确一项。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:272"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:282"
   },
   {
     "fact": "ProviderRuntimeSupport 是 Send + Sync 的 trait，向 Provider 代码提供运行时拥有的数据与插件操作。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:281"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:291"
   },
   {
     "fact": "ProviderRuntimeSupport 的 generateLocalLlm 默认实现返回错误，提示本地 LLM 运行时支持不可用。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:288"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:298"
   },
   {
     "fact": "ProviderRuntimeSupport 要求实现方提供 updateTokensForProviderModel。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:296"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:306"
   },
   {
     "fact": "ProviderRuntimeSupport 要求实现方提供 disableUserPreferenceDescription 与 defaultTtsConfigId。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:305"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:315"
   },
   {
     "fact": "ProviderRuntimeSupport 要求实现方提供 resolveChatConfiguration 与 aiVisibleSkillPackages。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:314"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:324"
   },
   {
     "fact": "ProviderRuntimeSupport 要求实现方提供 modelBindingForFunction 与 resolvedModelConfig。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:323"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:333"
   },
   {
     "fact": "ProviderRuntimeSupport 要求实现方提供 providerProfile。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:361"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:371"
   },
   {
     "fact": "loadCodexTokens 默认实现返回错误，要求 Codex 授权。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:346"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:356"
   },
   {
     "fact": "saveCodexTokens 默认实现返回错误，Codex 授权无法保存。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:353"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:363"
   },
   {
     "fact": "ProviderRuntimeSupport 提供 hasToolPkgAiProvider 与 toolPkgAiProvider 查询 ToolPkg AI 供应商注册。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:385"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:403"
   },
   {
     "fact": "ProviderRuntimeSupport 提供 runToolPkgAiProviderHook 调用 ToolPkg AI 供应商函数。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:391"
-  },
-  {
-    "fact": "ProviderRuntimeSupport 提供 decodeToolPkgHookResult 解码 ToolPkg 钩子结果。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:406"
-  },
-  {
-    "fact": "ProviderRuntimeSupport 提供 messageTimingNow 取时间快照与 logMessageTiming 写时间日志。",
     "ref": "core/crates/provider/services/src/runtime_support.rs:409"
   },
   {
+    "fact": "ProviderRuntimeSupport 提供 decodeToolPkgHookResult 解码 ToolPkg 钩子结果。",
+    "ref": "core/crates/provider/services/src/runtime_support.rs:424"
+  },
+  {
+    "fact": "ProviderRuntimeSupport 提供 messageTimingNow 取时间快照与 logMessageTiming 写时间日志。",
+    "ref": "core/crates/provider/services/src/runtime_support.rs:427"
+  },
+  {
     "fact": "ProviderRuntimeContext 用 Arc 持有任意一个 ProviderRuntimeSupport 实现。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:423"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:441"
   },
   {
     "fact": "ProviderRuntimeContext 提供 support() 取引用与 shared_support() 取共享 Arc。",
-    "ref": "core/crates/provider/services/src/runtime_support.rs:446"
+    "ref": "core/crates/provider/services/src/runtime_support.rs:464"
   }
 ]

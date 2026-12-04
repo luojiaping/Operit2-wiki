@@ -105,7 +105,7 @@
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
-    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:766"
+    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:771"
   },
   {
     "fact": "Provider 凭证存在随配置同步的路径",
