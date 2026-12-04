@@ -60,7 +60,7 @@ date: 2026-11-11
 - `core_route_args` 复用 `core_value_map` 构造路由参数，传输优化由 Link 负责（`core/crates/rslink/runtime/src/lib.rs:292`）。
 - `core_route_call_response` 用 `core_route_call_request` 构造请求，并记录 `wrapper.call` 追踪日志（`core/crates/rslink/runtime/src/lib.rs:342`）。
 - `core_route_error_uses_local_source` 在错误码为 `CORE_NODE_UNREACHABLE`、`PEER_LINK_CLOSED`、`PEER_RESPONSE_CLOSED`、`PEER_SEND_FAILED`、`PEER_WATCH_SOURCE_CLOSED` 之一时返回 true（`core/crates/rslink/runtime/src/lib.rs:375`）。
-- `generated_proxy_request_id` 用宿主时钟毫秒生成 `core-proxy-{millis}` 格式的代理请求 id（`core/crates/rslink/runtime/src/lib.rs:1374`）。
+- `generated_proxy_request_id` 用宿主时钟毫秒生成 `core-proxy-{millis}` 格式的代理请求 id（`core/crates/rslink/runtime/src/lib.rs:1370`）。
 
 ### 流与 watch
 
@@ -106,7 +106,7 @@ date: 2026-11-11
 - `close` 关闭发送端后等待运行时消费者的完成结果（`core/crates/rslink/runtime/src/lib.rs:185`）。
 - 对已关闭的反向流会话再次调用 `close` 返回 `REVERSE_STREAM_CLOSED` 错误（`core/crates/rslink/runtime/src/lib.rs:185`）。
 - `CoreReverseStreamSession` 的 `CoreLinkPushSession` 实现把 `send` 转给 `pushItem`、把 `close` 转给 `CoreReverseStreamSession::close`（`core/crates/rslink/runtime/src/lib.rs:201`）。
-- `core_reverse_stream_channel` 创建一对类型化反向流通道（`core/crates/rslink/runtime/src/lib.rs:1369`）。
+- `core_reverse_stream_channel` 创建一对类型化反向流通道（`core/crates/rslink/runtime/src/lib.rs:1365`）。
 
 ### 内嵌流
 
@@ -121,23 +121,23 @@ date: 2026-11-11
 - `core_route_embedded_stream_source` 创建一个经路由 watch 打开内嵌流的本地 `CoreStreamSource`（`core/crates/rslink/runtime/src/lib.rs:975`）。
 - 内嵌流打开参数写入源方法、源模式与源参数三项（`core/crates/foundation/link/src/route_runtime.rs:29`）。
 - `core_route_embedded_stream_open_args` 在打开参数不是 map 时返回 `INVALID_ARGS` 错误（实现已移至 operit_link，rslink runtime 重导出）（`core/crates/foundation/link/src/route_runtime.rs:18`）。
-- `routed_state_flow_embedded_stream_opens_through_route_runtime` 测试验证路由流值在重序列化时保留内嵌流源（`core/crates/rslink/runtime/src/lib.rs:1666`）。
-- `stream_pool_keeps_one_source_for_duplicate_logical_stream_id` 测试验证同一逻辑 `streamId` 的重复附件只保留第一个源（`core/crates/rslink/runtime/src/lib.rs:1713`）。
+- `routed_state_flow_embedded_stream_opens_through_route_runtime` 测试验证路由流值在重序列化时保留内嵌流源（`core/crates/rslink/runtime/src/lib.rs:1685`）。
+- `stream_pool_keeps_one_source_for_duplicate_logical_stream_id` 测试验证同一逻辑 `streamId` 的重复附件只保留第一个源（`core/crates/rslink/runtime/src/lib.rs:1732`）。
 
 ### 诊断与事件流
 
-- `core_value_shape` 把 `CoreValue` 归纳为 null、bool、signed、unsigned、float、string、snapshot、bytes、list、map 十种粗粒度形状（`core/crates/rslink/runtime/src/lib.rs:1109`）。
-- `core_value_trace_field` 把单个 Core 值格式化为紧凑追踪字段字符串（`core/crates/rslink/runtime/src/lib.rs:1224`）。
-- `core_stream_id_argument` 从 Link 参数 map 中读取 `streamId` 字符串（`core/crates/rslink/runtime/src/lib.rs:1239`）。
-- `forward_core_event_stream` 经宿主运行时调度器把 Core 事件流转发到无界发送端（`core/crates/rslink/runtime/src/lib.rs:1250`）。
-- 字符串流的每个值转为 `CoreEventKind::Changed` 事件（`core/crates/rslink/runtime/src/lib.rs:1292`）。
-- 字符串事件流结束时发送 `CoreEventKind::Completed` 事件（`core/crates/rslink/runtime/src/lib.rs:1306`）。
-- 事件流条目经 `to_core_value` 编码（`core/crates/rslink/runtime/src/lib.rs:1332`）。
-- 编码后的条目以 `CoreEventKind::Changed` 发出（`core/crates/rslink/runtime/src/lib.rs:1344`）。
-- 事件流结束时发送 `CoreEventKind::Completed` 事件（`core/crates/rslink/runtime/src/lib.rs:1356`）。
+- `core_value_shape` 把 `CoreValue` 归纳为 null、bool、signed、unsigned、float、string、snapshot、bytes、list、map 十种粗粒度形状（`core/crates/rslink/runtime/src/lib.rs:1103`）。
+- `core_value_trace_field` 把单个 Core 值格式化为紧凑追踪字段字符串（`core/crates/rslink/runtime/src/lib.rs:1219`）。
+- `core_stream_id_argument` 从 Link 参数 map 中读取 `streamId` 字符串（`core/crates/rslink/runtime/src/lib.rs:1235`）。
+- `forward_core_event_stream` 经宿主运行时调度器把 Core 事件流转发到无界发送端（`core/crates/rslink/runtime/src/lib.rs:1246`）。
+- 字符串流的每个值转为 `CoreEventKind::Changed` 事件（`core/crates/rslink/runtime/src/lib.rs:1288`）。
+- 字符串事件流结束时发送 `CoreEventKind::Completed` 事件（`core/crates/rslink/runtime/src/lib.rs:1302`）。
+- 事件流条目经 `to_core_value` 编码（`core/crates/rslink/runtime/src/lib.rs:1328`）。
+- 编码后的条目以 `CoreEventKind::Changed` 发出（`core/crates/rslink/runtime/src/lib.rs:1340`）。
+- 事件流结束时发送 `CoreEventKind::Completed` 事件（`core/crates/rslink/runtime/src/lib.rs:1352`）。
 - 设置 `OPERIT_PROFILE_COMPOSE_STAGES` 环境变量时，每个事件写一条 stderr 性能行（`core/crates/rslink/runtime/src/lib.rs:1329`）。
 - 文件顶行声明 `#![allow(non_snake_case)]`，本文件符号使用 camelCase 命名（`core/crates/rslink/runtime/src/lib.rs:1`）。
-- 文件包含 `#[cfg(test)]` 测试模块（`core/crates/rslink/runtime/src/lib.rs:1380`）。
+- 文件包含 `#[cfg(test)]` 测试模块（`core/crates/rslink/runtime/src/lib.rs:1375`）。
 
 ### codegen：IR 与类型解析为谁服务
 
@@ -176,8 +176,8 @@ date: 2026-11-11
 - `core_route_reverse_stream` — 类型化反向流路由（`core/crates/rslink/runtime/src/lib.rs:317`）。
 - `core_route_embedded_stream_source` — 经路由 watch 打开内嵌流的本地源（`core/crates/rslink/runtime/src/lib.rs:975`）。
 - `core_route_embedded_stream_open_args` — 内嵌流打开参数补源头元数据（operit_link 实现，rslink runtime 重导出）（`core/crates/rslink/runtime/src/lib.rs:10`）。
-- `core_reverse_stream_channel` — 类型化反向流通道对（`core/crates/rslink/runtime/src/lib.rs:1369`）。
-- `generated_proxy_request_id` — 代理请求 id 生成（`core/crates/rslink/runtime/src/lib.rs:1374`）。
+- `core_reverse_stream_channel` — 类型化反向流通道对（`core/crates/rslink/runtime/src/lib.rs:1365`）。
+- `generated_proxy_request_id` — 代理请求 id 生成（`core/crates/rslink/runtime/src/lib.rs:1370`）。
 - `TypeResolver` — codegen 的类型解析器（`core/crates/rslink/codegen/src/lib.rs:17`）。
 - `collect_type_registry` — codegen 的类型注册表收集（`core/crates/rslink/codegen/src/lib.rs:17`）。
 - `collect_serializable_type_definitions` — codegen 的可序列化类型定义收集（`core/crates/rslink/codegen/src/lib.rs:17`）。

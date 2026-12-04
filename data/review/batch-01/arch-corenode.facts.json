@@ -537,7 +537,7 @@
   },
   {
     "fact": "coreNodeLocalRuntime() 在本 Core 的 Host API 之上构建共享节点能力容器。",
-    "ref": "core/crates/proxy/local/src/lib.rs:255"
+    "ref": "core/crates/proxy/local/src/lib.rs:263"
   },
   {
     "fact": "HostManager 结构的字段包括 serviceDiscoveryHost、httpServerHost、tcpHost。",

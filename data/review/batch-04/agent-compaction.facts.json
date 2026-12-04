@@ -1,47 +1,47 @@
 [
   {
     "fact": "ChatServiceCore 的 `compactChat` 是手动压缩入口，未传 chatId 时取当前聊天",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1817"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1811"
   },
   {
     "fact": "`compactChat` 手动压缩无视阈值，把当前聊天压缩成检查点",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1817"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1811"
   },
   {
     "fact": "compactChat 压缩前通过 `ChatModelBindingService::beginExecution` 取执行租约",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1824"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1818"
   },
   {
     "fact": "compactChat 压缩完成后调用 `release` 释放执行租约",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1843"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1837"
   },
   {
     "fact": "compactChat 在 `newEnhancedAiServiceForChat` 返回空时返回 false，不执行压缩",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1827"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1821"
   },
   {
     "fact": "compactChat 把压缩交给 `manuallySummarizeConversationForChat`，返回值表示是否压缩成功",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1836"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1830"
   },
   {
     "fact": "ChatServiceCore 的 `insertSummary` 只在用户或 AI 消息处插入总结，其他发送者直接失败",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1681"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1675"
   },
   {
     "fact": "insertSummary 通过 `loadMessagesForSummaryInsertion` 取选中消息前后的待总结消息",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1710"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1704"
   },
   {
     "fact": "insertSummary 调用 `AIMessageManager::summarizeMemory` 生成摘要，第三个参数传 false",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1740"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1734"
   },
   {
     "fact": "insertSummary 通过 `addSummaryMessage` 持久化摘要，相邻位置已有总结时插入失败",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1764"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1758"
   },
   {
     "fact": "insertSummary 插入摘要后调用 `refreshStableContextWindow` 重新计算稳定上下文窗口",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1776"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1770"
   },
   {
     "fact": "ChatServiceCore 在注册委托时挂钩 `setBeforeDestructiveHistoryMutation`，破坏性历史变更前取消该聊天的摘要任务",
@@ -89,7 +89,7 @@
   },
   {
     "fact": "ChatServiceCore 的 `resetTokenStatistics` 清空 `UsageStatisticsStore` 的全部 token 用量记录",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2223"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2213"
   },
   {
     "fact": "ChatServiceCore 的 `updateCumulativeStatistics` 为当前聊天重算累计 token 统计",
@@ -149,7 +149,7 @@
   },
   {
     "fact": "执行中 `usageRatio` 达到 `tokenUsageThreshold` 时记 `chat.token_limit` 日志",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2707"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2708"
   },
   {
     "fact": "超限后调用 `onTokenLimitExceeded` 回调",

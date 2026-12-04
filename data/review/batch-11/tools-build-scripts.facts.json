@@ -69,15 +69,15 @@
   },
   {
     "fact": "common.py 的 `DIST_DIR` 指向 `RELEASE_DIR` 下的 `dist` 目录。",
-    "ref": "tools/build_scripts/common.py:20"
+    "ref": "tools/build_scripts/common.py:21"
   },
   {
     "fact": "common.py 的 `FLUTTER_APP_DIR` 指向 apps/flutter/app。",
-    "ref": "tools/build_scripts/common.py:18"
+    "ref": "tools/build_scripts/common.py:19"
   },
   {
     "fact": "common.py 的 `REPO_ROOT` 是脚本目录的上两级。",
-    "ref": "tools/build_scripts/common.py:17"
+    "ref": "tools/build_scripts/common.py:18"
   },
   {
     "fact": "发布包文件名规则是 `operit2-<product>-<platform>-<architecture>-<release-version>.<extension>`。",
@@ -349,23 +349,23 @@
   },
   {
     "fact": "`host_platform` 把 `darwin` 映射为 `macos`，`windows` 映射为 `windows`，`linux` 映射为 `linux`。",
-    "ref": "tools/build_scripts/common.py:129"
+    "ref": "tools/build_scripts/common.py:131"
   },
   {
     "fact": "`host_arch` 把 `amd64`/`x86_64` 映射为 `x86_64`，把 `arm64`/`aarch64` 映射为 `aarch64`。",
-    "ref": "tools/build_scripts/common.py:138"
+    "ref": "tools/build_scripts/common.py:140"
   },
   {
     "fact": "`flutter_command` 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。",
-    "ref": "tools/build_scripts/common.py:172"
+    "ref": "tools/build_scripts/common.py:174"
   },
   {
     "fact": "`prepare_plugin_assets` 先调用 `prepare_python_command` 再执行同步脚本。",
-    "ref": "tools/build_scripts/common.py:301"
+    "ref": "tools/build_scripts/common.py:303"
   },
   {
     "fact": "`PLUGIN_SYNC_SCRIPT` 以 --source runtime --no-hot-reload 参数运行。",
-    "ref": "tools/build_scripts/common.py:309"
+    "ref": "tools/build_scripts/common.py:311"
   },
   {
     "fact": "`prepare_plugin_assets` 在 `common.py` 中运行，CLI 入口在 `cargo build` 前调用它，Flutter 构建从原生钩子触发它。",
@@ -373,39 +373,39 @@
   },
   {
     "fact": "`verify_cli_plugin_assets` 在打包的 CLI 二进制缺失已生成插件资产时抛错。",
-    "ref": "tools/build_scripts/common.py:344"
+    "ref": "tools/build_scripts/common.py:346"
   },
   {
     "fact": "`compress_zip` 把目录压缩为 ZIP。",
-    "ref": "tools/build_scripts/common.py:93"
+    "ref": "tools/build_scripts/common.py:95"
   },
   {
     "fact": "`compress_tar_gz` 以 `\"w:gz\"` 模式把目录压缩为 tar.gz 归档。",
-    "ref": "tools/build_scripts/common.py:115"
+    "ref": "tools/build_scripts/common.py:117"
   },
   {
     "fact": "`flutter_pub_get` 用 fvm flutter pub get 解析依赖，支持 `--enforce-lockfile`。",
-    "ref": "tools/build_scripts/common.py:379"
+    "ref": "tools/build_scripts/common.py:381"
   },
   {
     "fact": "`generate_dart_proxy_artifacts` 先 cargo check proxy 本地 crate 再校验生成的 Dart 代理文件存在。",
-    "ref": "tools/build_scripts/common.py:360"
+    "ref": "tools/build_scripts/common.py:362"
   },
   {
     "fact": "`cargo_build_environment` 为 Cargo 调用构造环境变量。",
-    "ref": "tools/build_scripts/cargo_build.py:17"
+    "ref": "tools/build_scripts/cargo_build.py:57"
   },
   {
     "fact": "路径映射以 `--remap-path-prefix` 标志加入 `flags`。",
-    "ref": "tools/build_scripts/cargo_build.py:66"
+    "ref": "tools/build_scripts/cargo_build.py:102"
   },
   {
     "fact": "映射后的标志写入 `CARGO_ENCODED_RUSTFLAGS` 并删除 `RUSTFLAGS`。",
-    "ref": "tools/build_scripts/cargo_build.py:69"
+    "ref": "tools/build_scripts/cargo_build.py:105"
   },
   {
     "fact": "`cargo_build.py` 的 `main` 要求至少一个命令行参数，否则打印用法并退出。",
-    "ref": "tools/build_scripts/cargo_build.py:74"
+    "ref": "tools/build_scripts/cargo_build.py:113"
   },
   {
     "fact": "`build_flutter_macos.py` 缺省为 `sandbox`。",
@@ -445,15 +445,15 @@
   },
   {
     "fact": "`run` 执行一条构建命令。",
-    "ref": "tools/build_scripts/common.py:32"
+    "ref": "tools/build_scripts/common.py:33"
   },
   {
     "fact": "`require_command` 在命令不可用时抛错。",
-    "ref": "tools/build_scripts/common.py:72"
+    "ref": "tools/build_scripts/common.py:74"
   },
   {
     "fact": "`copy_required_file` 在源文件缺失时抛错并复制文件。",
-    "ref": "tools/build_scripts/common.py:85"
+    "ref": "tools/build_scripts/common.py:87"
   },
   {
     "fact": "`DEBUG_ASSET_FILES` 列出三项调试专用 Flutter 资产：`kernel_blob.bin`、`vm_snapshot_data`、`isolate_snapshot_data`。",
@@ -477,10 +477,10 @@
   },
   {
     "fact": "cargo_build.py 的 `main` 在执行命令前调用 `prepare_build_catalog`。",
-    "ref": "tools/build_scripts/cargo_build.py:78"
+    "ref": "tools/build_scripts/cargo_build.py:118"
   },
   {
     "fact": "common.py 在执行 Cargo 命令前调用 `prepare_build_catalog`。",
-    "ref": "tools/build_scripts/common.py:42"
+    "ref": "tools/build_scripts/common.py:45"
   }
 ]

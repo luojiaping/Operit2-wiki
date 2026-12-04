@@ -281,115 +281,115 @@
   },
   {
     "fact": "isCompleteState 要求 domain 为 runtime_file、entityType 为 file、semantics 为 EntityState、操作为 upsert 或 delete。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:61"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:83"
   },
   {
     "fact": "RuntimeFileSnapshot 由扁平化的 blob 引用与可选的 modifiedAt 组成。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:23"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:45"
   },
   {
     "fact": "FileCoverage 由 owner 与 covered 集合组成，失败方只提供覆盖证明而不重发业务内容。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:42"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:64"
   },
   {
     "fact": "FileCorrectionReference 由 source、superseded 与 skipped 集合组成，skipped 只记录确切失败的原始文件。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:50"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:72"
   },
   {
     "fact": "recordSnapshot 由文件内容直接算引用后以本地设备号追加本地操作。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:120"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:142"
   },
   {
     "fact": "recordSnapshot 的 initial 操作设备号加 :initial 后缀。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:130"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:152"
   },
   {
     "fact": "recordDeletion 只追加 payload 为 null 的 delete 操作，不动本地文件。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:204"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:226"
   },
   {
     "fact": "writeBlob 先校验引用再写 blob。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:404"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:439"
   },
   {
     "fact": "readBlob 读完 blob 后校验哈希与大小。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:454"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:489"
   },
   {
     "fact": "storeBlob 计算内容的 SHA-256 并写入 blobs/{hash}，返回引用。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:423"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:458"
   },
   {
     "fact": "blobPath 校验哈希后返回 {syncRoot}/blobs/{hash}。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:524"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:559"
   },
   {
     "fact": "hasBlob 校验引用后查 blob 是否存在，不存在时再查 live 文件源是否能提供，不读内容也不哈希。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:391"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:426"
   },
   {
     "fact": "readBlobChunk 在 offset 或 length 为负时报错。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:397"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:432"
   },
   {
     "fact": "requiredBlob 对任意操作先取 transaction_reference，无引用时非 runtime_file 域或非 Space 所有权返回 None，upsert 从 payload 解析引用，delete 返回 None。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:318"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:353"
   },
   {
     "fact": "非 file 的 entityType 在取 blob 引用时报错。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:332"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:367"
   },
   {
     "fact": "prepareTransactionForTransport 对无 transaction_reference 且序列化后大于 32 KiB 的操作，把载荷换成 transactionBlob 信封。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:345"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:380"
   },
   {
     "fact": "操作大小超过 32 KiB 时 payload 换成只含 transactionBlob 引用的小信封。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:352"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:387"
   },
   {
     "fact": "hydrateTransaction 对无 transaction_reference 的操作原样返回，initialize/initialization 的 chat 与 plugin_storage 域不读 blob，其余带引用的操作从 blob 还原并校验头部。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:357"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:392"
   },
   {
     "fact": "requireSpaceFile 拒绝未注册为 Space 同步的文件进入运行时文件同步。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:537"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:572"
   },
   {
     "fact": "upsert 操作读 blob 写文件、恢复 modifiedAt 并 flush 文件。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:300"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:335"
   },
   {
     "fact": "delete 操作只在文件存在时删除，其他操作报错。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:309"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:344"
   },
   {
     "fact": "writeSnapshot 在 initial 且已有快照时直接返回，不重复写。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:102"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:124"
   },
   {
     "fact": "writeSnapshot 把显式变更与初始种子走同一文件同步路径。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:100"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:122"
   },
   {
     "fact": "插件数据库文件拒绝进入文件同步，要求用记录级存储操作。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:110"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:132"
   },
   {
     "fact": "trackChanges 在变更前后各抓一次文件快照。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:223"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:245"
   },
   {
     "fact": "变化的文件记录新快照，消失的文件记录删除。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:232"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:255"
   },
   {
     "fact": "resetTransactions 重新发布当前字节与删除 tombstone。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:145"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:167"
   },
   {
     "fact": "重新发布后收回已被替换的文件历史。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:166"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:188"
   },
   {
     "fact": "MANAGED_FILE_ROOTS 是 workspaces、聊天输出目录与旧版聊天附件目录三个托管根，VFS 路径与存储路径成对。",
@@ -409,7 +409,7 @@
   },
   {
     "fact": "工作区清单存在 {root}/workspace_inventory.json 文件中。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:274"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:286"
   },
   {
     "fact": "ScanState 由 files、references、deferred、pending 四部分组成。",
@@ -417,91 +417,91 @@
   },
   {
     "fact": "prepareSpaceJoin 在加入 Space 前恢复未完成写入。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:211"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:223"
   },
   {
     "fact": "加入 Space 时本地文件保留，只重新清点清单，避免本设备独有的文件被 stranded。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:210"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:222"
   },
   {
     "fact": "加入 Space 时工作区清单重置为 ScanState 的 default()。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:220"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:232"
   },
   {
     "fact": "scan 只遍历托管根，不查挂载的 VFS 目录。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:204"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:216"
   },
   {
     "fact": "trackPaths 在变更前校验路径属于托管范围并提交重扫意图，不再在变更前后各扫描一次工作区。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:230"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:242"
   },
   {
     "fact": "applyOperation 在落库后把操作追加到操作日志。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:588"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:594"
   },
   {
     "fact": "materializeOperations 对非 file 实体或非本页拥有的操作报错。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:603"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:609"
   },
   {
     "fact": "materializeOperations 在 bootstrap 时跳过 shouldApplyOperation 判断。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:623"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:629"
   },
   {
     "fact": "applyUnlocked 先标记恢复状态，再经 applyToState 把 upsert 解释为快照、delete 解释为空，其他操作报错。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:702"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:708"
   },
   {
     "fact": "策略拒绝、目标检查失败或本地尚缺 blob 的传入状态存入 deferred，不丢弃。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:718"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:724"
   },
   {
     "fact": "wantsBlob 按策略与订阅判断一个 upsert 操作是否需要其 blob。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:741"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:747"
   },
   {
     "fact": "deferredBlobs 经 plannedDownloads 只返回已订阅托管目录中、策略符合且本地尚缺 blob 的已延迟文件引用。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:748"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:754"
   },
   {
     "fact": "recoverPending 在任何扫描前先完成中断的传入写入。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:829"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:835"
   },
   {
     "fact": "finishPending 先写已验证的字节，再提交清单。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:846"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:852"
   },
   {
     "fact": "writePending 的 upsert 写字节、恢复 modifiedAt 并 flush 文件。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:875"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:881"
   },
   {
     "fact": "writePending 的 delete 只在文件存在时删除。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:883"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:889"
   },
   {
     "fact": "checkDestination 拒绝目标路径上的符号链接与文件/目录类型冲突。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:910"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:916"
   },
   {
     "fact": "managedDirectory 取托管根下的第一段目录作为文件所属目录。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:951"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:957"
   },
   {
     "fact": "managedVfsPath 按 MANAGED_FILE_ROOTS 把 workspaces/ 映射为 /operitapp/workspaces/、聊天输出目录映射为 /operitapp/outputs/、旧版聊天附件目录映射为 /operitapp/data/data/chat_attachments/。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:960"
-  },
-  {
-    "fact": "validatePath 要求托管路径属于 Space 所有权。",
     "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:966"
   },
   {
+    "fact": "validatePath 要求托管路径属于 Space 所有权。",
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:972"
+  },
+  {
     "fact": "captureReference 为超限文件写 .operit-ref.json 边车保存 FileReference。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:531"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:537"
   },
   {
     "fact": "超限大文件只同步边车引用，原始大文件留在来源节点。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:391"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:403"
   },
   {
     "fact": "POLICY_PATH 是 .operit/sync.json。",

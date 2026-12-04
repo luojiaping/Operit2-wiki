@@ -20,8 +20,8 @@ date: 2026-11-11
 - `PreferencesDataStore` 管单数据集工作副本与原子提交。`docs/sync-architecture.md:20`
 - 各业务 owner 管历史编码转换、业务验证与提交后运行时更新。`docs/sync-architecture.md:21`
 - `SYNC_DOMAINS` 含 preferences、chat、binding、runtime_file、network_control、plugin_storage 六个域。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:26`
-- 同步收据不再声明独立版本，只传递业务数据；连接与业务同步统一使用 `PeerProtocol::VERSION` 判断兼容性。`docs/sync-architecture.md:92`
-- 所有同步设备需使用同一个当前协议版本，连接与业务同步统一使用 `PeerProtocol::VERSION` 判断兼容性。`docs/sync-architecture.md:92`
+- 同步收据不再声明独立版本，只传递业务数据；连接与业务同步统一使用 `PeerProtocol::VERSION` 判断兼容性。`docs/sync-architecture.md:95`
+- 所有同步设备需使用同一个当前协议版本，连接与业务同步统一使用 `PeerProtocol::VERSION` 判断兼容性。`docs/sync-architecture.md:95`
 
 ## AI 速览
 
@@ -48,9 +48,9 @@ date: 2026-11-11
 ## 核心机制
 
 - 配对、成员资格、路由可达性和存储授权分别校验。`docs/sync-architecture.md:3`
-- 同一对已授权存储节点仅由 CoreNode ID 字典序较小的一端协调完整双向交换。`docs/sync-architecture.md:98`
-- 另一端通过已鉴权的 `syncRequest` 唤醒并等待协调端，排队请求取得设备对互斥锁后重新检查变更，显式请求仍可强制执行。`docs/sync-architecture.md:98`
-- 等待端仅在长同步期间查询并镜像协调端的真实进度，结束响应携带最终进度。`docs/sync-architecture.md:98`
+- 同一对已授权存储节点仅由 CoreNode ID 字典序较小的一端协调完整双向交换。`docs/sync-architecture.md:101`
+- 另一端通过已鉴权的 `syncRequest` 唤醒并等待协调端，排队请求取得设备对互斥锁后重新检查变更，显式请求仍可强制执行。`docs/sync-architecture.md:101`
+- 等待端仅在长同步期间查询并镜像协调端的真实进度，结束响应携带最终进度。`docs/sync-architecture.md:101`
 - 业务复制放行且本地 CoreNode ID 大于目标时，本端发 `SyncRequest` 唤醒协调端并等待。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:606`
 - 等待端在长同步期间调用 `SyncProgress` 查询并 `mirror` 协调端的真实进度。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:617`
 - 准入不是存储授权，业务复制要求两端都提供存储。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:668`
@@ -105,34 +105,34 @@ date: 2026-11-11
 - 导入保留作者序号下界，避免复用其他节点已持有的事务身份。`docs/sync-architecture.md:27`
 - 重启不再导入该旧账本，重置本身无法提交时仍返回错误。`docs/sync-architecture.md:27`
 - 整段会话删除使用保留的 SQL 事务操作，历史行删除、删除事实与接收凭据在同一事务提交。`docs/sync-architecture.md:60`
-- 删除事实沿用 `sync_sql_deletions`，不依赖 Space 成员或 Binding。`docs/sync-architecture.md:61`
-- 对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段，迟到写入仍保留原始操作并推进接收凭据，但不重建会话或子记录。`docs/sync-architecture.md:62`
-- 同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。`docs/sync-architecture.md:64`
-- 数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行。`docs/sync-architecture.md:65`
-- 启动恢复当前会话时，仅在选中的 ID 不存在时按该 ID 查询删除事实，确认已删除才清空持久化选择。`docs/sync-architecture.md:67`
-- 生产日志位于 `transactions.sqlite`，聊天和插件 SQL 通过同一 source 接口导出各自的业务日志。`docs/sync-architecture.md:72`
-- SQL 元数据索引先规划页面，再读取选中的载荷，旧 JSONL 与接收文件仅由兼容导入器读取。`docs/sync-architecture.md:72`
-- 收据、domain、数据集和水位先筛选，调用者过滤先于实体状态压缩，偏好历史与事务不进行实体状态压缩。`docs/sync-architecture.md:74`
-- 需要检查 payload 的记录逐条解码，页面按精确序列化字节数与记录数限制，单条超限记录由传输层处理。`docs/sync-architecture.md:74`
-- 归档和待应用记录在同一查询规划器内去重、排序与分页，应用层不能在分页之后追加完整待应用队列。`docs/sync-architecture.md:76`
-- 全局注册表持有弱引用，最后一个 Store owner 释放后，共享索引、账本和 Host 可以释放。`docs/sync-architecture.md:76`
-- 锁顺序为接收账本在前、按设备顺序的日志锁在后。`docs/sync-architecture.md:76`
-- 旧 `receive_state.json` 和 `pending/` 仅供首次迁移读取，提交后清理。`docs/sync-architecture.md:88`
+- 删除操作载荷保留在 `sync_sql_deletions`，持久化生命周期查询使用随 SQL 快照传输的 `sync_sql_versions` 中的 `delete:chats`，不依赖 Space 成员或 Binding。`docs/sync-architecture.md:61`
+- 对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段，迟到写入仍保留原始操作并推进接收凭据，但不重建会话或子记录。`docs/sync-architecture.md:63`
+- 同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。`docs/sync-architecture.md:65`
+- 数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行。`docs/sync-architecture.md:68`
+- 启动恢复当前会话时，仅在选中的 ID 不存在时按该 ID 查询删除事实，确认已删除才清空持久化选择。`docs/sync-architecture.md:70`
+- 生产日志位于 `transactions.sqlite`，聊天和插件 SQL 通过同一 source 接口导出各自的业务日志。`docs/sync-architecture.md:75`
+- SQL 元数据索引先规划页面，再读取选中的载荷，旧 JSONL 与接收文件仅由兼容导入器读取。`docs/sync-architecture.md:75`
+- 收据、domain、数据集和水位先筛选，调用者过滤先于实体状态压缩，偏好历史与事务不进行实体状态压缩。`docs/sync-architecture.md:77`
+- 需要检查 payload 的记录逐条解码，页面按精确序列化字节数与记录数限制，单条超限记录由传输层处理。`docs/sync-architecture.md:77`
+- 归档和待应用记录在同一查询规划器内去重、排序与分页，应用层不能在分页之后追加完整待应用队列。`docs/sync-architecture.md:79`
+- 全局注册表持有弱引用，最后一个 Store owner 释放后，共享索引、账本和 Host 可以释放。`docs/sync-architecture.md:79`
+- 锁顺序为接收账本在前、按设备顺序的日志锁在后。`docs/sync-architecture.md:79`
+- 旧 `receive_state.json` 和 `pending/` 仅供首次迁移读取，提交后清理。`docs/sync-architecture.md:91`
 - `importLegacyJournal` 是已退休文件账本的唯一读取者，只在首次打开 SQL 事务账本时导入一次。`core/crates/persistence/store/src/SyncOperationStore.rs:1784`
 - 生产接收由 `receiveOperations` 经 `storeOriginals` 保存操作。`core/crates/persistence/store/src/SyncOperationStore.rs:1932`
 - `storeOriginals` 在 SQL 事务内调 `Journal::put` 写原始操作。`core/crates/persistence/store/src/SyncOperationStore.rs:1849`
-- SQL 完整快照仍携带所有表列和原始覆盖凭据，用于条件导出、修复与提交校验。`docs/sync-architecture.md:92`
-- 一致性清单只使用 `digest` 判断内容是否相同，由数据所属模块排除本地辅助信息后计算，不设置旧摘要回退或兼容字段。`docs/sync-architecture.md:92`
-- 聊天 owner 比较时排除 SQLite 本地分配的 `messages.messageId` 和 `message_variants.variantId`，按去掉本地列后的内容重新排序。`docs/sync-architecture.md:94`
-- 消息正文、业务标识、消息部件、版本事实等仍参与比较。`docs/sync-architecture.md:94`
-- 插件 owner 排除对象存储的本地 CAS `version`，身份映射忽略记录映射的来源及“自身到自身”的无效映射，相同有效映射去重，真正的别名决定和业务值仍参与比较。`docs/sync-architecture.md:94`
-- 完整快照 token 不做这些投影，因此本地行号或 CAS token 改变仍会阻止使用过期快照覆盖。`docs/sync-architecture.md:94`
-- 轻量探测和完整收据使用同一个本地创作时钟、投影计数及设备偏好修订摘要。`docs/sync-architecture.md:100`
-- 完成基线只记录本轮空导出且内容校验通过的收据边界，不采纳轮前探测或轮后重新读取的状态，边界之后的写入仍会触发下一轮。`docs/sync-architecture.md:100`
-- 待处理和失败重试不受去重影响。`docs/sync-architecture.md:100`
-- Blob 引用按内容哈希和大小去重，每页每端一次批量存在性调用，逐项保留错误。`docs/sync-architecture.md:102`
-- 传输前后仍检查存储授权，落盘后仍验证完整哈希。`docs/sync-architecture.md:102`
-- 保留矫正决策和结果日志，避免逐页重复格式化时钟和操作摘要。`docs/sync-architecture.md:102`
+- SQL 完整快照仍携带所有表列和原始覆盖凭据，用于条件导出、修复与提交校验。`docs/sync-architecture.md:95`
+- 一致性清单只使用 `digest` 判断内容是否相同，由数据所属模块排除本地辅助信息后计算，不设置旧摘要回退或兼容字段。`docs/sync-architecture.md:95`
+- 聊天 owner 比较时排除 SQLite 本地分配的 `messages.messageId` 和 `message_variants.variantId`，按去掉本地列后的内容重新排序。`docs/sync-architecture.md:97`
+- 消息正文、业务标识、消息部件、版本事实等仍参与比较。`docs/sync-architecture.md:97`
+- 插件 owner 排除对象存储的本地 CAS `version`，身份映射忽略记录映射的来源及“自身到自身”的无效映射，相同有效映射去重，真正的别名决定和业务值仍参与比较。`docs/sync-architecture.md:97`
+- 完整快照 token 不做这些投影，因此本地行号或 CAS token 改变仍会阻止使用过期快照覆盖。`docs/sync-architecture.md:97`
+- 轻量探测和完整收据使用同一个本地创作时钟、投影计数及设备偏好修订摘要。`docs/sync-architecture.md:103`
+- 完成基线只记录本轮空导出且内容校验通过的收据边界，不采纳轮前探测或轮后重新读取的状态，边界之后的写入仍会触发下一轮。`docs/sync-architecture.md:103`
+- 待处理和失败重试不受去重影响。`docs/sync-architecture.md:103`
+- Blob 引用按内容哈希和大小去重，每页每端一次批量存在性调用，逐项保留错误。`docs/sync-architecture.md:105`
+- 传输前后仍检查存储授权，落盘后仍验证完整哈希。`docs/sync-architecture.md:105`
+- 保留矫正决策和结果日志，避免逐页重复格式化时钟和操作摘要。`docs/sync-architecture.md:105`
 - Blob 引用按 `contentHash` 与 `size` 去重。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1210`
 - 对两端各调用一次 `blobPresence` 做批量存在性查询。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1215`
 - `blobPresence` 每端一次分发批量查询存在性，逐项保留错误。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1262`
@@ -144,29 +144,29 @@ date: 2026-11-11
 - 落盘后调用 `blobPresence` 验证 Blob 已持久化，未持久化时报错。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1318`
 - 块为空时返回 `Invalid synchronization blob chunk: hash={} offset={offset} length={length} size={}` 错误。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1308`
 - 块超出声明大小时返回 `Invalid synchronization blob chunk: hash={} offset={offset} length={length} size={}` 错误。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1308`
-- `sync_cycle.start triggers=...` 记录本轮合并的唤醒来源，包括服务启动、同步数据变更、连接变化、加入 Space、工作区扫描和上一轮运行期间的新变更。`docs/sync-architecture.md:110`
-- 周期开始不表示执行了全量快照传输。`docs/sync-architecture.md:110`
-- `sync_gate.required reasons=...` 记录进入对端同步流程的条件，包括首次建立基线、本地状态变化、远端时钟变化、待处理工作、失败重试或仅交换授权。`docs/sync-architecture.md:111`
-- `sync_pass.start/done/failed` 记录目标节点、调用来源、排队与执行耗时、待处理状态及失败后的重试时间。`docs/sync-architecture.md:112`
-- 路由切换的来源包含 `route_change` 和会话 ID。`docs/sync-architecture.md:112`
-- `sync_consistency.correct mode=full_snapshot` 决定进行完整文件快照修复，INFO 级别记录 `reason=content_digest_mismatch/local_file_missing/remote_file_missing`、文件路径、两端内容摘要和逻辑版本、选定的数据来源。`docs/sync-architecture.md:113`
-- 定位重复全量时先搜索 `mode=full_snapshot`，再按目标节点和时间对照 gate 与周期来源。`docs/sync-architecture.md:116`
-- 关键快照决策及结果使用 INFO，空闲轮询来源保留在 V5 周期日志中。`docs/sync-architecture.md:116`
+- `sync_cycle.start triggers=...` 记录本轮合并的唤醒来源，包括服务启动、同步数据变更、连接变化、加入 Space、工作区扫描和上一轮运行期间的新变更。`docs/sync-architecture.md:113`
+- 周期开始不表示执行了全量快照传输。`docs/sync-architecture.md:113`
+- `sync_gate.required reasons=...` 记录进入对端同步流程的条件，包括首次建立基线、本地状态变化、远端时钟变化、待处理工作、失败重试或仅交换授权。`docs/sync-architecture.md:114`
+- `sync_pass.start/done/failed` 记录目标节点、调用来源、排队与执行耗时、待处理状态及失败后的重试时间。`docs/sync-architecture.md:115`
+- 路由切换的来源包含 `route_change` 和会话 ID。`docs/sync-architecture.md:115`
+- `sync_consistency.correct mode=full_snapshot` 决定进行完整文件快照修复，INFO 级别记录 `reason=content_digest_mismatch/local_file_missing/remote_file_missing`、文件路径、两端内容摘要和逻辑版本、选定的数据来源。`docs/sync-architecture.md:116`
+- 定位重复全量时先搜索 `mode=full_snapshot`，再按目标节点和时间对照 gate 与周期来源。`docs/sync-architecture.md:119`
+- 关键快照决策及结果使用 INFO，空闲轮询来源保留在 V5 周期日志中。`docs/sync-architecture.md:119`
 - 一轮同步记录 `sync_pass.start` 日志，含目标节点、触发原因、limit 与排队耗时。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:540`
 - 一轮同步成功时记录 `sync_pass.done`，含业务复制是否放行、待处理状态与耗时。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:565`
 - 一轮同步失败时记录 `sync_pass.failed`，含重试时间与错误。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:578`
 - 同步任务开始时记录 `sync_cycle.start`，含本地节点、修订号与合并后的触发原因。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1361`
 - 慢同步调用超过 250 毫秒时记 `sync_call.slow` 跟踪日志。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1533`
-- 注册表明确声明消费域，偏好准备只处理偏好事务，不能将其他域误标为 skip。`docs/sync-architecture.md:127`
-- 普通文件的完整 upsert/delete 可以直接重试历史 skip，按已有业务顺序只物化同文件的最终胜者，缺 Blob、权限或写入失败仍保留重试，成功后才完成对应原文。`docs/sync-architecture.md:127`
-- 确定的能力／数据失败记录日志并封存为 skip，在本次任务的最终检查中强制复制该 owner 的完整快照。`docs/sync-architecture.md:129`
-- 内容已经相同但有失败原件时仍重建该 owner 的初始化基线，健康 owner 不因其他文件失败而重导。`docs/sync-architecture.md:129`
-- SQL 结构异常、损坏初始化和无效偏好文件仍生成带损坏证据的版本凭据，受损端只作为覆盖目标。`docs/sync-architecture.md:129`
-- 只有结构化通信错误启动退避重试；确定无法取得完整来源或无法落盘时明确报错，不设置 `retryAt`，也不按未变化的状态锁死后续矫正。`docs/sync-architecture.md:129`
-- 矫正携带双方当次捕获的 pending／skip ID，与文件覆盖范围一起写入初始化事务，然后清理对应旧原文。`docs/sync-architecture.md:131`
-- 后续事务从矫正后的共同基线正常重放，不再执行已封存的错误历史。`docs/sync-architecture.md:131`
-- 未声明同步归属的文件记录 INFO 并退出同步，原文件保留，已知旧路径通过 layout 退休。`docs/sync-architecture.md:131`
-- 未覆盖的新到原件和权限检查继续生效，并发写入在本次任务内重新捕获和交换。双方需支持一致性协议 8。`docs/sync-architecture.md:131`
+- 注册表明确声明消费域，偏好准备只处理偏好事务，不能将其他域误标为 skip。`docs/sync-architecture.md:130`
+- 普通文件的完整 upsert/delete 可以直接重试历史 skip，按已有业务顺序只物化同文件的最终胜者，缺 Blob、权限或写入失败仍保留重试，成功后才完成对应原文。`docs/sync-architecture.md:130`
+- 确定的能力／数据失败记录日志并封存为 skip，在本次任务的最终检查中强制复制该 owner 的完整快照。`docs/sync-architecture.md:132`
+- 内容已经相同但有失败原件时仍重建该 owner 的初始化基线，健康 owner 不因其他文件失败而重导。`docs/sync-architecture.md:132`
+- SQL 结构异常、损坏初始化和无效偏好文件仍生成带损坏证据的版本凭据，受损端只作为覆盖目标。`docs/sync-architecture.md:132`
+- 只有结构化通信错误启动退避重试；确定无法取得完整来源或无法落盘时明确报错，不设置 `retryAt`，也不按未变化的状态锁死后续矫正。`docs/sync-architecture.md:132`
+- 矫正携带双方当次捕获的 pending／skip ID，与文件覆盖范围一起写入初始化事务，然后清理对应旧原文。`docs/sync-architecture.md:134`
+- 后续事务从矫正后的共同基线正常重放，不再执行已封存的错误历史。`docs/sync-architecture.md:134`
+- 未声明同步归属的文件记录 INFO 并退出同步，原文件保留，已知旧路径通过 layout 退休。`docs/sync-architecture.md:134`
+- 未覆盖的新到原件和权限检查继续生效，并发写入在本次任务内重新捕获和交换。双方需支持一致性协议 8。`docs/sync-architecture.md:134`
 - 退避未到期时不跑整轮同步，判定点为 `backoffElapsed`。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:781`
 - 有待处理工作时要求跑整轮同步，判定点为 `pendingWork`。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:783`
 - 上轮失败且退避已到期时要求重试，原因记为 `failure_retry`。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:788`
@@ -183,16 +183,16 @@ date: 2026-11-11
 - `backoffElapsed` 在 `consecutiveFailures` 为 0 时返回 true。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:100`
 - 本地 CoreNode ID 不小于目标时拒绝同步请求，错误为 `Synchronization request targets the wrong coordinator`。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:855`
 - 被唤醒的同步请求返回的 `PeerSyncStatus` 含本地与远端时钟摘要、待处理标志与进度。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:863`
-- Preference 同步先按身份并集、定位并迁移到共同表示，再用公共 Transaction 的 `compaction` 选择有效事务，最后重放。`docs/sync-architecture.md:135`
-- 合并结果中的删除 ID 随文件提交意图持久化，SQL 提交只执行这份清单，保留身份指纹和收据。`docs/sync-architecture.md:135`
-- 本地编辑复用相同合并函数，只查询当前格式的普通历史，不读取初始化载荷。`docs/sync-architecture.md:135`
-- 聊天和插件 SQL 继续在同库提交内维护范围索引。`docs/sync-architecture.md:135`
-- 普通合并要求独立赋值及上下文无关的迁移，原子事务仍有部分效果有效时整笔保留，声明、增量、层级范围和业务 merge rule 保留原文。`docs/sync-architecture.md:135`
-- 强制矫正时两端保存同一条完整初始化事务，删除该 owner 已封存的旧日志。`docs/sync-architecture.md:137`
-- 初始化保留业务修订、范围版本、删除事实、别名和精确覆盖身份，接替旧独立基线。`docs/sync-architecture.md:137`
-- 离线节点安装初始化后重放其未覆盖修改，空节点直接恢复完整文件。`docs/sync-architecture.md:137`
-- 初始化事务参加正常分页、收据和转发，较大的内容使用现有校验 Blob 传输。`docs/sync-architecture.md:139`
-- 收据、覆盖判断和导出规划只查询 SQL 元数据，普通写入不解析初始化快照。`docs/sync-architecture.md:139`
+- Preference 同步先按身份并集、定位并迁移到共同表示，再用公共 Transaction 的 `compaction` 选择有效事务，最后重放。`docs/sync-architecture.md:138`
+- 合并结果中的删除 ID 随文件提交意图持久化，SQL 提交只执行这份清单，保留身份指纹和收据。`docs/sync-architecture.md:138`
+- 本地编辑复用相同合并函数，只查询当前格式的普通历史，不读取初始化载荷。`docs/sync-architecture.md:138`
+- 聊天和插件 SQL 继续在同库提交内维护范围索引。`docs/sync-architecture.md:138`
+- 普通合并要求独立赋值及上下文无关的迁移，原子事务仍有部分效果有效时整笔保留，声明、增量、层级范围和业务 merge rule 保留原文。`docs/sync-architecture.md:138`
+- 强制矫正时两端保存同一条完整初始化事务，删除该 owner 已封存的旧日志。`docs/sync-architecture.md:140`
+- 初始化保留业务修订、范围版本、删除事实、别名和精确覆盖身份，接替旧独立基线。`docs/sync-architecture.md:140`
+- 离线节点安装初始化后重放其未覆盖修改，空节点直接恢复完整文件。`docs/sync-architecture.md:140`
+- 初始化事务参加正常分页、收据和转发，较大的内容使用现有校验 Blob 传输。`docs/sync-architecture.md:142`
+- 收据、覆盖判断和导出规划只查询 SQL 元数据，普通写入不解析初始化快照。`docs/sync-architecture.md:142`
 - `mergeSyncOperations` 把两端操作按 `Transaction` 的 `ordered` 排成确定顺序。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1588`
 - 用 `mergeSyncOperations` 合并两端操作页。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:980`
 - `new` 以 localRuntime、nodeRouter 与 spaceStore 创建一个持久化服务。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:188`

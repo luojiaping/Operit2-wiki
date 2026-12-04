@@ -46,8 +46,8 @@ date: 2026-11-11
 - 每次发送使用 device-chat- 加 UUID 的流标识。`edge/boards/esp32/src/standalone_chat.rs:290`
 - apiKey 非空时以 Bearer 方式放在 Authorization 请求头。`edge/boards/esp32/src/standalone_chat.rs:298`
 - endpoint 允许 http:// 时，Bearer apiKey 会以明文经未加密 HTTP 发送。`edge/boards/esp32/src/standalone_chat.rs:38` `edge/boards/esp32/src/standalone_chat.rs:298`
-- 请求体固定 stream 为 true 且 max_tokens 为 256。`edge/boards/esp32/src/standalone_chat.rs:306`
-- 连接超时 10 秒，读取超时 45 秒。`edge/boards/esp32/src/standalone_chat.rs:311`
+- 请求体固定 stream 为 true 且 max_tokens 为 256。`edge/boards/esp32/src/standalone_chat.rs:307`
+- 连接超时 10 秒，读取超时 45 秒。`edge/boards/esp32/src/standalone_chat.rs:312`
 - 独立聊天按行解析 data: 开头的 SSE 事件。`edge/boards/esp32/src/standalone_chat.rs:218`
 - data: [DONE] 标记流结束。`edge/boards/esp32/src/standalone_chat.rs:222`
 - finish_reason 出现时流标记完成。`edge/boards/esp32/src/standalone_chat.rs:237`
@@ -56,8 +56,8 @@ date: 2026-11-11
 - 单个事件超过 MAX_EVENT（8192 字节）时流报错。`edge/boards/esp32/src/standalone_chat.rs:251`
 - 无法解析为 JSON 的事件使流记录错误。`edge/boards/esp32/src/standalone_chat.rs:229`
 - 服务端返回 error 字段时流记录 Chat service returned an error。`edge/boards/esp32/src/standalone_chat.rs:234`
-- 非 2xx 状态码时发送结果报错 Chat HTTP 加状态码。`edge/boards/esp32/src/standalone_chat.rs:343`
-- 流未收到完成标记就关闭时发送结果报错聊天连接提前中断。`edge/boards/esp32/src/standalone_chat.rs:349`
+- 非 2xx 状态码时发送结果报错 Chat HTTP 加状态码。`edge/boards/esp32/src/standalone_chat.rs:344`
+- 流未收到完成标记就关闭时发送结果报错聊天连接提前中断。`edge/boards/esp32/src/standalone_chat.rs:350`
 - `bound` 在消息数超过 MAX_MESSAGES（8 条），或（消息数多于 2 条且）文本总量超过 MAX_CONTEXT（6144 字节）时成对丢弃旧消息。`edge/boards/esp32/src/standalone_chat.rs:80`
 - 已配置时，独立聊天快照的 mode 是 direct，只有一条标题为本机对话的会话，且 hasOlder 与 hasNewer 均为 false。`edge/boards/esp32/src/standalone_chat.rs:163`
 - `status` 在未配置时返回未配置。`edge/boards/esp32/src/standalone_chat.rs:167`
@@ -131,9 +131,9 @@ date: 2026-11-11
 - 创建新对话的回复只有当前会话仍是活动会话时才安装。`edge/boards/esp32/src/edge_chat.rs:1366`
 - Space 切换时旧会话在解析新配置之前被退役。`edge/boards/esp32/src/standalone_chat.rs:107`
 - 迟到的旧工作线程保留自己的 Arc，不能向新会话写入。`edge/boards/esp32/src/standalone_chat.rs:106`
-- 发送进行中的请求按原配置完成，不被新配置替换。`edge/boards/esp32/src/standalone_chat.rs:124`
-- 配置与当前配置相同时返回 Ok 且不重建会话。`edge/boards/esp32/src/standalone_chat.rs:121`
-- seed 内测试用例确认迟到回复到达旧会话后新会话的消息列表仍为空。`edge/boards/esp32/src/standalone_chat.rs:525`
+- 发送进行中的请求按原配置完成，不被新配置替换。`edge/boards/esp32/src/standalone_chat.rs:122`
+- 配置与当前配置相同时返回 Ok 且不重建会话。`edge/boards/esp32/src/standalone_chat.rs:119`
+- seed 内测试用例确认迟到回复到达旧会话后新会话的消息列表仍为空。`edge/boards/esp32/src/standalone_chat.rs:526`
 - 丢失 peer 不会重置独立聊天，切换 Space 会重置独立聊天。`edge/boards/esp32/src/standalone_chat.rs:88`
 
 ## 关键符号

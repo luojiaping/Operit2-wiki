@@ -154,7 +154,7 @@ Operit2 采用从外到内逐层收紧的能力模型（README.md:109）：
 - 同步偏好存储创建时建立 `PreferencesSyncDescriptor`（core/crates/persistence/store/src/PreferencesDataStore.rs:3013）
 - 同步偏好存储创建时建立 `SyncOperationStore` 同步操作存储（core/crates/persistence/store/src/PreferencesDataStore.rs:3019）
 - ModelConfigManager 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>`（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2100）
-- 该 `ProviderProfile` 包含 `apiKey` 和 `apiKeyPool`（core/crates/foundation/model/src/ModelConfigData.rs:766、core/crates/foundation/model/src/ModelConfigData.rs:775）
+- 该 `ProviderProfile` 包含 `apiKey` 和 `apiKeyPool`（core/crates/foundation/model/src/ModelConfigData.rs:771、core/crates/foundation/model/src/ModelConfigData.rs:780）
 - 因此 Provider 凭证存在随配置同步的路径，不能把它与设备身份、配对密钥、OS 权限统称“不复制”（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2100）
 - 该路径与 README.md:128 的“不复制”原则存在冲突（README.md:128）
 - 本页未做真实双设备同步实验，上述路径是否实际触发同步未验证

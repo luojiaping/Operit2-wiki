@@ -101,7 +101,7 @@
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
-    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:766"
+    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:771"
   },
   {
     "fact": "Space 偏好存储构造时创建同步描述符 PreferencesSyncDescriptor",

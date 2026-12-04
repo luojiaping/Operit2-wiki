@@ -1,10 +1,10 @@
 {
   "issue": 55,
-  "source_commit": "8d50e0c",
+  "source_commit": "1b293ce",
   "source_repo": "operit2",
   "status": "approved",
   "summary": "Host 共享实现：8 个共享 crate、顶层源文件、Unix daemon 与数据救援的共享机制",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "approved_by_comment_id": 6854346221,
   "approved_by": "luojiaping",
   "approved_at": "2026-11-13 13:33 UTC"
