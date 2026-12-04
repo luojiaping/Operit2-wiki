@@ -94,4 +94,4 @@ v24 把认证会话分块格式的显式修订标识 `operit-peer-session-fragme
 `tools/tests/test_peer_protocol.py`（全文已读，与脚本行为断言直接相关）。`tools/tests/test_peer_protocol.py:16`
 `docs/peer-protocol-versioning.md`（全文已读，仅作背景对照，正文事实以代码为准）。`docs/peer-protocol-versioning.md:49`
 否定性结论核验方法：2026-11-15，对基线 AAswordman/Operit2 @ ff5373fb6，用 `grep -n "hashlib\|sha256\|Sha256\|hash(" tools/check_peer_protocol.py` 在脚本全文 56 行内零命中，确认脚本本身不计算源码 SHA-256。`tools/check_peer_protocol.py:5`
-时效：本页事实以基线 8d50e0c 为准。
+时效：本页事实以基线 1b293ce 为准。
