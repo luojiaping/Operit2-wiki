@@ -27,7 +27,7 @@ README 要求执行 fvm flutter precache --web --ohos（`apps/flutter/app/README
 - `platformCoreProxy` — Dart 侧 Core 代理，原生走 FFI、Web 走 WASM（`apps/flutter/app/lib/core/bridge/PlatformCoreProxyNative.dart:6`、`apps/flutter/app/lib/core/bridge/PlatformCoreProxyWeb.dart:6`）
 - `FfiCoreTransport` — 原生 FFI 传输，实现 `CoreByteTransport`（`apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:43`）
 - `WebWasmCoreProxy` — Web 平台的 Core 代理（`apps/flutter/app/lib/core/bridge/PlatformCoreProxyWeb.dart:6`）
-- `OperitApp` — 主窗口根组件（`apps/flutter/app/lib/ui/main/OperitApp.dart:19`）
+- `OperitApp` — 主窗口根组件（`apps/flutter/app/lib/ui/main/OperitApp.dart:20`）
 - `RuntimeBootstrapManager` — 启动时初始化 runtime 引导状态（`apps/flutter/app/lib/main.dart:105`）
 - `CoreApplicationService` — 主窗口启动 Core 应用服务（`apps/flutter/app/lib/main.dart:166`）
 - `operit_flutter_bridge_create` — 在非 Android、非 OpenHarmony 平台上创建 runtime 的 C 导出（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:46`）
@@ -128,7 +128,7 @@ operit_ui 要求在应用或预览启动时调用 prepareLiquidGlass 预载光�
 - `PlatformRuntimeHost` — 声明 `dataRescue` 的接口，CoreProxy 实现该接口（`apps/flutter/app/lib/core/bridge/CoreProxy.dart:8`）
 - `RuntimeBootstrapManager` — runtime 引导管理（`apps/flutter/app/lib/main.dart:105`）
 - `CoreApplicationService` — Core 应用服务（`apps/flutter/app/lib/main.dart:166`）
-- `OperitApp` — 主窗口根组件（`apps/flutter/app/lib/ui/main/OperitApp.dart:19`）
+- `OperitApp` — 主窗口根组件（`apps/flutter/app/lib/ui/main/OperitApp.dart:20`）
 - `DataRescueApp` — 数据救援应用（`apps/flutter/app/lib/main.dart:15`）
 - `prepareLiquidGlass` — 预载液态玻璃光学着色器（`apps/flutter/app/lib/main.dart:117`）
 - `operit_flutter_bridge_create` — 在非 Android、非 OpenHarmony 平台上创建引用计数的 runtime（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:46`）
