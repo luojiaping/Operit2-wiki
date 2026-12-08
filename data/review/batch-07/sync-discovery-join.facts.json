@@ -332,7 +332,7 @@
     "ref": "core/crates/node/runtime/src/peer/discovery.rs:263"
   },
   {
-    "fact": "`reconnectionEndpoints` 仅在已保存 transport 满足 `isDiscoverableTransport` 时使用已发现记录",
+    "fact": "`reconnectionEndpoints` 仅在已保存 transport 满足 `isDiscoverableTransport` 或为 `PeerTransport::Ice` 时使用已发现记录",
     "ref": "core/crates/node/runtime/src/peer/discovery.rs:263"
   },
   {
@@ -344,28 +344,28 @@
     "ref": "core/crates/node/runtime/src/peer/discovery.rs:250"
   },
   {
-    "fact": "已保存端点在未包含于列表时作为后备追加到末尾",
+    "fact": "非 `PeerTransport::Ice` 的已保存端点在未包含于列表时作为后备追加到末尾，`PeerTransport::Ice` 的已保存端点不追加",
     "ref": "core/crates/node/runtime/src/peer/discovery.rs:272"
   },
   {
     "fact": "`saveAuthenticatedEndpoint` 只提交已认证的地址，不恢复已删除或已替换的凭据",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:278"
-  },
-  {
-    "fact": "`saveAuthenticatedEndpoint` 在当前 `sessionId` 或 `sessionSecret` 与原始记录不同时返回 `PEER_PAIRING_CHANGED` 错误",
     "ref": "core/crates/node/runtime/src/peer/discovery.rs:281"
   },
   {
+    "fact": "`saveAuthenticatedEndpoint` 在当前 `sessionId` 或 `sessionSecret` 与原始记录不同时返回 `PEER_PAIRING_CHANGED` 错误",
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:284"
+  },
+  {
     "fact": "saveAuthenticatedEndpoint 在当前端点或 transport 已被操作员改动时直接返回成功，不覆盖操作员的改动",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:285"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:288"
   },
   {
     "fact": "saveAuthenticatedEndpoint 在当前端点与 transport 已等于新地址时直接返回成功，不重复写回",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:286"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:289"
   },
   {
     "fact": "saveAuthenticatedEndpoint 经 `updateOutboundEndpointLocked` 写回新端点与 transport",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:288"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:291"
   },
   {
     "fact": "`DiscoveryState` 把 LAN 与目录两路发现记录收进同一个缓存",

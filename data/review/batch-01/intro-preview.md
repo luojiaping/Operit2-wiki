@@ -12,7 +12,7 @@ date: 2026-11-11
 
 Operit2 当前处于 `Preview Release` 阶段（`README.md:4`）。
 
-预览阶段，底层结构（`underlying structure`）、数据格式（`data formats`）、插件契约（`plugin contracts`）与跨设备工作流（`cross-device workflows`）尚未冻结（`README.md:14`）。
+预览阶段，底层结构（`underlying structure`）、数据格式（`data formats`）、插件契约（`plugin contracts`）与跨设备工作流（`cross-device workflows`）尚未冻结（`README.md:15`）。
 
 本页回答大纲的四个问题：预览阶段哪些东西会发生 breaking 变更、版本号规则是什么、现有 release notes 覆盖到哪个版本、用户如何判断自己用的版本是否受支持。版本号规则适用于全部平台；能力是否可用按平台区分，见 [[intro-overview|Operit2 是什么]]。
 
@@ -29,7 +29,7 @@ Operit2 当前处于 `Preview Release` 阶段（`README.md:4`）。
 - `publish_dist.py` — 发布已 staged 文件的脚本（`docs/release-versioning.md:270`）
 - `tools/build_scripts/release_artifacts.py` — 共享的发布包命名实现（`docs/release-versioning.md:91`）
 
-检查命令：`operit2 cli update check`（`apps/cli/src/cli/mod.rs:1791`）。
+检查命令：`operit2 cli update check`（`apps/cli/src/cli/mod.rs:1792`）。
 无参数时自动用 `CARGO_PKG_VERSION` 作当前版本（`apps/cli/src/cli/mod.rs:310`）。
 
 带参形式：`operit2 cli update check <current-version>`，显式参数名为 `current_version`，覆盖版本比较基准（`apps/cli/src/cli/mod.rs:338`）。
@@ -42,19 +42,19 @@ Operit2 当前处于 `Preview Release` 阶段（`README.md:4`）。
 
 ### 预览阶段意味着什么
 
-插件开发入口接口（Rust SDK、TypeScript 声明、`codegen`）仍在演进（`README.md:64`）。
+插件开发入口接口（Rust SDK、TypeScript 声明、`codegen`）仍在演进（`README.md:65`）。
 
-运行时、Host 能力、权限、兼容版本与状态作用域声明将继续细化；跨设备可移植性仍是主要开发重点，插件及依赖须在目标平台验证（`README.md:66`）。
+运行时、Host 能力、权限、兼容版本与状态作用域声明将继续细化；跨设备可移植性仍是主要开发重点，插件及依赖须在目标平台验证（`README.md:67`）。
 
-Server 是未来的部署形态与 Host 方向，当前仓库没有可直接发布的完整 Server 产品（`README.md:103`）。
+Server 是未来的部署形态与 Host 方向，当前仓库没有可直接发布的完整 Server 产品（`README.md:104`）。
 
-仓库包含多平台 Host 适配路径，但能构建不等于跨设备互操作已验证（`README.md:105`）。
+仓库包含多平台 Host 适配路径，但能构建不等于跨设备互操作已验证（`README.md:106`）。
 
-当前焦点是个人设备空间；数千节点调度未验证，企业组织治理不是产品目标；Rust 本身不保证无资源泄漏（`README.md:148`）。
+当前焦点是个人设备空间；数千节点调度未验证，企业组织治理不是产品目标；Rust 本身不保证无资源泄漏（`README.md:149`）。
 
-标记为 target、plan 或 direction of evolution 的架构文档不代表所有平台已实现；以源码、命令帮助输出、构建结果与目标平台运行时结果为准（`README.md:247`）。
+标记为 target、plan 或 direction of evolution 的架构文档不代表所有平台已实现；以源码、命令帮助输出、构建结果与目标平台运行时结果为准（`README.md:250`）。
 
-能力在各平台不完全相同：是否可执行取决于目标节点的 Host 描述、系统权限、已装服务与当前用户批准（`README.md:39`）。
+能力在各平台不完全相同：是否可执行取决于目标节点的 Host 描述、系统权限、已装服务与当前用户批准（`README.md:40`）。
 
 ### 版本号规则
 

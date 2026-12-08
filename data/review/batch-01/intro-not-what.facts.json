@@ -5,83 +5,83 @@
   },
   {
     "fact": "预览阶段底层结构、数据格式、插件契约和跨设备流程仍可能发生破坏性变更",
-    "ref": "README.md:14"
+    "ref": "README.md:15"
   },
   {
     "fact": "每个运行 Core 的实例称为 CoreNode",
-    "ref": "README.md:18"
+    "ref": "README.md:19"
   },
   {
     "fact": "Space 组织节点之间的协作与持久化同步，Binding 记录任务下一步由哪个节点继续",
-    "ref": "README.md:18"
+    "ref": "README.md:19"
   },
   {
     "fact": "Space 中的节点地位对等",
-    "ref": "README.md:20"
+    "ref": "README.md:21"
   },
   {
     "fact": "Linux 云端设备承担更多任务也不会因此成为固定的主节点",
-    "ref": "README.md:20"
+    "ref": "README.md:21"
   },
   {
     "fact": "加入 Space 不会自动授予节点其他设备的系统权限",
-    "ref": "README.md:20"
+    "ref": "README.md:21"
   },
   {
     "fact": "任务交接以工具结果已持久化、下一轮模型请求尚未开始为边界",
-    "ref": "README.md:22"
+    "ref": "README.md:23"
   },
   {
     "fact": "任务接续依赖保存的上下文和任务事实，不搬迁正在运行的模型请求、终端进程或浏览器会话",
-    "ref": "README.md:22"
+    "ref": "README.md:23"
   },
   {
     "fact": "主对话保留发起设备的交互归属，子任务在执行节点推进，其他设备通过异步同步了解进展",
-    "ref": "README.md:24"
+    "ref": "README.md:25"
   },
   {
     "fact": "手机发起、合适设备执行、桌面查看或批准、回手机接收结果的完整体验仍在完善中",
-    "ref": "README.md:24"
+    "ref": "README.md:25"
   },
   {
     "fact": "单节点 Agent 的能力取决于平台 Host、模型 Provider 和本地配置",
-    "ref": "README.md:30"
+    "ref": "README.md:31"
   },
   {
     "fact": "单节点 Agent 的能力并不在所有平台完全相同",
-    "ref": "README.md:39"
+    "ref": "README.md:40"
   },
   {
     "fact": "打开 Web Access 页面不会自动让浏览器成为 Space 中的独立节点",
-    "ref": "README.md:72"
+    "ref": "README.md:73"
   },
   {
     "fact": "活动中的进程和实时会话仍然属于原节点，备份不等于所有运行时状态已经能够无缝迁移",
-    "ref": "README.md:90"
+    "ref": "README.md:91"
   },
   {
     "fact": "Web Access 不是自动加入 Space 的浏览器节点，也不是中心化 Agent Server",
-    "ref": "README.md:99"
+    "ref": "README.md:100"
   },
   {
     "fact": "Linux 云端设备是 Space 中的普通 CoreNode，不因此拥有中心身份",
-    "ref": "README.md:101"
-  },
-  {
-    "fact": "ESP32 Edge Node 不保存完整业务副本",
     "ref": "README.md:102"
   },
   {
-    "fact": "当前仓库还没有可以直接发布的完整 Server 产品",
+    "fact": "ESP32 Edge Node 不保存完整业务副本",
     "ref": "README.md:103"
   },
   {
+    "fact": "当前仓库还没有可以直接发布的完整 Server 产品",
+    "ref": "README.md:104"
+  },
+  {
     "fact": "Space 成员资格不会授予其他节点读取本机文件、使用本机终端或获得管理员/root 能力",
-    "ref": "README.md:127"
+    "ref": "README.md:128"
   },
   {
     "fact": "README 声明 API key、设备私钥、配对密钥、session 和本地平台权限默认属于节点本地，不随加入 Space 复制",
-    "ref": "README.md:128"
+    "ref": "README.md:129"
   },
   {
     "fact": "ModelConfigManager 经 preferenceStore 用 PreferencesDataStore::newWithStorage 打开模型配置存储",
@@ -89,19 +89,19 @@
   },
   {
     "fact": "PreferencesDataStore::newWithStorage 创建 Space 偏好存储",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2982"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2794"
   },
   {
     "fact": "偏好存储为存储路径创建 PreferencesSyncDescriptor 形式的 syncDescriptor",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3013"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2825"
   },
   {
     "fact": "偏好存储挂接 syncOperationStore",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3019"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2831"
   },
   {
     "fact": "writeProvider 把完整 ProviderProfile 作为同步偏好值写入 provider_<id>",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2100"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2102"
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
@@ -109,23 +109,23 @@
   },
   {
     "fact": "Provider 凭证存在随配置同步的路径",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2100"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2102"
   },
   {
     "fact": "Full 只表示 AI 能力限制放宽，不表示 Host 提权，也不能创造操作系统没有的能力",
-    "ref": "README.md:129"
+    "ref": "README.md:130"
   },
   {
     "fact": "当前以个人设备空间为主要场景，尚未验证数千节点调度，也不以企业组织治理为产品目标",
-    "ref": "README.md:148"
+    "ref": "README.md:149"
   },
   {
     "fact": "Rust 本身不构成无资源泄漏的保证",
-    "ref": "README.md:148"
+    "ref": "README.md:149"
   },
   {
     "fact": "架构文档中标注为目标、计划或演进方向的内容不代表所有平台已经实现，判断当前实际行为以源码、命令帮助输出、构建结果和目标平台运行结果为准",
-    "ref": "README.md:249"
+    "ref": "README.md:250"
   },
   {
     "fact": "身份不进入设备空间同步，也不通过 Link 传播",

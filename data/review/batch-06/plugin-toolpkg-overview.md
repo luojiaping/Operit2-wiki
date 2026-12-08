@@ -2,7 +2,7 @@
 title: ToolPkg 2.0.0 总览
 module: plugins
 platforms: [all]
-sources: [plugins/README.md, plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md, plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md, docs/toolpkg-runtime.md]
+sources: [plugins/README.md, plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md, plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md, docs/toolpkg-runtime.md, plugins/docs/V1_COMPATIBILITY.md]
 date: 2026-11-11
 ---
 
@@ -17,7 +17,7 @@ ToolPkg 支持将多个功能相关的子包（`subpackages`）组织在一起�
 ## AI 速览
 
 - `ToolPkg` — 打包和分发工具包的标准格式（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:11`）
-- `api_version` — ToolPkg API 契约版本，Operit2 新建包显式填写 `2.0.0`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`）
+- `api_version` — ToolPkg API 契约版本，Operit2 新建包显式填写 `2.0.1`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`）
 - `schema_version` — 清单格式版本，当前为 `1`，不是 ToolPkg API 版本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:179`）
 - `version` — 插件自身的发布版本，与 `api_version`、`schema_version` 分别声明（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:182`）
 - `toolpkg_id` — 包的唯一标识符，建议使用反向域名格式（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:181`）
@@ -34,7 +34,7 @@ ToolPkg 支持将多个功能相关的子包（`subpackages`）组织在一起�
 
 ### API 版本关系
 
-Operit2 当前支持的 ToolPkg API 版本是 `2.0.0`，面向多平台开发（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:32`）。
+Operit2 当前支持的 ToolPkg API 版本是 `2.0.0` 与 `2.0.1`，面向多平台开发，当前 SDK 类型对应 `2.0.1`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:32`）。
 Operit2 对 `1.0.0`、`1.0.1` 的旧版兼容加载支持并不完整，需要逐项验证（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:33`）。
 Operit1 完整支持 ToolPkg API `1.0.0` 和 `1.0.1`，这两个版本主要面向 Android，是旧版 API 形式（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:34`）。
 接受某个版本号、成功导入包和完整支持该版本的接口是不同的事情（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:38`）。
@@ -46,17 +46,17 @@ ToolPkg API `2.0.0` 基本所有公共接口都通过统一 host 能力提供跨
 ### 三个版本号
 
 `schema_version` 是清单格式版本，当前为 `1`，不是 ToolPkg API 版本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:179`）。
-`api_version` 是 ToolPkg API 契约版本，Operit2 新建包显式填写 `2.0.0`，省略时按旧版 `1.0.0` 契约加载，启用对应适配和运行依赖（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`）。
+`api_version` 是 ToolPkg API 契约版本，Operit2 新建包显式填写 `2.0.1`，省略时按旧版 `1.0.0` 契约加载，启用对应适配和运行依赖（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`）。
 `version` 是插件自身的发布版本，建议使用语义化版本，与 `api_version`、`schema_version` 分别声明（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:182`）。
 `schema_version` 表示清单格式版本，`api_version` 表示 ToolPkg API 契约，`version` 表示插件自身的发布版本，三者不能混用（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:15`）。
 
 ### 三类包的打包区别
 
-`packages/buildin/` 是打包为内置插件的 ToolPkg 源码（`plugins/README.md:18`）。
-`packages/external/` 是随应用打包、由用户从 "more plugins" 加载的官方捆绑 ToolPkg 源码（`plugins/README.md:19`）。
-`packages/examples/` 是用于开发和手动测试的示例 ToolPkg 源码（`plugins/README.md:20`）。
-`packages/buildin/`、`packages/external/`、`packages/examples/` 使用相同的源码布局，区别是打包方式：`buildin` 作为当前内置插件加载，`external` 作为可选官方插件捆绑，`examples` 保留为开发示例（`plugins/README.md:36`）。
-`packages/external/image_workbench/` 提供可选的官方 Image Workbench，从 "more plugins" 提供，默认禁用（`plugins/README.md:30`）。
+`packages/buildin/` 是打包为内置插件的 ToolPkg 源码（`plugins/README.md:17`）。
+`packages/external/` 是随应用打包、由用户从 "more plugins" 加载的官方捆绑 ToolPkg 源码（`plugins/README.md:18`）。
+`packages/examples/` 是用于开发和手动测试的示例 ToolPkg 源码（`plugins/README.md:19`）。
+`packages/buildin/`、`packages/external/`、`packages/examples/` 使用相同的源码布局，区别是打包方式：`buildin` 作为当前内置插件加载，`external` 作为可选官方插件捆绑，`examples` 保留为开发示例（`plugins/README.md:39`）。
+`packages/external/image_workbench/` 提供可选的官方 Image Workbench，从 "more plugins" 提供，默认禁用（`plugins/README.md:33`）。
 主仓库内置与 external 资源同步脚本是 `plugins/tools/sync_plugin_packages.py`，同步更新 `core/crates/runtime/application/assets/plugins/buildin/` 与 `external/`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:865`）。
 内置资源同步服务于应用资源构建，不等于向正在运行的应用安装插件（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:865`）。
 
@@ -70,7 +70,7 @@ ToolPkg API `2.0.0` 基本所有公共接口都通过统一 host 能力提供跨
 子包的 `enabled_by_default` 表示是否默认启用，默认为 `false`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:244`）。
 每个 ToolPkg 的 `registerToolPkg()` 在独立的临时 JavaScript engine 中执行，注册状态不会跨包共享（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）。
 格式指南要求主脚本注册在 60 秒内完成，并要求终止同步死循环和超过时限的异步注册（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）。
-注册链路实际未执行该期限：注册执行传入的中断参数是 `HostJavaScriptExecutionInterrupt::unlimited()`，即无截止时间（`core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:644`）。
+注册链路实际未执行该期限：注册执行传入的中断参数是 `HostJavaScriptExecutionInterrupt::unlimited()`，即无截止时间（`core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:689`）。
 注册期间禁止调用 `ToolPkg.readResource(...)` 和 `ToolPkg.wasm.call(...)`，调用会立即抛出异常（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）。
 `ToolPkg.registerToolboxUiModule` 注册 UI 模块，`runtime` 默认 `compose_dsl`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:481`）。
 `ToolPkg.registerUiRoute` 注册 UI 路由，不填 `route` 或 `routeId` 时宿主按 `toolpkg:<toolpkg_id>:ui:<id>` 自动生成稳定路由 ID（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:487`）。
@@ -140,8 +140,8 @@ Goal 和 Plan 都要求 `space` 安装，状态保存在各自的数据库中，
 - `FileApplyResultData` — 文件写回执（`docs/toolpkg-runtime.md:105`）
 - `submit_requested` — 与 pre-hooks 共享总期限的提交事件（`docs/toolpkg-runtime.md:182`）
 - `sync_plugin_packages.py` — 主仓库内置与 external 资源同步脚本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:853`）
-- `types/` — 从 Rust SDK 生成的当前 v2 TypeScript 声明（`plugins/README.md:15`）
-- `types-v1/` — 独立手写的 v1 声明快照（`plugins/README.md:16`）
+- `types/` — 按 ToolPkg API 版本索引的 TypeScript 声明，每个版本一份 README（`plugins/README.md:15`）
+- `types/v100/` — 独立手写的 v1 声明快照（`plugins/docs/V1_COMPATIBILITY.md:26`）
 
 ## 调用链
 
@@ -162,6 +162,9 @@ Goal 和 Plan 都要求 `space` 安装，状态保存在各自的数据库中，
 - plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md
 - plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md
 - docs/toolpkg-runtime.md
+- plugins/docs/V1_COMPATIBILITY.md
+
+类型声明目录对照：旧 `types-v1/` 改名承接为 `types/v100/`；`types/` 下按 `api_version` 分 `v100`、`v200`、`v201` 三套声明。
 
 对照核验：2026-11-11 对基线仓库（AAswordman/Operit2 @ 364d1d594）全仓 grep，`plugin.json` 与 `mcp.json` 零命中；`Agent Plugins 1.0` 在 plugins/ 与 docs/ 中零提及。
 

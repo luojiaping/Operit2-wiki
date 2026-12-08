@@ -9,12 +9,12 @@ date: 2026-11-11
 ## 概述
 
 Flutter 应用是 Operit2 的主客户端，包名是 operit2（`apps/flutter/app/pubspec.yaml:1`）。
-Flutter 应用的 version 是 2.0.0+62（`apps/flutter/app/pubspec.yaml:19`）。
+Flutter 应用的 version 是 2.0.0+65（`apps/flutter/app/pubspec.yaml:19`）。
 Flutter 应用的 environment 要求 sdk ^3.10.8（`apps/flutter/app/pubspec.yaml:22`）。
 README 声明全部平台使用 AAswordman/flutter-ohos（`apps/flutter/app/README.md:3`）。
 README 写明的 fork 版本是 3.41.10-ohos-0.0.2-beta.operit.1（`apps/flutter/app/README.md:4`）。
-.fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.14（`apps/flutter/app/.fvmrc:2`）。
-README 写明的版本与 .fvmrc 钉住的版本不一致，前者是 operit.1，后者是 operit.14（`apps/flutter/app/.fvmrc:2`）。
+.fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.16（`apps/flutter/app/.fvmrc:2`）。
+README 写明的版本与 .fvmrc 钉住的版本不一致，前者是 operit.1，后者是 operit.16（`apps/flutter/app/.fvmrc:2`）。
 .fvmrc 的 flutterUrl 是 https://github.com/AAswordman/flutter-ohos.git（`apps/flutter/app/.fvmrc:3`）。
 FVM 把 fork 安装在 .fvm/flutter_sdk（`apps/flutter/app/README.md:5`）。
 构建脚本对全部平台使用同一份 SDK，包含 OpenHarmony（`apps/flutter/app/README.md:18`）。
@@ -31,7 +31,7 @@ README 要求执行 fvm flutter precache --web --ohos（`apps/flutter/app/README
 - `RuntimeBootstrapManager` — 启动时初始化 runtime 引导状态（`apps/flutter/app/lib/main.dart:105`）
 - `CoreApplicationService` — 主窗口启动 Core 应用服务（`apps/flutter/app/lib/main.dart:166`）
 - `operit_flutter_bridge_create` — 在非 Android、非 OpenHarmony 平台上创建 runtime 的 C 导出（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:46`）
-- `operit_flutter_bridge_ffi_connect` — FFI 连接入口（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:379`）
+- `operit_flutter_bridge_ffi_connect` — FFI 连接入口（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:400`）
 - `prepareLiquidGlass` — 预载液态玻璃光学着色器（`apps/flutter/packages/operit_ui/README.md:21`）
 - 主入口函数是 `main`（`apps/flutter/app/lib/main.dart:32`）。
 - 数据流向一句话：Dart 侧经 platformCoreProxy 发请求，原生平台走 FFI 会话进 Rust bridge，Web 平台走 JS interop 与 Rust WASM（`apps/flutter/native/operit-flutter-bridge/FFI.md:197`、`apps/flutter/app/lib/core/bridge/PlatformCoreProxy.dart:3`、`apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:86`）。
@@ -50,8 +50,8 @@ OpenHarmony 平台壳包含 ohos/build-profile.json5，其 app 配置块以 app 
 README 要求执行 fvm flutter precache --web --ohos（`apps/flutter/app/README.md:11`）。
 Web 调试用 web_dev_config.yaml 给 Flutter 原生 Web 开发服务器配置跨域隔离头，用于本地多线程 STT/TTS（`apps/flutter/app/README.md:22`）。
 Web 开发源地址是 http://127.0.0.1:4835，不需要单独的代理进程（`apps/flutter/app/README.md:26`）。
-pubspec 声明 path_provider_ohos，来自 openharmony-sig/flutter_packages 的 git 仓库（`apps/flutter/app/pubspec.yaml:62`）。
-pubspec 声明 url_launcher_ohos，来自 openharmony-sig/flutter_packages 的 git 仓库（`apps/flutter/app/pubspec.yaml:79`）。
+pubspec 声明 path_provider_ohos，来自 sskycd/flutter_packages-ohos 的 git 仓库（`apps/flutter/app/pubspec.yaml:62`）。
+pubspec 声明 url_launcher_ohos，来自 sskycd/flutter_packages-ohos 的 git 仓库（`apps/flutter/app/pubspec.yaml:79`）。
 pubspec 声明 record_ohos，来自本地 thirdparty 路径（`apps/flutter/app/pubspec.yaml:70`）。
 pubspec 声明 image_picker_ohos，来自本地 thirdparty 路径（`apps/flutter/app/pubspec.yaml:98`）。
 pubspec 在 dependency_overrides 中把 webview_all_ohos 指向本地 thirdparty 路径（`apps/flutter/app/pubspec.yaml:166`）。
@@ -75,13 +75,13 @@ platform_runtime 用 cfg 门控为 ohos、web、windows 各设一个模块（`ap
 桥接在 wasm32 上依赖 operit-host-web，路径指向 hosts/web（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:85`）。
 在非 Android、非 OpenHarmony 平台上，BridgeExports 导出 operit_flutter_bridge_create 创建引用计数的 runtime（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:46`）。
 OpenHarmony 用独立的 operit_flutter_bridge_create_ohos 入口，参数含 runtime_root、workspace_root、system_language_code、device_model（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:115`）。
-operit_flutter_bridge_ffi_connect 是 FFI 连接入口，位于 FfiTransport.rs（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:379`）。
+operit_flutter_bridge_ffi_connect 是 FFI 连接入口，位于 FfiTransport.rs（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:400`）。
 Flutter Core 调用与流只用 ABI 版本 6，早期 ABI 已移除（`apps/flutter/native/operit-flutter-bridge/FFI.md:3`）。
 Dart 拒绝 version 不是 6 的描述符（`apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:136`）。
 每个 Flutter isolate 在 operit/runtime 平台通道上惰性调用 connectCoreFfi（`apps/flutter/native/operit-flutter-bridge/FFI.md:10`）。
-FFI 描述符的 version 字段是整数 6（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:401`）。
+FFI 描述符的 version 字段是整数 6（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:422`）。
 ABI v6 携带标准 Link 结果并保留编码的源帧（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:2`）。
-ABI v6 的连接描述符含 `reportFailure` 字段（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:414`）。
+ABI v6 的连接描述符含 `reportFailure` 字段（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:435`）。
 Web 用 WebWasmCoreProxy、JS interop、Runtime Worker 与 Rust WASM（`apps/flutter/native/operit-flutter-bridge/FFI.md:197`）。
 FfiCoreTransport 实现 CoreByteTransport（`apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:43`）。
 FfiCoreTransport 的 _connect 在 MethodChannel operit/runtime 上调用 connectCoreFfi（`apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:86`）。
@@ -97,8 +97,8 @@ README 声明全部平台使用 AAswordman/flutter-ohos（`apps/flutter/app/READ
 .fvmrc 的 flutterUrl 是 https://github.com/AAswordman/flutter-ohos.git（`apps/flutter/app/.fvmrc:3`）。
 构建脚本对全部平台使用同一份 SDK，包含 OpenHarmony（`apps/flutter/app/README.md:18`）。
 README 要求执行 fvm flutter precache --web --ohos（`apps/flutter/app/README.md:11`）。
-pubspec 声明 path_provider_ohos，来自 openharmony-sig/flutter_packages 的 git 仓库（`apps/flutter/app/pubspec.yaml:62`）。
-pubspec 声明 url_launcher_ohos，来自 openharmony-sig/flutter_packages 的 git 仓库（`apps/flutter/app/pubspec.yaml:79`）。
+pubspec 声明 path_provider_ohos，来自 sskycd/flutter_packages-ohos 的 git 仓库（`apps/flutter/app/pubspec.yaml:62`）。
+pubspec 声明 url_launcher_ohos，来自 sskycd/flutter_packages-ohos 的 git 仓库（`apps/flutter/app/pubspec.yaml:79`）。
 桥接在 OpenHarmony 上依赖 operit-host-ohos-native，路径指向 hosts/ohos（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:74`）。
 OpenHarmony 用独立的 operit_flutter_bridge_create_ohos 入口，参数含 runtime_root、workspace_root、system_language_code、device_model（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:115`）。
 
@@ -133,7 +133,7 @@ operit_ui 要求在应用或预览启动时调用 prepareLiquidGlass 预载光�
 - `prepareLiquidGlass` — 预载液态玻璃光学着色器（`apps/flutter/app/lib/main.dart:117`）
 - `operit_flutter_bridge_create` — 在非 Android、非 OpenHarmony 平台上创建引用计数的 runtime（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:46`）
 - `operit_flutter_bridge_create_ohos` — OpenHarmony 的 bridge 创建入口（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:115`）
-- `operit_flutter_bridge_ffi_connect` — FFI 连接入口（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:379`）
+- `operit_flutter_bridge_ffi_connect` — FFI 连接入口（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:400`）
 - `connectCoreFfi` — 平台通道上的 FFI 连接方法（`apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:86`）
 - `ThemePreferenceSnapshot` — operit_ui 的外观快照模型，有 113 个字段（`apps/flutter/packages/operit_ui/lib/src/model/theme_preference_snapshot.dart:5`）
 
@@ -158,5 +158,5 @@ operit_ui 要求在应用或预览启动时调用 prepareLiquidGlass 预载光�
 - 本页是总览页，只覆盖应用入口、桥接边界与目录分工；lib/ui 的功能页、bridge 的实现页、平台壳页在 v2 拆分。
 - 本页未覆盖官方 Flutter 缺失 OpenHarmony 支持的具体原因，README 与 pubspec 只写明 fork 与 OHOS 依赖的选用结果。
 - 本页未覆盖：lib/core/ 除 bridge 外的子目录（application、browser、compose、errors、host、link、logging、notifications、runtime、snapshot、theme、update、web_visit）的内部实现；lib/ui/ 除 main 与 rescue 入口外的 410 个 Dart 文件的界面实现；lib/data、lib/l10n、lib/util 的内容；bridge 的 src 内除 lib.rs、mod.rs、BridgeExports 导出入口、FfiTransport 连接入口外的实现文件；apps/flutter/thirdparty/ 的全部内容；各平台壳除入口文件前 3 行外的原生代码。
-- 已发现的不一致：README 写明的 fork 版本是 3.41.10-ohos-0.0.2-beta.operit.1，.fvmrc 钉住的版本是 3.41.10-ohos-0.0.2-beta.operit.14，两处数字不一致（`apps/flutter/app/.fvmrc:2`）。
+- 已发现的不一致：README 写明的 fork 版本是 3.41.10-ohos-0.0.2-beta.operit.1，.fvmrc 钉住的版本是 3.41.10-ohos-0.0.2-beta.operit.16，两处数字不一致（`apps/flutter/app/.fvmrc:2`）。
 - 本页只写抽查证实的内容，凡没读到的写“本页未覆盖”。

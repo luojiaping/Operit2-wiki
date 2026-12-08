@@ -109,199 +109,199 @@
   },
   {
     "fact": "ClaudeProvider::new 默认关闭 1 小时提示缓存。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:70"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:174"
   },
   {
     "fact": "with_claude_1h_prompt_cache 是 builder 方法，用于开启 1 小时提示缓存。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:88"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:203"
   },
   {
     "fact": "create_request_body 写入 model、messages、stream，system 非空时才写入，max_tokens 未指定时补默认值。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:195"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:310"
   },
   {
     "fact": "只有 enable_tool_call 为真且 available_tools 非空时，请求体才带 tools。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:200"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:315"
   },
   {
     "fact": "请求体经 ThinkingDialect::Anthropic 应用思考方言，再加已启用的模型参数。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:207"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:322"
   },
   {
     "fact": "fit_max_tokens_to_thinking_budget 在思考预算不小于 max_tokens 时，若用户显式设置了 max_tokens 则返回错误，否则把 max_tokens 扩为 budget 加 DEFAULT_MAX_TOKENS。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1316"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1380"
   },
   {
     "fact": "DEFAULT_MAX_TOKENS 是 4096。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1289"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1353"
   },
   {
     "fact": "build_serialized_history 先经 StructuredToolCallBridge::compileHistoryForProvider 编译历史。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:242"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:357"
   },
   {
     "fact": "SYSTEM 轮拼进 system 提示词，SUMMARY 与 USER 轮映射为 user 角色消息。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:262"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:377"
   },
   {
     "fact": "ASSISTANT 与 TOOL_CALL 轮映射为 assistant 角色消息，enable_tool_call 为真时走 build_assistant_content_blocks 解析工具调用。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:267"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:382"
   },
   {
     "fact": "TOOL_RESULT 轮映射为 user 角色消息，enable_tool_call 为真时走 build_tool_result_blocks。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:284"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:399"
   },
   {
     "fact": "assistant 边界上未配对的工具调用由 missing_tool_result_blocks 补成 user 消息。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:255"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:370"
   },
   {
     "fact": "missing_tool_result_blocks 生成 is_error 为真的 tool_result 块，绑定原调用的 tool_use_id。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:510"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:625"
   },
   {
     "fact": "历史末尾仍有未配对的工具调用时，同样由 missing_tool_result_blocks 补一条 user 消息。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:292"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:407"
   },
   {
     "fact": "system 提示词为空时 system 字段为 Null，否则为单个 text 块数组。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:297"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:412"
   },
   {
     "fact": "cache_control_object 在开启 1 小时缓存时带 ttl 为 \"1h\"，否则只有 type 为 ephemeral。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:299"
-  },
-  {
-    "fact": "apply_stable_cache_breakpoints 给 tools 与 system 数组的最后一个块补 cache_control，已有的 cache_control 不被覆盖。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:314"
-  },
-  {
-    "fact": "apply_stable_cache_breakpoints 给最后一条消息的最后一个内容块补 cache_control，已有的 cache_control 不被覆盖。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:333"
-  },
-  {
-    "fact": "build_tool_definitions_for_claude 把每个 ToolPrompt 转为 name、description、input_schema，参数 JSON 解析失败时用空对象 schema 兜底。",
     "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:414"
   },
   {
+    "fact": "apply_stable_cache_breakpoints 给 tools 与 system 数组的最后一个块补 cache_control，已有的 cache_control 不被覆盖。",
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:429"
+  },
+  {
+    "fact": "apply_stable_cache_breakpoints 给最后一条消息的最后一个内容块补 cache_control，已有的 cache_control 不被覆盖。",
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:448"
+  },
+  {
+    "fact": "build_tool_definitions_for_claude 把每个 ToolPrompt 转为 name、description、input_schema，参数 JSON 解析失败时用空对象 schema 兜底。",
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:529"
+  },
+  {
     "fact": "build_content_array 把文本中的图片链接转为 base64 image 内容块。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:442"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:557"
   },
   {
     "fact": "文本与图片均为空时，build_content_array 返回 \"[Empty]\" 文本块。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:462"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:577"
   },
   {
     "fact": "add_parameters 只写入 isEnabled 的模型参数。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:563"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:678"
   },
   {
     "fact": "请求头固定为 application/json 与 anthropic-version 2023-06-01。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:584"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:699"
   },
   {
     "fact": "x-api-key 请求头改由 key_getter 在 sendHttpRequest 里经 KeyAuthentication::Header 附加，headers 只拼固定头与 custom_headers。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:138"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:253"
   },
   {
     "fact": "OpenAI 兼容口径下，prompt_tokens 需减去缓存 token 才得到 input_base。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:685"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:800"
   },
   {
     "fact": "Anthropic 口径下 input_tokens 本身不含缓存读与缓存创建，缓存创建 token 另行加回 input。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:726"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:841"
   },
   {
     "fact": "cached_input 取 cache_read_input_tokens，依次回退到 prompt_tokens_details/cached_tokens、input_tokens_details/cached_tokens、cached_tokens。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:653"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:768"
   },
   {
     "fact": "无 usage 字段时，token 计数回退到 TokenCacheManager 的本地状态。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:636"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:751"
   },
   {
     "fact": "ClaudeProvider 的 provider_model 返回以冒号拼接的 provider 标识与 model_name，绑定本地网关时 provider 标识为 LOCAL_GATEWAY，否则为 provider_type。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:776"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:891"
   },
   {
     "fact": "reset_token_counts 清零 TokenCacheManager、四项 token 计数，并把服务端上报的用量快照 reportedUsage 置空。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:790"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:905"
   },
   {
     "fact": "cancel_streaming 把 cancelled 置为真。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:798"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:913"
   },
   {
     "fact": "send_message 流式时经 Host 任务调度器以后台任务 \"claude-response-stream\" 发送，RequestCancelled 不视为终端失败，其他错误写入终端失败。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:815"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:930"
   },
   {
     "fact": "send_message 非流式时返回冷流，只在首次收集时执行一次请求。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:832"
-  },
-  {
-    "fact": "calculate_input_tokens 用与发送时相同的序列化内容做预估，且不更新已存储的 token 计数。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:874"
-  },
-  {
-    "fact": "send_streaming_message 在发送前发出 savepoint 修订。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:882"
-  },
-  {
-    "fact": "流式重试时发出 rollback 修订并重置 token 计数。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:914"
-  },
-  {
-    "fact": "流式重试要求 request.enable_retry 为真且未达 LlmRetryPolicy::MAX_RETRY_ATTEMPTS。",
     "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:915"
   },
   {
+    "fact": "calculate_input_tokens 用与发送时相同的序列化内容做预估，且不更新已存储的 token 计数。",
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:989"
+  },
+  {
+    "fact": "send_streaming_message 在发送前发出 savepoint 修订。",
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:997"
+  },
+  {
+    "fact": "流式重试时发出 rollback 修订并重置 token 计数。",
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1040"
+  },
+  {
+    "fact": "流式重试要求 request.enable_retry 为真且未达 LlmRetryPolicy::MAX_RETRY_ATTEMPTS。",
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1030"
+  },
+  {
     "fact": "非流式重试失败时要求 `request.enable_retry` 为真，且新重试次数超过 `maxRetries` 即返回错误；上限取自 LlmRetryPolicy 的 MAX_RETRY_ATTEMPTS 常量。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:972"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1087"
   },
   {
     "fact": "非流式响应按有无 choices 字段区分 OpenAI 兼容与 Anthropic 两种解析：有 choices 按 OpenAI 口径算 usage，否则按 Anthropic 口径。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:987"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1102"
   },
   {
     "fact": "非流式响应由 parse_anthropic_non_streaming 生成内容，包成单块流返回。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:993"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1108"
   },
   {
     "fact": "process_streaming_response 对 JSON 媒体类型直接按非流式解析，否则按 SSE 解码。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:992"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1114"
   },
   {
     "fact": "\"[DONE]\" 事件标志流式响应完成。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1092"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1196"
   },
   {
     "fact": "message_stop 事件标志流式响应完成。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1225"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1305"
   },
   {
     "fact": "流在完成前结束时返回 ConnectionFailed。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1074"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1180"
   },
   {
-    "fact": "content_block_start 的 tool_use 块仅在 enable_tool_call 为真时处理，转为随机标签名的 XML 工具调用标记。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1137"
+    "fact": "content_block_start 的 tool_use 块仅在 enable_tool_call 为真时处理，按内容块序号收集参数，参数完整后才转为随机标签名的 XML 工具调用标记，并按块顺序发布。",
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1242"
   },
   {
     "fact": "thinking 内容块转为 <think> 标记包裹的思考文本。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1159"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1252"
   },
   {
     "fact": "parse_anthropic_non_streaming 把 text 与 thinking 块拼成文本，thinking 包在 <think> 标记内。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1249"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1329"
   },
   {
     "fact": "parse_anthropic_non_streaming 的 tool_use 块仅在 enable_tool_call 为真时转为随机标签名的 XML 标记。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1259"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1339"
   },
   {
     "fact": "无 content 数组时，parse_anthropic_non_streaming 回退读取 choices/0/message/content。",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1237"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1317"
   },
   {
     "fact": "EnhancedAIService 持有 multi_service_manager、conversation_service、tool_handler。",

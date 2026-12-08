@@ -4,7 +4,7 @@
     "ref": "apps/flutter/app/pubspec.yaml:1"
   },
   {
-    "fact": "Flutter 应用的 version 是 2.0.0+62",
+    "fact": "Flutter 应用的 version 是 2.0.0+65",
     "ref": "apps/flutter/app/pubspec.yaml:19"
   },
   {
@@ -24,7 +24,7 @@
     "ref": "apps/flutter/app/README.md:4"
   },
   {
-    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.14",
+    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.16",
     "ref": "apps/flutter/app/.fvmrc:2"
   },
   {
@@ -52,11 +52,11 @@
     "ref": "apps/flutter/app/README.md:26"
   },
   {
-    "fact": "pubspec 声明 path_provider_ohos，来自 openharmony-sig/flutter_packages 的 git 仓库",
+    "fact": "pubspec 声明 path_provider_ohos，来自 sskycd/flutter_packages-ohos 的 git 仓库",
     "ref": "apps/flutter/app/pubspec.yaml:62"
   },
   {
-    "fact": "pubspec 声明 url_launcher_ohos，来自 openharmony-sig/flutter_packages 的 git 仓库",
+    "fact": "pubspec 声明 url_launcher_ohos，来自 sskycd/flutter_packages-ohos 的 git 仓库",
     "ref": "apps/flutter/app/pubspec.yaml:79"
   },
   {
@@ -169,7 +169,7 @@
   },
   {
     "fact": "operit_flutter_bridge_ffi_connect 是 FFI 连接入口，位于 FfiTransport.rs",
-    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:379"
+    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:400"
   },
   {
     "fact": "Flutter Core 调用与流只用 ABI 版本 6，早期 ABI 已移除",
@@ -185,7 +185,7 @@
   },
   {
     "fact": "FFI 描述符的 version 字段是整数 6",
-    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:401"
+    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:422"
   },
   {
     "fact": "ABI v6 携带标准 Link 结果并保留编码的源帧",
@@ -193,7 +193,7 @@
   },
   {
     "fact": "ABI v6 的连接描述符含 reportFailure 字段",
-    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:414"
+    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:435"
   },
   {
     "fact": "Web 用 WebWasmCoreProxy、JS interop、Runtime Worker 与 Rust WASM",

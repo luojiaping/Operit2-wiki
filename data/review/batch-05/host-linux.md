@@ -30,7 +30,7 @@ HTTP 服务器、TCP 与串口 Host 直接取自 operit-host-native-common（`ho
 - `LinuxTtsPlaybackHost` — 持有播放状态的 TTS 播放 Host（`hosts/linux/src/tools/tts/mod.rs:23`）
 - `LinuxPluginSdkIpcHost` — Linux 插件 SDK IPC Host（`hosts/linux/src/plugin_sdk_ipc.rs:196`）
 - `LinuxWebVisitHost` — Linux 网页访问 Host（`hosts/linux/src/tools/browser/mod.rs:13`）
-- `LinuxBrowserAutomationHost` — Linux 浏览器自动化 Host（`hosts/linux/src/tools/browser/mod.rs:37`）
+- `LinuxBrowserAutomationHost` — Linux 浏览器自动化 Host（`hosts/linux/src/tools/browser/mod.rs:39`）
 - `NativeLocalInferenceHost` — 本地推理 Host（`hosts/linux/src/lib.rs:77`）
 - `LinuxUiAutomationHost` — UI 自动化 Host，经 `ui_provider::command` 启动应用自带的原生 provider（`hosts/linux/src/lib.rs:78`）（`hosts/linux/src/ui_native.rs:42`）
 - 主入口是 `createRuntimeHostManager`，接收 `runtimeRoot`、`workspaceRoot` 与 `webVisitHost` 三个参数（`hosts/linux/src/lib.rs:55`）
@@ -50,11 +50,11 @@ HTTP 服务器、TCP 与串口 Host 直接取自 operit-host-native-common（`ho
 `LinuxHostRuntimeEventSchedulerHost` 与 `LinuxHostRuntimeTaskSchedulerHost` 是 operit-host-native-common 的重导出（`hosts/linux/src/lib.rs:35`）。
 服务发现 Host 使用 operit-host-native-common 的 `ServiceDiscoveryProvider`（`hosts/linux/src/lib.rs:94`）。
 `LinuxPluginSdkIpcHost` 注册为插件 SDK IPC Host（`hosts/linux/src/lib.rs:96`）。
-Linux Host crate 依赖 `operit-host-api`（`hosts/linux/Cargo.toml:18`）。
-Linux Host crate 依赖 `operit-host-native-common`，并启用 `tcp`、`serial`、`fs`、`http`、`scheduler`、`storage`、`app-install` 特性（`hosts/linux/Cargo.toml:19`）。
-Linux Host crate 依赖 `operit-host-native-plugin-sdk-ipc`（`hosts/linux/Cargo.toml:20`）。
-Linux Host crate 依赖 `portable-pty` 0.9.0（`hosts/linux/Cargo.toml:21`）。
-`libc` 与 `zbus` 只在 `target_os` 为 linux 时作为依赖引入（`hosts/linux/Cargo.toml:31`）。
+Linux Host crate 依赖 `operit-host-api`（`hosts/linux/Cargo.toml:20`）。
+Linux Host crate 依赖 `operit-host-native-common`，并启用 `tcp`、`serial`、`fs`、`http`、`scheduler`、`storage`、`app-install` 特性（`hosts/linux/Cargo.toml:21`）。
+Linux Host crate 依赖 `operit-host-native-plugin-sdk-ipc`（`hosts/linux/Cargo.toml:22`）。
+Linux Host crate 依赖 `portable-pty` 0.9.0（`hosts/linux/Cargo.toml:23`）。
+`libc` 与 `zbus` 只在 `target_os` 为 linux 时作为依赖引入（`hosts/linux/Cargo.toml:33`）。
 
 ### 与 Android/Windows 同名 tools 的对照口径
 
@@ -93,18 +93,18 @@ PTY 提示标记前缀为 \x1b]133;OperitPrompt=（`hosts/linux/src/tools/termin
 ### 文件系统：绝对路径与桌面工具
 
 `LinuxFileSystemHost` 是 Linux 文件系统 Host（`hosts/linux/src/tools/fs/mod.rs:17`）。
-Linux 文件系统的 `envLabel` 返回 linux（`hosts/linux/src/tools/fs/mod.rs:31`）。
-Linux 文件系统的 `environmentDescriptor` 返回 `HostEnvironmentDescriptor::linux()`（`hosts/linux/src/tools/fs/mod.rs:35`）。
-`validatePath` 拒绝非绝对路径（`hosts/linux/src/tools/fs/mod.rs:44`）。
-`openAppendFile` 委托给 `NativeFileAppendHandle`（`hosts/linux/src/tools/fs/mod.rs:27`）。
-复制目录时要求 recursive 标志（`hosts/linux/src/tools/fs/mod.rs:209`）。
-`fileInfo` 对不存在的目标返回 exists 为 false 而不是报错（`hosts/linux/src/tools/fs/mod.rs:277`）。
-owner 与 group 字段为空字符串（`hosts/linux/src/tools/fs/mod.rs:309`）。
-`zipFiles` 把文件或目录打包为 zip（`hosts/linux/src/tools/fs/mod.rs:322`）。
-`unzipFiles` 把 zip 解包到目标目录（`hosts/linux/src/tools/fs/mod.rs:354`）。
-`openFile` 用 xdg-open 打开文件（`hosts/linux/src/tools/fs/mod.rs:384`）。
-分享请求用 xdg-email 发起（`hosts/linux/src/tools/fs/mod.rs:402`）。
-权限字符串由 `permissions_string` 生成（`hosts/linux/src/tools/fs/mod.rs:445`）。
+Linux 文件系统的 `envLabel` 返回 linux（`hosts/linux/src/tools/fs/mod.rs:32`）。
+Linux 文件系统的 `environmentDescriptor` 返回 `HostEnvironmentDescriptor::linux()`（`hosts/linux/src/tools/fs/mod.rs:36`）。
+`validatePath` 拒绝非绝对路径（`hosts/linux/src/tools/fs/mod.rs:45`）。
+`openAppendFile` 委托给 `NativeFileAppendHandle`（`hosts/linux/src/tools/fs/mod.rs:28`）。
+复制目录时要求 recursive 标志（`hosts/linux/src/tools/fs/mod.rs:210`）。
+`fileInfo` 对不存在的目标返回 exists 为 false 而不是报错（`hosts/linux/src/tools/fs/mod.rs:278`）。
+owner 与 group 字段为空字符串（`hosts/linux/src/tools/fs/mod.rs:310`）。
+`zipFiles` 把文件或目录打包为 zip（`hosts/linux/src/tools/fs/mod.rs:323`）。
+`unzipFiles` 把 zip 解包到目标目录（`hosts/linux/src/tools/fs/mod.rs:355`）。
+`openFile` 用 xdg-open 打开文件（`hosts/linux/src/tools/fs/mod.rs:385`）。
+分享请求用 xdg-email 发起（`hosts/linux/src/tools/fs/mod.rs:403`）。
+权限字符串由 `permissions_string` 生成（`hosts/linux/src/tools/fs/mod.rs:446`）。
 
 ### 托管运行时：直接执行系统里的解释器
 
@@ -134,33 +134,33 @@ Host 密钥根目录优先取 XDG_STATE_HOME 下的 operit2/secrets（`hosts/lin
 ### 系统操作与包管理
 
 `LinuxSystemOperationHost` 是 Linux 系统操作 Host（`hosts/linux/src/tools/system/mod.rs:19`）。
-`applicationUpdateTarget` 仅当可执行文件所在目录含 `data/flutter_assets` 时返回 `LinuxTarGz` 包与 `Immediate` 安装时序，否则返回 `None`（`hosts/linux/src/tools/system/mod.rs:34`）。
-系统语言按 LC_ALL、LC_MESSAGES、LANG 的顺序取（`hosts/linux/src/tools/system/mod.rs:335`）。
-`getSystemLanguageCode` 委托给 `get_linux_system_language_code`（`hosts/linux/src/tools/system/mod.rs:41`）。
-通知发送调用 notify-send（`hosts/linux/src/tools/system/mod.rs:51`）。
-修改系统设置经 gsettings set 执行（`hosts/linux/src/tools/system/mod.rs:446`）。
-读取系统设置经 gsettings get 执行（`hosts/linux/src/tools/system/mod.rs:464`）。
-setting 须为 schema:key 形式（`hosts/linux/src/tools/system/mod.rs:495`）。
-`installApp` 要求安装时序为 Immediate（`hosts/linux/src/tools/system/mod.rs:89`）。
-`installApp` 把安装交给 `packages::install`（`hosts/linux/src/tools/system/mod.rs:90`）。
-`uninstallApp` 交给 `packages::uninstall`（`hosts/linux/src/tools/system/mod.rs:94`）。
-`listInstalledApps` 交给 `packages::list`（`hosts/linux/src/tools/system/mod.rs:98`）。
-`startApp` 交给 `packages::start`（`hosts/linux/src/tools/system/mod.rs:102`）。
-`stopApp` 交给 `packages::stop`（`hosts/linux/src/tools/system/mod.rs:106`）。
-通知查询调用 dunstctl history（`hosts/linux/src/tools/system/mod.rs:355`）。
-Linux 不提供历史前台使用时长（`hosts/linux/src/tools/system/mod.rs:520`）。
-高精度定位请求精度等级 8，否则请求 6（`hosts/linux/src/tools/system/mod.rs:531`）。
-定位结果的 `provider` 为 geoclue2（`hosts/linux/src/tools/system/mod.rs:587`）。
-定位不提供 civic 地址，city 与 province 为空（`hosts/linux/src/tools/system/mod.rs:591`）。
-设备 ID 取自 /etc/machine-id，系统名取自 /etc/os-release 的 PRETTY_NAME（`hosts/linux/src/tools/system/mod.rs:603`）。
-发行版名与内核版本拼进 `androidVersion` 字段（`hosts/linux/src/tools/system/mod.rs:634`）。
-`sdkVersion` 为 0，`screenDensity` 为 1.0（`hosts/linux/src/tools/system/mod.rs:635`）。
-无电池设备返回电池电量 -1 与未充电（`hosts/linux/src/tools/system/mod.rs:768`）。
-截图调用 gnome-screenshot -f（`hosts/linux/src/tools/system/mod.rs:175`）。
-`captureScreenshotTo` 把截图字节经选定的 VFS 能力写出并删除原生暂存文件（`hosts/linux/src/tools/system/mod.rs:138`）。
-文字识别调用 tesseract（`hosts/linux/src/tools/system/mod.rs:199`）。
-`recognizeText` 的 `imagePath` 参数改走 `FileSource`，经 `nativePath` 取原生路径（`hosts/linux/src/tools/system/mod.rs:152`）。
-tesseract 语言映射为 Latin 对 eng、Chinese 对 chi_sim、Japanese 对 jpn、Korean 对 kor（`hosts/linux/src/tools/system/mod.rs:293`）。
+`applicationUpdateTarget` 仅当可执行文件所在目录含 `data/flutter_assets` 时返回 `LinuxTarGz` 包与 `Immediate` 安装时序，否则返回 `None`（`hosts/linux/src/tools/system/mod.rs:35`）。
+系统语言按 LC_ALL、LC_MESSAGES、LANG 的顺序取（`hosts/linux/src/tools/system/mod.rs:338`）。
+`getSystemLanguageCode` 委托给 `get_linux_system_language_code`（`hosts/linux/src/tools/system/mod.rs:42`）。
+通知发送调用 notify-send（`hosts/linux/src/tools/system/mod.rs:53`）。
+修改系统设置经 gsettings set 执行（`hosts/linux/src/tools/system/mod.rs:449`）。
+读取系统设置经 gsettings get 执行（`hosts/linux/src/tools/system/mod.rs:467`）。
+setting 须为 schema:key 形式（`hosts/linux/src/tools/system/mod.rs:498`）。
+`installApp` 要求安装时序为 Immediate（`hosts/linux/src/tools/system/mod.rs:92`）。
+`installApp` 把安装交给 `packages::install`（`hosts/linux/src/tools/system/mod.rs:93`）。
+`uninstallApp` 交给 `packages::uninstall`（`hosts/linux/src/tools/system/mod.rs:97`）。
+`listInstalledApps` 交给 `packages::list`（`hosts/linux/src/tools/system/mod.rs:101`）。
+`startApp` 交给 `packages::start`（`hosts/linux/src/tools/system/mod.rs:105`）。
+`stopApp` 交给 `packages::stop`（`hosts/linux/src/tools/system/mod.rs:109`）。
+通知查询调用 dunstctl history（`hosts/linux/src/tools/system/mod.rs:358`）。
+Linux 不提供历史前台使用时长（`hosts/linux/src/tools/system/mod.rs:523`）。
+高精度定位请求精度等级 8，否则请求 6（`hosts/linux/src/tools/system/mod.rs:534`）。
+定位结果的 `provider` 为 geoclue2（`hosts/linux/src/tools/system/mod.rs:590`）。
+定位不提供 civic 地址，city 与 province 为空（`hosts/linux/src/tools/system/mod.rs:594`）。
+设备 ID 取自 /etc/machine-id，系统名取自 /etc/os-release 的 PRETTY_NAME（`hosts/linux/src/tools/system/mod.rs:606`）。
+发行版名与内核版本拼进 `androidVersion` 字段（`hosts/linux/src/tools/system/mod.rs:637`）。
+`sdkVersion` 为 0，`screenDensity` 为 1.0（`hosts/linux/src/tools/system/mod.rs:638`）。
+无电池设备返回电池电量 -1 与未充电（`hosts/linux/src/tools/system/mod.rs:771`）。
+截图调用 gnome-screenshot -f（`hosts/linux/src/tools/system/mod.rs:178`）。
+`captureScreenshotTo` 把截图字节经选定的 VFS 能力写出并删除原生暂存文件（`hosts/linux/src/tools/system/mod.rs:141`）。
+文字识别调用 tesseract（`hosts/linux/src/tools/system/mod.rs:202`）。
+`recognizeText` 的 `imagePath` 参数改走 `FileSource`，经 `nativePath` 取原生路径（`hosts/linux/src/tools/system/mod.rs:155`）。
+tesseract 语言映射为 Latin 对 eng、Chinese 对 chi_sim、Japanese 对 jpn、Korean 对 kor（`hosts/linux/src/tools/system/mod.rs:296`）。
 
 ### 包管理：desktop 文件即应用
 
@@ -183,65 +183,65 @@ RPM 包归属用 rpm -qf --qf %{NAME} 查询（`hosts/linux/src/tools/system/pac
 
 ### 浏览器与 HTTP
 
-Linux 网页访问的 `visitWeb` 调用 `visit_with_chromium`（`hosts/linux/src/tools/browser/mod.rs:29`）。
-`visitWeb` 传入 --no-sandbox 与 --disable-dev-shm-usage 两个 Chromium 参数（`hosts/linux/src/tools/browser/mod.rs:32`）。
-浏览器自动化 Host 用同样的两个 Chromium 参数构造 `ChromiumBrowserAutomationHost`（`hosts/linux/src/tools/browser/mod.rs:44`）。
-`browser_candidates` 优先取 `OPERIT_BROWSER_PATH` 环境变量（`hosts/linux/src/tools/browser/mod.rs:68`）。
-`LinuxBrowserAutomationHost` 是 `ChromiumBrowserAutomationHost` 的包装（`hosts/linux/src/tools/browser/mod.rs:37`）。
+Linux 网页访问的 `visitWeb` 调用 `visit_with_chromium`（`hosts/linux/src/tools/browser/mod.rs:28`）。
+`visitWeb` 传入 --no-sandbox 与 --disable-dev-shm-usage 两个 Chromium 参数（`hosts/linux/src/tools/browser/mod.rs:28`）。
+浏览器自动化 Host 用同样的两个 Chromium 参数构造 `ChromiumBrowserAutomationHost`（`hosts/linux/src/tools/browser/mod.rs:46`）。
+`browser_candidates` 优先取 `OPERIT_BROWSER_PATH` 环境变量（`hosts/linux/src/tools/browser/mod.rs:70`）。
+`LinuxBrowserAutomationHost` 是 `ChromiumBrowserAutomationHost` 的包装（`hosts/linux/src/tools/browser/mod.rs:39`）。
 `LinuxHttpHost` 内部持有 `NativeHttpHost`（`hosts/linux/src/tools/http/mod.rs:12`）。
-`executeHttpRequest` 转发给 `inner`（`hosts/linux/src/tools/http/mod.rs:68`）。
-`downloadToFile` 的目标参数改走 `FileTarget`（`hosts/linux/src/tools/http/mod.rs:73`）。
-`openWebSocket` 由 Linux HTTP Host 的 `WebSocketHost` 实现提供（`hosts/linux/src/tools/http/mod.rs:95`）。
+LinuxHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1671`）。
+`downloadToFile` 的目标参数改走 `FileTarget`（`hosts/linux/src/tools/http/mod.rs:68`）。
+`openWebSocket` 由 Linux HTTP Host 的 `WebSocketHost` 实现提供（`hosts/linux/src/tools/http/mod.rs:90`）。
 
 ### 音频：ffplay 音乐与 xdg-open 单条音频
 
 `LinuxAudioPlaybackHost` 只持有单个音乐会话（`hosts/linux/src/tools/audio/mod.rs:12`）。
-单条音频播放用 xdg-open 启动（`hosts/linux/src/tools/audio/mod.rs:148`）。
+单条音频播放用 xdg-open 启动（`hosts/linux/src/tools/audio/mod.rs:149`）。
 音乐播放启动 ffplay -nodisp -autoexit（`hosts/linux/src/tools/audio/mod.rs:44`）。
-`sourceType` 只接受 path、url、uri 三种（`hosts/linux/src/tools/audio/mod.rs:171`）。
-音乐音量必须在 0 到 1 之间（`hosts/linux/src/tools/audio/mod.rs:178`）。
-暂停时终止当前音乐进程并记录暂停位置（`hosts/linux/src/tools/audio/mod.rs:215`）。
-跳转时暂停状态只更新记录位置，播放状态重启进程跳到新位置（`hosts/linux/src/tools/audio/mod.rs:264`）。
-`stopMusic` 终止进程并取走音乐会话（`hosts/linux/src/tools/audio/mod.rs:247`）。
+`sourceType` 只接受 path、url、uri 三种（`hosts/linux/src/tools/audio/mod.rs:172`）。
+音乐音量必须在 0 到 1 之间（`hosts/linux/src/tools/audio/mod.rs:179`）。
+暂停时终止当前音乐进程并记录暂停位置（`hosts/linux/src/tools/audio/mod.rs:216`）。
+跳转时暂停状态只更新记录位置，播放状态重启进程跳到新位置（`hosts/linux/src/tools/audio/mod.rs:265`）。
+`stopMusic` 终止进程并取走音乐会话（`hosts/linux/src/tools/audio/mod.rs:248`）。
 音乐状态的 `durationMs` 恒为 None（`hosts/linux/src/tools/audio/mod.rs:97`）。
 
 ### 蓝牙：bluetoothctl 管状态，BlueZ 管 BLE，libc 管 RFCOMM
 
 `LinuxBluetoothHost` 是 Linux 蓝牙 Host（`hosts/linux/src/tools/bluetooth/mod.rs:63`）。
-`supportsClassicListening` 返回 true（`hosts/linux/src/tools/bluetooth/mod.rs:117`）。
+`supportsClassicListening` 返回 true（`hosts/linux/src/tools/bluetooth/mod.rs:118`）。
 `requestBluetoothPermission` 返回 linux_bluetooth_permission_not_required（`hosts/linux/src/tools/bluetooth/mod.rs:122`）。
-`bluetoothState` 用 bluetoothctl show 判断控制器与电源状态（`hosts/linux/src/tools/bluetooth/mod.rs:127`）。
-`requestEnableBluetooth` 执行 bluetoothctl power on（`hosts/linux/src/tools/bluetooth/mod.rs:144`）。
-`listBluetoothBondedDevices` 用 bluetoothctl paired-devices 列出已配对设备（`hosts/linux/src/tools/bluetooth/mod.rs:149`）。
-蓝牙扫描开启后等待 durationMs 再关闭（`hosts/linux/src/tools/bluetooth/mod.rs:169`）。
-扫描结果的 `source` 为 linux.bluez，`rssi` 为 None（`hosts/linux/src/tools/bluetooth/mod.rs:180`）。
+`bluetoothState` 用 bluetoothctl show 判断控制器与电源状态（`hosts/linux/src/tools/bluetooth/mod.rs:128`）。
+`requestEnableBluetooth` 执行 bluetoothctl power on（`hosts/linux/src/tools/bluetooth/mod.rs:148`）。
+`listBluetoothBondedDevices` 用 bluetoothctl paired-devices 列出已配对设备（`hosts/linux/src/tools/bluetooth/mod.rs:155`）。
+蓝牙扫描开启后等待 durationMs 再关闭（`hosts/linux/src/tools/bluetooth/mod.rs:176`）。
+扫描结果的 `source` 为 linux.bluez，`rssi` 为 None（`hosts/linux/src/tools/bluetooth/mod.rs:190`）。
 `BTPROTO_RFCOMM` 常量值为 3（`hosts/linux/src/tools/bluetooth/mod.rs:37`）。
-UUID 00001101-0000-1000-8000-00805f9b34fb 映射到 RFCOMM 通道 1（`hosts/linux/src/tools/bluetooth/mod.rs:748`）。
-经典连接会话 ID 以 linux-bt-classic- 开头（`hosts/linux/src/tools/bluetooth/mod.rs:222`）。
-监听会话 ID 以 linux-bt-listener- 开头（`hosts/linux/src/tools/bluetooth/mod.rs:270`）。
-BLE 连接经 `Connection::system` 走 BlueZ 系统总线（`hosts/linux/src/tools/bluetooth/mod.rs:843`）。
-BLE 会话 ID 以 linux-ble- 开头（`hosts/linux/src/tools/bluetooth/mod.rs:444`）。
-订阅用 `StartNotify` 开启通知（`hosts/linux/src/tools/bluetooth/mod.rs:612`）。
-BLE 服务发现先调用 `wait_for_bluez_services` 等待服务就绪（`hosts/linux/src/tools/bluetooth/mod.rs:478`）。
-`bluetoothSendAndRead` 先调 `bluetoothSend` 再调 `bluetoothRead`（`hosts/linux/src/tools/bluetooth/mod.rs:396`）。
-蓝牙载荷要求 `text` 与 `dataBase64` 二选一（`hosts/linux/src/tools/bluetooth/mod.rs:833`）。
-关闭会话返回 linux_bluetooth_session_closed:{sessionId}（`hosts/linux/src/tools/bluetooth/mod.rs:422`）。
+UUID 00001101-0000-1000-8000-00805f9b34fb 映射到 RFCOMM 通道 1（`hosts/linux/src/tools/bluetooth/mod.rs:803`）。
+经典连接会话 ID 以 linux-bt-classic- 开头（`hosts/linux/src/tools/bluetooth/mod.rs:235`）。
+监听会话 ID 以 linux-bt-listener- 开头（`hosts/linux/src/tools/bluetooth/mod.rs:286`）。
+BLE 连接经 `Connection::system` 走 BlueZ 系统总线（`hosts/linux/src/tools/bluetooth/mod.rs:898`）。
+BLE 会话 ID 以 linux-ble- 开头（`hosts/linux/src/tools/bluetooth/mod.rs:479`）。
+订阅用 `StartNotify` 开启通知（`hosts/linux/src/tools/bluetooth/mod.rs:661`）。
+BLE 服务发现先调用 `wait_for_bluez_services` 等待服务就绪（`hosts/linux/src/tools/bluetooth/mod.rs:518`）。
+`bluetoothSendAndRead` 先调 `bluetoothSend` 再调 `bluetoothRead`（`hosts/linux/src/tools/bluetooth/mod.rs:424`）。
+蓝牙载荷要求 `text` 与 `dataBase64` 二选一（`hosts/linux/src/tools/bluetooth/mod.rs:888`）。
+关闭会话返回 linux_bluetooth_session_closed:{sessionId}（`hosts/linux/src/tools/bluetooth/mod.rs:454`）。
 
 ### TTS：espeak-ng 合成，aplay 播放
 
 `LinuxTtsSynthesisHost` 是无状态合成器（`hosts/linux/src/tools/tts/mod.rs:13`）。
 `LinuxTtsPlaybackHost` 持有播放状态（`hosts/linux/src/tools/tts/mod.rs:23`）。
-`supportsSystemSpeech` 返回 true（`hosts/linux/src/tools/tts/mod.rs:57`）。
-Linux 系统 TTS 只支持 wav 输出（`hosts/linux/src/tools/tts/mod.rs:215`）。
-语音合成调用 espeak-ng（`hosts/linux/src/tools/tts/mod.rs:221`）。
-`synthesizeSpeechBytes` 导出合成音频字节并删除临时原生文件（`hosts/linux/src/tools/tts/mod.rs:199`）。
-语速换算为 175.0 * speed 词每分钟，范围 80 到 450（`hosts/linux/src/tools/tts/mod.rs:265`）。
-音调换算为 50.0 * pitch，范围 0 到 99（`hosts/linux/src/tools/tts/mod.rs:279`）。
-voice 与 locale 不可同时指定（`hosts/linux/src/tools/tts/mod.rs:295`）。
-合成输出路径位于系统临时目录下的 `operit_tts`（`hosts/linux/src/tools/tts/mod.rs:254`）。
-播放用 aplay 播放音频文件（`hosts/linux/src/tools/tts/mod.rs:382`）。
-暂停向播放进程发 -STOP 信号（`hosts/linux/src/tools/tts/mod.rs:153`）。
-恢复向播放进程发 -CONT 信号（`hosts/linux/src/tools/tts/mod.rs:174`）。
+`supportsSystemSpeech` 返回 true（`hosts/linux/src/tools/tts/mod.rs:58`）。
+Linux 系统 TTS 只支持 wav 输出（`hosts/linux/src/tools/tts/mod.rs:217`）。
+语音合成调用 espeak-ng（`hosts/linux/src/tools/tts/mod.rs:223`）。
+`synthesizeSpeechBytes` 导出合成音频字节并删除临时原生文件（`hosts/linux/src/tools/tts/mod.rs:201`）。
+语速换算为 175.0 * speed 词每分钟，范围 80 到 450（`hosts/linux/src/tools/tts/mod.rs:267`）。
+音调换算为 50.0 * pitch，范围 0 到 99（`hosts/linux/src/tools/tts/mod.rs:281`）。
+voice 与 locale 不可同时指定（`hosts/linux/src/tools/tts/mod.rs:297`）。
+合成输出路径位于系统临时目录下的 `operit_tts`（`hosts/linux/src/tools/tts/mod.rs:256`）。
+播放用 aplay 播放音频文件（`hosts/linux/src/tools/tts/mod.rs:384`）。
+暂停向播放进程发 -STOP 信号（`hosts/linux/src/tools/tts/mod.rs:154`）。
+恢复向播放进程发 -CONT 信号（`hosts/linux/src/tools/tts/mod.rs:175`）。
 
 ### 插件 SDK IPC：D-Bus 会话总线传管道
 
@@ -280,16 +280,16 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 - `LinuxTtsPlaybackHost` — Linux TTS 播放 Host（`hosts/linux/src/tools/tts/mod.rs:23`）
 - `LinuxPluginSdkIpcHost` — Linux 插件 SDK IPC Host（`hosts/linux/src/plugin_sdk_ipc.rs:196`）
 - `LinuxWebVisitHost` — Linux 网页访问 Host（`hosts/linux/src/tools/browser/mod.rs:13`）
-- `LinuxBrowserAutomationHost` — Linux 浏览器自动化 Host（`hosts/linux/src/tools/browser/mod.rs:37`）
+- `LinuxBrowserAutomationHost` — Linux 浏览器自动化 Host（`hosts/linux/src/tools/browser/mod.rs:39`）
 - `NativeLocalInferenceHost` — 本地推理 Host（`hosts/linux/src/lib.rs:77`）
 - `LinuxUiAutomationHost` — UI 自动化 Host（`hosts/linux/src/lib.rs:78`）
-- `captureScreenshotTo` — 截图字节经 VFS 能力写出（`hosts/linux/src/tools/system/mod.rs:138`）
-- `synthesizeSpeechBytes` — 导出合成音频字节（`hosts/linux/src/tools/tts/mod.rs:199`）
+- `captureScreenshotTo` — 截图字节经 VFS 能力写出（`hosts/linux/src/tools/system/mod.rs:141`）
+- `synthesizeSpeechBytes` — 导出合成音频字节（`hosts/linux/src/tools/tts/mod.rs:201`）
 - `PTY_OUTPUT_LIMIT` — PTY 输出缓冲上限，1024 * 1024 字节（`hosts/linux/src/tools/terminal/mod.rs:23`）
 - `PTY_PROMPT_MARKER_PREFIX` — PTY 提示标记前缀（`hosts/linux/src/tools/terminal/mod.rs:24`）
 - `validateSecretKey` — 校验 Host 密钥 key，只允许字母数字与 . _ -（`hosts/linux/src/tools/storage/mod.rs:197`）
-- `bluez_connection` — 建立 BlueZ 系统总线连接（`hosts/linux/src/tools/bluetooth/mod.rs:842`）
-- `rfcomm_channel` — 解析 RFCOMM 通道号（`hosts/linux/src/tools/bluetooth/mod.rs:747`）
+- `bluez_connection` — 建立 BlueZ 系统总线连接（`hosts/linux/src/tools/bluetooth/mod.rs:897`）
+- `rfcomm_channel` — 解析 RFCOMM 通道号（`hosts/linux/src/tools/bluetooth/mod.rs:802`）
 
 ## 调用链
 
@@ -304,29 +304,29 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 
 ### 安装一个应用
 
-1. `installApp` 要求安装时序为 Immediate（`hosts/linux/src/tools/system/mod.rs:89`）
+1. `installApp` 要求安装时序为 Immediate（`hosts/linux/src/tools/system/mod.rs:92`）
 2. `install` 先尝试 `AppInstaller::installPortableApp` 安装便携包（`hosts/linux/src/tools/system/packages.rs:219`）
 3. install 接受 .deb、.rpm、.flatpakref、.flatpak、.snap，用 xdg-open 打开系统安装器（`hosts/linux/src/tools/system/packages.rs:237`）
 4. 打开系统安装器后报告 `installState` 为 `InstallerOpened`（`hosts/linux/src/tools/system/packages.rs:245`）
 
 ### 合成并播放一句语音
 
-1. Linux 系统 TTS 只支持 wav 输出（`hosts/linux/src/tools/tts/mod.rs:215`）
-2. 语音合成调用 espeak-ng（`hosts/linux/src/tools/tts/mod.rs:221`）
-3. 合成输出路径位于系统临时目录下的 `operit_tts`（`hosts/linux/src/tools/tts/mod.rs:254`）
-4. 播放用 aplay 播放音频文件（`hosts/linux/src/tools/tts/mod.rs:382`）
-5. 暂停向播放进程发 -STOP 信号（`hosts/linux/src/tools/tts/mod.rs:153`）
-6. 恢复向播放进程发 -CONT 信号（`hosts/linux/src/tools/tts/mod.rs:174`）
+1. Linux 系统 TTS 只支持 wav 输出（`hosts/linux/src/tools/tts/mod.rs:217`）
+2. 语音合成调用 espeak-ng（`hosts/linux/src/tools/tts/mod.rs:223`）
+3. 合成输出路径位于系统临时目录下的 `operit_tts`（`hosts/linux/src/tools/tts/mod.rs:256`）
+4. 播放用 aplay 播放音频文件（`hosts/linux/src/tools/tts/mod.rs:384`）
+5. 暂停向播放进程发 -STOP 信号（`hosts/linux/src/tools/tts/mod.rs:154`）
+6. 恢复向播放进程发 -CONT 信号（`hosts/linux/src/tools/tts/mod.rs:175`）
 
 ### 连接一个 BLE 设备
 
-1. `bluetoothState` 用 bluetoothctl show 判断控制器与电源状态（`hosts/linux/src/tools/bluetooth/mod.rs:127`）
-2. 蓝牙扫描开启后等待 durationMs 再关闭（`hosts/linux/src/tools/bluetooth/mod.rs:169`）
-3. BLE 连接经 `Connection::system` 走 BlueZ 系统总线（`hosts/linux/src/tools/bluetooth/mod.rs:843`）
-4. BLE 会话 ID 以 linux-ble- 开头（`hosts/linux/src/tools/bluetooth/mod.rs:444`）
-5. BLE 服务发现先调用 `wait_for_bluez_services` 等待服务就绪（`hosts/linux/src/tools/bluetooth/mod.rs:478`）
-6. 订阅用 `StartNotify` 开启通知（`hosts/linux/src/tools/bluetooth/mod.rs:612`）
-7. 蓝牙载荷要求 `text` 与 `dataBase64` 二选一（`hosts/linux/src/tools/bluetooth/mod.rs:833`）
+1. `bluetoothState` 用 bluetoothctl show 判断控制器与电源状态（`hosts/linux/src/tools/bluetooth/mod.rs:128`）
+2. 蓝牙扫描开启后等待 durationMs 再关闭（`hosts/linux/src/tools/bluetooth/mod.rs:176`）
+3. BLE 连接经 `Connection::system` 走 BlueZ 系统总线（`hosts/linux/src/tools/bluetooth/mod.rs:898`）
+4. BLE 会话 ID 以 linux-ble- 开头（`hosts/linux/src/tools/bluetooth/mod.rs:479`）
+5. BLE 服务发现先调用 `wait_for_bluez_services` 等待服务就绪（`hosts/linux/src/tools/bluetooth/mod.rs:518`）
+6. 订阅用 `StartNotify` 开启通知（`hosts/linux/src/tools/bluetooth/mod.rs:661`）
+7. 蓝牙载荷要求 `text` 与 `dataBase64` 二选一（`hosts/linux/src/tools/bluetooth/mod.rs:888`）
 
 ## 来源
 

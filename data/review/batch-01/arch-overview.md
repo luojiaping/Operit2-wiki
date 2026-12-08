@@ -12,13 +12,13 @@ date: 2026-11-11
 
 Operit2 的一句话定位是 An Agent core that connects your device space（`README.md:3`）。
 
-它是一个跨设备 Agent 项目，让手机、桌面、云设备各自发挥所长，对话、任务与上下文在个人设备空间内延续（`README.md:10`）。
+它是一个跨设备 Agent 项目，让手机、桌面、云设备各自发挥所长，对话、任务与上下文在个人设备空间内延续（`README.md:11`）。
 
-README 明确标注 Preview 阶段，底层结构、数据格式、插件契约与跨设备工作流有 breaking changes 的风险（`README.md:14`）。
+README 明确标注 Preview 阶段，底层结构、数据格式、插件契约与跨设备工作流有 breaking changes 的风险（`README.md:15`）。
 
-每个运行 Core 的实例称为 CoreNode，通过本地 Host 使用文件、终端、浏览器等能力（`README.md:18`）。
+每个运行 Core 的实例称为 CoreNode，通过本地 Host 使用文件、终端、浏览器等能力（`README.md:19`）。
 
-Space 组织节点间的协作与持久化同步，Binding 记录哪个节点继续执行任务（`README.md:18`）。
+Space 组织节点间的协作与持久化同步，Binding 记录哪个节点继续执行任务（`README.md:19`）。
 
 数据走两条独立路径：持久化业务数据在获准成员间持续同步，实时调用经转发层送到目标节点。机制细节见 [[sync-overview|同步总览：Space 持久化同步]] 与 [[core-overview|Core 总览与 crate 边界]]，本页只写总览，不展开。
 
@@ -36,7 +36,7 @@ Space 组织节点间的协作与持久化同步，Binding 记录哪个节点继
 - `operit-runtime` — 父编排 crate，拥有应用启动与服务装配（`core/CRATE_BOUNDARIES.md:41`）
 - `operit-host-api` — host 能力 trait 与 HostManager 的边界（`core/CRATE_BOUNDARIES.md:9`）
 
-主入口：本地 App 始终首先进入本机 CoreNodeRouter；CLI 提供配对、发现、连接、会话、传输方式与 Space 成员管理入口（`README.md:47`）。
+主入口：本地 App 始终首先进入本机 CoreNodeRouter；CLI 提供配对、发现、连接、会话、传输方式与 Space 成员管理入口（`README.md:48`）。
 
 数据流向一句话：持久化业务数据经 SpacePersistenceSyncService 在获准成员间持续同步（`docs/core-node-space-binding-architecture.md:207`），实时调用经 RoutedLink 转发到 Binding 指定的 CoreNode（`docs/core-node-space-binding-architecture.md:299`）。
 
@@ -120,7 +120,7 @@ Space 组织节点间的协作与持久化同步，Binding 记录哪个节点继
 
 切换 `CoreNode` 的边界是工具调用已完成、工具结果已持久化、下一轮模型请求尚未发起（`docs/core-node-space-binding-architecture.md:390`）。
 
-任务交接的边界是工具结果已持久化且下一轮模型请求尚未开始；交接不移动进行中的模型请求、终端进程或浏览器会话（`README.md:22`）。
+任务交接的边界是工具结果已持久化且下一轮模型请求尚未开始；交接不移动进行中的模型请求、终端进程或浏览器会话（`README.md:23`）。
 
 每轮模型请求开始前，CoreNode 必须确认 Binding(chatId) 指向自己；只有当前执行节点能够提交 Agent 发起的切换（`docs/core-node-space-binding-architecture.md:431`）。
 
@@ -130,41 +130,41 @@ Space 把多个已配对 CoreNode 组成同一个持续同步网络；Binding �
 
 ### 平台入口与能力边界
 
-Flutter App 是移动与桌面主图形入口，也能托管 CoreNode；Host 与构建条件在 Android、Windows、Linux、macOS、iOS、OpenHarmony、Web 上不同（`README.md:96`）。
+Flutter App 是移动与桌面主图形入口，也能托管 CoreNode；Host 与构建条件在 Android、Windows、Linux、macOS、iOS、OpenHarmony、Web 上不同（`README.md:97`）。
 
-当前 CLI Host 主要覆盖 Windows、Linux、macOS（`README.md:97`）。
+当前 CLI Host 主要覆盖 Windows、Linux、macOS（`README.md:98`）。
 
-PB_SBC01_H3 是运行完整 Core 的 Linux 硬件控制入口，应用入口是 edge/boards/pb_sbc01_h3（`README.md:98`）。
+PB_SBC01_H3 是运行完整 Core 的 Linux 硬件控制入口，应用入口是 edge/boards/pb_sbc01_h3（`README.md:99`）。
 
-Linux 云设备是 Space 内普通 CoreNode，始终在线可承担更多任务，但不因此获得中心身份（`README.md:101`）。
+Linux 云设备是 Space 内普通 CoreNode，始终在线可承担更多任务，但不因此获得中心身份（`README.md:102`）。
 
-ESP32 Edge Node 拥有本地配置与有界操作，参与 Space 控制并可消费 Core 服务，没有完整业务副本（`README.md:102`）。
+ESP32 Edge Node 拥有本地配置与有界操作，参与 Space 控制并可消费 Core 服务，没有完整业务副本（`README.md:103`）。
 
-当前仓库没有可直接发布的完整 Server 产品（`README.md:103`）。
+当前仓库没有可直接发布的完整 Server 产品（`README.md:104`）。
 
-单节点 Agent 的能力在各平台不完全相同，能否执行取决于目标节点的 Host 描述、系统权限、已装服务与当前用户批准（`README.md:39`）。
+单节点 Agent 的能力在各平台不完全相同，能否执行取决于目标节点的 Host 描述、系统权限、已装服务与当前用户批准（`README.md:40`）。
 
-Web Access 让浏览器访问正在运行的 CoreNode，打开页面不会自动使浏览器成为 Space 内独立节点（`README.md:72`）。
+Web Access 让浏览器访问正在运行的 CoreNode，打开页面不会自动使浏览器成为 Space 内独立节点（`README.md:73`）。
 
-WebAssembly/browser Host 是浏览器运行时的本地能力边界，与 Web Access 是两条不同工程路径（`README.md:100`）。
+WebAssembly/browser Host 是浏览器运行时的本地能力边界，与 Web Access 是两条不同工程路径（`README.md:101`）。
 
-能力模型从外到内分四层：App Runtime Sandbox 与 Host Authorization（`README.md:115`）。
+能力模型从外到内分四层：App Runtime Sandbox 与 Host Authorization（`README.md:116`）。
 
-AI Capability Limit（ReadOnly、WorkspaceWrite、Full）与 User Tool Approval（`README.md:118`）。
+AI Capability Limit（ReadOnly、WorkspaceWrite、Full）与 User Tool Approval（`README.md:119`）。
 
-Space 成员资格不授予其他节点读取本机文件、使用本机终端或获得管理员/root 能力（`README.md:127`）。
+Space 成员资格不授予其他节点读取本机文件、使用本机终端或获得管理员/root 能力（`README.md:128`）。
 
-README 声明 API 密钥、设备私钥、配对密钥、会话与本地平台权限默认属于节点本地，加入 Space 不自动复制（`README.md:128`）。
+README 声明 API 密钥、设备私钥、配对密钥、会话与本地平台权限默认属于节点本地，加入 Space 不自动复制（`README.md:129`）。
 
 实现与该原则存在冲突：`ModelConfigManager` 的 `preferenceStore` 经 `PreferencesDataStore::newWithStorage` 打开 Space 偏好存储（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:155` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:162`）。
 
-`writeProvider` 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>` 键（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2100`）。
+`writeProvider` 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>` 键（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2102`）。
 
 `ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`（`core/crates/foundation/model/src/ModelConfigData.rs:771` `core/crates/foundation/model/src/ModelConfigData.rs:780`）。
 
-Space 偏好存储构造时创建同步描述符 `PreferencesSyncDescriptor`（`core/crates/persistence/store/src/PreferencesDataStore.rs:3013`）。
+Space 偏好存储构造时创建同步描述符 `PreferencesSyncDescriptor`（`core/crates/persistence/store/src/PreferencesDataStore.rs:2825`）。
 
-Space 偏好存储构造时创建同步日志 `SyncOperationStore`（`core/crates/persistence/store/src/PreferencesDataStore.rs:3019`）。
+Space 偏好存储构造时创建同步日志 `SyncOperationStore`（`core/crates/persistence/store/src/PreferencesDataStore.rs:2831`）。
 
 `localStateSummary` 调用 `publishPreferenceOutboxes` 发布偏好同步 outbox（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:721`）。
 
@@ -174,9 +174,9 @@ Space 偏好存储构造时创建同步日志 `SyncOperationStore`（`core/crate
 
 本次修订未做真实双设备同步实验，结论只覆盖代码路径。
 
-`Full` 只表示放宽 AI 能力限制，不提升 Host 特权，也不创造操作系统没有的能力（`README.md:129`）。
+`Full` 只表示放宽 AI 能力限制，不提升 Host 特权，也不创造操作系统没有的能力（`README.md:130`）。
 
-不要用默认开发 token 对公网监听，也不要把 token、私钥或真实业务数据放进公开日志或截图（`README.md:53`）。
+不要用默认开发 token 对公网监听，也不要把 token、私钥或真实业务数据放进公开日志或截图（`README.md:54`）。
 
 ### 依赖方向与父级行为
 
@@ -257,7 +257,7 @@ application/core 对应当前 crate `operit-core-application`（`core/crates/app
 4. 目标节点的 Router 在调用业务恢复方法前应用并校验 Binding operation，响应业务等待 `requiredClock`，加载已同步 assistant 消息并使用 switch_core 的工具结果发起下一轮模型请求（`docs/core-node-space-binding-architecture.md:412`）。
 5. 响应流属于一次用户发起的 execution，不属于执行 CoreNode；最初接受请求的 `CoreNodeRouter` 保持上游流，当前执行节点只产生该 execution 的后续事件（`docs/core-node-space-binding-architecture.md:447`）。
 6. `SpacePersistenceSyncService` 经认证路由与可达成员持续交换本地操作日志和向量时钟，同步不依赖当前 Binding（`docs/core-node-space-binding-architecture.md:207`）。
-7. CLI 入口：`operit2 cli link serve`、`operit2 cli link discover`、`operit2 cli link connect`、`operit2 cli link space join`、`operit2 cli link space show`（`README.md:47`）。
+7. CLI 入口：`operit2 cli link serve`、`operit2 cli link discover`、`operit2 cli link connect`、`operit2 cli link space join`、`operit2 cli link space show`（`README.md:48`）。
 
 ## 来源
 

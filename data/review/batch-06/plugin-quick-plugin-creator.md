@@ -25,7 +25,7 @@ date: 2026-11-11
 - `isPackageEnabled` — 复核 `operit_editor` 的真实启用状态（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:34`）
 - `operit_editor` — 平台编辑工具包，开发期执行包命令的入口（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:19`）
 - `Operit 插件开发套件` — 插件创作 Skill，随包携带当前版本 `types/`（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:9`）
-- `api_version` — 新建 ToolPkg 显式声明 `2.0.0`（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:9`）
+- `api_version` — 新建 ToolPkg 显式声明 `2.0.1`（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:9`）
 - 主入口函数是 `show`（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:16`）
 - 数据流向：用户输入需求 → 确认时准备资源 → 需求填为聊天草稿 → 用户发送后开始与 AI 协作开发（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:19`）
 - 准备成功后对话框返回需求字符串（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:72`）
@@ -98,11 +98,11 @@ host paths 和 host capabilities 当前并未通过 core command 暴露（`plugi
 成品放在 `artifacts/`，位于源码目录之外，避免打包包含自身（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:83`）。
 包 id 确定后保持不变，继续开发时先定位原始源码，安装成品不能被当作完整源码项目（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:88`）。
 确认包内的 `.ts`、`tsconfig.json`、资源与 `dist/` 是否齐全，说明缺失项，不凭空声称已经恢复项目（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:86`）。
-完整复制 `Skill` 的 `types/`，不从旧仓库或云端下载另一版声明，项目通过 `../types` 引用声明（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:90`）。
-位于 `src/` 的三斜线引用是 `../../types/index.d.ts`（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:90`）。
+完整复制 `Skill` 的 `types/`，不从旧仓库或云端下载另一版声明，项目通过 `../types/v201` 引用声明（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:92`）。
+位于 `src/` 的三斜线引用是 `../../types/v201/index.d.ts`（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:92`）。
 `TypeScript` 输出可读的 `CommonJS` `JavaScript`，`Compose` UI 保留 `ctx.UI.*` 界面声明和回调，由运行时完成 `Compose` 编译与缓存（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:91`）。
 按实际 shell 执行项目已声明的构建命令，检查退出码、超时状态和真实输出文件；没有可用编译器时说明环境未准备完成（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:91`）。
-网络、文件与终端操作使用 `Tools.Network`、`Tools.Files`、`Tools.System.terminal` 及其 host API（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:92`）。
+网络、文件与终端操作使用 `Tools.Network`、`Tools.Files`、`Tools.System.terminal` 及其 host API（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:94`）。
 声明文件的存在不代表当前 host 实现了所有能力（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:92`）。
 单文件脚本包保留 `METADATA` 与导出函数，`ToolPkg` 在归档根目录放置 `manifest`，并按清单路径包含编译后的入口、子包、UI、资源与二次开发源码（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:93`）。
 用文件工具 `Tools.Files.zip(sourceVfsPath, artifactVfsPath, false)` 创建不含外层目录的归档，成品扩展名为 `.toolpkg`，`manifest` 位于 ZIP 根目录（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:94`）。
@@ -143,9 +143,9 @@ host paths 和 host capabilities 当前并未通过 core command 暴露（`plugi
 
 ### API 版本与跨平台要求
 
-`Operit2` 的 `ToolPkg` API 支持版本为 `2.0.0`，对 `1.0.0` 和 `1.0.1` 的加载支持并不完整（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:7`）。
+`Operit2` 的 `ToolPkg` API 支持版本为 `2.0.0` 和 `2.0.1`，对 `1.0.0` 和 `1.0.1` 的加载支持并不完整（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:7`）。
 `Operit1` 完整支持 `ToolPkg` API `1.0.0` 和 `1.0.1`，这两个版本主要面向 `Android`，是旧版 API 形式（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:7`）。
-为 `Operit2` 新建 `ToolPkg` 时，在 `manifest` 中显式声明 `"api_version": "2.0.0"`，并使用 `Operit 插件开发套件` 随包携带的当前版本 `types/`（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:9`）。
+为 `Operit2` 新建 `ToolPkg` 时，在 `manifest` 中显式声明 `"api_version": "2.0.1"`，并使用 `Operit 插件开发套件` 随包携带的当前版本 `types/`（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:9`）。
 解析器接受旧版本号不等于完整实现旧接口，旧包需要逐项验证所用能力，不能仅凭导入成功宣称兼容（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:9`）。
 `schema_version` 表示清单格式版本，`api_version` 表示 `ToolPkg` API 契约，`version` 表示插件自身的发布版本，三者不能混用（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:13`）。
 `ToolPkg` API `2.0.0` 面向多平台开发，基本所有公共接口都通过统一 host 能力提供跨平台兼容（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:11`）。
@@ -187,7 +187,7 @@ host paths 和 host capabilities 当前并未通过 core command 暴露（`plugi
 10. 需求作为聊天草稿填入输入框，用户发送后才开始与 AI 协作开发（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:19`）。
 11. 开发前调用 `execute_cli_command` 传入 `["skill", "show", "PackageBuilder"]` 读取 `Skill` 的真实目录与附件位置（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:65`）。
 12. 在已选定的终端会话中确定用户同意使用的可写目录，记为 `<dev_root>`（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:67`）。
-13. 完整复制 `Skill` 的 `types/`，不从旧仓库或云端下载另一版声明（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:90`）。
+13. 完整复制 `Skill` 的 `types/`，不从旧仓库或云端下载另一版声明（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:92`）。
 14. 按实际 shell 执行项目已声明的构建命令，检查退出码、超时状态和真实输出文件（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:91`）。
 15. 用文件工具 `Tools.Files.zip(sourceVfsPath, artifactVfsPath, false)` 创建不含外层目录的 `.toolpkg` 归档，`manifest` 位于 ZIP 根目录（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:94`）。
 16. 首次安装与测试按 package list、导入、启用、再查列表、查看包、执行工具、查看日志的顺序执行（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:104`）。

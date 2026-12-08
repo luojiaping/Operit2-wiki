@@ -54,7 +54,7 @@ Windows Host 的 Plugin SDK IPC 走命名管道，管道路径由 `pipeName` 映
 运行时组合注册 `ServiceDiscoveryProvider` 作服务发现 Host（`hosts/windows/src/lib.rs:77`）。
 运行时存储 Host 由 `WindowsRuntimeStorageHost` 创建（`hosts/windows/src/lib.rs:44`）。
 运行时存储 Host 经 `withHostSecretStore` 注册为 Host 密钥库（`hosts/windows/src/lib.rs:62`）。
-Windows Host 依赖 `operit-host-native-common`，启用 tcp、serial、fs、http、scheduler、storage 与 app-install 特性（`hosts/windows/Cargo.toml:20`）。
+Windows Host 依赖 `operit-host-native-common`，启用 tcp、serial、fs、http、scheduler、storage 与 app-install 特性（`hosts/windows/Cargo.toml:21`）。
 daemon 模块只在 `daemon` 特性启用时编译（`hosts/windows/src/lib.rs:4`）。
 
 ### 终端：PowerShell 默认，随包 Bash
@@ -129,22 +129,22 @@ Windows 后台命令以 `CREATE_NO_WINDOW` 创建，不分配控制台窗口（`
 Windows daemon 脱离调用方用 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志（`hosts/windows/src/daemon.rs:180`）。
 Windows 终止信号监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:187`）。
 Windows Bash 只解析随包提供的 bash/usr/bin/bash.exe（`hosts/windows/src/tools/terminal/mod.rs:1118`）。
-Windows 文件路径校验只接受绝对 Windows 路径（`hosts/windows/src/tools/fs/mod.rs:40`）。
+Windows 文件路径校验只接受绝对 Windows 路径（`hosts/windows/src/tools/fs/mod.rs:41`）。
 Windows 密钥经 `CredReadW` 存取 Windows Credential Manager（`hosts/windows/src/tools/storage/mod.rs:53`）。
 Windows Plugin SDK IPC 走命名管道，管道路径由 `pipeName` 映射（`hosts/windows/src/plugin_sdk_ipc.rs:84`）。
 
 ### 文件系统与存储
 
-文件系统 Host 的 `envLabel` 为 windows（`hosts/windows/src/tools/fs/mod.rs:32`）。
-文件系统 Host 的 `environmentDescriptor` 返回 `HostEnvironmentDescriptor` 的 windows 描述（`hosts/windows/src/tools/fs/mod.rs:36`）。
-`validatePath` 只接受绝对路径，非绝对路径报错 Path must be an absolute Windows path（`hosts/windows/src/tools/fs/mod.rs:40`）。
-用 `ShellExecuteW` 以系统默认应用打开文件（`hosts/windows/src/tools/fs/mod.rs:416`）。
-在独立平台任务线程上以 `COINIT_APARTMENTTHREADED` 初始化 COM（`hosts/windows/src/tools/fs/mod.rs:401`）。
-通过 PowerShell 调用 Shell 项的 `InvokeVerb` 打开 Windows 分享面板（`hosts/windows/src/tools/fs/mod.rs:456`）。
+文件系统 Host 的 `envLabel` 为 windows（`hosts/windows/src/tools/fs/mod.rs:33`）。
+文件系统 Host 的 `environmentDescriptor` 返回 `HostEnvironmentDescriptor` 的 windows 描述（`hosts/windows/src/tools/fs/mod.rs:37`）。
+`validatePath` 只接受绝对路径，非绝对路径报错 Path must be an absolute Windows path（`hosts/windows/src/tools/fs/mod.rs:41`）。
+用 `ShellExecuteW` 以系统默认应用打开文件（`hosts/windows/src/tools/fs/mod.rs:417`）。
+在独立平台任务线程上以 `COINIT_APARTMENTTHREADED` 初始化 COM（`hosts/windows/src/tools/fs/mod.rs:402`）。
+通过 PowerShell 调用 Shell 项的 `InvokeVerb` 打开 Windows 分享面板（`hosts/windows/src/tools/fs/mod.rs:457`）。
 代码搜索以 `BinaryDetection` 的 quit 模式在 NUL 字节处停止（`hosts/common/operit-host-native-filesystem/src/grep.rs:41`）。
-压缩使用 `CompressionMethod` 的 Deflated 方法（`hosts/windows/src/tools/fs/mod.rs:335`）。
-`zipFiles` 把文件或目录打包为 ZIP（`hosts/windows/src/tools/fs/mod.rs:323`）。
-`unzipFiles` 解压 ZIP 到目标目录（`hosts/windows/src/tools/fs/mod.rs:355`）。
+压缩使用 `CompressionMethod` 的 Deflated 方法（`hosts/windows/src/tools/fs/mod.rs:336`）。
+`zipFiles` 把文件或目录打包为 ZIP（`hosts/windows/src/tools/fs/mod.rs:324`）。
+`unzipFiles` 解压 ZIP 到目标目录（`hosts/windows/src/tools/fs/mod.rs:356`）。
 默认运行时根目录为 `APPDATA` 下的 Operit2/runtime（`hosts/windows/src/tools/storage/mod.rs:28`）。
 默认工作区根目录为 `APPDATA` 下的 Operit2/workspaces（`hosts/windows/src/tools/storage/mod.rs:36`）。
 `readSecret` 用 `CredReadW` 读 Windows Credential Manager，未找到返回 None（`hosts/windows/src/tools/storage/mod.rs:53`）。
@@ -156,29 +156,29 @@ Windows Plugin SDK IPC 走命名管道，管道路径由 `pipeName` 映射（`ho
 
 ### 系统操作
 
-`applicationUpdateTarget` 转发给 application_update 的 `target`（`hosts/windows/src/tools/system/mod.rs:68`）。
-`installApp` 按 `AppInstallTiming` 分流：Immediate 立即安装，AfterProcessExit 走 application_update 的 `prepare`（`hosts/windows/src/tools/system/mod.rs:96`）。
-`request_windows_install_app` 先尝试 `installPortableApp` 安装便携应用（`hosts/windows/src/tools/system/mod.rs:618`）。
-.msix 与 .appx 包经 `Add-AppxPackage` 安装，.msi 包经 msiexec 安装并接受退出码 0、1641 与 3010（`hosts/windows/src/tools/system/mod.rs:637`）。
-.exe 安装只打开安装程序，状态记为 `installer_opened`，安装结果未经验证（`hosts/windows/src/tools/system/mod.rs:643`）。
-通知经 `ToastNotificationManager` 以 app.operit.operit2 为 ID 创建通知器发出（`hosts/windows/src/tools/system/mod.rs:195`）。
-通知激活地址为 operit2://notification/open-app，打开指定会话时带 chatId 参数（`hosts/windows/src/tools/system/mod.rs:211`）。
-系统语言经 `GetUserDefaultLocaleName` 读取（`hosts/windows/src/tools/system/mod.rs:516`）。
-系统设置命名空间 system、secure、global 映射到 `HKCU` 下 Software\Operit2 的子键（`hosts/windows/src/tools/system/mod.rs:605`）。
-Windows Host 明确表示不暴露历史前台使用时长且未配置使用记录器（`hosts/windows/src/tools/system/mod.rs:827`）。
-定位用 WinRT `Geolocator` 完成（`hosts/windows/src/tools/system/mod.rs:840`）。
-定位结果的 provider 为 `windows-geolocator`（`hosts/windows/src/tools/system/mod.rs:902`）。
-截图用 PowerShell 的 `CopyFromScreen` 截取整个虚拟桌面（`hosts/windows/src/tools/system/mod.rs:262`）。
-`captureScreenshotTo` 把截图字节经选定的 VFS 能力写入目标并删除原生暂存文件（`hosts/windows/src/tools/system/mod.rs:148`）。
-文本识别用 Windows.Media.Ocr 的 `OcrEngine` 的 `TryCreateFromLanguage` 创建引擎（`hosts/windows/src/tools/system/mod.rs:344`）。
-OCR 语言映射为 en-US、zh-Hans、ja、ko 四种标签（`hosts/windows/src/tools/system/mod.rs:437`）。
-OCR 高质量模式把图片放大 2 倍，但放大后宽或高超过 4096 时不放大（`hosts/windows/src/tools/system/mod.rs:444`）。
-通知历史通过 `UserNotificationListener` 的 Current 实例读取（`hosts/windows/src/tools/system/mod.rs:733`）。
-读取通知历史前须请求监听权限，未获 Allowed 即报错（`hosts/windows/src/tools/system/mod.rs:738`）。
-`listInstalledApps` 调用 packages 的 `list` 枚举已安装应用（`hosts/windows/src/tools/system/mod.rs:108`）。
-`uninstallApp` 转发给 packages 的 `operation`（`hosts/windows/src/tools/system/mod.rs:104`）。
-`startApp` 转发给 packages 的 `operation`（`hosts/windows/src/tools/system/mod.rs:112`）。
-`stopApp` 转发给 packages 的 `operation`（`hosts/windows/src/tools/system/mod.rs:116`）。
+`applicationUpdateTarget` 转发给 application_update 的 `target`（`hosts/windows/src/tools/system/mod.rs:69`）。
+`installApp` 按 `AppInstallTiming` 分流：Immediate 立即安装，AfterProcessExit 走 application_update 的 `prepare`（`hosts/windows/src/tools/system/mod.rs:99`）。
+`request_windows_install_app` 先尝试 `installPortableApp` 安装便携应用（`hosts/windows/src/tools/system/mod.rs:621`）。
+.msix 与 .appx 包经 `Add-AppxPackage` 安装，.msi 包经 msiexec 安装并接受退出码 0、1641 与 3010（`hosts/windows/src/tools/system/mod.rs:640`）。
+.exe 安装只打开安装程序，状态记为 `installer_opened`，安装结果未经验证（`hosts/windows/src/tools/system/mod.rs:646`）。
+通知经 `ToastNotificationManager` 以 app.operit.operit2 为 ID 创建通知器发出（`hosts/windows/src/tools/system/mod.rs:198`）。
+通知激活地址为 operit2://notification/open-app，打开指定会话时带 chatId 参数（`hosts/windows/src/tools/system/mod.rs:214`）。
+系统语言经 `GetUserDefaultLocaleName` 读取（`hosts/windows/src/tools/system/mod.rs:519`）。
+系统设置命名空间 system、secure、global 映射到 `HKCU` 下 Software\Operit2 的子键（`hosts/windows/src/tools/system/mod.rs:608`）。
+Windows Host 明确表示不暴露历史前台使用时长且未配置使用记录器（`hosts/windows/src/tools/system/mod.rs:830`）。
+定位用 WinRT `Geolocator` 完成（`hosts/windows/src/tools/system/mod.rs:843`）。
+定位结果的 provider 为 `windows-geolocator`（`hosts/windows/src/tools/system/mod.rs:905`）。
+截图用 PowerShell 的 `CopyFromScreen` 截取整个虚拟桌面（`hosts/windows/src/tools/system/mod.rs:265`）。
+`captureScreenshotTo` 把截图字节经选定的 VFS 能力写入目标并删除原生暂存文件（`hosts/windows/src/tools/system/mod.rs:151`）。
+文本识别用 Windows.Media.Ocr 的 `OcrEngine` 的 `TryCreateFromLanguage` 创建引擎（`hosts/windows/src/tools/system/mod.rs:347`）。
+OCR 语言映射为 en-US、zh-Hans、ja、ko 四种标签（`hosts/windows/src/tools/system/mod.rs:440`）。
+OCR 高质量模式把图片放大 2 倍，但放大后宽或高超过 4096 时不放大（`hosts/windows/src/tools/system/mod.rs:404`）。
+通知历史通过 `UserNotificationListener` 的 Current 实例读取（`hosts/windows/src/tools/system/mod.rs:736`）。
+读取通知历史前须请求监听权限，未获 Allowed 即报错（`hosts/windows/src/tools/system/mod.rs:741`）。
+`listInstalledApps` 调用 packages 的 `list` 枚举已安装应用（`hosts/windows/src/tools/system/mod.rs:111`）。
+`uninstallApp` 转发给 packages 的 `operation`（`hosts/windows/src/tools/system/mod.rs:107`）。
+`startApp` 转发给 packages 的 `operation`（`hosts/windows/src/tools/system/mod.rs:115`）。
+`stopApp` 转发给 packages 的 `operation`（`hosts/windows/src/tools/system/mod.rs:119`）。
 应用目录枚举注册表 Uninstall 项与 `Get-AppxPackage` 的 Appx 包（`hosts/windows/src/tools/system/packages.rs:8`）。
 Win32 应用 ID 前缀为 win32:，Appx 应用 ID 前缀为 appx:（`hosts/windows/src/tools/system/packages.rs:10`）。
 `Resolve-App` 要求应用恰好匹配一项，否则报错（`hosts/windows/src/tools/system/packages.rs:14`）。
@@ -220,69 +220,70 @@ MCI 查询响应缓冲为 256 个 UTF-16 单元（`hosts/windows/src/tools/mci.r
 MCI 错误文本经 `mciGetErrorStringW` 取回，缓冲 512 个 UTF-16 单元（`hosts/windows/src/tools/mci.rs:24`）。
 `mciCommand` 发无响应命令，`mciCommandWithResponse` 发带响应查询的命令（`hosts/windows/src/tools/mci.rs:42`）。
 MCI 别名在其整个生命周期内保持在同一可复用平台线程上（`hosts/windows/src/tools/mci.rs:5`）。
-单次音频以 operit_audio_ 加 UUID 为别名打开音频文件（`hosts/windows/src/tools/audio/mod.rs:120`）。
-单次音频播放结束后 500 毫秒由延迟任务关闭 MCI 别名（`hosts/windows/src/tools/audio/mod.rs:133`）。
-`playMusic` 只接受 sourceType 为 path 的音乐源（`hosts/windows/src/tools/audio/mod.rs:153`）。
+单次音频以 operit_audio_ 加 UUID 为别名打开音频文件（`hosts/windows/src/tools/audio/mod.rs:121`）。
+单次音频播放结束后 500 毫秒由延迟任务关闭 MCI 别名（`hosts/windows/src/tools/audio/mod.rs:134`）。
+`playMusic` 只接受 sourceType 为 path 的音乐源（`hosts/windows/src/tools/audio/mod.rs:154`）。
 音乐音量 0 到 1 映射为 MCI 的 `setaudio` 0 到 1000（`hosts/windows/src/tools/audio/mod.rs:100`）。
-循环播放时 MCI 命令为 play 加 from 加 `repeat`（`hosts/windows/src/tools/audio/mod.rs:173`）。
+循环播放时 MCI 命令为 play 加 from 加 `repeat`（`hosts/windows/src/tools/audio/mod.rs:174`）。
 音乐状态经 MCI 查询 `mode` 与 `position` 得到（`hosts/windows/src/tools/audio/mod.rs:45`）。
 音乐总时长经 MCI 查询 `length` 得到（`hosts/windows/src/tools/audio/mod.rs:54`）。
-无活动音乐会话时 `pauseMusic` 返回已停止的空闲状态（`hosts/windows/src/tools/audio/mod.rs:205`）。
-seek 先查 MCI 的 mode，播放中则以 play 从新位置继续（`hosts/windows/src/tools/audio/mod.rs:238`）。
-`setMusicVolume` 经 `setMusicVolumeForAlias` 更新当前会话音量（`hosts/windows/src/tools/audio/mod.rs:254`）。
-`musicStatus` 经 `statusForSession` 返回当前音乐状态（`hosts/windows/src/tools/audio/mod.rs:264`）。
-`quotedMciPath` 拒绝含双引号的音频路径（`hosts/windows/src/tools/audio/mod.rs:285`）。
+无活动音乐会话时 `pauseMusic` 返回已停止的空闲状态（`hosts/windows/src/tools/audio/mod.rs:206`）。
+seek 先查 MCI 的 mode，播放中则以 play 从新位置继续（`hosts/windows/src/tools/audio/mod.rs:239`）。
+`setMusicVolume` 经 `setMusicVolumeForAlias` 更新当前会话音量（`hosts/windows/src/tools/audio/mod.rs:255`）。
+`musicStatus` 经 `statusForSession` 返回当前音乐状态（`hosts/windows/src/tools/audio/mod.rs:265`）。
+`quotedMciPath` 拒绝含双引号的音频路径（`hosts/windows/src/tools/audio/mod.rs:286`）。
 
 ### TTS
 
-`WindowsTtsPlaybackHost` 报告 `supportsSystemSpeech` 为 true（`hosts/windows/src/tools/tts/mod.rs:59`）。
-合成只支持 wav 输出格式（`hosts/windows/src/tools/tts/mod.rs:210`）。
-合成经 PowerShell 调用 System.Speech 的 `SpeechSynthesizer` 完成（`hosts/windows/src/tools/tts/mod.rs:280`）。
-合成输出由 `SetOutputToWaveFile` 写为 WAV 文件（`hosts/windows/src/tools/tts/mod.rs:299`）。
-`synthesizeSpeechBytes` 导出合成音频字节并删除临时原生文件（`hosts/windows/src/tools/tts/mod.rs:196`）。
-语速换算为 System.Speech 的 Rate：(speed 减 1) 乘 10，范围负 10 到 10（`hosts/windows/src/tools/tts/mod.rs:450`）。
-Windows System.Speech 合成只支持 pitch 1.0（`hosts/windows/src/tools/tts/mod.rs:464`）。
-新的朗读请求在已有合成或播放进行中且未指定 interrupt 时返回 busy 错误（`hosts/windows/src/tools/tts/mod.rs:100`）。
-朗读中途被新请求打断时，旧合成的临时音频文件会被删除（`hosts/windows/src/tools/tts/mod.rs:123`）。
-TTS 播放以 operit_tts_ 加 UUID 为 MCI 别名（`hosts/windows/src/tools/tts/mod.rs:377`）。
-TTS 临时文件位于系统临时目录下的 operit_tts 目录（`hosts/windows/src/tools/tts/mod.rs:429`）。
-TTS 播放 Host 的 `playAudio` 直接播放已生成的语音音频文件（`hosts/windows/src/tools/tts/mod.rs:64`）。
-`speechState` 返回当前语音播放状态（`hosts/windows/src/tools/tts/mod.rs:188`）。
-`stopSpeech` 递增 generation 使进行中的合成失效并停止播放（`hosts/windows/src/tools/tts/mod.rs:180`）。
+`WindowsTtsPlaybackHost` 报告 `supportsSystemSpeech` 为 true（`hosts/windows/src/tools/tts/mod.rs:60`）。
+合成只支持 wav 输出格式（`hosts/windows/src/tools/tts/mod.rs:212`）。
+合成经 PowerShell 调用 System.Speech 的 `SpeechSynthesizer` 完成（`hosts/windows/src/tools/tts/mod.rs:282`）。
+合成输出由 `SetOutputToWaveFile` 写为 WAV 文件（`hosts/windows/src/tools/tts/mod.rs:301`）。
+`synthesizeSpeechBytes` 导出合成音频字节并删除临时原生文件（`hosts/windows/src/tools/tts/mod.rs:198`）。
+语速换算为 System.Speech 的 Rate：(speed 减 1) 乘 10，范围负 10 到 10（`hosts/windows/src/tools/tts/mod.rs:452`）。
+Windows System.Speech 合成只支持 pitch 1.0（`hosts/windows/src/tools/tts/mod.rs:466`）。
+新的朗读请求在已有合成或播放进行中且未指定 interrupt 时返回 busy 错误（`hosts/windows/src/tools/tts/mod.rs:101`）。
+朗读中途被新请求打断时，旧合成的临时音频文件会被删除（`hosts/windows/src/tools/tts/mod.rs:124`）。
+TTS 播放以 operit_tts_ 加 UUID 为 MCI 别名（`hosts/windows/src/tools/tts/mod.rs:379`）。
+TTS 临时文件位于系统临时目录下的 operit_tts 目录（`hosts/windows/src/tools/tts/mod.rs:431`）。
+TTS 播放 Host 的 `playAudio` 直接播放已生成的语音音频文件（`hosts/windows/src/tools/tts/mod.rs:65`）。
+`speechState` 返回当前语音播放状态（`hosts/windows/src/tools/tts/mod.rs:189`）。
+`stopSpeech` 递增 generation 使进行中的合成失效并停止播放（`hosts/windows/src/tools/tts/mod.rs:181`）。
 
 ### 蓝牙
 
-Windows Host 声明 `supportsClassicListening` 为 true（`hosts/windows/src/tools/bluetooth/mod.rs:100`）。
-Windows 蓝牙无需单独请求权限，返回 windows_bluetooth_permission_not_required（`hosts/windows/src/tools/bluetooth/mod.rs:103`）。
-`bluetoothState` 按是否枚举到蓝牙电台返回 unavailable 或 enabled（`hosts/windows/src/tools/bluetooth/mod.rs:111`）。
-Windows 上启用蓝牙必须在系统设置中更改，`requestEnableBluetooth` 返回错误（`hosts/windows/src/tools/bluetooth/mod.rs:122`）。
-Windows 蓝牙扫描只返回 `classic` 设备（`hosts/windows/src/tools/bluetooth/mod.rs:146`）。
-Windows 蓝牙扫描结果的 `includesBle` 为 false（`hosts/windows/src/tools/bluetooth/mod.rs:158`）。
-扫描在枚举后按 `durationMs` 睡眠等待查询完成（`hosts/windows/src/tools/bluetooth/mod.rs:157`）。
-已配对设备列表只含已认证或已记住的设备（`hosts/windows/src/tools/bluetooth/mod.rs:128`）。
-经典蓝牙连接经 WinSock 的 `connect` 建立（`hosts/windows/src/tools/bluetooth/mod.rs:177`）。
-经典蓝牙套接字以 `AF_BTH` 地址族、`SOCK_STREAM` 类型与 `BTHPROTO_RFCOMM` 协议创建（`hosts/windows/src/tools/bluetooth/mod.rs:865`）。
-经典蓝牙监听先 `bind` 套接字（`hosts/windows/src/tools/bluetooth/mod.rs:219`）。
-经典蓝牙监听以 `listen` 积压 1 建立（`hosts/windows/src/tools/bluetooth/mod.rs:232`）。
-经典蓝牙会话 ID 前缀为 windows-bt-classic-（`hosts/windows/src/tools/bluetooth/mod.rs:190`）。
-蓝牙监听会话 ID 前缀为 windows-bt-listener-（`hosts/windows/src/tools/bluetooth/mod.rs:239`）。
-`bluetoothAccept` 只接受监听会话，非监听会话返回错误（`hosts/windows/src/tools/bluetooth/mod.rs:251`）。
-BLE 连接经 `BluetoothLEDevice` 的 `FromBluetoothAddressAsync` 建立（`hosts/windows/src/tools/bluetooth/mod.rs:388`）。
-BLE 会话 ID 前缀为 windows-ble-（`hosts/windows/src/tools/bluetooth/mod.rs:392`）。
-BLE 服务发现使用 `BluetoothCacheMode` 的 Uncached 模式（`hosts/windows/src/tools/bluetooth/mod.rs:417`）。
-BLE 特征值写入使用 `WriteWithResponse` 选项（`hosts/windows/src/tools/bluetooth/mod.rs:527`）。
-BLE 订阅经客户端特征配置描述符写入 `Notify` 启用通知（`hosts/windows/src/tools/bluetooth/mod.rs:612`）。
-蓝牙电台枚举经 `BluetoothFindFirstRadio` 完成（`hosts/windows/src/tools/bluetooth/mod.rs:781`）。
-WinSock 以 `WSAStartup` 0x0202 初始化一次（`hosts/windows/src/tools/bluetooth/mod.rs:852`）。
+Windows Host 声明 `supportsClassicListening` 为 true（`hosts/windows/src/tools/bluetooth/mod.rs:101`）。
+Windows 蓝牙无需单独请求权限，返回 windows_bluetooth_permission_not_required（`hosts/windows/src/tools/bluetooth/mod.rs:105`）。
+`bluetoothState` 按是否枚举到蓝牙电台返回 unavailable 或 enabled（`hosts/windows/src/tools/bluetooth/mod.rs:109`）。
+Windows 上启用蓝牙必须在系统设置中更改，`requestEnableBluetooth` 返回错误（`hosts/windows/src/tools/bluetooth/mod.rs:125`）。
+Windows 蓝牙扫描只返回 `classic` 设备（`hosts/windows/src/tools/bluetooth/mod.rs:156`）。
+Windows 蓝牙扫描结果的 `includesBle` 为 false（`hosts/windows/src/tools/bluetooth/mod.rs:168`）。
+扫描在枚举后按 `durationMs` 睡眠等待查询完成（`hosts/windows/src/tools/bluetooth/mod.rs:167`）。
+已配对设备列表只含已认证或已记住的设备（`hosts/windows/src/tools/bluetooth/mod.rs:137`）。
+经典蓝牙连接经 WinSock 的 `connect` 建立（`hosts/windows/src/tools/bluetooth/mod.rs:190`）。
+经典蓝牙套接字以 `AF_BTH` 地址族、`SOCK_STREAM` 类型与 `BTHPROTO_RFCOMM` 协议创建（`hosts/windows/src/tools/bluetooth/mod.rs:920`）。
+经典蓝牙监听先 `bind` 套接字（`hosts/windows/src/tools/bluetooth/mod.rs:234`）。
+经典蓝牙监听以 `listen` 积压 1 建立（`hosts/windows/src/tools/bluetooth/mod.rs:248`）。
+经典蓝牙会话 ID 前缀为 windows-bt-classic-（`hosts/windows/src/tools/bluetooth/mod.rs:203`）。
+蓝牙监听会话 ID 前缀为 windows-bt-listener-（`hosts/windows/src/tools/bluetooth/mod.rs:255`）。
+`bluetoothAccept` 只接受监听会话，非监听会话返回错误（`hosts/windows/src/tools/bluetooth/mod.rs:271`）。
+BLE 连接经 `BluetoothLEDevice` 的 `FromBluetoothAddressAsync` 建立（`hosts/windows/src/tools/bluetooth/mod.rs:423`）。
+BLE 会话 ID 前缀为 windows-ble-（`hosts/windows/src/tools/bluetooth/mod.rs:427`）。
+BLE 服务发现使用 `BluetoothCacheMode` 的 Uncached 模式（`hosts/windows/src/tools/bluetooth/mod.rs:457`）。
+BLE 特征值写入使用 `WriteWithResponse` 选项（`hosts/windows/src/tools/bluetooth/mod.rs:573`）。
+BLE 订阅经客户端特征配置描述符写入 `Notify` 启用通知（`hosts/windows/src/tools/bluetooth/mod.rs:661`）。
+蓝牙电台枚举经 `BluetoothFindFirstRadio` 完成（`hosts/windows/src/tools/bluetooth/mod.rs:836`）。
+WinSock 以 `WSAStartup` 0x0202 初始化一次（`hosts/windows/src/tools/bluetooth/mod.rs:907`）。
 
 ### 浏览器与 HTTP
 
-浏览器候选路径优先取 `OPERIT_BROWSER_PATH` 环境变量（`hosts/windows/src/tools/browser/mod.rs:57`）。
-浏览器候选包括 `msedge.exe`、`chrome.exe` 与 `chromium.exe` 及 Edge 与 Chrome 的 Program Files 路径（`hosts/windows/src/tools/browser/mod.rs:65`）。
-`WindowsWebVisitHost` 的 `visitWeb` 经 `visit_with_chromium` 访问网页（`hosts/windows/src/tools/browser/mod.rs:30`）。
-`WindowsBrowserAutomationHost` 的 `executeBrowserTool` 转发给内部 Chromium 自动化 Host（`hosts/windows/src/tools/browser/mod.rs:51`）。
+浏览器候选路径优先取 `OPERIT_BROWSER_PATH` 环境变量（`hosts/windows/src/tools/browser/mod.rs:59`）。
+浏览器候选包括 `msedge.exe`、`chrome.exe` 与 `chromium.exe` 及 Edge 与 Chrome 的 Program Files 路径（`hosts/windows/src/tools/browser/mod.rs:67`）。
+`WindowsWebVisitHost` 的 `visitWeb` 经 `visit_with_chromium` 访问网页（`hosts/windows/src/tools/browser/mod.rs:32`）。
+`WindowsBrowserAutomationHost` 的 `executeBrowserTool` 转发给内部 Chromium 自动化 Host（`hosts/windows/src/tools/browser/mod.rs:53`）。
 `WindowsHttpHost` 内部持有 `NativeHttpHost` 并转发请求（`hosts/windows/src/tools/http/mod.rs:60`）。
-`executeHttpRequest` 与 `imageDelivery` 均转发给内部原生 HTTP Host（`hosts/windows/src/tools/http/mod.rs:67`）。
+`imageDelivery` 转发给内部原生 HTTP Host（`hosts/windows/src/tools/http/mod.rs:63`）。
+WindowsHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1671`）。
 
 ### Plugin SDK IPC：命名管道
 
@@ -337,24 +338,24 @@ Plugin SDK 会话 ID 格式为 `plugin-sdk-windows-` 加序号（`hosts/windows/
 - `normalizeTerminalType` — 只接受 powershell 与 bash 两种终端类型（`hosts/windows/src/tools/terminal/mod.rs:1641`）
 - `bundledBashExecutable` — 解析随包 Bash 可执行文件（`hosts/windows/src/tools/terminal/mod.rs:1123`）
 - `findLastPtyPromptMarker` — 定位最后一个 PTY 提示标记（`hosts/windows/src/tools/terminal/mod.rs:1227`）
-- `validatePath` — 只接受绝对 Windows 路径（`hosts/windows/src/tools/fs/mod.rs:40`）
+- `validatePath` — 只接受绝对 Windows 路径（`hosts/windows/src/tools/fs/mod.rs:41`）
 - `readSecret` — 用 `CredReadW` 读 Windows Credential Manager（`hosts/windows/src/tools/storage/mod.rs:51`）
 - `writeSecret` — 以 Operit2 为用户名写入凭据（`hosts/windows/src/tools/storage/mod.rs:73`）
-- `applicationUpdateTarget` — 转发给 application_update 的 `target`（`hosts/windows/src/tools/system/mod.rs:68`）
+- `applicationUpdateTarget` — 转发给 application_update 的 `target`（`hosts/windows/src/tools/system/mod.rs:69`）
 - `target` — 解析本应用副本的更新包格式（`hosts/windows/src/tools/system/application_update.rs:31`）
 - `prepare` — 校验更新包为绝对路径的可读文件（`hosts/windows/src/tools/system/application_update.rs:52`）
-- `captureScreenshotTo` — 截图字节经 VFS 能力写入目标（`hosts/windows/src/tools/system/mod.rs:148`）
+- `captureScreenshotTo` — 截图字节经 VFS 能力写入目标（`hosts/windows/src/tools/system/mod.rs:151`）
 - `Get-OperitInstallation` — 查询当前可执行文件的 MSI 归属（`hosts/windows/src/tools/system/application_update.ps1:48`）
 - `Assert-OperitMsiUpdate` — 校验更新包属于 Operit MSI 产品族（`hosts/windows/src/tools/system/application_update.ps1:96`）
 - `Invoke-OperitMsiUpdate` — 运行一次无人值守升级（`hosts/windows/src/tools/system/application_update.ps1:129`）
 - `mciCommand` — 发无响应 MCI 命令（`hosts/windows/src/tools/mci.rs:42`）
 - `mciCommandWithResponse` — 发带响应查询的 MCI 命令（`hosts/windows/src/tools/mci.rs:47`）
 - `statusForSession` — 经 MCI 查询音乐会话状态（`hosts/windows/src/tools/audio/mod.rs:40`）
-- `synthesizeSpeech` — 合成一句语音为 WAV 文件（`hosts/windows/src/tools/tts/mod.rs:204`）
-- `synthesizeSpeechBytes` — 导出合成音频字节（`hosts/windows/src/tools/tts/mod.rs:196`）
-- `speakText` — 朗读一句文本（`hosts/windows/src/tools/tts/mod.rs:87`）
-- `supportsClassicListening` — 声明支持经典蓝牙入站监听（`hosts/windows/src/tools/bluetooth/mod.rs:100`）
-- `bluetoothBleConnect` — 经 WinRT 建立 BLE 连接（`hosts/windows/src/tools/bluetooth/mod.rs:383`）
+- `synthesizeSpeech` — 合成一句语音为 WAV 文件（`hosts/windows/src/tools/tts/mod.rs:206`）
+- `synthesizeSpeechBytes` — 导出合成音频字节（`hosts/windows/src/tools/tts/mod.rs:198`）
+- `speakText` — 朗读一句文本（`hosts/windows/src/tools/tts/mod.rs:88`）
+- `supportsClassicListening` — 声明支持经典蓝牙入站监听（`hosts/windows/src/tools/bluetooth/mod.rs:101`）
+- `bluetoothBleConnect` — 经 WinRT 建立 BLE 连接（`hosts/windows/src/tools/bluetooth/mod.rs:416`）
 - `pipeName` — 把端点名映射为命名管道路径（`hosts/windows/src/plugin_sdk_ipc.rs:79`）
 - `activate` — 探测命名管道是否已存在（`hosts/windows/src/plugin_sdk_ipc.rs:166`）
 - `startListener` — 启动 Plugin SDK IPC 监听器（`hosts/windows/src/plugin_sdk_ipc.rs:217`）
@@ -366,7 +367,7 @@ Plugin SDK 会话 ID 格式为 `plugin-sdk-windows-` 加序号（`hosts/windows/
 
 ### 应用更新（MSI 安装）
 
-1. `installApp` 在 `AfterProcessExit` 时序下调用 application_update 的 `prepare`（`hosts/windows/src/tools/system/mod.rs:96`）
+1. `installApp` 在 `AfterProcessExit` 时序下调用 application_update 的 `prepare`（`hosts/windows/src/tools/system/mod.rs:99`）
 2. `prepare` 校验更新包为绝对路径的可读文件（`hosts/windows/src/tools/system/application_update.rs:52`）
 3. prepare 校验 MSI 安装只接受扩展名为 msi 的更新包（`hosts/windows/src/tools/system/application_update.rs:63`）
 4. 更新助手启动后等待其 ready 确认再返回，安装状态为 `RestartRequired`（`hosts/windows/src/tools/system/application_update.rs:88`）
@@ -394,11 +395,11 @@ Plugin SDK 会话 ID 格式为 `plugin-sdk-windows-` 加序号（`hosts/windows/
 
 ### TTS 朗读
 
-1. 新的朗读请求在已有合成或播放进行中且未指定 interrupt 时返回 busy 错误（`hosts/windows/src/tools/tts/mod.rs:100`）
-2. 合成经 PowerShell 调用 System.Speech 的 `SpeechSynthesizer` 完成（`hosts/windows/src/tools/tts/mod.rs:280`）
-3. 合成输出由 `SetOutputToWaveFile` 写为 WAV 文件（`hosts/windows/src/tools/tts/mod.rs:299`）
-4. TTS 播放以 operit_tts_ 加 UUID 为 MCI 别名（`hosts/windows/src/tools/tts/mod.rs:377`）
-5. `speechState` 返回当前语音播放状态（`hosts/windows/src/tools/tts/mod.rs:188`）
+1. 新的朗读请求在已有合成或播放进行中且未指定 interrupt 时返回 busy 错误（`hosts/windows/src/tools/tts/mod.rs:101`）
+2. 合成经 PowerShell 调用 System.Speech 的 `SpeechSynthesizer` 完成（`hosts/windows/src/tools/tts/mod.rs:282`）
+3. 合成输出由 `SetOutputToWaveFile` 写为 WAV 文件（`hosts/windows/src/tools/tts/mod.rs:301`）
+4. TTS 播放以 operit_tts_ 加 UUID 为 MCI 别名（`hosts/windows/src/tools/tts/mod.rs:379`）
+5. `speechState` 返回当前语音播放状态（`hosts/windows/src/tools/tts/mod.rs:189`）
 
 ### daemon 启动
 

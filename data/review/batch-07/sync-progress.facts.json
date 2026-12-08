@@ -612,7 +612,7 @@
     "ref": "docs/device-space-native-testing.md:152"
   },
   {
-    "fact": "2026-11-11 联调记录写明：提交前主分支已推进至 `6b7771c48`，其中已记录协议 v14；为保留已提交的协议记录，本批修改追加 v15，并通过 `tools/check_peer_protocol.py --base HEAD` 校验。",
+    "fact": "2026-11-11 联调记录写明：提交前主分支已推进至 `6b7771c48`，其中已记录协议 v14；为保留已提交的协议记录，本批修改追加 v15，并通过 `tools/tests/check_peer_protocol.py --base HEAD` 校验。",
     "ref": "docs/device-space-native-testing.md:157"
   },
   {
@@ -637,6 +637,6 @@
   },
   {
     "fact": "RuntimeRemoteLinkService 的 `afterJoined` 只调度后台同步（`scheduleSynchronization(\"space_joined\")`），不等待业务同步。",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1570"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1589"
   }
 ]

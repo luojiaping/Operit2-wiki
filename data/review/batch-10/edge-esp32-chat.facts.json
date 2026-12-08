@@ -181,7 +181,7 @@
 },
 {
 "fact": "测试用例确认迟到回复到达旧会话后新会话的消息列表仍为空",
-"ref": "edge/boards/esp32/src/standalone_chat.rs:526"
+"ref": "edge/boards/esp32/src/standalone_chat.rs:527"
 },
 {
 "fact": "Config 有 endpoint、model、apiKey、systemPrompt 四个字段",

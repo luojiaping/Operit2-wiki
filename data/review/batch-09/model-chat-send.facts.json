@@ -160,48 +160,48 @@
     "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:613"
   },
   {
-    "fact": "TypeScript 导出位于 plugins/types/chat.d.ts 的 Chat 命名空间内",
-    "ref": "plugins/types/chat.d.ts:9"
+    "fact": "TypeScript 导出位于 plugins/types/v201/chat.d.ts 的 Chat 命名空间内",
+    "ref": "plugins/types/v201/chat.d.ts:9"
   },
   {
     "fact": "TypeScript 的 SendRequest 类型含 submit 与 continue 两种形态",
-    "ref": "plugins/types/chat.d.ts:213"
+    "ref": "plugins/types/v201/chat.d.ts:213"
   },
   {
     "fact": "TypeScript 的 SummaryPolicy 为 defer 或 after_reply",
-    "ref": "plugins/types/chat.d.ts:211"
+    "ref": "plugins/types/v201/chat.d.ts:211"
   },
   {
     "fact": "TypeScript 的 InitialTurn 为 record_only 或 execute，execute 可带 participantId",
-    "ref": "plugins/types/chat.d.ts:205"
+    "ref": "plugins/types/v201/chat.d.ts:205"
   },
   {
     "fact": "TypeScript 的 SendEvent 含 part 与 completed 两种事件",
-    "ref": "plugins/types/chat.d.ts:238"
+    "ref": "plugins/types/v201/chat.d.ts:238"
   },
   {
     "fact": "TypeScript 的 CancelResult 含 chatId 与 cancelRequested 字段",
-    "ref": "plugins/types/chat.d.ts:243"
+    "ref": "plugins/types/v201/chat.d.ts:243"
   },
   {
     "fact": "TypeScript 的 MessagePartKind 有 markdown、thinking、tool_call、tool_result 与 status 五种",
-    "ref": "plugins/types/chat.d.ts:235"
+    "ref": "plugins/types/v201/chat.d.ts:231"
   },
   {
     "fact": "TypeScript 导出 sendMessage(request: SendRequest)，返回 Promise<ChatSendMessageResultData>",
-    "ref": "plugins/types/chat.d.ts:375"
+    "ref": "plugins/types/v201/chat.d.ts:375"
   },
   {
     "fact": "TypeScript 导出 sendMessageStreaming(request: SendRequest)，返回 AsyncIterable<SendEvent>",
-    "ref": "plugins/types/chat.d.ts:379"
+    "ref": "plugins/types/v201/chat.d.ts:379"
   },
   {
     "fact": "TypeScript 导出 cancel(chatId: string)，返回 Promise<ChatCancelResultData>",
-    "ref": "plugins/types/chat.d.ts:304"
+    "ref": "plugins/types/v201/chat.d.ts:304"
   },
   {
     "fact": "TypeScript 导出的 call 调用配置的功能模型且不向聊天历史加一轮",
-    "ref": "plugins/types/chat.d.ts:300"
+    "ref": "plugins/types/v201/chat.d.ts:300"
   },
   {
     "fact": "SDK 对外暴露的发送与取消方法恰好是 sendMessage、sendMessageStreaming 与 cancel 三个",
@@ -216,7 +216,7 @@
     "ref": "docs/chat-send-api.md:13"
   },
   {
-    "fact": "Rust 权威实现在 core/crates/plugin/sdk/src/js_sdk/chat.rs，TypeScript 导出在 plugins/types/chat.d.ts",
+    "fact": "Rust 权威实现在 core/crates/plugin/sdk/src/js_sdk/chat.rs，TypeScript 导出在 plugins/types/v201/chat.d.ts",
     "ref": "docs/chat-send-api.md:18"
   },
   {

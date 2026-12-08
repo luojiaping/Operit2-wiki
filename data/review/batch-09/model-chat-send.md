@@ -9,8 +9,8 @@ date: 2026-11-11
 ## 概述
 
 - SDK 对外暴露的发送与取消方法恰好是 `sendMessage`、`sendMessageStreaming` 与 `cancel` 三个。`docs/chat-send-api.md:8`
-- Rust 权威实现在 `core/crates/plugin/sdk/src/js_sdk/chat.rs`，TypeScript 导出在 `plugins/types/chat.d.ts`。`docs/chat-send-api.md:18`
-- TypeScript 导出位于 plugins/types/chat.d.ts 的 `Chat` 命名空间内。`plugins/types/chat.d.ts:9`
+- Rust 权威实现在 `core/crates/plugin/sdk/src/js_sdk/chat.rs`，TypeScript 导出在 `plugins/types/v201/chat.d.ts`。`docs/chat-send-api.md:18`
+- TypeScript 导出位于 plugins/types/v201/chat.d.ts 的 `Chat` 命名空间内。`plugins/types/v201/chat.d.ts:9`
 - `startTurn`、`waitTurn`、`cancelTurn`、`finishSequence`、回调式聊天流与执行句柄不在当前作者契约内。`docs/chat-send-api.md:14`
 - 会话创建、列表、扩展访问与功能性 `Chat.call` 是独立的已有会话与模型能力。`docs/chat-send-api.md:13`
 - Native handles 与 finalization records 是内部运行时支持类型，不是插件 SDK 结果。`docs/chat-send-api.md:19`
@@ -57,9 +57,9 @@ date: 2026-11-11
 - 文档写明显式提供的 participant 由注册的配置 owner 校验。`docs/chat-send-api.md:41`
 - 文档写明群组执行先记录输入再规划，然后在 continuation 上提供每个实际规划的 participant。`docs/chat-send-api.md:42`
 - 文档写明 Core 核验 continue 的来源是真实用户行且未被另一用户行取代。`docs/chat-send-api.md:58`
-- TypeScript 的 `SendRequest` 类型含 `submit` 与 `continue` 两种形态。`plugins/types/chat.d.ts:213`
-- TypeScript 的 `SummaryPolicy` 为 `defer` 或 `after_reply`。`plugins/types/chat.d.ts:211`
-- TypeScript 的 `InitialTurn` 为 `record_only` 或 `execute`，`execute` 可带 `participantId`。`plugins/types/chat.d.ts:205`
+- TypeScript 的 `SendRequest` 类型含 `submit` 与 `continue` 两种形态。`plugins/types/v201/chat.d.ts:213`
+- TypeScript 的 `SummaryPolicy` 为 `defer` 或 `after_reply`。`plugins/types/v201/chat.d.ts:211`
+- TypeScript 的 `InitialTurn` 为 `record_only` 或 `execute`，`execute` 可带 `participantId`。`plugins/types/v201/chat.d.ts:205`
 
 ### 请求校验
 
@@ -107,16 +107,16 @@ date: 2026-11-11
 - `ChatMessagePart` 含 `partId`、`sequence`、`kind`、`content`、`toolCallId`、`toolName` 与 `attributes` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:288`
 - `ChatMessagePartKind` 包括 `markdown` 与 `thinking` 两种 part。`core/crates/plugin/sdk/src/js_sdk/chat.rs:300`
 - 消息 part 还包括 `tool_call`、`tool_result` 与 `status` 三种。`core/crates/plugin/sdk/src/js_sdk/chat.rs:304`
-- TypeScript 的 `SendEvent` 含 `part` 与 `completed` 两种事件。`plugins/types/chat.d.ts:238`
-- TypeScript 的 `MessagePartKind` 有 `markdown`、`thinking`、`tool_call`、`tool_result` 与 `status` 五种。`plugins/types/chat.d.ts:235`
+- TypeScript 的 `SendEvent` 含 `part` 与 `completed` 两种事件。`plugins/types/v201/chat.d.ts:238`
+- TypeScript 的 `MessagePartKind` 有 `markdown`、`thinking`、`tool_call`、`tool_result` 与 `status` 五种。`plugins/types/v201/chat.d.ts:231`
 
 ### 取消与释放
 
 - `cancel` 只接收 `chatId`，返回 `JsFuture<ChatCancelResultData>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:482`
 - `cancel` 只取消调用插件在指定会话中已捕获的执行。`core/crates/plugin/sdk/src/js_sdk/chat.rs:481`
 - `ChatCancelResult` 含 `chatId` 与 `cancelRequested` 两个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:327`
-- TypeScript 的 `CancelResult` 含 `chatId` 与 `cancelRequested` 字段。`plugins/types/chat.d.ts:243`
-- TypeScript 导出 `cancel(chatId: string)`，返回 `Promise<ChatCancelResultData>`。`plugins/types/chat.d.ts:304`
+- TypeScript 的 `CancelResult` 含 `chatId` 与 `cancelRequested` 字段。`plugins/types/v201/chat.d.ts:243`
+- TypeScript 导出 `cancel(chatId: string)`，返回 `Promise<ChatCancelResultData>`。`plugins/types/v201/chat.d.ts:304`
 - 文档写明中断循环、调用迭代器的 `return()` 或消费者抛错都会释放观察，显式释放会唤醒待处理的原生拉取。`docs/chat-send-api.md:179`
 - 文档写明这些释放操作都不取消模型生成，原生发送终结仍会运行。`docs/chat-send-api.md:180`
 - 文档写明 `cancel(chatId)` 在异步访问模型之前捕获调用引擎的已启用已认证包及其在该聊天的确切活动执行。`docs/chat-send-api.md:183`
@@ -197,9 +197,9 @@ date: 2026-11-11
 - 发送选项的 `continuation` 指向已提交的用户消息，附件、回复与替换文本被禁止。`core/crates/plugin/sdk/src/js_sdk/chat.rs:591`
 - `ChatRuntime` — 只有 `main` 与 `floating` 两种取值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:508`
 - `hide_user_message` — `send_message` 接受该选项时 Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原始 parts 保留在持久化历史与模型上下文中。`docs/chat-send-api.md:74`
-- TypeScript 导出 `sendMessage(request: SendRequest)`，返回 `Promise<ChatSendMessageResultData>`。`plugins/types/chat.d.ts:375`
-- TypeScript 导出 `sendMessageStreaming(request: SendRequest)`，返回 `AsyncIterable<SendEvent>`。`plugins/types/chat.d.ts:379`
-- TypeScript 导出的 `call` 调用配置的功能模型且不向聊天历史加一轮。`plugins/types/chat.d.ts:300`
+- TypeScript 导出 `sendMessage(request: SendRequest)`，返回 `Promise<ChatSendMessageResultData>`。`plugins/types/v201/chat.d.ts:375`
+- TypeScript 导出 `sendMessageStreaming(request: SendRequest)`，返回 `AsyncIterable<SendEvent>`。`plugins/types/v201/chat.d.ts:379`
+- TypeScript 导出的 `call` 调用配置的功能模型且不向聊天历史加一轮。`plugins/types/v201/chat.d.ts:300`
 
 ## 调用链
 
@@ -215,9 +215,9 @@ date: 2026-11-11
 
 ## 来源
 
-- `docs/chat-send-api.md`：当前插件聊天发送契约文档，全文 376 行。
+- `docs/chat-send-api.md`：当前插件聊天发送契约文档，全文 384 行。
 - `core/crates/plugin/sdk/src/js_sdk/chat.rs`：Rust 权威实现，全文 729 行。
-- `plugins/types/chat.d.ts`：TypeScript 导出；文档点名该文件，写作时另行读过并逐行核对了 Chat 命名空间内的发送方法签名。
+- `plugins/types/v201/chat.d.ts`：TypeScript 导出；文档点名该文件，写作时另行读过并逐行核对了 Chat 命名空间内的发送方法签名。
 - 复核（2026-11-19，新基线 f9b7555）：chat.rs 新增预备/排程消息类型与 ChatHost 方法（`deliverPrepared`、`scheduleMessage`、`cancelScheduledMessage`、`listScheduledMessages`），ChatHost trait :330→:382，发送/取消/调用方法 :401–:431→:461–:491，附件与选项结构 :465–:513→:525–:574，契约测试 :527–:536→:587–:596；chat.d.ts 新增 `PreparedMessageRequest`/`ScheduledMessageRequest` 及四个方法导出，`call` :255→:286，`cancel` :260→:290，`sendMessage` :315→:361，`sendMessageStreaming` :319→:365；docs/chat-send-api.md 0 行改动；chat.rs 全文 606→696 行，chat.d.ts 471→517 行；事实条数不变（128 条），未为预备/排程消息新增事实。
 - 复核（2026-11-20，新基线 35cffab）：chat.rs 新增 `ChatScheduledGeneration` 与 `ChatScheduledMessageRequest.generation`（生成式排程回复），ChatHost trait :382→:399，发送/取消/调用方法 :460–:491→:477–:508，附件与选项结构 :525–:574→:542–:591，契约测试 :587–:596→:604–:613；chat.d.ts 新增 `ScheduledGeneration` 接口与 `ScheduledMessageRequest.generation`，`call` :286→:300，`cancel` :290→:304，`sendMessage` :361→:375，`sendMessageStreaming` :365→:379；results.rs 的 `ChatScheduledMessage` 新增 `text` 字段与 `preparing`/`invalidated` 状态（本页未引 results.rs，未立新事实）；docs/chat-send-api.md 0 行改动；chat.rs 全文 696→729 行，chat.d.ts 517→531 行；事实条数不变（128 条），未为生成式排程回复新增事实。
 - 复核（2026-11-21，新基线 6c41242）：docs/chat-send-api.md 在 Flutter 引导段末新增 6 行（排队消息自动发送或 Interrupt and send 后活动聊天从 Core 刷新 composer 附件；submit hook 返回 `Consume` 且 `clearInput: true` 时清空 Core 附件后亦刷新 composer），其后全部引用 +6 行（:144→:150 … :279→:285）；chat.rs 与 chat.d.ts 0 行改动；docs 全文 284→290 行；事实条数不变（128 条），未为 composer 附件刷新新增事实；来源行数 269→290、606→729 系此前轮次遗留的过期数字一并订正。

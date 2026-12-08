@@ -118,11 +118,11 @@ macOS App 包在 Intel 与 Apple Silicon 上都使用 universal ZIP，CLI macOS 
 
 ### Windows MSI
 
-Windows App 构建从同一 Flutter 发布目录产出便携 ZIP 与中文 MSI 安装器。`docs/release-versioning.md:118`
+Windows App 构建从 Flutter 发布目录产出中文 MSI 安装器，Windows App ZIP 分发与 ZIP 补丁不受支持。`docs/release-versioning.md:118`
 
 MSI 为当前用户安装到 `%LOCALAPPDATA%\Programs\Operit2`，创建桌面与开始菜单快捷方式，并在 Windows 设置中注册修复与卸载。`docs/release-versioning.md:119`
 
-升级替换应用文件并保留独立的用户数据目录，更新器对便携安装选 ZIP、对已注册的 MSI 安装选 MSI，两种包都包含构建工具链的 Visual C++ 运行时 DLL。`docs/release-versioning.md:122`
+升级替换应用文件并保留独立的用户数据目录，Windows App 发布与增量更新只使用 MSI，安装器包含构建工具链的 Visual C++ 运行时 DLL。`docs/release-versioning.md:122`
 
 MSI 打包需要 .NET 8 SDK 或更新版本，构建从 NuGet 恢复固定的 WiX 4.0.6 工具与 DTF 自定义 UI 依赖。`docs/release-versioning.md:126`
 
@@ -130,7 +130,7 @@ MSI 内嵌带自定义标题栏的 WPF 界面，Windows 10 1809 x64 或更新版
 
 静默 MSI 安装继续使用 `/qn`，不打开界面。`docs/release-versioning.md:129`
 
-安装器源码与品牌位于 `tools/windows-installer`，无障碍矢量界面用 WPF 实现于 `ui/` 下。`docs/release-versioning.md:170`
+安装器源码与品牌位于 `tools/release/windows-installer`，无障碍矢量界面用 WPF 实现于 `ui/` 下。`docs/release-versioning.md:171`
 
 MSI 三段版本号编码为 `major.minor.(patch * 1000 + revision)`。`docs/release-versioning.md:172`
 

@@ -29,12 +29,12 @@ date: 2026-11-11
 - `bundledCatalog` — 解码内置快照作初始目录，不写成已下载缓存。`core/crates/runtime/application/src/services/ModelCatalogService.rs:104`
 - `catalogStatus` — 返回目录的 `updatedAt` 与 `lastError`。`core/crates/runtime/application/src/services/ModelCatalogService.rs:110`
 - `refreshCatalog` — 立即下载目录并返回状态。`core/crates/runtime/application/src/services/ModelCatalogService.rs:120`
-- `refreshCatalogIfStale` — 仅在本地副本缺失或超过一天时下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:131`
-- `startKeepingFresh` — 调度定期检查任务。`core/crates/runtime/application/src/services/ModelCatalogService.rs:145`
+- `refreshCatalogIfStale` — 仅在本地副本缺失或超过一天时下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:129`
+- `startKeepingFresh` — 调度定期检查任务。`core/crates/runtime/application/src/services/ModelCatalogService.rs:141`
 - `MODEL_CATALOG_MODEL_ROWS` — 无模型列表接口的服务商的固定模型列表，共 20 行，全部属于 `OPENAI_CODEX`。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
 - 主入口函数是 `requireCatalog`：立即返回在用目录。`core/crates/runtime/application/src/services/ModelCatalogService.rs:99`
-- 另一主入口是 `refreshCatalogIfStale`：仅在本地副本缺失或超过一天时下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:131`
-- 数据流向一句话：`PROVIDER_CATALOG_URL` 与 `LAB_CATALOG_URL` 下载到本机缓存，经 `ModelsDevCatalog::parse` 解析成在用目录。`core/crates/runtime/application/src/services/ModelCatalogService.rs:221`
+- 另一主入口是 `refreshCatalogIfStale`：仅在本地副本缺失或超过一天时下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:129`
+- 数据流向一句话：`PROVIDER_CATALOG_URL` 与 `LAB_CATALOG_URL` 下载到本机缓存，经 `ModelsDevCatalog::parse` 解析成在用目录。`core/crates/runtime/application/src/services/ModelCatalogService.rs:223`
 - 无模型列表接口的服务商改用 `MODEL_CATALOG_MODEL_ROWS` 固定列表。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
 
 ## 核心机制
@@ -43,12 +43,12 @@ date: 2026-11-11
 
 - 服务商目录从 `https://models.dev/api.json` 下载，厂商目录从 `https://models.dev/models.json` 下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:20`
 - 文档称 `api.json` 是各服务商的模型，`models.json` 是各厂商的模型，补充没有服务商列出、但账号可以调用的模型（文档说法，未在代码验证）。`docs/model-catalog.md:95`
-- 两个目录文件下载后经 `ModelsDevCatalog::parse` 解析成在用目录。`core/crates/runtime/application/src/services/ModelCatalogService.rs:221`
+- 两个目录文件下载后经 `ModelsDevCatalog::parse` 解析成在用目录。`core/crates/runtime/application/src/services/ModelCatalogService.rs:225`
 - 文档称目录保存在设备本地 `runtime/cache/models_dev/`，不参与 Space 同步（文档说法，未在代码验证）。`docs/model-catalog.md:97`
-- 目录文件按 `RUNTIME_MODELS_DEV_CACHE_DIR_PATH` 加文件名寻址。`core/crates/runtime/application/src/services/ModelCatalogService.rs:326`
+- 目录文件按 `RUNTIME_MODELS_DEV_CACHE_DIR_PATH` 加文件名寻址。`core/crates/runtime/application/src/services/ModelCatalogService.rs:327`
 - 服务商目录文件名为 `api.json`，厂商目录文件名为 `models.json`。`core/crates/runtime/application/src/services/ModelCatalogService.rs:22`
 - 完成标记文件名为 `downloaded.json`，常量 `STAMP_FILE`，最后写入。`core/crates/runtime/application/src/services/ModelCatalogService.rs:25`
-- 时间戳文件内容为含 `updatedAt` 的 JSON。`core/crates/runtime/application/src/services/ModelCatalogService.rs:268`
+- 时间戳文件内容为含 `updatedAt` 的 JSON。`core/crates/runtime/application/src/services/ModelCatalogService.rs:269`
 
 ### 内置快照
 
@@ -61,30 +61,30 @@ date: 2026-11-11
 - 目录超过 24 小时视为过期，`STALE_AFTER_MS` 为 24 小时。`core/crates/runtime/application/src/services/ModelCatalogService.rs:27`
 - 文档称启动时在后台检查，运行期间每小时检查一次，已下载目录超过 24 小时会更新（文档说法；24 小时过期阈值与每小时检查已由代码验证）。`docs/model-catalog.md:106`
 - 进程运行期间按 `CHECK_EVERY_MS`（1 小时）检查目录年龄。`core/crates/runtime/application/src/services/ModelCatalogService.rs:31`
-- 本地目录缺失下载时间，或下载时间距今超过 `STALE_AFTER_MS` 时，需要重新下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:189`
-- 下载失败后 30 分钟内不自动重试：`needsDownload` 在 `lastFailureAt` 距今不足 `RETRY_AFTER_MS` 时返回 false。`core/crates/runtime/application/src/services/ModelCatalogService.rs:177` `core/crates/runtime/application/src/services/ModelCatalogService.rs:182`
+- 本地目录缺失下载时间，或下载时间距今超过 `STALE_AFTER_MS` 时，需要重新下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:190`
+- 下载失败后 30 分钟内不自动重试：`needsDownload` 在 `lastFailureAt` 距今不足 `RETRY_AFTER_MS` 时返回 false。`core/crates/runtime/application/src/services/ModelCatalogService.rs:178` `core/crates/runtime/application/src/services/ModelCatalogService.rs:183`
 - `refreshCatalog` 立即下载目录并返回状态。`core/crates/runtime/application/src/services/ModelCatalogService.rs:120`
 - 文档称用户可通过 `refreshModelCatalog` 手动重试；该符号未出现在本页 seed 代码中（文档说法，未在代码验证）。`docs/model-catalog.md:110`
 
 ### 首次使用与失败处理
 
 - `currentCatalog` 首次调用时先读本地存储的完整下载，缺失时以内置快照兜底，不发 HTTP 请求。`core/crates/runtime/application/src/services/ModelCatalogService.rs:86`
-- `loadStoredCatalog` 在时间戳文件不存在时不加载目录，返回空。`core/crates/runtime/application/src/services/ModelCatalogService.rs:276`
-- 时间戳文件中的 `updatedAt` 是目录的下载时间。`core/crates/runtime/application/src/services/ModelCatalogService.rs:295`
-- 本地保存的两个目录文件读回后经 `ModelsDevCatalog::parse` 解析。`core/crates/runtime/application/src/services/ModelCatalogService.rs:305`
+- `loadStoredCatalog` 在时间戳文件不存在时不加载目录，返回空。`core/crates/runtime/application/src/services/ModelCatalogService.rs:277`
+- 时间戳文件中的 `updatedAt` 是目录的下载时间。`core/crates/runtime/application/src/services/ModelCatalogService.rs:296`
+- 本地保存的两个目录文件读回后经 `ModelsDevCatalog::parse` 解析。`core/crates/runtime/application/src/services/ModelCatalogService.rs:306`
 - `requireCatalog` 立即返回在用目录，不等待下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:99`
 - 文档称进入模型界面、读取配置、添加或列出模型时直接使用当前目录，不等待 models.dev 请求（文档说法；立即返回已由代码验证）。`docs/model-catalog.md:106`
-- 下载失败时记录 `lastError` 与 `lastFailureAt`，在用目录保持不变。`core/crates/runtime/application/src/services/ModelCatalogService.rs:214`
-- 下载成功时在用目录被替换，`updatedAt` 更新，`lastError` 与 `lastFailureAt` 清空。`core/crates/runtime/application/src/services/ModelCatalogService.rs:204`
+- 下载失败时记录 `lastError` 与 `lastFailureAt`，在用目录保持不变。`core/crates/runtime/application/src/services/ModelCatalogService.rs:215`
+- 下载成功时在用目录被替换，`updatedAt` 更新，`lastError` 与 `lastFailureAt` 清空。`core/crates/runtime/application/src/services/ModelCatalogService.rs:205`
 - `catalogStatus` 返回 `ModelCatalogStatus`，含 `updatedAt` 与 `lastError`。`core/crates/runtime/application/src/services/ModelCatalogService.rs:110`
 - 文档称下载失败只记诊断日志和 `getModelCatalogStatus.lastError`，界面不显示后台下载失败（文档说法，未在代码验证）。`docs/model-catalog.md:108`
 - 文档称两份目录完整下载、解析和保存成功才替换，失败不采用半份目录（文档说法，未在代码验证）。`docs/model-catalog.md:110`
-- 本地目录读入失败时记录 `lastError` 并记一条警告日志。`core/crates/runtime/application/src/services/ModelCatalogService.rs:319`
+- 本地目录读入失败时记录 `lastError` 并记一条警告日志。`core/crates/runtime/application/src/services/ModelCatalogService.rs:320`
 - 静态 `DOWNLOAD` 锁串行化下载，后台检查与拉取不会重复下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:50`
-- `download` 以 GET 请求拉取目录文件，请求头 `User-Agent` 为 `Operit`。`core/crates/runtime/application/src/services/ModelCatalogService.rs:229` `core/crates/runtime/application/src/services/ModelCatalogService.rs:235`
-- 连接超时 15 秒，读取超时 60 秒。`core/crates/runtime/application/src/services/ModelCatalogService.rs:241`
-- `download` 在 HTTP 状态码不在 200-299 时返回带状态码的错误。`core/crates/runtime/application/src/services/ModelCatalogService.rs:229` `core/crates/runtime/application/src/services/ModelCatalogService.rs:246`
-- `storeCatalog` 先保存两个目录文件，再写入为目录标注下载时间的 stamp。`core/crates/runtime/application/src/services/ModelCatalogService.rs:254`
+- `download` 以 GET 请求拉取目录文件，请求头 `User-Agent` 为 `Operit`。`core/crates/runtime/application/src/services/ModelCatalogService.rs:230` `core/crates/runtime/application/src/services/ModelCatalogService.rs:236`
+- 连接超时 15 秒，读取超时 60 秒。`core/crates/runtime/application/src/services/ModelCatalogService.rs:240`
+- `download` 在 HTTP 状态码不在 200-299 时返回带状态码的错误。`core/crates/runtime/application/src/services/ModelCatalogService.rs:230` `core/crates/runtime/application/src/services/ModelCatalogService.rs:247`
+- `storeCatalog` 先保存两个目录文件，再写入为目录标注下载时间的 stamp。`core/crates/runtime/application/src/services/ModelCatalogService.rs:255`
 
 ### 固定列表：没有模型列表接口的服务商
 
@@ -137,31 +137,31 @@ date: 2026-11-11
 - `requireCatalog`：立即返回在用目录，返回 `Result<Arc<ModelsDevCatalog>, String>`。`core/crates/runtime/application/src/services/ModelCatalogService.rs:99`
 - `catalogStatus`：返回 `ModelCatalogStatus`（`updatedAt` 与 `lastError`）。`core/crates/runtime/application/src/services/ModelCatalogService.rs:110`
 - `refreshCatalog`：立即下载目录并返回状态。`core/crates/runtime/application/src/services/ModelCatalogService.rs:120`
-- `refreshCatalogIfStale`：仅在本地副本缺失或超过一天时下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:131`
-- `startKeepingFresh`：调度 `model-catalog-refresh` 任务启动定期检查，重复调用只调度一次。`core/crates/runtime/application/src/services/ModelCatalogService.rs:145` `core/crates/runtime/application/src/services/ModelCatalogService.rs:151`
-- `checkAndReschedule`：执行过期检查后按 `CHECK_EVERY_MS` 安排下一次检查。`core/crates/runtime/application/src/services/ModelCatalogService.rs:161`
-- `needsDownload`：判断本地目录是否缺失、过期且不在失败冷却期内。`core/crates/runtime/application/src/services/ModelCatalogService.rs:177`
-- `downloadCatalog`：下载两个目录文件、保存并投入使用；失败时保留在用目录。`core/crates/runtime/application/src/services/ModelCatalogService.rs:193`
-- `fetchCatalog`：下载两个目录文件并经 `ModelsDevCatalog::parse` 解析。`core/crates/runtime/application/src/services/ModelCatalogService.rs:221`
-- `download`：以 GET 请求拉取单个目录文件，连接超时 15 秒，读取超时 60 秒。`core/crates/runtime/application/src/services/ModelCatalogService.rs:229`
-- `storeCatalog`：先保存两个目录文件，再写入为目录标注下载时间的 stamp。`core/crates/runtime/application/src/services/ModelCatalogService.rs:254`
-- `loadStoredCatalog`：从本地存储读回目录与下载时间；时间戳缺失时返回空。`core/crates/runtime/application/src/services/ModelCatalogService.rs:276`
-- `cachePath`：把目录文件定位在 `RUNTIME_MODELS_DEV_CACHE_DIR_PATH` 之下。`core/crates/runtime/application/src/services/ModelCatalogService.rs:325`
+- `refreshCatalogIfStale`：仅在本地副本缺失或超过一天时下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:129`
+- `startKeepingFresh`：调度 `model-catalog-refresh` 任务启动定期检查，重复调用只调度一次。`core/crates/runtime/application/src/services/ModelCatalogService.rs:141` `core/crates/runtime/application/src/services/ModelCatalogService.rs:152`
+- `checkAndReschedule`：执行过期检查后按 `CHECK_EVERY_MS` 安排下一次检查。`core/crates/runtime/application/src/services/ModelCatalogService.rs:162`
+- `needsDownload`：判断本地目录是否缺失、过期且不在失败冷却期内。`core/crates/runtime/application/src/services/ModelCatalogService.rs:178`
+- `downloadCatalog`：下载两个目录文件、保存并投入使用；失败时保留在用目录。`core/crates/runtime/application/src/services/ModelCatalogService.rs:194`
+- `fetchCatalog`：下载两个目录文件并经 `ModelsDevCatalog::parse` 解析。`core/crates/runtime/application/src/services/ModelCatalogService.rs:222`
+- `download`：以 GET 请求拉取单个目录文件，连接超时 15 秒，读取超时 60 秒。`core/crates/runtime/application/src/services/ModelCatalogService.rs:230`
+- `storeCatalog`：先保存两个目录文件，再写入为目录标注下载时间的 stamp。`core/crates/runtime/application/src/services/ModelCatalogService.rs:255`
+- `loadStoredCatalog`：从本地存储读回目录与下载时间；时间戳缺失时返回空。`core/crates/runtime/application/src/services/ModelCatalogService.rs:277`
+- `cachePath`：把目录文件定位在 `RUNTIME_MODELS_DEV_CACHE_DIR_PATH` 之下。`core/crates/runtime/application/src/services/ModelCatalogService.rs:326`
 - `MODEL_CATALOG_MODEL_ROWS`：无模型列表接口的服务商的固定模型列表，手工维护的字符串常量。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
 
 ## 调用链
 
-1. `startKeepingFresh` 调度名为 `model-catalog-refresh` 的任务启动定期检查。`core/crates/runtime/application/src/services/ModelCatalogService.rs:145` `core/crates/runtime/application/src/services/ModelCatalogService.rs:151`
-2. `checkAndReschedule` 执行 `refreshCatalogIfStale` 后按 `CHECK_EVERY_MS` 安排下一次检查。`core/crates/runtime/application/src/services/ModelCatalogService.rs:161`
+1. `startKeepingFresh` 调度名为 `model-catalog-refresh` 的任务启动定期检查。`core/crates/runtime/application/src/services/ModelCatalogService.rs:141` `core/crates/runtime/application/src/services/ModelCatalogService.rs:152`
+2. `checkAndReschedule` 执行 `refreshCatalogIfStale` 后按 `CHECK_EVERY_MS` 安排下一次检查。`core/crates/runtime/application/src/services/ModelCatalogService.rs:162`
 3. `currentCatalog` 首次调用时先读本地完整下载，缺失时用内置快照兜底。`core/crates/runtime/application/src/services/ModelCatalogService.rs:86`
-4. 时间戳文件不存在时 `loadStoredCatalog` 不加载目录，返回空。`core/crates/runtime/application/src/services/ModelCatalogService.rs:276`
+4. 时间戳文件不存在时 `loadStoredCatalog` 不加载目录，返回空。`core/crates/runtime/application/src/services/ModelCatalogService.rs:277`
 5. 需要能力解析时 `requireCatalog` 立即返回在用目录，不等待下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:99`
 6. 本地无完整下载时 `currentCatalog` 以内置快照兜底，能力解析离线可用。`core/crates/runtime/application/src/services/ModelCatalogService.rs:86`
-7. `needsDownload` 为 true 时触发 `downloadCatalog`；为 false 时直接返回。`core/crates/runtime/application/src/services/ModelCatalogService.rs:139`
-8. `fetchCatalog` 下载两个目录文件并经 `ModelsDevCatalog::parse` 解析。`core/crates/runtime/application/src/services/ModelCatalogService.rs:221`
-9. `storeCatalog` 先保存两个目录文件，再写入为目录标注下载时间的 stamp。`core/crates/runtime/application/src/services/ModelCatalogService.rs:254`
-10. 下载成功后在用目录被替换，`updatedAt` 更新。`core/crates/runtime/application/src/services/ModelCatalogService.rs:204`
-11. 下载失败时记录 `lastError` 与 `lastFailureAt`，在用目录保持不变。`core/crates/runtime/application/src/services/ModelCatalogService.rs:214`
+7. `needsDownload` 为 true 时触发 `downloadCatalog`；为 false 时直接返回。`core/crates/runtime/application/src/services/ModelCatalogService.rs:135`
+8. `fetchCatalog` 下载两个目录文件并经 `ModelsDevCatalog::parse` 解析。`core/crates/runtime/application/src/services/ModelCatalogService.rs:222`
+9. `storeCatalog` 先保存两个目录文件，再写入为目录标注下载时间的 stamp。`core/crates/runtime/application/src/services/ModelCatalogService.rs:255`
+10. 下载成功后在用目录被替换，`updatedAt` 更新。`core/crates/runtime/application/src/services/ModelCatalogService.rs:205`
+11. 下载失败时记录 `lastError` 与 `lastFailureAt`，在用目录保持不变。`core/crates/runtime/application/src/services/ModelCatalogService.rs:215`
 12. `catalogStatus` 返回 `updatedAt` 与 `lastError`。`core/crates/runtime/application/src/services/ModelCatalogService.rs:110`
 - 13. 没有模型列表接口的服务商（`OPENAI_CODEX`）跳过服务商列表抓取，模型行来自固定列表；目录要求由 `ModelSpecResolver::new` 在构造时完成。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:772` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:782`
 

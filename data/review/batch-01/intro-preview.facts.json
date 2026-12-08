@@ -5,39 +5,39 @@
   },
   {
     "fact": "预览阶段底层结构、数据格式、插件契约与跨设备工作流仍会发生 breaking changes。",
-    "ref": "README.md:14"
+    "ref": "README.md:15"
   },
   {
     "fact": "Operit2 的能力在各平台不完全相同，是否可执行取决于目标节点的 Host 描述、系统权限、已装服务与当前用户批准。",
-    "ref": "README.md:39"
+    "ref": "README.md:40"
   },
   {
     "fact": "不得用默认开发 token 对公网监听。",
-    "ref": "README.md:53"
+    "ref": "README.md:54"
   },
   {
     "fact": "插件开发入口接口（Rust SDK、TypeScript 声明、codegen）仍在演进。",
-    "ref": "README.md:64"
+    "ref": "README.md:65"
   },
   {
     "fact": "运行时、Host 能力、权限、兼容版本与状态作用域声明将继续细化，跨设备可移植性仍是主要开发重点，插件及依赖须在目标平台验证。",
-    "ref": "README.md:66"
+    "ref": "README.md:67"
   },
   {
     "fact": "Server 是未来的部署形态与 Host 方向，当前仓库没有可直接发布的完整 Server 产品。",
-    "ref": "README.md:103"
+    "ref": "README.md:104"
   },
   {
     "fact": "仓库包含多平台 Host 适配路径，但能构建不等于跨设备互操作已验证。",
-    "ref": "README.md:105"
+    "ref": "README.md:106"
   },
   {
     "fact": "当前焦点是个人设备空间，数千节点调度未验证，企业组织治理不是产品目标；Rust 本身不保证无资源泄漏。",
-    "ref": "README.md:148"
+    "ref": "README.md:149"
   },
   {
     "fact": "标记为 target、plan 或 direction of evolution 的架构文档不代表所有平台已实现；以源码、命令帮助输出、构建结果与目标平台运行时结果为准。",
-    "ref": "README.md:247"
+    "ref": "README.md:250"
   },
   {
     "fact": "版本格式兼容 SemVer：stable 为 2.0.0，preview 为 2.0.0-preview.1，rc 为 2.0.0-rc.1，dev 为 2.0.0-dev.20260619。",

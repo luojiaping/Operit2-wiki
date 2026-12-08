@@ -28,9 +28,9 @@ date: 2026-11-11
 - `sync_plugin_packages.py` — 从 `plugins/packages/` 重新生成插件资产。`BUILDING.md:265`
 - `build_cli_linux_debian12.py` — Debian 12 容器内构建 Linux CLI，链接 glibc 2.36。`BUILDING.md:319`
 - `build_flutter_android.py` — Android 构建，运行插件打包、Rust 桥交叉构建与 Gradle `assembleRelease`。`BUILDING.md:695`
-- `build_flutter_ohos.py` — OpenHarmony HAP 构建。`BUILDING.md:880`
-- `tools/ios-runtime/arm64/build.sh` — iOS 运行时构建，产出宿主 CLI、设备/模拟器静态库与 `OperitArm64.xcframework`。`BUILDING.md:234`
-- `wasm-bindgen-cli` 0.2.122 — Web 构建依赖，版本与桥的 `Cargo.lock` 匹配。`BUILDING.md:834`
+- `build_flutter_ohos.py` — OpenHarmony HAP 构建。`BUILDING.md:882`
+- `tools/runtime/ios/arm64/build.sh` — iOS 运行时构建，产出宿主 CLI、设备/模拟器静态库与 `OperitArm64.xcframework`。`BUILDING.md:234`
+- `wasm-bindgen-cli` 0.2.122 — Web 构建依赖，版本与桥的 `Cargo.lock` 匹配。`BUILDING.md:836`
 - `RUST_TOOLCHAIN_VERSION` — Rust 工具链钉死版本的来源，位于 `.github/workflows/`。`BUILDING.md:192`
 - `FVM_VERSION` — FVM 钉死版本的来源，位于 Flutter CI 工作流。`BUILDING.md:190`
 - 主入口：本地完整发布是 `build_release.py`。`BUILDING.md:395`
@@ -62,7 +62,7 @@ date: 2026-11-11
 ### 钉死的构建输入
 
 - BUILDING.md 把下列值称为仓库构建契约（repository build contract），基线于 2026 年 9 月 27 日验证通过；后续依赖变更仍需各自的平台构建与运行时冒烟测试。`BUILDING.md:183`
-- 钉死的 Flutter SDK 是 AAswordman/flutter-ohos 的 3.41.10-ohos-0.0.2-beta.operit.14，来源是 `apps/flutter/app/.fvmrc`，经 FVM 安装。`BUILDING.md:189`
+- 钉死的 Flutter SDK 是 AAswordman/flutter-ohos 的 3.41.10-ohos-0.0.2-beta.operit.16，来源是 `apps/flutter/app/.fvmrc`，经 FVM 安装。`BUILDING.md:189`
 - 钉死的 FVM 是 4.3.0，来源是 Flutter CI 工作流中的 `FVM_VERSION`。`BUILDING.md:190`
 - 钉死的 Dart SDK 是 `^3.10.8`，来源是 `apps/flutter/app/pubspec.yaml`，由钉死的 Flutter SDK 提供。`BUILDING.md:191`
 - 钉死的 Rust 工具链是 1.95.0，来源是 `.github/workflows/` 中的 `RUST_TOOLCHAIN_VERSION`，经 rustup 安装。`BUILDING.md:192`
@@ -87,12 +87,12 @@ date: 2026-11-11
 ### iOS 运行时钉死
 
 - iOS 运行时由 `hosts/ios/linux-runtime` 下独立的 C++ 源码构建，没有 iSH 或外部 ARM64 模拟器依赖。`BUILDING.md:232`
-- `tools/ios-runtime/arm64/build.sh` 构建宿主 CLI、iOS 设备/模拟器静态库与 `OperitArm64.xcframework`；Runner 通过 `apps/flutter/app/ios/build_arm64_runtime.sh` 调用同一构建。`BUILDING.md:234`
+- `tools/runtime/ios/arm64/build.sh` 构建宿主 CLI、iOS 设备/模拟器静态库与 `OperitArm64.xcframework`；Runner 通过 `apps/flutter/app/ios/build_arm64_runtime.sh` 调用同一构建。`BUILDING.md:234`
 - iOS 运行时钉死为仓库源码、C++17，来源是 `hosts/ios/linux-runtime/CMakeLists.txt`。`BUILDING.md:239`
-- Alpine minirootfs 钉死为 3.23.6、aarch64，归档 URL 与 SHA-256 在 `tools/ios-runtime/arm64/rootfs.json`。`BUILDING.md:240`
-- Alpine 包钉死为 v3.23 main/community、aarch64，由 `tools/ios-runtime/arm64/build_rootfs_linux.sh` 安装已签名的 APK 包。`BUILDING.md:241`
-- iOS 运行时 Node.js 钉死为主版本 24，由 `tools/runtime/verify_alpine_node24.py` 检查已安装 APK 数据库。`BUILDING.md:242`
-- 在 Linux 上用 `sudo bash tools/ios-runtime/arm64/build_rootfs_linux.sh` 构建完整开发根；脚本支持原生 AArch64 Linux 与配置了 qemu-user-static/binfmt 的 x86_64 Linux。`BUILDING.md:245`
+- Alpine minirootfs 钉死为 3.23.6、aarch64，归档 URL 与 SHA-256 在 `tools/runtime/ios/arm64/rootfs.json`。`BUILDING.md:240`
+- Alpine 包钉死为 v3.23 main/community、aarch64，由 `tools/runtime/ios/arm64/build_rootfs_linux.sh` 安装已签名的 APK 包。`BUILDING.md:241`
+- iOS 运行时 Node.js 钉死为主版本 24，由 `tools/runtime/node24/verify_alpine_node24.py` 检查已安装 APK 数据库。`BUILDING.md:242`
+- 在 Linux 上用 `sudo bash tools/runtime/ios/arm64/build_rootfs_linux.sh` 构建完整开发根；脚本支持原生 AArch64 Linux 与配置了 qemu-user-static/binfmt 的 x86_64 Linux。`BUILDING.md:245`
 - QEMU 是构建工具，不内嵌进 iOS 应用；产物 `Runner/arm64-rootfs.tar.gz` 与 SHA-256 sidecar 由 iOS 工作流消费，`package_rootfs.py` 在发布到 Runner 前校验外部提供的 AArch64 归档。`BUILDING.md:247`
 - iOS 工作流使用 `macos-15`、Xcode 的 iOS SDK、CMake 与 Apple Clang 编译器；构建命令与 `.github/workflows/ios-flutter-build.yml`、`ios-app-package-build.yml` 与 `ios-arm64-runtime.yml` 保持同步。`BUILDING.md:252`
 
@@ -182,7 +182,7 @@ date: 2026-11-11
 - Windows 本地 Android 构建安装完整 MinGW 工具链（例如 `scoop install mingw-winlibs`）或 MSVC Build Tools，并使其在 Gradle 守护进程启动之前位于 PATH 上；守护进程缓存启动时的环境，改 PATH 后重启它（对 `java` 做 `Stop-Process`）。`BUILDING.md:657`
 - 插件同步钩子调用 `corepack pnpm`，项目把 `packageManager` 钉死为 `pnpm@12.23.0`；PATH 上其他 pnpm 安装（scoop/npm shim）会遮蔽 corepack 并以版本检查失败中止。`BUILDING.md:660`
 - 工作流插件依赖在 Gradle 插件同步钩子运行前安装：在 `plugins\packages\buildin\workflow` 目录运行 `corepack pnpm install --frozen-lockfile`。`BUILDING.md:668`
-- Android 运行时（rootfs）产物 `liboperit_busybox.so`、`liboperit_proot.so` 与 `rootfs.tar.gz.bin` 由 CI 经 `tools/android-runtime/build_alpine_rootfs_wsl.sh` 产生且要求 WSL；缺失时 Gradle 检查 `requiredOperitAndroidRuntimeLibraries` 失败。`BUILDING.md:672`
+- Android 运行时（rootfs）产物 `liboperit_busybox.so`、`liboperit_proot.so` 与 `rootfs.tar.gz.bin` 由 CI 经 `tools/runtime/android/build_alpine_rootfs_wsl.sh` 产生且要求 WSL；缺失时 Gradle 检查 `requiredOperitAndroidRuntimeLibraries` 失败。`BUILDING.md:672`
 - Rust 桥构建为 `aarch64-linux-android` 运行 bindgen（`rquickjs-sys` 带 `bindgen` 特性），在构建时加载 `libclang.dll`；CI 从 nuget.org 把它制备进 `target/operit-build-tools`。`BUILDING.md:677`
 - 没有 libclang 时桥构建以 "Unable to find libclang" 失败。`BUILDING.md:683`
 - 桥链接的 V8 是源码构建的，`rusty_v8` 不发布预构建的 Android 产物；Gradle 构建自动运行 `tools/build_scripts/prepare_android_v8.py`，首次构建耗时明显更长并要求 NDK r23+ 安装。`BUILDING.md:685`
@@ -200,39 +200,39 @@ date: 2026-11-11
 ### OpenHarmony
 
 - OpenHarmony 构建要求 OpenHarmony Flutter SDK，位于 `https://github.com/AAswordman/flutter-ohos.git`。`BUILDING.md:737`
-- 全部平台使用钉死的 Operit fork 发布 3.41.10-ohos-0.0.2-beta.operit.14，在 `apps/flutter/app/.fvmrc` 中配置；FVM 把带标签的源码安装到 `.fvm/flutter_sdk`。`BUILDING.md:740`
-- 检出后在 `apps/flutter/app` 运行 `fvm install --skip-pub-get` 与 `fvm flutter precache --web --ohos`。`BUILDING.md:744`
-- 用户环境提供 FVM 4.3.0（经 Pub 缓存 bin 目录在 PATH 上）、经 Flutter 或 Dart SDK bin 目录在 PATH 上的 `dart`、指向 OpenHarmony SDK 根的 `OHOS_SDK_HOME`，以及在 PATH 上供 `hdc` 使用的所选 OpenHarmony SDK `toolchains` 目录。`BUILDING.md:749`
-- 更改用户环境变量后重启终端或 IDE，使新进程继承它们。`BUILDING.md:755`
-- Windows 本地 OpenHarmony 构建的用户环境保持 `HOS_SDK_HOME`、`OHOS_SDK_HOME` 与 `DEVECO_SDK_HOME` 稳定，均指向 `%USERPROFILE%\harmony-tools\harmonyos-sdk`。`BUILDING.md:762`
-- 用户 PATH 增加 `%USERPROFILE%\harmony-tools\commandline-tools-2.0.0.2\command-line-tools\bin`、`%USERPROFILE%\harmony-tools\ohcommandline-tools-2.0.0.2\oh-command-line-tools\bin` 与 `%LOCALAPPDATA%\Pub\Cache\bin`。`BUILDING.md:770`
-- 项目本地 OpenHarmony 属性文件 `apps/flutter/app/ohos/local.properties` 指向同一 SDK（`hwsdk.dir`）与 FVM 选定的 Flutter SDK（`flutter.sdk`）。`BUILDING.md:779`
-- SDK 根包含带全部构建组件的数字 API 目录；当前验证的布局是 `harmonyos-sdk\18` 下的 `ets`、`js`、`native`、`previewer` 与 `toolchains`。`BUILDING.md:788`
-- 不得把项目指向 `%USERPROFILE%\harmony-tools\openharmony-sdk\9`；该旧 SDK 与当前 OpenHarmony API 18 项目文件不匹配。`BUILDING.md:795`
-- FVM 选定的 SDK 暴露 `ohos` 平台与 `hap` 构建命令。`BUILDING.md:798`
-- `fvm flutter doctor -v` 报告 Flutter 与 OpenHarmony 两个工具链。`BUILDING.md:809`
-- OpenHarmony 应用模块用选定的 SDK 生成一次：在 `apps\flutter\app` 目录运行 `fvm flutter create --platforms ohos .`。`BUILDING.md:815`
-- Rust 工具链使用原生 OpenHarmony 目标 `rustup target add aarch64-unknown-linux-ohos`。`BUILDING.md:874`
-- HAP 通过仓库构建脚本从仓库根构建：`.\.venv\Scripts\python.exe tools\build_scripts\build_flutter_ohos.py --enforce-lockfile`。`BUILDING.md:880`
-- 构建脚本暂存 Rust 桥、复制 OpenHarmony Flutter 引擎 HAR 文件、为本地 API 18 SDK 表面修补 embedding HAR、清除解包的 `ohpm` embedding 包，并运行 `flutter build hap`。`BUILDING.md:883`
-- 构建脚本用 `tools/release/secrets/ohos-signing/ohos-signing.properties` 中的项目 OpenHarmony 发布签名材料签署未签名的 HAP。`BUILDING.md:886`
-- OpenHarmony 发布签名文件（`operit-ohos-release-app.p12`、`operit-ohos-release-app.cer`、`operit-ohos-release-profile.p12`、`operit-ohos-release-profile.cer`、`ohos-signing.properties`）保存在 git 之外并备份。`BUILDING.md:895`
-- 生成的按构建区分的 profile 文件写入 `apps/flutter/app/ohos/signing`，该目录被 git 忽略并视为本地构建输出。`BUILDING.md:905`
-- 已签名的构建输出复制到 `tools/release/dist/operit2-app-ohos-arm64-<release-version>.hap`。`BUILDING.md:913`
-- Flutter 命令报告 `Can't load Kernel binary` 时，清除该应用过期的 FVM 或 Flutter 快照状态，在 `apps/flutter/app` 运行 `fvm install --skip-pub-get`，再从仓库根重新运行 OpenHarmony 构建脚本。`BUILDING.md:916`
+- 全部平台使用钉死的 Operit fork 发布 3.41.10-ohos-0.0.2-beta.operit.16，在 `apps/flutter/app/.fvmrc` 中配置；FVM 把带标签的源码安装到 `.fvm/flutter_sdk`。`BUILDING.md:740`
+- 检出后在 `apps/flutter/app` 运行 `fvm install --skip-pub-get` 与 `fvm flutter precache --web --ohos`。`BUILDING.md:746`
+- 用户环境提供 FVM 4.3.0（经 Pub 缓存 bin 目录在 PATH 上）、经 Flutter 或 Dart SDK bin 目录在 PATH 上的 `dart`、指向 OpenHarmony SDK 根的 `OHOS_SDK_HOME`，以及在 PATH 上供 `hdc` 使用的所选 OpenHarmony SDK `toolchains` 目录。`BUILDING.md:751`
+- 更改用户环境变量后重启终端或 IDE，使新进程继承它们。`BUILDING.md:757`
+- Windows 本地 OpenHarmony 构建的用户环境保持 `HOS_SDK_HOME`、`OHOS_SDK_HOME` 与 `DEVECO_SDK_HOME` 稳定，均指向 `%USERPROFILE%\harmony-tools\harmonyos-sdk`。`BUILDING.md:764`
+- 用户 PATH 增加 `%USERPROFILE%\harmony-tools\commandline-tools-2.0.0.2\command-line-tools\bin`、`%USERPROFILE%\harmony-tools\ohcommandline-tools-2.0.0.2\oh-command-line-tools\bin` 与 `%LOCALAPPDATA%\Pub\Cache\bin`。`BUILDING.md:772`
+- 项目本地 OpenHarmony 属性文件 `apps/flutter/app/ohos/local.properties` 指向同一 SDK（`hwsdk.dir`）与 FVM 选定的 Flutter SDK（`flutter.sdk`）。`BUILDING.md:781`
+- SDK 根包含带全部构建组件的数字 API 目录；当前验证的布局是 `harmonyos-sdk\18` 下的 `ets`、`js`、`native`、`previewer` 与 `toolchains`。`BUILDING.md:790`
+- 不得把项目指向 `%USERPROFILE%\harmony-tools\openharmony-sdk\9`；该旧 SDK 与当前 OpenHarmony API 18 项目文件不匹配。`BUILDING.md:797`
+- FVM 选定的 SDK 暴露 `ohos` 平台与 `hap` 构建命令。`BUILDING.md:800`
+- `fvm flutter doctor -v` 报告 Flutter 与 OpenHarmony 两个工具链。`BUILDING.md:811`
+- OpenHarmony 应用模块用选定的 SDK 生成一次：在 `apps\flutter\app` 目录运行 `fvm flutter create --platforms ohos .`。`BUILDING.md:817`
+- Rust 工具链使用原生 OpenHarmony 目标 `rustup target add aarch64-unknown-linux-ohos`。`BUILDING.md:876`
+- HAP 通过仓库构建脚本从仓库根构建：`.\.venv\Scripts\python.exe tools\build_scripts\build_flutter_ohos.py --enforce-lockfile`。`BUILDING.md:882`
+- 构建脚本暂存 Rust 桥、复制 OpenHarmony Flutter 引擎 HAR 文件、为本地 API 18 SDK 表面修补 embedding HAR、清除解包的 `ohpm` embedding 包，并运行 `flutter build hap`。`BUILDING.md:885`
+- 构建脚本用 `tools/release/secrets/ohos-signing/ohos-signing.properties` 中的项目 OpenHarmony 发布签名材料签署未签名的 HAP。`BUILDING.md:888`
+- OpenHarmony 发布签名文件（`operit-ohos-release-app.p12`、`operit-ohos-release-app.cer`、`operit-ohos-release-profile.p12`、`operit-ohos-release-profile.cer`、`ohos-signing.properties`）保存在 git 之外并备份。`BUILDING.md:897`
+- 生成的按构建区分的 profile 文件写入 `apps/flutter/app/ohos/signing`，该目录被 git 忽略并视为本地构建输出。`BUILDING.md:907`
+- 已签名的构建输出复制到 `tools/release/dist/operit2-app-ohos-arm64-<release-version>.hap`。`BUILDING.md:915`
+- Flutter 命令报告 `Can't load Kernel binary` 时，清除该应用过期的 FVM 或 Flutter 快照状态，在 `apps/flutter/app` 运行 `fvm install --skip-pub-get`，再从仓库根重新运行 OpenHarmony 构建脚本。`BUILDING.md:918`
 
 ### Web
 
-- Web 前端是 `apps/flutter/app/web` 下的标准 Flutter Web 项目；专用的 `Deploy Web Experience` GitHub Actions 工作流构建该前端并把 `apps/flutter/app/build/web` 发布到 `gh-pages` 分支，供 `web.operit.app` 使用。`BUILDING.md:819`
-- 从干净检出准备 Web 构建依赖：在仓库根运行 `python -m venv .venv` 与 `npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3`。`BUILDING.md:828`
-- Web 构建依赖准备还包括在 `plugins/packages/buildin/workflow` 运行 `corepack pnpm install --frozen-lockfile`、`rustup target add wasm32-unknown-unknown`，以及 `cargo install wasm-bindgen-cli --version 0.2.122 --locked`。`BUILDING.md:831`
-- `wasm-bindgen` CLI 版本与桥的 `Cargo.lock` 匹配。`BUILDING.md:837`
-- Web 构建钩子下载钉死的 WASI SDK 与浏览器 guest 资产；首次构建要求联网；后续构建在再次校验钉死的 SHA-256 摘要后才复用缓存的 BIOS 资源。`BUILDING.md:838`
-- 本地 Web 构建使用与 GitHub Actions 相同的命令：在 `apps/flutter/app` 运行 `fvm flutter build web --release --no-wasm-dry-run --base-href /`。`BUILDING.md:847`
-- 更快的纯 Rust 检查需要同时运行两条命令，因为宿主 crate 不编译全部 Flutter Web ABI 适配器。`BUILDING.md:850`
-- 纯 Rust 检查的两条命令是 `cargo check --locked --manifest-path hosts/web/Cargo.toml --target wasm32-unknown-unknown` 与 `cargo check --locked --manifest-path apps/flutter/native/operit-flutter-bridge/Cargo.toml --target wasm32-unknown-unknown`。`BUILDING.md:852`
-- 手工触发 GitHub Pages 部署的命令是 `gh workflow run "Deploy Web Experience"`。`BUILDING.md:861`
-- 原生应用与 CLI 发布构建不编译、不复制、不打包 Web 前端 bundle；它们只暴露 Link Access 服务，用户打开 `https://web.operit.app/?accessUrl=...&token=...`。`BUILDING.md:864`
+- Web 前端是 `apps/flutter/app/web` 下的标准 Flutter Web 项目；专用的 `Deploy Web Experience` GitHub Actions 工作流构建该前端并把 `apps/flutter/app/build/web` 发布到 `gh-pages` 分支，供 `web.operit.app` 使用。`BUILDING.md:821`
+- 从干净检出准备 Web 构建依赖：在仓库根运行 `python -m venv .venv` 与 `npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3`。`BUILDING.md:830`
+- Web 构建依赖准备还包括在 `plugins/packages/buildin/workflow` 运行 `corepack pnpm install --frozen-lockfile`、`rustup target add wasm32-unknown-unknown`，以及 `cargo install wasm-bindgen-cli --version 0.2.122 --locked`。`BUILDING.md:833`
+- `wasm-bindgen` CLI 版本与桥的 `Cargo.lock` 匹配。`BUILDING.md:839`
+- Web 构建钩子下载钉死的 WASI SDK 与浏览器 guest 资产；首次构建要求联网；后续构建在再次校验钉死的 SHA-256 摘要后才复用缓存的 BIOS 资源。`BUILDING.md:840`
+- 本地 Web 构建使用与 GitHub Actions 相同的命令：在 `apps/flutter/app` 运行 `fvm flutter build web --release --no-wasm-dry-run --base-href /`。`BUILDING.md:849`
+- 更快的纯 Rust 检查需要同时运行两条命令，因为宿主 crate 不编译全部 Flutter Web ABI 适配器。`BUILDING.md:852`
+- 纯 Rust 检查的两条命令是 `cargo check --locked --manifest-path hosts/web/Cargo.toml --target wasm32-unknown-unknown` 与 `cargo check --locked --manifest-path apps/flutter/native/operit-flutter-bridge/Cargo.toml --target wasm32-unknown-unknown`。`BUILDING.md:854`
+- 手工触发 GitHub Pages 部署的命令是 `gh workflow run "Deploy Web Experience"`。`BUILDING.md:863`
+- 原生应用与 CLI 发布构建不编译、不复制、不打包 Web 前端 bundle；它们只暴露 Link Access 服务，用户打开 `https://web.operit.app/?accessUrl=...&token=...`。`BUILDING.md:866`
 
 ### Windows GNU 工具链排障
 
@@ -254,9 +254,9 @@ date: 2026-11-11
 
 ### 清理
 
-- 清理发布输出的命令是 `Remove-Item -Recurse -Force tools\release\dist, tools\release\work`。`BUILDING.md:926`
-- 清理 CLI 的 Rust 构建输出的命令是 `Remove-Item -Recurse -Force apps\cli\target`。`BUILDING.md:932`
-- 清理命令只用于构建产物（build artifacts）。`BUILDING.md:934`
+- 清理发布输出的命令是 `Remove-Item -Recurse -Force tools\release\dist, tools\release\work`。`BUILDING.md:928`
+- 清理 CLI 的 Rust 构建输出的命令是 `Remove-Item -Recurse -Force apps\cli\target`。`BUILDING.md:934`
+- 清理命令只用于构建产物（build artifacts）。`BUILDING.md:936`
 
 ## 关键符号
 
@@ -268,24 +268,24 @@ date: 2026-11-11
 - `sync_plugin_packages.py` — 重新生成插件资产，见 `plugins/tools/sync_plugin_packages.py`。`BUILDING.md:265`
 - `build_cli_linux_debian12.py` — Debian 12 容器内 Linux CLI 构建，见 `tools/build_scripts/build_cli_linux_debian12.py`。`BUILDING.md:338`
 - `build_flutter_android.py` — Android 构建，见 tools/build_scripts/build_flutter_android.py。`BUILDING.md:695`
-- `build_flutter_ohos.py` — OpenHarmony HAP 构建，见 tools/build_scripts/build_flutter_ohos.py。`BUILDING.md:880`
+- `build_flutter_ohos.py` — OpenHarmony HAP 构建，见 tools/build_scripts/build_flutter_ohos.py。`BUILDING.md:882`
 - `build_flutter_android.py`、`build_flutter_ios.py`、`build_flutter_macos.py` — 应用构建脚本，在 `pub get` 前重新生成 Dart 代理代码。`BUILDING.md:611`
-- `tools/ios-runtime/arm64/build.sh` — iOS 运行时构建脚本。`BUILDING.md:234`
+- `tools/runtime/ios/arm64/build.sh` — iOS 运行时构建脚本。`BUILDING.md:234`
 - `build_arm64_runtime.sh` — Runner 调用 iOS 运行时构建的脚本，见 `apps/flutter/app/ios/build_arm64_runtime.sh`。`BUILDING.md:234`
-- `build_rootfs_linux.sh` — iOS 开发根构建脚本，见 `tools/ios-runtime/arm64/build_rootfs_linux.sh`。`BUILDING.md:245`
-- `verify_alpine_node24.py` — 检查 iOS 运行时已安装 APK 数据库的 Node.js 主版本，见 `tools/runtime/verify_alpine_node24.py`。`BUILDING.md:242`
+- `build_rootfs_linux.sh` — iOS 开发根构建脚本，见 `tools/runtime/ios/arm64/build_rootfs_linux.sh`。`BUILDING.md:245`
+- `verify_alpine_node24.py` — 检查 iOS 运行时已安装 APK 数据库的 Node.js 主版本，见 `tools/runtime/node24/verify_alpine_node24.py`。`BUILDING.md:242`
 - `package_rootfs.py` — 校验外部提供的 AArch64 归档再发布到 Runner。`BUILDING.md:249`
 - `prepare_android_v8.py` — Gradle 构建自动运行的源码构建 V8 准备脚本，见 `tools/build_scripts/prepare_android_v8.py`。`BUILDING.md:685`
 - `build_cli_linux.py` — Debian 12 容器构建对齐打包与命名规则的参照脚本。`BUILDING.md:320`
 - `operit-runtime` 的 `build.rs` — 把生成的插件资产内嵌进每个二进制。`BUILDING.md:260`
 - `core/crates/proxy/local/Cargo.toml` — 生成 Dart 代理代码的检查入口。`BUILDING.md:620`
-- `hosts/web/Cargo.toml` — Web 纯 Rust 检查的宿主 crate 清单。`BUILDING.md:852`
-- `apps/flutter/native/operit-flutter-bridge/Cargo.toml` — Web 纯 Rust 检查的桥 crate 清单。`BUILDING.md:852`
+- `hosts/web/Cargo.toml` — Web 纯 Rust 检查的宿主 crate 清单。`BUILDING.md:854`
+- `apps/flutter/native/operit-flutter-bridge/Cargo.toml` — Web 纯 Rust 检查的桥 crate 清单。`BUILDING.md:854`
 - `GITHUB_TOKEN` 与 `GITHUB_API_URL` — `github.env` 的必需键。`BUILDING.md:118`
 - `RUST_TOOLCHAIN_VERSION` — Rust 工具链钉死版本的来源键，位于 `.github/workflows/`。`BUILDING.md:192`
 - `FVM_VERSION` — FVM 钉死版本的来源键，位于 Flutter CI 工作流。`BUILDING.md:190`
-- `OHOS_SDK_HOME` — 指向 OpenHarmony SDK 根的环境变量。`BUILDING.md:752`
-- `HOS_SDK_HOME` 与 `DEVECO_SDK_HOME` — Windows 本地 OpenHarmony 构建保持稳定的环境变量。`BUILDING.md:762`
+- `OHOS_SDK_HOME` — 指向 OpenHarmony SDK 根的环境变量。`BUILDING.md:754`
+- `HOS_SDK_HOME` 与 `DEVECO_SDK_HOME` — Windows 本地 OpenHarmony 构建保持稳定的环境变量。`BUILDING.md:764`
 - `OPERIT_LIBCLANG_DIR` — Linux 上覆盖默认 `LIBCLANG_PATH`（`/usr/lib`）的环境变量。`BUILDING.md:717`
 - `OPERIT_ANDROID_V8_NDK` — 检测 Android V8 构建用 NDK 的环境变量之一。`BUILDING.md:687`
 - `ANDROID_RELEASE_KEYSTORE_BASE64` — Android Flutter Build 要求的仓库 secret 之一。`BUILDING.md:492`
@@ -293,11 +293,11 @@ date: 2026-11-11
 - `apps/flutter/app/pubspec.lock` — Dart 依赖版本与托管包校验和的记录文件。`BUILDING.md:201`
 - `plugins/packages/buildin/workflow/pnpm-lock.yaml` — 工作流 JavaScript 依赖的解析来源。`BUILDING.md:207`
 - `resources/THIRD_PARTY_NOTICES.txt` — 从工作流 lockfile 重新生成的许可清单，不得手工编辑。`BUILDING.md:207`
-- `tools/ios-runtime/arm64/rootfs.json` — Alpine minirootfs 归档 URL 与 SHA-256 的记录文件。`BUILDING.md:240`
+- `tools/runtime/ios/arm64/rootfs.json` — Alpine minirootfs 归档 URL 与 SHA-256 的记录文件。`BUILDING.md:240`
 - `apps/flutter/app/android/gradle/wrapper/gradle-wrapper.properties` — Gradle 钉死版本的来源文件。`BUILDING.md:195`
 - `tools/release/secrets/android-signing.properties` — Android 发布签名文件。`BUILDING.md:107`
 - `tools/release/secrets/operit2-release.keystore` — Android 发布 keystore，保存在 git 之外并备份。`BUILDING.md:641`
-- `tools/release/secrets/ohos-signing/ohos-signing.properties` — OpenHarmony 发布签名材料。`BUILDING.md:889`
+- `tools/release/secrets/ohos-signing/ohos-signing.properties` — OpenHarmony 发布签名材料。`BUILDING.md:891`
 - `docs/release-versioning.md` — 版本、tag、构建号与更新器资产规则的定义文件。`BUILDING.md:595`
 - `requiredOperitAndroidRuntimeLibraries` — 缺失 Android 运行时产物时失败的 Gradle 检查。`BUILDING.md:672`
 - `liboperit_busybox.so`、`liboperit_proot.so`、`rootfs.tar.gz.bin` — CI 产生且要求 WSL 的 Android 运行时产物。`BUILDING.md:672`
@@ -314,17 +314,17 @@ date: 2026-11-11
 6. 云端组合：触发所需平台工作流 → 等每个选定工作流成功 → 每个运行各用一个 `--run-id` 经 `download_action_artifacts.py` 收集进 `tools/release/dist` → 只在文件就绪可发布时运行 `publish_dist.py`。`BUILDING.md:449`
 7. Android 本地链前提：在 CI 之外构建 Android APK 需要 CI 运行器隐式提供的额外前提。`BUILDING.md:647`
 8. Android 本地链构建：`build_flutter_android.py --build-name 2.0.0 --build-number 11` 运行插件打包、Rust 桥交叉构建与 Gradle `assembleRelease`，并写入 `tools/release/dist/operit2-app-android-arm64-v8a-<release-version>.apk`。`BUILDING.md:695`
-9. OpenHarmony 链准备：检出后在 `apps/flutter/app` 运行 `fvm install --skip-pub-get` 与 `fvm flutter precache --web --ohos`。`BUILDING.md:744`
-10. OpenHarmony 链目标：Rust 工具链使用原生 OpenHarmony 目标 `rustup target add aarch64-unknown-linux-ohos`。`BUILDING.md:874`
-11. OpenHarmony 链构建：`build_flutter_ohos.py --enforce-lockfile` 暂存 Rust 桥、复制引擎 HAR、修补 embedding HAR 并运行 `flutter build hap`。`BUILDING.md:883`
-12. OpenHarmony 链签名：构建脚本用 `tools/release/secrets/ohos-signing/ohos-signing.properties` 中的项目 OpenHarmony 发布签名材料签署未签名的 HAP。`BUILDING.md:886`
-13. OpenHarmony 链输出：已签名的构建输出复制到 `tools/release/dist/operit2-app-ohos-arm64-<release-version>.hap`。`BUILDING.md:913`
-14. Web 链准备：在仓库根运行 `python -m venv .venv` 与 `npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3`。`BUILDING.md:828`
-15. Web 链依赖：在 `plugins/packages/buildin/workflow` 运行 `corepack pnpm install --frozen-lockfile`，再加 `rustup target add wasm32-unknown-unknown` 与 `cargo install wasm-bindgen-cli --version 0.2.122 --locked`。`BUILDING.md:831`
-16. Web 链构建：在 `apps/flutter/app` 运行 `fvm flutter build web --release --no-wasm-dry-run --base-href /`。`BUILDING.md:847`
-17. Web 链发布：`Deploy Web Experience` 工作流把 `apps/flutter/app/build/web` 发布到 `gh-pages` 分支，供 `web.operit.app` 使用。`BUILDING.md:819`
-18. iOS 运行时链根：`sudo bash tools/ios-runtime/arm64/build_rootfs_linux.sh` 构建完整开发根；产物 `Runner/arm64-rootfs.tar.gz` 与 SHA-256 sidecar 由 iOS 工作流消费。`BUILDING.md:245`
-19. iOS 运行时链构建：`tools/ios-runtime/arm64/build.sh` 构建宿主 CLI、设备/模拟器静态库与 `OperitArm64.xcframework`。`BUILDING.md:234`
+9. OpenHarmony 链准备：检出后在 `apps/flutter/app` 运行 `fvm install --skip-pub-get` 与 `fvm flutter precache --web --ohos`。`BUILDING.md:746`
+10. OpenHarmony 链目标：Rust 工具链使用原生 OpenHarmony 目标 `rustup target add aarch64-unknown-linux-ohos`。`BUILDING.md:876`
+11. OpenHarmony 链构建：`build_flutter_ohos.py --enforce-lockfile` 暂存 Rust 桥、复制引擎 HAR、修补 embedding HAR 并运行 `flutter build hap`。`BUILDING.md:885`
+12. OpenHarmony 链签名：构建脚本用 `tools/release/secrets/ohos-signing/ohos-signing.properties` 中的项目 OpenHarmony 发布签名材料签署未签名的 HAP。`BUILDING.md:888`
+13. OpenHarmony 链输出：已签名的构建输出复制到 `tools/release/dist/operit2-app-ohos-arm64-<release-version>.hap`。`BUILDING.md:915`
+14. Web 链准备：在仓库根运行 `python -m venv .venv` 与 `npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3`。`BUILDING.md:830`
+15. Web 链依赖：在 `plugins/packages/buildin/workflow` 运行 `corepack pnpm install --frozen-lockfile`，再加 `rustup target add wasm32-unknown-unknown` 与 `cargo install wasm-bindgen-cli --version 0.2.122 --locked`。`BUILDING.md:833`
+16. Web 链构建：在 `apps/flutter/app` 运行 `fvm flutter build web --release --no-wasm-dry-run --base-href /`。`BUILDING.md:849`
+17. Web 链发布：`Deploy Web Experience` 工作流把 `apps/flutter/app/build/web` 发布到 `gh-pages` 分支，供 `web.operit.app` 使用。`BUILDING.md:821`
+18. iOS 运行时链根：`sudo bash tools/runtime/ios/arm64/build_rootfs_linux.sh` 构建完整开发根；产物 `Runner/arm64-rootfs.tar.gz` 与 SHA-256 sidecar 由 iOS 工作流消费。`BUILDING.md:248`
+19. iOS 运行时链构建：`tools/runtime/ios/arm64/build.sh` 构建宿主 CLI、设备/模拟器静态库与 `OperitArm64.xcframework`。`BUILDING.md:234`
 20. GNU 排障链汇编器：复制 `as.exe` 与 `ar.exe` 进 self-contained 目录。`BUILDING.md:138`
 21. GNU 排障链汇编器维护：`as.exe` 修复在每次 `rustup update` 后重新应用。`BUILDING.md:140`
 22. GNU 排障链编译器：把 `cc` 指向真正的 MinGW 或 Cygwin GCC，或改用 MSVC 工具链。`BUILDING.md:158`
@@ -338,6 +338,6 @@ date: 2026-11-11
 ## 来源
 
 - seed 文件：`BUILDING.md`（标题 Building Operit2）。`BUILDING.md:1`
-- 本页全部事实来自 `BUILDING.md` 的文档陈述；钉死值的来源文件（`.fvmrc`、`pubspec.yaml`、CI 工作流、`gradle-wrapper.properties` 等）本页未逐项复核，表中的来源列转述文档表格。`BUILDING.md:189`
+- 本页全部事实来自 `BUILDING.md` 的文档陈述；钉死值的来源文件（`.fvmrc`、`pubspec.yaml`、CI 工作流、`gradle-wrapper.properties` 等）本页未逐项复核，表中的来源列转述文档表格。`BUILDING.md:191`
 - `BUILDING.md` 中的钉死值、命令与流程是文档记载的 repository build contract（仓库构建契约），本页按文档原样转述，未把文档声明写成已验证的实现行为。`BUILDING.md:182`
 - 本页未作全仓零命中类否定结论；唯一否定性表述（OpenHarmony 尚无 GitHub Actions 工作流）直接转述文档原文。`BUILDING.md:501`

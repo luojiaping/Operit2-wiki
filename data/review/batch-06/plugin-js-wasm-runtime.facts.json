@@ -217,11 +217,11 @@
   },
   {
     "fact": "loadToolPkgFromMarketFile 已删除，市场文件加载改由 RuntimePackageManager 的导入路径直接调 loadToolPkgFromArchiveBytes",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5211"
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5219"
   },
   {
     "fact": "市场文件加载以 ToolPkgSourceType::MARKET 标记来源",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5208"
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5216"
   },
   {
     "fact": "非内置加载时，归档要求的安装范围与传入范围不一致时返回错误",
@@ -353,47 +353,47 @@
   },
   {
     "fact": "插件 JS 运行时类型声明文件 quickjs-runtime.d.ts 声明 QuickJsTimerHandler 类型",
-    "ref": "plugins/types/quickjs-runtime.d.ts:20"
+    "ref": "plugins/types/v200/quickjs-runtime.d.ts:20"
   },
   {
     "fact": "quickjs-runtime.d.ts 把 global 声明为 globalThis 的别名",
-    "ref": "plugins/types/quickjs-runtime.d.ts:2"
+    "ref": "plugins/types/v200/quickjs-runtime.d.ts:2"
   },
   {
     "fact": "quickjs-runtime.d.ts 声明 VerboseLogLevel 为 1 至 6 的数字",
-    "ref": "plugins/types/quickjs-runtime.d.ts:6"
+    "ref": "plugins/types/v200/quickjs-runtime.d.ts:6"
   },
   {
     "fact": "Console 的 verbose 接受 VerboseLogLevel 与任意数据",
-    "ref": "plugins/types/quickjs-runtime.d.ts:10"
+    "ref": "plugins/types/v200/quickjs-runtime.d.ts:10"
   },
   {
     "fact": "quickjs-runtime.d.ts 声明 setTimeout，返回 number 计时器 id",
-    "ref": "plugins/types/quickjs-runtime.d.ts:22"
+    "ref": "plugins/types/v200/quickjs-runtime.d.ts:22"
   },
   {
     "fact": "quickjs-runtime.d.ts 声明 clearTimeout 取消计时器",
-    "ref": "plugins/types/quickjs-runtime.d.ts:23"
+    "ref": "plugins/types/v200/quickjs-runtime.d.ts:23"
   },
   {
     "fact": "quickjs-runtime.d.ts 声明 setInterval",
-    "ref": "plugins/types/quickjs-runtime.d.ts:24"
+    "ref": "plugins/types/v200/quickjs-runtime.d.ts:24"
   },
   {
     "fact": "quickjs-runtime.d.ts 声明 clearInterval",
-    "ref": "plugins/types/quickjs-runtime.d.ts:25"
+    "ref": "plugins/types/v200/quickjs-runtime.d.ts:25"
   },
   {
     "fact": "quickjs-runtime.d.ts 声明 queueMicrotask",
-    "ref": "plugins/types/quickjs-runtime.d.ts:26"
+    "ref": "plugins/types/v200/quickjs-runtime.d.ts:26"
   },
   {
     "fact": "Storage 声明 getItem、setItem、removeItem、clear、key 与只读 length",
-    "ref": "plugins/types/quickjs-runtime.d.ts:33"
+    "ref": "plugins/types/v200/quickjs-runtime.d.ts:33"
   },
   {
     "fact": "quickjs-runtime.d.ts 声明 localStorage、sessionStorage 与 performance 全局",
-    "ref": "plugins/types/quickjs-runtime.d.ts:41"
+    "ref": "plugins/types/v200/quickjs-runtime.d.ts:41"
   },
   {
     "fact": "ToolPkgLoader 的加载入口不再接收 VisualFileSystem 参数，归档字节由调用方直接传入",

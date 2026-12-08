@@ -67,22 +67,22 @@ date: 2026-11-11
 - 进度节流间隔 `OPERIT1_PROGRESS_REPORT_INTERVAL_MS` 为 250 毫秒（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:103`）。
 - `observeOperit1SnapshotImportProgress` 返回导入进度的 `StateFlow` 供订阅（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:218`）。
 - 导入进度经 `operit1SnapshotImportProgressFlow().set_value` 发布（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:235`）。
-- 聊天数据库条目 `ENTRY_DATABASE` 暂存到 `OPERIT1_SNAPSHOT_SQLITE_INSPECTION_PATH`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:973`）。
-- WAL 与 SHM 边车仅当快照中存在对应条目时才暂存（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:956`）。
-- 暂存的聊天库经 sqliteHost 的 `openSqliteDatabase` 打开，再经 `prepareOperit1RoomImport` 规范化（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:990`）。
-- 暂存条目经 `writeArchiveEntryToStorage` 写入暂存路径，操作完成后经 storageHost 的 `delete` 删除（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:939`）。
-- 聊天解析用 `buildChatArchiveFromOperit1Database` 从旧库构建归档（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:711`）。
-- 角色与记忆导入由 chats 阶段的 importChatDatabase 内调 `importCharactersAndMemory` 完成（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:717`）。
-- 归档绑定由 `resolveOperit1ArchiveBindings` 解析（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:718`）。
-- 归档绑定由 `publishOperit1ArchiveBindings` 发布（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:759`）。
-- 聊天归档经 ChatHistoryManager 的 `importChatArchiveWithProgress` 写入并带进度回调（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:743`）。
-- `importTokenStatistics` 仅当源 schema 为 `Operit1RoomSchemaVersion::V21` 时导入，否则返回 (0, 0)（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:783`）。
-- token 用量从 `token_usage_records` 表读取（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:794`）。
-- 定价模型从 `token_stats_models` 表读取（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:806`）。
-- 文件复制按 `buildSnapshotFileCopyPlan` 逐条进行（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:870`）。
-- 复制经 `copyEntriesTo` 逐条回调，由 `writeArchiveReaderToStorage` 写入目标存储（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:886`）。
-- 导入器文件末尾用 `include!` 引入 6 个 `operit1` 子文件，子文件内的映射表与转换细节不在本页 seed 内（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:1010`）。
-- 导入器文件末尾还用 `include!` 引入 `Operit1CharacterPluginMigration.rs`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:1019`）。
+- 聊天数据库条目 `ENTRY_DATABASE` 暂存到 `OPERIT1_SNAPSHOT_SQLITE_INSPECTION_PATH`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:966`）。
+- WAL 与 SHM 边车仅当快照中存在对应条目时才暂存（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:949`）。
+- 暂存的聊天库经 sqliteHost 的 `openSqliteDatabase` 打开，再经 `prepareOperit1RoomImport` 规范化（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:983`）。
+- 暂存条目经 `writeArchiveEntryToStorage` 写入暂存路径，操作完成后经 storageHost 的 `delete` 删除（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:932`）。
+- 聊天解析用 `buildChatArchiveFromOperit1Database` 从旧库构建归档（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:704`）。
+- 角色与记忆导入由 chats 阶段的 importChatDatabase 内调 `importCharactersAndMemory` 完成（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:710`）。
+- 归档绑定由 `resolveOperit1ArchiveBindings` 解析（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:711`）。
+- 归档绑定由 `publishOperit1ArchiveBindings` 发布（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:752`）。
+- 聊天归档经 ChatHistoryManager 的 `importChatArchiveWithProgress` 写入并带进度回调（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:736`）。
+- `importTokenStatistics` 仅当源 schema 为 `Operit1RoomSchemaVersion::V21` 时导入，否则返回 (0, 0)（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:776`）。
+- token 用量从 `token_usage_records` 表读取（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:787`）。
+- 定价模型从 `token_stats_models` 表读取（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:799`）。
+- 文件复制按 `buildSnapshotFileCopyPlan` 逐条进行（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:863`）。
+- 复制经 `copyEntriesTo` 逐条回调，由 `writeArchiveReaderToStorage` 写入目标存储（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:879`）。
+- 导入器文件末尾用 `include!` 引入 6 个 `operit1` 子文件，子文件内的映射表与转换细节不在本页 seed 内（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:1003`）。
+- 导入器文件末尾还用 `include!` 引入 `Operit1CharacterPluginMigration.rs`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:1012`）。
 
 ### 单个模型配置导入
 
@@ -99,14 +99,13 @@ date: 2026-11-11
 
 - 导入只统计含非未采纳键的偏好文件，未采纳键由 `isOperit1UnadoptedPreferenceKey` 过滤（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:580`）。
 - `user_preferences` 文件先跑 UserPreferencesManager 的 `migratePreferences`(1)，再经 `UserPreferencesManager::store` 写入（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:601`）。
-- `ENTRY_USER_PREFERENCES` 在写入前还跑 `migratePreferences`(2) 与 `migratePreferences`(3)（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:638`）。
+- `ENTRY_USER_PREFERENCES` 在写入前还跑 `migratePreferences`(2) 与 `migratePreferences`(3)（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:631`）。
 - `api_settings` 文件跑 ApiPreferences 的 `migratePreferences`(1) 后经 `ApiPreferences::store` 写入（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:607`）。
 - `github_auth` 文件先跑 `migrateOperit1GitHubUserInfo`，再跑 GitHubAuthPreferences 的 `migratePreferences`(1)（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:614`）。
-- `current_chat_id` 文件写入 `CoreNodeStateStore`，路径为 `CURRENT_CHAT_ID_PREFERENCES_PATH`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:618`）。
-- 其余偏好文件默认写入 `PreferencesDataStore::newWithStoragePath(self.storageHost.clone(), filePath)`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:626`）。
-- 非字符串偏好值经 `toTargetNativePreferenceEntry` 转为目标原生条目（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:632`）。
-- 导入时 `active_theme_config_id` 置为 `Value::Null`，因为导入的普通外观不属于目标已选保存主题（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:650`）。
-- 偏好存储的落盘实现见 [[core-persistence-store|持久化——store 聚合 crate]]（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:626`）。
+- 其余偏好文件默认写入 `PreferencesDataStore::newWithStoragePath(self.storageHost.clone(), filePath)`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:619`）。
+- 非字符串偏好值经 `toTargetNativePreferenceEntry` 转为目标原生条目（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:625`）。
+- 导入时 `active_theme_config_id` 置为 `Value::Null`，因为导入的普通外观不属于目标已选保存主题（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:643`）。
+- 偏好存储的落盘实现见 [[core-persistence-store|持久化——store 聚合 crate]]（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:619`）。
 
 ### 插件注册表
 
@@ -185,8 +184,8 @@ date: 2026-11-11
 6. preferences 阶段调 `importDataStorePreferences`，进度 0.50（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:440`）。
 7. files 阶段调 `importSnapshotFiles`，进度 0.60（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:450`）。
 8. chats 阶段调 `importChatDatabase`，随后调 `importTokenStatistics`，进度 0.64（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:456`）。
-9. 聊天库经 `withStagedOperit1ChatDatabase` 暂存到检查路径（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:968`）。
-10. 暂存库经 `openSqliteDatabase` 打开、经 `prepareOperit1RoomImport` 规范化后导入（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:990`）。
+9. 聊天库经 `withStagedOperit1ChatDatabase` 暂存到检查路径（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:961`）。
+10. 暂存库经 `openSqliteDatabase` 打开、经 `prepareOperit1RoomImport` 规范化后导入（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:983`）。
 11. 导入完成时发布 `completed` 进度，progress 为 1.0（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:198`）。
 
 ### 会话创建前钩子分发

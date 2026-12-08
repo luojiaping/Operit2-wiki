@@ -381,27 +381,27 @@
 },
 {
 "fact": "测试断言下载与读取共享同一 VFS 路径，未知路径下载返回错误",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:577"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:576"
 },
 {
 "fact": "测试断言同一资源经 `/operitapp` 路径、`/app` 路径与相对路径解析后读出同一内容",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:725"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:726"
 },
 {
 "fact": "测试断言经 `/app` 写入的文件可经 `/operitapp` 读出同一内容",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:770"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:771"
 },
 {
 "fact": "测试断言 `fileInfo` 回显调用者使用的 VFS 根路径",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:781"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:782"
 },
 {
 "fact": "测试断言根目录列表含 `operitapp`，不含 `app`、`mnt`、`sdcard`、`data`",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:792"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:793"
 },
 {
 "fact": "测试经 `storageLocationPath` 把临时目录解析为当前 host 挂载根下的 VFS 路径，写入后断言 `fileInfo` 回显同一路径",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:895"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:896"
 },
 {
 "fact": "`ROOT_APP`、`ROOT_MNT`、`ROOT_OPERITAPP`、`ROOT_VIRTUAL`、`ROOT_SDCARD`、`ROOT_DATA` 的值分别为 `app`、`mnt`、`operitapp`、`virtual`、`sdcard`、`data`",

@@ -68,7 +68,7 @@ AI 相互对话声明了 env：`AI_API_BASE_URL`、`AI_API_KEY`、`AI_MODEL_NAME
 根 tsconfig 的 outDir 是 `../../.out/buildin`（`plugins/packages/buildin/tsconfig.json:8`）。
 目录包以 manifest.json 声明 `toolpkg_id` 与 `main` 入口（`plugins/packages/buildin/character_cards/manifest.json:6`）。
 目录包清单声明 `main` 为 `dist/main.js`，磁盘上存在该文件（`plugins/packages/buildin/character_cards/manifest.json:6`）。
-目录包自带 tsconfig，以 change_review 为例其 include 为 `src/**/*.ts`（`plugins/packages/buildin/change_review/tsconfig.json:13`）。
+目录包自带 tsconfig，以 change_review 为例其 include 为 `src/**/*.ts`（`plugins/packages/buildin/change_review/tsconfig.json:12`）。
 目录包可带 `subpackages`，角色卡含 `character_memory` 子包，入口是 `dist/tools.js`（`plugins/packages/buildin/character_cards/manifest.json:20`）。
 目录包可声明 `wasm_modules`（`plugins/packages/buildin/character_cards/manifest.json:41`）。
 目录包的 `resources` 声明资源文件（`plugins/packages/buildin/character_cards/manifest.json:24`）。
@@ -82,8 +82,8 @@ AI 相互对话声明了 env：`AI_API_BASE_URL`、`AI_API_KEY`、`AI_MODEL_NAME
 
 ### character_cards 为什么这么大
 
-角色卡的 src/ 共 107 个文件，其中 .ts 文件 104 个、合计 16518 行（`plugins/packages/buildin/character_cards/src/main.ts:1`）。
-对照：工作流的 src/ 共 14 个 .ts 文件、合计 2967 行（`plugins/packages/buildin/workflow/src/main.ts:1`）。
+角色卡的 src/ 共 108 个文件，其中 .ts 文件 105 个、合计 17512 行（`plugins/packages/buildin/character_cards/src/main.ts:1`）。
+对照：工作流的 src/ 共 15 个 .ts 文件、合计 3344 行（`plugins/packages/buildin/workflow/src/main.ts:1`）。
 角色卡另有 web/ 前端 3 个文件，其中 .ts 文件 2 个、合计 283 行（`plugins/packages/buildin/character_cards/web/app.ts:1`）。
 注：角色卡 src/ 的统计按上游 0f08fd43 清点，2026-11-15 对 ff5373fb6 复核无变化（102 个文件、99 个 .ts、15830 行）；web/ 按 ff5373fb6 重清点为 3 个文件、2 个 .ts、229 行；2026-11-18 对 753366ff4 复核：src/ 仍 102 个文件、99 个 .ts、合计 15865 行，web/ 仍 3 个文件、2 个 .ts、合计 236 行；行数只计 .ts 文件（src/ 另有 3 个 .json 文件不计）；2026-11-19 对 f9b7555 复核：src/ 仍 102 个文件、99 个 .ts、合计 15925 行，web/ 仍 3 个文件、2 个 .ts、合计 236 行。
 角色卡的记忆查询结果类型是 `MemoryQueryResult`（`plugins/packages/buildin/character_cards/src/api.ts:256`）。

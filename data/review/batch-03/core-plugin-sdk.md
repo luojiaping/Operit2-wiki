@@ -43,7 +43,7 @@ ToolPkg 的执行与管理（包工具调用、MCP 桥接）见 [[core-tool-pack
 - `ToolPkgManifest` 含 `subpackages`、`themes`、`resources` 与 `wasm_modules`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:800`）。
 - `ToolPkgManifest` 含 `workspace_templates`，并以 `#[serde(flatten)]` 收纳全部扩展字段（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:807`）。
 - schema_version 省略时默认 1（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2842`）。
-- 省略 `api_version` 的清单按 1.0.0 解析（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:762`；缺省值函数见 `core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:65`）。
+- 省略 `api_version` 的清单按 1.0.0 解析（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:762`；缺省值函数见 `core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:68`）。
 - enabled_by_default 省略时默认 true（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:3078`）。
 - `ToolPkgSourceType` 只有 `ASSET`、`MARKET`、`EXTERNAL` 三种，默认 `ASSET`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:19`）。
 - `findManifestEntry` 先找根目录的 `manifest.hjson`，找不到再找 `manifest.json`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2968`）。
@@ -57,11 +57,11 @@ ToolPkg 的执行与管理（包工具调用、MCP 桥接）见 [[core-tool-pack
 - `manifest.toolpkg_id` 为空时解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1152`）。
 - `manifest.public_api` 必须引用包内已存在的 TypeScript 文件（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1162`）。
 - `manifest.main` 为空且声明了 public_api 或子包时解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1189`）。
-- 声明了子包但一个都未成功加载时解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1281`）。
+- 声明了子包但一个都未成功加载时解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1290`）。
 - wasm 模块的 `abi` 只接受 `scalar` 与 `memory`，其他值解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1367`）。
 - 一个 ToolPkg 最多注册一个 chat lifecycle hook，超过一个解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1699`）。
 - v1 契约自动补两条兼容依赖：`com.operit.workflow` 最低 0.2.0、`com.operit.character_cards` 最低 0.1.0（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2731`）。
-- 兼容提供方自身不得使用 v1 契约，否则解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2738`）。
+- 兼容提供方自身不得使用 v1 契约，否则解析失败（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2751`）。
 - validateProtectedEntryPolicy 的函数体直接返回 `Ok`，未执行保护策略校验（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2061`）。
 
 ### 包管理：三层状态与条件状态

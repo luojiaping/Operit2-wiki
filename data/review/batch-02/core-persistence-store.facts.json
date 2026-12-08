@@ -493,67 +493,67 @@
   },
   {
     "fact": "PreferencesDataStore 的字段含 path、storagePath、storageHost、encryption、syncOperationStore、syncDescriptor。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1926"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1740"
   },
   {
     "fact": "PreferencesDataStore 的字段含 changeSignal、sharedState、schema。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1931"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1745"
   },
   {
     "fact": "PreferencesDataStore::newWithStoragePath 创建同步偏好 store。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2971"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2783"
   },
   {
     "fact": "PreferencesDataStore::newWithStorage 创建同步偏好 store。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2982"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2794"
   },
   {
     "fact": "PreferencesDataStore::newEncryptedWithStorage 创建加密的同步偏好 store。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2993"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2805"
   },
   {
     "fact": "PreferencesDataStore::newNodeLocalWithStorage 创建节点本地 store。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3032"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2844"
   },
   {
     "fact": "同步 store 的 syncOperationStore 与 syncDescriptor 均存在。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3019"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2831"
   },
   {
     "fact": "节点本地 store 的 syncOperationStore 与 syncDescriptor 均为 None。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3058"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2870"
   },
   {
     "fact": "PreferencesSyncDescriptor::forStoragePath 由存储路径推导同步描述符。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2495"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2309"
   },
   {
     "fact": "同步描述符的域固定为 preferences，实体类型取自文件名去掉 .preferences.json 与 .json 后缀。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2506"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2320"
   },
   {
     "fact": "Preferences::set 在值不变时直接返回，不记变更。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1719"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1533"
   },
   {
     "fact": "Preferences::set 把每次写记为一条 set 变更。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1725"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1539"
   },
   {
     "fact": "增量写记为 increment 操作，存增量而非绝对值。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1764"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1578"
   },
   {
     "fact": "Preferences::setObjectField 只改对象的一个字段。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1799"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1613"
   },
   {
     "fact": "对象字段的变更记为 patch_object 操作。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1835"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1649"
   },
   {
     "fact": "Preferences 的 PartialEq 只比较持久化值，不比较待提交变更。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1660"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1474"
   },
   {
     "fact": "偏好 schema 版本键是 __operit_preferences_schema_version，复制元数据键是 __operit_preferences_replication。",
@@ -561,155 +561,155 @@
   },
   {
     "fact": "PreferencesDataStore::withSchema 声明当前 schema 版本与逐版本迁移回调。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3068"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2880"
   },
   {
     "fact": "readSchemaVersion 把缺失的版本键当作 0。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3273"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3085"
   },
   {
     "fact": "readSchemaVersion 接受字符串与数字两种版本写法。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3271"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3083"
   },
   {
     "fact": "存储版本高于声明版本时迁移返回 SchemaVersionTooNew。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3253"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3065"
   },
   {
     "fact": "迁移按版本逐级应用，每级迁移一次，完成后把 schema 版本键写为当前版本。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3261"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3073"
   },
   {
     "fact": "data() 在同步 store 或宿主保留偏好缓存的前提下，已缓存快照且 schema 已是最新时直接返回缓存。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3132"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2944"
   },
   {
     "fact": "PreferencesDataStore::edit 在内存中改偏好并持久化。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3385"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3174"
   },
   {
     "fact": "PreferencesDataStore::migrate 应用本地迁移或修复，不产生同步操作。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3413"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3202"
   },
   {
     "fact": "PreferencesDataStore::replace 整体替换快照并通知观察者。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3484"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3273"
   },
   {
     "fact": "PreferencesDataStore::replace 在内容不变且格式匹配时不写文件。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3526"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3315"
   },
   {
     "fact": "PreferencesDataStore::replaceRecoverably 与 replace 是同一替换路径。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3540"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3329"
   },
   {
     "fact": "PreferencesDataStore::dataFlow 返回带观察的 Flow<Preferences>。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3353"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3165"
   },
   {
-    "fact": "Flow::collectWithCancellation 先发出当前值，再在 waitChanged 报告变化后发出新值。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:352"
+    "fact": "Flow::subscribeWithCancellation 先发出当前值，再经共享观察源在源变化时发出新值（原 collectWithCancellation 与 waitChanged 阻塞收集路径已删除）。",
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:310"
   },
   {
     "fact": "StateFlow::set_value 在值不变时不通知订阅者。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:809"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:654"
   },
   {
     "fact": "StateFlow::compare_and_set 只在当前值等于 expect 时替换。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:846"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:693"
   },
   {
     "fact": "combine2 把两个 StateFlow 合并为一个派生 StateFlow。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:986"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:832"
   },
   {
     "fact": "combine5 最多合并五个 StateFlow。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1293"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1139"
   },
   {
     "fact": "CoreNodeStateStore::typedEntry 只解码请求的记录，不展开无关 JSON。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1967"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1781"
   },
   {
     "fact": "CoreNodeStateStore::delete 同时删除文件与共享快照，避免后续相同导入被缓存跳过。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2225"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2039"
   },
   {
     "fact": "CoreNodeSecretStore 存节点本地凭证与密钥，接受旧版加密文件。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2434"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2248"
   },
   {
     "fact": "encodeStoredPreferences 的 bounded 模式指无同步描述符且存储宿主不保留偏好缓存。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3574"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3363"
   },
   {
     "fact": "encodeStoredPreferences 在 bounded 模式下写紧凑 JSON，否则写 pretty JSON。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3580"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3369"
   },
   {
     "fact": "读取偏好文件不改写文件，不创建新解密密钥。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3295"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3107"
   },
   {
     "fact": "加密偏好文件以 format 字段 operit.preferences.encrypted 标识。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3652"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3440"
   },
   {
     "fact": "PreferencesSyncedEntry::fromOperation 要求同步操作的域为 preferences。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2631"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2446"
   },
   {
     "fact": "偏好事务要求 formatVersion 为 2 且至少含 2 条。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2665"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2479"
   },
   {
     "fact": "偏好事务的条目键必须唯一。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2676"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2497"
   },
   {
     "fact": "偏好同步载荷的 formatVersion 只接受 1 与 2。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2719"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2533"
   },
   {
     "fact": "复制元数据键不许作为业务条目同步。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2650"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2469"
   },
   {
     "fact": "schema 元数据键不许作为业务条目同步。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2709"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2543"
   },
   {
     "fact": "increment、patch_object、alias 操作要求 Transaction 语义。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2751"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2565"
   },
   {
     "fact": "PreferencesSyncedEntry::requireSchemaVersion 在远端 schema 版本高于本地时返回 SchemaVersionTooNew。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2810"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2624"
   },
   {
     "fact": "prepareSync、isSyncPrepared、syncSnapshot、repairSyncedSnapshot 四个同步入口委托给 Transaction::preference。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3954"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3741"
   },
   {
     "fact": "同步的插件偏好路径必须以 .preferences.json 结尾。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3762"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3550"
   },
   {
     "fact": "同步的插件偏好路径必须归 Space 所有，节点本地与临时存储不许同步偏好。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3767"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3555"
   },
   {
     "fact": "同一 storage host 与路径的偏好 store 共享同一份 shared state。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3828"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3616"
   },
   {
     "fact": "同一 storage host 与路径的偏好 store 共享同一个 change signal。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3856"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3644"
   },
   {
     "fact": "notifyChanged 递增版本号、唤醒等待者并调度订阅者回调。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3629"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3418"
   },
   {
     "fact": "UNMEASURED_DIRECT_PEER_COST 的值是 1_000_000_000。",

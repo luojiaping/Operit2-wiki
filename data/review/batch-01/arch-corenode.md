@@ -114,11 +114,11 @@ date: 2026-11-11
 
 `Agent` 通过 `list_core_nodes()` 获得节点列表，通过 `switch_core(nodeId)` 切换执行节点（`docs/core-node-space-binding-architecture.md:160`）。
 
-list_core_nodes 返回包含 `currentNodeId` 与 `nodes` 的对象（`core/crates/tool/services/src/tools/ToolRegistration.rs:190`）。
+list_core_nodes 返回包含 `currentNodeId` 与 `nodes` 的对象（`core/crates/tool/services/src/tools/ToolRegistration.rs:182`）。
 
-`nodes` 是对象数组，每项有 `nodeId`、`displayName`、`userName`、`platform`、`model`、`reachable`、`canExecute`（`core/crates/tool/services/src/tools/ToolRegistration.rs:192`）。
+`nodes` 是对象数组，每项有 `nodeId`、`displayName`、`userName`、`platform`、`model`、`reachable`、`canExecute`（`core/crates/tool/services/src/tools/ToolRegistration.rs:188`）。
 
-只有 `relayHops` 或 `relayPath` 有值时才出现在每项里（`core/crates/tool/services/src/tools/ToolRegistration.rs:200`）。
+只有 `relayHops` 或 `relayPath` 有值时才出现在每项里（`core/crates/tool/services/src/tools/ToolRegistration.rs:193`）。
 
 `list_core_nodes` 只读取本机已经同步的 `Space` 成员视图（`docs/core-node-space-binding-architecture.md:164`）。
 

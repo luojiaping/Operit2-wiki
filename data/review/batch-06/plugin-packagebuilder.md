@@ -16,13 +16,13 @@ date: 2026-11-11
 - 文档声明：包管理创作入口只准备 Skill 和包，并把需求填入聊天草稿；用户发送后才开始开发；它不自动生成、构建、安装或发布插件。`plugins/skills/buildin/PackageBuilder/SKILL.md:64`
 - 文档声明：`ToolPkg` 是 Operit 项目中用于打包和分发工具包的标准格式；它把多个相关的工具脚本、资源文件和 UI 模块打包成一个单一的、易于分发和管理的文件。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:7`
 - 文档声明：`.toolpkg` 文件本质上是一个标准的 ZIP 压缩包。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:11`
-- 文档声明：Operit2 的 ToolPkg API 支持版本为 `2.0.0`；对 `1.0.0` 和 `1.0.1` 的加载支持并不完整；Operit1 完整支持 `1.0.0` 和 `1.0.1`，这两个版本主要面向 Android，是旧版 API 形式。`plugins/skills/buildin/PackageBuilder/SKILL.md:17`
+- 文档声明：Operit2 的 ToolPkg API 支持版本为 `2.0.0` 和 `2.0.1`；对 `1.0.0` 和 `1.0.1` 的加载支持并不完整；Operit1 完整支持 `1.0.0` 和 `1.0.1`，这两个版本主要面向 Android，是旧版 API 形式。`plugins/skills/buildin/PackageBuilder/SKILL.md:17`
 - PackageBuilder 本身就是一个随软件携带的 Skill，Skill 的通用机制见 [[plugin-skills|Skills 机制]]。`plugins/skills/buildin/PackageBuilder/SKILL.md:9`
 
 ## AI 速览
 
 - `PackageBuilder` — 当前 Operit 随软件携带的插件开发 Skill。`plugins/skills/buildin/PackageBuilder/SKILL.md:9`
-- `api_version` — ToolPkg API 契约版本；Operit2 新建包显式填写 `2.0.0`。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`
+- `api_version` — ToolPkg API 契约版本；Operit2 新建包显式填写 `2.0.1`。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`
 - `schema_version` — 清单格式版本，当前为 `1`；不是 ToolPkg API 版本。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:179`
 - `toolpkg_id` — 包的唯一标识符，建议反向域名格式。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:181`
 - `version` — 插件自身的发布版本，与 `api_version`、`schema_version` 分别声明。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:182`
@@ -39,7 +39,7 @@ date: 2026-11-11
 
 ### API 版本与跨平台
 
-- 文档声明：Operit2 的 ToolPkg API 支持版本为 `2.0.0`；对 `1.0.0` 和 `1.0.1` 的加载支持并不完整。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:36`
+- 文档声明：Operit2 的 ToolPkg API 支持版本为 `2.0.0` 和 `2.0.1`；对 `1.0.0` 和 `1.0.1` 的加载支持并不完整。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:36`
 - 文档声明：Operit1 完整支持 ToolPkg API `1.0.0` 和 `1.0.1`，这两个版本主要面向 Android，是旧版 API 形式。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:34`
 - 文档声明：ToolPkg API `2.0.0` 面向多平台开发，基本所有公共接口都通过统一 host 能力提供跨平台兼容；常规功能直接使用当前版本接口，不必为每个平台重复实现。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:40`
 - 文档声明：遇到平台特异接口时，作者要明确其适用范围，考虑并验证其他平台的安装、界面与核心功能；不能把某个平台的专用能力当作所有平台都具备的接口。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:40`
@@ -55,7 +55,7 @@ date: 2026-11-11
 - 文档声明：按需查阅已安装插件通过 `Tools.Files.list` 或系统文件工具浏览 VFS 路径：`/operitapp/data/extensions/device/packages/`（本设备）、`/operitapp/data/extensions/space/packages/`（当前空间）、`/operitapp/data/cache/toolpkg/`（运行时已按需解压的缓存）。`plugins/skills/buildin/PackageBuilder/SKILL.md:45`
 - 文档声明：缓存缺失或残留旧版本时，不能据此认定安装状态或版本，也不要按包名猜缓存子目录；内置插件不保证在安装目录有独立文件。`plugins/skills/buildin/PackageBuilder/SKILL.md:49`
 - 文档声明：skill.include.json 把 `PLUGIN_CREATION_WORKFLOW.md`、`SCRIPT_DEV_GUIDE.md`、`TOOLPKG_FORMAT_GUIDE.md` 三份开发文档映射到 Skill 内的 `references/` 路径。`plugins/skills/buildin/PackageBuilder/skill.include.json:8`
-- 文档声明：skill.include.json 把 `../../../types` 映射到 Skill 内的 `types` 目录。`plugins/skills/buildin/PackageBuilder/skill.include.json:16`
+- 文档声明：skill.include.json 把 `../../../types/v201` 映射到 Skill 内的 `types` 目录。`plugins/skills/buildin/PackageBuilder/skill.include.json:16`
 
 ### 创作入口与开发目录
 
@@ -69,9 +69,9 @@ date: 2026-11-11
 
 ### 编写与构建
 
-- 文档声明：完整复制 Skill 的 `types/`，不从旧仓库或云端下载另一版声明；项目通过 `../types` 引用声明；位于 `src/` 的三斜线引用是 `../../types/index.d.ts`。`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:90`
+- 文档声明：完整复制 Skill 的 `types/`，不从旧仓库或云端下载另一版声明；项目通过 `../types/v201` 引用声明；位于 `src/` 的三斜线引用是 `../../types/v201/index.d.ts`。`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:92`
 - 文档声明：TypeScript 输出可读的 CommonJS JavaScript；Compose UI 保留 `ctx.UI.*` 界面声明和回调，由运行时完成 Compose 编译与缓存；交付文件供用户直接编辑，不生成 Compose 内部预编译产物。`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:91`
-- 文档声明：网络、文件与终端操作使用 `Tools.Network`、`Tools.Files`、`Tools.System.terminal` 及其 host API；不要用平台分支实现另一套插件运行链路；声明文件的存在不代表当前 host 实现了所有能力。`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:92`
+- 文档声明：网络、文件与终端操作使用 `Tools.Network`、`Tools.Files`、`Tools.System.terminal` 及其 host API；不要用平台分支实现另一套插件运行链路；声明文件的存在不代表当前 host 实现了所有能力。`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:94`
 - 文档声明：package.json 示例声明开发依赖 `typescript` 为 `^5.0.0`，构建命令为 `tsc -p tsconfig.json`。`plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:64`
 - 文档声明：`tsconfig.json` 示例的 `target` 为 `es2020`，`module` 为 `commonjs`，`lib` 为 `es2020`，`rootDir` 为 `src`，`outDir` 为 `dist`。`plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:74`
 - 文档声明：CommonJS 对应当前运行时模块加载方式；不能把构建时使用的 Node.js 当作脚本执行宿主。`plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:90`
@@ -114,9 +114,9 @@ date: 2026-11-11
 ### 清单 manifest 字段
 
 - 文档声明：清单支持 `manifest.json`（标准 JSON 格式）与 `manifest.hjson`（HJSON 格式，支持注释和更宽松的语法）两种格式，清单字段的解析见 [[plugin-manifest|清单 manifest 与安装作用域]]。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:84`
-- 文档声明：完整示例 manifest 中 `schema_version` 为 `1`，`api_version` 为 `2.0.0`，`toolpkg_id` 为 `com.operit.windows_bundle`。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:91`
+- 文档声明：完整示例 manifest 中 `schema_version` 为 `1`，`api_version` 为 `2.0.1`，`toolpkg_id` 为 `com.operit.windows_bundle`。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:91`
 - 文档声明：`schema_version` 是清单格式版本，当前为 `1`；不是 ToolPkg API 版本。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:179`
-- 文档声明：`api_version` 是 ToolPkg API 契约版本；Operit2 新建包显式填写 `2.0.0`；省略时按旧版 `1.0.0` 契约加载，启用对应适配和运行依赖；`1.0.0`、`1.0.1` 的兼容加载支持并不完整。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`
+- 文档声明：`api_version` 是 ToolPkg API 契约版本；Operit2 新建包显式填写 `2.0.1`；省略时按旧版 `1.0.0` 契约加载，启用对应适配和运行依赖；`1.0.0`、`1.0.1` 的兼容加载支持并不完整。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`
 - 文档声明：`toolpkg_id` 是包的唯一标识符，建议使用反向域名格式，如 `com.operit.windows_bundle`。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:181`
 - 文档声明：`version` 是插件自身的发布版本，建议使用语义化版本，如 `0.2.0`；与 `api_version`、`schema_version` 分别声明。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:182`
 - 文档声明：`main` 是 ToolPkg 主入口脚本路径，相对于 ZIP 根目录，用于执行注册函数；`main` 为必填字段。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:184`
@@ -220,9 +220,9 @@ date: 2026-11-11
 
 ### 旧版迁移检查
 
-- 文档声明：为 Operit2 新建 ToolPkg 要显式声明 `"api_version": "2.0.0"`，使用本 Skill 的当前版本类型；不能把旧版兼容加载当作完整支持，也不能只修改旧包版本号就宣称完成迁移。`plugins/skills/buildin/PackageBuilder/SKILL.md:19`
+- 文档声明：为 Operit2 新建 ToolPkg 要显式声明 `"api_version": "2.0.1"`，使用本 Skill 的当前版本类型；不能把旧版兼容加载当作完整支持，也不能只修改旧包版本号就宣称完成迁移。`plugins/skills/buildin/PackageBuilder/SKILL.md:19`
 - 文档声明：解析器接受旧版本号不等于完整实现旧接口；旧包需要逐项验证所用能力，不能仅凭导入成功宣称兼容；迁移旧包需要同步检查接口、路径和平台语义，不能只修改版本号。`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:7`
-- 文档声明：在 Operit2 创建插件时显式填写 `"api_version": "2.0.0"`：ToolPkg 写在 manifest 中，独立脚本包写在 `METADATA` 根对象中（JSON/HJSON 脚本包写在元数据根对象中）；接口以随 Operit 插件开发套件携带的当前版本类型为准；省略该字段的脚本包与 ToolPkg 一律按 `1.0.0` 兼容契约解析和执行；支持显式声明 `1.0.0`、`1.0.1`、`2.0.0`，其他版本或非字符串值会被拒绝；ToolPkg 内的子包使用所属 manifest 的版本；不能通过仅改 manifest 版本号把旧 Android 插件视为已完成迁移；需要检查实际接口与平台行为。`plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:13`
+- 文档声明：在 Operit2 创建插件时显式填写 `"api_version": "2.0.1"`：ToolPkg 写在 manifest 中，独立脚本包写在 `METADATA` 根对象中（JSON/HJSON 脚本包写在元数据根对象中）；接口以随 Operit 插件开发套件携带的当前版本类型为准；省略该字段的脚本包与 ToolPkg 一律按 `1.0.0` 兼容契约解析和执行；支持显式声明 `1.0.0`、`1.0.1`、`2.0.0`、`2.0.1`，其他版本或非字符串值会被拒绝；ToolPkg 内的子包使用所属 manifest 的版本；不能通过仅改 manifest 版本号把旧 Android 插件视为已完成迁移；需要检查实际接口与平台行为。`plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:13`
 - 文档声明：接受某个版本号、成功导入包和完整支持该版本的接口是不同的事情；旧包迁移不能只改版本号，还需检查接口、路径与平台行为。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:38`
 - 文档声明：省略 `api_version` 时按旧版 `1.0.0` 契约加载，启用对应适配和运行依赖；`1.0.0`、`1.0.1` 的兼容加载支持并不完整。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`
 
@@ -253,7 +253,7 @@ date: 2026-11-11
 ## 关键符号
 
 - `PackageBuilder` — 当前 Operit 随软件携带的插件开发 Skill。`plugins/skills/buildin/PackageBuilder/SKILL.md:9`
-- `api_version` — ToolPkg API 契约版本；Operit2 新建包显式填写 `2.0.0`。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`
+- `api_version` — ToolPkg API 契约版本；Operit2 新建包显式填写 `2.0.1`。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`
 - `schema_version` — 清单格式版本，当前为 `1`。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:179`
 - `toolpkg_id` — 包的唯一标识符，建议反向域名格式。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:181`
 - `version` — 插件自身的发布版本，与 `api_version`、`schema_version` 分别声明。`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:182`
@@ -289,7 +289,7 @@ date: 2026-11-11
 1. 包管理"快速创作你的插件"准备 Operit 插件开发套件、设为 AI 可见、确认 `operit_editor` 已启用，需求填入聊天草稿。`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:17`
 2. 调用 `execute_cli_command`，参数 `["skill", "show", "PackageBuilder"]`，读取 Skill 真实目录；用 `get_terminal_info` 与终端 host 信息确定用户同意的 `<dev_root>`。`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:65`
 3. 确定稳定的 package id，在 `<dev_root>/<package_id>/` 保存项目，把本 Skill 的 `types/` 完整复制到 `<dev_root>/types/`。`plugins/skills/buildin/PackageBuilder/SKILL.md:56`
-4. 用 TypeScript 编写源码并输出 CommonJS JavaScript，保留 `.ts`、`tsconfig.json` 和最终产物。`plugins/skills/buildin/PackageBuilder/SKILL.md:58`
+4. 用 TypeScript 编写源码并输出 CommonJS JavaScript，保留 `.ts`、`tsconfig.json` 和最终产物。`plugins/skills/buildin/PackageBuilder/SKILL.md:60`
 5. 按 `manifest` 清单路径打包：`Tools.Files.zip(sourceVfsPath, artifactVfsPath, false)` 生成不含外层目录的 `.toolpkg` 归档，manifest 位于 ZIP 根目录。`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:94`
 6. 调用 `operit_editor` 执行 `["package", "import", "<artifact_host_path>"]` 导入成品，再执行 `["package", "enable", "<package_id>"]` 启用。`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:98`
 7. 用 ["package", "list"] 与 `["package", "show", "<runtime_package_name>"]` 核对真实工具名与 `enabled` 状态。`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:110`

@@ -12,76 +12,76 @@
     "ref": "core/crates/node/peer-link/src/lib.rs:18"
   },
   {
-    "fact": "`PeerTransport` 选择 Host 传输方式而非另一种应用协议，含 `Http`、`WebSocket`、`Tcp`、`Serial`、`Bluetooth`、`Relay` 六种载体。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:26"
+    "fact": "`PeerTransport` 选择 Host 传输方式而非另一种应用协议，含 `Http`、`WebSocket`、`Tcp`、`Serial`、`Bluetooth`、`Relay`、`Ice` 七种载体。",
+    "ref": "core/crates/node/peer-link/src/lib.rs:27"
   },
   {
     "fact": "`PeerListenerCapabilities` 列出独立可用的入站 peer 传输与 LAN 发现，含 `transports` 与 `discoveryAdvertisement` 两个字段。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:33"
+    "ref": "core/crates/node/peer-link/src/lib.rs:34"
   },
   {
     "fact": "`PeerEndpoint` 含 `nodeId` 与 `address`，`nodeId` 只是寻址元数据，绝不是身份或授权证明。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:41"
+    "ref": "core/crates/node/peer-link/src/lib.rs:42"
   },
   {
     "fact": "`PeerMessage` 是 untagged 枚举，分 `Request` 与 `Response` 两向，保留已有的 Call、Watch、Push 操作信封。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:50"
+    "ref": "core/crates/node/peer-link/src/lib.rs:51"
   },
   {
     "fact": "PeerMessage 的 `decode` 先由 `MessageDirection::read` 一次判定方向，不做推测性请求解码。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:57"
+    "ref": "core/crates/node/peer-link/src/lib.rs:58"
   },
   {
     "fact": "`decodeOwned` 直接从单个自有传输帧保留二进制参数。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:65"
+    "ref": "core/crates/node/peer-link/src/lib.rs:66"
   },
   {
     "fact": "MessageDirection 的 `read` 扫描 MessagePack 的 `body` 字段，再查 `result` 字段：存在为 Response，不存在为 Request。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:86"
+    "ref": "core/crates/node/peer-link/src/lib.rs:87"
   },
   {
     "fact": "`PeerConnection` 要求实现保持消息顺序，并在 receive 取消后保留未完整输入。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:96"
+    "ref": "core/crates/node/peer-link/src/lib.rs:97"
   },
   {
     "fact": "PeerConnection 的 `remoteAddress` 默认返回 None，返回的是实际接入来源，不是客户端自报的身份或地址。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:101"
+    "ref": "core/crates/node/peer-link/src/lib.rs:102"
   },
   {
     "fact": "`receive` 返回 None 表示连接已结束，而不是当前无消息。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:107"
+    "ref": "core/crates/node/peer-link/src/lib.rs:108"
   },
   {
     "fact": "`close` 是幂等的，会唤醒等待中的 I/O；丢弃连接也必须释放 Host 资源。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:109"
+    "ref": "core/crates/node/peer-link/src/lib.rs:110"
   },
   {
     "fact": "`PeerListener` 只接受连接，接受连接绝不意味着鉴权或配对成功。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:114"
+    "ref": "core/crates/node/peer-link/src/lib.rs:115"
   },
   {
     "fact": "PeerListener 的 `localAddress` 返回实际绑定的 socket，含 Host 选定的端口；非网络传输没有 socket 地址。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:117"
+    "ref": "core/crates/node/peer-link/src/lib.rs:118"
   },
   {
     "fact": "`accept` 返回 None 表示监听器已关闭；已接受连接的远端身份仍是不可信的运行时输入。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:120"
+    "ref": "core/crates/node/peer-link/src/lib.rs:121"
   },
   {
     "fact": "`PeerLink` 是传输契约，I/O 使用显式传入的 Host。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:131"
+    "ref": "core/crates/node/peer-link/src/lib.rs:132"
   },
   {
     "fact": "PeerLink 的 `connect` 接收显式传入的 `HostManager`、`source`、`target` 与 `transport`。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:134"
+    "ref": "core/crates/node/peer-link/src/lib.rs:135"
   },
   {
     "fact": "`listen` 只需本地 endpoint，远端 endpoint 在 accept 时到达。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:138"
+    "ref": "core/crates/node/peer-link/src/lib.rs:139"
   },
   {
     "fact": "`serialFrameCounters` 返回 `[u32; 4]`，依次为有效帧、CRC 错误、噪声字节、过期未完整 UART 帧。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:147"
+    "ref": "core/crates/node/peer-link/src/lib.rs:148"
   },
   {
     "fact": "`HostPeerLink` 由 transport 子模块提供并在 lib.rs 重导出。",
@@ -89,39 +89,39 @@
   },
   {
     "fact": "`detectTransport` 用一次即弃 TCP 连接判定对端说哪种 Link 载体。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:160"
+    "ref": "core/crates/node/peer-link/src/lib.rs:161"
   },
   {
     "fact": "配对可从裸 `ip:port` 开始，无需用户先选传输方式。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:152"
+    "ref": "core/crates/node/peer-link/src/lib.rs:153"
   },
   {
     "fact": "探测 socket 在真实传输连接前关闭；帧式接收方只计一次丢弃的伪造帧。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:163"
-  },
-  {
-    "fact": "`detectTransport` 要求 Host 安装 TCP Host，否则返回 \"TCP Host is not installed\" 错误。",
     "ref": "core/crates/node/peer-link/src/lib.rs:164"
   },
   {
+    "fact": "`detectTransport` 要求 Host 安装 TCP Host，否则返回 \"TCP Host is not installed\" 错误。",
+    "ref": "core/crates/node/peer-link/src/lib.rs:165"
+  },
+  {
     "fact": "探测请求是 `GET /link`，带 `Upgrade: websocket` 与固定的 RFC 6455 示例 `Sec-WebSocket-Key`。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:185"
+    "ref": "core/crates/node/peer-link/src/lib.rs:186"
   },
   {
     "fact": "探测读等待 5 秒超时，超时返回 \"transport detection on {socket} timed out\"。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:196"
+    "ref": "core/crates/node/peer-link/src/lib.rs:197"
   },
   {
     "fact": "对端无字节关闭连接时，判定为 `Tcp`，即帧式接收方丢弃了无法解析的长度头。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:198"
+    "ref": "core/crates/node/peer-link/src/lib.rs:199"
   },
   {
     "fact": "响应头不是 `HTTP/` 前缀时，判定为 `Tcp`。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:213"
+    "ref": "core/crates/node/peer-link/src/lib.rs:214"
   },
   {
     "fact": "响应状态码 101 时判定为 `WebSocket`，其余 HTTP 状态判定为 `Http`。",
-    "ref": "core/crates/node/peer-link/src/lib.rs:219"
+    "ref": "core/crates/node/peer-link/src/lib.rs:220"
   },
   {
     "fact": "发现来源共享同一缓存与刷新路径，记录只是不可信的拨号提示。",
@@ -140,7 +140,7 @@
     "ref": "core/crates/node/runtime/src/peer/discovery.rs:162"
   },
   {
-    "fact": "`reconnectionEndpoints` 先试新发现的地址，再试已保存的 endpoint，同时保留非网络载体。",
+    "fact": "`reconnectionEndpoints` 先试新发现的地址，再试已保存的 endpoint，同时保留非网络载体；Ice 载体只用发现地址、不试已保存 endpoint，候选为空时返回 PAIRING_QR_REQUIRED 错误。",
     "ref": "core/crates/node/runtime/src/peer/discovery.rs:260"
   },
   {
@@ -148,24 +148,24 @@
     "ref": "core/crates/node/runtime/src/peer/discovery.rs:248"
   },
   {
-    "fact": "已保存的 endpoint 若不在候选列表中，追加在列表末尾。",
+    "fact": "已保存的 endpoint 若不在候选列表中，追加在列表末尾（Ice 载体不追加）。",
     "ref": "core/crates/node/runtime/src/peer/discovery.rs:273"
   },
   {
     "fact": "`saveAuthenticatedEndpoint` 只提交已鉴权的地址，`sessionId` 或 `sessionSecret` 不符时返回 `PEER_PAIRING_CHANGED` 错误。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:278"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:281"
   },
   {
     "fact": "并发的操作方编辑优先于正在进行的连接：endpoint 或 transport 已被改动时直接返回 Ok，不做变更。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:285"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:288"
   },
   {
     "fact": "地址与传输已与目标一致时直接返回 Ok，不做任何事。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:286"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:289"
   },
   {
     "fact": "地址更新成功后记一条 \"Authenticated pairing endpoint refreshed\" 日志并调用 `changed()`。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:290"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:293"
   },
   {
     "fact": "`DiscoveryState` 是发现共享缓存：`records` 缓存与 `directory` 目录共用同一缓存与刷新路径。",
@@ -396,8 +396,8 @@
     "ref": "core/peer-protocol.json:2"
   },
   {
-    "fact": "截至基线 70439c7，最新修订为 version 42，hash 前缀 d2dfdb8e。",
-    "ref": "core/peer-protocol.json:168"
+    "fact": "截至基线 f350c23，最新修订为 version 43，hash 前缀 792b1fdd。",
+    "ref": "core/peer-protocol.json:172"
   },
   {
     "fact": "StateFlow 远端订阅失败时，生成的包装器以 panic 报错，而不是返回错误。",

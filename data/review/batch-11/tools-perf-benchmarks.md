@@ -8,44 +8,44 @@ date: 2026-11-11
 
 ## 概述
 
-- 本页覆盖 tools/link-perf/ 的端到端 Link 性能场景与 `tools/benchmarks/` 的 macOS/iOS 基准脚本。`tools/link-perf/README.md:3` tools/link-perf/run_link_perf.ps1:5 `tools/benchmarks/macos_idle.py:4`
-- 协议-only 基准不在本页范围，保留在 `core/crates/foundation/link/benches`。`tools/link-perf/README.md:4`
+- 本页覆盖 tools/benchmarks/link-perf/ 的端到端 Link 性能场景与 `tools/benchmarks/` 的 macOS/iOS 基准脚本。`tools/benchmarks/link-perf/README.md:3` tools/benchmarks/link-perf/run_link_perf.ps1:5 `tools/benchmarks/macos_idle.py:4`
+- 协议-only 基准不在本页范围，保留在 `core/crates/foundation/link/benches`。`tools/benchmarks/link-perf/README.md:4`
 - 工具总览见 [[tools-overview|tools 总览]]。
 
 ## AI 速览
 
-- `CoreNodeRouter -> PeerLink -> CoreNode` — 跨节点性能场景的目标链路。`tools/link-perf/README.md:16`
-- run_link_perf.ps1 — Link 性能运行脚本（Windows），只记录场景元数据。`tools/link-perf/run_link_perf.ps1:56`
+- `CoreNodeRouter -> PeerLink -> CoreNode` — 跨节点性能场景的目标链路。`tools/benchmarks/link-perf/README.md:16`
+- run_link_perf.ps1 — Link 性能运行脚本（Windows），只记录场景元数据。`tools/benchmarks/link-perf/run_link_perf.ps1:56`
 - macos_idle.py — macOS 进程空闲采样，不挂接 profiler。`tools/benchmarks/macos_idle.py:2`
 - macos_trace_summary.py — macOS xctrace thread-state 导出汇总。`tools/benchmarks/macos_trace_summary.py:2`
 - ios_cpu_flamegraph.py — iOS 模拟器 CPU 火焰图合并。`tools/benchmarks/ios_cpu_flamegraph.py:2`
 - `markdown_pipeline.py` — Markdown 原生管线基准（macOS，文档见 markdown_pipeline.md）。`tools/benchmarks/markdown_pipeline.md:7`
-- 主入口：run_link_perf.ps1 -Scenario <场景 JSON>（Windows）；`python3 tools/benchmarks/macos_idle.py PID --seconds 30 --output idle.json`（macOS）。`tools/link-perf/README.md:22` `tools/benchmarks/macos_idle.py:4`
-- 数据流向：场景 JSON → 六字段报告 JSON；进程采样 → JSON 汇总；xctrace 导出 → 线程统计；模拟器采样 → 火焰图。`tools/link-perf/run_link_perf.ps1:59`
+- 主入口：run_link_perf.ps1 -Scenario <场景 JSON>（Windows）；`python3 tools/benchmarks/macos_idle.py PID --seconds 30 --output idle.json`（macOS）。`tools/benchmarks/link-perf/README.md:22` `tools/benchmarks/macos_idle.py:4`
+- 数据流向：场景 JSON → 六字段报告 JSON；进程采样 → JSON 汇总；xctrace 导出 → 线程统计；模拟器采样 → 火焰图。`tools/benchmarks/link-perf/run_link_perf.ps1:59`
 
 ## 核心机制
 
-- tools/link-perf/ 用于跨 app 或 host 边界的端到端 Link 性能运行。`tools/link-perf/README.md:3` tools/link-perf/run_link_perf.ps1:5
-- 协议-only 基准保留在 `core/crates/foundation/link/benches`，不放在 link-perf/。`tools/link-perf/README.md:4` tools/link-perf/run_link_perf.ps1:5
-- link-perf 测量 CLI、host 与 access-layer 三类嵌入 `operit-link` 的路径。`tools/link-perf/README.md:8` tools/link-perf/run_link_perf.ps1:5
-- Link 性能场景输入保存在 `scenarios/` 下，作为稳定的 JSON 文件。`tools/link-perf/README.md:9`
-- Link 性能运行生成的输出写到 `reports/` 下。`tools/link-perf/README.md:10`
-- 每份 Link 性能报告记录 machine、build profile、command、sample count、payload size 五项。`tools/link-perf/README.md:11`
-- 跨节点性能场景必须针对 `CoreNodeRouter -> PeerLink -> CoreNode` 编写。`tools/link-perf/README.md:16`
-- 旧的应用层 HTTP RPC 场景已经删除，避免把本地 Proxy 链路误当成 Space 链路。`tools/link-perf/README.md:16`
-- Link 性能运行忽略 Rust warnings。`tools/link-perf/README.md:25`
-- run_link_perf.ps1 记录 commands 与 timestamps，具体进程接线归属所选 scenario。`tools/link-perf/README.md:25`
-- run_link_perf.ps1 的 Scenario 参数必填，ReportsDir 默认 `tools/link-perf/reports`。tools/link-perf/run_link_perf.ps1:5
-- 脚本设置 `$ErrorActionPreference = "Stop"`，出错即停。`tools/link-perf/run_link_perf.ps1:8`
-- `Resolve-ScenarioPath` 把场景路径解析为绝对路径。`tools/link-perf/run_link_perf.ps1:12`
-- `New-ReportPath` 创建报告目录，报告文件名为 `<场景名>-<yyyyMMdd-HHmmss>.json`。`tools/link-perf/run_link_perf.ps1:21`
-- 场景读取用 `Get-Content` 与 `ConvertFrom-Json`，经 `Read-Scenario` 封装。`tools/link-perf/run_link_perf.ps1:43`
-- 报告记录 scenario（取自场景文件的 name）与 kind。`tools/link-perf/run_link_perf.ps1:51`
-- 报告记录 scenarioPath（绝对路径）与 createdAt（ISO "o" 格式）。`tools/link-perf/run_link_perf.ps1:53`
-- 报告记录 command（取自场景文件的 command）。`tools/link-perf/run_link_perf.ps1:55`
-- 报告的 notes 字段写明只捕获了场景元数据，进程执行待 scenario command 定稿后在脚本内接线。`tools/link-perf/run_link_perf.ps1:56`
-- 报告只含 scenario、kind、scenarioPath、createdAt、command、notes 六个字段，不含 machine、build profile、sample count、payload size。`tools/link-perf/run_link_perf.ps1:51`
-- 报告以 JSON Depth 8、UTF8 写出，终端打印 "link perf report: <路径>"。`tools/link-perf/run_link_perf.ps1:59`
+- tools/benchmarks/link-perf/ 用于跨 app 或 host 边界的端到端 Link 性能运行。`tools/benchmarks/link-perf/README.md:3` tools/benchmarks/link-perf/run_link_perf.ps1:5
+- 协议-only 基准保留在 `core/crates/foundation/link/benches`，不放在 link-perf/。`tools/benchmarks/link-perf/README.md:4` tools/benchmarks/link-perf/run_link_perf.ps1:5
+- link-perf 测量 CLI、host 与 access-layer 三类嵌入 `operit-link` 的路径。`tools/benchmarks/link-perf/README.md:8` tools/benchmarks/link-perf/run_link_perf.ps1:5
+- Link 性能场景输入保存在 `scenarios/` 下，作为稳定的 JSON 文件。`tools/benchmarks/link-perf/README.md:9`
+- Link 性能运行生成的输出写到 `reports/` 下。`tools/benchmarks/link-perf/README.md:10`
+- 每份 Link 性能报告记录 machine、build profile、command、sample count、payload size 五项。`tools/benchmarks/link-perf/README.md:11`
+- 跨节点性能场景必须针对 `CoreNodeRouter -> PeerLink -> CoreNode` 编写。`tools/benchmarks/link-perf/README.md:16`
+- 旧的应用层 HTTP RPC 场景已经删除，避免把本地 Proxy 链路误当成 Space 链路。`tools/benchmarks/link-perf/README.md:16`
+- Link 性能运行忽略 Rust warnings。`tools/benchmarks/link-perf/README.md:25`
+- run_link_perf.ps1 记录 commands 与 timestamps，具体进程接线归属所选 scenario。`tools/benchmarks/link-perf/README.md:25`
+- run_link_perf.ps1 的 Scenario 参数必填，ReportsDir 默认 `tools/benchmarks/link-perf/reports`。tools/benchmarks/link-perf/run_link_perf.ps1:5
+- 脚本设置 `$ErrorActionPreference = "Stop"`，出错即停。`tools/benchmarks/link-perf/run_link_perf.ps1:8`
+- `Resolve-ScenarioPath` 把场景路径解析为绝对路径。`tools/benchmarks/link-perf/run_link_perf.ps1:12`
+- `New-ReportPath` 创建报告目录，报告文件名为 `<场景名>-<yyyyMMdd-HHmmss>.json`。`tools/benchmarks/link-perf/run_link_perf.ps1:21`
+- 场景读取用 `Get-Content` 与 `ConvertFrom-Json`，经 `Read-Scenario` 封装。`tools/benchmarks/link-perf/run_link_perf.ps1:43`
+- 报告记录 scenario（取自场景文件的 name）与 kind。`tools/benchmarks/link-perf/run_link_perf.ps1:51`
+- 报告记录 scenarioPath（绝对路径）与 createdAt（ISO "o" 格式）。`tools/benchmarks/link-perf/run_link_perf.ps1:53`
+- 报告记录 command（取自场景文件的 command）。`tools/benchmarks/link-perf/run_link_perf.ps1:55`
+- 报告的 notes 字段写明只捕获了场景元数据，进程执行待 scenario command 定稿后在脚本内接线。`tools/benchmarks/link-perf/run_link_perf.ps1:56`
+- 报告只含 scenario、kind、scenarioPath、createdAt、command、notes 六个字段，不含 machine、build profile、sample count、payload size。`tools/benchmarks/link-perf/run_link_perf.ps1:51`
+- 报告以 JSON Depth 8、UTF8 写出，终端打印 "link perf report: <路径>"。`tools/benchmarks/link-perf/run_link_perf.ps1:59`
 - macos_idle.py 在 macOS 上采样进程，不挂接 profiler。`tools/benchmarks/macos_idle.py:2`
 - macos_idle.py 的用法是 `python3 tools/benchmarks/macos_idle.py PID --seconds 30 --output idle.json`。`tools/benchmarks/macos_idle.py:4`
 - macos_idle.py 的 CPU 百分比以单核为 100%，wakeups 是进程计数器而非瓦特。`tools/benchmarks/macos_idle.py:5`
@@ -99,13 +99,13 @@ date: 2026-11-11
 
 ## 关键符号
 
-- `CoreNodeRouter` — 跨节点性能场景目标链路的第一段。`tools/link-perf/README.md:16`
-- `PeerLink` — 跨节点性能场景目标链路的中间段。`tools/link-perf/README.md:16`
-- `CoreNode` — 跨节点性能场景目标链路的末段。`tools/link-perf/README.md:16`
-- `operit-link` — Link 性能场景测量的三类路径所嵌入的库。`tools/link-perf/README.md:8`
-- `Resolve-ScenarioPath` — 场景路径转绝对路径。`tools/link-perf/run_link_perf.ps1:12`
-- `Read-Scenario` — 场景 JSON 读取。`tools/link-perf/run_link_perf.ps1:43`
-- `New-ReportPath` — 带时间戳的报告路径生成。`tools/link-perf/run_link_perf.ps1:21`
+- `CoreNodeRouter` — 跨节点性能场景目标链路的第一段。`tools/benchmarks/link-perf/README.md:16`
+- `PeerLink` — 跨节点性能场景目标链路的中间段。`tools/benchmarks/link-perf/README.md:16`
+- `CoreNode` — 跨节点性能场景目标链路的末段。`tools/benchmarks/link-perf/README.md:16`
+- `operit-link` — Link 性能场景测量的三类路径所嵌入的库。`tools/benchmarks/link-perf/README.md:8`
+- `Resolve-ScenarioPath` — 场景路径转绝对路径。`tools/benchmarks/link-perf/run_link_perf.ps1:12`
+- `Read-Scenario` — 场景 JSON 读取。`tools/benchmarks/link-perf/run_link_perf.ps1:43`
+- `New-ReportPath` — 带时间戳的报告路径生成。`tools/benchmarks/link-perf/run_link_perf.ps1:21`
 - `proc_pid_rusage` — macOS 空闲采样的 rusage 读取入口。`tools/benchmarks/macos_idle.py:40`
 - `mach_timebase_info` — mach absolute tick 到纳秒的换算入口。`tools/benchmarks/macos_idle.py:32`
 - `runningNs` — xctrace 汇总里每线程 Running 状态累计时长。`tools/benchmarks/macos_trace_summary.py:54`
@@ -122,10 +122,10 @@ date: 2026-11-11
 
 ## 调用链
 
-1. 场景 JSON 经 `Resolve-ScenarioPath` 解析为绝对路径。`tools/link-perf/run_link_perf.ps1:46`
-2. `Read-Scenario` 读取场景 JSON。`tools/link-perf/run_link_perf.ps1:45`
-3. `New-ReportPath` 生成带时间戳的报告路径。`tools/link-perf/run_link_perf.ps1:48`
-4. 报告以 JSON 写出，终端打印报告路径。`tools/link-perf/run_link_perf.ps1:59`
+1. 场景 JSON 经 `Resolve-ScenarioPath` 解析为绝对路径。`tools/benchmarks/link-perf/run_link_perf.ps1:46`
+2. `Read-Scenario` 读取场景 JSON。`tools/benchmarks/link-perf/run_link_perf.ps1:45`
+3. `New-ReportPath` 生成带时间戳的报告路径。`tools/benchmarks/link-perf/run_link_perf.ps1:48`
+4. 报告以 JSON 写出，终端打印报告路径。`tools/benchmarks/link-perf/run_link_perf.ps1:59`
 5. macOS 空闲采样：PID 经 `proc_pid_rusage` 每秒采样一次。`tools/benchmarks/macos_idle.py:46`
 6. macOS 空闲采样输出 JSON {summary, samples}，写到 --output 并打印 summary。`tools/benchmarks/macos_idle.py:72`
 7. Markdown 管线基准：watch 打开 → `MarkdownRenderEventStream` 解析 → `toCoreValue` 转 `CoreEvent`。`tools/benchmarks/markdown_pipeline.md:18`
@@ -134,8 +134,8 @@ date: 2026-11-11
 
 ## 来源
 
-- seed 文件：`tools/link-perf/README.md`、`tools/link-perf/run_link_perf.ps1`、`tools/benchmarks/macos_idle.py`、`tools/benchmarks/markdown_pipeline.md`。`tools/link-perf/README.md:3`
+- seed 文件：`tools/benchmarks/link-perf/README.md`、`tools/benchmarks/link-perf/run_link_perf.ps1`、`tools/benchmarks/macos_idle.py`、`tools/benchmarks/markdown_pipeline.md`。`tools/benchmarks/link-perf/README.md:3`
 - 直接相关的同目录文件（回答大纲第三问 macOS/iOS traces 各测什么）：`tools/benchmarks/macos_trace_summary.py`、`tools/benchmarks/ios_cpu_flamegraph.py`。`tools/benchmarks/macos_trace_summary.py:2`
 - 基线：AAswordman/Operit2 @ ff5373fb6。
-- 大纲问题称性能报告记录四项，README 原文列出 machine、build profile、command、sample count、payload size 五项，正文按 README 原文写五项。`tools/link-perf/README.md:11`
-- 否定性核验：本页无全仓零命中类结论；“脚本不执行场景 command”的判断依据是 `run_link_perf.ps1:56` 的 notes 字段原文（进程执行待 scenario command 定稿后接线）与该脚本 60 行全文通读，command 只被记入报告，未被调用。`tools/link-perf/run_link_perf.ps1:56`
+- 大纲问题称性能报告记录四项，README 原文列出 machine、build profile、command、sample count、payload size 五项，正文按 README 原文写五项。`tools/benchmarks/link-perf/README.md:11`
+- 否定性核验：本页无全仓零命中类结论；“脚本不执行场景 command”的判断依据是 `run_link_perf.ps1:56` 的 notes 字段原文（进程执行待 scenario command 定稿后接线）与该脚本 60 行全文通读，command 只被记入报告，未被调用。`tools/benchmarks/link-perf/run_link_perf.ps1:56`

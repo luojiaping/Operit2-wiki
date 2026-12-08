@@ -1,70 +1,70 @@
 [
   {
-    "fact": "tools/check_peer_protocol.py 的模块 docstring 说明其用途：检查已发布协议版本不可变、变更必须递增版本。",
-    "ref": "tools/check_peer_protocol.py:2"
+    "fact": "tools/tests/check_peer_protocol.py 的模块 docstring 说明其用途：检查已发布协议版本不可变、变更必须递增版本。",
+    "ref": "tools/tests/check_peer_protocol.py:2"
   },
   {
-    "fact": "tools/check_peer_protocol.py 的模块 docstring 说明 Cargo 的 node-runtime 构建校验标注路由契约的 SHA-256。",
-    "ref": "tools/check_peer_protocol.py:4"
+    "fact": "tools/tests/check_peer_protocol.py 的模块 docstring 说明 Cargo 的 node-runtime 构建校验标注路由契约的 SHA-256。",
+    "ref": "tools/tests/check_peer_protocol.py:4"
   },
   {
-    "fact": "tools/check_peer_protocol.py 把版本记录与 PR 基线比较，防止替换旧哈希而不升级协议版本。",
-    "ref": "tools/check_peer_protocol.py:5"
+    "fact": "tools/tests/check_peer_protocol.py 把版本记录与 PR 基线比较，防止替换旧哈希而不升级协议版本。",
+    "ref": "tools/tests/check_peer_protocol.py:5"
   },
   {
-    "fact": "tools/check_peer_protocol.py 本身不计算源码 SHA-256，只校验清单的结构与历史不变性。",
-    "ref": "tools/check_peer_protocol.py:5"
+    "fact": "tools/tests/check_peer_protocol.py 本身不计算源码 SHA-256，只校验清单的结构与历史不变性。",
+    "ref": "tools/tests/check_peer_protocol.py:5"
   },
   {
     "fact": "MANIFEST 常量把检查目标定为 core/peer-protocol.json。",
-    "ref": "tools/check_peer_protocol.py:13"
+    "ref": "tools/tests/check_peer_protocol.py:13"
   },
   {
-    "fact": "ROOT 为脚本所在目录的上级目录，即仓库根目录。",
-    "ref": "tools/check_peer_protocol.py:14"
+    "fact": "ROOT 为脚本所在目录的上两级目录，即仓库根目录。",
+    "ref": "tools/tests/check_peer_protocol.py:14"
   },
   {
     "fact": "check_revisions 要求每条 revision 的 version 为 int 类型、严格递增且不超过 0xFFFFFFFF。",
-    "ref": "tools/check_peer_protocol.py:23"
+    "ref": "tools/tests/check_peer_protocol.py:23"
   },
   {
     "fact": "check_revisions 要求每条 revision 的 hash 长度为 64，且字符全部取自 0123456789abcdef。",
-    "ref": "tools/check_peer_protocol.py:24"
+    "ref": "tools/tests/check_peer_protocol.py:24"
   },
   {
     "fact": "revisions 为空时 check_revisions 抛 ValueError。",
-    "ref": "tools/check_peer_protocol.py:29"
+    "ref": "tools/tests/check_peer_protocol.py:29"
   },
   {
     "fact": "传入 previous 时，当前 revisions 的前 len(old) 项必须与旧 revisions 完全相等，否则抛 ValueError。",
-    "ref": "tools/check_peer_protocol.py:32"
+    "ref": "tools/tests/check_peer_protocol.py:32"
   },
   {
     "fact": "main 只接受一个 --base 参数，表示本次变更前的 Git 修订，通常为 PR 基线。",
-    "ref": "tools/check_peer_protocol.py:38"
+    "ref": "tools/tests/check_peer_protocol.py:38"
   },
   {
     "fact": "未传 --base 时 previous 保持 None，check_revisions 只校验当前清单。",
-    "ref": "tools/check_peer_protocol.py:41"
+    "ref": "tools/tests/check_peer_protocol.py:41"
   },
   {
     "fact": "基线中缺失清单仅在首次引入清单时被允许。",
-    "ref": "tools/check_peer_protocol.py:47"
+    "ref": "tools/tests/check_peer_protocol.py:47"
   },
   {
     "fact": "传 --base 时先用 git rev-parse --verify 校验基线为有效 commit，校验失败时调用直接抛错。",
-    "ref": "tools/check_peer_protocol.py:45"
+    "ref": "tools/tests/check_peer_protocol.py:45"
   },
   {
     "fact": "传 --base 时用 git ls-tree 检查基线是否含清单，再用 git show 读出旧版清单。",
-    "ref": "tools/check_peer_protocol.py:46"
+    "ref": "tools/tests/check_peer_protocol.py:46"
   },
   {
     "fact": "校验通过时 main 打印 Peer protocol revision ledger OK 及最新 revision 的 version。",
-    "ref": "tools/check_peer_protocol.py:50"
+    "ref": "tools/tests/check_peer_protocol.py:50"
   },
   {
-    "fact": "core/peer-protocol.json 的 revisions 共 42 条。",
+    "fact": "core/peer-protocol.json 的 revisions 共 43 条。",
     "ref": "core/peer-protocol.json:2"
   },
   {
@@ -76,12 +76,12 @@
     "ref": "core/peer-protocol.json:4"
   },
   {
-    "fact": "core/peer-protocol.json 的最新 revision 为 version 42。",
-    "ref": "core/peer-protocol.json:168"
+    "fact": "core/peer-protocol.json 的最新 revision 为 version 43。",
+    "ref": "core/peer-protocol.json:172"
   },
   {
-    "fact": "core/peer-protocol.json 的最新 revision 的 hash 为 d2dfdb8e68fac795933b0a1d92f04200ea74c5b1ae6130dd7b7ab20295026da7。",
-    "ref": "core/peer-protocol.json:169"
+    "fact": "core/peer-protocol.json 的最新 revision 的 hash 为 792b1fdd8692f117cd4b189a01a03c5de227f6bcaeff612c58e0ed61910597d6。",
+    "ref": "core/peer-protocol.json:173"
   },
   {
     "fact": "node-runtime 的 build.rs 只在启用 CARGO_FEATURE_ROUTE_CATALOG 特性时执行路由目录生成，否则直接返回。",
@@ -113,7 +113,7 @@
   },
   {
     "fact": "route_contract 把排序后的路由声明与方法签名编码为一个路由契约字符串，与生成的分发代码文本无关。",
-    "ref": "core/crates/node/runtime/build.rs:126"
+    "ref": "core/crates/node/runtime/build.rs:160"
   },
   {
     "fact": "构建扫描 core/crates/runtime/application/src，仅提取带 operit_core_route 注解的方法，方法体不参与指纹。",

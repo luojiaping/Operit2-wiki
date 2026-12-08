@@ -169,19 +169,19 @@
  },
  {
   "fact": "`WebFileSystemHost` 实现 `FileSystemHost`",
-  "ref": "hosts/web/src/tools/fs/mod.rs:49"
+  "ref": "hosts/web/src/tools/fs/mod.rs:50"
  },
  {
   "fact": "文件系统 Host 的 `envLabel` 返回 `web`",
-  "ref": "hosts/web/src/tools/fs/mod.rs:68"
+  "ref": "hosts/web/src/tools/fs/mod.rs:69"
  },
  {
   "fact": "`environmentDescriptor` 返回 `HostEnvironmentDescriptor` 的 web 描述",
-  "ref": "hosts/web/src/tools/fs/mod.rs:72"
+  "ref": "hosts/web/src/tools/fs/mod.rs:73"
  },
  {
   "fact": "`openAppendFile` 拒绝目录路径，不存在时先写空文件，初始长度取 `fileExists` 的 size，负数报错",
-  "ref": "hosts/web/src/tools/fs/mod.rs:56"
+  "ref": "hosts/web/src/tools/fs/mod.rs:57"
  },
  {
   "fact": "追加句柄的 `append` 在本地累加 `length`，不重读文件",
@@ -189,27 +189,27 @@
  },
  {
   "fact": "`validatePath` 转发到桥接 `validatePath` 方法",
-  "ref": "hosts/web/src/tools/fs/mod.rs:76"
+  "ref": "hosts/web/src/tools/fs/mod.rs:77"
  },
  {
   "fact": "`listFiles` 的条目含 `name`、`isDirectory`、`size`、`permissions`、`lastModified`",
-  "ref": "hosts/web/src/tools/fs/mod.rs:90"
+  "ref": "hosts/web/src/tools/fs/mod.rs:91"
  },
  {
   "fact": "`readFileBytesRange` 把偏移与长度转发到桥接",
-  "ref": "hosts/web/src/tools/fs/mod.rs:123"
+  "ref": "hosts/web/src/tools/fs/mod.rs:124"
  },
  {
   "fact": "`grepCode` 把请求转成 JS 对象后调用桥接 `grepCode`",
-  "ref": "hosts/web/src/tools/fs/mod.rs:228"
+  "ref": "hosts/web/src/tools/fs/mod.rs:229"
  },
  {
   "fact": "`GrepCodeResult` 含 `totalMatches` 与 `filesSearched`",
-  "ref": "hosts/web/src/tools/fs/mod.rs:254"
+  "ref": "hosts/web/src/tools/fs/mod.rs:255"
  },
  {
   "fact": "`visitWeb` 转发到桥接 `visitWeb` 方法",
-  "ref": "hosts/web/src/tools/browser/mod.rs:24"
+  "ref": "hosts/web/src/tools/browser/mod.rs:23"
  },
  {
   "fact": "`WebVisitResult` 含 `url`、`title`、`content`、`metadata`、`links`",
@@ -317,27 +317,27 @@
  },
  {
   "fact": "`setClipboardText` 返回桥接存下的文本",
-  "ref": "hosts/web/src/tools/system/mod.rs:40"
+  "ref": "hosts/web/src/tools/system/mod.rs:39"
  },
  {
   "fact": "`installApp` 先调用 `timing.requireImmediate`，要求立即安装时机",
-  "ref": "hosts/web/src/tools/system/mod.rs:95"
+  "ref": "hosts/web/src/tools/system/mod.rs:100"
  },
  {
   "fact": "桥接返回空图片字节时 `captureScreenshot` 报错",
-  "ref": "hosts/web/src/tools/system/mod.rs:255"
+  "ref": "hosts/web/src/tools/system/mod.rs:239"
  },
  {
   "fact": "截图保存时创建父目录后经 `WebFileSystemHost` 写下截图字节并返回路径",
-  "ref": "hosts/web/src/tools/system/mod.rs:260"
+  "ref": "hosts/web/src/tools/system/mod.rs:244"
  },
  {
   "fact": "`recognizeText` 先经 `FileSource` 的 `readBytes` 读图片字节，再调用桥接 `recognizeText`",
-  "ref": "hosts/web/src/tools/system/mod.rs:270"
+  "ref": "hosts/web/src/tools/system/mod.rs:254"
  },
  {
   "fact": "`getDeviceInfo` 读取 `deviceId`、`model`、`manufacturer`、`androidVersion`、`sdkVersion`",
-  "ref": "hosts/web/src/tools/system/mod.rs:228"
+  "ref": "hosts/web/src/tools/system/mod.rs:276"
  },
  {
   "fact": "Web 终端的平台为 `web-linux-vm`，终端为 `v86`，终端类型为 `shell`",
@@ -460,7 +460,7 @@
   "ref": "hosts/web/README.md:26"
  },
  {
-  "fact": "每帧复用前先确认，因此消息长度超过缓冲区大小",
+  "fact": "每帧复用前先确认，因此消息长度可超过缓冲区大小",
   "ref": "hosts/web/README.md:27"
  },
  {
@@ -501,7 +501,7 @@
  },
  {
   "fact": "`structuredResult` 限制结构化桥接深度 128、节点数 1,000,000",
-  "ref": "hosts/web/src/javascript_runtime.rs:379"
+  "ref": "hosts/web/src/javascript_runtime.rs:382"
  },
  {
   "fact": "JS 桥接把深度上限设为 128、节点上限设为 1000000",
@@ -513,7 +513,7 @@
  },
  {
   "fact": "安全整数范围内的小数部分为零的数字保留为 `i64` 或 `u64`",
-  "ref": "hosts/web/src/javascript_runtime.rs:446"
+  "ref": "hosts/web/src/javascript_runtime.rs:449"
  },
  {
   "fact": "Host 数据不支持 `BigInt`",
@@ -529,7 +529,7 @@
  },
  {
   "fact": "异步绑定要求作用域为字符串",
-  "ref": "hosts/web/src/javascript_promises.js:98"
+  "ref": "hosts/web/src/javascript_promises.js:97"
  },
  {
   "fact": "Promise 请求标识在 9007199254740991 处耗尽",
@@ -537,55 +537,55 @@
  },
  {
   "fact": "`settle` 在调用完成处理前先从待处理表删除请求",
-  "ref": "hosts/web/src/javascript_promises.js:134"
+  "ref": "hosts/web/src/javascript_promises.js:135"
  },
  {
   "fact": "`cancel` 以 JavaScript execution was cancelled 拒绝该作用域的待处理 Promise",
-  "ref": "hosts/web/src/javascript_promises.js:144"
+  "ref": "hosts/web/src/javascript_promises.js:145"
  },
  {
-  "fact": "`__operitHostPromiseRegistry` 冻结后提供 `binding`、`syncBinding`、`snapshotResult`、`settle`、`cancel`",
-  "ref": "hosts/web/src/javascript_promises.js:155"
+  "fact": "`__operitHostPromiseRegistry` 冻结后提供 `binding`、`scopedBinding`、`syncBinding`、`snapshotResult`、`settle`、`cancel`",
+  "ref": "hosts/web/src/javascript_promises.js:156"
  },
  {
   "fact": "`createHostJavaScriptRuntime` 读取全局 `__operitCreateJavaScriptRuntime` 工厂",
-  "ref": "hosts/web/src/javascript_runtime.rs:497"
+  "ref": "hosts/web/src/javascript_runtime.rs:500"
  },
  {
   "fact": "新建 JS 运行时以 `initialize` 操作装入 `javascript_promises.js` 源码",
-  "ref": "hosts/web/src/javascript_runtime.rs:513"
+  "ref": "hosts/web/src/javascript_runtime.rs:516"
  },
  {
   "fact": "释放 `WebHostJavaScriptRuntime` 时调用浏览器侧 `dispose`",
-  "ref": "hosts/web/src/javascript_runtime.rs:233"
+  "ref": "hosts/web/src/javascript_runtime.rs:236"
  },
  {
   "fact": "`registerHostJavaScriptFunction` 用 `syncBinding` 工厂注册同步绑定",
-  "ref": "hosts/web/src/javascript_runtime.rs:360"
+  "ref": "hosts/web/src/javascript_runtime.rs:363"
  },
  {
-  "fact": "`registerHostJavaScriptAsyncJsonFunction` 用 `binding` 工厂注册异步绑定",
-  "ref": "hosts/web/src/javascript_runtime.rs:329"
+  "fact": "`registerHostJavaScriptAsyncJsonFunction` 用 `scopedBinding` 工厂注册异步绑定",
+  "ref": "hosts/web/src/javascript_runtime.rs:332"
  },
  {
   "fact": "`settleHostJavaScriptPromise` 以 `settle` 操作发送标识、值与拒绝标志",
-  "ref": "hosts/web/src/javascript_runtime.rs:343"
+  "ref": "hosts/web/src/javascript_runtime.rs:346"
  },
  {
   "fact": "`executePendingHostJavaScriptJobs` 以 `jobs` 操作让浏览器排空待处理 JS 任务",
-  "ref": "hosts/web/src/javascript_runtime.rs:305"
+  "ref": "hosts/web/src/javascript_runtime.rs:308"
  },
  {
   "fact": "求值字符串用 `as_string` 取浏览器引擎的字符串转换，非字符串结果报错",
-  "ref": "hosts/web/src/javascript_runtime.rs:298"
+  "ref": "hosts/web/src/javascript_runtime.rs:301"
  },
  {
   "fact": "`createHostJavaScriptRuntimeState` 创建浏览器亲和的 JS 状态并分配数字句柄",
-  "ref": "hosts/web/src/javascript_runtime.rs:518"
+  "ref": "hosts/web/src/javascript_runtime.rs:521"
  },
  {
   "fact": "`destroyHostJavaScriptRuntimeState` 把状态标为已销毁并移除状态与锁",
-  "ref": "hosts/web/src/javascript_runtime.rs:642"
+  "ref": "hosts/web/src/javascript_runtime.rs:645"
  },
  {
   "fact": "同机引擎对比用 Chrome 155 与编译为 WASM 的 QuickJS-NG 0.16.2（-O3），预热后测七个样本并核对校验和",

@@ -69,63 +69,63 @@
   },
   {
     "fact": "扫描从 CARGO_CFG_TARGET_ARCH 读取目标架构，缺失时 panic，并对受限根调用 enforce_host_platform_boundaries 做宿主平台边界检查。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:126"
+    "ref": "core/crates/proxy/scan/src/lib.rs:127"
   },
   {
     "fact": "emit_source_tree_rerun_if_changed 递归遍历源树，把每个目录与文件登记为 cargo:rerun-if-changed。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:233"
+    "ref": "core/crates/proxy/scan/src/lib.rs:228"
   },
   {
     "fact": "collect_serializable_type_definitions 从全部源根收集可序列化类型定义。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:149"
+    "ref": "core/crates/proxy/scan/src/lib.rs:150"
   },
   {
     "fact": "serializable_types 只保留 supports_serialize 的类型，deserializable_types 只保留 supports_deserialize 的类型。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:161"
+    "ref": "core/crates/proxy/scan/src/lib.rs:162"
   },
   {
     "fact": "collect_type_registry 从全部源根收集类型注册表。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:167"
+    "ref": "core/crates/proxy/scan/src/lib.rs:168"
   },
   {
     "fact": "object_specs 以 core_proxy_root、runtime_root、store_root、tools_root、provider_root、server_root 六个根为对象规约来源。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:171"
+    "ref": "core/crates/proxy/scan/src/lib.rs:172"
   },
   {
     "fact": "collect_public_object_types 从全部源根收集公开对象类型。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:176"
+    "ref": "core/crates/proxy/scan/src/lib.rs:177"
   },
   {
     "fact": "每个对象规约由 scan_object 扫描，输入为可序列化类型集合、可反序列化类型集合与类型注册表。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:184"
+    "ref": "core/crates/proxy/scan/src/lib.rs:185"
   },
   {
     "fact": "discover_factory_object_specs 从已扫描对象、对象规约与公开对象类型中发现工厂对象规约。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:192"
+    "ref": "core/crates/proxy/scan/src/lib.rs:193"
   },
   {
     "fact": "mark_factory_methods 在已扫描对象上标记工厂方法。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:200"
+    "ref": "core/crates/proxy/scan/src/lib.rs:201"
   },
   {
     "fact": "工厂规约同样经 scan_object 扫描后追加到 objects。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:205"
+    "ref": "core/crates/proxy/scan/src/lib.rs:206"
   },
   {
     "fact": "扫描完成后 objects 按 schema_key 排序。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:212"
+    "ref": "core/crates/proxy/scan/src/lib.rs:213"
   },
   {
     "fact": "每个对象的 object_id 由 stable_target(schema_key) 生成；重复 object_id 触发 Duplicate Core target 断言。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:215"
+    "ref": "core/crates/proxy/scan/src/lib.rs:216"
   },
   {
     "fact": "stable_target 把 schema 名直接编码为 core/{schema_key}，不用注册表索引或哈希。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:244"
+    "ref": "core/crates/proxy/scan/src/lib.rs:245"
   },
   {
     "fact": "新增或重排声明不改变已有目标地址，stable_target(\"application.packageManager\") 为 core/application.packageManager。",
-    "ref": "core/crates/proxy/scan/src/lib.rs:258"
+    "ref": "core/crates/proxy/scan/src/lib.rs:259"
   },
   {
     "fact": "本 crate 通过 include! 引入 OUT_DIR/generated_core_dispatch.rs 中的生成分发代码，以及 OUT_DIR/plugin_sdk_surface.rs 中的插件 SDK 面。",

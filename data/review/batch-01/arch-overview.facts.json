@@ -5,91 +5,91 @@
   },
   {
     "fact": "Preview 阶段，底层结构、数据格式、插件契约与跨设备工作流仍可能发生 breaking changes",
-    "ref": "README.md:14"
+    "ref": "README.md:15"
   },
   {
     "fact": "每个运行 Core 的实例称为 CoreNode，通过本地 Host 使用文件、终端、浏览器等能力",
-    "ref": "README.md:18"
+    "ref": "README.md:19"
   },
   {
     "fact": "Space 组织节点间的协作与持久化同步，Binding 记录哪个节点继续执行任务",
-    "ref": "README.md:18"
+    "ref": "README.md:19"
   },
   {
     "fact": "Space 内节点地位对等，Linux 云设备承担更多任务也不因此成为固定主节点",
-    "ref": "README.md:20"
+    "ref": "README.md:21"
   },
   {
     "fact": "加入 Space 不自动授予一个节点其他设备的系统权限",
-    "ref": "README.md:20"
+    "ref": "README.md:21"
   },
   {
     "fact": "任务交接的边界是工具结果已持久化且下一轮模型请求尚未开始",
-    "ref": "README.md:22"
+    "ref": "README.md:23"
   },
   {
     "fact": "任务交接不移动进行中的模型请求、终端进程或浏览器会话",
-    "ref": "README.md:22"
+    "ref": "README.md:23"
   },
   {
     "fact": "单节点 Agent 的能力在各平台不完全相同，能否执行取决于目标节点的 Host 描述、系统权限、已装服务与当前用户批准",
-    "ref": "README.md:39"
+    "ref": "README.md:40"
   },
   {
     "fact": "CLI 提供配对、发现、连接、会话、传输方式与 Space 成员管理入口，包括 operit2 cli link serve、discover、connect、space join、space show",
-    "ref": "README.md:47"
+    "ref": "README.md:48"
   },
   {
     "fact": "不要用默认开发 token 对公网监听，也不要把 token、私钥或真实业务数据放进公开日志或截图",
-    "ref": "README.md:53"
+    "ref": "README.md:54"
   },
   {
     "fact": "Web Access 让浏览器访问正在运行的 CoreNode，打开页面不会自动使浏览器成为 Space 内独立节点",
-    "ref": "README.md:72"
+    "ref": "README.md:73"
   },
   {
     "fact": "Flutter App 是移动与桌面主图形入口，也能托管 CoreNode；Host 与构建条件在 Android、Windows、Linux、macOS、iOS、OpenHarmony、Web 上不同",
-    "ref": "README.md:96"
-  },
-  {
-    "fact": "当前 CLI Host 主要覆盖 Windows、Linux、macOS",
     "ref": "README.md:97"
   },
   {
-    "fact": "PB_SBC01_H3 是运行完整 Core 的 Linux 硬件控制入口，应用入口是 edge/boards/pb_sbc01_h3",
+    "fact": "当前 CLI Host 主要覆盖 Windows、Linux、macOS",
     "ref": "README.md:98"
   },
   {
-    "fact": "WebAssembly/browser Host 是浏览器运行时的本地能力边界，与 Web Access 是两条不同工程路径",
-    "ref": "README.md:100"
+    "fact": "PB_SBC01_H3 是运行完整 Core 的 Linux 硬件控制入口，应用入口是 edge/boards/pb_sbc01_h3",
+    "ref": "README.md:99"
   },
   {
-    "fact": "Linux 云设备是 Space 内普通 CoreNode，始终在线可承担更多任务，但不因此获得中心身份",
+    "fact": "WebAssembly/browser Host 是浏览器运行时的本地能力边界，与 Web Access 是两条不同工程路径",
     "ref": "README.md:101"
   },
   {
-    "fact": "ESP32 Edge Node 拥有本地配置与有界操作，参与 Space 控制并可消费 Core 服务，没有完整业务副本",
+    "fact": "Linux 云设备是 Space 内普通 CoreNode，始终在线可承担更多任务，但不因此获得中心身份",
     "ref": "README.md:102"
   },
   {
-    "fact": "当前仓库没有可直接发布的完整 Server 产品",
+    "fact": "ESP32 Edge Node 拥有本地配置与有界操作，参与 Space 控制并可消费 Core 服务，没有完整业务副本",
     "ref": "README.md:103"
   },
   {
+    "fact": "当前仓库没有可直接发布的完整 Server 产品",
+    "ref": "README.md:104"
+  },
+  {
     "fact": "能力模型外层两层是 App Runtime Sandbox 与 Host Authorization",
-    "ref": "README.md:115"
+    "ref": "README.md:116"
   },
   {
     "fact": "能力模型内层两层是 AI Capability Limit（ReadOnly、WorkspaceWrite、Full）与 User Tool Approval",
-    "ref": "README.md:118"
+    "ref": "README.md:119"
   },
   {
     "fact": "Space 成员资格不授予其他节点读取本机文件、使用本机终端或获得管理员/root 能力",
-    "ref": "README.md:127"
+    "ref": "README.md:128"
   },
   {
     "fact": "README 声明 API 密钥、设备私钥、配对密钥、会话与本地平台权限默认属于节点本地，加入 Space 不自动复制",
-    "ref": "README.md:128"
+    "ref": "README.md:129"
   },
   {
     "fact": "ModelConfigManager 的 preferenceStore 经 PreferencesDataStore::newWithStorage 打开 Space 偏好存储",
@@ -97,7 +97,7 @@
   },
   {
     "fact": "writeProvider 把完整 ProviderProfile 作为同步偏好值写入 provider_<id> 键",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2100"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2102"
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
@@ -105,11 +105,11 @@
   },
   {
     "fact": "Space 偏好存储构造时创建同步描述符 PreferencesSyncDescriptor",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3013"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2825"
   },
   {
     "fact": "Space 偏好存储构造时创建同步日志 SyncOperationStore",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3019"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2831"
   },
   {
     "fact": "localStateSummary 调用 publishPreferenceOutboxes 发布偏好同步 outbox",
@@ -121,11 +121,11 @@
   },
   {
     "fact": "Full 只表示放宽 AI 能力限制，不提升 Host 特权，也不创造操作系统没有的能力",
-    "ref": "README.md:129"
+    "ref": "README.md:130"
   },
   {
     "fact": "标记为 target、plan 或 direction of evolution 的架构文档不表示各平台已实现；当前实际行为以源码、命令帮助输出、构建结果与目标平台运行时结果为准",
-    "ref": "README.md:249"
+    "ref": "README.md:250"
   },
   {
     "fact": "执行模型只包含 CoreNode 与 Binding 两个概念",
@@ -437,6 +437,6 @@
   },
   {
     "fact": "Operit2 是面向个人用户的开源跨设备 Agent 项目，手机、桌面、云设备各自发挥所长，对话、任务与上下文在个人设备空间内延续",
-    "ref": "README.md:10"
+    "ref": "README.md:11"
   }
 ]

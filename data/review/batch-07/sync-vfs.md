@@ -38,9 +38,9 @@ date: 2026-11-11
 - 文件结果保留调用者使用的 VFS 根目录。`docs/vfs-mounts.md:7`
 - 应用新生成的地址使用 `/operitapp` 与 `/virtual`，已有地址继续有效。`docs/vfs-mounts.md:7`
 - 根入口映射仅存在于应用内，不移动物理文件，也不修改终端中的实际挂载点。`docs/vfs-mounts.md:7`
-- 测试断言经 `/app` 写入的文件可经 `/operitapp` 读出同一内容。`core/crates/foundation/vfs/src/VisualFileSystem.rs:770`
-- 测试断言 `fileInfo` 回显调用者使用的 VFS 根路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:781`
-- 测试断言根目录列表含 `operitapp`，不含 `app`、`mnt`、`sdcard`、`data`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:792`
+- 测试断言经 `/app` 写入的文件可经 `/operitapp` 读出同一内容。`core/crates/foundation/vfs/src/VisualFileSystem.rs:771`
+- 测试断言 `fileInfo` 回显调用者使用的 VFS 根路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:782`
+- 测试断言根目录列表含 `operitapp`，不含 `app`、`mnt`、`sdcard`、`data`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:793`
 - 用 `VisualFileSystem` 的 `fromContext` 构造 VFS，或向服务构造器注入必需的 `VisualFileSystem`。`docs/filesystem-access-boundary.md:5`
 - VFS 使用所属运行时的存储根与已注册挂载。`docs/filesystem-access-boundary.md:5`
 - 不得把 mapper 设为可选，也不得在 VFS 初始化失败时回退到原生 I/O。`docs/filesystem-access-boundary.md:5`
@@ -126,7 +126,7 @@ date: 2026-11-11
 - 访问 Termux 私有目录应使用其授权的 SAF 文档树，不能靠 `/virtual/android/root` 绕过权限（Android）。`docs/vfs-mounts.md:37`
 - 终端在执行设备校验工作区归属后，将本机 VFS 路径交给选定的终端 Host；Android Host 可将系统外部存储提供者的已授权文档树映射到本地卷，并验证目录的直接文件系统权限。`docs/vfs-mounts.md:76`
 - 其他 SAF 提供者仍通过文档树访问，终端会报告该提供者无法提供原生工作目录；OCR 等要求原生文件路径的调用仍会拒绝文档资源定位符。`docs/vfs-mounts.md:76`
-- 测试经 `storageLocationPath` 把临时目录解析为当前 host 挂载根下的 VFS 路径，写入后断言 `fileInfo` 回显同一路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:895`
+- 测试经 `storageLocationPath` 把临时目录解析为当前 host 挂载根下的 VFS 路径，写入后断言 `fileInfo` 回显同一路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:896`
 - 通用挂载目录记录 `namespace`、`backend`、`root`、`name` 与稳定 ID。`docs/vfs-mounts.md:58`
 - 原生目录使用 `native` 后端，平台文档资源使用专属后端。`docs/vfs-mounts.md:58`
 - 新增非原生后端还需要实现对应宿主文件操作，注册名称本身不会产生访问能力。`docs/vfs-mounts.md:58`
