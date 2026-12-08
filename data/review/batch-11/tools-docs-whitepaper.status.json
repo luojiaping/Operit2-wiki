@@ -1,10 +1,10 @@
 {
   "issue": 110,
-  "source_commit": "f350c23",
+  "source_commit": "d4bb102",
   "source_repo": "operit2",
   "status": "approved",
   "summary": "技术白皮书 PDF：原构建脚本已在 tools 重组中移除且无承接，本页只记录 docs/ 中仍保留的中英文白皮书 PDF 与阅读入口。",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "approved_by_comment_id": 6819831598,
   "approved_by": "luojiaping",
   "approved_at": "2026-11-12 09:34 UTC"
