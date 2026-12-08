@@ -12,11 +12,11 @@
 "ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:4"
 },
 {
-"fact": "Operit2 的 ToolPkg API 支持版本为 2.0.0；对 1.0.0 和 1.0.1 的加载支持并不完整；Operit1 完整支持 1.0.0 和 1.0.1，这两个版本主要面向 Android，是旧版 API 形式。",
+"fact": "Operit2 的 ToolPkg API 支持版本为 2.0.0 和 2.0.1；对 1.0.0 和 1.0.1 的加载支持并不完整；Operit1 完整支持 1.0.0 和 1.0.1，这两个版本主要面向 Android，是旧版 API 形式。",
 "ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:17"
 },
 {
-"fact": "为 Operit2 新建 ToolPkg 要显式声明 \"api_version\": \"2.0.0\"，使用本 Skill 的当前版本类型；不能把旧版兼容加载当作完整支持，也不能只修改旧包版本号就宣称完成迁移。",
+"fact": "为 Operit2 新建 ToolPkg 要显式声明 \"api_version\": \"2.0.1\"，使用本 Skill 的当前版本类型；不能把旧版兼容加载当作完整支持，也不能只修改旧包版本号就宣称完成迁移。",
 "ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:19"
 },
 {
@@ -44,7 +44,7 @@
 "ref": "plugins/skills/buildin/PackageBuilder/skill.include.json:12"
 },
 {
-"fact": "把 ../../../types 映射到 types 目录。",
+"fact": "把 ../../../types/v201 映射到 types 目录。",
 "ref": "plugins/skills/buildin/PackageBuilder/skill.include.json:16"
 },
 {
@@ -72,8 +72,8 @@
 "ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:57"
 },
 {
-"fact": "创作步骤第四步是使用 TypeScript 编写源码并输出 CommonJS JavaScript，保留 .ts、tsconfig.json 和最终产物；项目按 ../types 引用声明；在 src/ 内直接引用声明时使用 ../../types/index.d.ts。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:58"
+"fact": "创作步骤第四步是使用 TypeScript 编写源码并输出 CommonJS JavaScript，保留 .ts、tsconfig.json 和最终产物；项目按 ../types/v201 引用声明；在 src/ 内直接引用声明时使用 ../../types/v201/index.d.ts。",
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:60"
 },
 {
 "fact": "创作步骤第五步是通过统一文件、网络与终端 host API 开发和打包，确认工具与路径可用；ToolPkg 归档根目录包含 manifest，成品放在源码目录之外，并包含二次开发源码。",
@@ -81,7 +81,7 @@
 },
 {
 "fact": "创作步骤第六步是调用 operit_editor 包的 operit_editor 工具，通过 args 字符串数组实际执行 package import/enable/list/show/exec 与 log package；args: [] 读取命令帮助；该工具接入 Tools.SoftwareSettings.exec(args)，原样返回实际执行结果与错误，不接受自然语言 query 或任意脚本片段；变更前取得用户确认，逐项核验导入结果、真实启用状态及工具或界面测试结果。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:60"
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:62"
 },
 {
 "fact": "创作步骤第七步是同 ID 的普通本地 .toolpkg 更新先构建并核验新归档，取得更新授权后直接 package import，不先卸载；安装位置、配置和既有成员启用状态保留，新增子包默认关闭；内置、市场及随应用包沿用各自既有流程，其他重名及跨 scope 更新仍拒绝；核验新版本和回滚结果，并重新测试；遇到错误停止，不改 id、不自动删除重装、不宣称成功。",
@@ -128,7 +128,7 @@
 "ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:3"
 },
 {
-"fact": "为 Operit2 新建 ToolPkg 时，在 manifest 中显式声明 \"api_version\": \"2.0.0\"，并使用 Operit 插件开发套件随包携带的当前版本 types/；解析器接受旧版本号不等于完整实现旧接口；旧包需要逐项验证所用能力，不能仅凭导入成功宣称兼容；迁移旧包需要同步检查接口、路径和平台语义，不能只修改版本号。",
+"fact": "为 Operit2 新建 ToolPkg 时，在 manifest 中显式声明 \"api_version\": \"2.0.1\"，并使用 Operit 插件开发套件随包携带的当前版本 types/；解析器接受旧版本号不等于完整实现旧接口；旧包需要逐项验证所用能力，不能仅凭导入成功宣称兼容；迁移旧包需要同步检查接口、路径和平台语义，不能只修改版本号。",
 "ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:9"
 },
 {
@@ -188,8 +188,8 @@
 "ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:70"
 },
 {
-"fact": "完整复制 Skill 的 types/，不从旧仓库或云端下载另一版声明；项目通过 ../types 引用声明；位于 src/ 的三斜线引用是 ../../types/index.d.ts。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:90"
+"fact": "完整复制 Skill 的 types/，不从旧仓库或云端下载另一版声明；项目通过 ../types/v201 引用声明；位于 src/ 的三斜线引用是 ../../types/v201/index.d.ts。",
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:92"
 },
 {
 "fact": "TypeScript 输出可读的 CommonJS JavaScript；Compose UI 保留 ctx.UI.* 界面声明和回调，由运行时完成 Compose 编译与缓存；交付文件供用户直接编辑，不生成 Compose 内部预编译产物；按实际 shell 执行项目已声明的构建命令，检查退出码、超时状态和真实输出文件；没有可用编译器时说明环境未准备完成。",
@@ -197,7 +197,7 @@
 },
 {
 "fact": "网络、文件与终端操作使用 Tools.Network、Tools.Files、Tools.System.terminal 及其 host API；不要用平台分支实现另一套插件运行链路；声明文件的存在不代表当前 host 实现了所有能力。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:92"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:94"
 },
 {
 "fact": "单文件脚本包保留 METADATA 与导出函数；ToolPkg 在归档根目录放置 manifest，并按清单路径包含编译后的入口、子包、UI、资源与二次开发源码。",
@@ -296,7 +296,7 @@
 "ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:7"
 },
 {
-"fact": "在 Operit2 创建插件时显式填写 \"api_version\": \"2.0.0\"：ToolPkg 写在 manifest 中，独立脚本包写在 METADATA 根对象中（JSON/HJSON 脚本包写在元数据根对象中）；接口以随 Operit 插件开发套件携带的当前版本类型为准；省略该字段的脚本包与 ToolPkg 一律按 1.0.0 兼容契约解析和执行；支持显式声明 1.0.0、1.0.1、2.0.0，其他版本或非字符串值会被拒绝；ToolPkg 内的子包使用所属 manifest 的版本；不能通过仅改 manifest 版本号把旧 Android 插件视为已完成迁移；需要检查实际接口与平台行为。",
+"fact": "在 Operit2 创建插件时显式填写 \"api_version\": \"2.0.1\"：ToolPkg 写在 manifest 中，独立脚本包写在 METADATA 根对象中（JSON/HJSON 脚本包写在元数据根对象中）；接口以随 Operit 插件开发套件携带的当前版本类型为准；省略该字段的脚本包与 ToolPkg 一律按 1.0.0 兼容契约解析和执行；支持显式声明 1.0.0、1.0.1、2.0.0、2.0.1，其他版本或非字符串值会被拒绝；ToolPkg 内的子包使用所属 manifest 的版本；不能通过仅改 manifest 版本号把旧 Android 插件视为已完成迁移；需要检查实际接口与平台行为。",
 "ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:13"
 },
 {
@@ -512,11 +512,11 @@
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:34"
 },
 {
-"fact": "Operit2 的 ToolPkg API 支持版本为 2.0.0；对 1.0.0 和 1.0.1 的加载支持并不完整。",
+"fact": "Operit2 的 ToolPkg API 支持版本为 2.0.0 和 2.0.1；对 1.0.0 和 1.0.1 的加载支持并不完整。",
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:36"
 },
 {
-"fact": "Operit2 新建 ToolPkg 显式声明 \"api_version\": \"2.0.0\"；接受某个版本号、成功导入包和完整支持该版本的接口是不同的事情；旧包迁移不能只改版本号，还需检查接口、路径与平台行为。",
+"fact": "Operit2 新建 ToolPkg 显式声明 \"api_version\": \"2.0.1\"；接受某个版本号、成功导入包和完整支持该版本的接口是不同的事情；旧包迁移不能只改版本号，还需检查接口、路径与平台行为。",
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:38"
 },
 {
@@ -548,7 +548,7 @@
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:84"
 },
 {
-"fact": "完整示例中 schema_version 为 1，api_version 为 \"2.0.0\"，toolpkg_id 为 com.operit.windows_bundle。",
+"fact": "完整示例中 schema_version 为 1，api_version 为 \"2.0.1\"，toolpkg_id 为 com.operit.windows_bundle。",
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:91"
 },
 {
@@ -560,7 +560,7 @@
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:179"
 },
 {
-"fact": "api_version 是 ToolPkg API 契约版本；Operit2 新建包显式填写 2.0.0；省略时按旧版 1.0.0 契约加载，启用对应适配和运行依赖；1.0.0、1.0.1 的兼容加载支持并不完整。",
+"fact": "api_version 是 ToolPkg API 契约版本；Operit2 新建包显式填写 2.0.1；省略时按旧版 1.0.0 契约加载，启用对应适配和运行依赖；1.0.0、1.0.1 的兼容加载支持并不完整。",
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180"
 },
 {

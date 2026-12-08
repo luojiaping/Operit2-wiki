@@ -205,7 +205,7 @@
   },
   {
     "fact": "`requiresNativeApplicationZoom` 的默认值为 `false`。",
-    "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:421"
+    "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:434"
   },
   {
     "fact": "需要原生内容缩放的后端返回 `true` 并实现 `setApplicationZoomFactor`，复合平台视图保持默认。",

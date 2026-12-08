@@ -117,103 +117,103 @@
   },
   {
     "fact": "openAppendFile 打开追加文件句柄供重复日志追加使用",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:51"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:52"
   },
   {
     "fact": "validatePath 要求路径为非空的 Apple 平台绝对路径",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:65"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:66"
   },
   {
     "fact": "environmentDescriptor 返回 appleEnvironmentDescriptor 构造的环境描述符",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:58"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:59"
   },
   {
     "fact": "环境描述符的 privilege 为 HostPrivilege::Normal",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:482"
-  },
-  {
-    "fact": "环境描述符的 isolation 取自 sandbox 的 processIsolation",
     "ref": "hosts/apple/src/tools/fs/mod.rs:483"
   },
   {
+    "fact": "环境描述符的 isolation 取自 sandbox 的 processIsolation",
+    "ref": "hosts/apple/src/tools/fs/mod.rs:484"
+  },
+  {
     "fact": "能力列表含 fs.read、fs.write、fs.search 与 fs.archive",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:497"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:498"
   },
   {
     "fact": "能力列表含 os.open、os.share、audio.playback 与 music.playback",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:501"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:502"
   },
   {
     "fact": "能力列表含 bluetooth.classic、bluetooth.ble、tts.synthesis 与 tts.playback",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:505"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:506"
   },
   {
     "fact": "能力列表含 system.notifications.send、system.location 与 ocr.recognition",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:509"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:510"
   },
   {
     "fact": "能力列表含 runtime.process、runtime.storage 与 runtime.sqlite",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:512"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:513"
   },
   {
     "fact": "结构化能力含 system.location，域为 System，操作为 Read",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:518"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:519"
   },
   {
     "fact": "结构化能力含 ocr.recognition，域为 Media，操作为 Read",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:524"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:525"
   },
   {
     "fact": "结构化能力含 fs.read 与 fs.write",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:533"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:534"
   },
   {
     "fact": "结构化能力含 runtime.process 与 system.notifications.send",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:545"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:546"
   },
   {
     "fact": "macOS 沙盒下容器外文件需用户选择文件夹授权（user-selected folder authorization），子进程仍受沙盒限制",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:561"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:562"
   },
   {
     "fact": "macOS 非沙盒时 workspaceRoots 把物理根 / 映射为 VFS 的 /virtual/macos",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:574"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:575"
   },
   {
     "fact": "macOS 下描述符追加 screen.capture 能力",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:580"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:581"
   },
   {
     "fact": "入门要求通知项 isRequired 为 true 且初始状态 Missing，macOS 另加屏幕录制、辅助功能与自动化三项可选要求",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:605"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:606"
   },
   {
     "fact": "非 iOS 与非 macOS 目标上 appleOnboardingRequirements 返回空列表",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:593"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:594"
   },
   {
     "fact": "readFile 以 UTF-8 文本读文件",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:100"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:101"
   },
   {
     "fact": "writeFile 在写入前自动创建父目录",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:141"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:142"
   },
   {
     "fact": "deleteFile 删除目录时按 recursive 标志选择 remove_dir_all 或 remove_dir",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:173"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:174"
   },
   {
     "fact": "moveFile 用 fs::rename 移动文件",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:211"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:212"
   },
   {
     "fact": "复制目录时要求 recursive 标志，否则报错",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:228"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:229"
   },
   {
     "fact": "用 GlobBuilder 按 pattern 匹配，并用 WalkBuilder 按 maxDepth 限制遍历深度",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:266"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:267"
   },
   {
     "fact": "用 RegexMatcherBuilder 编译正则",
@@ -225,39 +225,39 @@
   },
   {
     "fact": "用 CompressionMethod::Deflated 压缩",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:356"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:357"
   },
   {
     "fact": "用 enclosed_name 校验 zip 条目路径",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:392"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:393"
   },
   {
     "fact": "openFile 优先调用已注册的 opener 回调打开文件",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:412"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:413"
   },
   {
     "fact": "macOS 上无 opener 时调用 open 命令打开文件",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:418"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:419"
   },
   {
     "fact": "非 macOS 且无 opener 时报错，提示应用方未注册 Apple file opener",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:426"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:427"
   },
   {
     "fact": "shareFile 在 macOS 上用 open -R 在 Finder 中揭示文件",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:438"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:439"
   },
   {
     "fact": "iOS 上文件分享报错，要求由 Flutter 方 UI 发起",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:450"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:451"
   },
   {
     "fact": "applePlatformName 在 iOS 下返回 ios，在 macOS 下返回 macos",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:636"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:637"
   },
   {
     "fact": "appleHostPlatform 在 iOS 下返回 HostPlatform::Ios，在 macOS 下返回 HostPlatform::Macos",
-    "ref": "hosts/apple/src/tools/fs/mod.rs:621"
+    "ref": "hosts/apple/src/tools/fs/mod.rs:622"
   },
   {
     "fact": "AppleTerminalHost 的 new 先以 processIsolation 判定进程是否处于 OsAppSandbox",
@@ -317,15 +317,15 @@
   },
   {
     "fact": "浏览器自动化请求由内部 Host 的 executeBrowserTool 执行",
-    "ref": "hosts/apple/src/tools/browser/mod.rs:56"
+    "ref": "hosts/apple/src/tools/browser/mod.rs:58"
   },
   {
     "fact": "浏览器候选路径优先读 OPERIT_BROWSER_PATH 环境变量",
-    "ref": "hosts/apple/src/tools/browser/mod.rs:63"
+    "ref": "hosts/apple/src/tools/browser/mod.rs:65"
   },
   {
     "fact": "浏览器候选路径含 Chrome、Chrome Canary、Edge、Brave 与 Chromium 的 macOS 安装路径",
-    "ref": "hosts/apple/src/tools/browser/mod.rs:76"
+    "ref": "hosts/apple/src/tools/browser/mod.rs:78"
   },
   {
     "fact": "托管运行时 stdio 缓冲区为 64KB",
@@ -413,27 +413,27 @@
   },
   {
     "fact": "macOS 上用 plutil 读取 OperitDistributionType",
-    "ref": "hosts/apple/src/tools/system/mod.rs:41"
+    "ref": "hosts/apple/src/tools/system/mod.rs:42"
   },
   {
     "fact": "返回 MacosPkg 包、universal 架构与 Immediate 安装时机",
-    "ref": "hosts/apple/src/tools/system/mod.rs:56"
+    "ref": "hosts/apple/src/tools/system/mod.rs:57"
   },
   {
     "fact": "非 macOS 上返回 None",
-    "ref": "hosts/apple/src/tools/system/mod.rs:61"
+    "ref": "hosts/apple/src/tools/system/mod.rs:62"
   },
   {
     "fact": "getSystemLanguageCode 用 CFLocaleCopyCurrent 查询当前区域",
-    "ref": "hosts/apple/src/tools/system/mod.rs:70"
+    "ref": "hosts/apple/src/tools/system/mod.rs:71"
   },
   {
     "fact": "把区域标识中的下划线换成连字符",
-    "ref": "hosts/apple/src/tools/system/mod.rs:81"
+    "ref": "hosts/apple/src/tools/system/mod.rs:82"
   },
   {
     "fact": "macOS 上调用 osascript 发送通知",
-    "ref": "hosts/apple/src/tools/system/mod.rs:100"
+    "ref": "hosts/apple/src/tools/system/mod.rs:103"
   },
   {
     "fact": "iOS 上发送通知报错，要求走应用通知层",
@@ -441,103 +441,103 @@
   },
   {
     "fact": "macOS 上用 defaults write 写系统设置",
-    "ref": "hosts/apple/src/tools/system/mod.rs:140"
+    "ref": "hosts/apple/src/tools/system/mod.rs:143"
   },
   {
     "fact": "iOS 上修改系统设置报错，系统设置不可写",
-    "ref": "hosts/apple/src/tools/system/mod.rs:159"
+    "ref": "hosts/apple/src/tools/system/mod.rs:162"
   },
   {
     "fact": "macOS 上用 defaults read 读系统设置",
-    "ref": "hosts/apple/src/tools/system/mod.rs:178"
+    "ref": "hosts/apple/src/tools/system/mod.rs:181"
   },
   {
     "fact": "iOS 上读取系统设置报错，系统设置不可读",
-    "ref": "hosts/apple/src/tools/system/mod.rs:192"
+    "ref": "hosts/apple/src/tools/system/mod.rs:195"
   },
   {
     "fact": "installApp 要求 Immediate 安装时机",
-    "ref": "hosts/apple/src/tools/system/mod.rs:207"
+    "ref": "hosts/apple/src/tools/system/mod.rs:210"
   },
   {
     "fact": "installApp 在 macOS 上走 packages::install",
-    "ref": "hosts/apple/src/tools/system/mod.rs:211"
+    "ref": "hosts/apple/src/tools/system/mod.rs:214"
   },
   {
     "fact": "iOS 上安装应用报错，应用安装对该 Host 不可用",
-    "ref": "hosts/apple/src/tools/system/mod.rs:216"
+    "ref": "hosts/apple/src/tools/system/mod.rs:219"
   },
   {
     "fact": "uninstallApp 在 macOS 上走 packages::uninstall，非 macOS 报错并提示用系统应用设置",
-    "ref": "hosts/apple/src/tools/system/mod.rs:229"
+    "ref": "hosts/apple/src/tools/system/mod.rs:232"
   },
   {
     "fact": "listInstalledApps 在 macOS 上走 packages::list，iOS 上报错称未暴露",
-    "ref": "hosts/apple/src/tools/system/mod.rs:237"
+    "ref": "hosts/apple/src/tools/system/mod.rs:240"
   },
   {
     "fact": "startApp 在 macOS 上走 packages::start",
-    "ref": "hosts/apple/src/tools/system/mod.rs:255"
+    "ref": "hosts/apple/src/tools/system/mod.rs:258"
   },
   {
     "fact": "iOS 上启动应用报错，应用启动对该 Host 不可用",
-    "ref": "hosts/apple/src/tools/system/mod.rs:259"
+    "ref": "hosts/apple/src/tools/system/mod.rs:262"
   },
   {
     "fact": "stopApp 在 macOS 上走 packages::stop",
-    "ref": "hosts/apple/src/tools/system/mod.rs:273"
+    "ref": "hosts/apple/src/tools/system/mod.rs:276"
   },
   {
     "fact": "iOS 上停止应用报错，应用停止对该 Host 不可用",
-    "ref": "hosts/apple/src/tools/system/mod.rs:277"
+    "ref": "hosts/apple/src/tools/system/mod.rs:280"
   },
   {
     "fact": "getNotifications 在两个 Apple 平台上都报错，称通知历史不对第三方 Host 暴露",
-    "ref": "hosts/apple/src/tools/system/mod.rs:290"
+    "ref": "hosts/apple/src/tools/system/mod.rs:293"
   },
   {
     "fact": "getAppUsageTime 要求 sinceHours 与 limit 大于 0",
-    "ref": "hosts/apple/src/tools/system/mod.rs:299"
+    "ref": "hosts/apple/src/tools/system/mod.rs:302"
   },
   {
     "fact": "macOS 上查询应用使用时长报错，称历史前台用量不暴露，Screen Time 需单独授权的集成",
-    "ref": "hosts/apple/src/tools/system/mod.rs:310"
+    "ref": "hosts/apple/src/tools/system/mod.rs:313"
   },
   {
     "fact": "两个 Apple 平台上查询设备定位都报错，要求由 Flutter 方 UI 请求定位",
-    "ref": "hosts/apple/src/tools/system/mod.rs:337"
+    "ref": "hosts/apple/src/tools/system/mod.rs:340"
   },
   {
     "fact": "设备名作 deviceId，制造商固定为 Apple",
-    "ref": "hosts/apple/src/tools/system/mod.rs:476"
+    "ref": "hosts/apple/src/tools/system/mod.rs:481"
   },
   {
     "fact": "macOS 上以 uname -m 取机型、以 sw_vers 取系统版本",
-    "ref": "hosts/apple/src/tools/system/mod.rs:457"
+    "ref": "hosts/apple/src/tools/system/mod.rs:462"
   },
   {
     "fact": "iOS 上机型固定为 ios、系统版本为空",
-    "ref": "hosts/apple/src/tools/system/mod.rs:463"
+    "ref": "hosts/apple/src/tools/system/mod.rs:468"
   },
   {
     "fact": "macOS 上用 screencapture -x 截图到临时路径",
-    "ref": "hosts/apple/src/tools/system/mod.rs:358"
+    "ref": "hosts/apple/src/tools/system/mod.rs:361"
   },
   {
     "fact": "iOS 上截图报错，要求由 Flutter 方 UI 请求截图",
-    "ref": "hosts/apple/src/tools/system/mod.rs:375"
+    "ref": "hosts/apple/src/tools/system/mod.rs:378"
   },
   {
     "fact": "macOS 上生成 Swift 脚本调用 Vision 的 VNRecognizeTextRequest 做 OCR",
-    "ref": "hosts/apple/src/tools/system/mod.rs:407"
+    "ref": "hosts/apple/src/tools/system/mod.rs:410"
   },
   {
     "fact": "语言映射为 Latin 对 en-US、Chinese 对 zh-Hans、Japanese 对 ja-JP、Korean 对 ko-KR",
-    "ref": "hosts/apple/src/tools/system/mod.rs:397"
+    "ref": "hosts/apple/src/tools/system/mod.rs:400"
   },
   {
     "fact": "iOS 上 OCR 报错，要求由 Flutter 方 UI 请求",
-    "ref": "hosts/apple/src/tools/system/mod.rs:440"
+    "ref": "hosts/apple/src/tools/system/mod.rs:443"
   },
   {
     "fact": "iOS 电池快照只接受 domain 为 host 且 platform 为 ios 的事件",
@@ -625,15 +625,15 @@
   },
   {
     "fact": "transcribeLocalSpeech 以方法名 transcribeLocalSpeech 调用执行器",
-    "ref": "hosts/apple/src/tools/local_inference/mod.rs:37"
+    "ref": "hosts/apple/src/tools/local_inference/mod.rs:38"
   },
   {
     "fact": "synthesizeLocalSpeech 以方法名 synthesizeLocalSpeech 调用执行器",
-    "ref": "hosts/apple/src/tools/local_inference/mod.rs:44"
+    "ref": "hosts/apple/src/tools/local_inference/mod.rs:45"
   },
   {
     "fact": "把请求序列化为 JSON 发给执行器，再把返回的 JSON 字符串解码为响应",
-    "ref": "hosts/apple/src/tools/local_inference/mod.rs:64"
+    "ref": "hosts/apple/src/tools/local_inference/mod.rs:65"
   },
   {
     "fact": "AppleTtsSynthesisHost 由 AppleTtsSynthesizer 回调构造",
@@ -645,19 +645,19 @@
   },
   {
     "fact": "AppleTtsPlaybackHost 的 supportsSystemSpeech 固定返回 true",
-    "ref": "hosts/apple/src/tools/tts/mod.rs:75"
+    "ref": "hosts/apple/src/tools/tts/mod.rs:77"
   },
   {
     "fact": "playAudio 与 speakText 分别映射为 play 与 speak 命令",
-    "ref": "hosts/apple/src/tools/tts/mod.rs:82"
+    "ref": "hosts/apple/src/tools/tts/mod.rs:84"
   },
   {
     "fact": "pauseSpeech 与 resumeSpeech 分别映射为 pause 与 resume 命令",
-    "ref": "hosts/apple/src/tools/tts/mod.rs:90"
+    "ref": "hosts/apple/src/tools/tts/mod.rs:92"
   },
   {
     "fact": "stopSpeech 与 speechState 分别映射为 stop 与 status 命令",
-    "ref": "hosts/apple/src/tools/tts/mod.rs:100"
+    "ref": "hosts/apple/src/tools/tts/mod.rs:102"
   },
   {
     "fact": "AppleHttpHost 内部持有 NativeHttpHost",
@@ -668,8 +668,8 @@
     "ref": "hosts/apple/src/tools/http/mod.rs:62"
   },
   {
-    "fact": "executeHttpRequest 委托给 inner",
-    "ref": "hosts/apple/src/tools/http/mod.rs:68"
+    "fact": "AppleHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应",
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1671"
   },
   {
     "fact": "openHttpResponseStream 委托给 inner",
@@ -677,7 +677,7 @@
   },
   {
     "fact": "openWebSocket 委托给 inner",
-    "ref": "hosts/apple/src/tools/http/mod.rs:104"
+    "ref": "hosts/apple/src/tools/http/mod.rs:99"
   },
   {
     "fact": "AppleAudioPlaybackHost 由 AppleAudioPlayer 与 AppleMusicPlayer 两个回调构造",
@@ -689,19 +689,19 @@
   },
   {
     "fact": "playMusic、pauseMusic 与 resumeMusic 分别映射为 Play、Pause 与 Resume",
-    "ref": "hosts/apple/src/tools/audio/mod.rs:45"
+    "ref": "hosts/apple/src/tools/audio/mod.rs:46"
   },
   {
     "fact": "stopMusic 与 seekMusic 分别映射为 Stop 与 Seek",
-    "ref": "hosts/apple/src/tools/audio/mod.rs:55"
+    "ref": "hosts/apple/src/tools/audio/mod.rs:56"
   },
   {
     "fact": "setMusicVolume 与 musicStatus 分别映射为 SetVolume 与 Status",
-    "ref": "hosts/apple/src/tools/audio/mod.rs:62"
+    "ref": "hosts/apple/src/tools/audio/mod.rs:63"
   },
   {
     "fact": "playAudio 直接调用 player 回调播放指定路径",
-    "ref": "hosts/apple/src/tools/audio/mod.rs:37"
+    "ref": "hosts/apple/src/tools/audio/mod.rs:38"
   },
   {
     "fact": "AppleBluetoothHost 把蓝牙操作转交给 AppleBluetoothController 回调",
@@ -709,7 +709,7 @@
   },
   {
     "fact": "supportsClassicListening 固定返回 false",
-    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:38"
+    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:39"
   },
   {
     "fact": "requestBluetoothPermission、bluetoothState 与 requestEnableBluetooth 分别发 request_permission、state 与 request_enable 命令",
@@ -721,43 +721,43 @@
   },
   {
     "fact": "scanBluetoothDevices 发 scan 命令",
-    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:59"
+    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:60"
   },
   {
     "fact": "经典蓝牙连接与监听分别发 classic_connect 与 classic_listen 命令",
-    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:70"
+    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:68"
   },
   {
     "fact": "bluetoothAccept 发 classic_accept 命令",
-    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:80"
+    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:81"
   },
   {
     "fact": "bluetoothSend 发 classic_send 命令，参数含 sessionId、text 与 dataBase64",
-    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:89"
+    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:90"
   },
   {
     "fact": "bluetoothClose 发 close 命令",
-    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:117"
+    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:118"
   },
   {
     "fact": "BLE 连接与发现服务分别发 ble_connect 与 ble_discover_services 命令",
-    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:133"
+    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:134"
   },
   {
     "fact": "BLE 读特征与写特征分别发 ble_read_characteristic 与 ble_write_characteristic 命令",
-    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:152"
+    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:153"
   },
   {
     "fact": "BLE 写后读发 ble_write_and_read_characteristic 命令",
-    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:165"
+    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:166"
   },
   {
     "fact": "BLE 订阅特征发 ble_subscribe_characteristic 命令",
-    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:175"
+    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:176"
   },
   {
     "fact": "bluetoothBleReadNotifications 发 ble_read_notifications 命令",
-    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:183"
+    "ref": "hosts/apple/src/tools/bluetooth/mod.rs:184"
   },
   {
     "fact": "Apple 服务发现走 Bonjour 守护进程，遵循系统本地网络权限",
@@ -909,15 +909,15 @@
   },
   {
     "fact": "captureScreenshotTo 把截图字节经 FileTarget 写出并删除原生暂存文件",
-    "ref": "hosts/apple/src/tools/system/mod.rs:346"
+    "ref": "hosts/apple/src/tools/system/mod.rs:349"
   },
   {
     "fact": "synthesizeSpeechBytes 合成语音后读回字节并删除临时音频文件",
-    "ref": "hosts/apple/src/tools/tts/mod.rs:59"
+    "ref": "hosts/apple/src/tools/tts/mod.rs:60"
   },
   {
     "fact": "downloadToFile 的下载目标改为 FileTarget 能力",
-    "ref": "hosts/apple/src/tools/http/mod.rs:73"
+    "ref": "hosts/apple/src/tools/http/mod.rs:68"
   },
   {
     "fact": "createRuntimeHostManager 注册 NativeLocalInferenceHost 作本地推理 Host",

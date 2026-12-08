@@ -85,33 +85,33 @@ date: 2026-11-11
 - x86_64 模拟器用 `build_flutter_ohos.py --target-platform ohos-x64 --enforce-lockfile`。`tools/build_scripts/README.md:210`
 - ARM64 仍是默认目标；每个目标选择各自的 Rust triple、Flutter 引擎 HAR、CMake ABI、打包原生库、HNP 目录与输出文件名。`tools/build_scripts/README.md:213`
 - Hvigor 插件读取 Flutter 的 `TARGET_PLATFORM` 参数并在内存中设置原生 ABI 过滤器。`tools/build_scripts/README.md:215`
-- 两个引擎依赖保持在清单中声明；切换目标不重写架构设置，也不删除已缓存的库。`tools/build_scripts/README.md:216`
-- 签名前构建检查全部必需原生库存在且每个打包的 ELF 与选定 ABI 匹配。`tools/build_scripts/README.md:218`
+- 两个引擎依赖保持在清单中声明；切换目标不重写架构设置，也不删除已缓存的库。`tools/build_scripts/README.md:219`
+- 签名前构建检查全部必需原生库存在且每个打包的 ELF 与选定 ABI 匹配。`tools/build_scripts/README.md:221`
 - 同一选择在 `apps/flutter/app` 下用 `fvm flutter build hap --target-platform ohos-x64` 也可用，前提是已暂存所需的 Rust 库、HAR 与终端包。`tools/build_scripts/README.md:220`
 - x86_64 宿主 HNP 仍通过 `qemu-harmonix-aarch64` 运行共享的 ARM64 Alpine 客户机。`tools/build_scripts/README.md:223`
 - 模拟器构建需在 `apps/flutter/app/ohos/entry/hnp/x86_64/` 下提供两个 HNP 文件。`tools/build_scripts/README.md:225`
 - `build_flutter_macos.py` 默认类型为 `sandbox`。`tools/build_scripts/README.md:253`
 - 每个 App 保留在 `tools/release/work/macos/<type>/Operit2.app`；签名读取该类型的保留 App 并写入 `tools/release/work/macos-sign/<type>/`。`tools/build_scripts/README.md:255`
-- 不得改签另一类型的 App 来代替重新构建。`tools/build_scripts/README.md:257`
+- 不得改签另一类型的 App 来代替重新构建。`tools/build_scripts/README.md:260`
 - 沙箱签名使用 App Store 配置文件与分发/安装器证书；非沙箱签名使用 Developer ID Application、Hardened Runtime 且不用 App Store 配置文件。`tools/build_scripts/README.md:258`
 - 未传 `--notary-profile` 时，已签名的非沙箱归档尚未公证。`tools/build_scripts/README.md:260`
 - 直接 `flutter run`、VS Code Run（含 profile/release）与 Xcode Runner 构建默认使用 `unsandbox`。`tools/build_scripts/README.md:287`
 - 发布脚本通过临时的 `XCODE_XCCONFIG_FILE` 覆盖自定义 Runner 设置，不编辑工程，也不给 CocoaPods 框架强加应用权限。`tools/build_scripts/README.md:287`
 - 已有的 xcconfig 覆盖在选定类型之前被包含。`tools/build_scripts/README.md:289`
-- CI 与发布方构建两种类型；其他平台与 CLI 名称不变。`tools/build_scripts/README.md:290`
+- CI 与发布方构建两种类型；其他平台与 CLI 名称不变。`tools/build_scripts/README.md:293`
 - `macos/flutter_assemble.sh` 把 `lipo` 兼容包装器限制在 Flutter assemble 内，因 Xcode 27 拒绝 Flutter 的多架构 `-verify_arch` 调用而逐个验证请求的架构。`tools/build_scripts/README.md:293`
 - 除此之外的 `lipo` 命令直通选定的 Xcode 工具链；SDK 本身不变。`tools/build_scripts/README.md:295`
-- 应用从运行进程签名读取隔离状态。`tools/build_scripts/README.md:298`
+- 应用从运行进程签名读取隔离状态。`tools/build_scripts/README.md:301`
 - 非沙箱宿主注册原生 zsh/bash 登录 PTY（带控制终端作业控制），并通过 VFS `/virtual/macos` 暴露原生 `/` 文件系统。`tools/build_scripts/README.md:299`
-- 沙箱宿主保留无控制 TTY 的 PTY 适配器与文件夹书签。`tools/build_scripts/README.md:301`
+- 沙箱宿主保留无控制 TTY 的 PTY 适配器与文件夹书签。`tools/build_scripts/README.md:304`
 - AI 权限模式与审批同时适用于两者；非沙箱仍受当前账号与 macOS 隐私权限约束。`tools/build_scripts/README.md:305`
 - App Store Connect 脚本读取被忽略的文件 `tools/release/secrets/appstoreconnect/appstoreconnect.env`。`tools/build_scripts/README.md:306`
-- 跟踪的构建脚本里不存放凭据。`tools/build_scripts/README.md:307`
+- 跟踪的构建脚本里不存放凭据。`tools/build_scripts/README.md:309`
 - iOS Rust 桥在编译 Rust 之前运行 `prepare_ios_v8.py`，从源码构建桥的 `Cargo.lock` 里锁定的 V8 版本。`tools/build_scripts/README.md:311`
-- 内嵌启动快照来自同一次构建，避免此前预编译 iOS 归档里不兼容的快照。`tools/build_scripts/README.md:313`
+- 内嵌启动快照来自同一次构建，避免此前预编译 iOS 归档里不兼容的快照。`tools/build_scripts/README.md:316`
 - iOS 构建使用编译期 jitless 模式，禁用 Sparkplug、Maglev 与 TurboFan；WebAssembly 通过 V8 的 DrumBrake 解释器运行。`tools/build_scripts/README.md:317`
 - `patches/v8-152.2.0-ios-wasm-interpreter.patch` 在无指针压缩下支持全宽引用。`tools/build_scripts/README.md:319`
-- 该辅助脚本拒绝未经评审的 V8 版本或补丁源码的意外改动；补丁摘要是缓存标识的一部分。`tools/build_scripts/README.md:322`
+- 该辅助脚本拒绝未经评审的 V8 版本或补丁源码的意外改动；补丁摘要是缓存标识的一部分。`tools/build_scripts/README.md:325`
 - 显式 DrumBrake 内存边界检查已启用，避免依赖进程级信号陷阱处理器与 8 GiB Wasm 内存保护区预留。`tools/build_scripts/README.md:326`
 - iOS 上指针压缩、沙箱与 cppgc caged heap 保持禁用。`tools/build_scripts/README.md:328`
 - Intl 保持启用；Temporal 被禁用，因已发布的源码 crate 省略了它的 Rust vendor 依赖。`tools/build_scripts/README.md:330`
@@ -119,15 +119,15 @@ date: 2026-11-11
 - macOS 上用 `brew install llvm@23 lld@23` 安装源码构建前置条件；辅助脚本把 Homebrew 的 LLVM/libclang 与 Xcode 的 iOS 编译器运行时组合成本地工具链覆盖层。`tools/build_scripts/README.md:335`
 - 辅助脚本从 V8 的 DEPS 里的确切修订版下载缺失的 ICU 数据。`tools/build_scripts/README.md:338`
 - 每个 iOS 架构的首次构建耗时明显更长；后续构建复用 `tools/release/work/ios-v8/<v8-version>/<rust-target>/` 下的缓存。`tools/build_scripts/README.md:342`
-- 库、绑定与 GN 参数在复用前对照配置清单与 SHA-256 哈希检查。`tools/build_scripts/README.md:340`
-- 准备失败会停止构建，而不是下载旧归档；CI 缓存完整产物集并使用同一辅助脚本。`tools/build_scripts/README.md:342`
+- 库、绑定与 GN 参数在复用前对照配置清单与 SHA-256 哈希检查。`tools/build_scripts/README.md:343`
+- 准备失败会停止构建，而不是下载旧归档；CI 缓存完整产物集并使用同一辅助脚本。`tools/build_scripts/README.md:345`
 - 手动构建 iOS V8：prepare_ios_v8.py --target aarch64-apple-ios --env-file tools/release/work/ios-v8/device.env。`tools/build_scripts/README.md:348`
 - Debug 使用常规可执行文件并做死代码剥离，禁用导出全部全局符号；已用的 WebAssembly 入口点与 Swift 引用的 Rust 桥入口点保持链接。`tools/build_scripts/README.md:352`
-- iSH 运行时为其内核 `printf`/`scanf` 函数加命名空间，使宿主 V8 调用继续使用 Darwin libc；该原生回归见 `tools/ios-runtime/ish/README.md`。`tools/build_scripts/README.md:354`
-- iOS V8 构建/缓存检查使用 `tools/tests` 下的 `test_ios_v8_build.py` 与 `test_apple_plugin_build.py`。`tools/build_scripts/README.md:359`
+- iSH 运行时为其内核 `printf`/`scanf` 函数加命名空间，使宿主 V8 调用继续使用 Darwin libc；该原生回归见 `tools/runtime/ios/ish/README.md`。`tools/build_scripts/README.md:354`
+- iOS V8 构建/缓存检查使用 `tools/tests` 下的 `test_ios_v8_build.py` 与 `test_apple_plugin_build.py`。`tools/build_scripts/README.md:362`
 - 引擎冒烟检查使用生产宿主 JavaScript 运行时、ToolPkg WASM API、真实 USearch 模块与角色记忆适配器。`tools/build_scripts/README.md:365`
 - 引擎冒烟检查覆盖标量与 i64 调用、JS 回调、SIMD、内存增长、边界陷阱、GC 引用、包导出权限与重复 realm/进程创建。`tools/build_scripts/README.md:369`
-- 匹配的模拟器 V8 缓存与已启动的 iOS 模拟器是引擎冒烟检查的前提。`tools/build_scripts/README.md:368`
+- 匹配的模拟器 V8 缓存与已启动的 iOS 模拟器是引擎冒烟检查的前提。`tools/build_scripts/README.md:371`
 - `--target aarch64-apple-ios` 检查设备交叉编译与原生链接；已签名的设备执行是另一项检查。`tools/build_scripts/README.md:369`
 - 运行 `run_ios_wasm_engine_smoke.py --baseline-node` 与不带该标志的版本各做一次检查。`tools/build_scripts/README.md:361`
 - Android Cargo 任务使用 Android SDK 的 `cmake;3.22.1` 包提供 CMake 与 Ninja。`tools/build_scripts/README.md:375`

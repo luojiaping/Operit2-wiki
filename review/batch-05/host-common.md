@@ -33,7 +33,7 @@ hosts/tests/daemon.rs 只有 Unix daemon 传输的测试脚手架，没有独立
 - `NativeHostRuntimeTaskSchedulerHost` — 共享原生任务调度器实现（`hosts/common/operit-host-native-scheduler/src/lib.rs:20`）
 - `MemoryPluginSdkIpcHost` — 共享插件 SDK 内存 IPC 实现（`hosts/common/operit-host-native-plugin-sdk-ipc/src/lib.rs:9`）
 - `NativeRescueSession` — 离线数据救援维护会话（`hosts/common/operit-host-data-rescue/src/lib.rs:70`）
-- `ChromiumBrowserAutomationHost` — 共享 Chromium 浏览器自动化实现（`hosts/common/chromium_browser.rs:34`）
+- `ChromiumBrowserAutomationHost` — 共享 Chromium 浏览器自动化实现（`hosts/common/chromium_browser.rs:35`）
 - `ServiceDiscoveryProvider` — 共享 mDNS 服务发现实现（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:158`）
 - `NativeTcpHost` — 共享 TCP 实现（`hosts/common/operit-host-native-common/src/Tcp.rs:13`）
 - `NativeSerialPortHost` — 共享串口实现（`hosts/common/operit-host-native-common/src/SerialPort.rs:19`）
@@ -68,15 +68,15 @@ operit-host-native-common 重导出调度器的 `scheduleNativeBlockingTask`、`
 ### 文件系统
 
 PosixFileSystemHost 的 `new` 默认使用 Linux 环境描述符（`hosts/common/operit-host-native-filesystem/src/lib.rs:108`）。
-PosixFileSystemHost 的 `validatePath` 要求绝对 POSIX 路径（`hosts/common/operit-host-native-filesystem/src/lib.rs:146`）。
-PosixFileSystemHost 的 `openAppendFile` 先校验路径再打开追加描述符（`hosts/common/operit-host-native-filesystem/src/lib.rs:133`）。
+PosixFileSystemHost 的 `validatePath` 要求绝对 POSIX 路径（`hosts/common/operit-host-native-filesystem/src/lib.rs:147`）。
+PosixFileSystemHost 的 `openAppendFile` 先校验路径再打开追加描述符（`hosts/common/operit-host-native-filesystem/src/lib.rs:134`）。
 NativeFileAppendHandle 的 `open` 创建文件并读取一次起始长度（`hosts/common/operit-host-native-filesystem/src/lib.rs:41`）。
-PosixFileSystemHost 的 `findFiles` 用 glob 匹配文件（`hosts/common/operit-host-native-filesystem/src/lib.rs:336`）。
-遍历深度由 `request.maxDepth` 限制（`hosts/common/operit-host-native-filesystem/src/lib.rs:354`）。
-PosixFileSystemHost 的 `grepCode` 用正则匹配代码并支持上下文行（`hosts/common/operit-host-native-filesystem/src/lib.rs:424`）。
-PosixFileSystemHost 的 `zipFiles` 把源路径打包为 ZIP（`hosts/common/operit-host-native-filesystem/src/lib.rs:429`）。
-PosixFileSystemHost 的 `unzipFiles` 把 ZIP 解压到目标目录（`hosts/common/operit-host-native-filesystem/src/lib.rs:461`）。
-PosixFileSystemHost 的 `fileInfo` 对不存在的路径返回 `exists` 为 false 的 `FileInfo`（`hosts/common/operit-host-native-filesystem/src/lib.rs:384`）。
+PosixFileSystemHost 的 `findFiles` 用 glob 匹配文件（`hosts/common/operit-host-native-filesystem/src/lib.rs:337`）。
+遍历深度由 `request.maxDepth` 限制（`hosts/common/operit-host-native-filesystem/src/lib.rs:355`）。
+PosixFileSystemHost 的 `grepCode` 用正则匹配代码并支持上下文行（`hosts/common/operit-host-native-filesystem/src/lib.rs:425`）。
+PosixFileSystemHost 的 `zipFiles` 把源路径打包为 ZIP（`hosts/common/operit-host-native-filesystem/src/lib.rs:430`）。
+PosixFileSystemHost 的 `unzipFiles` 把 ZIP 解压到目标目录（`hosts/common/operit-host-native-filesystem/src/lib.rs:462`）。
+PosixFileSystemHost 的 `fileInfo` 对不存在的路径返回 `exists` 为 false 的 `FileInfo`（`hosts/common/operit-host-native-filesystem/src/lib.rs:385`）。
 
 ### HTTP、WebSocket 与下载
 
@@ -85,17 +85,17 @@ PosixFileSystemHost 的 `fileInfo` 对不存在的路径返回 `exists` 为 fals
 WebSocket 发送队列容量为 64（`hosts/common/operit-host-native-http/src/lib.rs:108`）。
 NativeHttpHost 的 `openWebSocket` 打开原生 WebSocket 并转发打开、消息与关闭回调（`hosts/common/operit-host-native-http/src/lib.rs:158`）。
 NativeHttpHost 的 `closeWebSocket` 移除注册并置位取消信号（`hosts/common/operit-host-native-http/src/lib.rs:194`）。
-NativeHttpHost 的 `imageDelivery` 返回 `HttpImageDelivery::Bytes`（`hosts/common/operit-host-native-http/src/lib.rs:461`）。
-NativeHttpHost 的 `executeHttpRequest` 经共享网络任务执行缓冲请求（`hosts/common/operit-host-native-http/src/lib.rs:466`）。
-NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件（`hosts/common/operit-host-native-http/src/lib.rs:474`）。
-downloadToFileAsync 写完临时文件后重命名发布到目标路径（`hosts/common/operit-host-native-http/src/lib.rs:547`）。
-downloadToFileAsync 失败时删除临时文件（`hosts/common/operit-host-native-http/src/lib.rs:556`）。
-NativeHttpHost 的 `downloadFiles` 批量下载多个文件并上报进度（`hosts/common/operit-host-native-http/src/lib.rs:486`）。
-批量下载的并发任务数（并行上限）取 `maxConcurrency` 与文件总数中较小者（`hosts/common/operit-host-native-http/src/lib.rs:726`）。
-断点续传时下载请求带 `RANGE` 头从已保留字节处继续（`hosts/common/operit-host-native-http/src/lib.rs:966`）。
-`validateContentRange` 校验续传响应的起始位置与总量（`hosts/common/operit-host-native-http/src/lib.rs:1136`）。
-`buildHttpStreamClient` 构建 Host 的流式 HTTP 客户端（`hosts/common/operit-host-native-http/src/lib.rs:857`）。
-流式 HTTP 客户端把 `ignoreSsl` 传给 `danger_accept_invalid_certs`（`hosts/common/operit-host-native-http/src/lib.rs:867`）。
+NativeHttpHost 的 `imageDelivery` 返回 `HttpImageDelivery::Bytes`（`hosts/common/operit-host-native-http/src/lib.rs:477`）。
+NativeHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1671`）。
+NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件（`hosts/common/operit-host-native-http/src/lib.rs:482`）。
+downloadToFileAsync 写完临时文件后重命名发布到目标路径（`hosts/common/operit-host-native-http/src/lib.rs:539`）。
+downloadToFileAsync 失败时删除临时文件（`hosts/common/operit-host-native-http/src/lib.rs:548`）。
+NativeHttpHost 的 `downloadFiles` 批量下载多个文件并上报进度（`hosts/common/operit-host-native-http/src/lib.rs:494`）。
+批量下载的并发任务数（并行上限）取 `maxConcurrency` 与文件总数中较小者（`hosts/common/operit-host-native-http/src/lib.rs:702`）。
+断点续传时下载请求带 `RANGE` 头从已保留字节处继续（`hosts/common/operit-host-native-http/src/lib.rs:942`）。
+`validateContentRange` 校验续传响应的起始位置与总量（`hosts/common/operit-host-native-http/src/lib.rs:1112`）。
+`buildHttpStreamClient` 构建 Host 的流式 HTTP 客户端（`hosts/common/operit-host-native-http/src/lib.rs:833`）。
+流式 HTTP 客户端把 `ignoreSsl` 传给 `danger_accept_invalid_certs`（`hosts/common/operit-host-native-http/src/lib.rs:843`）。
 `NativeHttpServerHost` 由 `server` 子模块提供并在 http crate 入口重导出（`hosts/common/operit-host-native-http/src/lib.rs:11`）。
 
 ### 存储、归档暂存与 SQLite
@@ -193,8 +193,8 @@ SharedBuffer 的 `retain` 断言指针非空且已密封后克隆 `Bytes`（`hos
 共享实现以 trait 实现形态提供能力，平台 Host 持有并组装这些实现（`hosts/android/src/filesystem.rs:14`）。
 Android 的 HTTP 实现内部持有 `operit_host_native_common::NativeHttpHost`，Android 侧见 [[host-android|Android Host]]（`hosts/android/src/http.rs:11`）。
 iOS 的终端实现引用 `operit_host_native_common::NativePtyTerminalHost`，iOS 侧见 [[host-ios|iOS Host]]（`hosts/ios/src/terminal.rs:11`）。
-PosixFileSystemHost 的 `openFile` 报错，共享 POSIX 文件宿主不拥有平台 `open_file`（`hosts/common/operit-host-native-filesystem/src/lib.rs:491`）。
-PosixFileSystemHost 的 `shareFile` 报错，共享 POSIX 文件宿主不拥有平台 `share_file`（`hosts/common/operit-host-native-filesystem/src/lib.rs:497`）。
+PosixFileSystemHost 的 async `openFile` 报错，共享 POSIX 文件宿主不拥有平台 `open_file`（`hosts/common/operit-host-native-filesystem/src/lib.rs:492`）。
+PosixFileSystemHost 的 async `shareFile` 报错，共享 POSIX 文件宿主不拥有平台 `share_file`（`hosts/common/operit-host-native-filesystem/src/lib.rs:498`）。
 平台专属的 IPC 传输不在共享 crate 里，plugin-sdk-client 在 Windows 上引入 `../../windows/src/plugin_sdk_ipc.rs`（`hosts/plugin-sdk-client/src/lib.rs:7`）。
 plugin-sdk-client 在 Linux 上引入 `../../linux/src/plugin_sdk_ipc.rs`（`hosts/plugin-sdk-client/src/lib.rs:12`）。
 plugin-sdk-client 在 Android 上引入 `../../android/src/plugin_sdk_ipc.rs`（`hosts/plugin-sdk-client/src/lib.rs:17`）。
@@ -220,18 +220,18 @@ terminal crate 以 #[path] 把 `../../terminal_command.rs` 编为 `terminal_comm
 ### Chromium 浏览器自动化
 
 `visit_with_chromium` 分配调试端口、建临时 profile、启动浏览器、跑 CDP 访问后清理（`hosts/common/chromium_browser.rs:21`）。
-`spawn_browser` 接收候选浏览器列表、调试端口与 profile 目录（`hosts/common/chromium_browser.rs:1065`）。
-启动候选浏览器时传 `--headless` 参数（`hosts/common/chromium_browser.rs:1075`）。
-远程调试地址绑在 `127.0.0.1`（`hosts/common/chromium_browser.rs:1080`）。
-临时 profile 目录位于系统临时目录下，目录名以 `operit2_browser_` 为前缀，后接进程号与毫秒时间戳（`hosts/common/chromium_browser.rs:1060`）。
-`wait_for_browser` 轮询 DevTools 端点直到就绪或超时（`hosts/common/chromium_browser.rs:1135`）。
-等待浏览器 DevTools 端点最多 10 秒（`hosts/common/chromium_browser.rs:1141`）。
-`wait_for_document_ready` 最多等待 20 秒（`hosts/common/chromium_browser.rs:1334`）。
-ChromiumBrowserAutomationHost 的 `executeBrowserTool` 按 `toolName` 分发浏览器工具（`hosts/common/chromium_browser.rs:188`）。
-`browser_navigate` 分支取 `url` 参数并导航（`hosts/common/chromium_browser.rs:194`）。
-导航后等待文档就绪并额外等待 500 毫秒（`hosts/common/chromium_browser.rs:347`）。
-`browser_take_screenshot` 只支持 `png` 与 `jpeg` 两种格式（`hosts/common/chromium_browser.rs:707`）。
-控制台与网络事件各保留最近 300 条（`hosts/common/chromium_browser.rs:2037`）。
+`spawn_browser` 接收候选浏览器列表、调试端口与 profile 目录（`hosts/common/chromium_browser.rs:1080`）。
+启动候选浏览器时传 `--headless` 参数（`hosts/common/chromium_browser.rs:1090`）。
+远程调试地址绑在 `127.0.0.1`（`hosts/common/chromium_browser.rs:1095`）。
+临时 profile 目录位于系统临时目录下，目录名以 `operit2_browser_` 为前缀，后接进程号与毫秒时间戳（`hosts/common/chromium_browser.rs:1075`）。
+`wait_for_browser` 轮询 DevTools 端点直到就绪或超时（`hosts/common/chromium_browser.rs:1150`）。
+等待浏览器 DevTools 端点最多 10 秒（`hosts/common/chromium_browser.rs:1156`）。
+`wait_for_document_ready` 最多等待 20 秒（`hosts/common/chromium_browser.rs:1349`）。
+ChromiumBrowserAutomationHost 的 `executeBrowserTool` 返回 `HostOperationFuture`，在专用 Host 阻塞容量上按 toolName 分发浏览器工具（`hosts/common/chromium_browser.rs:190`）。
+`browser_navigate` 分支取 `url` 参数并导航（`hosts/common/chromium_browser.rs:209`）。
+导航后等待文档就绪并额外等待 500 毫秒（`hosts/common/chromium_browser.rs:362`）。
+`browser_take_screenshot` 只支持 `png` 与 `jpeg` 两种格式（`hosts/common/chromium_browser.rs:722`）。
+控制台与网络事件各保留最近 300 条（`hosts/common/chromium_browser.rs:2052`）。
 
 ### Unix daemon 传输与数据救援
 
@@ -299,7 +299,7 @@ operit-host-data-rescue 的 crate 文档称其为 `Native Host boundary for offl
 - `NativeRescueSession` — 离线数据救援维护会话（`hosts/common/operit-host-data-rescue/src/lib.rs:70`）
 - `RescueRoots` — 数据救援根目录选择（`hosts/common/operit-host-data-rescue/src/lib.rs:48`）
 - `Journal` — 导入发布持久化日志（`hosts/common/operit-host-data-rescue/src/lib.rs:220`）
-- `ChromiumBrowserAutomationHost` — 共享 Chromium 浏览器自动化实现（`hosts/common/chromium_browser.rs:34`）
+- `ChromiumBrowserAutomationHost` — 共享 Chromium 浏览器自动化实现（`hosts/common/chromium_browser.rs:35`）
 - `visit_with_chromium` — 一次性 Chromium 访问（`hosts/common/chromium_browser.rs:21`）
 - `posixCommandLine` — POSIX 交互式 shell 命令编码（`hosts/common/terminal_command.rs:7`）
 - `ServiceDiscoveryProvider` — 共享 mDNS 服务发现实现（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:158`）
@@ -316,10 +316,10 @@ operit-host-data-rescue 的 crate 文档称其为 `Native Host boundary for offl
 
 1. 平台 Host 启用 feature，得到 operit-host-native-common 重导出的共享实现（`hosts/common/operit-host-native-common/src/lib.rs:35`）。
 2. Android 的 HTTP 实现内部持有 `operit_host_native_common::NativeHttpHost`，Android 侧见 [[host-android|Android Host]]（`hosts/android/src/http.rs:11`）。
-3. NativeHttpHost 的 `executeHttpRequest` 经共享网络任务执行缓冲请求（`hosts/common/operit-host-native-http/src/lib.rs:466`）。
+3. NativeHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1671`）。
 4. 连接池由 `HttpClientPolicy` 标识（`hosts/common/operit-host-native-http/src/lib.rs:74`）。
-5. NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件（`hosts/common/operit-host-native-http/src/lib.rs:474`）。
-6. downloadToFileAsync 写完临时文件后重命名发布到目标路径（`hosts/common/operit-host-native-http/src/lib.rs:547`）。
+5. NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件（`hosts/common/operit-host-native-http/src/lib.rs:482`）。
+6. downloadToFileAsync 写完临时文件后重命名发布到目标路径（`hosts/common/operit-host-native-http/src/lib.rs:539`）。
 7. 托管运行时由 `TerminalManagedRuntimeProcess` 把终端 PTY 会话适配为 `ManagedRuntimeProcess`（`hosts/common/operit-host-native-common/src/ManagedRuntimePty.rs:29`）。
 8. 托管运行时 PTY 会话以 `MANAGED_RUNTIME_ROWS` 行、`MANAGED_RUNTIME_COLUMNS` 列创建（`hosts/common/operit-host-native-common/src/ManagedRuntimePty.rs:56`）。
 9. 托管运行时启动命令以 `stty -echo` 开头并打印就绪标记（`hosts/common/operit-host-native-common/src/ManagedRuntimePty.rs:276`）。
@@ -331,8 +331,8 @@ operit-host-data-rescue 的 crate 文档称其为 `Native Host boundary for offl
 15. 中断的导入由 NativeRescueHost 的 `resume_restore` 只恢复已持久化的发布计划（`hosts/common/operit-host-data-rescue/src/lib.rs:885`）。
 16. CLI rescue 的 describe 在无显式根时用 `NativeRescueSession::open` 打开默认运行时，CLI 侧见 [[app-cli|CLI]]（`apps/cli/src/rescue.rs:91`）。
 17. 浏览器访问由 `visit_with_chromium` 分配调试端口、建临时 profile、启动浏览器、跑 CDP 访问后清理（`hosts/common/chromium_browser.rs:21`）。
-18. `wait_for_browser` 轮询 DevTools 端点直到就绪或超时（`hosts/common/chromium_browser.rs:1135`）。
-19. `wait_for_document_ready` 最多等待 20 秒（`hosts/common/chromium_browser.rs:1334`）。
+18. `wait_for_browser` 轮询 DevTools 端点直到就绪或超时（`hosts/common/chromium_browser.rs:1150`）。
+19. `wait_for_document_ready` 最多等待 20 秒（`hosts/common/chromium_browser.rs:1349`）。
 20. Unix daemon 由 `control_endpoint` 把控制套接字定为目录下的 `control.sock`（`hosts/unix/daemon.rs:15`）。
 21. ControlListener 的 `bind` 绑定前清理陈旧端点（`hosts/unix/daemon.rs:48`）。
 22. `connect` 连接已存在的 Unix 域套接字并返回 `ControlStream`（`hosts/unix/daemon.rs:67`）。

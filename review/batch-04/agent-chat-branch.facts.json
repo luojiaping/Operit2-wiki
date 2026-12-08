@@ -1,23 +1,23 @@
 [
   {
     "fact": "ChatHistoryManager 是会话、消息、变体、分支与同步记录的仓库",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:246"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:248"
   },
   {
     "fact": "getInstanceWithStorage 返回或创建与显式存储 host 对绑定的共享 ChatHistoryManager，INSTANCES 按存储 host 身份分键，同一 host 只创建一次",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:308"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:310"
   },
   {
     "fact": "ChatHistoryManagerError 的透传变体为 Database、Store、Preferences 与 Sync 四个",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:120"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:122"
   },
   {
     "fact": "ChatHistoryManagerError 的 `IllegalArgument` 与 `IllegalState` 均为携带消息字符串的变体（`#[error(\"{0}\")]`），前者表示非法参数、后者表示非法状态",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:126"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:128"
   },
   {
     "fact": "当前会话 id 存在偏好键 current_chat_id，由 PreferencesKeys::CURRENT_CHAT_ID 返回",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:291"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:293"
   },
   {
     "fact": "消息定位预览截断长度 LOCATOR_PREVIEW_CHAR_COUNT 为 48 字符",
@@ -29,335 +29,335 @@
   },
   {
     "fact": "loadMessagesSnapshot 在一次一致的 SQLite 快照上执行查询并拼装消息",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:478"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:470"
   },
   {
     "fact": "消息的 variantCount 等于变体行数加 1，基础修订计为第 1 个变体",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:446"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:443"
   },
   {
     "fact": "selectedVariantIndex 为 0 时消息用基础 parts 拼装",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:448"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:445"
   },
   {
     "fact": "selectedVariantIndex 非 0 时经选中变体的 applyTo 把变体字段与变体 parts 合成消息",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:471"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:463"
   },
   {
-    "fact": "消息缺少基础 parts 时加载报 IllegalState，错误文本含 Missing base parts for message",
+    "fact": "消息缺少基础 parts 时加载以空 parts 容错拼装（unwrap_or_default），不再报 IllegalState",
     "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:438"
   },
   {
     "fact": "删除变体修订只接受 AI 消息，非 AI 消息返回 Only AI messages can delete variants",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:141"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:143"
   },
   {
     "fact": "删除变体时 variantIndex 为 0 表示删除第一个变体",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:150"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:152"
   },
   {
     "fact": "删除变体后 selectedVariantIndex 重算：删 0 号变体后选 0，删中间变体后选被删序号（由后位递补），删末位变体后选前一位",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:163"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:165"
   },
   {
     "fact": "删除 0 号变体时把被提升变体的 roleName、provider、modelName 与 token 计数写回 messages 主行",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:186"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:188"
   },
   {
     "fact": "删除 0 号变体时先删旧基础 parts，再把被提升变体的 parts 重编号为 0",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:204"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:206"
   },
   {
     "fact": "删除变体后，后位变体按升序逐个减 1 重编号，message_variants 与 message_parts 同步改",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:227"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:229"
   },
   {
     "fact": "persistMessageLocked 拒绝负的变体序号，错误为 Variant index must be nonnegative",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:921"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:913"
   },
   {
     "fact": "写变体修订（variantIndex 大于 0）时先查 message_variants，不存在则报错",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:935"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:927"
   },
   {
     "fact": "写变体修订时把 messages 行的 selectedVariantIndex 同步改成该变体序号",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:943"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:935"
   },
   {
     "fact": "新用户消息把会话顶到列表最前：`displayOrder` 取 -updatedAt 与全库最小值减 1 的较小者（通常为 -updatedAt）",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:960"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:952"
   },
   {
     "fact": "新建的非用户消息只更新会话的 updatedAt，不改 displayOrder",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:964"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:956"
   },
   {
     "fact": "已完成的 AI 消息写入时只更新会话的 updatedAt",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:964"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:956"
   },
   {
     "fact": "持久化消息时给 Markdown 与 Thinking part 补 file_base_path 与 file_node_id 属性",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:907"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:899"
   },
   {
     "fact": "addMessageVariant 为一条 AI 消息新增变体",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1267"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1259"
   },
   {
     "fact": "只有 AI 消息能新增变体，否则返回 Only AI messages can have regenerated variants",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1280"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1272"
   },
   {
     "fact": "新变体序号取 message_variants 表内计数加 1（COUNT(*) + 1）",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1283"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1275"
   },
   {
     "fact": "新增变体后 messages 行的 selectedVariantIndex 立即指向新变体",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1292"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1284"
   },
   {
     "fact": "selectMessageVariant 切换一条消息的选中变体",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1301"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1293"
   },
   {
     "fact": "选中变体序号为负时报错 Variant index must be nonnegative",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1309"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1301"
   },
   {
     "fact": "选中非 0 变体时先查 message_variants，不存在则报错",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1315"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1307"
   },
   {
     "fact": "deleteMessage 委托同步 store（`recordMessageDeletion`），在同一 SQLite 事务中删除本地消息、变体及 parts，并记录同步删除操作",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1165"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1157"
   },
   {
     "fact": "deleteMessagesFrom 删除从指定时间戳起的全部消息（recordMessagesFromDeletion）",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1337"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1329"
   },
   {
     "fact": "clearChatMessages 删除会话内全部消息与变体（recordAllMessagesForChatDeletion）",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1343"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1335"
   },
   {
     "fact": "commitAssistantMessageSegment 原子提交一段助手消息、用量增量、可选上下文窗口与同步状态",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1204"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1196"
   },
   {
     "fact": "助手段要求 sender 为 ai，否则返回 assistant segment requires an ai message",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1212"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1204"
   },
   {
     "fact": "助手段要求基于 base revision，即 selectedVariantIndex 为 0",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1215"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1207"
   },
   {
     "fact": "助手段要求占位消息已存在，否则报 IllegalState（Assistant placeholder 不存在）",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1225"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1217"
   },
   {
     "fact": "addSummaryMessageBetweenSliceNeighbors 在两条相邻消息之间插入一条摘要消息",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1058"
-  },
-  {
-    "fact": "任一相邻消息的 sender 为 summary 时不插入摘要，返回 None",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1095"
-  },
-  {
-    "fact": "摘要消息时间戳取两条相邻消息时间戳的中点",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1037"
-  },
-  {
-    "fact": "两条相邻消息时间戳相差不超过 1 时无法插入摘要，返回 None",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1032"
-  },
-  {
-    "fact": "只有前邻居时摘要时间戳为前邻居时间戳加 1",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1044"
-  },
-  {
-    "fact": "只有后邻居时摘要时间戳为后邻居时间戳减 1",
     "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1050"
   },
   {
+    "fact": "任一相邻消息的 sender 为 summary 时不插入摘要，返回 None",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1087"
+  },
+  {
+    "fact": "摘要消息时间戳取两条相邻消息时间戳的中点",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1029"
+  },
+  {
+    "fact": "两条相邻消息时间戳相差不超过 1 时无法插入摘要，返回 None",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1024"
+  },
+  {
+    "fact": "只有前邻居时摘要时间戳为前邻居时间戳加 1",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1036"
+  },
+  {
+    "fact": "只有后邻居时摘要时间戳为后邻居时间戳减 1",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1042"
+  },
+  {
     "fact": "loadChatMessagesRange 要求 0 <= start <= end，否则报 range requires 0 <= start <= end",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1708"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1700"
   },
   {
     "fact": "loadChatMessagesRange 读取上限为 end - start + 1（`LIMIT`，历史不足时返回更少）",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1728"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1720"
   },
   {
     "fact": "loadRuntimeChatMessages 从最新一条 summary 消息起（含该摘要）加载消息，供模型上下文",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1803"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1795"
   },
   {
     "fact": "hasUserMessageAfter 不加载会话消息即查指定时间戳后是否有更新的用户回合",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1798"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1790"
   },
   {
     "fact": "loadRuntimeChatMessagesUpTo 从一条历史消息起加载模型上下文，含该时间点前的最新摘要",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1813"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1805"
   },
   {
     "fact": "loadMessagesAfterLatestSummaryInRange 只取最新摘要之后的消息，不含摘要本身",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1779"
-  },
-  {
-    "fact": "getLatestSummaryTimestamp 返回一个会话里最新摘要消息的时间戳",
     "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1771"
   },
   {
-    "fact": "loadChatMessageLocatorPreviews 经 `getMessageLocatorIndex` 读全局消息索引返回有界预览，不水合消息体",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1831"
-  },
-  {
-    "fact": "loadChatMessageDepths 只计数指定时间戳后已持久化的消息数，不水合预览、part 或变体",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1824"
-  },
-  {
-    "fact": "loadChatMessageIndexPosition 不读消息体即解析一条已持久化消息的精确位置",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1842"
-  },
-  {
-    "fact": "searchChatIdsByContent 的空查询返回空集",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1696"
-  },
-  {
-    "fact": "getBranches 按 parentChatId 取一个父会话的分支会话列表",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1753"
-  },
-  {
-    "fact": "getBranchesFlow 与 getBranches 返回相同结果",
+    "fact": "getLatestSummaryTimestamp 返回一个会话里最新摘要消息的时间戳",
     "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1763"
   },
   {
+    "fact": "loadChatMessageLocatorPreviews 经 `getMessageLocatorIndex` 读全局消息索引返回有界预览，不水合消息体",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1823"
+  },
+  {
+    "fact": "loadChatMessageDepths 只计数指定时间戳后已持久化的消息数，不水合预览、part 或变体",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1816"
+  },
+  {
+    "fact": "loadChatMessageIndexPosition 不读消息体即解析一条已持久化消息的精确位置",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1834"
+  },
+  {
+    "fact": "searchChatIdsByContent 的空查询返回空集",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1725"
+  },
+  {
+    "fact": "getBranches 按 parentChatId 取一个父会话的分支会话列表",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1745"
+  },
+  {
+    "fact": "getBranchesFlow 与 getBranches 返回相同结果",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1755"
+  },
+  {
     "fact": "promoteChatToRoot 把会话从父会话脱离为根会话",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:882"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:874"
   },
   {
     "fact": "ensureOutputDirectory 沿父会话链上溯找输出目录",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:590"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:582"
   },
   {
     "fact": "父会话链成环时 ensureOutputDirectory 报 IllegalState，错误含 Cyclic parent conversations",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:596"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:588"
   },
   {
     "fact": "fileDirectoryForChat：会话绑定了 workspace 时返回 workspace 主目录，否则走输出目录",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:610"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:602"
   },
   {
     "fact": "saveChatHistory 保存会话后记一次同步快照",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:703"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:695"
   },
   {
     "fact": "新会话保存后创建本地 Binding",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:705"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:697"
   },
   {
     "fact": "newChatDraft 接受 title、插件扩展、workspaceId 与 parentChatId，建一个未持久化的会话草稿",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1441"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1433"
   },
   {
     "fact": "建草稿前插件扩展须通过 validatePluginExtensions 校验",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1448"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1440"
   },
   {
     "fact": "建草稿时指定的 workspace 不存在则报错 Workspace does not exist",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1452"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1444"
   },
   {
     "fact": "commitChatDraft 把草稿与初始消息提交入库，或按 source 提交为源会话的分支",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1464"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1456"
   },
   {
     "fact": "提交草稿时输出目录从 parentChatId 或 source 指定的父会话继承",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1470"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1462"
   },
   {
     "fact": "deleteChatHistory 删除整段会话，返回是否成功",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1425"
-  },
-  {
-    "fact": "删除会话前先冻结全部子会话的输出目录绑定（子会话从父行继承目录）",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1426"
-  },
-  {
-    "fact": "同步层 deleteChat 返回 false 时整个删除返回 false，不再删 Binding",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1430"
-  },
-  {
-    "fact": "删除成功后删 Binding；若被删会话是当前会话，清除当前会话 id",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1435"
-  },
-  {
-    "fact": "canDeleteChatHistory：已锁定会话返回 false；不存在的会话返回同步层记录的删除状态",
     "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1417"
   },
   {
+    "fact": "删除会话前先冻结全部子会话的输出目录绑定（子会话从父行继承目录）",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1418"
+  },
+  {
+    "fact": "同步层 deleteChat 返回 false 时整个删除返回 false，不再删 Binding",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1422"
+  },
+  {
+    "fact": "删除成功后删 Binding；若被删会话是当前会话，清除当前会话 id",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1427"
+  },
+  {
+    "fact": "canDeleteChatHistory：已锁定会话返回 false；不存在的会话返回同步层记录的删除状态",
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1409"
+  },
+  {
     "fact": "chatIsDeleted 通过同步层索引的生命周期键查一个会话的已提交删除事实",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1412"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1404"
   },
   {
     "fact": "exportChatHistoriesToJson 把全部会话与消息导出为 Operit 归档 JSON",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:712"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:704"
   },
   {
     "fact": "导入归档时 archiveType 不符拒绝，错误含 invalid archiveType",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:773"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:765"
   },
   {
     "fact": "导入归档时 formatVersion 不符拒绝，错误含 unsupported formatVersion",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:779"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:771"
   },
   {
     "fact": "导入时已存在 id 的会话计为 updated，新 id 计为 new",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:804"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:796"
   },
   {
     "fact": "setCurrentChatId 把当前会话 id 写入偏好存储",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1393"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1385"
   },
   {
     "fact": "clearCurrentChatId 从偏好存储移除当前会话 id",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1401"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1393"
   },
   {
     "fact": "getTotalChatCount 与 getTotalMessageCount 分别计数会话总数与消息总数",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:629"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:621"
   },
   {
     "fact": "getMessageCountsByChatId 按会话分组计数消息",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:639"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:631"
   },
   {
     "fact": "updateChatLocked 改锁定态后记同步元数据",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:869"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:861"
   },
   {
     "fact": "updateChatPinned 改置顶态后记同步元数据",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:877"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:869"
   },
   {
     "fact": "ensureRoutedChat 先校验 Binding 已存在",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1483"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1475"
   },
   {
     "fact": "路由会话缺失时以 Edge Chat 为标题创建",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1488"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1480"
   },
   {
     "fact": "renameRoleNameInMessages 批量改名消息行里的 roleName",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1924"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1916"
   },
   {
     "fact": "updateMessage 经 persistMessageLocked 更新消息内容与选中变体元数据",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1200"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1192"
   },
   {
     "fact": "setMessageFavorite 只在收藏态变化时才写库并记快照",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1249"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1241"
   },
   {
     "fact": "插件 SDK 的发送与取消入口只有 sendMessage、sendMessageStreaming、cancel 三个方法",
@@ -368,8 +368,8 @@
     "ref": "docs/chat-send-api.md:14"
   },
   {
-    "fact": "发送契约的 Rust 权威实现在 core/crates/plugin/sdk/src/js_sdk/chat.rs，TypeScript 导出在 plugins/types/chat.d.ts",
-    "ref": "docs/chat-send-api.md:18"
+    "fact": "发送契约的 Rust 权威实现在 core/crates/plugin/sdk/src/js_sdk/chat.rs，TypeScript 导出在 plugins/types/v201/chat.d.ts",
+    "ref": "docs/chat-send-api.md:19"
   },
   {
     "fact": "kind: \"submit\" 保留原文、全部附件与显式可空的回复目标",
@@ -437,7 +437,7 @@
   },
   {
     "fact": "排队的请求不能取消其他包或更新的执行",
-    "ref": "docs/chat-send-api.md:186"
+    "ref": "docs/chat-send-api.md:185"
   },
   {
     "fact": "NativeGroupTurnTransport 只用 sendMessage 与 cancel",
@@ -453,7 +453,7 @@
   },
   {
     "fact": "续发完成不重复递增原始用户提交计数",
-    "ref": "docs/chat-send-api.md:205"
+    "ref": "docs/chat-send-api.md:204"
   },
   {
     "fact": "对话级上下文刷新取各绑定参与者估计值中的最大值作为存储窗口",

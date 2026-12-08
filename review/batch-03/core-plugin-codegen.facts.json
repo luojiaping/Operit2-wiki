@@ -257,7 +257,7 @@
   },
   {
     "fact": "files.d.ts 的 `ApplyFileType` 不以 Files 开头，经 prefixed_path 输出到根，不在 Files 命名空间内。",
-    "ref": "plugins/types/files.d.ts:233"
+    "ref": "plugins/types/v200/files.d.ts:233"
   },
   {
     "fact": "infer_declaration 把 chat.d.ts、toolpkg.d.ts 的声明分别归入 Chat、ToolPkg 命名空间。",
@@ -924,12 +924,12 @@
     "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:473"
   },
   {
-    "fact": "生成输出末尾追加 compat/v1 的 9 个手写适配器与 DeviceTools.script.js。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:506"
+    "fact": "生成输出末尾追加 compat/v1 的 9 个手写适配器、compat/compose_webview.js 与 DeviceTools.script.js。",
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:502"
   },
   {
     "fact": "生成输出在写入前用 tree-sitter 校验 JavaScript 语法。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:515"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:516"
   },
   {
     "fact": "生成输出以 __operitCanonicalTools 保存 Tools 命名空间的深拷贝。",
@@ -977,27 +977,27 @@
   },
   {
     "fact": "generate_parameter_rules 读取 JS_TOOL_PARAMETER_RULES 常量，要求恰好 4 个字段：flatten_arguments、scalar_union_suffixes、preserve_object_namespaces、argument_names。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:562"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:563"
   },
   {
     "fact": "generate_parameter_rules 要求每个参数别名是四元组且引用已声明的方法与参数，重复别名报错。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:588"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:589"
   },
   {
     "fact": "argument_checks 为 strict_arguments 的方法生成参数校验：String 参数要求非空且首尾无空白，其他路径类型用 __operitSnapshotJsonObject 快照，不支持的类型报错。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:539"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:540"
   },
   {
     "fact": "read_host_method_arguments 从 HOST_TRAITS 的 trait 中读取每个重载的有序参数名。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:642"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:643"
   },
   {
     "fact": "validate_javascript_syntax 用 tree-sitter 解析生成的 JavaScript，含错误节点时返回 generated JavaScript Tools runtime contains a syntax error 错误。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:682"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:683"
   },
   {
     "fact": "runtime_method_name 去掉方法名前的 r# 前缀与 _overload_ 后缀。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:728"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:729"
   },
   {
     "fact": "plugin/sdk 的 build.rs 在构建时依次运行 generate_js_tools_runtime（输出 OUT_DIR/js_tools.js）、generate_declaration_tree（输出 OUT_DIR/types）、generate_builtin_tool_names（输出 OUT_DIR/builtin_tool_names.rs）。",

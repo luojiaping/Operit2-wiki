@@ -133,7 +133,7 @@ date: 2026-11-11
 - 迟到的旧工作线程保留自己的 Arc，不能向新会话写入。`edge/boards/esp32/src/standalone_chat.rs:106`
 - 发送进行中的请求按原配置完成，不被新配置替换。`edge/boards/esp32/src/standalone_chat.rs:122`
 - 配置与当前配置相同时返回 Ok 且不重建会话。`edge/boards/esp32/src/standalone_chat.rs:119`
-- seed 内测试用例确认迟到回复到达旧会话后新会话的消息列表仍为空。`edge/boards/esp32/src/standalone_chat.rs:526`
+- seed 内测试用例确认迟到回复到达旧会话后新会话的消息列表仍为空。`edge/boards/esp32/src/standalone_chat.rs:527`
 - 丢失 peer 不会重置独立聊天，切换 Space 会重置独立聊天。`edge/boards/esp32/src/standalone_chat.rs:88`
 
 ## 关键符号

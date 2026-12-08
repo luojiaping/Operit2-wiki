@@ -13,11 +13,11 @@ date: 2026-11-11
 本地模型是不依赖云端 Provider 的设备端推理能力，模型与引擎以清单加注册表管理，语音识别与语音合成在设备上执行。
 本页覆盖已装模型与引擎的注册表、模型清单结构、本地推理入口（STT 与 TTS）以及 runtime 通过 `LocalModelRuntimeSupport` 拿到的本地模型能力。
 云端 Provider 适配与对话编排见 [[core-provider-services|Provider——服务聚合]]；在线模型目录见 [[model-catalog|模型目录与模型识别]]。
-STT 推理入口是宿主 crate 的 `transcribeLocalSpeech`，未绑定平台语音宿主时走桌面 Sherpa 转录（hosts/common/operit-host-local-inference/src/lib.rs:78）。
-TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语音宿主时走桌面 Sherpa 合成（hosts/common/operit-host-local-inference/src/lib.rs:101）。
+STT 推理入口是宿主 crate 的 `transcribeLocalSpeech`，未绑定平台语音宿主时走桌面 Sherpa 转录（hosts/common/operit-host-local-inference/src/lib.rs:79）。
+TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语音宿主时走桌面 Sherpa 合成（hosts/common/operit-host-local-inference/src/lib.rs:102）。
 聊天推理的会话契约是 `LocalChatSession` 的 `generate`（core/crates/provider/local-model/src/LocalInference.rs:103）。
 `LocalModelDownload` 与 `LocalModelHub` 只在 lib.rs 中声明（core/crates/provider/local-model/src/lib.rs:16），实现不在本页 seed 内。
-聊天原生推理改由宿主 crate 的 `generateLocalChat` 执行，经 chat.rs 的 `nativeGenerate` 调原生引擎（hosts/common/operit-host-local-inference/src/lib.rs:119）（hosts/common/operit-host-local-inference/src/chat.rs:68）。
+聊天原生推理改由宿主 crate 的 `generateLocalChat` 执行，经 chat.rs 的 `nativeGenerate` 调原生引擎（hosts/common/operit-host-local-inference/src/lib.rs:120）（hosts/common/operit-host-local-inference/src/chat.rs:68）。
 
 ## AI 速览
 
@@ -33,8 +33,8 @@ TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语
 - `LocalModelProviderError` — provider 的错误枚举（core/crates/provider/local-model/src/LocalModelProvider.rs:21）
 - 主入口：LocalModelProvider 的 `forRuntimeStorage`（core/crates/provider/local-model/src/LocalModelProvider.rs:75）
 - 主入口：`resolve`（core/crates/provider/local-model/src/LocalModelProvider.rs:85）
-- 主入口：`transcribeLocalSpeech`（hosts/common/operit-host-local-inference/src/lib.rs:78）
-- 主入口：`synthesizeLocalSpeech`（hosts/common/operit-host-local-inference/src/lib.rs:101）
+- 主入口：`transcribeLocalSpeech`（hosts/common/operit-host-local-inference/src/lib.rs:79）
+- 主入口：`synthesizeLocalSpeech`（hosts/common/operit-host-local-inference/src/lib.rs:102）
 - 数据流向：推理请求带 `LocalModelSelection` 选模型，`resolve` 查快照并校验模型与引擎，再由宿主按平台分流执行（core/crates/runtime/application/src/services/LocalProviderService.rs:80）。
 
 ## 核心机制
@@ -88,7 +88,7 @@ TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语
 ### 语音识别：transcribe
 
 - `LocalSttRequest` 含 model、audioPath、language 与 options（core/crates/provider/local-model/src/LocalInference.rs:23）。
-- 绑定了平台语音宿主时 `transcribeLocalSpeech` 转给平台宿主执行（hosts/common/operit-host-local-inference/src/lib.rs:82）。
+- 绑定了平台语音宿主时 `transcribeLocalSpeech` 转给平台宿主执行（hosts/common/operit-host-local-inference/src/lib.rs:79）。
 - `transcribe` 要求模型清单含 driver，缺失返回 DriverMissing（hosts/common/operit-host-local-inference/src/speech.rs:18）（hosts/common/operit-host-local-inference/src/speech.rs:23）。
 - `transcribe` 从 SherpaOnnxStreamingTransducer 驱动取 encoder、decoder、joiner、tokens 与 modelType 五个字段（hosts/common/operit-host-local-inference/src/speech.rs:18）（hosts/common/operit-host-local-inference/src/speech.rs:28）。
 - 驱动不是 SherpaOnnxStreamingTransducer 时 `transcribe` 返回 UnsupportedDriver（hosts/common/operit-host-local-inference/src/speech.rs:18）（hosts/common/operit-host-local-inference/src/speech.rs:36）。
@@ -106,7 +106,7 @@ TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语
 ### 语音合成：synthesize
 
 - `LocalTtsRequest` 含 model、text、voice、outputFormat 与 options（core/crates/provider/local-model/src/LocalInference.rs:47）。
-- 绑定了平台语音宿主时 `synthesizeLocalSpeech` 转给平台宿主执行（hosts/common/operit-host-local-inference/src/lib.rs:105）。
+- 绑定了平台语音宿主时 `synthesizeLocalSpeech` 转给平台宿主执行（hosts/common/operit-host-local-inference/src/lib.rs:102）。
 - `synthesize` 要求 voice 解析为整数 speakerId，非数字返回 InvalidRequest（hosts/common/operit-host-local-inference/src/speech.rs:81）（hosts/common/operit-host-local-inference/src/speech.rs:82）。
 - `synthesize` 要求模型清单含 driver，缺失返回 DriverMissing（hosts/common/operit-host-local-inference/src/speech.rs:81）（hosts/common/operit-host-local-inference/src/speech.rs:88）。
 - `synthesize` 用引擎声明的 ttsExecutable 作为可执行文件（hosts/common/operit-host-local-inference/src/speech.rs:81）（hosts/common/operit-host-local-inference/src/speech.rs:94）。
@@ -154,8 +154,8 @@ TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语
 - `InstalledLocalEngine` — 已装引擎记录（core/crates/provider/local-model/src/LocalModelRegistry.rs:25）
 - `LocalModelProvider` — 本地模型解析入口，不再持有 runtimeRoot（core/crates/provider/local-model/src/LocalModelProvider.rs:68）
 - LocalModelProvider 的 `resolve` — 解析已装模型与当前平台引擎（core/crates/provider/local-model/src/LocalModelProvider.rs:85）
-- `transcribeLocalSpeech` — 宿主 STT 入口，未绑定平台宿主时走桌面 Sherpa 转录（hosts/common/operit-host-local-inference/src/lib.rs:78）
-- `synthesizeLocalSpeech` — 宿主 TTS 入口，未绑定平台宿主时走桌面 Sherpa 合成（hosts/common/operit-host-local-inference/src/lib.rs:101）
+- `transcribeLocalSpeech` — 宿主 STT 入口，未绑定平台宿主时走桌面 Sherpa 转录（hosts/common/operit-host-local-inference/src/lib.rs:79）
+- `synthesizeLocalSpeech` — 宿主 TTS 入口，未绑定平台宿主时走桌面 Sherpa 合成（hosts/common/operit-host-local-inference/src/lib.rs:102）
 - `ResolvedLocalModelRuntime` — resolve 的结果（core/crates/provider/local-model/src/LocalModelProvider.rs:59）
 - `LocalModelProviderError` — provider 错误枚举（core/crates/provider/local-model/src/LocalModelProvider.rs:21）
 - `LocalModelSelection` — 推理请求选模型（core/crates/provider/local-model/src/LocalInference.rs:16）
@@ -172,7 +172,7 @@ TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语
 
 1. 调用方传 `LocalSttRequest`，含 model、audioPath、language 与 options（core/crates/provider/local-model/src/LocalInference.rs:23）。
 2. LocalProviderService 的 `transcribeAudio` 先调 `resolve` 解析 SpeechToText 模型（core/crates/runtime/application/src/services/LocalProviderService.rs:79）。
-3. 平台分流：绑定了平台语音宿主时转给平台宿主，否则走桌面 Sherpa 转录（hosts/common/operit-host-local-inference/src/lib.rs:82）。
+3. 平台分流：绑定了平台语音宿主时转给平台宿主，否则走桌面 Sherpa 转录（hosts/common/operit-host-local-inference/src/lib.rs:79）。
 4. 取 `SherpaOnnxStreamingTransducer` 驱动的五个字段，取引擎声明的 sttExecutable（hosts/common/operit-host-local-inference/src/speech.rs:28）（hosts/common/operit-host-local-inference/src/speech.rs:43）。
 5. `runEngineCommand` 以 engineRuntimeDirectory 为工作目录启动引擎进程（hosts/common/operit-host-local-inference/src/speech.rs:209）（hosts/common/operit-host-local-inference/src/speech.rs:222）。
 6. `parseSherpaSttOutput` 解析引擎 stderr 最后一行 JSON 记录的 text 字段作为识别结果（hosts/common/operit-host-local-inference/src/speech.rs:273）（hosts/common/operit-host-local-inference/src/speech.rs:281）。
@@ -181,7 +181,7 @@ TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语
 
 1. 调用方传 `LocalTtsRequest`，含 model、text、voice、outputFormat 与 options（core/crates/provider/local-model/src/LocalInference.rs:47）。
 2. LocalProviderService 的 `synthesizeAudio` 先调 `resolve` 解析 TextToSpeech 模型（core/crates/runtime/application/src/services/LocalProviderService.rs:121）。
-3. 平台分流：绑定了平台语音宿主时转给平台宿主，否则走桌面 Sherpa 合成（hosts/common/operit-host-local-inference/src/lib.rs:105）。
+3. 平台分流：绑定了平台语音宿主时转给平台宿主，否则走桌面 Sherpa 合成（hosts/common/operit-host-local-inference/src/lib.rs:102）。
 4. voice 解析为整数 speakerId（hosts/common/operit-host-local-inference/src/speech.rs:82）。
 5. 生成临时 WAV 路径，取请求携带的 speed，拼装引擎参数（core/crates/runtime/application/src/services/LocalProviderService.rs:134）（hosts/common/operit-host-local-inference/src/speech.rs:101）。
 6. `runEngineCommand` 接收引擎可执行文件与参数并启动进程（hosts/common/operit-host-local-inference/src/speech.rs:209）。

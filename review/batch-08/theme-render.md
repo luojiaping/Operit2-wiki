@@ -80,7 +80,7 @@ date: 2026-11-11
 - 字体表上限 `MAX_FONT_TABLES` 为 64，字形上限 `MAX_FONT_GLYPHS` 为 65,535。`core/crates/plugin/theme/src/lib.rs:60`
 - `MAX_VALIDATOR_MEMORY_BYTES` 声明为 512 MiB，基线中无执行消费者，未接入校验器内存执行约束。`core/crates/plugin/theme/src/lib.rs:62`
 - `MAX_VALIDATOR_TASK_MILLIS` 声明为 15,000，Rust 侧无执行消费者。`core/crates/plugin/theme/src/lib.rs:63`
-- Worker 契约任务由 `MAX_TASK_MILLIS` 计时，超时关闭通道。`tools/theme/preview/web/theme_contract_client.js:72`
+- Worker 契约任务由 `MAX_TASK_MILLIS` 计时，超时关闭通道。`tools/apps/external/theme-studio/preview/web/theme_contract_client.js:72`
 
 ### 图片校验
 
@@ -219,8 +219,8 @@ date: 2026-11-11
 - core/crates/plugin/theme/src/lib.rs（564 行）
 - core/crates/plugin/theme/src/export.rs（288 行）
 - core/crates/plugin/theme/src/json.rs（74 行）
-- tools/theme/preview/web/theme_contract_client.js（133 行）
-- 以上 6 份 seed 共 2102 行，2026-11-12 对基线 AAswordman/Operit2 @ 364d1d594 全文读完；tools/theme/preview/web/theme_contract_client.js 于 2026-11-13 按评审意见补读 133 行；阅读记录见 tracking/read-batch-08/theme-render.txt。
+- tools/apps/external/theme-studio/preview/web/theme_contract_client.js（133 行）
+- 以上 6 份 seed 共 2102 行，2026-11-12 对基线 AAswordman/Operit2 @ 364d1d594 全文读完；tools/apps/external/theme-studio/preview/web/theme_contract_client.js 于 2026-11-13 按评审意见补读 133 行；阅读记录见 tracking/read-batch-08/theme-render.txt。
 - 协议文档中的主张（Rust/WASM 绑定名、握手与超时、帧捕获、导出前自动切换场景）在正文中表述为协议文档规定，未当作代码实现引用；对应代码文件 src/wasm.rs 与 src/preview.rs 不在本页 seed 清单内，未读未引。
 - frontmatter platforms [all] 的依据：2026-11-12 对基线 364d1d594 的 5 份 seed 执行 grep -rn "cfg(target_os|cfg(target_family|cfg(windows|cfg(unix"，零命中。
 - 主题快照字段数：本页不写具体数字；5 份 seed 全文读完未见以字段数为口径的快照定义，不沿用未经核实的数字。

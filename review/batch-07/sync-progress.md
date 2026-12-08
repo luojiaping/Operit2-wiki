@@ -195,7 +195,7 @@ date: 2026-11-11
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：在前述修改基础上进一步加入不含配对码、二维码密钥、公钥或会话密钥的原生诊断：启动时记录平台、节点和编译协议版本；配对开始记录目标与传输类型；接收 hello / reply 时记录实际声明的协议；hello 调用失败、协议拒绝、确认失败都记录具体阶段。`docs/device-space-native-testing.md:147`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：缺字段回归测试改为从二进制消息前的 map 中真正移除字段，验证 serde 默认处理路径；新增日志代码的 pairing 回归 36 项与协议回归 6 项通过。`docs/device-space-native-testing.md:150`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：新增日志尚未部署到用户提供日志的 Android 设备；前述 v14 界面测试构建早于此日志补丁。`docs/device-space-native-testing.md:152`
-- 2026-11-11 联调记录写明：提交前主分支已推进至 `6b7771c48`，其中已记录协议 v14；为保留已提交的协议记录，本批修改追加 v15，并通过 `tools/check_peer_protocol.py --base HEAD` 校验。`docs/device-space-native-testing.md:157`
+- 2026-11-11 联调记录写明：提交前主分支已推进至 `6b7771c48`，其中已记录协议 v14；为保留已提交的协议记录，本批修改追加 v15，并通过 `tools/tests/check_peer_protocol.py --base HEAD` 校验。`docs/device-space-native-testing.md:157`
 - 2026-11-11 联调记录写明：上面的 v13 / v14 界面联调记录对应各自当时的开发构建，不代表当前 v15 已完成两端界面验收；额外原生诊断代码也尚未完成两端界面验收。`docs/device-space-native-testing.md:159`
 - 2026-11-11 联调记录写明：本次提交范围为配对等待超时处理、连接中提示、协议错误阶段与诊断日志，以及对应回归测试；用户现场缺少协议身份的根因仍未确认。`docs/device-space-native-testing.md:162`
 - 2026-11-11 联调记录（当前 v15 工作区）写明：重新验证中配对回归 36 项、协议回归 6 项、握手响应回归 2 项全部通过；Flutter 设备操作、二维码、空间加入 57 项通过，两个改动 Dart 文件静态检查无问题，`git diff --check` 通过。`docs/device-space-native-testing.md:165`
@@ -236,7 +236,7 @@ date: 2026-11-11
 - SyncProgressTracker 的 `fileOffset` — 节流发布文件偏移并累加传输字节。`core/crates/node/runtime/src/SpaceSyncProgress.rs:337`
 - 结束时按 `pending`、`error`、`pendingRecords` 决定 `Waiting` 或 `Completed`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:361`
 - `space_join::refresh` — 校验审批结果并导入成员、身份和拓扑，发布 `Joined`。`docs/device-space-large-sync-progress.md:5`
-- RuntimeRemoteLinkService 的 `afterJoined` — 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1570`
+- RuntimeRemoteLinkService 的 `afterJoined` — 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1589`
 - `synchronizeOnce` — 先交换空间投影，再通过 change gate 做权限交换、设备偏好交换、版本检查和业务同步。`docs/device-space-large-sync-progress.md:7`
 - `synchronizeDomains` — 比较 `receipt`，合并双向差异，按操作数和传输字节分页。`docs/device-space-large-sync-progress.md:8`
 - `deviceSpaceSnapshotFlow` — 只有成员和拓扑，没有同步执行信息。`docs/device-space-large-sync-progress.md:10`
@@ -250,7 +250,7 @@ date: 2026-11-11
 ## 调用链
 
 1. 加入：`space_join::refresh` 校验审批结果并导入成员、身份和拓扑，发布 `Joined`。`docs/device-space-large-sync-progress.md:5`
-2. 加入后：RuntimeRemoteLinkService 的 `afterJoined` 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务数据同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1570`
+2. 加入后：RuntimeRemoteLinkService 的 `afterJoined` 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务数据同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1589`
 3. 加入完成只唤醒原有后台调度，不等待业务数据全部同步后才向界面返回。`docs/device-space-large-sync-progress.md:16`
 4. 常驻同步由持久化变更、连接变化、每两秒的文件扫描唤醒。`docs/device-space-large-sync-progress.md:6`
 5. 常驻服务 `synchronizeOnce` 先交换空间投影，再通过 change gate 对可达成员执行权限交换、设备偏好交换、版本检查和业务同步；业务同步要求两端都有存储权限。`docs/device-space-large-sync-progress.md:7`

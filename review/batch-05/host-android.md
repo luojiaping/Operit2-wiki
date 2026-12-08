@@ -69,13 +69,13 @@ Android Host 只接受 `PROOT_TERMINAL` 与 bash、`CHROOT_TERMINAL` 与 bash、
 `normalizeAndroidTerminalType` 只接受 bash 与 shell 两种终端类型（`hosts/android/src/terminal.rs:1259`）。
 bash 会话的初始工作目录是 /root（`hosts/android/src/terminal.rs:1300`），Termux 终端除外，其初始工作目录为 Termux HOME；`CHROOT_TERMINAL` 除外，其初始工作目录为 `androidChrootHome()`。
 shell 会话的初始工作目录取自 `OPERIT_ANDROID_INTERNAL_ROOT`（`hosts/android/src/terminal.rs:1301`）。
-bash 会话经 `buildAndroidProotPtyCommand` 以 `--login` `-i` 启动（`hosts/android/src/terminal.rs:1628`）。
-bash 会话设置 `PROOT_LOADER`、TERM 为 xterm-256color、LANG 为 C.UTF-8（`hosts/android/src/runtime_common.rs:92`）。
-shell 会话执行 `exec /system/bin/sh -i`（`hosts/android/src/terminal.rs:1707`）。
-Root 传输的系统 shell 脚本先校验 id -u 为 0，否则 exit 126（`hosts/android/src/terminal.rs:1734`）。
-交互式 shell 会话的启动输入内嵌 `system_shell_init.sh` 的内容（`hosts/android/src/terminal.rs:1781`）。
+bash 会话经 `buildAndroidProotPtyCommand` 以 `--login` `-i` 启动（`hosts/android/src/terminal.rs:1638`）。
+bash 会话设置 `PROOT_LOADER`、TERM 为 xterm-256color、LANG 为 C.UTF-8（`hosts/android/src/runtime_common.rs:94`）。
+shell 会话执行 `exec /system/bin/sh -i`（`hosts/android/src/terminal.rs:1717`）。
+Root 传输的系统 shell 脚本先校验 id -u 为 0，否则 exit 126（`hosts/android/src/terminal.rs:1744`）。
+交互式 shell 会话的启动输入内嵌 `system_shell_init.sh` 的内容（`hosts/android/src/terminal.rs:1795`）。
 PTY 提示标记前缀是 `\x1b]133;OperitPrompt=`（`hosts/android/src/terminal.rs:31`）。
-`androidPtyPromptCommand` 在每次提示时输出 base64 编码的 $PWD 与退出码（`hosts/android/src/terminal.rs:1790`）。
+`androidPtyPromptCommand` 在每次提示时输出 base64 编码的 $PWD 与退出码（`hosts/android/src/terminal.rs:1804`）。
 PTY 输出缓冲上限 `PTY_OUTPUT_LIMIT` 为 16 MiB（`hosts/android/src/terminal.rs:30`）。
 PTY 输出缓冲超过 `PTY_OUTPUT_LIMIT` 时从队首丢弃旧字节（`hosts/android/src/terminal.rs:846`）。
 新建 PTY 会话时 `waitForTerminalPrompt` 等待初始提示最长 10000 毫秒（`hosts/android/src/terminal.rs:1071`）。
@@ -92,18 +92,18 @@ PTY 读取器收到 `\x1b[6n` 光标位置查询时回写当前行列（`core/cr
 PTY 读取器先经 `stripPtyDeviceStatusReports` 得命令块，再经 `stripPtyPromptMarkers` 得可见块（`hosts/android/src/terminal.rs:1115`）。
 bash 工作目录用 `TerminalWorkingDirectory` 的 `resolveLinuxGuestDirectory` 解析（`hosts/android/src/terminal.rs:426`）。
 shell 工作目录解析先调用 `terminal_privilege` 的 `privileges`，再经 `androidSystemShellWorkingDirectory` 映射（`hosts/android/src/terminal.rs:441`）。
-Shizuku 系统 shell 把应用私有目录下的工作目录映射到 /sdcard（`hosts/android/src/terminal.rs:1660`）。
+Shizuku 系统 shell 把应用私有目录下的工作目录映射到 /sdcard（`hosts/android/src/terminal.rs:1670`）。
 `android_documents` 资源的工作目录经文档提供方的 `resolveNativeDirectory` 解析为原生目录（`hosts/android/src/terminal.rs:55`）。
 非 `android_documents` 后端的终端文件系统后端被拒绝（`hosts/android/src/terminal.rs:53`）。
-本地 PTY 子进程在 Android 上以 `forkpty` 创建（`hosts/android/src/terminal.rs:2061`）。
-非 Android 目标上返回 Android PTY is only available on Android target 错误（`hosts/android/src/terminal.rs:2046`）。
+本地 PTY 子进程在 Android 上以 `forkpty` 创建（`hosts/android/src/terminal.rs:2151`）。
+非 Android 目标上返回 Android PTY is only available on Android target 错误（`hosts/android/src/terminal.rs:2121`）。
 lib.rs 导出 `androidPrivilegedPtyOperation`（`hosts/android/src/lib.rs:46`）。
-`androidPrivilegedPtyOperation` 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2413`）。
-特权 PTY 支持 start 操作（`hosts/android/src/terminal.rs:2424`）。
-特权 PTY 的 poll 操作调用 `pollPidExitCode` 返回 exitCode（`hosts/android/src/terminal.rs:2438`）。
-特权 PTY 的 close 操作调用 `terminateAndroidPtyProcess` 终止本地进程（`hosts/android/src/terminal.rs:2441`）。
-特权 PTY 调整窗口时调用 `setPtyWindowSize`（`hosts/android/src/terminal.rs:2452`）。
-特权 PTY 启动以 `forkPtyExecve` 创建进程，响应含 pid 与 fd（`hosts/android/src/terminal.rs:2430`）。
+`androidPrivilegedPtyOperation` 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2489`）。
+特权 PTY 支持 start 操作（`hosts/android/src/terminal.rs:2500`）。
+特权 PTY 的 poll 操作调用 `pollPidExitCode` 返回 exitCode（`hosts/android/src/terminal.rs:2514`）。
+特权 PTY 的 close 操作调用 `terminateAndroidPtyProcess` 终止本地进程（`hosts/android/src/terminal.rs:2517`）。
+特权 PTY 调整窗口时调用 `setPtyWindowSize`（`hosts/android/src/terminal.rs:2528`）。
+特权 PTY 启动以 `forkPtyExecve` 创建进程，响应含 pid 与 fd（`hosts/android/src/terminal.rs:2506`）。
 
 ### 终端特权：Root、Shizuku、App 的边界
 
@@ -116,12 +116,12 @@ Root 的 su 参数为空或首项为空时 `select` 返回 Android Root terminal
 模块已拥有 Root 进程时不需要应用 JVM 或 su 子进程（`hosts/android/src/terminal_privilege.rs:48`）。
 特权查询经 JNI 方法 `terminalPrivilegeOperation` 发给 Java 侧桥接对象（`hosts/android/src/terminal_privilege.rs:72`）。
 非 Android 目标上特权调用返回 Android terminal privileges require Android 错误（`hosts/android/src/terminal_privilege.rs:102`）。
-Shizuku PTY 以 operation start 请求创建，响应给出 pid、readFd 与 writeFd（`hosts/android/src/terminal.rs:1860`）。
-Shizuku 进程退出码经 `terminal_privilege` 的 `call` 发 operation poll 查询（`hosts/android/src/terminal.rs:2329`）。
-本地 PTY 进程退出码用 `waitpid` 加 WNOHANG 轮询（`hosts/android/src/terminal.rs:2355`）。
-终止本地 PTY 进程时先发 SIGHUP 再发 SIGKILL（`hosts/android/src/terminal.rs:1920`）。
-终止 Shizuku 会话经 `terminal_privilege` 的 `call` 发 operation close（`hosts/android/src/terminal.rs:1905`）。
-调整 Shizuku 会话窗口大小经 `terminal_privilege` 的 `call` 发 operation resize（`hosts/android/src/terminal.rs:1943`）。
+Shizuku PTY 以 operation start 请求创建，响应给出 pid、readFd 与 writeFd（`hosts/android/src/terminal.rs:1874`）。
+Shizuku 进程退出码经 `terminal_privilege` 的 `call` 发 operation poll 查询（`hosts/android/src/terminal.rs:2404`）。
+本地 PTY 进程退出码用 `waitpid` 加 WNOHANG 轮询（`hosts/android/src/terminal.rs:2430`）。
+终止本地 PTY 进程时直接发 `SIGKILL`（Root 传输经 su 执行 /system/bin/kill -KILL），随后 waitpid 回收（`hosts/android/src/terminal.rs:1948`）。
+终止 Shizuku 会话经 `terminal_privilege` 的 `call` 发 operation close（`hosts/android/src/terminal.rs:1919`）。
+调整 Shizuku 会话窗口大小经 `terminal_privilege` 的 `call` 发 operation resize（`hosts/android/src/terminal.rs:1978`）。
 
 ### 托管运行时
 
@@ -141,18 +141,18 @@ Shizuku 进程退出码经 `terminal_privilege` 的 `call` 发 operation poll �
 ### 文件系统：原生路径与文档资源
 
 `AndroidFileSystemHost` 内部包装 `PosixFileSystemHost`（`hosts/android/src/filesystem.rs:14`）。
-`AndroidFileSystemHost` 的 `envLabel` 返回 android（`hosts/android/src/filesystem.rs:36`）。
-Root 进程的环境描述把 privilege 标为 `AndroidRoot`、isolation 标为 None（`hosts/android/src/filesystem.rs:45`）。
-Root 进程的 `android.fileManagement`、`android.root`、`android.shizuku`、`android.batteryOptimization` 四项入职要求标记为已满足（`hosts/android/src/filesystem.rs:48`）。
-`validatePath` 要求路径参数非空（`hosts/android/src/filesystem.rs:58`）。
-非资源路径不是绝对路径时返回 Path must be an absolute Android path 错误（`hosts/android/src/filesystem.rs:67`）。
-`listFiles` 对资源路径调用 `document_filesystem` 的 `call`，对非资源路径调用 inner 的 `listFiles`（`hosts/android/src/filesystem.rs:73`）。
-文档写入时内容以 base64 编码传输（`hosts/android/src/filesystem.rs:115`）。
-文档字节响应经 `decodeBytes` 做 base64 解码（`hosts/android/src/filesystem.rs:251`）。
-`appendFileBytes` 对资源路径经文档调用写文件，内容 base64 编码、`append` 为 true（`hosts/android/src/filesystem.rs:130`）。
-`appendFileBytes` 对非资源路径直接调用 inner 的 `appendFileBytes`（`hosts/android/src/filesystem.rs:136`）。
-`openFile` 先校验路径，无 presentation 回调时走文档调用（`hosts/android/src/filesystem.rs:223`）。
-`shareFile` 先校验路径，有 presentation 回调时转交给回调（`hosts/android/src/filesystem.rs:238`）。
+`AndroidFileSystemHost` 的 `envLabel` 返回 android（`hosts/android/src/filesystem.rs:37`）。
+Root 进程的环境描述把 privilege 标为 `AndroidRoot`、isolation 标为 None（`hosts/android/src/filesystem.rs:46`）。
+Root 进程的 `android.fileManagement`、`android.root`、`android.shizuku`、`android.batteryOptimization` 四项入职要求标记为已满足（`hosts/android/src/filesystem.rs:49`）。
+`validatePath` 要求路径参数非空（`hosts/android/src/filesystem.rs:59`）。
+非资源路径不是绝对路径时返回 Path must be an absolute Android path 错误（`hosts/android/src/filesystem.rs:68`）。
+`listFiles` 对资源路径调用 `document_filesystem` 的 `call`，对非资源路径调用 inner 的 `listFiles`（`hosts/android/src/filesystem.rs:74`）。
+文档写入时内容以 base64 编码传输（`hosts/android/src/filesystem.rs:116`）。
+文档字节响应经 `decodeBytes` 做 base64 解码（`hosts/android/src/filesystem.rs:252`）。
+`appendFileBytes` 对资源路径经文档调用写文件，内容 base64 编码、`append` 为 true（`hosts/android/src/filesystem.rs:131`）。
+`appendFileBytes` 对非资源路径直接调用 inner 的 `appendFileBytes`（`hosts/android/src/filesystem.rs:137`）。
+`openFile` 先校验路径，无 presentation 回调时走文档调用（`hosts/android/src/filesystem.rs:224`）。
+`shareFile` 先校验路径，有 presentation 回调时转交给回调（`hosts/android/src/filesystem.rs:239`）。
 文档文件系统调用经 JNI `fileSystemResourceOperation` 发给 Java 侧已拥有的运行时 Host（`hosts/android/src/document_filesystem.rs:13`）。
 响应 ok 不为 true 或缺少 value 时 `decode_response` 返回错误（`hosts/android/src/document_filesystem.rs:34`）。
 非 Android 目标上文档文件系统调用返回 Android document filesystem is unavailable on this platform 错误（`hosts/android/src/document_filesystem.rs:29`）。
@@ -174,65 +174,65 @@ Root 进程的 `android.fileManagement`、`android.root`、`android.shizuku`、`
 `MulticastLock` 为空时租约的锁为 None，对应 Ethernet-only Android Host（`hosts/android/src/service_discovery.rs:27`）。
 组播租约释放时调用同一把锁的 release（`hosts/android/src/service_discovery.rs:58`）。
 组播锁释放失败时以 `tryLogHostConsole` 记录 `ServiceDiscovery` 错误（`hosts/android/src/service_discovery.rs:64`）。
-`transcribeLocalSpeech` 与 `synthesizeLocalSpeech` 经 Android Sherpa ONNX Host 处理（`hosts/android/src/local_inference.rs:27`）。
-`callLocalInferenceHost` 按 `methodName` 调用方法（`hosts/android/src/local_inference.rs:41`）。
-本地推理经 `call_method` 按 `methodName` 调用桥接方法（`hosts/android/src/local_inference.rs:67`）。
-本地推理请求以 `serde_json` 序列化（`hosts/android/src/local_inference.rs:47`）。
+`transcribeLocalSpeech` 与 `synthesizeLocalSpeech` 经 Android Sherpa ONNX Host 处理（`hosts/android/src/local_inference.rs:28`）。
+`callLocalInferenceHost` 按 `methodName` 调用方法（`hosts/android/src/local_inference.rs:42`）。
+本地推理经 `call_method` 按 `methodName` 调用桥接方法（`hosts/android/src/local_inference.rs:68`）。
+本地推理请求以 `serde_json` 序列化（`hosts/android/src/local_inference.rs:51`）。
 
 ### 系统操作：已接通与未接通
 
 系统操作 Host 的 `new` 接受 `settingReader`、`settingWriter` 与 `packageOperation` 三个所有者回调（`hosts/android/src/system_operation.rs:28`）。
 `forPrivilegedRuntime` 以显式启动时语言构造独立 Host（`hosts/android/src/system_operation.rs:40`）。
-应用更新目标按架构选 APK：aarch64 取 arm64-v8a，arm 取 armeabi-v7a，安装时机为 Immediate（`hosts/android/src/system_operation.rs:99`）。
-`getSystemLanguageCode` 优先返回构造时给定的 language，否则调用 `androidHostSystemLanguageCode`（`hosts/android/src/system_operation.rs:112`）。
+应用更新目标按架构选 APK：aarch64 取 arm64-v8a，arm 取 armeabi-v7a，安装时机为 Immediate（`hosts/android/src/system_operation.rs:100`）。
+`getSystemLanguageCode` 优先返回构造时给定的 language，否则调用 `androidHostSystemLanguageCode`（`hosts/android/src/system_operation.rs:113`）。
 `sendNotification` 返回错误，要求 Android UI host bridge（`hosts/android/src/system_operation.rs:124`）。
-`getNotifications` 返回错误，要求 Android notification host bridge（`hosts/android/src/system_operation.rs:186`）。
-`getDeviceLocation` 返回错误，要求 Android location host bridge（`hosts/android/src/system_operation.rs:201`）。
-`getDeviceInfo` 返回错误，要求 Android device info host bridge（`hosts/android/src/system_operation.rs:214`）。
-`captureScreenshot` 返回错误，要求 Android screen capture host bridge（`hosts/android/src/system_operation.rs:229`）。
-`captureScreenshotTo` 经 VFS 能力写截图字节并删除原生暂存文件（`hosts/android/src/system_operation.rs:221`）。
-`recognizeText` 返回错误，要求 Android OCR host bridge（`hosts/android/src/system_operation.rs:234`）。
-`installApp` 要求 Immediate 时机，再以 install_app 请求包操作（`hosts/android/src/system_operation.rs:147`）。
-`startApp` 转交给 `startAppWithActivity` 且 activity 为 None（`hosts/android/src/system_operation.rs:167`）。
-`listInstalledApps` 以 list_installed_apps 请求包操作（`hosts/android/src/system_operation.rs:160`）。
-`uninstallApp` 以 uninstall_app 请求包操作（`hosts/android/src/system_operation.rs:153`）。
-`stopApp` 以 stop_app 请求包操作（`hosts/android/src/system_operation.rs:182`）。
+`getNotifications` 返回错误，要求 Android notification host bridge（`hosts/android/src/system_operation.rs:189`）。
+`getDeviceLocation` 返回错误，要求 Android location host bridge（`hosts/android/src/system_operation.rs:204`）。
+`getDeviceInfo` 返回错误，要求 Android device info host bridge（`hosts/android/src/system_operation.rs:217`）。
+`captureScreenshot` 返回错误，要求 Android screen capture host bridge（`hosts/android/src/system_operation.rs:232`）。
+`captureScreenshotTo` 经 VFS 能力写截图字节并删除原生暂存文件（`hosts/android/src/system_operation.rs:223`）。
+`recognizeText` 返回错误，要求 Android OCR host bridge（`hosts/android/src/system_operation.rs:237`）。
+`installApp` 要求 Immediate 时机，再以 install_app 请求包操作（`hosts/android/src/system_operation.rs:150`）。
+`startApp` 转交给 `startAppWithActivity` 且 activity 为 None（`hosts/android/src/system_operation.rs:169`）。
+`listInstalledApps` 以 list_installed_apps 请求包操作（`hosts/android/src/system_operation.rs:163`）。
+`uninstallApp` 以 uninstall_app 请求包操作（`hosts/android/src/system_operation.rs:156`）。
+`stopApp` 以 stop_app 请求包操作（`hosts/android/src/system_operation.rs:184`）。
 应用使用时长查询以 get_app_usage_time 请求包操作（`hosts/android/src/system_operation.rs:198`）。
 
 ### 语音、网页访问与蓝牙
 
 `AndroidTtsPlaybackHost` 由所有者应用的控制器驱动（`hosts/android/src/tts_playback.rs:22`）。
-`supportsSystemSpeech` 返回 true（`hosts/android/src/tts_playback.rs:43`）。
-`playAudio` 以 play 命令发送音频路径（`hosts/android/src/tts_playback.rs:48`）。
-`speakText` 以 speak 命令发送语音请求（`hosts/android/src/tts_playback.rs:53`）。
-`pauseSpeech` 以 pause 命令暂停当前语音会话（`hosts/android/src/tts_playback.rs:58`）。
-`resumeSpeech` 以 resume 命令恢复当前语音会话（`hosts/android/src/tts_playback.rs:63`）。
-`stopSpeech` 以 stop 命令停止当前语音会话（`hosts/android/src/tts_playback.rs:68`）。
-`speechState` 以 state 命令查询当前语音会话状态（`hosts/android/src/tts_playback.rs:73`）。
-`synthesizeSpeech` 把请求转交给所有者提供的合成器回调（`hosts/android/src/tts_synthesis.rs:28`）。
-`synthesizeSpeechBytes` 合成音频后读回字节并删除原生临时文件（`hosts/android/src/tts_synthesis.rs:21`）。
-`AndroidWebVisitHost` 的 `visitWeb` 把请求编码为 JSON，经 JNI 的 `webVisitOperation` 交给 Java 侧应用 Host 执行并解码响应（`hosts/android/src/web_visit.rs:14`、`hosts/android/src/web_visit.rs:41`）。
-`execute` 把命令与参数交给 controller 回调并解码响应（`hosts/android/src/bluetooth.rs:30`）。
-`supportsClassicListening` 返回 true（`hosts/android/src/bluetooth.rs:45`）。
+`supportsSystemSpeech` 返回 true（`hosts/android/src/tts_playback.rs:44`）。
+`playAudio` 以 play 命令发送音频路径（`hosts/android/src/tts_playback.rs:49`）。
+`speakText` 以 speak 命令发送语音请求（`hosts/android/src/tts_playback.rs:54`）。
+`pauseSpeech` 以 pause 命令暂停当前语音会话（`hosts/android/src/tts_playback.rs:59`）。
+`resumeSpeech` 以 resume 命令恢复当前语音会话（`hosts/android/src/tts_playback.rs:64`）。
+`stopSpeech` 以 stop 命令停止当前语音会话（`hosts/android/src/tts_playback.rs:69`）。
+`speechState` 以 state 命令查询当前语音会话状态（`hosts/android/src/tts_playback.rs:74`）。
+`synthesizeSpeech` 把请求转交给所有者提供的合成器回调（`hosts/android/src/tts_synthesis.rs:29`）。
+`synthesizeSpeechBytes` 合成音频后读回字节并删除原生临时文件（`hosts/android/src/tts_synthesis.rs:22`）。
+`AndroidWebVisitHost` 的 `visitWeb` 把请求编码为 JSON，经 JNI 的 `webVisitOperation` 交给 Java 侧应用 Host 执行并解码响应（`hosts/android/src/web_visit.rs:14`、`hosts/android/src/web_visit.rs:43`）。
+`execute` 把命令与参数交给 controller 回调并解码响应（`hosts/android/src/bluetooth.rs:26`）。
+`supportsClassicListening` 返回 true（`hosts/android/src/bluetooth.rs:46`）。
 `requestBluetoothPermission` 以 request_permission 命令请求蓝牙权限（`hosts/android/src/bluetooth.rs:48`）。
 `bluetoothState` 以 state 命令查询蓝牙状态（`hosts/android/src/bluetooth.rs:52`）。
 `requestEnableBluetooth` 以 request_enable 命令请求启用蓝牙（`hosts/android/src/bluetooth.rs:56`）。
 `listBluetoothBondedDevices` 以 bonded_devices 命令列出已配对设备（`hosts/android/src/bluetooth.rs:60`）。
-`scanBluetoothDevices` 以 scan 命令扫描蓝牙设备（`hosts/android/src/bluetooth.rs:67`）。
-`bluetoothConnect` 以 classic_connect 命令连接经典蓝牙（`hosts/android/src/bluetooth.rs:74`）。
-`bluetoothListen` 以 classic_listen 命令监听经典蓝牙（`hosts/android/src/bluetooth.rs:81`）。
-`bluetoothAccept` 以 classic_accept 命令接受经典蓝牙连接（`hosts/android/src/bluetooth.rs:88`）。
-`bluetoothSend` 以 classic_send 命令发送经典蓝牙数据（`hosts/android/src/bluetooth.rs:94`）。
+`scanBluetoothDevices` 以 scan 命令扫描蓝牙设备（`hosts/android/src/bluetooth.rs:64`）。
+`bluetoothConnect` 以 classic_connect 命令连接经典蓝牙（`hosts/android/src/bluetooth.rs:71`）。
+`bluetoothListen` 以 classic_listen 命令监听经典蓝牙（`hosts/android/src/bluetooth.rs:78`）。
+`bluetoothAccept` 以 classic_accept 命令接受经典蓝牙连接（`hosts/android/src/bluetooth.rs:85`）。
+`bluetoothSend` 以 classic_send 命令发送经典蓝牙数据（`hosts/android/src/bluetooth.rs:95`）。
 `bluetoothRead` 以 classic_read 命令读取经典蓝牙数据（`hosts/android/src/bluetooth.rs:107`）。
-`bluetoothSendAndRead` 发送后读取经典蓝牙数据（`hosts/android/src/bluetooth.rs:110`）。
+`bluetoothSendAndRead` 发送后读取经典蓝牙数据（`hosts/android/src/bluetooth.rs:111`）。
 `bluetoothClose` 以 close 命令关闭蓝牙会话（`hosts/android/src/bluetooth.rs:129`）。
-`bluetoothBleConnect` 以 ble_connect 命令连接 BLE 设备（`hosts/android/src/bluetooth.rs:136`）。
-`bluetoothBleDiscoverServices` 以 ble_discover_services 命令发现 BLE 服务（`hosts/android/src/bluetooth.rs:142`）。
-`bluetoothBleReadCharacteristic` 以 ble_read_characteristic 命令读取 BLE 特征值（`hosts/android/src/bluetooth.rs:157`）。
-`bluetoothBleWriteCharacteristic` 以 ble_write_characteristic 命令写入 BLE 特征值（`hosts/android/src/bluetooth.rs:164`）。
-`bluetoothBleWriteAndReadCharacteristic` 以 ble_write_and_read_characteristic 命令写入并读取 BLE 特征值（`hosts/android/src/bluetooth.rs:172`）。
-`bluetoothBleSubscribeCharacteristic` 以 ble_subscribe_characteristic 命令订阅 BLE 特征值（`hosts/android/src/bluetooth.rs:182`）。
-`bluetoothBleReadNotifications` 以 ble_read_notifications 命令读取 BLE 通知（`hosts/android/src/bluetooth.rs:190`）。
+`bluetoothBleConnect` 以 ble_connect 命令连接 BLE 设备（`hosts/android/src/bluetooth.rs:133`）。
+`bluetoothBleDiscoverServices` 以 ble_discover_services 命令发现 BLE 服务（`hosts/android/src/bluetooth.rs:143`）。
+`bluetoothBleReadCharacteristic` 以 ble_read_characteristic 命令读取 BLE 特征值（`hosts/android/src/bluetooth.rs:154`）。
+`bluetoothBleWriteCharacteristic` 以 ble_write_characteristic 命令写入 BLE 特征值（`hosts/android/src/bluetooth.rs:161`）。
+`bluetoothBleWriteAndReadCharacteristic` 以 ble_write_and_read_characteristic 命令写入并读取 BLE 特征值（`hosts/android/src/bluetooth.rs:173`）。
+`bluetoothBleSubscribeCharacteristic` 以 ble_subscribe_characteristic 命令订阅 BLE 特征值（`hosts/android/src/bluetooth.rs:183`）。
+`bluetoothBleReadNotifications` 以 ble_read_notifications 命令读取 BLE 通知（`hosts/android/src/bluetooth.rs:191`）。
 
 ### 与模块应用的关系
 
@@ -260,11 +260,11 @@ Android Host 的能力由应用与独立模块所有者共享，模块应用侧�
 - `ShellTransport` — 为一次系统 shell 会话选择一种传输（`hosts/android/src/terminal_privilege.rs:11`）
 - `AndroidPtyProcess` — 区分本地子进程、Shizuku 远程进程与 Termux 进程（`hosts/android/src/terminal.rs:112`）
 - `terminalInfo` — 把 `PROOT_TERMINAL` 列为默认终端、`PRIMARY_TERMINAL_TYPE` 列为默认终端类型（`hosts/android/src/terminal.rs:453`、`hosts/android/src/terminal.rs:470`）
-- `androidPrivilegedPtyOperation` — 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2413`）
+- `androidPrivilegedPtyOperation` — 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2489`）
 - `setAndroidHostSecretStoreBridge` — 注册 `JavaVM` 与 host 引用（`hosts/android/src/secret_store.rs:39`）
 - `clearAndroidHostSecretStoreBridge` — 清空桥接并清除运行时事件调度接收端（`hosts/android/src/secret_store.rs:48`）
 - `acquireMulticastLease` — 在共享守护进程建 socket 前获取 Wi-Fi 组播访问（`hosts/android/src/service_discovery.rs:14`）
-- `AndroidPtyProcess` 的 Shizuku 进程退出码经 `terminal_privilege` 的 `call` 发 operation poll 查询（`hosts/android/src/terminal.rs:2329`）
+- `AndroidPtyProcess` 的 Shizuku 进程退出码经 `terminal_privilege` 的 `call` 发 operation poll 查询（`hosts/android/src/terminal.rs:2404`）
 
 ## 调用链
 
@@ -281,14 +281,14 @@ Android Host 的能力由应用与独立模块所有者共享，模块应用侧�
 2. 否则特权查询经 JNI 方法 `terminalPrivilegeOperation` 发给 Java 侧桥接对象（`hosts/android/src/terminal_privilege.rs:72`）。
 3. `ShellPrivileges` 的 `select` 按 Root、Shizuku、App 顺序选择传输（`hosts/android/src/terminal_privilege.rs:24`）。
 4. 无 Root 参数且 Shizuku 未授权时选择 `ShellTransport::App`（`hosts/android/src/terminal_privilege.rs:29`）。
-5. Shizuku PTY 以 operation start 请求创建，响应给出 pid、readFd 与 writeFd（`hosts/android/src/terminal.rs:1860`）。
+5. Shizuku PTY 以 operation start 请求创建，响应给出 pid、readFd 与 writeFd（`hosts/android/src/terminal.rs:1874`）。
 
 ### 文档资源读写
 
-1. `listFiles` 对资源路径调用 `document_filesystem` 的 `call`，对非资源路径调用 inner 的 `listFiles`（`hosts/android/src/filesystem.rs:73`）。
+1. `listFiles` 对资源路径调用 `document_filesystem` 的 `call`，对非资源路径调用 inner 的 `listFiles`（`hosts/android/src/filesystem.rs:74`）。
 2. 文档文件系统调用经 JNI `fileSystemResourceOperation` 发给 Java 侧已拥有的运行时 Host（`hosts/android/src/document_filesystem.rs:13`）。
-3. 文档写入时内容以 base64 编码传输（`hosts/android/src/filesystem.rs:115`）。
-4. 文档字节响应经 `decodeBytes` 做 base64 解码（`hosts/android/src/filesystem.rs:251`）。
+3. 文档写入时内容以 base64 编码传输（`hosts/android/src/filesystem.rs:116`）。
+4. 文档字节响应经 `decodeBytes` 做 base64 解码（`hosts/android/src/filesystem.rs:252`）。
 5. 响应 ok 不为 true 或缺少 value 时 `decode_response` 返回错误（`hosts/android/src/document_filesystem.rs:34`）。
 
 ### 托管运行时执行

@@ -1799,7 +1799,7 @@ chapters:
         status: review-pending
         notes: 小页，可并入发布流程页或 Core 协议页，拆分与否由大纲定稿决定。
       - id: tools-docs-whitepaper
-        title: 白皮书 PDF 构建
+        title: 技术白皮书 PDF
         module: tools
         seed_files:
           - tools/docs/README.md

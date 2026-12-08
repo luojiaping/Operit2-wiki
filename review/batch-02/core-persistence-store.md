@@ -45,16 +45,16 @@ date: 2026-11-11
 - `CORE_SPACE_RECORD_VERSION` — Space 记录的 schema 版本，值为 3。`core/crates/persistence/store/src/CoreSpaceStore.rs:17`
 - `UNMEASURED_DIRECT_PEER_COST` — 无度量直连对端的选路代价，值为 1_000_000_000。`core/crates/persistence/store/src/CoreSpaceStore.rs:18`
 - `COMPACT_TOPOLOGY_V1` — 拓扑紧凑编码名，值为 topologyV1。`core/crates/persistence/store/src/CoreSpaceStore.rs:140`
-- `PreferencesDataStore` — 偏好存储，newWithStoragePath 创建同步偏好 store。`core/crates/persistence/store/src/PreferencesDataStore.rs:2971`
-- `Preferences` — 偏好快照，PartialEq 只比较持久化值。`core/crates/persistence/store/src/PreferencesDataStore.rs:1660`
-- `CoreNodeStateStore` — typedEntry 只解码请求的记录，不展开无关 JSON。`core/crates/persistence/store/src/PreferencesDataStore.rs:1952`
-- `CoreNodeSecretStore` — 存节点本地凭证与密钥，接受旧版加密文件。`core/crates/persistence/store/src/PreferencesDataStore.rs:2434`
-- `PreferencesSyncDescriptor` — forStoragePath 由存储路径推导同步描述符。`core/crates/persistence/store/src/PreferencesDataStore.rs:2479`
-- `PreferencesSyncedEntry` — fromOperation 要求同步操作的域为 preferences。`core/crates/persistence/store/src/PreferencesDataStore.rs:2631`
-- `Flow` — collectWithCancellation 先发出当前值，再在 waitChanged 报告变化后发出新值。`core/crates/persistence/store/src/PreferencesDataStore.rs:352`
-- `StateFlow` — set_value 在值不变时不通知订阅者。`core/crates/persistence/store/src/PreferencesDataStore.rs:809`
-- `combine2` — 把两个 StateFlow 合并为一个派生 StateFlow。`core/crates/persistence/store/src/PreferencesDataStore.rs:986`
-- `combine5` — 最多合并五个 StateFlow。`core/crates/persistence/store/src/PreferencesDataStore.rs:1293`
+- `PreferencesDataStore` — 偏好存储，newWithStoragePath 创建同步偏好 store。`core/crates/persistence/store/src/PreferencesDataStore.rs:2783`
+- `Preferences` — 偏好快照，PartialEq 只比较持久化值。`core/crates/persistence/store/src/PreferencesDataStore.rs:1474`
+- `CoreNodeStateStore` — typedEntry 只解码请求的记录，不展开无关 JSON。`core/crates/persistence/store/src/PreferencesDataStore.rs:1766`
+- `CoreNodeSecretStore` — 存节点本地凭证与密钥，接受旧版加密文件。`core/crates/persistence/store/src/PreferencesDataStore.rs:2248`
+- `PreferencesSyncDescriptor` — forStoragePath 由存储路径推导同步描述符。`core/crates/persistence/store/src/PreferencesDataStore.rs:2289`
+- `PreferencesSyncedEntry` — fromOperation 要求同步操作的域为 preferences。`core/crates/persistence/store/src/PreferencesDataStore.rs:2446`
+- `Flow` — subscribeWithCancellation 先发出当前值，再经共享观察源在源变化时发出新值（原 collectWithCancellation 与 waitChanged 阻塞收集路径已删除）。`core/crates/persistence/store/src/PreferencesDataStore.rs:310`
+- `StateFlow` — set_value 在值不变时不通知订阅者。`core/crates/persistence/store/src/PreferencesDataStore.rs:654`
+- `combine2` — 把两个 StateFlow 合并为一个派生 StateFlow。`core/crates/persistence/store/src/PreferencesDataStore.rs:832`
+- `combine5` — 最多合并五个 StateFlow。`core/crates/persistence/store/src/PreferencesDataStore.rs:1139`
 - `PREFERENCES_SCHEMA_VERSION_KEY_NAME` — 偏好 schema 版本键，值为 __operit_preferences_schema_version。`core/crates/persistence/store/src/PreferencesDataStore.rs:71`
 - `PREFERENCES_REPLICATION_KEY` — 复制元数据键，值为 __operit_preferences_replication。`core/crates/persistence/store/src/PreferencesDataStore.rs:69`
 
@@ -319,128 +319,128 @@ routePlanThroughPeers 拒绝以本设备为目标、拒绝非成员目标。`cor
 
 ### 偏好存储的两种形态
 
-`PreferencesDataStore` 的字段含 `path`、`storagePath`、`storageHost`、`encryption`、`syncOperationStore`、`syncDescriptor`。`core/crates/persistence/store/src/PreferencesDataStore.rs:1926`
+`PreferencesDataStore` 的字段含 `path`、`storagePath`、`storageHost`、`encryption`、`syncOperationStore`、`syncDescriptor`。`core/crates/persistence/store/src/PreferencesDataStore.rs:1740`
 
-`PreferencesDataStore` 的字段含 `changeSignal`、`sharedState`、`schema`。`core/crates/persistence/store/src/PreferencesDataStore.rs:1931`
+`PreferencesDataStore` 的字段含 `changeSignal`、`sharedState`、`schema`。`core/crates/persistence/store/src/PreferencesDataStore.rs:1745`
 
-PreferencesDataStore::newWithStoragePath 创建同步偏好 store。`core/crates/persistence/store/src/PreferencesDataStore.rs:2971`
+PreferencesDataStore::newWithStoragePath 创建同步偏好 store。`core/crates/persistence/store/src/PreferencesDataStore.rs:2783`
 
 
-PreferencesDataStore::newWithStorage 创建同步偏好 store。`core/crates/persistence/store/src/PreferencesDataStore.rs:2982`
+PreferencesDataStore::newWithStorage 创建同步偏好 store。`core/crates/persistence/store/src/PreferencesDataStore.rs:2794`
 
-PreferencesDataStore::newEncryptedWithStorage 创建加密的同步偏好 store。`core/crates/persistence/store/src/PreferencesDataStore.rs:2993`
+PreferencesDataStore::newEncryptedWithStorage 创建加密的同步偏好 store。`core/crates/persistence/store/src/PreferencesDataStore.rs:2805`
 
-PreferencesDataStore::newNodeLocalWithStorage 创建节点本地 store。`core/crates/persistence/store/src/PreferencesDataStore.rs:3032`
+PreferencesDataStore::newNodeLocalWithStorage 创建节点本地 store。`core/crates/persistence/store/src/PreferencesDataStore.rs:2844`
 
-同步 store 的 `syncOperationStore` 与 `syncDescriptor` 均存在。`core/crates/persistence/store/src/PreferencesDataStore.rs:3019`
+同步 store 的 `syncOperationStore` 与 `syncDescriptor` 均存在。`core/crates/persistence/store/src/PreferencesDataStore.rs:2831`
 
-节点本地 store 的 `syncOperationStore` 与 `syncDescriptor` 均为 `None`。`core/crates/persistence/store/src/PreferencesDataStore.rs:3058`
+节点本地 store 的 `syncOperationStore` 与 `syncDescriptor` 均为 `None`。`core/crates/persistence/store/src/PreferencesDataStore.rs:2870`
 
-PreferencesSyncDescriptor::forStoragePath 由存储路径推导同步描述符。`core/crates/persistence/store/src/PreferencesDataStore.rs:2495`
+PreferencesSyncDescriptor::forStoragePath 由存储路径推导同步描述符。`core/crates/persistence/store/src/PreferencesDataStore.rs:2309`
 
-同步描述符的域固定为 `preferences`，实体类型取自文件名去掉 `.preferences.json` 与 `.json` 后缀。`core/crates/persistence/store/src/PreferencesDataStore.rs:2506`
+同步描述符的域固定为 `preferences`，实体类型取自文件名去掉 `.preferences.json` 与 `.json` 后缀。`core/crates/persistence/store/src/PreferencesDataStore.rs:2320`
 
 `preferenceSyncStore` 只认 members、profiles、presence、topology 四个目录下的 `.preferences.json` 记录。`core/crates/persistence/store/src/CoreSpaceStore.rs:1456`
 
-CoreNodeStateStore::typedEntry 只解码请求的记录，不展开无关 JSON。`core/crates/persistence/store/src/PreferencesDataStore.rs:1967`
+CoreNodeStateStore::typedEntry 只解码请求的记录，不展开无关 JSON。`core/crates/persistence/store/src/PreferencesDataStore.rs:1781`
 
-CoreNodeStateStore::delete 同时删除文件与共享快照，避免后续相同导入被缓存跳过。`core/crates/persistence/store/src/PreferencesDataStore.rs:2225`
+CoreNodeStateStore::delete 同时删除文件与共享快照，避免后续相同导入被缓存跳过。`core/crates/persistence/store/src/PreferencesDataStore.rs:2039`
 
-`CoreNodeSecretStore` 存节点本地凭证与密钥，接受旧版加密文件。`core/crates/persistence/store/src/PreferencesDataStore.rs:2434`
+`CoreNodeSecretStore` 存节点本地凭证与密钥，接受旧版加密文件。`core/crates/persistence/store/src/PreferencesDataStore.rs:2248`
 
-encodeStoredPreferences 的 `bounded` 模式指无同步描述符且存储宿主不保留偏好缓存。`core/crates/persistence/store/src/PreferencesDataStore.rs:3574`
+encodeStoredPreferences 的 `bounded` 模式指无同步描述符且存储宿主不保留偏好缓存。`core/crates/persistence/store/src/PreferencesDataStore.rs:3363`
 
-encodeStoredPreferences 在 `bounded` 模式下写紧凑 JSON，否则写 pretty JSON。`core/crates/persistence/store/src/PreferencesDataStore.rs:3580`
+encodeStoredPreferences 在 `bounded` 模式下写紧凑 JSON，否则写 pretty JSON。`core/crates/persistence/store/src/PreferencesDataStore.rs:3369`
 
-读取偏好文件不改写文件，不创建新解密密钥。`core/crates/persistence/store/src/PreferencesDataStore.rs:3295`
+读取偏好文件不改写文件，不创建新解密密钥。`core/crates/persistence/store/src/PreferencesDataStore.rs:3107`
 
-加密偏好文件以 `format` 字段 `operit.preferences.encrypted` 标识。`core/crates/persistence/store/src/PreferencesDataStore.rs:3652`
+加密偏好文件以 `format` 字段 `operit.preferences.encrypted` 标识。`core/crates/persistence/store/src/PreferencesDataStore.rs:3440`
 
 ### 偏好条目与变更
 
-`Preferences` 的 `set` 在值不变时直接返回，不记变更。`core/crates/persistence/store/src/PreferencesDataStore.rs:1717`
+`Preferences` 的 `set` 在值不变时直接返回，不记变更。`core/crates/persistence/store/src/PreferencesDataStore.rs:1531`
 
-`Preferences` 的 `set` 把每次写记为一条 `set` 变更。`core/crates/persistence/store/src/PreferencesDataStore.rs:1717`
+`Preferences` 的 `set` 把每次写记为一条 `set` 变更。`core/crates/persistence/store/src/PreferencesDataStore.rs:1531`
 
-增量写记为 `increment` 操作，存增量而非绝对值。`core/crates/persistence/store/src/PreferencesDataStore.rs:1764`
+增量写记为 `increment` 操作，存增量而非绝对值。`core/crates/persistence/store/src/PreferencesDataStore.rs:1578`
 
-`Preferences` 的 `setObjectField` 只改对象的一个字段。`core/crates/persistence/store/src/PreferencesDataStore.rs:1799`
+`Preferences` 的 `setObjectField` 只改对象的一个字段。`core/crates/persistence/store/src/PreferencesDataStore.rs:1613`
 
-对象字段的变更记为 `patch_object` 操作。`core/crates/persistence/store/src/PreferencesDataStore.rs:1835`
+对象字段的变更记为 `patch_object` 操作。`core/crates/persistence/store/src/PreferencesDataStore.rs:1649`
 
-`Preferences` 的 `PartialEq` 只比较持久化值，不比较待提交变更。`core/crates/persistence/store/src/PreferencesDataStore.rs:1660`
+`Preferences` 的 `PartialEq` 只比较持久化值，不比较待提交变更。`core/crates/persistence/store/src/PreferencesDataStore.rs:1474`
 
 ### Schema 与迁移
 
 偏好 schema 版本键是 `__operit_preferences_schema_version`，复制元数据键是 `__operit_preferences_replication`。`core/crates/persistence/store/src/PreferencesDataStore.rs:71`
 
-`PreferencesDataStore` 的 `withSchema` 声明当前 schema 版本与逐版本迁移回调。`core/crates/persistence/store/src/PreferencesDataStore.rs:3068`
+`PreferencesDataStore` 的 `withSchema` 声明当前 schema 版本与逐版本迁移回调。`core/crates/persistence/store/src/PreferencesDataStore.rs:2880`
 
-`readSchemaVersion` 把缺失的版本键当作 0。`core/crates/persistence/store/src/PreferencesDataStore.rs:3273`
+`readSchemaVersion` 把缺失的版本键当作 0。`core/crates/persistence/store/src/PreferencesDataStore.rs:3085`
 
-`readSchemaVersion` 接受字符串与数字两种版本写法。`core/crates/persistence/store/src/PreferencesDataStore.rs:3271`
+`readSchemaVersion` 接受字符串与数字两种版本写法。`core/crates/persistence/store/src/PreferencesDataStore.rs:3083`
 
-存储版本高于声明版本时迁移返回 `SchemaVersionTooNew`。`core/crates/persistence/store/src/PreferencesDataStore.rs:3253`
+存储版本高于声明版本时迁移返回 `SchemaVersionTooNew`。`core/crates/persistence/store/src/PreferencesDataStore.rs:3065`
 
-迁移按版本逐级应用，每级迁移一次，完成后把 schema 版本键写为当前版本。`core/crates/persistence/store/src/PreferencesDataStore.rs:3261`
+迁移按版本逐级应用，每级迁移一次，完成后把 schema 版本键写为当前版本。`core/crates/persistence/store/src/PreferencesDataStore.rs:3073`
 
 ### 偏好读写与观察
 
-`data` 在同步 store 或宿主保留偏好缓存的前提下，已缓存快照且 schema 已是最新时直接返回缓存。`core/crates/persistence/store/src/PreferencesDataStore.rs:3132`
+`data` 在同步 store 或宿主保留偏好缓存的前提下，已缓存快照且 schema 已是最新时直接返回缓存。`core/crates/persistence/store/src/PreferencesDataStore.rs:2944`
 
-`PreferencesDataStore` 的 `edit` 在内存中改偏好并持久化。`core/crates/persistence/store/src/PreferencesDataStore.rs:3385`
+`PreferencesDataStore` 的 `edit` 在内存中改偏好并持久化。`core/crates/persistence/store/src/PreferencesDataStore.rs:3174`
 
-PreferencesDataStore::migrate 应用本地迁移或修复，不产生同步操作。`core/crates/persistence/store/src/PreferencesDataStore.rs:3413`
+PreferencesDataStore::migrate 应用本地迁移或修复，不产生同步操作。`core/crates/persistence/store/src/PreferencesDataStore.rs:3202`
 
-`PreferencesDataStore` 的 `replace` 整体替换快照并通知观察者。`core/crates/persistence/store/src/PreferencesDataStore.rs:3484`
+`PreferencesDataStore` 的 `replace` 整体替换快照并通知观察者。`core/crates/persistence/store/src/PreferencesDataStore.rs:3273`
 
-`PreferencesDataStore` 的 `replace` 在内容不变且格式匹配时不写文件。`core/crates/persistence/store/src/PreferencesDataStore.rs:3484` `core/crates/persistence/store/src/PreferencesDataStore.rs:3526`
+`PreferencesDataStore` 的 `replace` 在内容不变且格式匹配时不写文件。`core/crates/persistence/store/src/PreferencesDataStore.rs:3273` `core/crates/persistence/store/src/PreferencesDataStore.rs:3315`
 
-`PreferencesDataStore` 的 `replaceRecoverably` 与 `replace` 是同一替换路径。`core/crates/persistence/store/src/PreferencesDataStore.rs:3540`
+`PreferencesDataStore` 的 `replaceRecoverably` 与 `replace` 是同一替换路径。`core/crates/persistence/store/src/PreferencesDataStore.rs:3329`
 
-`PreferencesDataStore` 的 `dataFlow` 返回带观察的 `Flow<Preferences>`。`core/crates/persistence/store/src/PreferencesDataStore.rs:3348`
+`PreferencesDataStore` 的 `dataFlow` 返回带观察的 `Flow<Preferences>`。`core/crates/persistence/store/src/PreferencesDataStore.rs:3160`
 
 ### Flow 与 StateFlow
 
-Flow::collectWithCancellation 先发出当前值，再在 `waitChanged` 报告变化后发出新值。`core/crates/persistence/store/src/PreferencesDataStore.rs:352`
+Flow 的 `subscribeWithCancellation` 先发出当前值，再经共享观察源在源变化时发出新值（原 collectWithCancellation 与 waitChanged 阻塞收集路径已删除）。`core/crates/persistence/store/src/PreferencesDataStore.rs:310`
 
-StateFlow::set_value 在值不变时不通知订阅者。`core/crates/persistence/store/src/PreferencesDataStore.rs:809`
+StateFlow::set_value 在值不变时不通知订阅者。`core/crates/persistence/store/src/PreferencesDataStore.rs:654`
 
-StateFlow::compare_and_set 只在当前值等于 `expect` 时替换。`core/crates/persistence/store/src/PreferencesDataStore.rs:846`
+StateFlow::compare_and_set 只在当前值等于 `expect` 时替换。`core/crates/persistence/store/src/PreferencesDataStore.rs:693`
 
-`combine2` 把两个 `StateFlow` 合并为一个派生 `StateFlow`。`core/crates/persistence/store/src/PreferencesDataStore.rs:986`
+`combine2` 把两个 `StateFlow` 合并为一个派生 `StateFlow`。`core/crates/persistence/store/src/PreferencesDataStore.rs:832`
 
-`combine5` 最多合并五个 `StateFlow`。`core/crates/persistence/store/src/PreferencesDataStore.rs:1293`
+`combine5` 最多合并五个 `StateFlow`。`core/crates/persistence/store/src/PreferencesDataStore.rs:1139`
 
 ### 偏好同步载荷
 
-`PreferencesSyncedEntry` 的 `fromOperation` 要求同步操作的域为 `preferences`。`core/crates/persistence/store/src/PreferencesDataStore.rs:2631`
+`PreferencesSyncedEntry` 的 `fromOperation` 要求同步操作的域为 `preferences`。`core/crates/persistence/store/src/PreferencesDataStore.rs:2446`
 
-偏好事务要求 `formatVersion` 为 2 且至少含 2 条。`core/crates/persistence/store/src/PreferencesDataStore.rs:2665`
+偏好事务要求 `formatVersion` 为 2 且至少含 2 条。`core/crates/persistence/store/src/PreferencesDataStore.rs:2479`
 
-偏好事务的条目键必须唯一。`core/crates/persistence/store/src/PreferencesDataStore.rs:2676`
+偏好事务的条目键必须唯一。`core/crates/persistence/store/src/PreferencesDataStore.rs:2497`
 
-偏好同步载荷的 `formatVersion` 只接受 1 与 2。`core/crates/persistence/store/src/PreferencesDataStore.rs:2719`
+偏好同步载荷的 `formatVersion` 只接受 1 与 2。`core/crates/persistence/store/src/PreferencesDataStore.rs:2533`
 
-复制元数据键不许作为业务条目同步。`core/crates/persistence/store/src/PreferencesDataStore.rs:2650`
+复制元数据键不许作为业务条目同步。`core/crates/persistence/store/src/PreferencesDataStore.rs:2469`
 
-schema 元数据键不许作为业务条目同步。`core/crates/persistence/store/src/PreferencesDataStore.rs:2709`
+schema 元数据键不许作为业务条目同步。`core/crates/persistence/store/src/PreferencesDataStore.rs:2543`
 
-`increment`、`patch_object`、`alias` 操作要求 `Transaction` 语义。`core/crates/persistence/store/src/PreferencesDataStore.rs:2751`
+`increment`、`patch_object`、`alias` 操作要求 `Transaction` 语义。`core/crates/persistence/store/src/PreferencesDataStore.rs:2565`
 
-PreferencesSyncedEntry::requireSchemaVersion 在远端 schema 版本高于本地时返回 `SchemaVersionTooNew`。`core/crates/persistence/store/src/PreferencesDataStore.rs:2810`
+PreferencesSyncedEntry::requireSchemaVersion 在远端 schema 版本高于本地时返回 `SchemaVersionTooNew`。`core/crates/persistence/store/src/PreferencesDataStore.rs:2624`
 
-`prepareSync`、`isSyncPrepared`、`syncSnapshot`、`repairSyncedSnapshot` 四个同步入口委托给 `Transaction::preference`。`core/crates/persistence/store/src/PreferencesDataStore.rs:3954`
+`prepareSync`、`isSyncPrepared`、`syncSnapshot`、`repairSyncedSnapshot` 四个同步入口委托给 `Transaction::preference`。`core/crates/persistence/store/src/PreferencesDataStore.rs:3741`
 
-同步的插件偏好路径必须以 `.preferences.json` 结尾。`core/crates/persistence/store/src/PreferencesDataStore.rs:3762`
+同步的插件偏好路径必须以 `.preferences.json` 结尾。`core/crates/persistence/store/src/PreferencesDataStore.rs:3550`
 
-同步的插件偏好路径必须归 Space 所有，节点本地与临时存储不许同步偏好。`core/crates/persistence/store/src/PreferencesDataStore.rs:3767`
+同步的插件偏好路径必须归 Space 所有，节点本地与临时存储不许同步偏好。`core/crates/persistence/store/src/PreferencesDataStore.rs:3555`
 
-同一 storage host 与路径的偏好 store 共享同一份 shared state。`core/crates/persistence/store/src/PreferencesDataStore.rs:3828`
+同一 storage host 与路径的偏好 store 共享同一份 shared state。`core/crates/persistence/store/src/PreferencesDataStore.rs:3616`
 
-同一 storage host 与路径的偏好 store 共享同一个 change signal。`core/crates/persistence/store/src/PreferencesDataStore.rs:3856`
+同一 storage host 与路径的偏好 store 共享同一个 change signal。`core/crates/persistence/store/src/PreferencesDataStore.rs:3644`
 
-`notifyChanged` 递增版本号、唤醒等待者并调度订阅者回调。`core/crates/persistence/store/src/PreferencesDataStore.rs:3629`
+`notifyChanged` 递增版本号、唤醒等待者并调度订阅者回调。`core/crates/persistence/store/src/PreferencesDataStore.rs:3418`
 
 ## 关键符号
 
@@ -486,25 +486,25 @@ sqliteParams! — 值转 `SqliteValue` 参数向量。`core/crates/persistence/s
 
 `COMPACT_TOPOLOGY_V1` — 拓扑紧凑编码名。`core/crates/persistence/store/src/CoreSpaceStore.rs:140`
 
-`PreferencesDataStore` — 偏好存储，同步与节点本地两种形态。`core/crates/persistence/store/src/PreferencesDataStore.rs:1924`
+`PreferencesDataStore` — 偏好存储，同步与节点本地两种形态。`core/crates/persistence/store/src/PreferencesDataStore.rs:1738`
 
-`Preferences` — 偏好快照。`core/crates/persistence/store/src/PreferencesDataStore.rs:1660`
+`Preferences` — 偏好快照。`core/crates/persistence/store/src/PreferencesDataStore.rs:1474`
 
-`CoreNodeStateStore` — 节点本地状态存储。`core/crates/persistence/store/src/PreferencesDataStore.rs:1952`
+`CoreNodeStateStore` — 节点本地状态存储。`core/crates/persistence/store/src/PreferencesDataStore.rs:1766`
 
-`CoreNodeSecretStore` — 节点本地凭证与密钥存储。`core/crates/persistence/store/src/PreferencesDataStore.rs:2434`
+`CoreNodeSecretStore` — 节点本地凭证与密钥存储。`core/crates/persistence/store/src/PreferencesDataStore.rs:2248`
 
-`PreferencesSyncDescriptor` — 偏好同步描述符。`core/crates/persistence/store/src/PreferencesDataStore.rs:2479`
+`PreferencesSyncDescriptor` — 偏好同步描述符。`core/crates/persistence/store/src/PreferencesDataStore.rs:2289`
 
-`PreferencesSyncedEntry` — 已同步的偏好条目。`core/crates/persistence/store/src/PreferencesDataStore.rs:2631`
+`PreferencesSyncedEntry` — 已同步的偏好条目。`core/crates/persistence/store/src/PreferencesDataStore.rs:2446`
 
-`Flow` — 可观察的值流。`core/crates/persistence/store/src/PreferencesDataStore.rs:352`
+`Flow` — 可观察的值流。`core/crates/persistence/store/src/PreferencesDataStore.rs:115`
 
-`StateFlow` — 带当前值的可观察状态。`core/crates/persistence/store/src/PreferencesDataStore.rs:809`
+`StateFlow` — 带当前值的可观察状态。`core/crates/persistence/store/src/PreferencesDataStore.rs:654`
 
-`combine2` — 合并两个 `StateFlow`。`core/crates/persistence/store/src/PreferencesDataStore.rs:986`
+`combine2` — 合并两个 `StateFlow`。`core/crates/persistence/store/src/PreferencesDataStore.rs:832`
 
-`combine5` — 合并五个 `StateFlow`。`core/crates/persistence/store/src/PreferencesDataStore.rs:1293`
+`combine5` — 合并五个 `StateFlow`。`core/crates/persistence/store/src/PreferencesDataStore.rs:1139`
 
 ## 调用链
 
@@ -524,13 +524,13 @@ merge 经 `mergedProjection` 合并本地与对端成员，新 revision 取两�
 
 `writeMemberRecord` 用 `replaceRecoverably` 写成员记录。`core/crates/persistence/store/src/CoreSpaceStore.rs:1240`
 
-`PreferencesDataStore` 的 `edit` 在内存中改偏好并持久化。`core/crates/persistence/store/src/PreferencesDataStore.rs:3385`
+`PreferencesDataStore` 的 `edit` 在内存中改偏好并持久化。`core/crates/persistence/store/src/PreferencesDataStore.rs:3174`
 
-`data` 在同步 store 或宿主保留偏好缓存的前提下，已缓存快照且 schema 已是最新时直接返回缓存。`core/crates/persistence/store/src/PreferencesDataStore.rs:3132`
+`data` 在同步 store 或宿主保留偏好缓存的前提下，已缓存快照且 schema 已是最新时直接返回缓存。`core/crates/persistence/store/src/PreferencesDataStore.rs:2944`
 
-`prepareSync`、`isSyncPrepared`、`syncSnapshot`、`repairSyncedSnapshot` 四个同步入口委托给 `Transaction::preference`。`core/crates/persistence/store/src/PreferencesDataStore.rs:3954`
+`prepareSync`、`isSyncPrepared`、`syncSnapshot`、`repairSyncedSnapshot` 四个同步入口委托给 `Transaction::preference`。`core/crates/persistence/store/src/PreferencesDataStore.rs:3741`
 
-`notifyChanged` 递增版本号、唤醒等待者并调度订阅者回调。`core/crates/persistence/store/src/PreferencesDataStore.rs:3629`
+`notifyChanged` 递增版本号、唤醒等待者并调度订阅者回调。`core/crates/persistence/store/src/PreferencesDataStore.rs:3418`
 
 ## 来源
 
@@ -540,4 +540,4 @@ merge 经 `mergedProjection` 合并本地与对端成员，新 revision 取两�
 - `core/crates/persistence/store/src/CoreNodeIdentityStore.rs`（155 行，100% 已读）
 - `core/crates/persistence/store/src/CoreNodeBindingStore.rs`（487 行，100% 已读）
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3049 行，100% 已读）
-- `core/crates/persistence/store/src/PreferencesDataStore.rs`（4067 行，100% 已读）
+- `core/crates/persistence/store/src/PreferencesDataStore.rs`（3842 行，100% 已读）

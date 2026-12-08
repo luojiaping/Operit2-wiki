@@ -151,7 +151,7 @@ date: 2026-11-11
 - Studio 通过 `export_toolpkg_from_theme_transfer` 创建包含模板的普通 ToolPkg。(docs/theme-v1-contract.md:39)
 - 编辑既有包时 Studio 保留其他 manifest 能力、其他模板及原有资源，导出只更新所选模板及用户修改的包元数据。(docs/theme-v1-contract.md:39)
 - 编辑既有 ToolPkg 时，Studio 将所选模板的渲染结果写回对应声明，保留其他脚本、资源和模板，原包及所选模板 ID 随本地草稿一起保存在 IndexedDB。(docs/theme-studio-protocol-v1.md:93)
-- 协议与契约测试入口为 `cargo test --manifest-path core/Cargo.toml -p operit-plugin-theme` 与 `node --experimental-strip-types --test tools/theme/studio_message_port.test.ts`。(docs/theme-studio-protocol-v1.md:89)
+- 协议与契约测试入口为 `cargo test --manifest-path core/Cargo.toml -p operit-plugin-theme` 与 `node --experimental-strip-types --test tools/apps/external/theme-studio/studio_message_port.test.ts`。(docs/theme-studio-protocol-v1.md:89)
 
 ## 关键符号
 
@@ -186,6 +186,6 @@ date: 2026-11-11
 
 - `core/crates/plugin/theme/schema/theme-v1.schema.json`（1247 行）
 - `core/crates/plugin/theme/schema/theme-template.schema.json`（58 行）
-- `docs/theme-v1-contract.md`（61 行）
+- `docs/theme-v1-contract.md`（65 行）
 - `docs/theme-studio-protocol-v1.md`（93 行）
 - `plugins/packages/external/moss_atelier/manifest.json`（66 行）

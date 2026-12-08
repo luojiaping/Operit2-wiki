@@ -19,7 +19,7 @@ README 声明的边界：生成的本地代理分发不得查询路由运行时�
 - `scan_core_proxy` — 从 15 个显式注册的源根扫描源码，生成语言无关的代理 IR（`core/crates/proxy/scan/src/lib.rs:96`）
 - `CoreProxyRegisteredRoots` — 14 个源码根与 proxy manifest 目录的显式注册表（`core/crates/proxy/scan/src/lib.rs:22`）
 - `CoreProxyScanOutput` — 一次扫描的产物：objects、序列化类型定义、错误类型定义（`core/crates/proxy/scan/src/lib.rs:88`）
-- `stable_target` — schema 键到目标地址的映射：`core/{schema_key}`（`core/crates/proxy/scan/src/lib.rs:244`）
+- `stable_target` — schema 键到目标地址的映射：`core/{schema_key}`（`core/crates/proxy/scan/src/lib.rs:245`）
 - `write_rust_proxy_artifacts` — 写出 Rust 分发代码与 schema JSON（`core/crates/proxy/rust-codegen/src/lib.rs:16`）
 - `write_dart_proxy_artifacts` — 写出 Flutter Dart 模型与客户端（`core/crates/proxy/dart-codegen/src/lib.rs:44`）
 - `LocalCoreProxy` — 本地代理运行时：持有应用、分发调用、管理流池（`core/crates/proxy/local/src/lib.rs:39`）
@@ -34,7 +34,7 @@ README 声明的边界：生成的本地代理分发不得查询路由运行时�
 - 数据流向：代理 IR → Rust 发射器 → `generated_core_dispatch.rs`（`core/crates/proxy/rust-codegen/src/lib.rs:25`）
 - 数据流向：代理 IR → `write_dart_proxy_artifacts`（`core/crates/proxy/dart-codegen/src/lib.rs:44`）
 - 数据流向：Dart 发射器写出 `CoreProxyModels.g.dart`（`core/crates/proxy/dart-codegen/src/lib.rs:55`）
-- 数据流向：对象地址由 `stable_target` 生成（`core/crates/proxy/scan/src/lib.rs:215`）
+- 数据流向：对象地址由 `stable_target` 生成（`core/crates/proxy/scan/src/lib.rs:216`）
 
 ## 核心机制
 
@@ -46,20 +46,20 @@ README 声明的边界：生成的本地代理分发不得查询路由运行时�
 `from_proxy_manifest_dir` 由 proxy crate 路径创建标准扫描配置（`core/crates/proxy/scan/src/lib.rs:80`）。
 - 本文件重导出 `operit_rslink_codegen` 的全部符号，代理 IR 类型来自该共享库，见 [[core-rslink|RsLink]]（`core/crates/proxy/scan/src/lib.rs:17`）。
 - `scan_core_proxy` 为 15 个源根各指定 crate 名，例如 runtime 根为 `operit_runtime`、proxy 根为 `operit_proxy_local`、model 根为 `operit_model`（`core/crates/proxy/scan/src/lib.rs:97`）
-- 扫描从 `CARGO_CFG_TARGET_ARCH` 读取目标架构，缺失时 panic，并对受限根调用 `enforce_host_platform_boundaries` 做宿主平台边界检查（`core/crates/proxy/scan/src/lib.rs:126`）。
-- `emit_source_tree_rerun_if_changed` 递归遍历源树，把每个目录与文件登记为 `cargo:rerun-if-changed`（`core/crates/proxy/scan/src/lib.rs:233`）
-- `collect_serializable_type_definitions` 从全部源根收集可序列化类型定义（`core/crates/proxy/scan/src/lib.rs:149`）
-- `serializable_types` 只保留 `supports_serialize` 的类型，`deserializable_types` 只保留 `supports_deserialize` 的类型（`core/crates/proxy/scan/src/lib.rs:161`）
-- `collect_type_registry` 从全部源根收集类型注册表（`core/crates/proxy/scan/src/lib.rs:167`）
-- `object_specs` 以 core proxy、runtime、store、tool、provider、node runtime 六个根为对象规约来源（`core/crates/proxy/scan/src/lib.rs:171`）
-- `collect_public_object_types` 从全部源根收集公开对象类型（`core/crates/proxy/scan/src/lib.rs:176`）
-- 每个对象规约由 `scan_object` 扫描，输入为可序列化类型集合、可反序列化类型集合与类型注册表（`core/crates/proxy/scan/src/lib.rs:184`）
-- `discover_factory_object_specs` 从已扫描对象、对象规约与公开对象类型中发现工厂对象规约（`core/crates/proxy/scan/src/lib.rs:192`）
-- `mark_factory_methods` 在已扫描对象上标记工厂方法（`core/crates/proxy/scan/src/lib.rs:200`）
-- 工厂规约同样经 `scan_object` 扫描后追加到 objects（`core/crates/proxy/scan/src/lib.rs:205`）
-- 扫描完成后 objects 按 `schema_key` 排序（`core/crates/proxy/scan/src/lib.rs:212`）
-- 每个对象的 `object_id` 由 `stable_target` 生成；重复 `object_id` 触发 `Duplicate Core target` 断言（`core/crates/proxy/scan/src/lib.rs:215`）。
-- `stable_target` 把 schema 名直接编码为 `core/{schema_key}`，不用注册表索引或哈希（`core/crates/proxy/scan/src/lib.rs:244`）
+- 扫描从 `CARGO_CFG_TARGET_ARCH` 读取目标架构，缺失时 panic，并对受限根调用 `enforce_host_platform_boundaries` 做宿主平台边界检查（`core/crates/proxy/scan/src/lib.rs:127`）。
+- `emit_source_tree_rerun_if_changed` 递归遍历源树，把每个目录与文件登记为 `cargo:rerun-if-changed`（`core/crates/proxy/scan/src/lib.rs:228`）
+- `collect_serializable_type_definitions` 从全部源根收集可序列化类型定义（`core/crates/proxy/scan/src/lib.rs:150`）
+- `serializable_types` 只保留 `supports_serialize` 的类型，`deserializable_types` 只保留 `supports_deserialize` 的类型（`core/crates/proxy/scan/src/lib.rs:162`）
+- `collect_type_registry` 从全部源根收集类型注册表（`core/crates/proxy/scan/src/lib.rs:168`）
+- `object_specs` 以 core proxy、runtime、store、tool、provider、node runtime 六个根为对象规约来源（`core/crates/proxy/scan/src/lib.rs:172`）
+- `collect_public_object_types` 从全部源根收集公开对象类型（`core/crates/proxy/scan/src/lib.rs:177`）
+- 每个对象规约由 `scan_object` 扫描，输入为可序列化类型集合、可反序列化类型集合与类型注册表（`core/crates/proxy/scan/src/lib.rs:185`）
+- `discover_factory_object_specs` 从已扫描对象、对象规约与公开对象类型中发现工厂对象规约（`core/crates/proxy/scan/src/lib.rs:193`）
+- `mark_factory_methods` 在已扫描对象上标记工厂方法（`core/crates/proxy/scan/src/lib.rs:201`）
+- 工厂规约同样经 `scan_object` 扫描后追加到 objects（`core/crates/proxy/scan/src/lib.rs:206`）
+- 扫描完成后 objects 按 `schema_key` 排序（`core/crates/proxy/scan/src/lib.rs:213`）
+- 每个对象的 `object_id` 由 `stable_target` 生成；重复 `object_id` 触发 `Duplicate Core target` 断言（`core/crates/proxy/scan/src/lib.rs:216`）。
+- `stable_target` 把 schema 名直接编码为 `core/{schema_key}`，不用注册表索引或哈希（`core/crates/proxy/scan/src/lib.rs:245`）
 - `CoreProxyScanOutput` 携带 proxy manifest 目录、objects、序列化类型定义与错误类型定义（`core/crates/proxy/scan/src/lib.rs:88`）
 
 ### Rust 发射器：生成分发代码与 schema
@@ -186,7 +186,7 @@ watch 方法经 bridge.watchStream 发起请求，并过滤掉 `Completed` 事�
 - `CoreProxyScanConfig`：扫描配置，包装一个根注册表（`core/crates/proxy/scan/src/lib.rs:69`）
 - `CoreProxyScanOutput`：一次扫描的产物（`core/crates/proxy/scan/src/lib.rs:88`）
 - `scan_core_proxy`：扫描入口，从注册根生成代理 IR（`core/crates/proxy/scan/src/lib.rs:96`）
-- `stable_target`：schema 键到 `core/{schema_key}` 的映射（`core/crates/proxy/scan/src/lib.rs:244`）
+- `stable_target`：schema 键到 `core/{schema_key}` 的映射（`core/crates/proxy/scan/src/lib.rs:245`）
 - `write_rust_proxy_artifacts`：写出 Rust 分发代码与 schema JSON（`core/crates/proxy/rust-codegen/src/lib.rs:16`）
 - `write_dart_proxy_artifacts`：写出 Dart 模型与客户端（`core/crates/proxy/dart-codegen/src/lib.rs:44`）
 - `LocalCoreProxy`：本地代理运行时（`core/crates/proxy/local/src/lib.rs:37`）
@@ -203,16 +203,16 @@ watch 方法经 bridge.watchStream 发起请求，并过滤掉 `Completed` 事�
 ## 调用链
 
 1. `scan_core_proxy` 读取 `CoreProxyScanConfig` 中的根注册表（`core/crates/proxy/scan/src/lib.rs:96`）
-2. 扫描对受限根调用 `enforce_host_platform_boundaries` 做宿主平台边界检查（`core/crates/proxy/scan/src/lib.rs:126`）。
-3. 扫描收集可序列化类型定义（`core/crates/proxy/scan/src/lib.rs:149`）。
-4. 扫描收集错误类型定义（`core/crates/proxy/scan/src/lib.rs:152`）。
-5. 扫描收集类型注册表（`core/crates/proxy/scan/src/lib.rs:167`）。
-6. `object_specs` 给出对象规约（`core/crates/proxy/scan/src/lib.rs:171`）。
-7. `scan_object` 逐个扫描成代理对象（`core/crates/proxy/scan/src/lib.rs:184`）。
-8. `discover_factory_object_specs` 发现工厂对象规约（`core/crates/proxy/scan/src/lib.rs:192`）
-9. `mark_factory_methods` 标记工厂方法（`core/crates/proxy/scan/src/lib.rs:200`）
-10. 对象按 `schema_key` 排序（`core/crates/proxy/scan/src/lib.rs:212`）。
-11. `stable_target` 生成对象地址（`core/crates/proxy/scan/src/lib.rs:215`）。
+2. 扫描对受限根调用 `enforce_host_platform_boundaries` 做宿主平台边界检查（`core/crates/proxy/scan/src/lib.rs:127`）。
+3. 扫描收集可序列化类型定义（`core/crates/proxy/scan/src/lib.rs:150`）。
+4. 扫描收集错误类型定义（`core/crates/proxy/scan/src/lib.rs:153`）。
+5. 扫描收集类型注册表（`core/crates/proxy/scan/src/lib.rs:168`）。
+6. `object_specs` 给出对象规约（`core/crates/proxy/scan/src/lib.rs:172`）。
+7. `scan_object` 逐个扫描成代理对象（`core/crates/proxy/scan/src/lib.rs:185`）。
+8. `discover_factory_object_specs` 发现工厂对象规约（`core/crates/proxy/scan/src/lib.rs:193`）
+9. `mark_factory_methods` 标记工厂方法（`core/crates/proxy/scan/src/lib.rs:201`）
+10. 对象按 `schema_key` 排序（`core/crates/proxy/scan/src/lib.rs:213`）。
+11. `stable_target` 生成对象地址（`core/crates/proxy/scan/src/lib.rs:216`）。
 12. `write_rust_proxy_artifacts` 写出生成的 Rust 代理分发与 schema 产物（`core/crates/proxy/rust-codegen/src/lib.rs:16`）。
 13. `write_dart_proxy_artifacts` 写出生成的 Dart 产物（`core/crates/proxy/dart-codegen/src/lib.rs:44`）。
 14. `new` 接收 `OperitApplication`，建成运行时（`core/crates/proxy/local/src/lib.rs:131`）。

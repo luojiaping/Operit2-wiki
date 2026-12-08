@@ -56,26 +56,26 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - 签名查询失败时隔离级别回落为 `HostIsolation::OsAppSandbox`（`hosts/apple/src/sandbox.rs:15`）。
 - 非 macOS 目标上隔离级别直接为 `HostIsolation::OsAppSandbox`（`hosts/apple/src/sandbox.rs:21`）。
 - 沙盒判定检查签名授权项 `com.apple.security.app-sandbox`（`hosts/apple/src/sandbox.rs:69`）。
-- `validatePath` 要求路径为非空的 Apple 平台绝对路径（`hosts/apple/src/tools/fs/mod.rs:65`）。
-- 环境描述符的 `isolation` 取自 `processIsolation`（`hosts/apple/src/tools/fs/mod.rs:483`）。
-- 环境描述符的 `privilege` 为 `HostPrivilege::Normal`（`hosts/apple/src/tools/fs/mod.rs:482`）。
-- macOS 沙盒下容器外文件需用户选择文件夹授权，子进程仍受沙盒限制（`hosts/apple/src/tools/fs/mod.rs:561`）。
-- macOS 非沙盒时 `workspaceRoots` 把物理根 `/` 映射为 VFS 的 `/virtual/macos`（`hosts/apple/src/tools/fs/mod.rs:574`）。
-- macOS 下描述符追加 `screen.capture` 能力（`hosts/apple/src/tools/fs/mod.rs:580`）。
-- `openFile` 优先调用已注册的 `opener` 回调打开文件（`hosts/apple/src/tools/fs/mod.rs:412`）。
-- macOS 上无回调时调用 `open` 命令打开文件（`hosts/apple/src/tools/fs/mod.rs:418`）。
-- 非 macOS 且无回调时打开文件报错，提示应用方未注册 Apple file opener（`hosts/apple/src/tools/fs/mod.rs:426`）。
-- `shareFile` 在 macOS 上用 open -R 在 Finder 中揭示文件（`hosts/apple/src/tools/fs/mod.rs:438`）。
-- iOS 上文件分享报错，要求由 Flutter 方 UI 发起（`hosts/apple/src/tools/fs/mod.rs:450`）。
-- 文件查找用 `GlobBuilder` 按 pattern 匹配，并用 `WalkBuilder` 按 `maxDepth` 限制遍历深度（`hosts/apple/src/tools/fs/mod.rs:266`）。
+- `validatePath` 要求路径为非空的 Apple 平台绝对路径（`hosts/apple/src/tools/fs/mod.rs:66`）。
+- 环境描述符的 `isolation` 取自 `processIsolation`（`hosts/apple/src/tools/fs/mod.rs:484`）。
+- 环境描述符的 `privilege` 为 `HostPrivilege::Normal`（`hosts/apple/src/tools/fs/mod.rs:483`）。
+- macOS 沙盒下容器外文件需用户选择文件夹授权，子进程仍受沙盒限制（`hosts/apple/src/tools/fs/mod.rs:562`）。
+- macOS 非沙盒时 `workspaceRoots` 把物理根 `/` 映射为 VFS 的 `/virtual/macos`（`hosts/apple/src/tools/fs/mod.rs:575`）。
+- macOS 下描述符追加 `screen.capture` 能力（`hosts/apple/src/tools/fs/mod.rs:581`）。
+- `openFile` 优先调用已注册的 `opener` 回调打开文件（`hosts/apple/src/tools/fs/mod.rs:413`）。
+- macOS 上无回调时调用 `open` 命令打开文件（`hosts/apple/src/tools/fs/mod.rs:419`）。
+- 非 macOS 且无回调时打开文件报错，提示应用方未注册 Apple file opener（`hosts/apple/src/tools/fs/mod.rs:427`）。
+- `shareFile` 在 macOS 上用 open -R 在 Finder 中揭示文件（`hosts/apple/src/tools/fs/mod.rs:439`）。
+- iOS 上文件分享报错，要求由 Flutter 方 UI 发起（`hosts/apple/src/tools/fs/mod.rs:451`）。
+- 文件查找用 `GlobBuilder` 按 pattern 匹配，并用 `WalkBuilder` 按 `maxDepth` 限制遍历深度（`hosts/apple/src/tools/fs/mod.rs:267`）。
 - 代码搜索用 `RegexMatcherBuilder` 编译正则（`hosts/common/operit-host-native-filesystem/src/grep.rs:21`）。
 - 代码搜索以 `BinaryDetection::quit` 在 NUL 字节处停止，并以 `maxResults` 限制匹配数（`hosts/common/operit-host-native-filesystem/src/grep.rs:38`）。
-- 压缩用 `CompressionMethod::Deflated`（`hosts/apple/src/tools/fs/mod.rs:356`）。
-- 解压用 `enclosed_name` 校验 zip 条目路径（`hosts/apple/src/tools/fs/mod.rs:392`）。
-- 入门要求通知项 `isRequired` 为 `true` 且初始状态 `Missing`，macOS 另加屏幕录制、辅助功能与自动化三项可选要求（`hosts/apple/src/tools/fs/mod.rs:605`）。
-- 能力列表含 `fs.read`、`fs.write`、`fs.search` 与 `fs.archive`（`hosts/apple/src/tools/fs/mod.rs:497`）。
-- 能力列表含 `system.notifications.send`、`system.location` 与 `ocr.recognition`（`hosts/apple/src/tools/fs/mod.rs:509`）。
-- 能力列表含 `runtime.process`、`runtime.storage` 与 `runtime.sqlite`（`hosts/apple/src/tools/fs/mod.rs:512`）。
+- 压缩用 `CompressionMethod::Deflated`（`hosts/apple/src/tools/fs/mod.rs:357`）。
+- 解压用 `enclosed_name` 校验 zip 条目路径（`hosts/apple/src/tools/fs/mod.rs:393`）。
+- 入门要求通知项 `isRequired` 为 `true` 且初始状态 `Missing`，macOS 另加屏幕录制、辅助功能与自动化三项可选要求（`hosts/apple/src/tools/fs/mod.rs:606`）。
+- 能力列表含 `fs.read`、`fs.write`、`fs.search` 与 `fs.archive`（`hosts/apple/src/tools/fs/mod.rs:498`）。
+- 能力列表含 `system.notifications.send`、`system.location` 与 `ocr.recognition`（`hosts/apple/src/tools/fs/mod.rs:510`）。
+- 能力列表含 `runtime.process`、`runtime.storage` 与 `runtime.sqlite`（`hosts/apple/src/tools/fs/mod.rs:513`）。
 
 ### 终端：macOS 真 PTY 与 iOS 桩
 
@@ -97,39 +97,39 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 
 ### 系统操作的分平台矩阵
 
-- macOS 上用 `plutil` 读取 `OperitDistributionType`（`hosts/apple/src/tools/system/mod.rs:41`）。
-- 更新目标返回 `MacosPkg` 包、`universal` 架构与 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:56`）。
-- 非 macOS 上更新目标返回 `None`（`hosts/apple/src/tools/system/mod.rs:61`）。
-- `getSystemLanguageCode` 用 `CFLocaleCopyCurrent` 查询当前区域（`hosts/apple/src/tools/system/mod.rs:70`）。
-- 区域标识中的下划线被换成连字符（`hosts/apple/src/tools/system/mod.rs:81`）。
-- macOS 上调用 `osascript` 发送通知（`hosts/apple/src/tools/system/mod.rs:100`）。
+- macOS 上用 `plutil` 读取 `OperitDistributionType`（`hosts/apple/src/tools/system/mod.rs:42`）。
+- 更新目标返回 `MacosPkg` 包、`universal` 架构与 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:57`）。
+- 非 macOS 上更新目标返回 `None`（`hosts/apple/src/tools/system/mod.rs:62`）。
+- `getSystemLanguageCode` 用 `CFLocaleCopyCurrent` 查询当前区域（`hosts/apple/src/tools/system/mod.rs:71`）。
+- 区域标识中的下划线被换成连字符（`hosts/apple/src/tools/system/mod.rs:82`）。
+- macOS 上调用 `osascript` 发送通知（`hosts/apple/src/tools/system/mod.rs:103`）。
 - iOS 上发送通知报错，要求走应用通知层（`hosts/apple/src/tools/system/mod.rs:118`）。
-- macOS 上用 `defaults` 写系统设置（`hosts/apple/src/tools/system/mod.rs:140`）。
-- iOS 上修改系统设置报错，系统设置不可写（`hosts/apple/src/tools/system/mod.rs:159`）。
-- macOS 上用 `defaults` 读系统设置（`hosts/apple/src/tools/system/mod.rs:178`）。
-- iOS 上读取系统设置报错，系统设置不可读（`hosts/apple/src/tools/system/mod.rs:192`）。
-- `installApp` 要求 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:207`）。
-- `installApp` 在 macOS 上走 `packages::install`（`hosts/apple/src/tools/system/mod.rs:211`）。
-- iOS 上安装应用报错，应用安装对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:216`）。
-- `uninstallApp` 在 macOS 上走 `packages::uninstall`，非 macOS 报错并提示用系统应用设置（`hosts/apple/src/tools/system/mod.rs:229`）。
-- `listInstalledApps` 在 macOS 上走 `packages::list`，iOS 上报错称未暴露（`hosts/apple/src/tools/system/mod.rs:237`）。
-- `startApp` 在 macOS 上走 `packages::start`（`hosts/apple/src/tools/system/mod.rs:255`）。
-- iOS 上启动应用报错，应用启动对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:259`）。
-- `stopApp` 在 macOS 上走 `packages::stop`（`hosts/apple/src/tools/system/mod.rs:273`）。
-- iOS 上停止应用报错，应用停止对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:277`）。
-- `getNotifications` 在两个 Apple 平台上都报错，称通知历史不对第三方 Host 暴露（`hosts/apple/src/tools/system/mod.rs:290`）。
-- `getAppUsageTime` 要求 `sinceHours` 与 `limit` 大于 0（`hosts/apple/src/tools/system/mod.rs:299`）。
-- macOS 上查询应用使用时长报错，称历史前台用量不暴露，Screen Time 需单独授权的集成（`hosts/apple/src/tools/system/mod.rs:310`）。
-- 两个 Apple 平台上查询设备定位都报错，要求由 Flutter 方 UI 请求定位（`hosts/apple/src/tools/system/mod.rs:337`）。
-- 设备名作 `deviceId`，制造商固定为 Apple（`hosts/apple/src/tools/system/mod.rs:476`）。
-- macOS 上以 uname -m 取机型、以 `sw_vers` 取系统版本（`hosts/apple/src/tools/system/mod.rs:457`）。
-- iOS 上机型固定为 `ios`、系统版本为空（`hosts/apple/src/tools/system/mod.rs:463`）。
-- macOS 上用 screencapture -x 截图到临时路径（`hosts/apple/src/tools/system/mod.rs:358`）。
-- `captureScreenshotTo` 把截图字节写入 `FileTarget` 并删除原生暂存文件（`hosts/apple/src/tools/system/mod.rs:346`）。
-- iOS 上截图报错，要求由 Flutter 方 UI 请求截图（`hosts/apple/src/tools/system/mod.rs:375`）。
-- macOS 上生成 Swift 脚本调用 Vision 的 `VNRecognizeTextRequest` 做 OCR（`hosts/apple/src/tools/system/mod.rs:407`）。
-- 语言映射为 Latin 对 `en-US`、Chinese 对 `zh-Hans`、Japanese 对 `ja-JP`、Korean 对 `ko-KR`（`hosts/apple/src/tools/system/mod.rs:397`）。
-- iOS 上 OCR 报错，要求由 Flutter 方 UI 请求（`hosts/apple/src/tools/system/mod.rs:440`）。
+- macOS 上用 `defaults` 写系统设置（`hosts/apple/src/tools/system/mod.rs:143`）。
+- iOS 上修改系统设置报错，系统设置不可写（`hosts/apple/src/tools/system/mod.rs:162`）。
+- macOS 上用 `defaults` 读系统设置（`hosts/apple/src/tools/system/mod.rs:181`）。
+- iOS 上读取系统设置报错，系统设置不可读（`hosts/apple/src/tools/system/mod.rs:195`）。
+- `installApp` 要求 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:210`）。
+- `installApp` 在 macOS 上走 `packages::install`（`hosts/apple/src/tools/system/mod.rs:214`）。
+- iOS 上安装应用报错，应用安装对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:219`）。
+- `uninstallApp` 在 macOS 上走 `packages::uninstall`，非 macOS 报错并提示用系统应用设置（`hosts/apple/src/tools/system/mod.rs:232`）。
+- `listInstalledApps` 在 macOS 上走 `packages::list`，iOS 上报错称未暴露（`hosts/apple/src/tools/system/mod.rs:240`）。
+- `startApp` 在 macOS 上走 `packages::start`（`hosts/apple/src/tools/system/mod.rs:258`）。
+- iOS 上启动应用报错，应用启动对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:262`）。
+- `stopApp` 在 macOS 上走 `packages::stop`（`hosts/apple/src/tools/system/mod.rs:276`）。
+- iOS 上停止应用报错，应用停止对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:280`）。
+- `getNotifications` 在两个 Apple 平台上都报错，称通知历史不对第三方 Host 暴露（`hosts/apple/src/tools/system/mod.rs:293`）。
+- `getAppUsageTime` 要求 `sinceHours` 与 `limit` 大于 0（`hosts/apple/src/tools/system/mod.rs:302`）。
+- macOS 上查询应用使用时长报错，称历史前台用量不暴露，Screen Time 需单独授权的集成（`hosts/apple/src/tools/system/mod.rs:313`）。
+- 两个 Apple 平台上查询设备定位都报错，要求由 Flutter 方 UI 请求定位（`hosts/apple/src/tools/system/mod.rs:340`）。
+- 设备名作 `deviceId`，制造商固定为 Apple（`hosts/apple/src/tools/system/mod.rs:481`）。
+- macOS 上以 uname -m 取机型、以 `sw_vers` 取系统版本（`hosts/apple/src/tools/system/mod.rs:462`）。
+- iOS 上机型固定为 `ios`、系统版本为空（`hosts/apple/src/tools/system/mod.rs:468`）。
+- macOS 上用 screencapture -x 截图到临时路径（`hosts/apple/src/tools/system/mod.rs:361`）。
+- `captureScreenshotTo` 把截图字节写入 `FileTarget` 并删除原生暂存文件（`hosts/apple/src/tools/system/mod.rs:349`）。
+- iOS 上截图报错，要求由 Flutter 方 UI 请求截图（`hosts/apple/src/tools/system/mod.rs:378`）。
+- macOS 上生成 Swift 脚本调用 Vision 的 `VNRecognizeTextRequest` 做 OCR（`hosts/apple/src/tools/system/mod.rs:410`）。
+- 语言映射为 Latin 对 `en-US`、Chinese 对 `zh-Hans`、Japanese 对 `ja-JP`、Korean 对 `ko-KR`（`hosts/apple/src/tools/system/mod.rs:400`）。
+- iOS 上 OCR 报错，要求由 Flutter 方 UI 请求（`hosts/apple/src/tools/system/mod.rs:443`）。
 
 ### 电池与应用包管理（macOS）
 
@@ -205,50 +205,50 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 ### 浏览器（macOS 专属）
 
 - AppleWebVisitHost 的 `visitWeb` 通过临时 Chromium 会话访问网页（`hosts/apple/src/tools/browser/mod.rs:28`）。
-- 浏览器自动化请求由内部 Host 的 `executeBrowserTool` 执行（`hosts/apple/src/tools/browser/mod.rs:56`）。
-- 浏览器候选路径优先读 `OPERIT_BROWSER_PATH` 环境变量（`hosts/apple/src/tools/browser/mod.rs:63`）。
-- 浏览器候选路径含 Chrome、Chrome Canary、Edge、Brave 与 Chromium 的 macOS 安装路径（`hosts/apple/src/tools/browser/mod.rs:76`）。
+- 浏览器自动化请求由内部 Host 的 `executeBrowserTool` 执行（`hosts/apple/src/tools/browser/mod.rs:58`）。
+- 浏览器候选路径优先读 `OPERIT_BROWSER_PATH` 环境变量（`hosts/apple/src/tools/browser/mod.rs:65`）。
+- 浏览器候选路径含 Chrome、Chrome Canary、Edge、Brave 与 Chromium 的 macOS 安装路径（`hosts/apple/src/tools/browser/mod.rs:78`）。
 
 ### 音频、蓝牙、TTS 与本地推理：回调转交
 
 - `AppleAudioPlaybackHost` 含 `player` 与 `musicPlayer` 两个回调字段（`hosts/apple/src/tools/audio/mod.rs:22`）。
 - `AppleAudioPlaybackHost` 由 `fromPlayers` 构造（`hosts/apple/src/tools/audio/mod.rs:27`）。
 - `AppleMusicCommand` 含 `Play`、`Pause`、`Resume`、`Stop`、`Seek`、`SetVolume` 与 `Status` 七个变体（`hosts/apple/src/tools/audio/mod.rs:14`）。
-- 播放、暂停与恢复音乐分别映射为 `Play`、`Pause` 与 `Resume`（`hosts/apple/src/tools/audio/mod.rs:45`）。
-- 停止与快进音乐分别映射为 `Stop` 与 `Seek`（`hosts/apple/src/tools/audio/mod.rs:55`）。
-- 设置音量与查询状态分别映射为 `SetVolume` 与 `Status`（`hosts/apple/src/tools/audio/mod.rs:62`）。
-- `playAudio` 直接调用 `player` 回调播放指定路径（`hosts/apple/src/tools/audio/mod.rs:37`）。
+- 播放、暂停与恢复音乐分别映射为 `Play`、`Pause` 与 `Resume`（`hosts/apple/src/tools/audio/mod.rs:46`）。
+- 停止与快进音乐分别映射为 `Stop` 与 `Seek`（`hosts/apple/src/tools/audio/mod.rs:56`）。
+- 设置音量与查询状态分别映射为 `SetVolume` 与 `Status`（`hosts/apple/src/tools/audio/mod.rs:63`）。
+- `playAudio` 直接调用 `player` 回调播放指定路径（`hosts/apple/src/tools/audio/mod.rs:38`）。
 - `AppleBluetoothHost` 把蓝牙操作转交给 `AppleBluetoothController` 回调（`hosts/apple/src/tools/bluetooth/mod.rs:9`）。
-- `supportsClassicListening` 固定返回 `false`（`hosts/apple/src/tools/bluetooth/mod.rs:38`）。
-- 请求权限、查询状态与请求启用蓝牙分别发 `request_permission`、`state` 与 `request_enable` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:45`）。
-- 列出已配对设备发 `bonded_devices` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:53`）。
-- 扫描设备发 `scan` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:59`）。
-- 经典蓝牙连接与监听分别发 `classic_connect` 与 `classic_listen` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:70`）。
-- 接受连接发 `classic_accept` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:80`）。
-- 发送数据发 `classic_send` 命令，参数含 `sessionId`、`text` 与 `dataBase64`（`hosts/apple/src/tools/bluetooth/mod.rs:89`）。
-- 关闭会话发 `close` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:117`）。
-- BLE 连接与发现服务分别发 `ble_connect` 与 `ble_discover_services` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:133`）。
-- BLE 读特征与写特征分别发 `ble_read_characteristic` 与 `ble_write_characteristic` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:152`）。
-- BLE 写后读发 `ble_write_and_read_characteristic` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:165`）。
-- BLE 订阅特征发 `ble_subscribe_characteristic` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:175`）。
-- BLE 读通知发 `ble_read_notifications` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:183`）。
+- `supportsClassicListening` 固定返回 `false`（`hosts/apple/src/tools/bluetooth/mod.rs:39`）。
+- 请求权限、查询状态与请求启用蓝牙分别发 `request_permission`、`state` 与 `request_enable` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:46`）。
+- 列出已配对设备发 `bonded_devices` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:54`）。
+- 扫描设备发 `scan` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:60`）。
+- 经典蓝牙连接与监听分别发 `classic_connect` 与 `classic_listen` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:68`、`hosts/apple/src/tools/bluetooth/mod.rs:75`）。
+- 接受连接发 `classic_accept` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:81`）。
+- 发送数据发 `classic_send` 命令，参数含 `sessionId`、`text` 与 `dataBase64`（`hosts/apple/src/tools/bluetooth/mod.rs:90`）。
+- 关闭会话发 `close` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:118`）。
+- BLE 连接与发现服务分别发 `ble_connect` 与 `ble_discover_services` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:134`）。
+- BLE 读特征与写特征分别发 `ble_read_characteristic` 与 `ble_write_characteristic` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:153`）。
+- BLE 写后读发 `ble_write_and_read_characteristic` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:166`）。
+- BLE 订阅特征发 `ble_subscribe_characteristic` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:176`）。
+- BLE 读通知发 `ble_read_notifications` 命令（`hosts/apple/src/tools/bluetooth/mod.rs:184`）。
 - `AppleTtsSynthesisHost` 的 `synthesizer` 字段是应用方提供的合成回调（`hosts/apple/src/tools/tts/mod.rs:20`）。
 - `AppleTtsPlaybackHost` 的 `controller` 字段是应用方提供的播放控制回调（`hosts/apple/src/tools/tts/mod.rs:25`）。
-- `supportsSystemSpeech` 固定返回 `true`（`hosts/apple/src/tools/tts/mod.rs:75`）。
-- `synthesizeSpeechBytes` 合成语音后返回字节并删除临时音频文件（`hosts/apple/src/tools/tts/mod.rs:59`）。
-- 播放与朗读分别映射为 `play` 与 `speak` 命令（`hosts/apple/src/tools/tts/mod.rs:82`）。
-- 暂停与恢复分别映射为 `pause` 与 `resume` 命令（`hosts/apple/src/tools/tts/mod.rs:90`）。
-- 停止与查询状态分别映射为 `stop` 与 `status` 命令（`hosts/apple/src/tools/tts/mod.rs:100`）。
+- `supportsSystemSpeech` 固定返回 `true`（`hosts/apple/src/tools/tts/mod.rs:77`）。
+- `synthesizeSpeechBytes` 合成语音后返回字节并删除临时音频文件（`hosts/apple/src/tools/tts/mod.rs:60`）。
+- 播放与朗读分别映射为 `play` 与 `speak` 命令（`hosts/apple/src/tools/tts/mod.rs:84`）。
+- 暂停与恢复分别映射为 `pause` 与 `resume` 命令（`hosts/apple/src/tools/tts/mod.rs:92`）。
+- 停止与查询状态分别映射为 `stop` 与 `status` 命令（`hosts/apple/src/tools/tts/mod.rs:102`）。
 - `AppleLocalInferenceHost` 把推理交给 `AppleLocalInferenceExecutor` 回调执行（`hosts/apple/src/tools/local_inference/mod.rs:15`）。
-- `transcribeLocalSpeech` 以方法名 `transcribeLocalSpeech` 调用执行器（`hosts/apple/src/tools/local_inference/mod.rs:37`）。
-- `synthesizeLocalSpeech` 以方法名 `synthesizeLocalSpeech` 调用执行器（`hosts/apple/src/tools/local_inference/mod.rs:44`）。
-- 请求先序列化为 JSON 发给执行器，返回的 JSON 字符串再解码为响应（`hosts/apple/src/tools/local_inference/mod.rs:64`）。
+- `transcribeLocalSpeech` 以方法名 `transcribeLocalSpeech` 调用执行器（`hosts/apple/src/tools/local_inference/mod.rs:38`）。
+- `synthesizeLocalSpeech` 以方法名 `synthesizeLocalSpeech` 调用执行器（`hosts/apple/src/tools/local_inference/mod.rs:45`）。
+- 请求先序列化为 JSON 发给执行器，返回的 JSON 字符串再解码为响应（`hosts/apple/src/tools/local_inference/mod.rs:65`）。
 - `AppleHttpHost` 内部持有 `NativeHttpHost`（`hosts/apple/src/tools/http/mod.rs:15`）。
 - `imageDelivery` 委托给 `inner`（`hosts/apple/src/tools/http/mod.rs:62`）。
-- `executeHttpRequest` 委托给 `inner`（`hosts/apple/src/tools/http/mod.rs:68`）。
-- `downloadToFile` 的下载目标改为 `FileTarget` 能力（`hosts/apple/src/tools/http/mod.rs:73`）。
+- AppleHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1671`）。
+- `downloadToFile` 的下载目标改为 `FileTarget` 能力（`hosts/apple/src/tools/http/mod.rs:68`）。
 - `openHttpResponseStream` 委托给 `inner`（`hosts/apple/src/tools/http/mod.rs:27`）。
-- `openWebSocket` 委托给 `inner`（`hosts/apple/src/tools/http/mod.rs:104`）。
+- `openWebSocket` 委托给 `inner`（`hosts/apple/src/tools/http/mod.rs:99`）。
 
 ## 关键符号
 
@@ -288,10 +288,10 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 
 ### 文件打开
 
-1. 调用方调 `openFile`，先校验路径为可读文件（`hosts/apple/src/tools/fs/mod.rs:412`）。
-2. 已注册 `opener` 回调时直接调用回调（`hosts/apple/src/tools/fs/mod.rs:412`）。
-3. macOS 上无回调时调用 `open` 命令打开文件（`hosts/apple/src/tools/fs/mod.rs:418`）。
-4. 非 macOS 且无回调时返回错误（`hosts/apple/src/tools/fs/mod.rs:426`）。
+1. 调用方调 `openFile`，先校验路径为可读文件（`hosts/apple/src/tools/fs/mod.rs:413`）。
+2. 已注册 `opener` 回调时直接调用回调（`hosts/apple/src/tools/fs/mod.rs:413`）。
+3. macOS 上无回调时调用 `open` 命令打开文件（`hosts/apple/src/tools/fs/mod.rs:419`）。
+4. 非 macOS 且无回调时返回错误（`hosts/apple/src/tools/fs/mod.rs:427`）。
 
 ### 终端会话创建（macOS）
 
@@ -308,8 +308,8 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 
 ### 应用安装（macOS）
 
-1. 调用方调 `installApp`，先要求 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:207`）。
-2. macOS 上转交 `packages::install`（`hosts/apple/src/tools/system/mod.rs:211`）。
+1. 调用方调 `installApp`，先要求 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:210`）。
+2. macOS 上转交 `packages::install`（`hosts/apple/src/tools/system/mod.rs:214`）。
 3. .app 由 Finder 的 `duplicate` 复制到 /Applications（`hosts/apple/src/tools/system/packages.rs:163`）。
 4. 复制成功后 `installState` 标记为 `Completed`（`hosts/apple/src/tools/system/packages.rs:169`）。
 5. .pkg、.mpkg 或 .dmg 打开安装器并标记 `InstallerOpened`（`hosts/apple/src/tools/system/packages.rs:180`）。

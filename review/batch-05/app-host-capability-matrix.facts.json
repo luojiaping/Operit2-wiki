@@ -1,7 +1,7 @@
 [
   {
     "fact": "`ArchiveStagingHost` trait 定义含 8 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2333"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2341"
   },
   {
     "fact": "`ArchiveStagingHost` 在 HostManager 有注册槽位",
@@ -9,7 +9,7 @@
   },
   {
     "fact": "`AudioPlaybackHost` trait 定义含 9 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3013"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3022"
   },
   {
     "fact": "`AudioPlaybackHost` 在 HostManager 有注册槽位",
@@ -17,7 +17,7 @@
   },
   {
     "fact": "`BluetoothHost` trait 定义含 20 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3208"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3218"
   },
   {
     "fact": "`BluetoothHost` 在 HostManager 有注册槽位",
@@ -25,7 +25,7 @@
   },
   {
     "fact": "`BrowserAutomationHost` trait 定义含 1 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1132"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1135"
   },
   {
     "fact": "`BrowserAutomationHost` 在 HostManager 有注册槽位",
@@ -33,7 +33,7 @@
   },
   {
     "fact": "`BrowserSessionHost` trait 定义含 6 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1185"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1188"
   },
   {
     "fact": "`BrowserSessionHost` 在 HostManager 有注册槽位",
@@ -41,7 +41,7 @@
   },
   {
     "fact": "`ClipboardHost` trait 定义含 1 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3494"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3507"
   },
   {
     "fact": "`ClipboardHost` 在 HostManager 有注册槽位",
@@ -49,7 +49,7 @@
   },
   {
     "fact": "`ComposeDslWebViewHost` trait 定义含 3 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1363"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1366"
   },
   {
     "fact": "`ComposeDslWebViewHost` 在 HostManager 有注册槽位",
@@ -57,7 +57,7 @@
   },
   {
     "fact": "`DeviceIoHost` trait 定义含 2 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3291"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3301"
   },
   {
     "fact": "`DeviceIoHost` 在 HostManager 有注册槽位",
@@ -65,7 +65,7 @@
   },
   {
     "fact": "`FileSystemHost` trait 定义含 24 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3676"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3695"
   },
   {
     "fact": "`FileSystemHost` 在 HostManager 有注册槽位",
@@ -73,7 +73,7 @@
   },
   {
     "fact": "`FloatingWindowHost` trait 定义含 1 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3521"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3534"
   },
   {
     "fact": "`FloatingWindowHost` 在 HostManager 有注册槽位",
@@ -81,7 +81,7 @@
   },
   {
     "fact": "`HostJavaScriptRuntimeHost` trait 定义含 6 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2729"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2737"
   },
   {
     "fact": "`HostJavaScriptRuntimeHost` 在 HostManager 有注册槽位",
@@ -89,7 +89,7 @@
   },
   {
     "fact": "`HostRuntimeEventHost` trait 定义含 1 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2485"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2493"
   },
   {
     "fact": "`HostRuntimeEventHost` 在 HostManager 有注册槽位",
@@ -97,7 +97,7 @@
   },
   {
     "fact": "`HostRuntimeEventSchedulerHost` trait 定义含 1 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2517"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2525"
   },
   {
     "fact": "`HostRuntimeEventSchedulerHost` 在 HostManager 有注册槽位",
@@ -105,7 +105,7 @@
   },
   {
     "fact": "`HostRuntimeTaskSchedulerHost` trait 定义含 8 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2772"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2780"
   },
   {
     "fact": "`HostRuntimeTaskSchedulerHost` 在 HostManager 有注册槽位",
@@ -113,7 +113,7 @@
   },
   {
     "fact": "`HostSecretStore` trait 定义含 3 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2359"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2367"
   },
   {
     "fact": "`HostSecretStore` 在 HostManager 有注册槽位",
@@ -121,7 +121,7 @@
   },
   {
     "fact": "`HttpHost` trait 定义含 5 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1660"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1666"
   },
   {
     "fact": "`HttpHost` 在 HostManager 有注册槽位",
@@ -137,7 +137,7 @@
   },
   {
     "fact": "`LocalInferenceHost` trait 定义含 6 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3436"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3449"
   },
   {
     "fact": "`LocalInferenceHost` 在 HostManager 有注册槽位",
@@ -145,7 +145,7 @@
   },
   {
     "fact": "`ManagedRuntimeHost` trait 定义含 9 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1784"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1792"
   },
   {
     "fact": "`ManagedRuntimeHost` 在 HostManager 有注册槽位",
@@ -161,7 +161,7 @@
   },
   {
     "fact": "`RobotFaceHost` trait 定义含 2 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3315"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3325"
   },
   {
     "fact": "`RobotFaceHost` 在 HostManager 有注册槽位",
@@ -169,7 +169,7 @@
   },
   {
     "fact": "`RuntimeSqliteHost` trait 定义含 2 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2477"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2485"
   },
   {
     "fact": "`RuntimeSqliteHost` 在 HostManager 有注册槽位",
@@ -177,7 +177,7 @@
   },
   {
     "fact": "`RuntimeStorageHost` trait 定义含 20 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2147"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2155"
   },
   {
     "fact": "`RuntimeStorageHost` 在 HostManager 有注册槽位",
@@ -185,7 +185,7 @@
   },
   {
     "fact": "`RuntimeStorageWriteHost` trait 定义含 1 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2327"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2335"
   },
   {
     "fact": "`RuntimeStorageWriteHost` 在 HostManager 有注册槽位",
@@ -209,7 +209,7 @@
   },
   {
     "fact": "`SystemOperationHost` trait 定义含 21 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3593"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3610"
   },
   {
     "fact": "`SystemOperationHost` 在 HostManager 有注册槽位",
@@ -225,7 +225,7 @@
   },
   {
     "fact": "`TerminalHost` trait 定义含 37 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1952"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1960"
   },
   {
     "fact": "`TerminalHost` 在 HostManager 有注册槽位",
@@ -233,7 +233,7 @@
   },
   {
     "fact": "`ToastHost` trait 定义含 1 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3489"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3502"
   },
   {
     "fact": "`ToastHost` 在 HostManager 有注册槽位",
@@ -241,7 +241,7 @@
   },
   {
     "fact": "`TtsPlaybackHost` trait 定义含 8 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3369"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3381"
   },
   {
     "fact": "`TtsPlaybackHost` 在 HostManager 有注册槽位",
@@ -249,7 +249,7 @@
   },
   {
     "fact": "`TtsSynthesisHost` trait 定义含 2 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3341"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3352"
   },
   {
     "fact": "`TtsSynthesisHost` 在 HostManager 有注册槽位",
@@ -257,7 +257,7 @@
   },
   {
     "fact": "`UiAutomationHost` trait 定义含 14 个方法",
-    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:115"
+    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:116"
   },
   {
     "fact": "`UiAutomationHost` 在 HostManager 有注册槽位",
@@ -265,7 +265,7 @@
   },
   {
     "fact": "`WebSocketHost` trait 定义含 4 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1628"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1631"
   },
   {
     "fact": "`WebSocketHost` 在 HostManager 有注册槽位",
@@ -273,7 +273,7 @@
   },
   {
     "fact": "`WebVisitHost` trait 定义含 1 个方法",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1116"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1119"
   },
   {
     "fact": "`WebVisitHost` 在 HostManager 有注册槽位",
@@ -297,7 +297,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `ArchiveStagingHost`",
-    "ref": "hosts/ohos/src/lib.rs:86"
+    "ref": "hosts/ohos/src/lib.rs:93"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `ArchiveStagingHost`",
@@ -309,11 +309,11 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `AudioPlaybackHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3013"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3022"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `AudioPlaybackHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3013"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3022"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `AudioPlaybackHost`",
@@ -321,11 +321,11 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `AudioPlaybackHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3013"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3022"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `AudioPlaybackHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3013"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3022"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `AudioPlaybackHost`",
@@ -337,11 +337,11 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `BluetoothHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3208"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3218"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `BluetoothHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3208"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3218"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `BluetoothHost`",
@@ -349,11 +349,11 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `BluetoothHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3208"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3218"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `BluetoothHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3208"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3218"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `BluetoothHost`",
@@ -365,51 +365,51 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `BrowserAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1132"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1135"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `BrowserAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1132"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1135"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册中未查到 `BrowserAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1132"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1135"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `BrowserAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1132"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1135"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `BrowserAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1132"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1135"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `BrowserAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1132"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1135"
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册中未查到 `BrowserAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1132"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1135"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `BrowserSessionHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1185"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1188"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `BrowserSessionHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1185"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1188"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册中未查到 `BrowserSessionHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1185"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1188"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `BrowserSessionHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1185"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1188"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `BrowserSessionHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1185"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1188"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `BrowserSessionHost`",
@@ -417,27 +417,27 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册中未查到 `BrowserSessionHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1185"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1188"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `ClipboardHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3494"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3507"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `ClipboardHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3494"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3507"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册中未查到 `ClipboardHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3494"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3507"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `ClipboardHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3494"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3507"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `ClipboardHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3494"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3507"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `ClipboardHost`",
@@ -445,63 +445,63 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册中未查到 `ClipboardHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3494"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3507"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `ComposeDslWebViewHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1363"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1366"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `ComposeDslWebViewHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1363"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1366"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册中未查到 `ComposeDslWebViewHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1363"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1366"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `ComposeDslWebViewHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1363"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1366"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `ComposeDslWebViewHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1363"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1366"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `ComposeDslWebViewHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1363"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1366"
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册中未查到 `ComposeDslWebViewHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1363"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1366"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `DeviceIoHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3291"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3301"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `DeviceIoHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3291"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3301"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册中未查到 `DeviceIoHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3291"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3301"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `DeviceIoHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3291"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3301"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `DeviceIoHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3291"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3301"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `DeviceIoHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3291"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3301"
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册中未查到 `DeviceIoHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3291"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3301"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `FileSystemHost`",
@@ -521,7 +521,7 @@
   },
   {
     "fact": "OpenHarmony 的 `FileSystemHost` 为部分支持：依赖调用方回调",
-    "ref": "hosts/ohos/src/lib.rs:72"
+    "ref": "hosts/ohos/src/lib.rs:78"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `FileSystemHost`",
@@ -533,31 +533,31 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `FloatingWindowHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3521"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3534"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `FloatingWindowHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3521"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3534"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册中未查到 `FloatingWindowHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3521"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3534"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `FloatingWindowHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3521"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3534"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `FloatingWindowHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3521"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3534"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `FloatingWindowHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3521"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3534"
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册中未查到 `FloatingWindowHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3521"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3534"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HostJavaScriptRuntimeHost`",
@@ -577,7 +577,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HostJavaScriptRuntimeHost`",
-    "ref": "hosts/ohos/src/lib.rs:91"
+    "ref": "hosts/ohos/src/lib.rs:98"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `HostJavaScriptRuntimeHost`",
@@ -589,11 +589,11 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `HostRuntimeEventHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2485"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2493"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `HostRuntimeEventHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2485"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2493"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `HostRuntimeEventHost`",
@@ -605,7 +605,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `HostRuntimeEventHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2485"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2493"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `HostRuntimeEventHost`",
@@ -633,7 +633,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HostRuntimeEventSchedulerHost`",
-    "ref": "hosts/ohos/src/lib.rs:90"
+    "ref": "hosts/ohos/src/lib.rs:97"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `HostRuntimeEventSchedulerHost`",
@@ -661,7 +661,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HostRuntimeTaskSchedulerHost`",
-    "ref": "hosts/ohos/src/lib.rs:94"
+    "ref": "hosts/ohos/src/lib.rs:101"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `HostRuntimeTaskSchedulerHost`",
@@ -689,7 +689,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `HostSecretStore`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:2359"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:2367"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `HostSecretStore`",
@@ -717,7 +717,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HttpHost`",
-    "ref": "hosts/ohos/src/lib.rs:23"
+    "ref": "hosts/ohos/src/lib.rs:84"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `HttpHost`",
@@ -745,7 +745,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HttpServerHost`",
-    "ref": "hosts/ohos/src/lib.rs:79"
+    "ref": "hosts/ohos/src/lib.rs:85"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `HttpServerHost`",
@@ -773,7 +773,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `LocalInferenceHost`",
-    "ref": "hosts/ohos/src/lib.rs:88"
+    "ref": "hosts/ohos/src/lib.rs:95"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `LocalInferenceHost`",
@@ -801,7 +801,7 @@
   },
   {
     "fact": "OpenHarmony 的 `ManagedRuntimeHost` 为部分支持：调用方提供",
-    "ref": "hosts/ohos/src/lib.rs:53"
+    "ref": "hosts/ohos/src/lib.rs:58"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `ManagedRuntimeHost`",
@@ -841,31 +841,31 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `RobotFaceHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3315"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3325"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `RobotFaceHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3315"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3325"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册中未查到 `RobotFaceHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3315"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3325"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `RobotFaceHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3315"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3325"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `RobotFaceHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3315"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3325"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `RobotFaceHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3315"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3325"
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册中未查到 `RobotFaceHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3315"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3325"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `runtimeSqliteHost` 槽位",
@@ -885,7 +885,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `runtimeSqliteHost` 槽位",
-    "ref": "hosts/ohos/src/lib.rs:85"
+    "ref": "hosts/ohos/src/lib.rs:92"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `runtimeSqliteHost` 槽位",
@@ -913,7 +913,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `RuntimeStorageHost`",
-    "ref": "hosts/ohos/src/lib.rs:29"
+    "ref": "hosts/ohos/src/lib.rs:68"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `RuntimeStorageHost`",
@@ -941,7 +941,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `RuntimeStorageWriteHost`",
-    "ref": "hosts/ohos/src/lib.rs:87"
+    "ref": "hosts/ohos/src/lib.rs:94"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `RuntimeStorageWriteHost`",
@@ -969,7 +969,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `SerialPortHost`",
-    "ref": "hosts/ohos/src/lib.rs:81"
+    "ref": "hosts/ohos/src/lib.rs:88"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `SerialPortHost`",
@@ -997,7 +997,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `ServiceDiscoveryHost`",
-    "ref": "hosts/ohos/src/lib.rs:93"
+    "ref": "hosts/ohos/src/lib.rs:100"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `ServiceDiscoveryHost`",
@@ -1025,7 +1025,7 @@
   },
   {
     "fact": "OpenHarmony 的 `SystemOperationHost` 为部分支持：依赖调用方回调",
-    "ref": "hosts/ohos/src/lib.rs:65"
+    "ref": "hosts/ohos/src/lib.rs:70"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `SystemOperationHost`",
@@ -1053,7 +1053,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `TcpHost`",
-    "ref": "hosts/ohos/src/lib.rs:80"
+    "ref": "hosts/ohos/src/lib.rs:86"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `TcpHost`",
@@ -1065,23 +1065,23 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `TerminalHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1952"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1960"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `TerminalHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1952"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1960"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册中未查到 `TerminalHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1952"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1960"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `TerminalHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1952"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1960"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `TerminalHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1952"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1960"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `TerminalHost`",
@@ -1089,27 +1089,27 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册中未查到 `TerminalHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1952"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1960"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `ToastHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3489"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3502"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `ToastHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3489"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3502"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册中未查到 `ToastHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3489"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3502"
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `ToastHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3489"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3502"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `ToastHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3489"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3502"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `ToastHost`",
@@ -1117,15 +1117,15 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册中未查到 `ToastHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3489"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3502"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `TtsPlaybackHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3369"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3381"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `TtsPlaybackHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3369"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3381"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `TtsPlaybackHost`",
@@ -1133,11 +1133,11 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `TtsPlaybackHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3369"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3381"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `TtsPlaybackHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3369"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3381"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `TtsPlaybackHost`",
@@ -1149,11 +1149,11 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `TtsSynthesisHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3341"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3352"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `TtsSynthesisHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3341"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3352"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `TtsSynthesisHost`",
@@ -1161,7 +1161,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册中未查到 `TtsSynthesisHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3341"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3352"
   },
   {
     "fact": "OpenHarmony 不支持 TtsSynthesisHost：API 18 SDK 无公开系统语音合成接口，不提供 `SYSTEM_TTS`",
@@ -1169,7 +1169,7 @@
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `TtsSynthesisHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:3341"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:3352"
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `TtsSynthesisHost`",
@@ -1177,11 +1177,11 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `UiAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:115"
+    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:116"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `UiAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:115"
+    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:116"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `UiAutomationHost`",
@@ -1193,11 +1193,11 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `UiAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:115"
+    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:116"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `UiAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:115"
+    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:116"
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `UiAutomationHost`",
@@ -1221,7 +1221,7 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 把 `webSocketHost` 字段设为 `OhosHttpHost` 实例",
-    "ref": "hosts/ohos/src/lib.rs:82"
+    "ref": "hosts/ohos/src/lib.rs:89"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `WebSocketHost`",
@@ -1249,7 +1249,7 @@
   },
   {
     "fact": "OpenHarmony 的 `WebVisitHost` 为部分支持：调用方提供",
-    "ref": "hosts/ohos/src/lib.rs:46"
+    "ref": "hosts/ohos/src/lib.rs:50"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册 `WebVisitHost`",
@@ -1261,7 +1261,7 @@
   },
   {
     "fact": "`HttpHost` 继承 `HttpStreamHost`",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1660"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1666"
   },
   {
     "fact": "iOS 把 `AppleFileSystemHost` 重导出为 `IosFileSystemHost`",
@@ -1337,11 +1337,11 @@
   },
   {
     "fact": "OHOS 的 `OhosFileSystemHost` 由调用方传入的 fileOpener 与 fileSharer 构造",
-    "ref": "hosts/ohos/src/lib.rs:72"
+    "ref": "hosts/ohos/src/lib.rs:78"
   },
   {
     "fact": "`HttpStreamHost` 是 `HttpHost` 的父 trait，无独立注册槽位",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1660"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1666"
   },
   {
     "fact": "OHOS README 的能力清单列出 PTY sessions",

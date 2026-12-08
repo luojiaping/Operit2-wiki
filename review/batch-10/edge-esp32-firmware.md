@@ -153,13 +153,13 @@ date: 2026-11-11
 - 忽略 SSL、代理、表单字段或文件分段的请求被拒绝为不支持的设备 HTTP 选项。`edge/boards/esp32/src/device_http.rs:34`
 - HTTP 连接缓冲收发各 1024 字节，读超时按请求值钳制在 1 至 45 秒，不跟随重定向。`edge/boards/esp32/src/device_http.rs:48`
 - HTTPS 验证使用 ESP-IDF 证书包（`esp_crt_bundle_attach`）。`edge/boards/esp32/src/device_http.rs:52`
-- `executeHttpRequest` 被拒绝，设备应用必须使用有界 HTTP 流。`edge/boards/esp32/src/device_http.rs:112`
-- `downloadFiles` 被拒绝，设备宿主不提供文件下载。`edge/boards/esp32/src/device_http.rs:101`
-- `imageDelivery` 返回 `HttpImageDelivery::Bytes`。`edge/boards/esp32/src/device_http.rs:98`
-- 设备 HTTP 同一时间只允许一个流，第二个打开请求返回 `Device HTTP is busy` 错误。`edge/boards/esp32/src/device_http.rs:166`
-- HTTP worker 线程名为 `device-http`，栈 16 KiB。`edge/boards/esp32/src/device_http.rs:173`
-- `closeHttpByteStream` 置取消标志并在句柄非零时中断进行中的 HTTP I/O。`edge/boards/esp32/src/device_http.rs:186`
-- 中断调用 `esp_http_client_cancel_request`。`edge/boards/esp32/src/device_http.rs:194`
+- `executeHttpRequest` 被拒绝，设备应用必须使用有界 HTTP 流。`edge/boards/esp32/src/device_http.rs:113`
+- `downloadFiles` 被拒绝，设备宿主不提供文件下载。`edge/boards/esp32/src/device_http.rs:102`
+- `imageDelivery` 返回 `HttpImageDelivery::Bytes`。`edge/boards/esp32/src/device_http.rs:99`
+- 设备 HTTP 同一时间只允许一个流，第二个打开请求返回 `Device HTTP is busy` 错误。`edge/boards/esp32/src/device_http.rs:167`
+- HTTP worker 线程名为 `device-http`，栈 16 KiB。`edge/boards/esp32/src/device_http.rs:174`
+- `closeHttpByteStream` 置取消标志并在句柄非零时中断进行中的 HTTP I/O。`edge/boards/esp32/src/device_http.rs:187`
+- 中断调用 `esp_http_client_cancel_request`。`edge/boards/esp32/src/device_http.rs:195`
 
 ### 语音传输
 

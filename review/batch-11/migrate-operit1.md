@@ -8,10 +8,10 @@ date: 2026-11-11
 
 ## 概述
 
-- Operit2 把迁移视作个人设备连续性的一部分，CLI 提供身份、存储路径、快照导出与恢复、备份检查入口。`README.md:85`
-- 快照、配置与身份数据的确切范围由当前命令帮助与格式版本决定。`README.md:90`
-- 活动进程与实时会话留在原节点，有备份不等于全部运行时状态已能无缝迁移。`README.md:90`
-- Operit2 处于 Preview 阶段，底层结构、数据格式、插件契约与跨设备工作流仍会发生 breaking change。`README.md:14`
+- Operit2 把迁移视作个人设备连续性的一部分，CLI 提供身份、存储路径、快照导出与恢复、备份检查入口。`README.md:86`
+- 快照、配置与身份数据的确切范围由当前命令帮助与格式版本决定。`README.md:91`
+- 活动进程与实时会话留在原节点，有备份不等于全部运行时状态已能无缝迁移。`README.md:91`
+- Operit2 处于 Preview 阶段，底层结构、数据格式、插件契约与跨设备工作流仍会发生 breaking change。`README.md:15`
 - 详细的 Operit1→Operit2 FAQ 在 Operit-wiki 附录草稿里，本页不重写，只写 CLI 入口与边界。wiki-drafts/appendix-operit1-to-operit2-faq.md:2
 - 导入器的结构细节见 [[core-runtime-data|Runtime——数据与插件宿主]]。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:351`
 
@@ -77,7 +77,7 @@ date: 2026-11-11
 - `enable_thinking_mode` 与 `thinking_quality_level` 没有迁移目标，思考改为按模型设置，全局思考开关与质量等级不迁移。`core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs:245`
 - `isDataStoreEntry` 判定条目以 `ENTRY_DATASTORE_PREFIX` 开头且以 .preferences_pb 结尾。`core/crates/runtime/application/src/data/backup/operit1/Operit1DataStorePreferences.rs:31`
 - `TOOLPKG_API_VERSION_1_0_0` 为 1.0.0，标注 original contract；`TOOLPKG_API_VERSION_1_0_1` 为 1.0.1，标注 legacy contract。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:4`
-- `TOOLPKG_API_VERSION_2_0_0` 为 2.0.0，是 Operit2 的 ToolPkg API 契约，`CURRENT_TOOLPKG_API_VERSION` 指向 2.0.0。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:10`
+- `TOOLPKG_API_VERSION_2_0_0` 为 2.0.0，是 Operit2 的 ToolPkg API 契约，`CURRENT_TOOLPKG_API_VERSION` 指向 2.0.1。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:10` `core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:16`
 
 ### 数据救援流程
 
@@ -110,7 +110,7 @@ date: 2026-11-11
 - `ENTRY_MANIFEST` — 快照清单条目，为 manifest.json。`core/crates/runtime/application/src/data/backup/operit1/Operit1SnapshotArchive.rs:14`
 - `isDataStoreEntry` — 判定条目是否为 Operit1 DataStore 偏好 payload。`core/crates/runtime/application/src/data/backup/operit1/Operit1DataStorePreferences.rs:31`
 - `TOOLPKG_API_VERSION_2_0_0` — Operit2 的 ToolPkg API 契约版本 2.0.0。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:10`
-- `CURRENT_TOOLPKG_API_VERSION` — 当前 SDK 暴露的 ToolPkg API 契约版本，指向 2.0.0。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:13`
+- `CURRENT_TOOLPKG_API_VERSION` — 当前 SDK 暴露的 ToolPkg API 契约版本，指向 2.0.1。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:16`
 - `exportToBackupDir` — Operit1 侧导出快照的入口。（一代）app/src/main/java/com/ai/assistance/operit/data/backup/RawSnapshotBackupManager.kt:105
 - `isSupportedSnapshotPackageName` — Operit1 快照包名前缀校验。（一代）app/src/main/java/com/ai/assistance/operit/data/backup/RawSnapshotBackupManager.kt:34
 

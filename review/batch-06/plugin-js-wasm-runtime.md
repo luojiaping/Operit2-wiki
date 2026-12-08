@@ -2,7 +2,7 @@
 title: JS/TS 与 Wasm 运行时
 module: plugins
 platforms: [all]
-sources: [core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs, core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js, core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs, core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs, plugins/types/quickjs-runtime.d.ts]
+sources: [core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs, core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js, core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs, core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs, plugins/types/v200/quickjs-runtime.d.ts]
 date: 2026-11-11
 ---
 
@@ -11,8 +11,8 @@ date: 2026-11-11
 外部 ToolPkg 归档加载不再经 loadToolPkgFromExternalFile（已删除），调用方直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）。
 `buildToolPkgRegistrationBridgeScript` 接受 `restrictHostCapabilities` 参数生成注册桥脚本（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:3`）。
 桥脚本经 `installGlobal` 把 `ToolPkg` 对象安装为全局（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:700`）。
-JS 运行时类型声明文件名为 quickjs-runtime.d.ts，声明了 `QuickJsTimerHandler` 等运行时全局（`plugins/types/quickjs-runtime.d.ts:20`）。
-5 个 seed 文件没有给出 JS 引擎的 Rust 侧实现代码，引擎名只体现在类型声明文件名与 `QuickJsTimerHandler` 声明中（`plugins/types/quickjs-runtime.d.ts:20`）。
+JS 运行时类型声明文件名为 quickjs-runtime.d.ts，声明了 `QuickJsTimerHandler` 等运行时全局（`plugins/types/v200/quickjs-runtime.d.ts:20`）。
+5 个 seed 文件没有给出 JS 引擎的 Rust 侧实现代码，引擎名只体现在类型声明文件名与 `QuickJsTimerHandler` 声明中（`plugins/types/v200/quickjs-runtime.d.ts:20`）。
 Rust 侧 Wasm 宿主基于 wasmi，只在非 wasm32 目标上执行（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:7`）。
 SDK 自身编译为 wasm32 目标时 `callWasmExportForTarget` 返回 Wasm 宿主执行不可用错误（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:71`）。
 ToolPkg.wasm 在注册期间不可用（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:69`）。
@@ -30,7 +30,7 @@ ToolPkg.wasm 在注册期间不可用（`core/crates/plugin/sdk/src/toolpkg/Tool
 - ToolPkg.wasm 的 `call` — JS 侧 Wasm 导出调用入口（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:103`）
 - `parseWasmArg` — JS ABI 参数到 wasmi 标量值的转换（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:79`）
 - `encodeWasmResult` — wasmi 标量结果到 JS 结果信封的转换（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:148`）
-- `setTimeout` — 声明的计时器创建函数，返回 number 计时器 id（`plugins/types/quickjs-runtime.d.ts:22`）
+- `setTimeout` — 声明的计时器创建函数，返回 number 计时器 id（`plugins/types/v200/quickjs-runtime.d.ts:22`）
 - 主入口函数是 `callWasmExport`（Rust 侧 Wasm 调用）（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:10`）
 - 数据流向一句话：归档字节由 `ZipArchive` 打开后进入解析与注册（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:39`）
 
@@ -38,17 +38,17 @@ ToolPkg.wasm 在注册期间不可用（`core/crates/plugin/sdk/src/toolpkg/Tool
 
 ### JS 运行环境
 
-JS 运行时类型声明文件 quickjs-runtime.d.ts 声明了 `QuickJsTimerHandler` 类型（`plugins/types/quickjs-runtime.d.ts:20`）。
-quickjs-runtime.d.ts 把 `global` 声明为 `globalThis` 的别名（`plugins/types/quickjs-runtime.d.ts:2`）。
-`Console` 的 `verbose` 接受 `VerboseLogLevel` 与任意数据（`plugins/types/quickjs-runtime.d.ts:10`）。
-quickjs-runtime.d.ts 声明 `VerboseLogLevel` 为 1 至 6 的数字（`plugins/types/quickjs-runtime.d.ts:6`）。
-quickjs-runtime.d.ts 声明 `setTimeout`，返回 number 计时器 id（`plugins/types/quickjs-runtime.d.ts:22`）。
-quickjs-runtime.d.ts 声明 `clearTimeout` 取消计时器（`plugins/types/quickjs-runtime.d.ts:23`）。
-quickjs-runtime.d.ts 声明 `setInterval`（`plugins/types/quickjs-runtime.d.ts:24`）。
-quickjs-runtime.d.ts 声明 `clearInterval`（`plugins/types/quickjs-runtime.d.ts:25`）。
-quickjs-runtime.d.ts 声明 `queueMicrotask`（`plugins/types/quickjs-runtime.d.ts:26`）。
-`Storage` 声明 `getItem`、`setItem`、`removeItem`、`clear`、`key` 与只读 `length`（`plugins/types/quickjs-runtime.d.ts:33`）。
-quickjs-runtime.d.ts 声明 `localStorage`、`sessionStorage` 与 `performance` 全局（`plugins/types/quickjs-runtime.d.ts:41`）。
+JS 运行时类型声明文件 quickjs-runtime.d.ts 声明了 `QuickJsTimerHandler` 类型（`plugins/types/v200/quickjs-runtime.d.ts:20`）。
+quickjs-runtime.d.ts 把 `global` 声明为 `globalThis` 的别名（`plugins/types/v200/quickjs-runtime.d.ts:2`）。
+`Console` 的 `verbose` 接受 `VerboseLogLevel` 与任意数据（`plugins/types/v200/quickjs-runtime.d.ts:10`）。
+quickjs-runtime.d.ts 声明 `VerboseLogLevel` 为 1 至 6 的数字（`plugins/types/v200/quickjs-runtime.d.ts:6`）。
+quickjs-runtime.d.ts 声明 `setTimeout`，返回 number 计时器 id（`plugins/types/v200/quickjs-runtime.d.ts:22`）。
+quickjs-runtime.d.ts 声明 `clearTimeout` 取消计时器（`plugins/types/v200/quickjs-runtime.d.ts:23`）。
+quickjs-runtime.d.ts 声明 `setInterval`（`plugins/types/v200/quickjs-runtime.d.ts:24`）。
+quickjs-runtime.d.ts 声明 `clearInterval`（`plugins/types/v200/quickjs-runtime.d.ts:25`）。
+quickjs-runtime.d.ts 声明 `queueMicrotask`（`plugins/types/v200/quickjs-runtime.d.ts:26`）。
+`Storage` 声明 `getItem`、`setItem`、`removeItem`、`clear`、`key` 与只读 `length`（`plugins/types/v200/quickjs-runtime.d.ts:33`）。
+quickjs-runtime.d.ts 声明 `localStorage`、`sessionStorage` 与 `performance` 全局（`plugins/types/v200/quickjs-runtime.d.ts:41`）。
 
 ### Wasm 加载与调用
 
@@ -103,8 +103,8 @@ loadToolPkgFromBundledExternalAsset 已删除，捆绑外部资源加载改由�
 捆绑外部资源加载时，归档未声明安装范围默认使用 `ToolPkgConfigScope::Device`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:487`）。
 loadToolPkgFromBuiltInAsset 已删除，内置资源加载改由包注册表扫描直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）。
 内置资源加载以 `ToolPkgSourceType::ASSET` 标记来源（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:69`）。
-loadToolPkgFromMarketFile 已删除，市场文件加载改由 RuntimePackageManager 导入路径直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5211`）。
-市场文件加载以 `ToolPkgSourceType::MARKET` 标记来源（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5208`）。
+loadToolPkgFromMarketFile 已删除，市场文件加载改由 RuntimePackageManager 导入路径直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5219`）。
+市场文件加载以 `ToolPkgSourceType::MARKET` 标记来源（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5216`）。
 非内置加载时，归档要求的安装范围与传入范围不一致时返回错误（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:32`）。
 归档加载调用 `readThemeTemplates` 校验主题模板（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:37`）。
 归档字节用 `ZipArchive` 打开（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:39`）。
@@ -141,8 +141,8 @@ ToolPkg.wasm 的值是 `__operitCreateToolPkgWasmApi` 的返回值（`core/crate
 
 ### 超时与取消
 
-quickjs-runtime.d.ts 声明 `clearTimeout` 取消计时器（`plugins/types/quickjs-runtime.d.ts:23`）。
-quickjs-runtime.d.ts 声明 `clearInterval`（`plugins/types/quickjs-runtime.d.ts:25`）。
+quickjs-runtime.d.ts 声明 `clearTimeout` 取消计时器（`plugins/types/v200/quickjs-runtime.d.ts:23`）。
+quickjs-runtime.d.ts 声明 `clearInterval`（`plugins/types/v200/quickjs-runtime.d.ts:25`）。
 `close` 把实例置为 `null`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:64`）。
 `unload` 删除 `defaults` 与 `modules` 中的条目，并关闭待创建的默认实例（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:119`）。
 `callWasmExport` 的参数只有模块字节、导出名与 `JsToolPkgWasmArg` 切片，无超时参数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:10`）。
@@ -164,7 +164,7 @@ ToolPkg.wasm 的 `call` 参数只有模块 id、导出名与 `args`，无超时�
 - loadToolPkgFromExternalFile — 已删除，外部文件加载改由调用方直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）
 - loadToolPkgFromBundledExternalAsset — 已删除，捆绑外部资源加载改由调用方直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）
 - loadToolPkgFromBuiltInAsset — 已删除，内置资源加载改由包注册表扫描直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）
-- loadToolPkgFromMarketFile — 已删除，市场文件加载改由 RuntimePackageManager 导入路径直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5211`）
+- loadToolPkgFromMarketFile — 已删除，市场文件加载改由 RuntimePackageManager 导入路径直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5219`）
 - `loadToolPkgFromArchiveBytes` — 归档字节解析与主脚本注册入口（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:16`）
 - `parseWithTextResources` — 主注册脚本解析入口（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:65`）
 - `buildToolPkgRegistrationBridgeScript` — 注册桥脚本生成器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:3`）
@@ -172,10 +172,10 @@ ToolPkg.wasm 的 `call` 参数只有模块 id、导出名与 `args`，无超时�
 - `resolveDurableFunctionRef` — 函数到 durable 引用的解析（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:215`）
 - `registerApi` — 公开 API 注册函数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:551`）
 - `getToolPkgConfigDir` — 插件配置目录解析（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:477`）
-- `QuickJsTimerHandler` — QuickJS 计时器回调类型（`plugins/types/quickjs-runtime.d.ts:20`）
-- `VerboseLogLevel` — 1 至 6 的诊断级别类型（`plugins/types/quickjs-runtime.d.ts:6`）
-- `setTimeout` — 计时器创建函数（`plugins/types/quickjs-runtime.d.ts:22`）
-- `clearTimeout` — 计时器取消函数（`plugins/types/quickjs-runtime.d.ts:23`）
+- `QuickJsTimerHandler` — QuickJS 计时器回调类型（`plugins/types/v200/quickjs-runtime.d.ts:20`）
+- `VerboseLogLevel` — 1 至 6 的诊断级别类型（`plugins/types/v200/quickjs-runtime.d.ts:6`）
+- `setTimeout` — 计时器创建函数（`plugins/types/v200/quickjs-runtime.d.ts:22`）
+- `clearTimeout` — 计时器取消函数（`plugins/types/v200/quickjs-runtime.d.ts:23`）
 
 ## 调用链
 
@@ -221,4 +221,4 @@ ToolPkg.wasm 的 `call` 参数只有模块 id、导出名与 `args`，无超时�
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js`
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs`
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs`
-- `plugins/types/quickjs-runtime.d.ts`
+- `plugins/types/v200/quickjs-runtime.d.ts`
