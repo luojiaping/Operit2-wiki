@@ -61,7 +61,7 @@
   },
   {
     "fact": "TokenCacheManager 的模块声明带 #[cfg(feature = \"full\")] 门。",
-    "ref": "core/crates/foundation/util/src/lib.rs:47"
+    "ref": "core/crates/foundation/util/src/lib.rs:46"
   },
   {
     "fact": "AndroidUserPathUtils 与 AnrMonitor 是 operit-util 的公开模块。",
@@ -112,24 +112,24 @@
     "ref": "core/crates/foundation/util/src/lib.rs:37"
   },
   {
-    "fact": "SerializationSetup、SkillRepoZipPoolManager、StreamingJsonXmlConverter 与 StructuredAssistantContentParser 是 operit-util 的公开模块。",
+    "fact": "SerializationSetup、SkillRepoZipPoolManager 与 StructuredAssistantContentParser 是 operit-util 的公开模块（原 StreamingJsonXmlConverter 模块已删除）。",
     "ref": "core/crates/foundation/util/src/lib.rs:42"
   },
   {
     "fact": "TextSegmenter 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:46"
+    "ref": "core/crates/foundation/util/src/lib.rs:45"
   },
   {
     "fact": "TokenCacheManager 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:48"
+    "ref": "core/crates/foundation/util/src/lib.rs:47"
   },
   {
     "fact": "TtsCleaner、TtsSegmenter、UriSerializer 与 WaifuMessageProcessor 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:49"
+    "ref": "core/crates/foundation/util/src/lib.rs:48"
   },
   {
     "fact": "exceptions、stream 与 streamnative 是 operit-util 的公开子模块树。",
-    "ref": "core/crates/foundation/util/src/lib.rs:53"
+    "ref": "core/crates/foundation/util/src/lib.rs:52"
   },
   {
     "fact": "UpdateHttp 是 operit-util 内部的私有模块，不对外公开。",

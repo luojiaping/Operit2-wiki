@@ -219,7 +219,7 @@ date: 2026-11-11
 - OpenHarmony 发布签名文件（`operit-ohos-release-app.p12`、`operit-ohos-release-app.cer`、`operit-ohos-release-profile.p12`、`operit-ohos-release-profile.cer`、`ohos-signing.properties`）保存在 git 之外并备份。`BUILDING.md:897`
 - 生成的按构建区分的 profile 文件写入 `apps/flutter/app/ohos/signing`，该目录被 git 忽略并视为本地构建输出。`BUILDING.md:907`
 - 已签名的构建输出复制到 `tools/release/dist/operit2-app-ohos-arm64-<release-version>.hap`。`BUILDING.md:915`
-- Flutter 命令报告 `Can't load Kernel binary` 时，清除该应用过期的 FVM 或 Flutter 快照状态，在 `apps/flutter/app` 运行 `fvm install --skip-pub-get`，再从仓库根重新运行 OpenHarmony 构建脚本。`BUILDING.md:918`
+- Flutter 命令报告 `Can't load Kernel binary` 时，清除该应用过期的 FVM 或 Flutter 快照状态，在 `apps/flutter/app` 运行 `fvm install --skip-pub-get`，再从仓库根重新运行 OpenHarmony 构建脚本。`BUILDING.md:975`
 
 ### Web
 
@@ -254,9 +254,9 @@ date: 2026-11-11
 
 ### 清理
 
-- 清理发布输出的命令是 `Remove-Item -Recurse -Force tools\release\dist, tools\release\work`。`BUILDING.md:928`
-- 清理 CLI 的 Rust 构建输出的命令是 `Remove-Item -Recurse -Force apps\cli\target`。`BUILDING.md:934`
-- 清理命令只用于构建产物（build artifacts）。`BUILDING.md:936`
+- 清理发布输出的命令是 `Remove-Item -Recurse -Force tools\release\dist, tools\release\work`。`BUILDING.md:985`
+- 清理 CLI 的 Rust 构建输出的命令是 `Remove-Item -Recurse -Force apps\cli\target`。`BUILDING.md:991`
+- 清理命令只用于构建产物（build artifacts）。`BUILDING.md:994`
 
 ## 关键符号
 

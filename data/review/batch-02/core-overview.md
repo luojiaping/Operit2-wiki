@@ -35,7 +35,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 - `ToolRuntimeSupport` — 工具侧对父级运行时的请求 trait（`core/crates/tool/services/src/runtime_support.rs:351`）
 - `ProviderRuntimeSupport` — Provider 侧对父级运行时的请求 trait（`core/crates/provider/services/src/runtime_support.rs:291`）
 - `LocalModelRuntimeSupport` — 本地模型侧对父级运行时的请求 trait（`core/crates/provider/local-model/src/runtime_support.rs:7`）
-- `HostManager` — 活动宿主能力集与面向生命周期的宿主句柄（`core/crates/foundation/host-api/src/HostManager.rs:139`）
+- `HostManager` — 活动宿主能力集与面向生命周期的宿主句柄（`core/crates/foundation/host-api/src/HostManager.rs:151`）
 - 主入口：core/Cargo.toml 的 workspace，members 从 `crates/foundation/host-api` 开始、到 `crates/command/core` 结束（`core/Cargo.toml:3` `core/Cargo.toml:33`）
 - 数据流向：下层 crate 暴露数据、服务与 trait，`operit-runtime` 把具体行为装配在一起，子 crate 需要父级行为时通过 trait 对象调用（`core/CRATE_BOUNDARIES.md:98` `core/CRATE_BOUNDARIES.md:41`）
 
@@ -98,7 +98,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 
 ### 文档与实现的六处不一致（以 Cargo.toml 为准）
 
-- `core/CRATE_BOUNDARIES.md:74` 称 `operit-plugin-sdk` 只依赖公开生态 crate，但其 Cargo.toml 的 `[dependencies]` 列出 `operit-plugin-sdk-macros`、`operit-plugin-theme`、`operit-host-api`、`operit-util`、`operit-vfs` 五个内部 crate（`core/crates/plugin/sdk/Cargo.toml:17`）
+- `core/CRATE_BOUNDARIES.md:74` 称 `operit-plugin-sdk` 只依赖公开生态 crate，但其 Cargo.toml 的 `[dependencies]` 列出 `operit-model`、`operit-plugin-sdk-macros`、`operit-plugin-theme`、`operit-host-api`、`operit-util`、`operit-vfs` 六个内部 crate（`core/crates/plugin/sdk/Cargo.toml:12` `core/crates/plugin/sdk/Cargo.toml:20`）
 - `operit-node-runtime` 以可选依赖引用 `operit-runtime`，features 为 javascript，这与 `core/CRATE_BOUNDARIES.md:66` 的子 crate 不得依赖 `operit-runtime` 规则冲突（`core/crates/node/runtime/Cargo.toml:39` `core/crates/node/runtime/Cargo.toml:2`）
 - core/CRATE_BOUNDARIES.md:90–91 列出的 `operit-node-edge` 依赖是 `operit-edge-contract`、Host API、Link 与小型序列化/任务原语，未列出 `operit-node-runtime`，但 `edge/sdk/node/Cargo.toml:10` 明确依赖 `operit-node-runtime`（`edge/sdk/node/Cargo.toml:10`）
 - `core/CRATE_BOUNDARIES.md:92` 称 `operit-proxy-edge` 依赖 `operit-edge-contract` 与 Link，但 `edge/sdk/proxy/Cargo.toml:12` 还列出 `operit-host-api`（`edge/sdk/proxy/Cargo.toml:12`）
@@ -113,7 +113,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 - `ProviderRuntimeSupport` trait 定义在 `core/crates/provider/services/src/runtime_support.rs:291`（`core/crates/provider/services/src/runtime_support.rs:291`）
 - `operit-runtime` 在 services/ProviderRuntimeSupportService.rs 中以 `RuntimeProviderSupport` 实现 `ProviderRuntimeSupport`（`core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:538` `core/crates/runtime/application/Cargo.toml:2`）
 - `LocalModelRuntimeSupport` trait 定义在 `core/crates/provider/local-model/src/runtime_support.rs:7`（`core/crates/provider/local-model/src/runtime_support.rs:7`）
-- `GitHubTokenSource` trait 定义在 `core/crates/provider/services/src/market/MarketStatsApiService.rs:512`，请求已登录 GitHub 账号的访问令牌（`core/crates/provider/services/src/market/MarketStatsApiService.rs:512`）
+- `GitHubTokenSource` trait 定义在 `core/crates/provider/services/src/market/MarketStatsApiService.rs:514`，请求已登录 GitHub 账号的访问令牌（`core/crates/provider/services/src/market/MarketStatsApiService.rs:514`）
 - `JsExecutionHost` trait 定义在 `core/crates/plugin/sdk/src/javascript.rs:210`（`core/crates/plugin/sdk/src/javascript.rs:210`）
 - `operit-tools` 在 tools/AIToolHandler.rs 中以 `AIToolHandler` 实现 `JsExecutionHost`（`core/crates/tool/services/src/tools/AIToolHandler.rs:1351` `core/crates/tool/services/Cargo.toml:2`）
 - `JsExecutionProvider` trait 定义在 `core/crates/plugin/sdk/src/javascript.rs:468`（`core/crates/plugin/sdk/src/javascript.rs:468`）
@@ -124,7 +124,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 ### 各边界归属
 
 - 宿主集成在 `operit-host-api` 之后，平台 crate 提供实现，运行时代码只看到显式 trait 与环境描述符（`core/CRATE_BOUNDARIES.md:140`）
-- `HostManager` 结构体定义在 `core/crates/foundation/host-api/src/HostManager.rs:139`，拥有活动宿主能力集与面向生命周期的宿主句柄（`core/crates/foundation/host-api/src/HostManager.rs:139`）
+- `HostManager` 结构体定义在 `core/crates/foundation/host-api/src/HostManager.rs:151`，拥有活动宿主能力集与面向生命周期的宿主句柄（`core/crates/foundation/host-api/src/HostManager.rs:151`）
 - 仓库与持久化数据结构属于 `operit-store`，可复用值模型属于 `operit-model`，仓库所有权留在 store，工作区编排属于 `operit-runtime/src/services/WorkspaceService.rs`（`core/CRATE_BOUNDARIES.md:150`）
 - Provider 契约、内置实现与 Provider 编排属于 `operit-providers`，运行时专属操作通过 `ProviderRuntimeSupport` 暴露（`core/CRATE_BOUNDARIES.md:157`）
 - 本地模型清单、已安装模型注册表契约、存储路径助手与本地推理会话接口属于 `operit-local-models`，网络传输经 `operit-host-api::HttpHost` 提交，具体宿主拥有下载 worker 并发、进度报告与取消处理（`core/CRATE_BOUNDARIES.md:163`）
@@ -135,8 +135,8 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 
 - `core/peer-protocol.json` 是 Core/Edge 通信协议版本及 SHA-256 指纹的唯一记录（`docs/peer-protocol-versioning.md:9`）
 - core/peer-protocol.json 只含 `revisions` 数组，不再有 sources 与 schemaRoots（`core/peer-protocol.json:2`）
-- core/peer-protocol.json 的 `revisions` 记录 43 个协议版本，从 version 1 到 version 43（`core/peer-protocol.json:2` `core/peer-protocol.json:172`）
-- core/peer-protocol.json 的最新版本 43 的 SHA-256 指纹是 `792b1fdd8692f117cd4b189a01a03c5de227f6bcaeff612c58e0ed61910597d6`（`core/peer-protocol.json:173`）
+- core/peer-protocol.json 的 `revisions` 记录 46 个协议版本，从 version 1 到 version 46（`core/peer-protocol.json:2` `core/peer-protocol.json:184`）
+- core/peer-protocol.json 的最新版本 46 的 SHA-256 指纹是 `792b1fdd8692f117cd4b189a01a03c5de227f6bcaeff612c58e0ed61910597d6`（`core/peer-protocol.json:185`）
 - 构建扫描 `core/crates/runtime/application/src`，仅提取带 `operit_core_route` 注解的方法（`docs/peer-protocol-versioning.md:10`）
 - 旧的 `sources` 全文扫描与 `schemaRoots` 泛类型扫描已经移除，v23 是切换至路由签名规则的首次记录，v1–v22 的历史 hash 保持原样（`docs/peer-protocol-versioning.md:21`）
 - v24 将认证会话分块格式的显式修订标识 `operit-peer-session-fragments-v1` 纳入指纹，该标识保留为指纹的固定命名空间；连接始终要求双方使用同一个当前协议版本，原有身份和配对凭据保留（`docs/peer-protocol-versioning.md:34`）
@@ -179,13 +179,13 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 - `ToolRuntimeSupport` — 工具侧对父级运行时的请求 trait（`core/crates/tool/services/src/runtime_support.rs:351`）
 - `ProviderRuntimeSupport` — Provider 侧对父级运行时的请求 trait（`core/crates/provider/services/src/runtime_support.rs:291`）
 - `LocalModelRuntimeSupport` — 本地模型侧对父级运行时的请求 trait（`core/crates/provider/local-model/src/runtime_support.rs:7`）
-- `GitHubTokenSource` — 请求已登录 GitHub 账号访问令牌的 trait（`core/crates/provider/services/src/market/MarketStatsApiService.rs:512`）
+- `GitHubTokenSource` — 请求已登录 GitHub 账号访问令牌的 trait（`core/crates/provider/services/src/market/MarketStatsApiService.rs:514`）
 - `JsExecutionHost` — JavaScript 到应用的执行边界 trait（`core/crates/plugin/sdk/src/javascript.rs:210`）
 - `JsExecutionProvider` — 引擎 Provider 边界 trait（`core/crates/plugin/sdk/src/javascript.rs:468`）
 - `JsPackageExecutor` — 绑定一个包运行时与执行宿主的 trait（`core/crates/plugin/sdk/src/javascript.rs:451`）
 - `JsExecutionEngine` — ToolPkg 引擎操作 trait（`core/crates/plugin/sdk/src/javascript.rs:722`）
 - `HostJsExecutionProvider` — `operit-js-bridge` 实现 `JsExecutionProvider` 的结构体（`core/crates/plugin/javascript-bridge/src/javascript/JsExecutionProvider.rs:16` `core/crates/plugin/javascript-bridge/Cargo.toml:2`）
-- `HostManager` — 活动宿主能力集与面向生命周期的宿主句柄（`core/crates/foundation/host-api/src/HostManager.rs:139`）
+- `HostManager` — 活动宿主能力集与面向生命周期的宿主句柄（`core/crates/foundation/host-api/src/HostManager.rs:151`）
 
 ## 调用链
 

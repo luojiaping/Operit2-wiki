@@ -112,16 +112,16 @@
     "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:44"
   },
   {
-    "fact": "`ToolPkgPromptTurn` 是 prompt hook 的一轮对话，含 `kind`、`content`、可选 `toolName` 与 `metadata`。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:55"
+    "fact": "`ToolPkgPromptTurn` 是 prompt hook 的一轮对话，含 `kind`、`content`、`parts`、可选 `toolName` 与 `metadata`。",
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:57"
   },
   {
     "fact": "`ToolPkgPromptHookObjectResult` 是 prompt hook 的对象结果，含 `rawInput`、`processedInput`、`chatHistory` 与 `preparedHistory`。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:66"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:68"
   },
   {
     "fact": "prompt hook 对象结果还含 `systemPrompt`、`toolPrompt`、`availableTools` 与 `metadata`。",
-    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:76"
+    "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:78"
   },
   {
     "fact": "`CHAT_RUNTIME_EVENT_STATE_CHANGED` 的值是 state_changed，即聊天运行时状态变更事件名。",
@@ -201,11 +201,11 @@
   },
   {
     "fact": "消息处理委托的 `dispatchToolPkgChatRuntimeStateChange` 把聊天执行状态变更交给聊天运行时桥。",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1173"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1218"
   },
   {
     "fact": "聊天执行状态更新的发布路径调用 `dispatchToolPkgChatRuntimeStateChange`。",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1209"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1254"
   },
   {
     "fact": "`TOOLPKG_EVENT_CHAT_RUNTIME` 的值是 toolpkg_chat_runtime。",
@@ -345,23 +345,23 @@
   },
   {
     "fact": "摘要生成在 before_prepare_summary_prompt 阶段派发摘要 hook。",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:502"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:316"
   },
   {
     "fact": "摘要生成在 before_send_to_model 阶段派发摘要 hook。",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:536"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:350"
   },
   {
     "fact": "摘要生成在 after_generate_summary 阶段派发摘要 hook。",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:597"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:408"
   },
   {
     "fact": "`before_prepare_summary_prompt` 分发前先用 `buildSummaryPreparedHistory` 预生成 `prepared_history`，不再传空历史。",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:491"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:305"
   },
   {
     "fact": "分发后用 `reconcileSummaryPreparedHistory` 对账，取 hook 改动后的 preparedHistory。",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:505"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:319"
   },
   {
     "fact": "同文件的测试把 after_generate_summary 列为不创建截止时间的阶段。",
@@ -369,10 +369,10 @@
   },
   {
     "fact": "`ToolPkgSummaryHookObjectResult` 是 JS 侧的摘要 hook 对象结果，含 `chatHistory`、`preparedHistory` 与 `systemPrompt`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1096"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1092"
   },
   {
     "fact": "JS 侧摘要 hook 对象结果还含 `summaryPrompt` 与 `summaryResult`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1102"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1098"
   }
 ]

@@ -401,19 +401,19 @@
   },
   {
     "fact": "NativeRuntimeStorageHost 的 `openSqliteDatabase` 在存储根下打开 SQLite 数据库",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1024"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1070"
   },
   {
     "fact": "SQLite 事务用 `Immediate` 行为先占写锁再读",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1097"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1146"
   },
   {
     "fact": "Windows 原子发布用 `MoveFileExW` 加 `MOVEFILE_REPLACE_EXISTING` 与 `MOVEFILE_WRITE_THROUGH`",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:897"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:943"
   },
   {
     "fact": "`publishStagedFile` 先原子替换、同步时再同步父目录",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:858"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:904"
   },
   {
     "fact": "`NativeFileSecretStore` 由 storage crate 从 `secrets` 子模块重导出",
@@ -473,7 +473,7 @@
   },
   {
     "fact": "`NativeHostJavaScriptRuntimeHost` 由 `javascript` feature 门控导出",
-    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:18"
+    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:17"
   },
   {
     "fact": "`NativeHostRuntimeEventSchedulerHost` 不经 `javascript` 门控导出",

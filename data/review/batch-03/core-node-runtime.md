@@ -10,7 +10,7 @@ date: 2026-11-11
 
 节点运行时负责 Space 内调用的路由决策、本地执行与持久化同步，`CoreNodeRouter` 是路由决策的持有者（`core/crates/node/runtime/src/CoreNodeRouter.rs:65`）。
 `SpaceRuntime` 持有 Space 侧运行时对象注册表与内嵌流池（`core/crates/node/runtime/src/SpaceRuntime.rs:11`）。
-`SpacePersistenceSyncService` 经 Router 与可达的 Space 成员同步持久化数据，不拥有配对、发现或传输（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:180`）。
+`SpacePersistenceSyncService` 经 Router 与可达的 Space 成员同步持久化数据，不拥有配对、发现或传输（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:182`）。
 `NodeSpaceService` 是无应用执行运行时的设备的轻量组装（`core/crates/node/runtime/src/NodeSpaceService.rs:514`）。
 Node 负责节点间通信、路由解析与执行（`core/crates/node/README.md:3`）。
 节点身份、配对、会话准入与连接生命周期是 node 的职责，不设独立的 `access` 域（`core/crates/node/README.md:4`）。
@@ -28,14 +28,14 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - `GeneratedRoutePermissionSubject` — Caller 与 Target 两种权限主体（`core/crates/node/runtime/src/lib.rs:15`）
 - `GeneratedRouteLifecycle` — Normal、BeforeChangeRoute 与 AfterChangeRoute 三种生命周期（`core/crates/node/runtime/src/lib.rs:22`）
 - `SpaceRuntime` — Space 侧运行时对象注册表与内嵌流池（`core/crates/node/runtime/src/SpaceRuntime.rs:11`）
-- `SpacePersistenceSyncService` — 可达成员间的持久化同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:180`）
-- `PeerSyncMethod` — 19 种对端同步方法（`core/crates/node/runtime/src/PeerSync.rs:14`）
+- `SpacePersistenceSyncService` — 可达成员间的持久化同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:182`）
+- `PeerSyncMethod` — 20 种对端同步方法（`core/crates/node/runtime/src/PeerSync.rs:21`）
 - `NodeSpaceService` — 无应用执行运行时的设备的轻量组装（`core/crates/node/runtime/src/NodeSpaceService.rs:514`）
 - `SpaceJoinRequest` — 设备入群申请（`core/crates/node/runtime/src/NodeSpaceService.rs:321`）
 - `SpaceJoinStatus` — Pending、Approving、Approved、Rejected、Cancelled、Expired 与 Joined 七种状态（`core/crates/node/runtime/src/NodeSpaceService.rs:316`）
 - 主入口：`callSpaceWithOrigin` 解析路由并取绑定键（`core/crates/node/runtime/src/CoreNodeRouter.rs:985`）
 - 主入口：CoreNodeRouter 的 `routedCall` 处理到达本节点的路由调用（`core/crates/node/runtime/src/CoreNodeRouter.rs:1920`）
-- 主入口：SpacePersistenceSyncService 的 `synchronizeOnce` 执行一轮同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:402`）
+- 主入口：SpacePersistenceSyncService 的 `synchronizeOnce` 执行一轮同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:404`）
 - 主入口：NodeSpaceService 的 `dispatchPeerSpaceCall` 分发对端 Space 调用（`core/crates/node/runtime/src/NodeSpaceService.rs:368`）
 - 数据流向：调用 → 路由解析 → 本地执行或跨节点转发 → 持久化操作经同步轮次在可达成员间对账与复制。
 
@@ -48,21 +48,21 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - 路由解析后经 `generated_core_call_route` 从请求参数取路由地址 `address`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1002`）。
 - 路由流程在解析目标前先执行 `prepareCreationBinding`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1005`）。
 - `routeNodeId` 对 Local 返回本节点，对 Binding 返回 `bindingRouteNodeId`（`core/crates/node/runtime/src/CoreNodeRouter.rs:433`）。
-- `shouldRoute` 在 `coreForceLocal` 或目标为 Local 时不路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:2390`）。
-- 绑定不存在并返回 `CORE_BINDING_NOT_FOUND` 时不路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:2410`）。
-- `shouldRouteWatch` 按 `coreForceLocal`、本地目标、绑定缺失与可达性决定一次 watch 是否跨节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:2421`）。
-- `shouldUseLocalWatchSource` 在 `coreForceLocal` 时返回 false（`core/crates/node/runtime/src/CoreNodeRouter.rs:2452`）。
-- shouldUseLocalWatchSource 在绑定目标 `targetNodeId` 为本节点时返回 true（`core/crates/node/runtime/src/CoreNodeRouter.rs:2479`）。
-- shouldUseLocalWatchSource 在绑定目标 `targetNodeId` 不可达时返回 true（`core/crates/node/runtime/src/CoreNodeRouter.rs:2479`）。
+- `shouldRoute` 在 `coreForceLocal` 或目标为 Local 时不路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:2402`）。
+- 绑定不存在并返回 `CORE_BINDING_NOT_FOUND` 时不路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:2422`）。
+- `shouldRouteWatch` 按 `coreForceLocal`、本地目标、绑定缺失与可达性决定一次 watch 是否跨节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:2433`）。
+- `shouldUseLocalWatchSource` 在 `coreForceLocal` 时返回 false（`core/crates/node/runtime/src/CoreNodeRouter.rs:2464`）。
+- shouldUseLocalWatchSource 在绑定目标 `targetNodeId` 为本节点时返回 true（`core/crates/node/runtime/src/CoreNodeRouter.rs:2491`）。
+- shouldUseLocalWatchSource 在绑定目标 `targetNodeId` 不可达时返回 true（`core/crates/node/runtime/src/CoreNodeRouter.rs:2491`）。
 - 成员可达当且仅当目标为本节点或路由计划 `plan` 存在（`core/crates/node/runtime/src/CoreNodeRouter.rs:1708`）。
 - 只在路由计划多于一跳时填写 `relayHops` 与 `relayPath`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1710`）。
 - `canExecute` 要求 `coreVersion` 存在且具备 `runtime.execute` 能力（`core/crates/node/runtime/src/CoreNodeRouter.rs:1721`）。
 - `nodeIsReachable` 对本节点恒返回 true，其余节点走经活动对端的路由计划判断（`core/crates/node/runtime/src/CoreNodeRouter.rs:626`）。
 - `nodeRoutePlan` 对本节点返回 None，策略断开、Space 外或不可达时也返回 None（`core/crates/node/runtime/src/CoreNodeRouter.rs:641`）。
 - 应用目标走 `callApplication`，其余本地调用在 `withCoreForceLocal` 下执行（`core/crates/node/runtime/src/CoreNodeRouter.rs:1292`）。
-- 共享客户端的 call 在目标为远端节点时要求 `requireCallPermission`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2205`）。
-- Binding 目标的 `watch` 经 `watchBindingFlow` 打开绑定流（`core/crates/node/runtime/src/CoreNodeRouter.rs:2343`）。
-- 目标为本节点时返回 `localStream`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2517`）。
+- 共享客户端的 call 在目标为远端节点时要求 `requireCallPermission`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2217`）。
+- Binding 目标的 `watch` 经 `watchBindingFlow` 打开绑定流（`core/crates/node/runtime/src/CoreNodeRouter.rs:2355`）。
+- 目标为本节点时返回 `localStream`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2529`）。
 - `coreNodeIsReachableThroughPeers` 经活动对端计算节点可达性（`core/crates/node/runtime/src/CoreNodeRouter.rs:1737`）。
 - `coreNodeRoutePlanThroughPeers` 经活动对端计算节点路由计划（`core/crates/node/runtime/src/CoreNodeRouter.rs:1759`）。
 - `CoreNodeRouter` 只在 feature `full` 下编译（`core/crates/node/runtime/src/lib.rs:102`）。
@@ -99,23 +99,23 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 ### TTL 与中继
 
 - `routeTtl` 等于 Space 成员数转 u32，溢出时返回 `SPACE_TOO_LARGE`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1856`）。
-- 初始路由在目标为本节点时返回 `CORE_NODE_TARGET_LOCAL`，并要求目标为 Space 成员，ttl 取 `routeTtl`（`core/crates/node/runtime/src/CoreNodeRouter.rs:702`）。
-- 转发时 ttl 为 0 返回 `CORE_NODE_ROUTE_TTL_EXHAUSTED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:739`）。
-- 转发时每转发一跳把 `ttl` 减 1（`core/crates/node/runtime/src/CoreNodeRouter.rs:750`）。
-- 无可用下一跳时返回 `CORE_NODE_UNREACHABLE`（`core/crates/node/runtime/src/CoreNodeRouter.rs:784`）。
-- 入站路由校验要求 `Previous`、`Origin` 与 `Target` 均为 Space 成员（`core/crates/node/runtime/src/CoreNodeRouter.rs:813`）。
-- `requireRouteSpace` 在 spaceId 不匹配时返回 `SPACE_ID_MISMATCH`（`core/crates/node/runtime/src/CoreNodeRouter.rs:795`）。
+- 初始路由在目标为本节点时返回 `CORE_NODE_TARGET_LOCAL`，并要求目标为 Space 成员，ttl 取 `routeTtl`（`core/crates/node/runtime/src/CoreNodeRouter.rs:698`）。
+- 转发时 ttl 为 0 返回 `CORE_NODE_ROUTE_TTL_EXHAUSTED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:737`）。
+- 转发时每转发一跳把 `ttl` 减 1（`core/crates/node/runtime/src/CoreNodeRouter.rs:748`）。
+- 无可用下一跳时返回 `CORE_NODE_UNREACHABLE`（`core/crates/node/runtime/src/CoreNodeRouter.rs:782`）。
+- 入站路由校验要求 `Previous`、`Origin` 与 `Target` 均为 Space 成员（`core/crates/node/runtime/src/CoreNodeRouter.rs:811`）。
+- `requireRouteSpace` 在 spaceId 不匹配时返回 `SPACE_ID_MISMATCH`（`core/crates/node/runtime/src/CoreNodeRouter.rs:792`）。
 - `requireDirectPeer` 在无当前配对时返回 `PEER_NOT_AUTHORIZED`，被策略断开时返回 `CORE_NODE_REVOKED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1900`）。
 - 对 `NODE_SPACE_TARGET` 的调用经 `requireSpaceProtocolPeer` 校验：投影方法可凭已认证 Space 对端加通道范围通过，其余要求当前直接配对、方向不限（`core/crates/node/runtime/src/CoreNodeRouter.rs:831`）。
-- 节点调用经 `peers.call` 直发，ttl 为 0 且 routeKind 为 Target，不中继（`core/crates/node/runtime/src/CoreNodeRouter.rs:843`）。
+- 节点调用经 `peers.call` 直发，ttl 为 0 且 routeKind 为 Target，不中继（`core/crates/node/runtime/src/CoreNodeRouter.rs:842`）。
 - `callNodeSpace` 使用 SpaceRoute 路由类型（`core/crates/node/runtime/src/CoreNodeRouter.rs:852`）。
 - 路由调用入口先校验 `requireRoutableTarget`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1929`）。
 - 节点 Space 调用要求目标为本节点、origin 等于 previous、ttl 为 0 且类型为 Target，否则返回 `PEER_DIRECT_CALL_REQUIRED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1935`）。
-- 控制交换要求显式同 Space 的 Target 路由，否则返回 `CONTROL_ROUTE_INVALID`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2007`）。
-- 审批要求显式同 Space 的路由，否则返回 `APPROVAL_ROUTE_INVALID`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2016`）。
-- `routedWatchSnapshot` 是路由 watch 快照的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2047`）。
-- `routedWatch` 是路由 watch 流的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2077`）。
-- `routedOpenPush` 是路由推送会话的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2128`）。
+- 控制交换要求显式同 Space 的 Target 路由，否则返回 `CONTROL_ROUTE_INVALID`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2019`）。
+- 审批要求显式同 Space 的路由，否则返回 `APPROVAL_ROUTE_INVALID`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2028`）。
+- `routedWatchSnapshot` 是路由 watch 快照的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2059`）。
+- `routedWatch` 是路由 watch 流的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2089`）。
+- `routedOpenPush` 是路由推送会话的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2140`）。
 
 ### SpaceRuntime 的本地执行
 
@@ -150,87 +150,87 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 ### 持久化同步：SpacePersistenceSyncService
 
 - `SYNC_DOMAINS` 含 preferences、chat、binding、runtime_file、network_control 与 plugin_storage 六个同步域（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:26`）。
-- `SYNC_BLOB_CHUNK_BYTES` 为 64 KiB（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:34`）。
+- `SYNC_BLOB_CHUNK_BYTES` 为 1 MiB（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:34`）。
 - `MAX_SYNC_PAGES_PER_PASS` 为 64 页（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:45`）。
-- `PEER_FULL_SYNC_BACKOFF_BASE_MS` 为 2000 毫秒（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:47`）。
-- `PEER_FULL_SYNC_BACKOFF_MAX_MS` 为 60000 毫秒（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:49`）。
-- `WORKSPACE_SCAN_ACTIVE_INTERVAL_MS` 为 2000 毫秒（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:51`）。
-- `WORKSPACE_SCAN_IDLE_INTERVAL_MS` 上限为 5000 毫秒（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:54`）。
-- `peerFullSyncBackoffMs` 按失败次数翻倍退避，上限 60000 毫秒（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:109`）。
-- 同步服务按 nodeId 在 `persistenceServices` 弱引用表中取单例（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:192`）。
-- `start` 初始化 Space 存储、订阅同步变更并启动工作区扫描器与对端变化 watcher（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:235`）。
-- 启动时经 `subscribeSyncMutations` 订阅同步变更（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:252`）。
-- 启动时同时启动工作区扫描器 `startWorkspaceScanner` 与对端变化 watcher `startPeerChangeWatcher`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:270`）。
-- 启动末尾排队一次 `service_start` 同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:288`）。
-- `stop` 停止工作区扫描器与对端变化 watcher，并丢弃变更订阅（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:303`）。
-- 工作区扫描间隔 `intervalMs` 在有变更的轮次回到 2000 毫秒活动间隔，无变更的轮次逐轮翻倍直至 5000 毫秒空闲上限（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:349`）。
-- `startPeerChangeWatcher` 只消费运行时连接变化，不订阅发现也不读写配对记录（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:370`）。
-- `synchronizeOnce` 先检查被移除设备，再扫描工作区文件、发布连接状态并投递离场收据（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:402`）。
-- 一轮同步按 `pairedPeers` 遍历双向配对，监听方也对账入站对端（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:442`）。
-- 一轮同步经 `publishConnectionState` 发布连接状态，失败向上传播（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:432`）。
-- 一轮同步投递离场收据时调用 `space_departure::synchronize`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:436`）。
-- 一轮同步把各阶段错误 `errors` 用 " | " 连接后返回（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:497`）。
-- `limit` 为 0 时报错（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:528`）。
-- 执行互斥锁 `execution` 把同一对端的同步串行化（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:530`）。
-- 目标不可达时返回 `CORE_NODE_UNREACHABLE`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:594`）。
-- 本节点 nodeId 大于目标时由本节点向对方请求 `SyncRequest` 状态（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:606`）。
-- 权威更新送到非存储成员，包括 `grants` 与 `revocations`，且不推进业务复制时钟（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:636`）。
-- 设备偏好 `preferences` 提供给每一个已准入成员，偏好时钟与载荷与业务副本时钟分离（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:662`）。
-- 先算 `businessReplication` 再交换偏好，避免收据确认尚未发送的偏好编辑（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:665`）。
-- 双端不均为存储提供方时，`storageReplicationAllowed` 不通过，返回 Ok(false)，不做业务复制（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:941`）。
-- `storageReplicationAllowed` 在 `requirePeerStorageProviders` 通过时为 true，在 `SPACE_STORAGE_PERMISSION_DENIED` 时为 false，其余错误向上传播（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:710`）。
-- `localStateSummary` 先发布偏好出箱，再经 `callLocal` 的 `syncClockDigest` 取 digest 摘要（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:721`）。
-- `peerPassRequired` 决定一轮同步是否必需（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:759`）。
-- `pairedPeerPassRequired` 先向对端取配对授权的快照头，空间、离场或控制版本不一致时直接要求整轮同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:731`）。
-- 退避未过时返回 false，pendingWork 或连续失败时返回 true（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:784`）。
-- 只有退避已过、无 pendingWork、无连续失败且 storageReplicationAllowed 为 true 时，才用 `probeRemoteClockSummary` 探针比对摘要决定是否需要一轮同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:799`）。
-- 非存储成员走 `authority_only` 分支直接返回 true，不探针（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:796`）。
-- `probeRemoteClockSummary` 经 `SyncClockDigest` 取对端时钟摘要，缺失时报错（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:827`）。
-- `recordPeerPassCompleted` 重置失败计数，非业务复制的轮次清掉两端摘要（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:842`）。
-- `synchronizeRequestedPeer` 在本节点 nodeId 大于等于目标时报错，称同步请求指向了错误的协调方（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:853`）。
-- `recordPeerPassFailed` 记录一轮同步失败（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:868`）。
-- `recordPeerFailure` 只对网络故障进指数退避，确定性失败记 `correctionError` 且 `pendingWork` 置 true、下轮仍可立即重试（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:878`）。
-- `recordPendingWork` 记录一轮内待处理的阶段与报告（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:901`）。
-- `synchronizeDomains` 双向对账时钟并复制操作（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:930`）。
-- 对账时经 `SyncClock` 与对端交换时钟（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:944`）。
-- 取页循环为 `for page in 0..MAX_SYNC_PAGES_PER_PASS`，页取完或取空后进入最终一致性矫正（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:940`）。
-- 按 `syncPageChunks` 把操作拆页以适配对端消息上限（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1042`）。
-- `exchangePairedDeviceSpaceProjection` 先协商 `projectionProtocol`，再取对端快照并观察其 Space 投影（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1084`）。
-- 返回本地与对端 `spaceId` 是否一致（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1122`）。
-- `validateReachableDeviceSpace` 经 DeviceSpace 调用核对双方成员表与 spaceId（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1135`）。
-- `synchronizeRequiredBlobs` 同步缺失的 blob 引用（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1174`）。
-- `synchronizeBlobReferences` 同步 blob 引用列表（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1203`）。
-- `transferBlob` 按 64 KiB 分块传输 blob，完后校验持久化（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1268`）。
-- `scheduleSynchronization` 合并触发原因后经 Host 调度器排队一轮异步同步任务（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1322`）。
-- `callLocal` 经 application 目标调用本地应用方法（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1418`）。
-- `serviceCallRequest` 按目标分发调用请求（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1537`）。
-- 对 `NODE_SPACE_TARGET` 与 `NODE_SPACE_CONTROL_TARGET` 直通，其余目标经 `targetForSchema` 解析（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1550`）。
-- `syncOperationCeiling` 为对端消息上限减 4 KiB 信封余量（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1605`）。
-- `syncPageBudget` 为对端消息上限的四分之三再减 64 KiB 余量（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1612`）。
-- 单个操作超过上限时返回 `SYNC_OPERATION_TOO_LARGE`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1641`）。
-- `validateSyncReceipt` 把时钟解析为 `SyncReceipt` 并校验收据区间（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1445`）。
-- `clockStateSummary` 要求时钟含 `stateSummary` 字段，否则报错（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1455`）。
-- `PeerSyncGate` 持有 `execution`、`lastRemoteClockSummary`、`lastLocalStateSummary` 与 `consecutiveFailures`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:86`）。
-- 还持有 `nextFullSyncAllowedAt`、`pendingWork` 与 `correctionError`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:91`）。
+- `PEER_FULL_SYNC_BACKOFF_BASE_MS` 为 2000 毫秒（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:49`）。
+- `PEER_FULL_SYNC_BACKOFF_MAX_MS` 为 60000 毫秒（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:51`）。
+- `WORKSPACE_SCAN_ACTIVE_INTERVAL_MS` 为 2000 毫秒（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:53`）。
+- `WORKSPACE_SCAN_IDLE_INTERVAL_MS` 上限为 5000 毫秒（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:56`）。
+- `peerFullSyncBackoffMs` 按失败次数翻倍退避，上限 60000 毫秒（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:111`）。
+- 同步服务按 nodeId 在 `persistenceServices` 弱引用表中取单例（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:194`）。
+- `start` 初始化 Space 存储、订阅同步变更并启动工作区扫描器与对端变化 watcher（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`）。
+- 启动时经 `subscribeSyncMutations` 订阅同步变更（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:254`）。
+- 启动时同时启动工作区扫描器 `startWorkspaceScanner` 与对端变化 watcher `startPeerChangeWatcher`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:272`）。
+- 启动末尾排队一次 `service_start` 同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:290`）。
+- `stop` 停止工作区扫描器与对端变化 watcher，并丢弃变更订阅（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:305`）。
+- 工作区扫描间隔 `intervalMs` 在有变更的轮次回到 2000 毫秒活动间隔，无变更的轮次逐轮翻倍直至 5000 毫秒空闲上限（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:351`）。
+- `startPeerChangeWatcher` 只消费运行时连接变化，不订阅发现也不读写配对记录（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:372`）。
+- `synchronizeOnce` 先检查被移除设备，再扫描工作区文件、发布连接状态并投递离场收据（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:404`）。
+- 一轮同步按 `pairedPeers` 遍历双向配对，监听方也对账入站对端（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:444`）。
+- 一轮同步经 `publishConnectionState` 发布连接状态，失败向上传播（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:434`）。
+- 一轮同步投递离场收据时调用 `space_departure::synchronize`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:438`）。
+- 一轮同步把各阶段错误 `errors` 用 " | " 连接后返回（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:499`）。
+- `limit` 为 0 时报错（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:530`）。
+- 执行互斥锁 `execution` 把同一对端的同步串行化（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:532`）。
+- 目标不可达时返回 `CORE_NODE_UNREACHABLE`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:596`）。
+- 本节点 nodeId 大于目标时由本节点向对方请求 `SyncRequest` 状态（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:608`）。
+- 权威更新送到非存储成员，包括 `grants` 与 `revocations`，且不推进业务复制时钟（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:638`）。
+- 设备偏好 `preferences` 提供给每一个已准入成员，偏好时钟与载荷与业务副本时钟分离（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:664`）。
+- 先算 `businessReplication` 再交换偏好，避免收据确认尚未发送的偏好编辑（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:667`）。
+- 双端不均为存储提供方时，`storageReplicationAllowed` 不通过，返回 Ok(false)，不做业务复制（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:944`）。
+- `storageReplicationAllowed` 在 `requirePeerStorageProviders` 通过时为 true，在 `SPACE_STORAGE_PERMISSION_DENIED` 时为 false，其余错误向上传播（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:712`）。
+- `localStateSummary` 先发布偏好出箱，再经 `callLocal` 的 `syncClockDigest` 取 digest 摘要（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:723`）。
+- `peerPassRequired` 决定一轮同步是否必需（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:761`）。
+- `pairedPeerPassRequired` 先向对端取配对授权的快照头，空间、离场或控制版本不一致时直接要求整轮同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:733`）。
+- 退避未过时返回 false，pendingWork 或连续失败时返回 true（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:786`）。
+- 只有退避已过、无 pendingWork、无连续失败且 storageReplicationAllowed 为 true 时，才用 `probeRemoteClockSummary` 探针比对摘要决定是否需要一轮同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:801`）。
+- 非存储成员走 `authority_only` 分支直接返回 true，不探针（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:798`）。
+- `probeRemoteClockSummary` 经 `SyncClockDigest` 取对端时钟摘要，缺失时报错（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:829`）。
+- `recordPeerPassCompleted` 重置失败计数，非业务复制的轮次清掉两端摘要（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:844`）。
+- `synchronizeRequestedPeer` 在本节点 nodeId 大于等于目标时报错，称同步请求指向了错误的协调方（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:855`）。
+- `recordPeerPassFailed` 记录一轮同步失败（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:870`）。
+- `recordPeerFailure` 只对网络故障进指数退避，确定性失败记 `correctionError` 且 `pendingWork` 置 true、下轮仍可立即重试（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:880`）。
+- `recordPendingWork` 记录一轮内待处理的阶段与报告（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:903`）。
+- `synchronizeDomains` 双向对账时钟并复制操作（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:932`）。
+- 对账时经 `SyncClock` 与对端交换时钟（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:947`）。
+- 取页循环为 `for page in 0..MAX_SYNC_PAGES_PER_PASS`，页取完或取空后进入最终一致性矫正（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:943`）。
+- 按 `syncPageChunks` 把操作拆页以适配对端消息上限（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1047`）。
+- `exchangePairedDeviceSpaceProjection` 先协商 `projectionProtocol`，再取对端快照并观察其 Space 投影（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1089`）。
+- 返回本地与对端 `spaceId` 是否一致（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1127`）。
+- `validateReachableDeviceSpace` 经 DeviceSpace 调用核对双方成员表与 spaceId（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1140`）。
+- `synchronizeRequiredBlobs` 同步缺失的 blob 引用（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1179`）。
+- `synchronizeBlobReferences` 同步 blob 引用列表（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1208`）。
+- `transferBlobs`（旧 `transferBlob`）按来源分组分批传输 blob，`transferBlobBatch` 按 1 MiB 分块流式发送，完后校验持久化（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1265` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1322`）。
+- `scheduleSynchronization` 合并触发原因后经 Host 调度器排队一轮异步同步任务（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1377`）。
+- `callLocal` 经 application 目标调用本地应用方法（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1473`）。
+- `serviceCallRequest` 按目标分发调用请求（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1590`）。
+- 对 `NODE_SPACE_TARGET` 与 `NODE_SPACE_CONTROL_TARGET` 直通，其余目标经 `targetForSchema` 解析（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1603`）。
+- `syncOperationCeiling` 为对端消息上限减 4 KiB 信封余量（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1658`）。
+- `syncPageBudget` 为对端消息上限的四分之三再减 64 KiB 余量（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1665`）。
+- 单个操作超过上限时返回 `SYNC_OPERATION_TOO_LARGE`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1694`）。
+- `validateSyncReceipt` 把时钟解析为 `SyncReceipt` 并校验收据区间（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1498`）。
+- `clockStateSummary` 要求时钟含 `stateSummary` 字段，否则报错（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1508`）。
+- `PeerSyncGate` 持有 `execution`、`lastRemoteClockSummary`、`lastLocalStateSummary` 与 `consecutiveFailures`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:88`）。
+- 还持有 `nextFullSyncAllowedAt`、`pendingWork` 与 `correctionError`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:93`）。
 
 ### 对端同步方法：PeerSync
 
 - `NODE_SYNC_TARGET` 是 `$node.sync`（`core/crates/node/runtime/src/PeerSync.rs:5`）。
-- `PeerSyncMethod` 定义 19 种对端同步方法（`core/crates/node/runtime/src/PeerSync.rs:14`）。
-- `requiresStorageProvider` 要求 14 种方法具备存储提供方（`core/crates/node/runtime/src/PeerSync.rs:40`）。
-- `CoreVersion`、`Protocol` 与 `DeviceSpace` 不要求存储提供方（`core/crates/node/runtime/src/PeerSync.rs:15`）。
-- `SyncApplyImmediateBindingOperation` 不要求存储提供方（`core/crates/node/runtime/src/PeerSync.rs:31`）。
-- 未知方法返回 `PEER_SYNC_METHOD_DENIED`（`core/crates/node/runtime/src/PeerSync.rs:63`）。
-- `SyncApplyOperations` 要求携带 operations 数组（`core/crates/node/runtime/src/PeerSync.rs:67`）。
-- 快照读取与修复校验类型化信封，否则返回 `PEER_SYNC_INVALID_SNAPSHOT`（`core/crates/node/runtime/src/PeerSync.rs:79`）。
-- `PeerSyncPushMethod` 只允许 `SyncReceiveBlob` 一种推送方法（`core/crates/node/runtime/src/PeerSync.rs:111`）。
+- `PeerSyncMethod` 定义 20 种对端同步方法（`core/crates/node/runtime/src/PeerSync.rs:21`）。
+- `requiresStorageProvider` 要求 15 种方法具备存储提供方（`core/crates/node/runtime/src/PeerSync.rs:48`）。
+- `CoreVersion`、`Protocol` 与 `DeviceSpace` 不要求存储提供方（`core/crates/node/runtime/src/PeerSync.rs:22`）。
+- `SyncApplyImmediateBindingOperation` 不要求存储提供方（`core/crates/node/runtime/src/PeerSync.rs:39`）。
+- 未知方法返回 `PEER_SYNC_METHOD_DENIED`（`core/crates/node/runtime/src/PeerSync.rs:71`）。
+- `SyncApplyOperations` 要求携带 operations 数组（`core/crates/node/runtime/src/PeerSync.rs:75`）。
+- 快照读取与修复校验类型化信封，否则返回 `PEER_SYNC_INVALID_SNAPSHOT`（`core/crates/node/runtime/src/PeerSync.rs:94`）。
+- `PeerSyncPushMethod` 只允许 `SyncReceiveBlob` 与 `SyncReceiveBlobs` 两种推送方法（`core/crates/node/runtime/src/PeerSync.rs:126`）。
 - `SyncRequest` 含 limit 与 force 两个字段，且拒绝未知字段（`core/crates/node/runtime/src/PeerSync.rs:9`）。
 - `SyncProgress` 在本地经 `peerProgress` 应答（`core/crates/node/runtime/src/CoreNodeRouter.rs:1962`）。
 - `SyncRequest` 经 `synchronizeRequestedPeer` 处理（`core/crates/node/runtime/src/CoreNodeRouter.rs:1977`）。
-- 对 SpaceBinding 的路由调用走 `callSpaceWithOrigin`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2024`）。
-- 对 SpaceRoute 的路由调用先验权再走 `localCore.callSpace`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2031`）。
-- 其他路由类型的调用走 `executeLocalCall`，未到达目标时转发（`core/crates/node/runtime/src/CoreNodeRouter.rs:2035`）。
-- 共享客户端的 `call` 解析生成的 Core 调用路由与目标节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:2170`）。
+- 对 SpaceBinding 的路由调用走 `callSpaceWithOrigin`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2036`）。
+- 对 SpaceRoute 的路由调用先验权再走 `localCore.callSpace`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2043`）。
+- 其他路由类型的调用走 `executeLocalCall`，未到达目标时转发（`core/crates/node/runtime/src/CoreNodeRouter.rs:2047`）。
+- 共享客户端的 `call` 解析生成的 Core 调用路由与目标节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:2182`）。
 
 ### 节点身份、配对与会话准入：NodeSpaceService
 
@@ -304,13 +304,13 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - CoreNodeRouter 的 `prepareCreationBinding` — 创建或保持执行绑定（`core/crates/node/runtime/src/CoreNodeRouter.rs:945`）
 - CoreNodeRouter 的 `callNode` — 直发节点调用，`NODE_SPACE_TARGET` 不中继（`core/crates/node/runtime/src/CoreNodeRouter.rs:824`）
 - CoreNodeRouter 的 `routedCall` — 处理到达本节点的路由调用（`core/crates/node/runtime/src/CoreNodeRouter.rs:1920`）
-- CoreNodeRouter 的 `routedWatchSnapshot` — 路由 watch 快照的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2047`）
-- CoreNodeRouter 的 `routedWatch` — 路由 watch 流的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2077`）
-- CoreNodeRouter 的 `routedOpenPush` — 路由推送会话的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2128`）
+- CoreNodeRouter 的 `routedWatchSnapshot` — 路由 watch 快照的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2059`）
+- CoreNodeRouter 的 `routedWatch` — 路由 watch 流的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2089`）
+- CoreNodeRouter 的 `routedOpenPush` — 路由推送会话的入口（`core/crates/node/runtime/src/CoreNodeRouter.rs:2140`）
 - CoreNodeRouter 的 `watchBindingFlow` — 为逻辑 watch 派生泵任务（`core/crates/node/runtime/src/CoreNodeRouter.rs:1374`）
 - CoreNodeRouter 的 `pumpBindingFlow` — 每段重解析绑定并泵送事件流（`core/crates/node/runtime/src/CoreNodeRouter.rs:1412`）
-- CoreNodeRouter 的 `shouldRoute` — 决定一次调用是否跨节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:2390`）
-- CoreNodeRouter 的 `shouldUseLocalWatchSource` — 决定一次 watch 是否用本地源（`core/crates/node/runtime/src/CoreNodeRouter.rs:2452`）
+- CoreNodeRouter 的 `shouldRoute` — 决定一次调用是否跨节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:2402`）
+- CoreNodeRouter 的 `shouldUseLocalWatchSource` — 决定一次 watch 是否用本地源（`core/crates/node/runtime/src/CoreNodeRouter.rs:2464`）
 - CoreNodeRouter 的 `nodeIsReachable` — 判断节点可达性（`core/crates/node/runtime/src/CoreNodeRouter.rs:626`）
 - CoreNodeRouter 的 `nodeRoutePlan` — 计算到目标节点的中继计划（`core/crates/node/runtime/src/CoreNodeRouter.rs:641`）
 - CoreNodeRouter 的 `routeTtl` — ttl 等于 Space 成员数（`core/crates/node/runtime/src/CoreNodeRouter.rs:1856`）
@@ -325,17 +325,17 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - SpaceRuntime 的 `watch` — 本地打开 Space 监听流（`core/crates/node/runtime/src/SpaceRuntime.rs:128`）
 - SpaceRuntime 的 `openPush` — 本地打开 Space 推送会话（`core/crates/node/runtime/src/SpaceRuntime.rs:217`）
 - SpaceStreamPool 的 `adopt` — 只在流不存在时登记内嵌流（`core/crates/node/runtime/src/SpaceRuntime.rs:30`）
-- `PeerSyncMethod` — 19 种对端同步方法（`core/crates/node/runtime/src/PeerSync.rs:14`）
-- PeerSyncMethod 的 `requiresStorageProvider` — 判断方法是否要求存储提供方（`core/crates/node/runtime/src/PeerSync.rs:40`）
-- PeerSyncMethod 的 `fromRequest` — 解析同步请求并校验参数信封（`core/crates/node/runtime/src/PeerSync.rs:57`）
-- `SpacePersistenceSyncService` — 可达成员间的持久化同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:180`）
-- SpacePersistenceSyncService 的 `synchronizeOnce` — 执行一轮同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:402`）
-- SpacePersistenceSyncService 的 `synchronizePeer` — 与一个对端同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:592`）
-- SpacePersistenceSyncService 的 `pairedPeerPassRequired` — 先校验配对授权快照头再决定是否探针时钟（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:731`）
-- SpacePersistenceSyncService 的 `synchronizeDomains` — 双向对账时钟并复制操作（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:930`）
-- SpacePersistenceSyncService 的 `exchangePairedDeviceSpaceProjection` — 交换对端 Space 投影（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1084`）
-- SpacePersistenceSyncService 的 `transferBlob` — 按 64 KiB 分块传输 blob（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1268`）
-- SpacePersistenceSyncService 的 `scheduleSynchronization` — 合并触发原因后排队同步任务（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1322`）
+- `PeerSyncMethod` — 20 种对端同步方法（`core/crates/node/runtime/src/PeerSync.rs:21`）
+- PeerSyncMethod 的 `requiresStorageProvider` — 判断方法是否要求存储提供方（`core/crates/node/runtime/src/PeerSync.rs:48`）
+- PeerSyncMethod 的 `fromRequest` — 解析同步请求并校验参数信封（`core/crates/node/runtime/src/PeerSync.rs:65`）
+- `SpacePersistenceSyncService` — 可达成员间的持久化同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:182`）
+- SpacePersistenceSyncService 的 `synchronizeOnce` — 执行一轮同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:404`）
+- SpacePersistenceSyncService 的 `synchronizePeer` — 与一个对端同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:594`）
+- SpacePersistenceSyncService 的 `pairedPeerPassRequired` — 先校验配对授权快照头再决定是否探针时钟（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:733`）
+- SpacePersistenceSyncService 的 `synchronizeDomains` — 双向对账时钟并复制操作（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:932`）
+- SpacePersistenceSyncService 的 `exchangePairedDeviceSpaceProjection` — 交换对端 Space 投影（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1089`）
+- SpacePersistenceSyncService 的 `transferBlobs`（旧 `transferBlob`）— 按来源分组分批传输 blob（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1265`）
+- SpacePersistenceSyncService 的 `scheduleSynchronization` — 合并触发原因后排队同步任务（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1377`）
 - `NodeSpaceService` — 无应用执行运行时的设备的轻量组装（`core/crates/node/runtime/src/NodeSpaceService.rs:514`）
 - NodeSpaceService 的 `initialize` — 校验本地身份并置协议版本（`core/crates/node/runtime/src/NodeSpaceService.rs:531`）
 - NodeSpaceService 的 `dispatchPeerSpaceCall` — 分发对端 Space 调用（`core/crates/node/runtime/src/NodeSpaceService.rs:368`）
@@ -355,20 +355,20 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 6. 验权：否则按 Caller 或 Target 主体校验 `nodeHasCapability`（`core/crates/node/runtime/src/CoreNodeRouter.rs:530`）。
 7. 本地执行：目标为本节点时走 `localCore.callSpace`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1015`）。
 8. 跨节点执行：目标为远端时经 `callNodeWithKindAndOrigin` 以 SpaceRoute 类型发往目标节点（`core/crates/node/runtime/src/CoreNodeRouter.rs:1017`）。
-9. 中继：ttl 为 0 时返回 `CORE_NODE_ROUTE_TTL_EXHAUSTED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:739`）。
-10. 中继：每转发一跳把 `ttl` 减 1（`core/crates/node/runtime/src/CoreNodeRouter.rs:750`）。
+9. 中继：ttl 为 0 时返回 `CORE_NODE_ROUTE_TTL_EXHAUSTED`（`core/crates/node/runtime/src/CoreNodeRouter.rs:737`）。
+10. 中继：每转发一跳把 `ttl` 减 1（`core/crates/node/runtime/src/CoreNodeRouter.rs:748`）。
 11. 到达目标：路由调用入口先校验 `requireRoutableTarget`（`core/crates/node/runtime/src/CoreNodeRouter.rs:1929`）。
-12. 目标执行：对 SpaceBinding 的路由调用走 `callSpaceWithOrigin`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2024`），对 SpaceRoute 先验权再走 `localCore.callSpace`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2031`）。
-13. 目标执行：其他路由类型的调用走 `executeLocalCall`，未到达目标时转发（`core/crates/node/runtime/src/CoreNodeRouter.rs:2035`）。
-14. 逻辑监听：Binding 目标的 `watch` 经 `watchBindingFlow` 打开绑定流（`core/crates/node/runtime/src/CoreNodeRouter.rs:2343`）。
+12. 目标执行：对 SpaceBinding 的路由调用走 `callSpaceWithOrigin`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2036`），对 SpaceRoute 先验权再走 `localCore.callSpace`（`core/crates/node/runtime/src/CoreNodeRouter.rs:2043`）。
+13. 目标执行：其他路由类型的调用走 `executeLocalCall`，未到达目标时转发（`core/crates/node/runtime/src/CoreNodeRouter.rs:2047`）。
+14. 逻辑监听：Binding 目标的 `watch` 经 `watchBindingFlow` 打开绑定流（`core/crates/node/runtime/src/CoreNodeRouter.rs:2355`）。
 15. 泵送：绑定流泵每段开始重新解析 `effectiveBinding`，路由或对端变化时重开底层流（`core/crates/node/runtime/src/CoreNodeRouter.rs:1431`）。
-16. 同步启动：`start` 初始化 Space 存储、订阅同步变更并启动工作区扫描器与对端变化 watcher（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:235`）。
-17. 同步一轮：`synchronizeOnce` 先检查被移除设备，再扫描工作区文件、发布连接状态并投递离场收据（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:402`）。
-18. 对端同步：目标不可达时返回 `CORE_NODE_UNREACHABLE`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:594`）。
-19. 权威：权威更新送到非存储成员，包括 `grants` 与 `revocations`，且不推进业务复制时钟（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:636`）。
-20. 偏好：设备偏好 `preferences` 提供给每一个已准入成员，偏好时钟与载荷与业务副本时钟分离（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:662`）。
-21. 业务复制：双端不均为存储提供方时，`storageReplicationAllowed` 不通过，返回 Ok(false)，不做业务复制（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:941`）。
-22. 域同步：`synchronizeDomains` 双向对账时钟并复制操作（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:930`）。
+16. 同步启动：`start` 初始化 Space 存储、订阅同步变更并启动工作区扫描器与对端变化 watcher（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`）。
+17. 同步一轮：`synchronizeOnce` 先检查被移除设备，再扫描工作区文件、发布连接状态并投递离场收据（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:404`）。
+18. 对端同步：目标不可达时返回 `CORE_NODE_UNREACHABLE`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:596`）。
+19. 权威：权威更新送到非存储成员，包括 `grants` 与 `revocations`，且不推进业务复制时钟（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:638`）。
+20. 偏好：设备偏好 `preferences` 提供给每一个已准入成员，偏好时钟与载荷与业务副本时钟分离（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:664`）。
+21. 业务复制：双端不均为存储提供方时，`storageReplicationAllowed` 不通过，返回 Ok(false)，不做业务复制（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:944`）。
+22. 域同步：`synchronizeDomains` 双向对账时钟并复制操作（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:932`）。
 23. 入群审批：直接调用 join 返回 `SPACE_JOIN_APPROVAL_REQUIRED`，要求先提交入群申请等本地审批（`core/crates/node/runtime/src/NodeSpaceService.rs:391`）。
 24. 准入：`observePeerSpaceSnapshot` 校验对方档案与策略，未授权成员报错（`core/crates/node/runtime/src/NodeSpaceService.rs:427`）。
 25. 控制交换：`acceptSpaceControlCall` 按方法名分发三种控制方法（`core/crates/node/runtime/src/NodeSpaceService.rs:740`）。
