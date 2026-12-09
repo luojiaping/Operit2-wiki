@@ -54,7 +54,7 @@ date: 2026-11-11
 - generate_declaration_file 为 storage.d.ts 追加 storage.generated 的类型重导出列表（core/crates/plugin/codegen/src/declarations.rs:212）。
 - `build_type_catalog` 按 Rust 类型名索引每个公开 SDK 类型的目标 TypeScript 模块与路径（core/crates/plugin/codegen/src/declarations.rs:227）。
 - 同一 Rust 类型被多个模块声明时 build_type_catalog 断言失败（core/crates/plugin/codegen/src/declarations.rs:244）。
-- EmitContext 的 `new` 把 impl 按 self 类型归档（core/crates/plugin/codegen/src/declarations.rs:323）。
+- EmitContext 的 `new` 把 impl 按 self 类型归档（core/crates/plugin/codegen/src/declarations.rs:318）。
 - EmitContext::new 把 CoreHost trait 单独收进 root_traits（core/crates/plugin/codegen/src/declarations.rs:333）。
 - EmitContext::new 把其余公开声明按推断的 TypeScript 路径登记（core/crates/plugin/codegen/src/declarations.rs:340）。
 - EmitContext 的 `emit` 在输出头部写 `Generated from operit-plugin-sdk Rust declarations.`，并为跨模块类型补 import type 行（core/crates/plugin/codegen/src/declarations.rs:372）。

@@ -133,31 +133,31 @@
   },
   {
     "fact": "桥接在 Android 上依赖 operit-host-android-native，路径指向 hosts/android",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:64"
-  },
-  {
-    "fact": "桥接在 Windows 上依赖 operit-host-windows-native，路径指向 hosts/windows",
     "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:68"
   },
   {
+    "fact": "桥接在 Windows 上依赖 operit-host-windows-native，路径指向 hosts/windows",
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:72"
+  },
+  {
     "fact": "桥接在 Linux 上依赖 operit-host-linux-native，路径指向 hosts/linux",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:71"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:75"
   },
   {
     "fact": "桥接在 OpenHarmony 上依赖 operit-host-ohos-native，路径指向 hosts/ohos",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:74"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:78"
   },
   {
     "fact": "桥接在 iOS 上依赖 operit-host-ios-native，路径指向 hosts/ios",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:77"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:81"
   },
   {
     "fact": "桥接在 macOS 上依赖 operit-host-macos-native，带 arm64-runtime 特性",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:80"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:84"
   },
   {
     "fact": "桥接在 wasm32 上依赖 operit-host-web，路径指向 hosts/web",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:85"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:89"
   },
   {
     "fact": "在非 Android、非 OpenHarmony 平台上，BridgeExports 导出 operit_flutter_bridge_create 创建引用计数的 runtime",

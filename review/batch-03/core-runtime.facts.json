@@ -141,7 +141,7 @@
   },
   {
     "fact": "onCreate 先配置 OpenMP 环境再清理退出时删除文件，清理失败时返回错误中断启动。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:343"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:315"
   },
   {
     "fact": "onCreate 依次初始化 WorkManager、AIMessageManager、JSON 序列化器、应用语言与 Android 权限偏好。",
@@ -149,7 +149,7 @@
   },
   {
     "fact": "onCreate 打开 AppDatabase、迁移主题外观并预加载数据库。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:366"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:315"
   },
   {
     "fact": "onCreate 调用 toolHandler.registerDefaultTools 注册默认工具。",
@@ -196,48 +196,48 @@
     "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:472"
   },
   {
-    "fact": "dispatchPluginLoading 先认领初始包注册表加载，已被认领时直接返回 Ok。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:499"
+    "fact": "dispatchPluginLoading 先初始化内置插件偏好，再认领初始包注册表加载，已被认领时直接返回 Ok。",
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:486"
   },
   {
     "fact": "dispatchPluginLoading 在缺少 hostRuntimeTaskSchedulerHost 时把 readiness 标记为失败并返回错误。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:492"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:498"
   },
   {
     "fact": "插件启动任务先调 reloadRegistry 重载包注册表，失败时标记 readiness 失败并记错误日志。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:503"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:509"
   },
   {
     "fact": "插件启动任务用 MCPStarter::startAllDeployedPluginsWithTimeout 启动已部署插件，超时秒数取自 ApiPreferences::getMcpStartupTimeoutSeconds。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:525"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:531"
   },
   {
     "fact": "插件启动任务以 operit-plugin-startup 为名提交给 Host 运行时任务调度器。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:538"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:544"
   },
   {
     "fact": "pluginLoadingProgressFlow 返回包与插件加载进度流。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:549"
-  },
-  {
-    "fact": "skipPluginLoading 隐藏加载遮罩但不停止加载会话。",
     "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:555"
   },
   {
-    "fact": "aiToolHandler 返回本运行时拥有的工具处理器。",
+    "fact": "skipPluginLoading 隐藏加载遮罩但不停止加载会话。",
     "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:561"
   },
   {
+    "fact": "aiToolHandler 返回本运行时拥有的工具处理器。",
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:567"
+  },
+  {
     "fact": "mcpRepository 用本运行时 Host 与工具支持创建 MCPRepository。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:572"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:578"
   },
   {
     "fact": "skillRepository 用本运行时 Host 与工具支持创建 SkillRepository。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:625"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:631"
   },
   {
     "fact": "getExtensionCatalogSnapshot 返回一份归一化本地扩展目录快照。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:638"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:644"
   },
   {
     "fact": "getExtensionScopes 按 kind 分 package 与 skill 等类别处理。",
@@ -249,11 +249,11 @@
   },
   {
     "fact": "themeConfigManager 在缺少 RuntimeStorageHost 时返回错误。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:711"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:717"
   },
   {
     "fact": "packageManager 返回工具处理器拥有的共享包管理器。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:719"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:725"
   },
   {
     "fact": "installMarketArtifact 拒绝含 / 或 \\ 或不是纯文件名的文件名。",
@@ -273,111 +273,111 @@
   },
   {
     "fact": "active_package_names 返回本应用运行时中启用的包名。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:755"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:761"
   },
   {
     "fact": "test_model_connection 使用 providerRuntimeContext 测试一个模型连接。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:828"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:834"
   },
   {
     "fact": "checkApplicationUpdate 使用 ApplicationUpdateManager 与 systemOperationHost 检查应用更新。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:901"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:907"
   },
   {
     "fact": "applicationUpdateProgressFlow 观测 Host 下载进度而不暴露 URL 或原生文件路径。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:910"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:916"
   },
   {
     "fact": "downloadApplicationUpdate 下载选定版本并返回不透明原生回执。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:920"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:926"
   },
   {
     "fact": "installApplicationUpdate 在 Core 内解析回执并经本地 Host 准备安装。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:969"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:975"
   },
   {
     "fact": "coreVersion 返回编译进 runtime crate 的 CORE_VERSION。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:980"
-  },
-  {
-    "fact": "logEntries 与 logText 分别返回内存中的应用日志条目与日志文件文本。",
     "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:986"
   },
   {
-    "fact": "packageLogText 返回包管理器日志文件文本。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:998"
+    "fact": "logEntries 与 logText 分别返回内存中的应用日志条目与日志文件文本。",
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:992"
   },
   {
-    "fact": "logFilePath 与 packageLogFilePath 返回两个日志文件路径。",
+    "fact": "packageLogText 返回包管理器日志文件文本。",
     "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1004"
   },
   {
+    "fact": "logFilePath 与 packageLogFilePath 返回两个日志文件路径。",
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1010"
+  },
+  {
     "fact": "operitRootPath 返回用户可见的 Operit 根目录路径并确保目录存在。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1016"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1022"
   },
   {
     "fact": "exportsPath 返回导出用户产物的目录路径并确保目录存在。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1024"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1030"
   },
   {
     "fact": "cleanOnExitPath 返回退出时清理维护所用文件的目录路径并确保目录存在。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1032"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1038"
   },
   {
     "fact": "syncClock 返回同步回执与 stateSummary 摘要。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1097"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1101"
   },
   {
     "fact": "syncClock 还返回待处理操作数与 id、待传 blob 与错误列表。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1098"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1102"
   },
   {
     "fact": "syncClockDigest 返回同步摘要。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1142"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1146"
   },
   {
     "fact": "syncOperationsSince 从 clock JSON 读取 includeProgress 标志并校验 receipt。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1163"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1167"
   },
   {
     "fact": "syncApplyOperations 先经 RuntimeFileSyncStore 把文件类操作水合为原始操作，失败的记入 errors 与 failedOperationIds。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1203"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1198"
   },
   {
     "fact": "syncApplyOperations 把操作接收进 journal 后应用待处理操作。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1211"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1205"
   },
   {
     "fact": "syncApplyOperations 最后发布已应用变更。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1262"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1228"
   },
   {
     "fact": "syncApplyImmediateBindingOperation 对单个路由传输的 Binding 操作直接应用，不移动持久同步时钟。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1255"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1245"
   },
   {
     "fact": "dispatchSynchronizedChatChanges 对有活跃本地流的聊天跳过刷新。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1314"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1273"
   },
   {
     "fact": "dispatchSynchronizedChatChanges 对无活跃本地流的聊天调用 refreshChatMessagesFromPersistence 刷新。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1301"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1291"
   },
   {
     "fact": "dispatchSynchronizedChatChanges 在缺少任务调度 Host 时返回错误。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1288"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1278"
   },
   {
     "fact": "syncBlobExists 检查本地 blob 是否存在而不读内容，保留各文件的独立失败。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1312"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1302"
   },
   {
     "fact": "syncReadBlobChunk 读取一个有界同步 blob 分块供传给另一 CoreNode。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1321"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1311"
   },
   {
     "fact": "ThemePreviewAsset 是只交给预览界面的内存资产，不是库记录，预览 API 从不写入它。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:76"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:81"
   },
   {
     "fact": "ThemePreviewAsset 的 bytes 经 serde_bytes 以 MessagePack 二进制穿越 CoreLink 边界。",
@@ -389,111 +389,111 @@
   },
   {
     "fact": "previewToolPkgTheme 要求模板由该 ToolPkg 声明，否则返回 Theme template is not declared by this ToolPkg 错误。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1378"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1368"
   },
   {
     "fact": "validateThemeArchive 在归档中按 theme_id 查找模板，找不到时返回 Selected theme template is not declared by this ToolPkg 错误。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1394"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1384"
   },
   {
     "fact": "previewThemeArchive 只把 preview.png 与 assets/ 下的文件收进预览资产。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1345"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1335"
   },
   {
     "fact": "runtimeSyncOperationStore 用 RUNTIME_SYNC_DIR_PATH 创建本应用实例拥有的持久同步操作存储。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1399"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1389"
   },
   {
     "fact": "runtimeBindingStore 创建本应用实例拥有的 Binding 存储。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1411"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1401"
   },
   {
     "fact": "runtimeNetworkControlStore 创建本应用实例拥有的同步 Space 授权与控制存储。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1420"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1410"
   },
   {
     "fact": "runtimeFileSyncStore 创建本应用实例拥有的内容寻址运行时文件存储。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1443"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1433"
   },
   {
     "fact": "pluginSqliteHost 要求已注册的运行时 SQLite Host，用于插件存储同步。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1455"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1445"
   },
   {
     "fact": "applyNonPreferenceSyncOperation 只处理 RUNTIME_FILE_SYNC_DOMAIN 下 file 实体的 upsert 与 delete 操作。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1472"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1462"
   },
   {
     "fact": "applyNonPreferenceSyncOperation 对其他域、实体或操作返回 unsupported sync operation 错误。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1490"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1480"
   },
   {
     "fact": "synchronizationDataset 按域解析数据集：聊天走 synchronizedChatId，插件存储走 PluginStorage::syncDatasetPath，网络控制走 spaceId，其余用 (entityType, entityId)。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1497"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1487"
   },
   {
     "fact": "synchronizedChatId 只在 CHAT_SYNC_DOMAIN 下返回聊天 id；message 实体按冒号切分出聊天 id。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1508"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1498"
   },
   {
     "fact": "单元测试 preview_asset_bytes_use_messagepack_binary 校验主题预览资产可转为 CoreValue 映射。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1555"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1545"
   },
   {
     "fact": "该测试断言 bytes 字段转为 CoreValue::Bytes。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1564"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1554"
   },
   {
     "fact": "importA2AConfig 把可移植 A2A 连接定义导入扩展与包注册表。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:578"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:584"
   },
   {
     "fact": "getA2AConfig 读取已保存的连接清单供编辑或导出。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:586"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:592"
   },
   {
     "fact": "discoverA2AAgent 在用户保存连接前获取并校验 Agent Card。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:593"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:599"
   },
   {
     "fact": "setA2AEnabled 通过规范的归属记录启用或禁用已安装的 A2A 包。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:601"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:607"
   },
   {
     "fact": "deleteA2A 删除 A2A 安装并移除其包工具。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:609"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:615"
   },
   {
     "fact": "invokeA2A 执行已安装包的工具所用的同一批 A2A 操作。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:617"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:623"
   },
   {
     "fact": "extensionCatalogRevisionFlow 观测本地操作与设备空间同步带来的扩展目录变更。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:631"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:637"
   },
   {
     "fact": "checkExtensionCatalogUpdates 把已安装市场条目与最新发布版本对照检查。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:646"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:652"
   },
   {
     "fact": "deleteExtensionCatalogDiagnostic 在重新设计的卡片确认后删除一条包管理器诊断。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:655"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:661"
   },
   {
     "fact": "inputMenuToggleBridge 创建由本应用工具包运行时支撑的输入菜单桥。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:698"
-  },
-  {
-    "fact": "chatComposerSlotBridge 创建由 Host 组合的聊天输入框槽位桥。",
     "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:704"
   },
   {
+    "fact": "chatComposerSlotBridge 创建由 Host 组合的聊天输入框槽位桥。",
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:710"
+  },
+  {
     "fact": "getInstalledMarketVersions 返回仍已安装插件的市场条目与版本标记。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:738"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:744"
   },
   {
     "fact": "installMarketEntry 安装市场条目并把成功安装的版本持久化进 Core。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:744"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:750"
   },
   {
     "fact": "AIMessageManager 是无字段的单元 struct。",
@@ -573,171 +573,171 @@
   },
   {
     "fact": "sendMessage 的流式开关取自 ApiPreferences 的 disableStreamOutput，缺省为 false 即开启流式。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:431"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:428"
   },
   {
     "fact": "预发送钩子等待期间操作被取消时，sendMessage 返回 RequestCancelled。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:489"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:486"
   },
   {
     "fact": "resume 为 true 时 sendMessage 调用 EnhancedAIService::resume，否则调用 sendMessageWithConfiguration。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:493"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:490"
   },
   {
     "fact": "Provider 返回流后先登记到操作记录，未登记成功时关闭流并返回 RequestCancelled。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:523"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:520"
   },
   {
     "fact": "响应清理以 ai-message-manager-response-cleanup 为名提交给 Host 任务调度器，收完流后结束操作。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:531"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:528"
   },
   {
     "fact": "清理任务提交失败时取消本次操作并返回 RequestFailed。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:541"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:538"
   },
   {
     "fact": "summarizeMemory 只汇总上一次 summary 之后的用户与 AI 消息。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:588"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:562"
   },
   {
     "fact": "待汇总消息为空时 summarizeMemory 返回 Ok(None)。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:602"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:599"
   },
   {
     "fact": "summarizeMemory 在 autoContinue 为 true 时在摘要后追加中文继续句。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:635"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:632"
   },
   {
     "fact": "摘要消息的输入/输出 token 取自生成摘要返回的 usage（input/output/cached_input）。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:651"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:648"
   },
   {
     "fact": "summarizeMemory 返回 sender 为 summary 的 ChatMessage。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:643"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:640"
   },
   {
     "fact": "shouldGenerateSummary 要求开启摘要、maxTokens 大于 0 且当前 token 占比达到 tokenUsageThreshold。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:707"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:704"
   },
   {
     "fact": "getMemoryFromMessages 从最后一条 summary 消息起取相关消息，无 summary 时取全部消息。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:713"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:710"
   },
   {
     "fact": "isolateParticipants 开启时，getMemoryFromMessages 按持久化参与者 id 区分己方与他人消息，他人发言转为 [From role: 名字] 的用户回合。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:728"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:725"
   },
   {
     "fact": "isolateParticipants 开启时，AI 消息缺持久化作者或缺展示身份时 getMemoryFromMessages 返回错误。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:726"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:723"
   },
   {
     "fact": "labelUserMessages 开启时，getMemoryFromMessages 给用户消息加 [From user] 前缀。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:750"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:747"
   },
   {
     "fact": "getMemoryFromMessages 把 sender 为 summary 的消息转为 SUMMARY 回合。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:754"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:751"
   },
   {
-    "fact": "assistantPromptTurnsFromParts 把 Markdown、Thinking、Status 部分累积为 ASSISTANT 回合，遇到 ToolCall 时先 flush 已累积文本。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:780"
+    "fact": "assistantPromptTurnsFromParts 把消息的规范 parts 原样装入单个 ASSISTANT 回合，不再转成文本协议。",
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:777"
   },
   {
-    "fact": "ToolCall 部分转为带 tool_name 的 TOOL_CALL 回合。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:797"
+    "fact": "ToolCall 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_CALL 回合。",
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:777"
   },
   {
-    "fact": "ToolResult 部分转为带 tool_name 的 TOOL_RESULT 回合。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:812"
+    "fact": "ToolResult 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_RESULT 回合。",
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:777"
   },
   {
     "fact": "buildReplyTag 把回复内容截断到 100 字符并加省略号。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:836"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:782"
   },
   {
     "fact": "buildAttachmentTag 对同步附件用 nodeId 拼 `VfsPath::nodePath` 地址，经 `localFilePath` 解析本机副本路径。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:885"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:831"
   },
   {
     "fact": "非本节点附件直接返回普通 attachment 标签，不读文件 Host。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:890"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:836"
   },
   {
     "fact": "直接图片附件失败时记错误日志并回退为普通附件，不中止整次发送。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:913"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:859"
   },
   {
     "fact": "直接音频附件经 buildDirectMediaAttachmentTag 生成媒体链接。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:926"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:872"
   },
   {
     "fact": "直接视频附件经 buildDirectMediaAttachmentTag 生成媒体链接。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:934"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:880"
   },
   {
     "fact": "直接图片附件注册要求 VFS，读不到字节或文件为空时报错；经 fileResource 与 FileSource::readBytes 读取。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:970"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:916"
   },
   {
     "fact": "图片池返回 imageId 为 error 时直接图片附件注册失败。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:979"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:925"
   },
   {
     "fact": "附件属性含 id、filename、type，nodeId 非空时加 node_id。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1047"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:993"
   },
   {
     "fact": "工具路径以 /app/、/operitapp/、/mnt/、/virtual/ 开头时附件属性加 path，fileSize 大于 0 时加 size。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1059"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1005"
   },
   {
     "fact": "cancelCurrentOperation 取消最近活跃聊天的操作。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1160"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1063"
   },
   {
     "fact": "cancelOperation 把空 chatId 当作默认聊天键。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1169"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1072"
   },
   {
     "fact": "cancelOperationForId 先从注册表取走操作，无操作时直接返回 Ok。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1174"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1077"
   },
   {
     "fact": "取消时立即调用 cancellationToken.cancel()。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1187"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1090"
   },
   {
     "fact": "取消时关闭 operation.responseStream。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1201"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1104"
   },
   {
     "fact": "取消最后调用 enhancedAiService.cancelConversation 并返回其结果。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1203"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1106"
   },
   {
     "fact": "cancelAllOperations 快照当前全部操作并逐个按 id 取消。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1219"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1122"
   },
   {
     "fact": "cancelAllOperations 把各聊天的取消错误用分号连接后返回。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1224"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1127"
   },
   {
     "fact": "appendConversationReview 把对话回顾上限控制在 100 条：超限时保留前 30 条与后 70 条，中间省略并注明条数。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1271"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1150"
   },
   {
-    "fact": "cleanSummarySourceMessage 去掉 meta 标签、AI 消息的 think 内容与媒体链接。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1315"
+    "fact": "cleanSummarySourceMessage 对 AI 消息经 condenseAssistantMessageForReview 取回顾文本（空结果返回空串），对其他消息去掉 memory 标签块与媒体链接。",
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1186"
   },
   {
     "fact": "condenseAssistantMessageForReview 丢弃 Thinking 部分。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1348"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1222"
   },
   {
     "fact": "condenseAssistantMessageForReview 超过 25 段时只保留前 12 段与后 10 段并注明省略段数。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1348"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1222"
   },
   {
     "fact": "messageTimingNow 记录当前毫秒时间戳。",
@@ -749,7 +749,7 @@
   },
   {
     "fact": "calculateStableContextWindow 委托 calculateStableContextWindowWithBreakdown 估算窗口，该方法经 getMemoryFromMessages 生成记忆后调用 estimateRequestWindowFromMemoryWithBreakdown。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:663"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:660"
   },
   {
     "fact": "VFS 缺失时，newWithContext 在 hostManager.vfs() 处用 expect 直接 panic（无条件）。截至基线 f350c23，聊天初始化经 hostManager.vfs().expect(\"Chat runtime requires VFS\")（OperitApplication.rs:202）要求 VFS。",

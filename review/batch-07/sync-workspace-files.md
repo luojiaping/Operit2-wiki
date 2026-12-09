@@ -23,9 +23,9 @@ date: 2026-11-11
 - `MANAGED_FILE_ROOTS` — 三个受管存储根与其 VFS 入口的配对：`workspaces`、产出目录与旧附件目录。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:96`
 - `POLICY_PATH` — 策略文件相对路径 `.operit/sync.json`。`core/crates/persistence/store/src/FileSyncPolicy.rs:11`
 - 主入口函数：WorkspaceFileSyncStore 的 `scan`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:216`
-- 主入口函数：WorkspaceFileSyncStore 的 `trackPaths`，在写入前登记重扫意图，不直接扫描。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:242`
+- 主入口函数：WorkspaceFileSyncStore 的 `trackPaths`，在写入前登记重扫意图，不直接扫描。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:256`
 - 数据流向一句话：受管目录文件经扫描比对修改时间与大小，变化生成 `upsert` 或 `delete`。`docs/workspace-file-sync.md:68`
-- 数据流向一句话：接收端按本地订阅与策略接受或推迟入站文件，推迟的文件进入 `deferred`，已订阅目录中符合策略的才重新变得可传输。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:754`
+- 数据流向一句话：接收端按本地订阅与策略接受或推迟入站文件，推迟的文件进入 `deferred`，已订阅目录中符合策略的才重新变得可传输。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:783`
 
 ## 核心机制
 
@@ -36,13 +36,13 @@ date: 2026-11-11
 - WorkspaceFileSyncStore 的 `manages` 在路径以受管根加斜杠开头时返回真。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:117`
 - WorkspaceFileSyncStore 的 `affectedBy` 覆盖受管路径与其祖先路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:123`
 - WorkspaceFileSyncStore 的 `owns` 在操作域为 `RUNTIME_FILE_SYNC_DOMAIN` 且 `manages` 覆盖 `entityId` 时判定归属。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:111`
-- scanUnlocked 对每个受管根下的目录条目调用 FileSyncPolicy 的 `loadForScan` 加载该目录的策略。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:373`
-- `managedDirectory` 取受管根下第一段作为拥有该文件的受管目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:957`
+- scanUnlocked 对每个受管根下的目录条目调用 FileSyncPolicy 的 `loadForScan` 加载该目录的策略。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:367`
+- `managedDirectory` 取受管根下第一段作为拥有该文件的受管目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:989`
 - `MANAGED_FILE_ROOTS` 把 `VFS_WORKSPACE_ROOT` 与 `WORKSPACE_DIR_PATH` 配对。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:97`
 - `MANAGED_FILE_ROOTS` 把 `VFS_OUTPUT_ROOT` 与 `RUNTIME_CHAT_OUTPUTS_DIR_PATH` 配对。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:98`
 - `MANAGED_FILE_ROOTS` 把 `/operitapp/data/data/chat_attachments` 与 `LEGACY_CHAT_ATTACHMENTS_DIR_PATH` 配对。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:99`
-- `validatePath` 要求路径属于受管路径且所有权为 `Space`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:972`
-- `validateFilePath` 要求受管文件属于某个受管目录，不接受目录本身作为文件路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:978`
+- `validatePath` 要求路径属于受管路径且所有权为 `Space`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1004`
+- `validateFilePath` 要求受管文件属于某个受管目录，不接受目录本身作为文件路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1010`
 - FileSyncPolicy 的默认 `version` 为 1。`core/crates/persistence/store/src/FileSyncPolicy.rs:27`
 - FileSyncPolicy 的默认 `ignoreFiles` 为 [`.gitignore`]。`core/crates/persistence/store/src/FileSyncPolicy.rs:28`
 - FileSyncPolicy 的默认 `exclude` 含 `.git/`、`node_modules/`、`target/` 与 `build/`。`core/crates/persistence/store/src/FileSyncPolicy.rs:30`
@@ -65,8 +65,8 @@ date: 2026-11-11
 - `ignoreFiles` 含 `.gitignore` 时，includesForScan 沿路径的各级父目录读取 `.gitignore` 并追加规则。`core/crates/persistence/store/src/FileSyncPolicy.rs:135`
 - `ignored` 按规则顺序求值，后出现的白名单反选推翻前面的忽略。`core/crates/persistence/store/src/FileSyncPolicy.rs:220`
 - `isControl` 判定路径等于受管目录下的 .operit/sync.json 或 `.operit` 目录本身。`core/crates/persistence/store/src/FileSyncPolicy.rs:229`
-- scanUnlocked 中控制路径与定位文件不计入单文件限额与总量预算，直接进入待同步清单。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:396`
-- scanUnlocked 在扫描开始时忽略已有非便携路径的操作记录，并从文件清单、定位文件清单与推迟清单中剔除非便携路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:320`
+- scanUnlocked 中控制路径与定位文件不计入单文件限额与总量预算，直接进入待同步清单。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:393`
+- scanUnlocked 在扫描开始时从文件清单、定位文件清单与推迟清单中剔除非便携路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:334`
 - 被排除的目录在遍历前剪枝，不复制内容，也不逐文件生成定位索引。`docs/workspace-file-sync.md:107`
 - 不得整体排除存放附件和定位文件的 `.operit/`。`docs/workspace-file-sync.md:107`
 - 外部挂载目录 `/virtual/...` 与 `/data/...` 不会被扫描。`docs/workspace-file-sync.md:29`
@@ -74,8 +74,8 @@ date: 2026-11-11
 - 软链接、链接目录、失效链接、在 Windows 上的 junction/reparse point 以及非普通文件跳过，不跟随目标。`docs/workspace-file-sync.md:29`
 - 接收端也不通过已有链接读写文件。`docs/workspace-file-sync.md:29`
 - 所有平台共用文件名兼容规则：任一目录名或文件名含禁用字符、设备保留名、末尾空格/句点或超过 255 UTF-8 字节时，整个路径直接排除，不上传、下载或落盘；旧同步记录和待写入状态也忽略，不改名、不迁移引用、不生成删除通知。`docs/workspace-file-sync.md:80`
-- 目标路径上某组件已存在但不在目录列表中时，接收端报错 `Workspace synchronization will not follow a link`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:927`
-- checkDestination 在目标路径出现文件与目录类型冲突时报错 `Workspace file/directory conflict`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:924`
+- 目标路径上某组件已存在但不在目录列表中时，接收端报错 `Workspace synchronization will not follow a link`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:959`
+- checkDestination 在目标路径出现文件与目录类型冲突时报错 `Workspace file/directory conflict`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:956`
 - 排除文件继续保留在原设备，已有副本不会因为策略收紧而自动删除。`docs/workspace-file-sync.md:81`
 - 新增忽略规则、文件变大或超过总量预算只会停止自动复制，不会作为删除广播，也不清理其他设备已有副本。`docs/workspace-file-sync.md:56`
 - 取消忽略或放宽限额后，保留的远端最新状态可重新应用。`docs/workspace-file-sync.md:56`
@@ -83,29 +83,29 @@ date: 2026-11-11
 - 超限原件保留在本机，分享 `<原文件名>.operit-ref.json` 定位文件。`docs/workspace-file-sync.md:54`
 - FileReference 的 `format` 为 `operit_file_reference`，`version` 为 1。`core/crates/persistence/store/src/FileSyncPolicy.rs:257`
 - FileReference 的 `validate` 要求 `path` 以 `/app/`、`/operitapp/`、`/mnt/`、`/virtual/` 之一开头。`core/crates/persistence/store/src/FileSyncPolicy.rs:271`
-- `wantsBlob` 在申请 Blob 之前检查本地订阅与策略，避免先下载大文件再排除。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:747`
-- `wantsBlob` 对非便携路径直接返回假，不申请 Blob。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:748`
-- 被策略推迟的文件进入 `deferred`，`deferredBlobs` 只为已订阅目录返回符合本地策略的待传输文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:754`
-- `acceptsPolicyForScan` 对待接收文件用本地策略的 `maxFileBytes` 核对单文件上限。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:806` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:814`
-- acceptsPolicyForScan 把待接收文件大小与同目录下已收文件大小相加后与 `maxTotalBytes` 比较。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:831`
-- `acceptsPolicyForScan` 对非便携路径直接返回假，不核对本地策略限额。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:806`
-- materializeOperations 对非便携操作记为未应用，不校验路径、不落盘。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:609`
-- captureReference 在定位文件路径已被占用且内容与新定位不符时报错 `Reference path is occupied`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:544`
-- `removeLocalReference` 只删除本节点自己生成的定位文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:554`
+- `wantsBlob` 在申请 Blob 之前检查本地订阅与策略，避免先下载大文件再排除。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:776`
+- `wantsBlob` 对非便携路径直接返回假，不申请 Blob。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:776`
+- 被策略推迟的文件进入 `deferred`，`deferredBlobs` 只为已订阅目录返回符合本地策略的待传输文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:783`
+- `acceptsPolicyForScan` 对待接收文件用本地策略的 `maxFileBytes` 核对单文件上限。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:835` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:843`
+- acceptsPolicyForScan 把待接收文件大小与同目录下已收文件大小相加后与 `maxTotalBytes` 比较。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:860`
+- `acceptsPolicyForScan` 对非便携路径直接返回假，不核对本地策略限额。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:835`
+- materializeOperations 对非便携操作记为未应用，不校验路径、不落盘。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:629`
+- captureReference 在定位文件路径已被占用且内容与新定位不符时报错 `Reference path is occupied`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:564`
+- `removeLocalReference` 只删除本节点自己生成的定位文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:574`
 - 文件只按修改时间和大小判同，没有创建时间或定期内容哈希检查。`docs/workspace-file-sync.md:66`
 - 未变化的文件不读内容，文件有变化时只读取一次。`docs/workspace-file-sync.md:66`
 - `upsert` 携带源文件修改时间（Unix 微秒），接收端写入字节后恢复该时间。`docs/workspace-file-sync.md:67`
-- `writePending` 写入字节后按快照的 `modifiedAt` 调用 `setModifiedAt` 恢复修改时间。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:876` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:883`
+- `writePending` 写入字节后按快照的 `modifiedAt` 调用 `setModifiedAt` 恢复修改时间。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:908` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:915`
 - 文件内容改变生成 `upsert`，消失生成 `delete`，重命名表示旧路径删除、新路径写入。`docs/workspace-file-sync.md:68`
 - 删除优先于新增，以支持文件与目录之间切换。`docs/workspace-file-sync.md:68`
-- 扫描时先为被替换路径记 `tombstone` 再发布 `upsert`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:456`
+- 扫描时先为被替换路径记 `tombstone` 再发布 `upsert`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:453`
 - 收到文件后更新清单，不把远端内容当成新本地修改再次广播。`docs/workspace-file-sync.md:70`
 - 接收前先持久化待应用内容，异常退出后重放待应用写入。`docs/workspace-file-sync.md:71`
 - 扫描失败不发布缺失文件删除。`docs/workspace-file-sync.md:71`
-- 受管根不可用且清单中仍有该根下文件时，scanUnlocked 报错拒绝批量删除。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:365`
-- `scanRead` 经 `FileScan::read` 对 NotFound 与 PermissionDenied 跳过该路径并保留先前清单。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:527`
+- 受管根不可用且清单中仍有该根下文件时，scanUnlocked 报错拒绝批量删除。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:359`
+- `scanRead` 经 `FileScan::read` 对 NotFound 与 PermissionDenied 跳过该路径并保留先前清单。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:547`
 - 首次加入 Space 后重新登记设备已有的本体文件，避免旧操作日志不再导出而使本地文件无法分享。`docs/workspace-file-sync.md:72`
-- `trackPaths` 在写入前登记重扫意图，不直接扫描；应用写入由定时扫描发现。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:242`
+- `trackPaths` 在写入前登记重扫意图，不直接扫描；应用写入由定时扫描发现。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:256`
 - 定时扫描 2 秒起、空闲退避上限 5 秒，发现变更回到 2 秒；应用写入、终端与外部编辑器的修改由定时扫描统一发现。`docs/workspace-file-sync.md:63`
 - 关闭 Core 后不后台运行，重新启动时补扫。`docs/workspace-file-sync.md:63`
 - 停止 Space 同步服务时停止定时扫描。`docs/workspace-file-sync.md:73`
@@ -134,25 +134,25 @@ date: 2026-11-11
 - WorkspaceFileSyncStore 的 `affectedBy` — 覆盖受管路径与其祖先路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:123`
 - WorkspaceFileSyncStore 的 `owns` — 操作域为 `RUNTIME_FILE_SYNC_DOMAIN` 且 `manages` 覆盖 `entityId` 时判定归属。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:111`
 - WorkspaceFileSyncStore 的 `scan` — 只扫描受管根，不查挂载的 VFS 目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:216`
-- WorkspaceFileSyncStore 的 `scanUnlocked` — 执行一次完整扫描并返回变化数。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:320`
-- WorkspaceFileSyncStore 的 `collect` — 遍历每个受管子目录并按策略收集文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:569`
-- WorkspaceFileSyncStore 的 `trackPaths` — 在写入前登记重扫意图，不直接扫描；应用写入由定时扫描发现。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:242`
-- WorkspaceFileSyncStore 的 `applyOperation` — 落盘操作并追加操作记录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:594`
-- WorkspaceFileSyncStore 的 `materializeOperations` — 按批应用操作。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:609`
-- WorkspaceFileSyncStore 的 `applyUnlocked` — 按 `upsert` 或 `delete` 落盘待应用状态。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:708` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:719`
-- WorkspaceFileSyncStore 的 `wantsBlob` — 在申请 Blob 之前检查本地订阅与策略。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:747`
-- WorkspaceFileSyncStore 的 `deferredBlobs` — 只为已订阅目录返回符合本地策略的待传输文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:754`
-- WorkspaceFileSyncStore 的 `acceptsForScan` — 未订阅目录直接拒绝，已订阅时核对单文件上限与总量上限。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:800`
-- WorkspaceFileSyncStore 的 `finishPending` — 完成待应用写入并提交清单。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:852`
-- WorkspaceFileSyncStore 的 `writePending` — 写入字节后按快照的 `modifiedAt` 恢复修改时间。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:876` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:883`
-- WorkspaceFileSyncStore 的 `removeEmptyParents` — 删除后清理空的父目录，保留工作区根目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:899`
-- WorkspaceFileSyncStore 的 `checkDestination` — 在目标路径出现文件与目录类型冲突时报错。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:916`
-- WorkspaceFileSyncStore 的 `captureReference` — 在定位文件路径被占用且内容不符时报错。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:537`
-- WorkspaceFileSyncStore 的 `removeLocalReference` — 只删除本节点自己生成的定位文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:554`
-- `managedDirectory` — 取受管根下第一段作为拥有该文件的受管目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:957`
-- `managedVfsPath` — 把受管存储路径映射为 VFS 路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:966`
-- `validatePath` — 要求路径属于受管路径且所有权为 `Space`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:972`
-- `validateFilePath` — 要求受管文件属于某个受管目录，不接受目录本身作为文件路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:978`
+- WorkspaceFileSyncStore 的 `scanUnlocked` — 执行一次完整扫描并返回变化数。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:334`
+- WorkspaceFileSyncStore 的 `collect` — 遍历每个受管子目录并按策略收集文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:589`
+- WorkspaceFileSyncStore 的 `trackPaths` — 在写入前登记重扫意图，不直接扫描；应用写入由定时扫描发现。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:256`
+- WorkspaceFileSyncStore 的 `applyOperation` — 落盘操作并追加操作记录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:614`
+- WorkspaceFileSyncStore 的 `materializeOperations` — 按批应用操作。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:629`
+- WorkspaceFileSyncStore 的 `applyUnlocked` — 按 `upsert` 或 `delete` 落盘待应用状态。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:737` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:748`
+- WorkspaceFileSyncStore 的 `wantsBlob` — 在申请 Blob 之前检查本地订阅与策略。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:776`
+- WorkspaceFileSyncStore 的 `deferredBlobs` — 只为已订阅目录返回符合本地策略的待传输文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:783`
+- WorkspaceFileSyncStore 的 `acceptsForScan` — 未订阅目录直接拒绝，已订阅时核对单文件上限与总量上限。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:829`
+- WorkspaceFileSyncStore 的 `finishPending` — 完成待应用写入并提交清单。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:884`
+- WorkspaceFileSyncStore 的 `writePending` — 写入字节后按快照的 `modifiedAt` 恢复修改时间。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:908` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:915`
+- WorkspaceFileSyncStore 的 `removeEmptyParents` — 删除后清理空的父目录，保留工作区根目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:931`
+- WorkspaceFileSyncStore 的 `checkDestination` — 在目标路径出现文件与目录类型冲突时报错。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:948`
+- WorkspaceFileSyncStore 的 `captureReference` — 在定位文件路径被占用且内容不符时报错。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:557`
+- WorkspaceFileSyncStore 的 `removeLocalReference` — 只删除本节点自己生成的定位文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:574`
+- `managedDirectory` — 取受管根下第一段作为拥有该文件的受管目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:989`
+- `managedVfsPath` — 把受管存储路径映射为 VFS 路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:998`
+- `validatePath` — 要求路径属于受管路径且所有权为 `Space`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1004`
+- `validateFilePath` — 要求受管文件属于某个受管目录，不接受目录本身作为文件路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1010`
 - `isPortableFileName` — 判定单个文件名是否便携：非空、不超 255 字节、不以空格或句点结尾、不含禁用字符且词干不是设备保留名。`core/crates/foundation/util/src/FileUtils.rs:7`
 - `isPortableFilePath` — 要求路径每一段都通过 `isPortableFileName` 检查。`core/crates/foundation/util/src/FileUtils.rs:12`
 - `FileSyncPolicy` — 一份 `.operit/sync.json` 策略，含 `version`、`ignoreFiles`、`exclude`、`maxFileBytes` 与 `maxTotalBytes` 五个字段。`core/crates/persistence/store/src/FileSyncPolicy.rs:20` `core/crates/persistence/store/src/FileSyncPolicy.rs:11`
@@ -175,17 +175,17 @@ date: 2026-11-11
 
 ## 调用链
 
-1. 应用内写入：WorkspaceFileSyncStore 的 `trackPaths` 在写入前登记重扫意图，不直接扫描；应用写入由定时扫描发现。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:242`
+1. 应用内写入：WorkspaceFileSyncStore 的 `trackPaths` 在写入前登记重扫意图，不直接扫描；应用写入由定时扫描发现。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:256`
 2. 定时扫描：Core 定时扫描统一发现应用写入、终端和外部编辑器的修改，2 秒起、空闲退避上限 5 秒，发现变更回到 2 秒。`docs/workspace-file-sync.md:63`
-3. 扫描执行：WorkspaceFileSyncStore 的 `scanUnlocked` 执行一次完整扫描并返回变化数，开始时先忽略并剔除非便携路径的记录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:320`
-4. 策略加载：scanUnlocked 对每个受管根下的目录条目调用 FileSyncPolicy 的 `loadForScan` 加载该目录的策略。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:373`
-5. 收集文件：WorkspaceFileSyncStore 的 `collect` 遍历每个受管子目录并按策略收集文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:569`
-6. 预算判定：控制路径与定位文件直接进入待同步清单，其余文件按单文件限额与总量预算分流。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:396`
+3. 扫描执行：WorkspaceFileSyncStore 的 `scanUnlocked` 执行一次完整扫描并返回变化数，开始时先剔除非便携路径的清单记录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:334`
+4. 策略加载：scanUnlocked 对每个受管根下的目录条目调用 FileSyncPolicy 的 `loadForScan` 加载该目录的策略。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:367`
+5. 收集文件：WorkspaceFileSyncStore 的 `collect` 遍历每个受管子目录并按策略收集文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:589`
+6. 预算判定：控制路径与定位文件直接进入待同步清单，其余文件按单文件限额与总量预算分流。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:393`
 7. 发布变化：文件内容改变生成 `upsert`，消失生成 `delete`，重命名表示旧路径删除、新路径写入。`docs/workspace-file-sync.md:68`
-8. 接收检查：`wantsBlob` 在申请 Blob 之前检查本地订阅与策略，避免先下载大文件再排除。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:747`
-9. 接收落盘：WorkspaceFileSyncStore 的 `applyOperation` 落盘操作并追加操作记录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:594`
-10. 写入恢复：`writePending` 写入字节后按快照的 `modifiedAt` 调用 `setModifiedAt` 恢复修改时间。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:876` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:883`
-11. 清单提交：`finishPending` 完成待应用写入并提交清单。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:852`
+8. 接收检查：`wantsBlob` 在申请 Blob 之前检查本地订阅与策略，避免先下载大文件再排除。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:776`
+9. 接收落盘：WorkspaceFileSyncStore 的 `applyOperation` 落盘操作并追加操作记录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:614`
+10. 写入恢复：`writePending` 写入字节后按快照的 `modifiedAt` 调用 `setModifiedAt` 恢复修改时间。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:908` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:915`
+11. 清单提交：`finishPending` 完成待应用写入并提交清单。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:884`
 12. 首次加入：首次加入 Space 后重新登记设备已有的本体文件，避免旧操作日志不再导出而使本地文件无法分享。`docs/workspace-file-sync.md:72`
 
 ## 来源

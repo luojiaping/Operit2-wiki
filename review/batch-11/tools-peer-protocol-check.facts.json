@@ -81,7 +81,7 @@
   },
   {
     "fact": "core/peer-protocol.json 的最新 revision 的 hash 为 792b1fdd8692f117cd4b189a01a03c5de227f6bcaeff612c58e0ed61910597d6。",
-    "ref": "core/peer-protocol.json:173"
+    "ref": "core/peer-protocol.json:185"
   },
   {
     "fact": "node-runtime 的 build.rs 只在启用 CARGO_FEATURE_ROUTE_CATALOG 特性时执行路由目录生成，否则直接返回。",

@@ -66,13 +66,13 @@ operit-flutter-bridge 是 Flutter 到平台无关 Core runtime 的传输边界�
 PlatformRuntimeFactory 选择 host 构造，PlatformRuntimeAbi 选择 ABI 模块（`apps/flutter/native/operit-flutter-bridge/src/lib.rs:3`）。
 platform_runtime 用 cfg 门控为 android、ios、linux、macos 各设一个模块（`apps/flutter/native/operit-flutter-bridge/src/platform_runtime/mod.rs:13`）。
 platform_runtime 用 cfg 门控为 ohos、web、windows 各设一个模块（`apps/flutter/native/operit-flutter-bridge/src/platform_runtime/mod.rs:21`）。
-桥接在 Android 上依赖 operit-host-android-native，路径指向 hosts/android（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:64`）。
-桥接在 Windows 上依赖 operit-host-windows-native，路径指向 hosts/windows（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:68`）。
-桥接在 Linux 上依赖 operit-host-linux-native，路径指向 hosts/linux（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:71`）。
-桥接在 OpenHarmony 上依赖 operit-host-ohos-native，路径指向 hosts/ohos（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:74`）。
-桥接在 iOS 上依赖 operit-host-ios-native，路径指向 hosts/ios（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:77`）。
-桥接在 macOS 上依赖 operit-host-macos-native，带 arm64-runtime 特性（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:80`）。
-桥接在 wasm32 上依赖 operit-host-web，路径指向 hosts/web（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:85`）。
+桥接在 Android 上依赖 operit-host-android-native，路径指向 hosts/android（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:68`）。
+桥接在 Windows 上依赖 operit-host-windows-native，路径指向 hosts/windows（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:72`）。
+桥接在 Linux 上依赖 operit-host-linux-native，路径指向 hosts/linux（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:75`）。
+桥接在 OpenHarmony 上依赖 operit-host-ohos-native，路径指向 hosts/ohos（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:78`）。
+桥接在 iOS 上依赖 operit-host-ios-native，路径指向 hosts/ios（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:81`）。
+桥接在 macOS 上依赖 operit-host-macos-native，带 arm64-runtime 特性（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:84`）。
+桥接在 wasm32 上依赖 operit-host-web，路径指向 hosts/web（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:89`）。
 在非 Android、非 OpenHarmony 平台上，BridgeExports 导出 operit_flutter_bridge_create 创建引用计数的 runtime（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:46`）。
 OpenHarmony 用独立的 operit_flutter_bridge_create_ohos 入口，参数含 runtime_root、workspace_root、system_language_code、device_model（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:115`）。
 operit_flutter_bridge_ffi_connect 是 FFI 连接入口，位于 FfiTransport.rs（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:400`）。
@@ -99,7 +99,7 @@ README 声明全部平台使用 AAswordman/flutter-ohos（`apps/flutter/app/READ
 README 要求执行 fvm flutter precache --web --ohos（`apps/flutter/app/README.md:11`）。
 pubspec 声明 path_provider_ohos，来自 sskycd/flutter_packages-ohos 的 git 仓库（`apps/flutter/app/pubspec.yaml:62`）。
 pubspec 声明 url_launcher_ohos，来自 sskycd/flutter_packages-ohos 的 git 仓库（`apps/flutter/app/pubspec.yaml:79`）。
-桥接在 OpenHarmony 上依赖 operit-host-ohos-native，路径指向 hosts/ohos（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:74`）。
+桥接在 OpenHarmony 上依赖 operit-host-ohos-native，路径指向 hosts/ohos（`apps/flutter/native/operit-flutter-bridge/Cargo.toml:78`）。
 OpenHarmony 用独立的 operit_flutter_bridge_create_ohos 入口，参数含 runtime_root、workspace_root、system_language_code、device_model（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:115`）。
 
 ### lib/core 与 lib/ui 的分工

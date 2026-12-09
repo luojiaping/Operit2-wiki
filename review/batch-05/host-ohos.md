@@ -14,9 +14,9 @@ crate 名为 `operit-host-ohos-native`（`hosts/ohos/Cargo.toml:2`）。
 声明 `publish = false`，不对外发布（`hosts/ohos/Cargo.toml:6`）。
 依赖项包括 `operit-host-local-inference`（`hosts/ohos/Cargo.toml:9`）。
 依赖项包括 `operit-host-api`（`hosts/ohos/Cargo.toml:10`）。
-依赖项包括 `operit-host-native-common`，并启用 terminal-rootfs、tcp、serial、fs、http、scheduler、storage、terminal 特性（`hosts/ohos/Cargo.toml:11`）。
-依赖项包括 `operit-local-models`（`hosts/ohos/Cargo.toml:12`）。
-依赖项包括 `libloading` 0.8（`hosts/ohos/Cargo.toml:14`）。
+依赖项包括 `operit-host-native-common`，并启用 terminal-rootfs、tcp、serial、fs、http、storage、terminal 特性（`hosts/ohos/Cargo.toml:11`）。
+依赖项包括 `operit-local-models`（`hosts/ohos/Cargo.toml:14`）。
+依赖项包括 `libloading` 0.8（`hosts/ohos/Cargo.toml:16`）。
 README 列出的初始能力包括 POSIX 应用文件访问（`hosts/ohos/README.md:9`）。
 README 列出的初始能力包括原生 HTTP（`hosts/ohos/README.md:10`）。
 README 列出的初始能力包括 runtime storage（`hosts/ohos/README.md:11`）。
@@ -30,9 +30,9 @@ README 列出的初始能力包括 ArkTS AVPlayer 生成式 TTS 播放控制（`
 
 ## AI 速览
 
-- `OhosTerminalHost` — OpenHarmony PTY 终端 Host（`hosts/ohos/src/terminal.rs:241`）
-- `OhosVrootRuntime` — QEMU-vroot 运行时的路径与安装状态（`hosts/ohos/src/terminal.rs:39`）
-- `OhosTerminalBackend` — 区分 NativeShell 与 QemuVroot 两种终端后端（`hosts/ohos/src/terminal.rs:33`）
+- `OhosTerminalHost` — OpenHarmony PTY 终端 Host（`hosts/ohos/src/terminal.rs:240`）
+- `OhosVrootRuntime` — QEMU-vroot 运行时的路径与安装状态（`hosts/ohos/src/terminal.rs:38`）
+- `OhosTerminalBackend` — 区分 NativeShell 与 QemuVroot 两种终端后端（`hosts/ohos/src/terminal.rs:32`）
 - `OhosManagedRuntimeHost` — OpenHarmony 托管运行时 Host（`hosts/ohos/src/managed_runtime.rs:18`）
 - `OhosFileSystemHost` — OpenHarmony 文件系统 Host（`hosts/ohos/src/filesystem.rs:13`）
 - `OhosRuntimeStorageHost` — OpenHarmony 运行时存储 Host（`hosts/ohos/src/storage.rs:7`）
@@ -75,50 +75,50 @@ OpenHarmony 应用存储根目录须传给 `operit_flutter_bridge_create_with_st
 `context.managedRuntimeHost` 取调用方传入的 `managedRuntimeHost`（`hosts/ohos/src/lib.rs:90`）。
 运行时组合以 `withLocalInferenceHost` 注册 `NativeLocalInferenceHost::withSpeech` 包装的 `OhosLocalInferenceHost` 的 new 结果（`hosts/ohos/src/lib.rs:95`）。
 服务发现 Host 是 `ServiceDiscoveryProvider` 的 default 结果（`hosts/ohos/src/lib.rs:100`）。
-`OhosHostJavaScriptRuntimeHost` 是 `NativeHostJavaScriptRuntimeHost` 的重导出（`hosts/ohos/src/lib.rs:30`）。
+`createJavaScriptRuntimeHost` 是 `operit_host_ohos_javascript::createJavaScriptRuntimeHost` 的重导出（`hosts/ohos/src/lib.rs:30`）。
 `OhosHostRuntimeTaskSchedulerHost` 是 `NativeHostRuntimeTaskSchedulerHost` 的重导出（`hosts/ohos/src/lib.rs:32`）。
 
 ### 终端：两种后端
 
 终端 Host 的 `PLATFORM` 为 `ohos`（`hosts/ohos/src/terminal.rs:18`）。
-`backendForTerminal` 只接受 native 与 shell、qemu-vroot 与 shell 两组实现与类型配对（`hosts/ohos/src/terminal.rs:279`）。
-QEMU-vroot 可执行文件路径为 `/data/app/bin/qemu-harmonix-aarch64`（`hosts/ohos/src/terminal.rs:22`）。
-`OhosTerminalHost` 的 `new` 接受显式的 runtimeRoot、workspaceRoot 与 bundleName（`hosts/ohos/src/terminal.rs:254`）。
-`OhosTerminalHost` 以 `sessionBackends` 记录每个会话的后端（`hosts/ohos/src/terminal.rs:245`）。
-`terminalInfo` 把 qemu-vroot 列为默认终端（`hosts/ohos/src/terminal.rs:479`）。
-qemu-vroot 条目 available 取 `isAvailable` 的结果（`hosts/ohos/src/terminal.rs:86`）。
-native 条目 available 取 `/bin/sh` 是否存在（`hosts/ohos/src/terminal.rs:495`）。
-`isAvailable` 在默认 rootfs 下要求 qemu-vroot 可执行文件、rootfs 归档与校验和文件三者都存在（`hosts/ohos/src/terminal.rs:86`）。
-`startPtySession` 对 qemu-vroot 要求工作目录为绝对路径（`hosts/ohos/src/terminal.rs:504`）。
-qemu-vroot 工作目录解析把原生目录映射为 `VROOT_HOST_MOUNT_ROOT` 前缀的 guest 路径（`hosts/ohos/src/terminal.rs:30`）。
-`createOrGetTypedSession` 固定走 `QEMU_VROOT_TERMINAL` 后端（`hosts/ohos/src/terminal.rs:594`）。
-`executeHiddenCommand` 固定走 QemuVroot 后端（`hosts/ohos/src/terminal.rs:656`）。
-`listSessions` 合并 native 与 vroot 两路会话并逐条记录后端（`hosts/ohos/src/terminal.rs:573`）。
-`closePtySession` 关闭 PTY 后移除会话后端记录（`hosts/ohos/src/terminal.rs:566`）。
+`backendForTerminal` 只接受 native 与 shell、qemu-vroot 与 shell 两组实现与类型配对（`hosts/ohos/src/terminal.rs:278`）。
+QEMU-vroot 可执行文件路径由 `executablePath` 取 `libraryDirectory` 父目录下的 `bin/qemu-harmonix-aarch64`（`hosts/ohos/src/terminal.rs:58`）。
+`OhosTerminalHost` 的 `new` 接受显式的 runtimeRoot、workspaceRoot 与 bundleName（`hosts/ohos/src/terminal.rs:253`）。
+`OhosTerminalHost` 以 `sessionBackends` 记录每个会话的后端（`hosts/ohos/src/terminal.rs:244`）。
+`terminalInfo` 把 qemu-vroot 列为默认终端（`hosts/ohos/src/terminal.rs:478`）。
+qemu-vroot 条目 available 取 `isAvailable` 的结果（`hosts/ohos/src/terminal.rs:85`）。
+native 条目 available 取 `/bin/sh` 是否存在（`hosts/ohos/src/terminal.rs:494`）。
+`isAvailable` 在默认 rootfs 下要求 qemu-vroot 可执行文件、rootfs 归档与校验和文件三者都存在（`hosts/ohos/src/terminal.rs:85`）。
+`startPtySession` 对 qemu-vroot 要求工作目录为绝对路径（`hosts/ohos/src/terminal.rs:503`）。
+qemu-vroot 工作目录解析把原生目录映射为 `VROOT_HOST_MOUNT_ROOT` 前缀的 guest 路径（`hosts/ohos/src/terminal.rs:29`）。
+`createOrGetTypedSession` 固定走 `QEMU_VROOT_TERMINAL` 后端（`hosts/ohos/src/terminal.rs:593`）。
+`executeHiddenCommand` 固定走 QemuVroot 后端（`hosts/ohos/src/terminal.rs:655`）。
+`listSessions` 合并 native 与 vroot 两路会话并逐条记录后端（`hosts/ohos/src/terminal.rs:572`）。
+`closePtySession` 关闭 PTY 后移除会话后端记录（`hosts/ohos/src/terminal.rs:565`）。
 
 ### QEMU-vroot Alpine rootfs：校验、安装与更新
 
-打包的 Alpine rootfs 目录名为 `alpine-3.23.6-aarch64`（`hosts/ohos/src/terminal.rs:25`）。
-打包的 Alpine rootfs 归档名为 `alpine-minirootfs-3.23.6-aarch64.tar.gz`（`hosts/ohos/src/terminal.rs:26`）。
-安装标记文件名为 `.operit-rootfs.sha256`（`hosts/ohos/src/terminal.rs:28`）。
-Host 根挂载点 `VROOT_HOST_MOUNT_ROOT` 为 `/mnt/host-root`（`hosts/ohos/src/terminal.rs:30`）。
-`ensureReady` 在默认 rootfs 下会在 vroot 会话启动前提取 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:96`）。
-归档安装前由 `verifyRootfsArchiveSha256` 校验归档 SHA-256（`hosts/ohos/src/terminal.rs:128`）。
-`readRootfsSha256` 要求校验和为 64 位十六进制字符并转小写（`hosts/ohos/src/terminal.rs:800`）。
+打包的 Alpine rootfs 目录名为 `alpine-3.23.6-aarch64`（`hosts/ohos/src/terminal.rs:24`）。
+打包的 Alpine rootfs 归档名为 `alpine-minirootfs-3.23.6-aarch64.tar.gz`（`hosts/ohos/src/terminal.rs:25`）。
+安装标记文件名为 `.operit-rootfs.sha256`（`hosts/ohos/src/terminal.rs:27`）。
+Host 根挂载点 `VROOT_HOST_MOUNT_ROOT` 为 `/mnt/host-root`（`hosts/ohos/src/terminal.rs:29`）。
+`ensureReady` 在默认 rootfs 下会在 vroot 会话启动前提取 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:95`）。
+归档安装前由 `verifyRootfsArchiveSha256` 校验归档 SHA-256（`hosts/ohos/src/terminal.rs:127`）。
+`readRootfsSha256` 要求校验和为 64 位十六进制字符并转小写（`hosts/ohos/src/terminal.rs:799`）。
 终端从 checksum 验证的离线 Alpine 仓库安装打包的包（`hosts/ohos/README.md:32`）。
-打包安装经 apk 以 `--no-network` 离线运行（`hosts/ohos/src/terminal.rs:183`）。
-rootfs 不存在时 payload 直接改名为 rootfs（`hosts/ohos/src/terminal.rs:170`）。
-已存在 rootfs 时安装经 apk 做 add --upgrade，不替换用户 rootfs（`hosts/ohos/src/terminal.rs:194`）。
+打包安装经 apk 以 `--no-network` 离线运行（`hosts/ohos/src/terminal.rs:182`）。
+rootfs 不存在时 payload 直接改名为 rootfs（`hosts/ohos/src/terminal.rs:169`）。
+已存在 rootfs 时安装经 apk 做 add --upgrade，不替换用户 rootfs（`hosts/ohos/src/terminal.rs:193`）。
 更新对已有 rootfs 运行 apk，用户安装的包与文件保留（`hosts/ohos/README.md:33`）。
-安装后经 ./bin/busybox --install -s 安装 shell 命令（`hosts/ohos/src/terminal.rs:212`）。
-宿主 asset 目录的 `resolv.conf` 不存在时创建空文件，guest 的 `etc/resolv.conf` 换成指向它的符号链接（`hosts/ohos/src/terminal.rs:222`）。
+安装后经 ./bin/busybox --install -s 安装 shell 命令（`hosts/ohos/src/terminal.rs:211`）。
+宿主 asset 目录的 `resolv.conf` 不存在时创建空文件，guest 的 `etc/resolv.conf` 换成指向它的符号链接（`hosts/ohos/src/terminal.rs:221`）。
 Guest DNS 由活动 OHOS 所有者网络提供（`hosts/ohos/README.md:34`）。
-安装完成时把校验和写入 `VROOT_INSTALL_MARKER` 的 installing 临时文件再改名为安装标记（`hosts/ohos/src/terminal.rs:232`）。
+安装完成时把校验和写入 `VROOT_INSTALL_MARKER` 的 installing 临时文件再改名为安装标记（`hosts/ohos/src/terminal.rs:231`）。
 安装期间校验归档哈希与包载荷，就绪结果由当前进程的终端实例共享（`hosts/ohos/README.md:35`）。
-`verifyRootfsPayload` 要求 rootfs 内存在 `bin/busybox`、`sbin/apk`、`usr/bin/python3`、`usr/bin/node`、`usr/bin/uv`、`usr/bin/pnpm`、`usr/bin/tesseract`、`usr/bin/pdftoppm`（`hosts/ohos/src/terminal.rs:867`）。
-`createVrootShell` 为 QEMU-vroot Alpine 创建 PTY 启动器（`hosts/ohos/src/terminal.rs:707`）。
-vroot shell 在 guest 内执行 cd "$OPERIT_OHOS_HOST_WORKING_DIR" || exit; exec /bin/sh "$@"，参数为 operit-shell、-i（`hosts/ohos/src/terminal.rs:722`）。
-vroot 会话默认工作目录为 `VROOT_HOST_MOUNT_ROOT` 拼接 workspaceRoot（`hosts/ohos/src/terminal.rs:30`）。
+`verifyRootfsPayload` 要求 rootfs 内存在 `bin/busybox`、`sbin/apk`、`usr/bin/python3`、`usr/bin/node`、`usr/bin/uv`、`usr/bin/pnpm`、`usr/bin/tesseract`、`usr/bin/pdftoppm`（`hosts/ohos/src/terminal.rs:866`）。
+`createVrootShell` 为 QEMU-vroot Alpine 创建 PTY 启动器（`hosts/ohos/src/terminal.rs:706`）。
+vroot shell 在 guest 内执行 cd "$OPERIT_OHOS_HOST_WORKING_DIR" || exit; exec /bin/sh "$@"，参数为 operit-shell、-i（`hosts/ohos/src/terminal.rs:721`）。
+vroot 会话默认工作目录为 `VROOT_HOST_MOUNT_ROOT` 拼接 workspaceRoot（`hosts/ohos/src/terminal.rs:29`）。
 
 ### 托管运行时：路径映射
 
@@ -228,9 +228,9 @@ OhosBluetoothHost 的 `execute` 把命令与参数交给 controller 回调并解
 
 - `createRuntimeHostManager` — 接受显式的 `runtimeRoot` 与 `workspaceRoot`，组装 OpenHarmony 运行时 `HostManager`（`hosts/ohos/src/lib.rs:47`）
 - `newOhosFileSystemHost` — 创建 `OhosFileSystemHost`（`hosts/ohos/src/lib.rs:42`）
-- `OhosTerminalHost` — OpenHarmony PTY 终端 Host（`hosts/ohos/src/terminal.rs:241`）
-- `OhosVrootRuntime` — QEMU-vroot 运行时的路径与安装状态（`hosts/ohos/src/terminal.rs:39`）
-- `OhosTerminalBackend` — 区分 NativeShell 与 QemuVroot 两种终端后端（`hosts/ohos/src/terminal.rs:33`）
+- `OhosTerminalHost` — OpenHarmony PTY 终端 Host（`hosts/ohos/src/terminal.rs:240`）
+- `OhosVrootRuntime` — QEMU-vroot 运行时的路径与安装状态（`hosts/ohos/src/terminal.rs:38`）
+- `OhosTerminalBackend` — 区分 NativeShell 与 QemuVroot 两种终端后端（`hosts/ohos/src/terminal.rs:32`）
 - `OhosManagedRuntimeHost` — OpenHarmony 托管运行时 Host（`hosts/ohos/src/managed_runtime.rs:18`）
 - `OhosFileSystemHost` — OpenHarmony 文件系统 Host（`hosts/ohos/src/filesystem.rs:13`）
 - `OhosRuntimeStorageHost` — OpenHarmony 运行时存储 Host（`hosts/ohos/src/storage.rs:7`）
@@ -242,12 +242,12 @@ OhosBluetoothHost 的 `execute` 把命令与参数交给 controller 回调并解
 - `OhosAudioPlaybackHost` — OpenHarmony 音频播放 Host（`hosts/ohos/src/audio_playback.rs:22`）
 - `OhosMusicCommand` — 音乐播放命令枚举（`hosts/ohos/src/audio_playback.rs:11`）
 - `OhosBluetoothHost` — OpenHarmony 蓝牙 Host（`hosts/ohos/src/bluetooth.rs:17`）
-- `ensureReady` — 在 vroot 会话启动前提取 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:96`）
-- `verifyRootfsArchiveSha256` — 归档安装前校验归档 SHA-256（`hosts/ohos/src/terminal.rs:128`）
-- `readRootfsSha256` — 要求校验和为 64 位十六进制字符并转小写（`hosts/ohos/src/terminal.rs:800`）
-- `verifyRootfsPayload` — 要求 rootfs 内存在 `bin/busybox`、`sbin/apk`、`usr/bin/python3`、`usr/bin/node`、`usr/bin/uv`、`usr/bin/pnpm`、`usr/bin/tesseract`、`usr/bin/pdftoppm`（`hosts/ohos/src/terminal.rs:867`）
-- `createVrootShell` — 为 QEMU-vroot Alpine 创建 PTY 启动器（`hosts/ohos/src/terminal.rs:707`）
-- `terminalInfo` — 把 qemu-vroot 列为默认终端（`hosts/ohos/src/terminal.rs:479`）
+- `ensureReady` — 在 vroot 会话启动前提取 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:95`）
+- `verifyRootfsArchiveSha256` — 归档安装前校验归档 SHA-256（`hosts/ohos/src/terminal.rs:127`）
+- `readRootfsSha256` — 要求校验和为 64 位十六进制字符并转小写（`hosts/ohos/src/terminal.rs:799`）
+- `verifyRootfsPayload` — 要求 rootfs 内存在 `bin/busybox`、`sbin/apk`、`usr/bin/python3`、`usr/bin/node`、`usr/bin/uv`、`usr/bin/pnpm`、`usr/bin/tesseract`、`usr/bin/pdftoppm`（`hosts/ohos/src/terminal.rs:866`）
+- `createVrootShell` — 为 QEMU-vroot Alpine 创建 PTY 启动器（`hosts/ohos/src/terminal.rs:706`）
+- `terminalInfo` — 把 qemu-vroot 列为默认终端（`hosts/ohos/src/terminal.rs:478`）
 - `resolveRuntimeExecutable` — 在显式 executablePath 非空时使用该路径（`hosts/ohos/src/managed_runtime.rs:122`）
 - `runRuntimeCommand` — 在 QEMU-vroot Alpine 内运行一次性命令并等待退出（`hosts/ohos/src/managed_runtime.rs:151`）
 - `runtimeWorkspaceDir` — 位于 workspaceRoot 下的 `.operit` 与 `managed_runtime` 两级目录并创建目录（`hosts/ohos/src/managed_runtime.rs:116`）
@@ -265,13 +265,13 @@ OhosBluetoothHost 的 `execute` 把命令与参数交给 controller 回调并解
 
 ### vroot rootfs 就绪
 
-1. `isAvailable` 在默认 rootfs 下要求 qemu-vroot 可执行文件、rootfs 归档与校验和文件三者都存在（`hosts/ohos/src/terminal.rs:86`）。
-2. `ensureReady` 在默认 rootfs 下会在 vroot 会话启动前提取 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:96`）。
-3. 归档安装前由 `verifyRootfsArchiveSha256` 校验归档 SHA-256（`hosts/ohos/src/terminal.rs:128`）。
-4. rootfs 不存在时 payload 直接改名为 rootfs（`hosts/ohos/src/terminal.rs:170`）。
-5. 已存在 rootfs 时安装经 apk 做 add --upgrade，不替换用户 rootfs（`hosts/ohos/src/terminal.rs:194`）。
-6. `verifyRootfsPayload` 要求 rootfs 内存在 `bin/busybox`、`sbin/apk`、`usr/bin/python3`、`usr/bin/node`、`usr/bin/uv`、`usr/bin/pnpm`、`usr/bin/tesseract`、`usr/bin/pdftoppm`（`hosts/ohos/src/terminal.rs:867`）。
-7. 安装完成时把校验和写入 `VROOT_INSTALL_MARKER` 的 installing 临时文件再改名为安装标记（`hosts/ohos/src/terminal.rs:232`）。
+1. `isAvailable` 在默认 rootfs 下要求 qemu-vroot 可执行文件、rootfs 归档与校验和文件三者都存在（`hosts/ohos/src/terminal.rs:85`）。
+2. `ensureReady` 在默认 rootfs 下会在 vroot 会话启动前提取 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:95`）。
+3. 归档安装前由 `verifyRootfsArchiveSha256` 校验归档 SHA-256（`hosts/ohos/src/terminal.rs:127`）。
+4. rootfs 不存在时 payload 直接改名为 rootfs（`hosts/ohos/src/terminal.rs:169`）。
+5. 已存在 rootfs 时安装经 apk 做 add --upgrade，不替换用户 rootfs（`hosts/ohos/src/terminal.rs:193`）。
+6. `verifyRootfsPayload` 要求 rootfs 内存在 `bin/busybox`、`sbin/apk`、`usr/bin/python3`、`usr/bin/node`、`usr/bin/uv`、`usr/bin/pnpm`、`usr/bin/tesseract`、`usr/bin/pdftoppm`（`hosts/ohos/src/terminal.rs:866`）。
+7. 安装完成时把校验和写入 `VROOT_INSTALL_MARKER` 的 installing 临时文件再改名为安装标记（`hosts/ohos/src/terminal.rs:231`）。
 
 ### 托管运行时启动
 

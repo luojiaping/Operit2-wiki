@@ -21,19 +21,19 @@ README 声明的边界：生成的本地代理分发不得查询路由运行时�
 - `CoreProxyScanOutput` — 一次扫描的产物：objects、序列化类型定义、错误类型定义（`core/crates/proxy/scan/src/lib.rs:88`）
 - `stable_target` — schema 键到目标地址的映射：`core/{schema_key}`（`core/crates/proxy/scan/src/lib.rs:245`）
 - `write_rust_proxy_artifacts` — 写出 Rust 分发代码与 schema JSON（`core/crates/proxy/rust-codegen/src/lib.rs:16`）
-- `write_dart_proxy_artifacts` — 写出 Flutter Dart 模型与客户端（`core/crates/proxy/dart-codegen/src/lib.rs:44`）
+- `write_dart_proxy_artifacts` — 写出 Flutter Dart 模型与客户端（`core/crates/proxy/dart-codegen/src/lib.rs:45`）
 - `LocalCoreProxy` — 本地代理运行时：持有应用、分发调用、管理流池（`core/crates/proxy/local/src/lib.rs:39`）
 - `LocalApplicationBridgeTarget` — 应用自有 Link 请求的桥契约（`core/crates/proxy/bridge/src/lib.rs:12`）
 - `LocalApplicationSharedClient` — 桥目标到共享 Link 客户端的适配器（`core/crates/proxy/bridge/src/lib.rs:36`）
 - `CoreStreamPool` — 代理自有的流池，收养与打开流（`core/crates/proxy/local/src/lib.rs:52`）
 - 主入口（扫描）：`scan_core_proxy`（`core/crates/proxy/scan/src/lib.rs:96`）
 - 主入口（Rust 发射）：`write_rust_proxy_artifacts`（`core/crates/proxy/rust-codegen/src/lib.rs:16`）
-- 主入口（Dart 发射）：`write_dart_proxy_artifacts`（`core/crates/proxy/dart-codegen/src/lib.rs:44`）
+- 主入口（Dart 发射）：`write_dart_proxy_artifacts`（`core/crates/proxy/dart-codegen/src/lib.rs:45`）
 - 主入口（运行时）：`new` 接收 `OperitApplication`（`core/crates/proxy/local/src/lib.rs:131`）
 - 数据流向：源码 → `scan_core_proxy` → 代理 IR（`core/crates/proxy/scan/src/lib.rs:96`）
 - 数据流向：代理 IR → Rust 发射器 → `generated_core_dispatch.rs`（`core/crates/proxy/rust-codegen/src/lib.rs:25`）
-- 数据流向：代理 IR → `write_dart_proxy_artifacts`（`core/crates/proxy/dart-codegen/src/lib.rs:44`）
-- 数据流向：Dart 发射器写出 `CoreProxyModels.g.dart`（`core/crates/proxy/dart-codegen/src/lib.rs:55`）
+- 数据流向：代理 IR → `write_dart_proxy_artifacts`（`core/crates/proxy/dart-codegen/src/lib.rs:45`）
+- 数据流向：Dart 发射器写出 `CoreProxyModels.g.dart`（`core/crates/proxy/dart-codegen/src/lib.rs:56`）
 - 数据流向：对象地址由 `stable_target` 生成（`core/crates/proxy/scan/src/lib.rs:216`）
 
 ## 核心机制
@@ -73,60 +73,60 @@ Rust 发射器渲染 schema JSON 与生成的 Rust 分发代码，写入 `genera
 
 ### Dart 发射器：生成 Flutter 模型与客户端
 
-- `write_dart_proxy_artifacts` 把生成的 Dart 产物写到生成目录（`core/crates/proxy/dart-codegen/src/lib.rs:44`）。
-- 生成目录为 apps/flutter/app/lib/core/proxy/generated/，仓库根由 manifest 目录上溯四级得到（`core/crates/proxy/dart-codegen/src/lib.rs:48`）
-- 生成的 Dart 产物为 `CoreProxyModels.g.dart` 与 `CoreProxyClients.g.dart`（`core/crates/proxy/dart-codegen/src/lib.rs:55`）
-- 生成的 Dart 文件以 `// GENERATED CODE - DO NOT MODIFY BY HAND` 开头（`core/crates/proxy/dart-codegen/src/lib.rs:2052`）
-- `render_dart_models` 先收录从对象方法可达的可序列化类型，再经 `include_source_tree_model_types` 额外收录 operit_node_runtime 的源码树模型类型（`core/crates/proxy/dart-codegen/src/lib.rs:76`，同文件 :79 调用该额外收录函数，函数定义在 :338）。
-- 模型类型按 `full_type` 排序（`core/crates/proxy/dart-codegen/src/lib.rs:84`）。
-- 生成的模型文件导入 `dart:async`、`dart:typed_data`、`CoreLinkCodec` 与 `CoreLinkProtocol`（`core/crates/proxy/dart-codegen/src/lib.rs:84`）
-- `fromCoreLinkError` 从 `CoreLinkError` 构造 `CoreProxyErrorDetails`（`core/crates/proxy/dart-codegen/src/lib.rs:137`）
-- 错误详情模型的字段为 `errorType`、`message`、`variant`、`kind`、`httpStatus`、`remoteMessage`、`fields`（`core/crates/proxy/dart-codegen/src/lib.rs:165`）
-- 结构体模型生成 Dart 类，文档注明对应的 Rust 类型（`core/crates/proxy/dart-codegen/src/lib.rs:640`）。
-- 结构体模型提供 `fromJson` 工厂（`core/crates/proxy/dart-codegen/src/lib.rs:672`）
-- 结构体模型提供 `toJson`（`core/crates/proxy/dart-codegen/src/lib.rs:708`）
-- 结构体模型提供 `fromMessagePack` 工厂：非空字段经 `readCoreLinkStruct` 构造 `_shared` 共享视图，空字段跳过值后返回空实例（`core/crates/proxy/dart-codegen/src/lib.rs:706`）
-- 结构体字段 getter 仅为带 serde default 的字段传 `missing` 回调，无默认值的缺失字段不传 `missing`（`core/crates/proxy/dart-codegen/src/lib.rs:737`）
-- `dart_field_default_expr` 只为带 serde default 的字段返回默认值表达式（`core/crates/proxy/dart-codegen/src/lib.rs:32`）
+- `write_dart_proxy_artifacts` 把生成的 Dart 产物写到生成目录（`core/crates/proxy/dart-codegen/src/lib.rs:45`）。
+- 生成目录为 apps/flutter/app/lib/core/proxy/generated/，仓库根由 manifest 目录上溯四级得到（`core/crates/proxy/dart-codegen/src/lib.rs:49`）
+- 生成的 Dart 产物为 `CoreProxyModels.g.dart` 与 `CoreProxyClients.g.dart`（`core/crates/proxy/dart-codegen/src/lib.rs:56`）
+- 生成的 Dart 文件以 `// GENERATED CODE - DO NOT MODIFY BY HAND` 开头（`core/crates/proxy/dart-codegen/src/lib.rs:1996`）
+- `render_dart_models` 先收录从对象方法可达的可序列化类型，再经 `include_source_tree_model_types` 额外收录 operit_node_runtime 的源码树模型类型（`core/crates/proxy/dart-codegen/src/lib.rs:75`，同文件 :80 调用该额外收录函数，函数定义在 :335）。
+- 模型类型按 `full_type` 排序（`core/crates/proxy/dart-codegen/src/lib.rs:85`）。
+- 生成的模型文件导入 `dart:async`、`dart:typed_data`、`CoreLinkCodec` 与 `CoreLinkProtocol`（`core/crates/proxy/dart-codegen/src/lib.rs:85`）
+- `fromCoreLinkError` 从 `CoreLinkError` 构造 `CoreProxyErrorDetails`（`core/crates/proxy/dart-codegen/src/lib.rs:138`）
+- 错误详情模型的字段为 `errorType`、`message`、`variant`、`kind`、`httpStatus`、`remoteMessage`、`fields`（`core/crates/proxy/dart-codegen/src/lib.rs:166`）
+- 结构体模型生成 Dart 类，文档注明对应的 Rust 类型（`core/crates/proxy/dart-codegen/src/lib.rs:642`）。
+- 结构体模型提供 `fromJson` 工厂（`core/crates/proxy/dart-codegen/src/lib.rs:675`）
+- 结构体模型提供 `toJson`（`core/crates/proxy/dart-codegen/src/lib.rs:711`）
+- 结构体模型提供 `fromMessagePack` 工厂：非空字段经 `readCoreLinkStruct` 构造 `_shared` 共享视图，空字段跳过值后返回空实例（`core/crates/proxy/dart-codegen/src/lib.rs:709`）
+- 结构体字段 getter 仅为带 serde default 的字段传 `missing` 回调，无默认值的缺失字段不传 `missing`（`core/crates/proxy/dart-codegen/src/lib.rs:740`）
+- `dart_field_default_expr` 只为带 serde default 的字段返回默认值表达式（`core/crates/proxy/dart-codegen/src/lib.rs:27`）
 - `dart_default_value` 给 Dart 类型提供默认值：`String` 为 `''`、`int` 为 `0`、`double` 为 `0.0`、`bool` 为 `false`、`Uint8List` 为 `Uint8List(0)`、`List` 为 `const []`、`Map` 为 `const {}`、可空类型与其余类型为 `null`（`core/crates/proxy/dart-codegen/src/lib.rs:17`）
-- 纯单元枚举生成 Dart enum，各变体带 json 名（`core/crates/proxy/dart-codegen/src/lib.rs:757`）。
-- 未知枚举值抛 `ArgumentError`（`core/crates/proxy/dart-codegen/src/lib.rs:781`）。
-- 纯单元枚举的 `fromMessagePack` 委托给 `fromJson`（`core/crates/proxy/dart-codegen/src/lib.rs:785`）
-- 带标签枚举的生成类持有 `tag` 字段，记录当前变体（`core/crates/proxy/dart-codegen/src/lib.rs:855`）
-- 无字段变体生成无参工厂（`core/crates/proxy/dart-codegen/src/lib.rs:831`）
-- 带字段变体生成要求传入字段的工厂（`core/crates/proxy/dart-codegen/src/lib.rs:848`）
-- 非单元的普通枚举在模型渲染中被跳过，不生成任何内容（`core/crates/proxy/dart-codegen/src/lib.rs:118`）
-- `GeneratedCoreProxyClients` 类持有 `OperitRuntimeBridge`（`core/crates/proxy/dart-codegen/src/lib.rs:202`）。
-- 对象 getter 排除 `FactoryMethodConstruct` 构造的对象（`core/crates/proxy/dart-codegen/src/lib.rs:208`）
-- 请求 ID 由 `nextCoreLinkRequestId` 分配；`_coreProxyArgs` 先合并 `objectArgs` 再合并调用参数（`core/crates/proxy/dart-codegen/src/lib.rs:200`）
-- `chatRuntimeHolderMain` 额外生成 `chatRuntimeHolderMainForSlot`，以 `__core_instance_id` 传入槽位 ID（`core/crates/proxy/dart-codegen/src/lib.rs:222`）
-- `dart_namespace_prefixes` 收集每个 schema 键的全部带点前缀，作为 Dart 命名空间（`core/crates/proxy/dart-codegen/src/lib.rs:257`）
-- 每个 schema 命名空间生成一个 Dart 类（`core/crates/proxy/dart-codegen/src/lib.rs:299`）。
-- 对象客户端类持有 `bridge`、`objectId` 与 `objectArgs`（`core/crates/proxy/dart-codegen/src/lib.rs:356`）。
-- 对象客户端的工厂方法按 `factory_protocol` 分派到 `render_dart_factory_method`（`core/crates/proxy/dart-codegen/src/lib.rs:362`）
-- 对象客户端的调用方法与 watch 方法按 `call_protocol` 与 `watch_protocol` 分派（`core/crates/proxy/dart-codegen/src/lib.rs:370`）
-- 对象客户端的反向流方法按 `reverse_stream_protocol` 分派（`core/crates/proxy/dart-codegen/src/lib.rs:376`）
-- `application` 对象额外生成 `runCoreCommand`，经 `bridge.callApplication` 执行 CLI 风格的 Core 命令（`core/crates/proxy/dart-codegen/src/lib.rs:386`）
-- 反向流方法返回 `Future<void>`，经 `bridge.push` 发送 `CorePushRequest`（`core/crates/proxy/dart-codegen/src/lib.rs:445`）。
-反向流方法逐项 `sink.add`，最后在 `finally` 中关闭 sink（`core/crates/proxy/dart-codegen/src/lib.rs:460`）。
-- 调用方法返回 Future<返回类型>（`core/crates/proxy/dart-codegen/src/lib.rs:481`）。
-调用方法经 bridge 发送 `CoreCallRequest`（`core/crates/proxy/dart-codegen/src/lib.rs:494`）。
-- 登记表中的方法走 `callControlBytes`，其余走 `callBytes`（`core/crates/proxy/dart-codegen/src/lib.rs:488`）。
-- `control_call_registry` 只含一对（`services.runtimeHostInteractionService`，`respondOwnerHostInteraction`）（`core/crates/proxy/dart-codegen/src/lib.rs:518`）
-- `void` 返回用 `decodeNativeCoreVoidResult` 解码，其余返回用 `decodeNativeCoreResult` 解码，并以 `bridge.openEmbeddedCoreStream` 作为嵌入流工厂（`core/crates/proxy/dart-codegen/src/lib.rs:505`）
-- 工厂方法由 `render_dart_factory_method` 生成（`core/crates/proxy/dart-codegen/src/lib.rs:525`）。
-工厂参数以 `__core_factory_arg_{index}` 为键传入（`core/crates/proxy/dart-codegen/src/lib.rs:550`）。
-工厂方法返回目标 schema 键的新代理实例，工厂目标对象必须已生成（`core/crates/proxy/dart-codegen/src/lib.rs:565`）。
-- watch 方法由 `render_dart_watch_method` 生成（`core/crates/proxy/dart-codegen/src/lib.rs:576`）。
-watch 方法经 bridge.watchStream 发起请求，并过滤掉 `Completed` 事件（`core/crates/proxy/dart-codegen/src/lib.rs:609`）。
-- 完整流用 `CoreLinkStreamEventValueDecoder` 解码；增量列表 watch 用 `CoreLinkListEventDecoder`；其余 watch 用 `CoreLinkEventValueDecoder`（`core/crates/proxy/dart-codegen/src/lib.rs:602`）
-- `dart_type` 把 `Vec<u8>`、`CoreBuffer` 与 `operit_link::CoreBuffer` 映射为 `Uint8List`（`core/crates/proxy/dart-codegen/src/lib.rs:1481`）
-- `dart_type` 把 `Option<T>` 映射为 T?（`core/crates/proxy/dart-codegen/src/lib.rs:1484`）
-- `dart_type` 把 `Vec` 与 `HashSet` 映射为 `List`，把 `HashMap` 与 `BTreeMap` 映射为 `Map`（`core/crates/proxy/dart-codegen/src/lib.rs:1498`）。
-- `dart_type` 把 `()` 映射为 `void`、`bool` 映射为 `bool`、Rust 整数映射为 `int`、`f32`/`f64` 映射为 `double`（`core/crates/proxy/dart-codegen/src/lib.rs:1514`）
-- 把 `String` 与 `&str` 映射为 `String`，`serde_json::Value` 映射为 `Object?`（`core/crates/proxy/dart-codegen/src/lib.rs:1520`）
-- 把未知类型映射为 `Object?`（`core/crates/proxy/dart-codegen/src/lib.rs:1545`）
-- 内嵌 Core 流在编码端只读，编码时抛 `UnsupportedError`（`core/crates/proxy/dart-codegen/src/lib.rs:1708`）。
+- 纯单元枚举生成 Dart enum，各变体带 json 名（`core/crates/proxy/dart-codegen/src/lib.rs:760`）。
+- 未知枚举值抛 `ArgumentError`（`core/crates/proxy/dart-codegen/src/lib.rs:784`）。
+- 纯单元枚举的 `fromMessagePack` 委托给 `fromJson`（`core/crates/proxy/dart-codegen/src/lib.rs:788`）
+- 带标签枚举的生成类持有 `tag` 字段，记录当前变体（`core/crates/proxy/dart-codegen/src/lib.rs:858`）
+- 无字段变体生成无参工厂（`core/crates/proxy/dart-codegen/src/lib.rs:834`）
+- 带字段变体生成要求传入字段的工厂（`core/crates/proxy/dart-codegen/src/lib.rs:851`）
+- 非单元的普通枚举在模型渲染中被跳过，不生成任何内容（`core/crates/proxy/dart-codegen/src/lib.rs:119`）
+- `GeneratedCoreProxyClients` 类持有 `OperitRuntimeBridge`（`core/crates/proxy/dart-codegen/src/lib.rs:203`）。
+- 对象 getter 排除 `FactoryMethodConstruct` 构造的对象（`core/crates/proxy/dart-codegen/src/lib.rs:209`）
+- 请求 ID 由 `nextCoreLinkRequestId` 分配；`_coreProxyArgs` 先合并 `objectArgs` 再合并调用参数（`core/crates/proxy/dart-codegen/src/lib.rs:201`）
+- `chatRuntimeHolderMain` 额外生成 `chatRuntimeHolderMainForSlot`，以 `__core_instance_id` 传入槽位 ID（`core/crates/proxy/dart-codegen/src/lib.rs:223`）
+- `dart_namespace_prefixes` 收集每个 schema 键的全部带点前缀，作为 Dart 命名空间（`core/crates/proxy/dart-codegen/src/lib.rs:258`）
+- 每个 schema 命名空间生成一个 Dart 类（`core/crates/proxy/dart-codegen/src/lib.rs:300`）。
+- 对象客户端类持有 `bridge`、`objectId` 与 `objectArgs`（`core/crates/proxy/dart-codegen/src/lib.rs:358`）。
+- 对象客户端的工厂方法按 `factory_protocol` 分派到 `render_dart_factory_method`（`core/crates/proxy/dart-codegen/src/lib.rs:364`）
+- 对象客户端的调用方法与 watch 方法按 `call_protocol` 与 `watch_protocol` 分派（`core/crates/proxy/dart-codegen/src/lib.rs:372`）
+- 对象客户端的反向流方法按 `reverse_stream_protocol` 分派（`core/crates/proxy/dart-codegen/src/lib.rs:378`）
+- `application` 对象额外生成 `runCoreCommand`，经 `bridge.callApplication` 执行 CLI 风格的 Core 命令（`core/crates/proxy/dart-codegen/src/lib.rs:388`）
+- 反向流方法返回 `Future<void>`，经 `bridge.push` 发送 `CorePushRequest`（`core/crates/proxy/dart-codegen/src/lib.rs:447`）。
+反向流方法逐项 `sink.add`，最后在 `finally` 中关闭 sink（`core/crates/proxy/dart-codegen/src/lib.rs:462`）。
+- 调用方法返回 Future<返回类型>（`core/crates/proxy/dart-codegen/src/lib.rs:483`）。
+调用方法经 bridge 发送 `CoreCallRequest`（`core/crates/proxy/dart-codegen/src/lib.rs:496`）。
+- 登记表中的方法走 `callControlBytes`，其余走 `callBytes`（`core/crates/proxy/dart-codegen/src/lib.rs:490`）。
+- `control_call_registry` 只含一对（`services.runtimeHostInteractionService`，`respondOwnerHostInteraction`）（`core/crates/proxy/dart-codegen/src/lib.rs:520`）
+- `void` 返回用 `decodeNativeCoreVoidResult` 解码，其余返回用 `decodeNativeCoreResult` 解码，并以 `bridge.openEmbeddedCoreStream` 作为嵌入流工厂（`core/crates/proxy/dart-codegen/src/lib.rs:507`）
+- 工厂方法由 `render_dart_factory_method` 生成（`core/crates/proxy/dart-codegen/src/lib.rs:527`）。
+工厂参数以 `__core_factory_arg_{index}` 为键传入（`core/crates/proxy/dart-codegen/src/lib.rs:552`）。
+工厂方法返回目标 schema 键的新代理实例，工厂目标对象必须已生成（`core/crates/proxy/dart-codegen/src/lib.rs:567`）。
+- watch 方法由 `render_dart_watch_method` 生成（`core/crates/proxy/dart-codegen/src/lib.rs:578`）。
+watch 方法经 bridge.watchStream 发起请求，并过滤掉 `Completed` 事件（`core/crates/proxy/dart-codegen/src/lib.rs:611`）。
+- 完整流用 `CoreLinkStreamEventValueDecoder` 解码；增量列表 watch 用 `CoreLinkListEventDecoder`；其余 watch 用 `CoreLinkEventValueDecoder`（`core/crates/proxy/dart-codegen/src/lib.rs:604`）
+- `dart_type` 把 `Vec<u8>`、`CoreBuffer` 与 `operit_link::CoreBuffer` 映射为 `Uint8List`（`core/crates/proxy/dart-codegen/src/lib.rs:1423`）
+- `dart_type` 把 `Option<T>` 映射为 T?（`core/crates/proxy/dart-codegen/src/lib.rs:1426`）
+- `dart_type` 把 `Vec` 与 `HashSet` 映射为 `List`，把 `HashMap` 与 `BTreeMap` 映射为 `Map`（`core/crates/proxy/dart-codegen/src/lib.rs:1440`）。
+- `dart_type` 把 `()` 映射为 `void`、`bool` 映射为 `bool`、Rust 整数映射为 `int`、`f32`/`f64` 映射为 `double`（`core/crates/proxy/dart-codegen/src/lib.rs:1456`）
+- 把 `String` 与 `&str` 映射为 `String`，`serde_json::Value` 映射为 `Object?`（`core/crates/proxy/dart-codegen/src/lib.rs:1463`）
+- 把未知类型映射为 `Object?`（`core/crates/proxy/dart-codegen/src/lib.rs:1488`）
+- 内嵌 Core 流在编码端只读，编码时抛 `UnsupportedError`（`core/crates/proxy/dart-codegen/src/lib.rs:1652`）。
 
 ### 本地代理运行时：分发调用与管理流
 
@@ -188,15 +188,15 @@ watch 方法经 bridge.watchStream 发起请求，并过滤掉 `Completed` 事�
 - `scan_core_proxy`：扫描入口，从注册根生成代理 IR（`core/crates/proxy/scan/src/lib.rs:96`）
 - `stable_target`：schema 键到 `core/{schema_key}` 的映射（`core/crates/proxy/scan/src/lib.rs:245`）
 - `write_rust_proxy_artifacts`：写出 Rust 分发代码与 schema JSON（`core/crates/proxy/rust-codegen/src/lib.rs:16`）
-- `write_dart_proxy_artifacts`：写出 Dart 模型与客户端（`core/crates/proxy/dart-codegen/src/lib.rs:44`）
+- `write_dart_proxy_artifacts`：写出 Dart 模型与客户端（`core/crates/proxy/dart-codegen/src/lib.rs:45`）
 - `LocalCoreProxy`：本地代理运行时（`core/crates/proxy/local/src/lib.rs:37`）
 - `CoreStreamPool`：代理自有的流池（`core/crates/proxy/local/src/lib.rs:52`）
 - `LocalApplicationBridgeTarget`：应用自有 Link 请求的桥契约（`core/crates/proxy/bridge/src/lib.rs:12`）
 - `LocalApplicationSharedClient`：桥目标到共享 Link 客户端的适配器（`core/crates/proxy/bridge/src/lib.rs:36`）
-- `GeneratedCoreProxyClients`：生成的 Dart 客户端容器（`core/crates/proxy/dart-codegen/src/lib.rs:202`）
-- `CoreProxyErrorDetails`：生成的 Dart 错误详情模型（`core/crates/proxy/dart-codegen/src/lib.rs:126`）
-- `dart_type`：Rust 类型到 Dart 类型的映射（`core/crates/proxy/dart-codegen/src/lib.rs:1480`）
-- `control_call_registry`：必须走控制调用的登记表（`core/crates/proxy/dart-codegen/src/lib.rs:518`）
+- `GeneratedCoreProxyClients`：生成的 Dart 客户端容器（`core/crates/proxy/dart-codegen/src/lib.rs:203`）
+- `CoreProxyErrorDetails`：生成的 Dart 错误详情模型（`core/crates/proxy/dart-codegen/src/lib.rs:127`）
+- `dart_type`：Rust 类型到 Dart 类型的映射（`core/crates/proxy/dart-codegen/src/lib.rs:1422`）
+- `control_call_registry`：必须走控制调用的登记表（`core/crates/proxy/dart-codegen/src/lib.rs:520`）
 - `dispatchCall`：本地调用分发的统一入口（`core/crates/proxy/local/src/lib.rs:430`）
 - `generatedTargetForSchema`：schema 键到稳定目标字符串的映射（`core/crates/proxy/local/src/lib.rs:79`）
 
@@ -214,9 +214,9 @@ watch 方法经 bridge.watchStream 发起请求，并过滤掉 `Completed` 事�
 10. 对象按 `schema_key` 排序（`core/crates/proxy/scan/src/lib.rs:213`）。
 11. `stable_target` 生成对象地址（`core/crates/proxy/scan/src/lib.rs:216`）。
 12. `write_rust_proxy_artifacts` 写出生成的 Rust 代理分发与 schema 产物（`core/crates/proxy/rust-codegen/src/lib.rs:16`）。
-13. `write_dart_proxy_artifacts` 写出生成的 Dart 产物（`core/crates/proxy/dart-codegen/src/lib.rs:44`）。
+13. `write_dart_proxy_artifacts` 写出生成的 Dart 产物（`core/crates/proxy/dart-codegen/src/lib.rs:45`）。
 14. `new` 接收 `OperitApplication`，建成运行时（`core/crates/proxy/local/src/lib.rs:131`）。
-15. Dart 客户端经 bridge.callBytes 发送 `CoreCallRequest`（`core/crates/proxy/dart-codegen/src/lib.rs:494`）
+15. Dart 客户端经 bridge.callBytes 发送 `CoreCallRequest`（`core/crates/proxy/dart-codegen/src/lib.rs:496`）
 16. `dispatchCall` 把请求交给生成的 `generated_dispatch_core_proxy_call`（`core/crates/proxy/local/src/lib.rs:433`）。
 17. watch 请求经生成的 watch 分发打开流，流附件由 `adoptCoreStreamAttachments` 收养进 `coreStreamPool`（`core/crates/proxy/local/src/lib.rs:471`）
 

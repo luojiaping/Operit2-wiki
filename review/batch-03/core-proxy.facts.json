@@ -349,214 +349,214 @@
   },
   {
     "fact": "dart_field_default_expr 只为带 serde default 的字段返回默认值表达式。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:32"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:27"
   },
   {
     "fact": "write_dart_proxy_artifacts 把生成的 Dart 产物写到生成目录。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:44"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:45"
   },
   {
     "fact": "生成目录为 apps/flutter/app/lib/core/proxy/generated/，仓库根由 manifest_dir 上溯四级得到。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:48"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:49"
   },
   {
     "fact": "生成的 Dart 产物为 CoreProxyModels.g.dart 与 CoreProxyClients.g.dart。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:55"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:56"
   },
   {
     "fact": "`render_dart_models` 先收录从对象方法可达的可序列化类型，再经 `include_source_tree_model_types` 额外收录 operit_node_runtime 的源码树模型类型。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:76"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:75"
   },
   {
     "fact": "模型类型按 full_type 排序。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:84"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:85"
   },
   {
     "fact": "生成的模型文件导入 dart:async、dart:typed_data、CoreLinkCodec 与 CoreLinkProtocol。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:84"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:85"
   },
   {
     "fact": "fromCoreLinkError 从 CoreLinkError 构造 CoreProxyErrorDetails。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:137"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:138"
   },
   {
     "fact": "错误详情模型的字段为 errorType、message、variant、kind、httpStatus、remoteMessage、fields。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:165"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:166"
   },
   {
     "fact": "结构体模型生成 Dart 类，文档注明对应的 Rust 类型。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:640"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:642"
   },
   {
     "fact": "结构体模型提供 fromJson 工厂。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:672"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:675"
   },
   {
     "fact": "结构体模型提供 toJson。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:708"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:711"
   },
   {
     "fact": "结构体模型提供 fromMessagePack 工厂：非空字段经 readCoreLinkStruct 构造 _shared 共享视图，空字段跳过值后返回空实例。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:706"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:709"
   },
   {
     "fact": "结构体字段 getter 仅为带 serde default 的字段传 missing 回调，无默认值的缺失字段不传 missing。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:737"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:740"
   },
   {
     "fact": "纯单元枚举生成 Dart enum，各变体带 json 名。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:757"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:760"
   },
   {
     "fact": "未知枚举值抛 ArgumentError。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:781"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:784"
   },
   {
     "fact": "纯单元枚举的 fromMessagePack 委托给 fromJson。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:785"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:788"
   },
   {
     "fact": "带标签枚举的生成类持有 tag 字段，记录当前变体。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:855"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:858"
   },
   {
     "fact": "无字段变体生成无参工厂。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:831"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:834"
   },
   {
     "fact": "带字段变体生成要求传入字段的工厂。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:848"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:851"
   },
   {
     "fact": "非单元的普通枚举（Enum { unit_only: false }）在模型渲染中被跳过，不生成任何内容。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:118"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:119"
   },
   {
     "fact": "GeneratedCoreProxyClients 类持有 OperitRuntimeBridge。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:202"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:203"
   },
   {
     "fact": "render_dart_clients 生成 Dart 客户端文件。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:188"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:189"
   },
   {
     "fact": "对象 getter 排除 FactoryMethodConstruct 构造的对象。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:208"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:209"
   },
   {
     "fact": "dart_namespace_prefixes 收集每个 schema 键的全部带点前缀，作为 Dart 命名空间。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:257"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:258"
   },
   {
     "fact": "每个 schema 命名空间生成一个 Dart 类。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:299"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:300"
   },
   {
     "fact": "对象客户端类持有 bridge、objectId 与 objectArgs。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:356"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:358"
   },
   {
     "fact": "对象客户端的工厂方法按 factory_protocol 分派到 render_dart_factory_method。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:362"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:364"
   },
   {
     "fact": "对象客户端的调用方法与 watch 方法按 call_protocol 与 watch_protocol 分派。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:370"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:372"
   },
   {
     "fact": "对象客户端的反向流方法按 reverse_stream_protocol 分派。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:376"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:378"
   },
   {
     "fact": "application 对象额外生成 runCoreCommand，经 bridge.callApplication('runCoreCommand') 执行 CLI 风格的 Core 命令。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:386"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:388"
   },
   {
     "fact": "反向流方法返回 Future<void>，经 bridge.push 发送 CorePushRequest。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:445"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:447"
   },
   {
     "fact": "反向流方法逐项 sink.add，finally 中关闭 sink。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:460"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:462"
   },
   {
     "fact": "调用方法返回 Future<返回类型>。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:481"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:483"
   },
   {
     "fact": "调用方法经 bridge 发送 CoreCallRequest。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:494"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:496"
   },
   {
     "fact": "登记表中的方法走 callControlBytes，其余走 callBytes。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:488"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:490"
   },
   {
     "fact": "control_call_registry 只含一对（services.runtimeHostInteractionService，respondOwnerHostInteraction）。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:518"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:520"
   },
   {
     "fact": "void 返回用 decodeNativeCoreVoidResult 解码，其余返回用 decodeNativeCoreResult 解码，并以 bridge.openEmbeddedCoreStream 作为嵌入流工厂。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:505"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:507"
   },
   {
     "fact": "工厂方法由 render_dart_factory_method 生成。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:525"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:527"
   },
   {
     "fact": "工厂参数以 __core_factory_arg_{index} 为键传入。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:550"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:552"
   },
   {
     "fact": "工厂方法返回目标 schema 键的新代理实例，工厂目标对象必须已生成。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:565"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:567"
   },
   {
     "fact": "watch 方法由 render_dart_watch_method 生成。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:576"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:578"
   },
   {
     "fact": "watch 方法经 bridge.watchStream 发起请求，并过滤掉 Completed 事件。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:609"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:611"
   },
   {
     "fact": "完整流（JsonStream/StringStream）用 CoreLinkStreamEventValueDecoder 解码。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:598"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:600"
   },
   {
     "fact": "增量列表 watch 用 CoreLinkListEventDecoder；其余 watch 用 CoreLinkEventValueDecoder。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:604"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:606"
   },
   {
     "fact": "dart_type 把 Vec<u8>、CoreBuffer 与 operit_link::CoreBuffer 映射为 Uint8List。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1481"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1423"
   },
   {
     "fact": "dart_type 把 Option<T> 映射为 T?。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1484"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1426"
   },
   {
     "fact": "dart_type 把 Vec 与 HashSet 映射为 List，把 HashMap 与 BTreeMap 映射为 Map。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1498"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1440"
   },
   {
     "fact": "dart_type 把 () 映射为 void、bool 映射为 bool、Rust 整数映射为 int、f32/f64 映射为 double。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1514"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1456"
   },
   {
     "fact": "String 与 &str 映射为 String，serde_json::Value 映射为 Object?。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1520"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1463"
   },
   {
     "fact": "未知类型映射为 Object?。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1545"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1488"
   },
   {
     "fact": "内嵌 Core 流在编码端只读，编码时抛 UnsupportedError。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1708"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1652"
   },
   {
     "fact": "生成的 Dart 文件以 // GENERATED CODE - DO NOT MODIFY BY HAND 开头。",
-    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:2052"
+    "ref": "core/crates/proxy/dart-codegen/src/lib.rs:1996"
   }
 ]
