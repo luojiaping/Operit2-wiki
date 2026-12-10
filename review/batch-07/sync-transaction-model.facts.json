@@ -393,55 +393,55 @@
   },
   {
     "fact": "SqlDataset 的 domain 在聊天数据库路径下为 chat，否则为 plugin_storage",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1625"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1655"
   },
   {
     "fact": "SqlDataset 的 coverage 合并已提交事务身份、初始化覆盖与初始化事务操作身份",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1635"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1665"
   },
   {
     "fact": "SqlDataset 的 initialization 返回当前已保存的初始化事务操作",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1629"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1659"
   },
   {
     "fact": "SqlDataset 的 receive_initialization 在操作身份已被覆盖时返回 false，不重复接收",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1781"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1812"
   },
   {
-    "fact": "receive_validated_initialization 在初始化数据的 owner 或 domain 不符时返回 Initialization owner differs 错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1791"
+    "fact": "receive_validated_initialization 先经 SqlDataset 的 migrate_data 按声明的迁移链转换历史 owner format，再在转换后 owner 或 domain 不符时返回 Initialization owner differs 错误",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1822"
   },
   {
     "fact": "提交快照时以 token 做 CAS，当前 token 与期望不符时返回 false",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1840"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1872"
   },
   {
     "fact": "提交快照时在定义给出时经 restore_schema 恢复表结构声明",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1860"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1892"
   },
   {
     "fact": "covered_by_initialization 按初始化覆盖表判断操作是否已被封存",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1895"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1927"
   },
   {
     "fact": "Form 要求实现 migrate 与 apply_rule",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1904"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1936"
   },
   {
     "fact": "Data 实现 Form",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1908"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1940"
   },
   {
     "fact": "Transaction 实现 Form",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1916"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1948"
   },
   {
     "fact": "Migrations 的 migrate 先在副本上迁移，成功后才替换原文",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1925"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1957"
   },
   {
     "fact": "Rule 的 apply 先在副本上应用规则，成功后才替换原文",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1933"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1965"
   },
   {
     "fact": "operation_digest 对事务引用返回其内容哈希，否则对事务操作做摘要",

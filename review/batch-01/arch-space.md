@@ -171,6 +171,6 @@ Space 成员关系使请求可以经过其他成员逐跳到达目标节点，�
 ## 来源
 
 - `docs/core-node-space-binding-architecture.md`（499 行，100% 已读）
-- `docs/sync-architecture.md`（131 行，100% 已读）
+- `docs/sync-architecture.md`（144 行，100% 已读）
 - `docs/device-space-lan-discovery.md`（146 行，100% 已读）
 - `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（1871 行，门控与同步区段已读）
