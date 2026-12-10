@@ -97,7 +97,7 @@
   },
   {
     "fact": "Flutter 侧图标映射新增 `info`、`screen`、`tap`、`double_tap`、`long_press`、`swipe`、`keyboard` 七个图标。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:354"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:356"
   },
   {
     "fact": "`icon` 缺省时 Flutter 侧解析为通用工具图标 `tool`。",

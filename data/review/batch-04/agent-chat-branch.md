@@ -8,153 +8,153 @@ date: 2026-11-11
 
 ## 概述
 
-- `ChatHistoryManager` 是会话、消息、变体、分支与同步记录的仓库（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:248）。
-- 消息主行存 `messages` 表，按 `timestamp` 排序；全量读出入口已删，历史改为按需加载：`loadChatMessagesAscAfter` 自时间戳后升序取，`loadOlderChatMessages` 向前分页取（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1856）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1868）。
-- 变体修订存 `message_variants` 表（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:184）。
-- 各修订的 part 行存 `message_parts` 表（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:206）。
+- `ChatHistoryManager` 是会话、消息、变体、分支与同步记录的仓库（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:262）。
+- 消息主行存 `messages` 表，按 `timestamp` 排序；全量读出入口已删，历史改为按需加载：`loadChatMessagesAscAfter` 自时间戳后升序取，`loadOlderChatMessages` 向前分页取（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1891）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1903）。
+- 变体修订存 `message_variants` 表（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:198）。
+- 各修订的 part 行存 `message_parts` 表（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:220）。
 - 插件发送消息的契约入口只有 `sendMessage`、`sendMessageStreaming`、`cancel` 三个方法（docs/chat-send-api.md:8）。
-- 摘要消息由 `addSummaryMessageBetweenSliceNeighbors` 插入两条相邻消息之间（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1050）。
+- 摘要消息由 `addSummaryMessageBetweenSliceNeighbors` 插入两条相邻消息之间（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1084）。
 - 同步记录的落盘细节见 [[core-persistence-sync|持久化——同步存储]]，store 聚合结构见 [[core-persistence-store|持久化——store 聚合 crate]]。
 
 ## AI 速览
 
-- `ChatHistoryManager` — 会话、消息、变体、分支与同步记录的仓库（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:248）。
-- `getInstanceWithStorage` — 返回与显式存储 host 对绑定的共享单例（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:310）。
-- `hydrateMessages` — 按选中变体序号拼装消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:402）。
-- `persistMessageLocked` — 原子写消息、修订 part、会话排序与同步状态（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:906）。
-- `deleteMessageVariantRevision` — 按 Kotlin 提升与相邻选择规则原子删变体修订（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:135）。
-- `addMessageVariant` — 为 AI 消息新增变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1259）。
-- `selectMessageVariant` — 切换选中变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1293）。
-- `commitAssistantMessageSegment` — 原子提交一段助手消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1196）。
-- `newChatDraft` — 建未持久化会话草稿（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1450）。
-- `commitChatDraft` — 提交草稿，或按 source 提交为源会话分支（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1473）。
-- `getBranches` — 按 parentChatId 取分支会话（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1762）。
-- `deleteChatHistory` — 删除整段会话（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1417）。
+- `ChatHistoryManager` — 会话、消息、变体、分支与同步记录的仓库（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:262）。
+- `getInstanceWithStorage` — 返回与显式存储 host 对绑定的共享单例（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:324）。
+- `hydrateMessages` — 按选中变体序号拼装消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:416）。
+- `persistMessageLocked` — 原子写消息、修订 part、会话排序与同步状态（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:920）。
+- `deleteMessageVariantRevision` — 按 Kotlin 提升与相邻选择规则原子删变体修订（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:149）。
+- `addMessageVariant` — 为 AI 消息新增变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1294）。
+- `selectMessageVariant` — 切换选中变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1328）。
+- `commitAssistantMessageSegment` — 原子提交一段助手消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1231）。
+- `newChatDraft` — 建未持久化会话草稿（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1485）。
+- `commitChatDraft` — 提交草稿，或按 source 提交为源会话分支（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1508）。
+- `getBranches` — 按 parentChatId 取分支会话（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1797）。
+- `deleteChatHistory` — 删除整段会话（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1452）。
 - `Tools.Chat.sendMessage` — 插件发送消息的入口（docs/chat-send-api.md:8）。
 - `Tools.Chat.sendMessageStreaming` — 流式发送消息的入口（docs/chat-send-api.md:9）。
 - `Tools.Chat.cancel` — 取消发送的入口（docs/chat-send-api.md:10）。
 - `steerMessage` — Flutter 端引导当前会话的内部 Core 路由（docs/chat-send-api.md:89）。
-- 主入口（持久化）：`getInstanceWithStorage`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:310）。
+- 主入口（持久化）：`getInstanceWithStorage`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:324）。
 - 主入口（发送）：`sendMessage`（docs/chat-send-api.md:8）。
 - 数据流向（发送）：提交经一次准入进入 `startUserMessage` 管线，原生执行持有租约并负责持久化收据（docs/chat-send-api.md:67）。
-- 数据流向（持久化）：`persistMessageLocked` 写消息与 part 行，同步层记快照（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:906）。
+- 数据流向（持久化）：`persistMessageLocked` 写消息与 part 行，同步层记快照（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:920）。
 
 ## 核心机制
 
 **存储模型**
 
-- 每条消息的 `variantCount` 等于变体行数加 1，基础修订计为第 1 个变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:443）。
-- `selectedVariantIndex` 为 0 时消息用基础 parts 拼装（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:445）。
-- 选中变体序号非 0 时经选中变体的 `applyTo` 把变体字段与变体 parts 合成消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:463）。
-- 消息缺少基础 parts 时加载以空 parts 容错拼装（`unwrap_or_default`），不再报 IllegalState（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:438）。
-- 当前会话 id 存在偏好键 `current_chat_id`，由 `CURRENT_CHAT_ID` 返回（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:293）。
+- 每条消息的 `variantCount` 等于变体行数加 1，基础修订计为第 1 个变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:457）。
+- `selectedVariantIndex` 为 0 时消息用基础 parts 拼装（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:459）。
+- 选中变体序号非 0 时经选中变体的 `applyTo` 把变体字段与变体 parts 合成消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:477）。
+- 消息缺少基础 parts 时加载以空 parts 容错拼装（`unwrap_or_default`），不再报 IllegalState（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:452）。
+- 当前会话 id 存在偏好键 `current_chat_id`，由 `CURRENT_CHAT_ID` 返回（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:307）。
 
 **变体删除**
 
-- 删除变体修订只接受 AI 消息，非 AI 消息返回 `Only AI messages can delete variants`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:143）。
-- 删除变体时 variantIndex 为 0 表示删除第一个变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:152）。
-- 删除变体后 `selectedVariantIndex` 重算：删 0 号变体后选 0，删中间变体后选被删序号（由后位递补），删末位变体后选前一位（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:165）。
-- 删除 0 号变体时把被提升变体的 `roleName`、`provider`、`modelName` 与 token 计数写回 `messages` 主行（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:188）。
-- 删除 0 号变体时先删旧基础 parts，再把被提升变体的 parts 重编号为 0（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:206）。
-- 删除变体后，后位变体按升序逐个减 1 重编号，`message_variants` 与 `message_parts` 同步改（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:229）。
+- 删除变体修订只接受 AI 消息，非 AI 消息返回 `Only AI messages can delete variants`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:157）。
+- 删除变体时 variantIndex 为 0 表示删除第一个变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:166）。
+- 删除变体后 `selectedVariantIndex` 重算：删 0 号变体后选 0，删中间变体后选被删序号（由后位递补），删末位变体后选前一位（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:179）。
+- 删除 0 号变体时把被提升变体的 `roleName`、`provider`、`modelName` 与 token 计数写回 `messages` 主行（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:202）。
+- 删除 0 号变体时先删旧基础 parts，再把被提升变体的 parts 重编号为 0（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:220）。
+- 删除变体后，后位变体按升序逐个减 1 重编号，`message_variants` 与 `message_parts` 同步改（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:243）。
 
 **消息写入**
 
-- 变体序号为负时写入拒绝，错误为 `Variant index must be nonnegative`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:913）。
-- 写变体修订（variantIndex 大于 0）时先查 `message_variants`，不存在则报错（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:927）。
-- 写变体修订时把 `messages` 行的 `selectedVariantIndex` 同步改成该变体序号（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:935）。
-- 新用户消息把会话顶到列表最前：`displayOrder` 取 -updatedAt 与全库最小值减 1 的较小者（通常为 -updatedAt）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:952）。
-- 新建的非用户消息只更新会话的 `updatedAt`，不改 `displayOrder`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:956）。
-- 已完成的 AI 消息写入时只更新会话的 `updatedAt`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:956）。
-- 持久化消息时给 Markdown 与 Thinking part 补 `file_base_path` 与 `file_node_id` 属性（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:899）。
+- 变体序号为负时写入拒绝，错误为 `Variant index must be nonnegative`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:934）。
+- 写变体修订（variantIndex 大于 0）时先查 `message_variants`，不存在则报错（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:961）。
+- 写变体修订时把 `messages` 行的 `selectedVariantIndex` 同步改成该变体序号（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:969）。
+- 新用户消息把会话顶到列表最前：`displayOrder` 取 -updatedAt 与全库最小值减 1 的较小者（通常为 -updatedAt）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:986）。
+- 新建的非用户消息只更新会话的 `updatedAt`，不改 `displayOrder`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:990）。
+- 已完成的 AI 消息写入时只更新会话的 `updatedAt`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:990）。
+- 持久化消息时给 Markdown 与 Thinking part 补 `file_base_path` 与 `file_node_id` 属性（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:913）。
 
 **变体新增与选择**
 
-- 只有 AI 消息能新增变体，否则返回 `Only AI messages can have regenerated variants`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1272）。
-- 新变体序号取 `message_variants` 表内计数加 1（`COUNT(*) + 1`）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1275）。
-- 新增变体后 `messages` 行的 `selectedVariantIndex` 立即指向新变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1284）。
-- 选中非 0 变体时先查 `message_variants`，不存在则报错（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1307）。
-- 选中变体序号为负时报错 `Variant index must be nonnegative`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1301）。
+- 只有 AI 消息能新增变体，否则返回 `Only AI messages can have regenerated variants`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1307）。
+- 新变体序号取 `message_variants` 表内计数加 1（`COUNT(*) + 1`）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1310）。
+- 新增变体后 `messages` 行的 `selectedVariantIndex` 立即指向新变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1319）。
+- 选中非 0 变体时先查 `message_variants`，不存在则报错（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1342）。
+- 选中变体序号为负时报错 `Variant index must be nonnegative`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1336）。
 
 **消息删除**
 
-- `deleteMessage` 本身未直接编写 DELETE SQL，而是委托同步 store（`recordMessageDeletion`），在同一 SQLite 事务中删除本地消息、变体及 parts，并记录同步删除操作（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1156）（core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:407）。
-- `deleteMessagesFrom` 删除从指定时间戳起的全部消息（`recordMessagesFromDeletion`）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1324）。
-- `clearChatMessages` 删除会话内全部消息与变体（`recordAllMessagesForChatDeletion`）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1334）。
+- `deleteMessage` 本身未直接编写 DELETE SQL，而是委托同步 store（`recordMessageDeletion`），在同一 SQLite 事务中删除本地消息、变体及 parts，并记录同步删除操作（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1191）（core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:407）。
+- `deleteMessagesFrom` 删除从指定时间戳起的全部消息（`recordMessagesFromDeletion`）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1359）。
+- `clearChatMessages` 删除会话内全部消息与变体（`recordAllMessagesForChatDeletion`）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1369）。
 
 **助手段提交**
 
-- `commitAssistantMessageSegment` 原子提交一段助手消息、用量增量、可选上下文窗口与同步状态（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1196）。
-- 助手段要求 sender 为 ai，否则返回 `assistant segment requires an ai message`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1204）。
-- 助手段要求基于 base revision，即 `selectedVariantIndex` 为 0（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1207）。
-- 助手段要求占位消息已存在，否则报 IllegalState（`Assistant placeholder` 不存在）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1217）。
+- `commitAssistantMessageSegment` 原子提交一段助手消息、用量增量、可选上下文窗口与同步状态（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1231）。
+- 助手段要求 sender 为 ai，否则返回 `assistant segment requires an ai message`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1239）。
+- 助手段要求基于 base revision，即 `selectedVariantIndex` 为 0（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1242）。
+- 助手段要求占位消息已存在，否则报 IllegalState（`Assistant placeholder` 不存在）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1252）。
 
 **摘要消息插入**
 
-- 任一相邻消息的 sender 为 `summary` 时不插入摘要，返回 None（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1087）。
-- 摘要消息时间戳取 `actualBeforeTimestamp` 与 `actualAfterTimestamp` 的中点（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1029）。
-- 两条相邻消息时间戳相差不超过 1 时无法插入摘要，返回 None（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1024）。
-- 只有前邻居时摘要时间戳为前邻居时间戳加 1（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1036）。
-- 只有后邻居时摘要时间戳为后邻居时间戳减 1（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1042）。
+- 任一相邻消息的 sender 为 `summary` 时不插入摘要，返回 None（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1122）。
+- 摘要消息时间戳取 `actualBeforeTimestamp` 与 `actualAfterTimestamp` 的中点（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1063）。
+- 两条相邻消息时间戳相差不超过 1 时无法插入摘要，返回 None（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1058）。
+- 只有前邻居时摘要时间戳为前邻居时间戳加 1（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1070）。
+- 只有后邻居时摘要时间戳为后邻居时间戳减 1（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1076）。
 - 摘要消息的生成与压缩见 [[agent-compaction|上下文压缩与摘要]]（前向引用，本批待写）。
 
 **消息读取**
 
-- `loadChatMessagesRange` 要求 0 <= start <= end，否则报 `range requires 0 <= start <= end`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1708）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1717）。
-- loadChatMessagesRange 读取上限为 end - start + 1（`checked_sub` 后 `checked_add(1)`，由 `LIMIT` 执行，历史不足时返回更少）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1722）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1737）。
-- loadRuntimeChatMessages 从最新一条 `summary` 消息起（含该摘要）加载消息，供模型上下文（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1812）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:58）。
-- `hasUserMessageAfter` 不加载会话消息即查指定时间戳后是否有更新的用户回合（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1807）。
-- `loadRuntimeChatMessagesUpTo` 从一条历史消息起加载模型上下文，含该时间点前的最新摘要（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1822）。
-- `loadChatMessageDepths` 只计数指定时间戳后已持久化的消息数，不水合预览、part 或变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1833）。
-- `loadChatMessageIndexPosition` 不读消息体即解析一条已持久化消息的精确位置（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1851）。
-- loadMessagesAfterLatestSummaryInRange 只取最新摘要之后的消息，不含摘要本身（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1788）。
-- `getLatestSummaryTimestamp` 返回一个会话里最新摘要消息的时间戳（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1780）。
-- `searchChatIdsByContent` 的空查询返回空集（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1742）。
+- `loadChatMessagesRange` 要求 0 <= start <= end，否则报 `range requires 0 <= start <= end`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1743）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1752）。
+- loadChatMessagesRange 读取上限为 end - start + 1（`checked_sub` 后 `checked_add(1)`，由 `LIMIT` 执行，历史不足时返回更少）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1757）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1772）。
+- loadRuntimeChatMessages 从最新一条 `summary` 消息起（含该摘要）加载消息，供模型上下文（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1847）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:58）。
+- `hasUserMessageAfter` 不加载会话消息即查指定时间戳后是否有更新的用户回合（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1842）。
+- `loadRuntimeChatMessagesUpTo` 从一条历史消息起加载模型上下文，含该时间点前的最新摘要（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1857）。
+- `loadChatMessageDepths` 只计数指定时间戳后已持久化的消息数，不水合预览、part 或变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1868）。
+- `loadChatMessageIndexPosition` 不读消息体即解析一条已持久化消息的精确位置（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1886）。
+- loadMessagesAfterLatestSummaryInRange 只取最新摘要之后的消息，不含摘要本身（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1823）。
+- `getLatestSummaryTimestamp` 返回一个会话里最新摘要消息的时间戳（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1815）。
+- `searchChatIdsByContent` 的空查询返回空集（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1777）。
 - 消息定位预览截断长度 `LOCATOR_PREVIEW_CHAR_COUNT` 为 48 字符（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:38）。
-- `loadChatMessageLocatorPreviews` 读全局消息索引返回有界预览，不水合消息体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1840）。
+- `loadChatMessageLocatorPreviews` 读全局消息索引返回有界预览，不水合消息体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1875）。
 
 **分支**
 
-- `getBranches` 按 `parentChatId` 取一个父会话的分支会话列表（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1762）。
-- `getBranchesFlow` 与 `getBranches` 返回相同结果（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1772）。
-- `promoteChatToRoot` 把会话从父会话脱离为根会话（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:874）。
-- `ensureOutputDirectory` 沿父会话链上溯找输出目录（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:582）。
-- 父会话链成环时 ensureOutputDirectory 报 IllegalState，错误含 `Cyclic parent conversations`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:588）。
-- 会话绑定了 workspace 时 `fileDirectoryForChat` 返回 workspace 主目录，否则走输出目录（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:602）。
-- `newChatDraft` 接受 title、插件扩展、workspaceId 与 `parentChatId`，建一个未持久化的会话草稿（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1450）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1455）。
-- 建草稿前插件扩展须通过 `validatePluginExtensions` 校验（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1457）。
-- 建草稿时指定的 workspace 不存在则报错 `Workspace does not exist`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1461）。
-- `commitChatDraft` 把草稿与初始消息提交入库，或按 `source` 提交为源会话的分支（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1473）。
-- 提交草稿时输出目录从 `parentChatId` 或 source 指定的父会话继承（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1479）。
-- `saveChatHistory` 保存会话后记一次同步快照（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:691）。
-- 新会话保存后创建本地 `Binding`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:697）。
-- `ensureRoutedChat` 先校验 Binding 已存在（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1492）。
-- 路由会话缺失时以 `Edge Chat` 为标题创建（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1497）。
+- `getBranches` 按 `parentChatId` 取一个父会话的分支会话列表（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1797）。
+- `getBranchesFlow` 与 `getBranches` 返回相同结果（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1807）。
+- `promoteChatToRoot` 把会话从父会话脱离为根会话（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:888）。
+- `ensureOutputDirectory` 沿父会话链上溯找输出目录（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:596）。
+- 父会话链成环时 ensureOutputDirectory 报 IllegalState，错误含 `Cyclic parent conversations`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:602）。
+- 会话绑定了 workspace 时 `fileDirectoryForChat` 返回 workspace 主目录，否则走输出目录（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:616）。
+- `newChatDraft` 接受 title、插件扩展、workspaceId 与 `parentChatId`，建一个未持久化的会话草稿（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1485）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1490）。
+- 建草稿前插件扩展须通过 `validatePluginExtensions` 校验（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1492）。
+- 建草稿时指定的 workspace 不存在则报错 `Workspace does not exist`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1496）。
+- `commitChatDraft` 把草稿与初始消息提交入库，或按 `source` 提交为源会话的分支（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1508）。
+- 提交草稿时输出目录从 `parentChatId` 或 source 指定的父会话继承（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1514）。
+- `saveChatHistory` 保存会话后记一次同步快照（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:705）。
+- 新会话保存后创建本地 `Binding`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:711）。
+- `ensureRoutedChat` 先校验 Binding 已存在（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1527）。
+- 路由会话缺失时以 `Edge Chat` 为标题创建（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1532）。
 
 **整段删除**
 
-- `deleteChatHistory` 删除整段会话，返回是否成功（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1417）。
-- 删除会话前先冻结全部子会话的输出目录绑定（子会话从父行继承目录）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1418）。
-- 同步层 `deleteChat` 返回 false 时整个删除返回 false，不再删 Binding（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1422）。
-- 删除成功后删 Binding；若被删会话是当前会话，清除当前会话 id（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1427）。
-- `canDeleteChatHistory`：已锁定会话返回 false；不存在的会话返回同步层记录的删除状态（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1409）。
-- `chatIsDeleted` 通过同步层索引的生命周期键查一个会话的已提交删除事实（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1404）。
+- `deleteChatHistory` 删除整段会话，返回是否成功（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1452）。
+- 删除会话前先冻结全部子会话的输出目录绑定（子会话从父行继承目录）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1453）。
+- 同步层 `deleteChat` 返回 false 时整个删除返回 false，不再删 Binding（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1457）。
+- 删除成功后删 Binding；若被删会话是当前会话，清除当前会话 id（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1462）。
+- `canDeleteChatHistory`：已锁定会话返回 false；不存在的会话返回同步层记录的删除状态（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1444）。
+- `chatIsDeleted` 通过同步层索引的生命周期键查一个会话的已提交删除事实（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1439）。
 
 **导入导出与当前会话**
 
-- `exportChatHistoriesToJson` 把全部会话与消息导出为 Operit 归档 JSON（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:704）。
-- 导入归档时 `archiveType` 不符拒绝，错误含 `invalid archiveType`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:765）。
-- 导入归档时 `formatVersion` 不符拒绝，错误含 `unsupported formatVersion`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:771）。
-- 导入时已存在 id 的会话计为 updated，新 id 计为 new（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:796）。
-- `setCurrentChatId` 把当前会话 id 写入偏好存储（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1383）。
-- `clearCurrentChatId` 从偏好存储移除当前会话 id（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1391）。
-- `getTotalChatCount` 与 `getTotalMessageCount` 分别计数会话总数与消息总数（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:621）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:626）。
-- `getMessageCountsByChatId` 按会话分组计数消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:631）。
-- `updateChatLocked` 改锁定态后记同步元数据（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:858）。
-- `updateChatPinned` 改置顶态后记同步元数据（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:866）。
-- `renameRoleNameInMessages` 批量改名消息行里的 roleName（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1933）。
-- `updateMessage` 经 `persistMessageLocked` 更新消息内容与选中变体元数据（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1186）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1191）。
-- `setMessageFavorite` 只在收藏态变化时才写库并记快照（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1241）。
+- `exportChatHistoriesToJson` 把全部会话与消息导出为 Operit 归档 JSON（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:718）。
+- 导入归档时 `archiveType` 不符拒绝，错误含 `invalid archiveType`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:779）。
+- 导入归档时 `formatVersion` 不符拒绝，错误含 `unsupported formatVersion`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:785）。
+- 导入时已存在 id 的会话计为 updated，新 id 计为 new（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:810）。
+- `setCurrentChatId` 把当前会话 id 写入偏好存储（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1418）。
+- `clearCurrentChatId` 从偏好存储移除当前会话 id（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1426）。
+- `getTotalChatCount` 与 `getTotalMessageCount` 分别计数会话总数与消息总数（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:635）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:640）。
+- `getMessageCountsByChatId` 按会话分组计数消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:645）。
+- `updateChatLocked` 改锁定态后记同步元数据（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:872）。
+- `updateChatPinned` 改置顶态后记同步元数据（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:880）。
+- `renameRoleNameInMessages` 批量改名消息行里的 roleName（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1968）。
+- `updateMessage` 经 `persistMessageLocked` 更新消息内容与选中变体元数据（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1221）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1226）。
+- `setMessageFavorite` 只在收藏态变化时才写库并记快照（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1276）。
 
 **发送契约（chat-send-api）**
 
@@ -190,32 +190,32 @@ date: 2026-11-11
 
 ## 关键符号
 
-- `ChatHistoryManager` — 会话、消息、变体、分支与同步记录的仓库（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:248）。
-- `ChatHistoryManagerError` — 持久化与导入导出操作的错误面（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:116）。
-- `ChatHistoryManagerResult` — 仓库操作的 Result 别名（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:132）。
-- `getInstanceWithStorage` — 返回与显式存储 host 对绑定的共享单例（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:310）。
-- `CURRENT_CHAT_ID` — 当前会话 id 的偏好键（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:293）。
-- `hydrateMessages` — 按选中变体序号拼装消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:402）。
-- `loadMessagesSnapshot` — 在一次一致的 SQLite 快照上执行查询（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:470）。
-- `persistMessageLocked` — 原子写消息、修订 part、会话排序与同步状态（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:906）。
-- `deleteMessageVariantRevision` — 原子删变体修订（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:135）。
-- `addMessageVariant` — 为 AI 消息新增变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1259）。
-- `selectMessageVariant` — 切换选中变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1293）。
-- `commitAssistantMessageSegment` — 原子提交一段助手消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1196）。
-- `addSummaryMessageBetweenSliceNeighbors` — 在相邻消息间插入摘要（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1050）。
-- `resolveAnchoredMessageLocked` — 解析锚定消息时间戳（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:964）。
-- `newChatDraft` — 建未持久化会话草稿（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1450）。
-- `commitChatDraft` — 提交草稿或源会话分支（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1473）。
-- `getBranches` — 按 parentChatId 取分支会话（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1762）。
-- `deleteChatHistory` — 删除整段会话（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1417）。
-- `canDeleteChatHistory` — 查会话是否允许删除（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1409）。
-- `setCurrentChatId` — 把当前会话 id 写入偏好存储（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1383）。
-- `clearCurrentChatId` — 从偏好存储移除当前会话 id（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1391）。
-- `loadRuntimeChatMessages` — 从最新摘要起加载模型上下文消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1812）。
-- `hasUserMessageAfter` — 不加载会话消息即查指定时间戳后是否有更新的用户回合（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1807）。
-- `loadRuntimeChatMessagesUpTo` — 从一条历史消息起加载模型上下文，含该时间点前的最新摘要（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1822）。
-- `loadChatMessageDepths` — 只计数指定时间戳后已持久化的消息数（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1833）。
-- `loadChatMessageIndexPosition` — 不读消息体即解析一条消息的精确位置（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1851）。
+- `ChatHistoryManager` — 会话、消息、变体、分支与同步记录的仓库（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:262）。
+- `ChatHistoryManagerError` — 持久化与导入导出操作的错误面（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:130）。
+- `ChatHistoryManagerResult` — 仓库操作的 Result 别名（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:146）。
+- `getInstanceWithStorage` — 返回与显式存储 host 对绑定的共享单例（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:324）。
+- `CURRENT_CHAT_ID` — 当前会话 id 的偏好键（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:307）。
+- `hydrateMessages` — 按选中变体序号拼装消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:416）。
+- `loadMessagesSnapshot` — 在一次一致的 SQLite 快照上执行查询（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:484）。
+- `persistMessageLocked` — 原子写消息、修订 part、会话排序与同步状态（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:920）。
+- `deleteMessageVariantRevision` — 原子删变体修订（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:149）。
+- `addMessageVariant` — 为 AI 消息新增变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1294）。
+- `selectMessageVariant` — 切换选中变体（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1328）。
+- `commitAssistantMessageSegment` — 原子提交一段助手消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1231）。
+- `addSummaryMessageBetweenSliceNeighbors` — 在相邻消息间插入摘要（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1084）。
+- `resolveAnchoredMessageLocked` — 解析锚定消息时间戳（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:998）。
+- `newChatDraft` — 建未持久化会话草稿（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1485）。
+- `commitChatDraft` — 提交草稿或源会话分支（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1508）。
+- `getBranches` — 按 parentChatId 取分支会话（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1797）。
+- `deleteChatHistory` — 删除整段会话（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1452）。
+- `canDeleteChatHistory` — 查会话是否允许删除（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1444）。
+- `setCurrentChatId` — 把当前会话 id 写入偏好存储（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1418）。
+- `clearCurrentChatId` — 从偏好存储移除当前会话 id（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1426）。
+- `loadRuntimeChatMessages` — 从最新摘要起加载模型上下文消息（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1847）。
+- `hasUserMessageAfter` — 不加载会话消息即查指定时间戳后是否有更新的用户回合（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1842）。
+- `loadRuntimeChatMessagesUpTo` — 从一条历史消息起加载模型上下文，含该时间点前的最新摘要（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1857）。
+- `loadChatMessageDepths` — 只计数指定时间戳后已持久化的消息数（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1868）。
+- `loadChatMessageIndexPosition` — 不读消息体即解析一条消息的精确位置（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1886）。
 - `Tools.Chat.sendMessage` — 插件发送消息的入口（docs/chat-send-api.md:8）。
 - `Tools.Chat.sendMessageStreaming` — 流式发送消息的入口（docs/chat-send-api.md:9）。
 - `Tools.Chat.cancel` — 取消发送的入口（docs/chat-send-api.md:10）。
@@ -227,16 +227,16 @@ date: 2026-11-11
 1. 插件调用 `Tools.Chat.sendMessage` 提交发送请求（docs/chat-send-api.md:8）。
 2. submit 与 continue 共用一次准入，进入既有 `startUserMessage` 管线（docs/chat-send-api.md:67）。
 3. 原生执行持有规范租约（`canonical lease`），负责输入钩子分发、持久化收据、完成发布与租约释放（docs/chat-send-api.md:68）。
-4. 用户消息经 `persistMessageLocked` 写入消息行与 part 行（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:906）。
-5. 新用户消息把会话的 `displayOrder` 取 -updatedAt 与全库最小值减 1 的较小者（通常为 -updatedAt），顶到列表最前（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:952）。
-6. 助手回复分段经 `commitAssistantMessageSegment` 原子提交（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1196）。
+4. 用户消息经 `persistMessageLocked` 写入消息行与 part 行（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:920）。
+5. 新用户消息把会话的 `displayOrder` 取 -updatedAt 与全库最小值减 1 的较小者（通常为 -updatedAt），顶到列表最前（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:986）。
+6. 助手回复分段经 `commitAssistantMessageSegment` 原子提交（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1231）。
 7. 流式观察者收 `part` 事件：每次都是完整有序 part 列表的原子替换（docs/chat-send-api.md:150）。
 8. 完成时收 `completed` 事件，携带实际定稿收据（docs/chat-send-api.md:172）。
-9. 分支创建：`newChatDraft` 带 `parentChatId` 建草稿（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1450）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1455）。
-10. `commitChatDraft` 按 `source` 提交为源会话分支，并从父会话继承输出目录（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1479）。
-11. 读分支：`getBranches` 按 `parentChatId` 取分支会话列表（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1762）。
-12. 整段删除：`deleteChatHistory` 先冻结子会话输出目录绑定（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1418）。
-13. 若被删会话是当前会话，清除当前会话 id（`clearCurrentChatId`）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1427）。
+9. 分支创建：`newChatDraft` 带 `parentChatId` 建草稿（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1485）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1490）。
+10. `commitChatDraft` 按 `source` 提交为源会话分支，并从父会话继承输出目录（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1514）。
+11. 读分支：`getBranches` 按 `parentChatId` 取分支会话列表（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1797）。
+12. 整段删除：`deleteChatHistory` 先冻结子会话输出目录绑定（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1453）。
+13. 若被删会话是当前会话，清除当前会话 id（`clearCurrentChatId`）（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1462）。
 
 ## 来源
 

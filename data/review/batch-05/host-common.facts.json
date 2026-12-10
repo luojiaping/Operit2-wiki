@@ -421,31 +421,31 @@
   },
   {
     "fact": "共享 PTY 宿主自报平台 `posix`、终端 `native`、默认类型 `bash`",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:31"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:27"
   },
   {
     "fact": "PTY 输出上限为 16 MiB",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:23"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:24"
   },
   {
     "fact": "NativePtyTerminalHost 的 `systemShell` 启动系统 `/bin/sh` 终端",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:274"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:278"
   },
   {
     "fact": "NativePtyTerminalHost 的 `customShell` 用 `NativePtyShellCommand` 配置启动一个显式 POSIX shell",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:282"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:286"
   },
   {
     "fact": "NativePtyTerminalHost 的 `loginShell` 创建带登录启动参数的原生 shell",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:302"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:306"
   },
   {
     "fact": "NativePtyTerminalHost 的 `withControllingTty` 选择 PTY 是否成为子进程的控制终端",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:296"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:300"
   },
   {
     "fact": "NativePtyTerminalHost 的 `probe` 以 1 行 1 列启动并关闭会话验证能力",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:323"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:327"
   },
   {
     "fact": "NativePtyTerminalHost 的 `executeHiddenCommand` 按执行器键复用隐藏会话",
@@ -457,15 +457,15 @@
   },
   {
     "fact": "`requireNativeTerminal` 只接受 `TERMINAL` 终端实现",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1359"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1327"
   },
   {
     "fact": "`ptyCommandInput` 先经 `posixCommandLine` 编码命令再按协议追加完成标记",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1141"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1109"
   },
   {
-    "fact": "超时取消的安顿等待为 3000 毫秒",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:25"
+    "fact": "超时取消的安顿等待为 3000 毫秒，清理失败时会话关闭并移除但仍返回原超时结果",
+    "ref": "hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51"
   },
   {
     "fact": "scheduler crate 默认启用 `javascript` feature",
@@ -713,11 +713,11 @@
   },
   {
     "fact": "Windows 终端工具以 #[path] 把 `../../../../common/terminal_command.rs` 编为 `terminal_command` 模块",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:5"
   },
   {
     "fact": "terminal crate 以 #[path] 把 `../../terminal_command.rs` 编为 `terminal_command` 模块",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:3"
   },
   {
     "fact": "Android 的 HTTP 实现内部持有 `operit_host_native_common::NativeHttpHost`",
@@ -729,7 +729,7 @@
   },
   {
     "fact": "iOS 的终端实现引用 `operit_host_native_common::NativePtyTerminalHost`",
-    "ref": "hosts/ios/src/terminal.rs:11"
+    "ref": "hosts/ios/src/terminal.rs:9"
   },
   {
     "fact": "数据救援入口独立运行，不依赖 Core、SQLite、插件加载、常规启动解析或用户偏好",
@@ -745,7 +745,7 @@
   },
   {
     "fact": "原生与浏览器归档在本版本中故意不互通",
-    "ref": "docs/data-rescue.md:42"
+    "ref": "docs/data-rescue.md:44"
   },
   {
     "fact": "CLI rescue 入口不启动 Core、不打开 SQLite",

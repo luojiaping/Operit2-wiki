@@ -17,47 +17,47 @@
   },
   {
     "fact": "`build_flutter_<platform>.py` 覆盖 Android、iOS、Linux、macOS、OpenHarmony、Windows 六个平台的 Flutter 构建。",
-    "ref": "tools/build_scripts/README.md:47"
-  },
-  {
-    "fact": "`build_cli_<platform>.py` 覆盖 Linux、macOS、Windows 三个平台的 CLI 构建。",
     "ref": "tools/build_scripts/README.md:49"
   },
   {
-    "fact": "`build_cli_current.py` 构建当前宿主平台的 CLI。",
-    "ref": "tools/build_scripts/README.md:50"
+    "fact": "`build_cli_<platform>.py` 覆盖 Linux、macOS、Windows 三个平台的 CLI 构建。",
+    "ref": "tools/build_scripts/README.md:51"
   },
   {
-    "fact": "`build_cli_linux_debian12.py` 在 Debian 12 容器内构建 glibc 2.36 兼容的 Linux CLI。",
+    "fact": "`build_cli_current.py` 构建当前宿主平台的 CLI。",
     "ref": "tools/build_scripts/README.md:52"
   },
   {
-    "fact": "`build_local.py` 是当前宿主的 App/CLI/ESP32 分发器。",
-    "ref": "tools/build_scripts/README.md:53"
-  },
-  {
-    "fact": "`build_apple_release.py` 是 Apple 发布资产分发器。",
+    "fact": "`build_cli_linux_debian12.py` 在 Debian 12 容器内构建 glibc 2.36 兼容的 Linux CLI。",
     "ref": "tools/build_scripts/README.md:54"
   },
   {
-    "fact": "`build_esp32.py` 是 ESP32 固件构建器。",
+    "fact": "`build_local.py` 是当前宿主的 App/CLI/ESP32 分发器。",
     "ref": "tools/build_scripts/README.md:55"
   },
   {
-    "fact": "`build_android_module.py` 转发到 `apps/android-module/build.py`，其规范输出是一个模块文件夹。",
+    "fact": "`build_apple_release.py` 是 Apple 发布资产分发器。",
     "ref": "tools/build_scripts/README.md:56"
   },
   {
-    "fact": "`build_android_module_release.py` 把模块文件夹构建并打包为 `operit2-module-android-arm64-v8a-<release-version>.zip`。",
+    "fact": "`build_esp32.py` 是 ESP32 固件构建器。",
     "ref": "tools/build_scripts/README.md:57"
   },
   {
-    "fact": "`check_build_environment.py` 是本地与 CI 共用的环境检查器。",
+    "fact": "`build_android_module.py` 转发到 `apps/android-module/build.py`，其规范输出是一个模块文件夹。",
     "ref": "tools/build_scripts/README.md:58"
   },
   {
-    "fact": "`common.py`、`cli_common.py` 与 `appstore_connect_common.py` 是共享 helper。",
+    "fact": "`build_android_module_release.py` 把模块文件夹构建并打包为 `operit2-module-android-arm64-v8a-<release-version>.zip`。",
     "ref": "tools/build_scripts/README.md:59"
+  },
+  {
+    "fact": "`check_build_environment.py` 是本地与 CI 共用的环境检查器。",
+    "ref": "tools/build_scripts/README.md:60"
+  },
+  {
+    "fact": "`common.py`、`cli_common.py` 与 `appstore_connect_common.py` 是共享 helper。",
+    "ref": "tools/build_scripts/README.md:61"
   },
   {
     "fact": "构建输出与临时日志位于 `tools/release/work` 与 `tools/release/dist`。",

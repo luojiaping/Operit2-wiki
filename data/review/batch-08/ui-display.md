@@ -65,7 +65,7 @@ date: 2026-11-11
 - 目录视图读取含 `path` 与 `entries` 数组的结构，条目含 `name`、`isDirectory`、`size`。`docs/tool-display-semantics.md:44`
 - 文件差异视图读取含 `operation` 与 `diffContent` 的结构，`operation` 含 `path` 与 `details`。`docs/tool-display-semantics.md:44`
 - `icon` 支持 `file`、`folder`、`edit`、`delete`、`search`、`terminal`、`web`、`download`、`package`、`time`、`notification`、`clipboard`、`audio`。`docs/tool-display-semantics.md:46`
-- Flutter 侧图标映射新增 `info`、`screen`、`tap`、`double_tap`、`long_press`、`swipe`、`keyboard` 七个图标。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:354`
+- Flutter 侧图标映射新增 `info`、`screen`、`tap`、`double_tap`、`long_press`、`swipe`、`keyboard` 七个图标。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:356`
 - `icon` 缺省时 Flutter 侧解析为通用工具图标 `tool`。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:151`
 - `icon` 不改变执行行为或权限。`docs/tool-display-semantics.md:46`
 

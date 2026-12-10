@@ -125,39 +125,39 @@
   },
   {
     "fact": "路由变更测试断言：执行中的会话拒绝切换，`beforeChangeRoute` 返回含 Conversation is executing 的错误",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4052"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4056"
   },
   {
     "fact": "路由变更测试断言：切换不总结、不改写会话，且切换后该会话无待处理总结任务（`summaryTaskForChat` 为空）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4098"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4102"
   },
   {
     "fact": "`insertSummary` 只在用户或 AI 消息处插入总结",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1671"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1672"
   },
   {
     "fact": "insertSummary 用 `summarizeMemory` 生成总结",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1730"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1731"
   },
   {
     "fact": "insertSummary 生成有效总结后经 `addSummaryMessage` 插入到选定位置",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1754"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1755"
   },
   {
     "fact": "`compactChat` 手动把当前会话压缩为检查点，不论阈值",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1807"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1811"
   },
   {
     "fact": "`compactChat` 压缩前先为目标会话申请执行租约（`ChatModelBindingService::beginExecution`）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1812"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1816"
   },
   {
     "fact": "compactChat 压缩经 `manuallySummarizeConversationForChat` 执行",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1826"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1830"
   },
   {
     "fact": "compactChat 压缩完成后释放执行租约（`executionLease`）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1833"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1837"
   },
   {
     "fact": "`initializeChatConfiguration` 成功后只恢复一次持久化历史，存储失败可重试，不解析执行配置",
@@ -509,34 +509,34 @@
   },
   {
     "fact": "`prepareSummaryForSend` 在发送前启动快照压缩且不延迟发送",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:853"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:837"
   },
   {
     "fact": "快照压缩只在发送前检查开启且该会话无进行中总结任务时启动（`checkBeforeSend`、`summaryTaskForChat`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:875"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:859"
   },
   {
     "fact": "发送前检查用 `shouldGenerateSummary` 判断当前窗口是否达到阈值（`currentWindowSize`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:891"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:875"
   },
   {
     "fact": "达到阈值时以后台任务启动总结（`launchSummary`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:898"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:882"
   },
   {
     "fact": "回复完成后按每位参与者的配置阈值复查是否需要总结（`checkSummaryAfterReply`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:926"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:909"
   },
   {
     "fact": "`sendRoutedContinuation` 直接调用消息处理委托发送续发，不先做总结检查",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:554"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:538"
   },
   {
     "fact": "路由续发以恢复模式发送，不把空消息记入历史（`suppressUserMessageInHistory`、`isResume`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:602"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:586"
   },
   {
     "fact": "当配置的 `extensionOwner` 不是 `MODEL_CONFIGURATION_OWNER` 时，校验扩展归属与参与者是否与执行快照一致，不符返回错误",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:563"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:547"
   }
 ]

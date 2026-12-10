@@ -214,6 +214,6 @@ upsert 操作的 `payload` 中 `binding.key` 必须与 `entityId` 一致。`core
 - `core/crates/persistence/store/src/CoreNodeBindingStore.rs`（487 行，100% 已读）
 - `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1573 行；交接路径节选已读：`changeRoute` :1089-1237、`installRouteBindingOnTarget` :1311-1331）
 - `core/crates/node/runtime/src/CoreNodeRouter.rs`（6155 行；`effectiveBinding` :453-459、`bindingRouteStatus` :462-479 已读）
-- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4590 行；`resumeFromRouteContext` :935-993、`beforeChangeRoute` :998-1012、`afterChangeRoute` :1017-1027 已读）
+- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4594 行；`resumeFromRouteContext` :935-993、`beforeChangeRoute` :998-1012、`afterChangeRoute` :1017-1027 已读）
 - `core/crates/tool/services/src/runtime_support.rs`（860 行；`CoreRouteResumeContext` :21-35 已读）
 - `docs/link-access-architecture.md`（262 行；架构约束与待清理项 :242-262 已读）

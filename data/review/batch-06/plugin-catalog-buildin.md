@@ -17,7 +17,7 @@ date: 2026-11-11
 - manifest.json — 目录包的清单，声明 `toolpkg_id` 与 `main` 入口（`plugins/packages/buildin/character_cards/manifest.json:6`）。
 - `METADATA` — 单文件包文件内含的元数据注释块，多在文件顶部（`plugins/packages/buildin/ai_chat.ts:1`）。
 - `enabledByDefault` — 单文件包是否默认启用，browser 为 true（`plugins/packages/buildin/browser.ts:13`）。
-- `enabled_by_default` — 目录包是否默认启用，角色卡为 true（`plugins/packages/buildin/character_cards/manifest.json:17`）。
+- `enabled_by_default` — 目录包是否默认启用，角色卡为 false（`plugins/packages/buildin/character_cards/manifest.json:17`）。
 - `main` — 目录包主入口，角色卡为 `dist/main.js`（`plugins/packages/buildin/character_cards/manifest.json:6`）。
 - `subpackages` — 子包列表，角色卡含 `character_memory` 子包（`plugins/packages/buildin/character_cards/manifest.json:20`）。
 - `wasm_modules` — 角色卡声明了 `usearch` 模块（`plugins/packages/buildin/character_cards/manifest.json:43`）。
@@ -32,7 +32,7 @@ date: 2026-11-11
 ### 目录清单
 
 变更审阅（`com.operit.change_review`）— 回复下方列出 AI 改过的文件，可一键撤销，也能在工作区里逐行对比；默认启用（`plugins/packages/buildin/change_review/manifest.json:3`）（`plugins/packages/buildin/change_review/manifest.json:13`）。
-角色卡（`com.operit.character_cards`）— 创建和编辑 AI 角色，或让多个角色一起群聊；每个角色都有自己的记忆库；默认启用（`plugins/packages/buildin/character_cards/manifest.json:3`）（`plugins/packages/buildin/character_cards/manifest.json:3`）（`plugins/packages/buildin/character_cards/manifest.json:13`）。
+角色卡（`com.operit.character_cards`）— 创建和编辑 AI 角色，或让多个角色一起群聊；每个角色都有自己的记忆库；默认禁用（`plugins/packages/buildin/character_cards/manifest.json:3`）（`plugins/packages/buildin/character_cards/manifest.json:3`）（`plugins/packages/buildin/character_cards/manifest.json:13`）。
 日常生活工具包（`com.operit.daily_life`）— 让 AI 帮你查天气、设提醒、看日期和设备状态，还能截屏；默认启用（`plugins/packages/buildin/daily_life/manifest.json:3`）（`plugins/packages/buildin/daily_life/manifest.json:13`）。
 Office 文档（`com.operit.office`）— 离线打开、编辑及保存 DOCX、PPTX 和 PDF；默认禁用（`plugins/packages/buildin/docs_editor/manifest.json:3`）（`plugins/packages/buildin/docs_editor/manifest.json:4`）（`plugins/packages/buildin/docs_editor/manifest.json:9`）。
 目标模式（`com.operit.goal_mode_bundle`）— 给对话定一个目标，AI 会持续推进直到真正完成，状态显示在输入框上方；默认启用（`plugins/packages/buildin/goal_mode/manifest.json:3`）（`plugins/packages/buildin/goal_mode/manifest.json:16`）。
