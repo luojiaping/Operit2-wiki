@@ -17,7 +17,7 @@
   },
   {
     "fact": "Windows 终端 PTY 经 `conpty` 模块直连 Windows ConPTY，不再依赖 portable-pty",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:5"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:6"
   },
   {
     "fact": "Windows Host 依赖 `windows-sys` 0.59，特性含 Win32_Devices_Bluetooth、Win32_Media_Multimedia 与 Win32_System_Pipes",
@@ -129,11 +129,11 @@
   },
   {
     "fact": "Windows 终端的 `PLATFORM` 为 windows，`TERMINAL` 为 native，默认终端类型 `PRIMARY_TERMINAL_TYPE` 为 powershell",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:32"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:33"
   },
   {
     "fact": "`terminalInfo` 用 bundledBashExecutable 判断随包 Bash 是否可用",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:196"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:198"
   },
   {
     "fact": "PowerShell 类型的可用性按 `PowerShellSource` 区分：`OnDemand` 源始终报告可用，描述为 PowerShell 7 · downloads on first use；`Bundled` 源仍由 `bundledPowerShellExecutable` 解析随应用分发的 powershell/pwsh.exe 是否存在决定",
@@ -141,63 +141,63 @@
   },
   {
     "fact": "`bundledBashExecutable` 只解析运行程序同目录下的 bash/usr/bin/bash.exe",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1123"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1104"
   },
   {
     "fact": "`normalizeTerminalType` 只接受 powershell 与 bash 两种终端类型",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1641"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1622"
   },
   {
     "fact": "PTY 会话经 `conpty::Process::spawn` 以 ConPTY 打开",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:861"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:842"
   },
   {
     "fact": "PTY 输出缓冲上限 `PTY_OUTPUT_LIMIT` 为 1 MiB",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:29"
-  },
-  {
-    "fact": "`appendPtyOutput` 在缓冲超过 `PTY_OUTPUT_LIMIT` 时从队首丢弃旧字节",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:889"
-  },
-  {
-    "fact": "PTY 提示标记前缀 `PTY_PROMPT_MARKER_PREFIX` 的值为 ESC ] 133 ; OperitPrompt =",
     "ref": "hosts/windows/src/tools/terminal/mod.rs:30"
   },
   {
+    "fact": "`appendPtyOutput` 在缓冲超过 `PTY_OUTPUT_LIMIT` 时从队首丢弃旧字节",
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:870"
+  },
+  {
+    "fact": "PTY 提示标记前缀 `PTY_PROMPT_MARKER_PREFIX` 的值为 ESC ] 133 ; OperitPrompt =",
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:31"
+  },
+  {
     "fact": "`findLastPtyPromptMarker` 在 PTY 输出中定位最后一个提示标记",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1227"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1208"
   },
   {
     "fact": "提示标记载荷以冒号分隔，冒号前为退出码、后为工作目录",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1232"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1213"
   },
   {
     "fact": "`ptyCommandLine` 把 Bash 命令交给 terminal_command 的 `posixCommandLine` 编码",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:964"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:945"
   },
   {
     "fact": "含控制字符的 PowerShell 命令经 Base64 编码后由 `Invoke-Expression` 执行",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:972"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:953"
   },
   {
     "fact": "`windowsPtyCommand` 按 `PowerShellSource` 选择 PowerShell 7 可执行文件：`Bundled` 源用随应用分发的 powershell/pwsh.exe，`OnDemand` 源调用 `powershell_runtime::executable` 取缓存的按需下载版；仍加 -NoLogo、-NoProfile、-ExecutionPolicy Bypass、-NoExit 启动 PowerShell",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1158"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1139"
   },
   {
     "fact": "Bash 会话的 `PROMPT_COMMAND` 在每次提示时输出 `OperitPrompt` 标记",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1004"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:985"
   },
   {
     "fact": "`ptyCommand` 为 Bash 类型解析 `bundledBashExecutable` 的可执行文件",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:983"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:964"
   },
   {
     "fact": "新建 PTY 会话等待初始提示最长 10000 毫秒",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:890"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:880"
   },
   {
     "fact": "命令完成以 `completedPtyPrompt` 检出提示标记并渲染出提示符确认，不再设 150 毫秒静默期",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1274"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1255"
   },
   {
     "fact": "会话已有命令运行时再次执行返回 Terminal session already has a command in progress 错误",
@@ -205,11 +205,11 @@
   },
   {
     "fact": "命令超时时返回 exitCode -1 与 timedOut true",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:719"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:729"
   },
   {
-    "fact": "超时取消先向 PTY 写 0x03，再等待 shell 就绪提示标记；3000 毫秒内等不到则中断过期，会话关闭",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:740"
+    "fact": "超时取消先向 PTY 写 0x03，再等待 shell 就绪提示标记；3000 毫秒内等不到则会话关闭并移除，但仍返回原超时结果",
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:764"
   },
   {
     "fact": "`createOrGetSession` 在默认 powershell 类型上创建或复用会话",

@@ -65,45 +65,45 @@ Android Host crate 依赖 `operit-host-native-common`，并启用 terminal-rootf
 
 `terminalInfo` 把 `PROOT_TERMINAL` 列为默认终端、`PRIMARY_TERMINAL_TYPE` 列为默认终端类型（`hosts/android/src/terminal.rs:453`、`hosts/android/src/terminal.rs:470`）。
 `ANDROID_SYSTEM_TERMINAL` 与 shell 列为可用终端类型（`hosts/android/src/terminal.rs:481`）。
-Android Host 只接受 `PROOT_TERMINAL` 与 bash、`CHROOT_TERMINAL` 与 bash、`TERMUX_TERMINAL` 与 bash、`ANDROID_SYSTEM_TERMINAL` 与 shell 四组实现与类型配对（`hosts/android/src/terminal.rs:1273`）。
-`normalizeAndroidTerminalType` 只接受 bash 与 shell 两种终端类型（`hosts/android/src/terminal.rs:1259`）。
-bash 会话的初始工作目录是 /root（`hosts/android/src/terminal.rs:1300`），Termux 终端除外，其初始工作目录为 Termux HOME；`CHROOT_TERMINAL` 除外，其初始工作目录为 `androidChrootHome()`。
-shell 会话的初始工作目录取自 `OPERIT_ANDROID_INTERNAL_ROOT`（`hosts/android/src/terminal.rs:1301`）。
-bash 会话经 `buildAndroidProotPtyCommand` 以 `--login` `-i` 启动（`hosts/android/src/terminal.rs:1638`）。
+Android Host 只接受 `PROOT_TERMINAL` 与 bash、`CHROOT_TERMINAL` 与 bash、`TERMUX_TERMINAL` 与 bash、`ANDROID_SYSTEM_TERMINAL` 与 shell 四组实现与类型配对（`hosts/android/src/terminal.rs:1254`）。
+`normalizeAndroidTerminalType` 只接受 bash 与 shell 两种终端类型（`hosts/android/src/terminal.rs:1240`）。
+bash 会话的初始工作目录是 /root（`hosts/android/src/terminal.rs:1281`），Termux 终端除外，其初始工作目录为 Termux HOME；`CHROOT_TERMINAL` 除外，其初始工作目录为 `androidChrootHome()`。
+shell 会话的初始工作目录取自 `OPERIT_ANDROID_INTERNAL_ROOT`（`hosts/android/src/terminal.rs:1282`）。
+bash 会话经 `buildAndroidProotPtyCommand` 以 `--login` `-i` 启动（`hosts/android/src/terminal.rs:1619`）。
 bash 会话设置 `PROOT_LOADER`、TERM 为 xterm-256color、LANG 为 C.UTF-8（`hosts/android/src/runtime_common.rs:94`）。
-shell 会话执行 `exec /system/bin/sh -i`（`hosts/android/src/terminal.rs:1717`）。
-Root 传输的系统 shell 脚本先校验 id -u 为 0，否则 exit 126（`hosts/android/src/terminal.rs:1744`）。
-交互式 shell 会话的启动输入内嵌 `system_shell_init.sh` 的内容（`hosts/android/src/terminal.rs:1795`）。
+shell 会话执行 `exec /system/bin/sh -i`（`hosts/android/src/terminal.rs:1698`）。
+Root 传输的系统 shell 脚本先校验 id -u 为 0，否则 exit 126（`hosts/android/src/terminal.rs:1725`）。
+交互式 shell 会话的启动输入内嵌 `system_shell_init.sh` 的内容（`hosts/android/src/terminal.rs:1776`）。
 PTY 提示标记前缀是 `\x1b]133;OperitPrompt=`（`hosts/android/src/terminal.rs:31`）。
-`androidPtyPromptCommand` 在每次提示时输出 base64 编码的 $PWD 与退出码（`hosts/android/src/terminal.rs:1804`）。
+`androidPtyPromptCommand` 在每次提示时输出 base64 编码的 $PWD 与退出码（`hosts/android/src/terminal.rs:1785`）。
 PTY 输出缓冲上限 `PTY_OUTPUT_LIMIT` 为 16 MiB（`hosts/android/src/terminal.rs:30`）。
-PTY 输出缓冲超过 `PTY_OUTPUT_LIMIT` 时从队首丢弃旧字节（`hosts/android/src/terminal.rs:846`）。
-新建 PTY 会话时 `waitForTerminalPrompt` 等待初始提示最长 10000 毫秒（`hosts/android/src/terminal.rs:1071`）。
-PTY 命令执行以 `findLastAndroidPtyPromptMarker` 检出提示标记确认命令完成（`hosts/android/src/terminal.rs:851`）。
+PTY 输出缓冲超过 `PTY_OUTPUT_LIMIT` 时从队首丢弃旧字节（`hosts/android/src/terminal.rs:845`）。
+新建 PTY 会话时 `waitForTerminalPrompt` 等待初始提示最长 10000 毫秒（`hosts/android/src/terminal.rs:1052`）。
+PTY 命令执行以 `findLastAndroidPtyPromptMarker` 检出提示标记确认命令完成（`hosts/android/src/terminal.rs:850`）。
 会话已有命令在运行时，再次执行返回 Terminal session already has a command in progress 错误（`hosts/android/src/terminal.rs:802`）。
-超时命令取消时先向 PTY 写 `b"\x03"`，再以 3000 毫秒为限等提示标记确认 shell 就绪（`hosts/android/src/terminal.rs:899`）。
-超时命令中断失败时会话关闭并移除，错误文本含 could not be interrupted（`hosts/android/src/terminal.rs:945`）。
+超时命令取消时先向 PTY 写 `b"\x03"`，再以 3000 毫秒为限等提示标记确认 shell 就绪（`hosts/android/src/terminal.rs:892`、`hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51`）。
+`finish` 在命令结果为错误或超时中断失败时关闭并移除会话，并原样返回命令结果（`hosts/android/src/terminal.rs:919`）。
 隐藏命令固定使用 `PRIMARY_TERMINAL_TYPE`（bash），空 `executorKey` 记为 default（`hosts/android/src/terminal.rs:660`）。
 同名会话仍存在时直接复用，返回结果的 `isNewSession` 为 false（`hosts/android/src/terminal.rs:595`）。
 `createOrGetSession` 在默认 `PRIMARY_TERMINAL_TYPE` 上创建或复用会话（`hosts/android/src/terminal.rs:571`）。
 会话列表只包含未退出的交互式会话，条目 `sessionKind` 为 pty（`hosts/android/src/terminal.rs:562`）。
 会话屏幕输出的 rows 取自内容行数，cols 取自最长行的字符数（`hosts/android/src/terminal.rs:746`）。
 PTY 读取器收到 `\x1b[6n` 光标位置查询时回写当前行列（`core/crates/foundation/host-contract/src/TerminalText.rs:93`）。
-PTY 读取器先经 `stripPtyDeviceStatusReports` 得命令块，再经 `stripPtyPromptMarkers` 得可见块（`hosts/android/src/terminal.rs:1115`）。
+PTY 读取器先经 `stripPtyDeviceStatusReports` 得命令块，再经 `stripPtyPromptMarkers` 得可见块（`hosts/android/src/terminal.rs:1096`）。
 bash 工作目录用 `TerminalWorkingDirectory` 的 `resolveLinuxGuestDirectory` 解析（`hosts/android/src/terminal.rs:426`）。
 shell 工作目录解析先调用 `terminal_privilege` 的 `privileges`，再经 `androidSystemShellWorkingDirectory` 映射（`hosts/android/src/terminal.rs:441`）。
-Shizuku 系统 shell 把应用私有目录下的工作目录映射到 /sdcard（`hosts/android/src/terminal.rs:1670`）。
+Shizuku 系统 shell 把应用私有目录下的工作目录映射到 /sdcard（`hosts/android/src/terminal.rs:1651`）。
 `android_documents` 资源的工作目录经文档提供方的 `resolveNativeDirectory` 解析为原生目录（`hosts/android/src/terminal.rs:55`）。
 非 `android_documents` 后端的终端文件系统后端被拒绝（`hosts/android/src/terminal.rs:53`）。
-本地 PTY 子进程在 Android 上以 `forkpty` 创建（`hosts/android/src/terminal.rs:2151`）。
-非 Android 目标上返回 Android PTY is only available on Android target 错误（`hosts/android/src/terminal.rs:2121`）。
+本地 PTY 子进程在 Android 上以 `forkpty` 创建（`hosts/android/src/terminal.rs:2132`）。
+非 Android 目标上返回 Android PTY is only available on Android target 错误（`hosts/android/src/terminal.rs:2102`）。
 lib.rs 导出 `androidPrivilegedPtyOperation`（`hosts/android/src/lib.rs:46`）。
-`androidPrivilegedPtyOperation` 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2489`）。
-特权 PTY 支持 start 操作（`hosts/android/src/terminal.rs:2500`）。
-特权 PTY 的 poll 操作调用 `pollPidExitCode` 返回 exitCode（`hosts/android/src/terminal.rs:2514`）。
-特权 PTY 的 close 操作调用 `terminateAndroidPtyProcess` 终止本地进程（`hosts/android/src/terminal.rs:2517`）。
-特权 PTY 调整窗口时调用 `setPtyWindowSize`（`hosts/android/src/terminal.rs:2528`）。
-特权 PTY 启动以 `forkPtyExecve` 创建进程，响应含 pid 与 fd（`hosts/android/src/terminal.rs:2506`）。
+`androidPrivilegedPtyOperation` 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2470`）。
+特权 PTY 支持 start 操作（`hosts/android/src/terminal.rs:2481`）。
+特权 PTY 的 poll 操作调用 `pollPidExitCode` 返回 exitCode（`hosts/android/src/terminal.rs:2495`）。
+特权 PTY 的 close 操作调用 `terminateAndroidPtyProcess` 终止本地进程（`hosts/android/src/terminal.rs:2498`）。
+特权 PTY 调整窗口时调用 `setPtyWindowSize`（`hosts/android/src/terminal.rs:2509`）。
+特权 PTY 启动以 `forkPtyExecve` 创建进程，响应含 pid 与 fd（`hosts/android/src/terminal.rs:2487`）。
 
 ### 终端特权：Root、Shizuku、App 的边界
 
@@ -116,12 +116,12 @@ Root 的 su 参数为空或首项为空时 `select` 返回 Android Root terminal
 模块已拥有 Root 进程时不需要应用 JVM 或 su 子进程（`hosts/android/src/terminal_privilege.rs:48`）。
 特权查询经 JNI 方法 `terminalPrivilegeOperation` 发给 Java 侧桥接对象（`hosts/android/src/terminal_privilege.rs:72`）。
 非 Android 目标上特权调用返回 Android terminal privileges require Android 错误（`hosts/android/src/terminal_privilege.rs:102`）。
-Shizuku PTY 以 operation start 请求创建，响应给出 pid、readFd 与 writeFd（`hosts/android/src/terminal.rs:1874`）。
-Shizuku 进程退出码经 `terminal_privilege` 的 `call` 发 operation poll 查询（`hosts/android/src/terminal.rs:2404`）。
-本地 PTY 进程退出码用 `waitpid` 加 WNOHANG 轮询（`hosts/android/src/terminal.rs:2430`）。
-终止本地 PTY 进程时直接发 `SIGKILL`（Root 传输经 su 执行 /system/bin/kill -KILL），随后 waitpid 回收（`hosts/android/src/terminal.rs:1948`）。
-终止 Shizuku 会话经 `terminal_privilege` 的 `call` 发 operation close（`hosts/android/src/terminal.rs:1919`）。
-调整 Shizuku 会话窗口大小经 `terminal_privilege` 的 `call` 发 operation resize（`hosts/android/src/terminal.rs:1978`）。
+Shizuku PTY 以 operation start 请求创建，响应给出 pid、readFd 与 writeFd（`hosts/android/src/terminal.rs:1855`）。
+Shizuku 进程退出码经 `terminal_privilege` 的 `call` 发 operation poll 查询（`hosts/android/src/terminal.rs:2385`）。
+本地 PTY 进程退出码用 `waitpid` 加 WNOHANG 轮询（`hosts/android/src/terminal.rs:2411`）。
+终止本地 PTY 进程时直接发 `SIGKILL`（Root 传输经 su 执行 /system/bin/kill -KILL），随后 waitpid 回收（`hosts/android/src/terminal.rs:1929`）。
+终止 Shizuku 会话经 `terminal_privilege` 的 `call` 发 operation close（`hosts/android/src/terminal.rs:1900`）。
+调整 Shizuku 会话窗口大小经 `terminal_privilege` 的 `call` 发 operation resize（`hosts/android/src/terminal.rs:1959`）。
 
 ### 托管运行时
 
@@ -260,11 +260,11 @@ Android Host 的能力由应用与独立模块所有者共享，模块应用侧�
 - `ShellTransport` — 为一次系统 shell 会话选择一种传输（`hosts/android/src/terminal_privilege.rs:11`）
 - `AndroidPtyProcess` — 区分本地子进程、Shizuku 远程进程与 Termux 进程（`hosts/android/src/terminal.rs:112`）
 - `terminalInfo` — 把 `PROOT_TERMINAL` 列为默认终端、`PRIMARY_TERMINAL_TYPE` 列为默认终端类型（`hosts/android/src/terminal.rs:453`、`hosts/android/src/terminal.rs:470`）
-- `androidPrivilegedPtyOperation` — 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2489`）
+- `androidPrivilegedPtyOperation` — 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2470`）
 - `setAndroidHostSecretStoreBridge` — 注册 `JavaVM` 与 host 引用（`hosts/android/src/secret_store.rs:39`）
 - `clearAndroidHostSecretStoreBridge` — 清空桥接并清除运行时事件调度接收端（`hosts/android/src/secret_store.rs:48`）
 - `acquireMulticastLease` — 在共享守护进程建 socket 前获取 Wi-Fi 组播访问（`hosts/android/src/service_discovery.rs:14`）
-- `AndroidPtyProcess` 的 Shizuku 进程退出码经 `terminal_privilege` 的 `call` 发 operation poll 查询（`hosts/android/src/terminal.rs:2404`）
+- `AndroidPtyProcess` 的 Shizuku 进程退出码经 `terminal_privilege` 的 `call` 发 operation poll 查询（`hosts/android/src/terminal.rs:2385`）
 
 ## 调用链
 
@@ -272,8 +272,8 @@ Android Host 的能力由应用与独立模块所有者共享，模块应用侧�
 
 1. 命令写入 PTY 后等待提示标记，收到提示标记即确认完成（`hosts/android/src/terminal.rs:851`）。
 2. 会话已有命令在运行时，再次执行返回 Terminal session already has a command in progress 错误（`hosts/android/src/terminal.rs:802`）。
-3. 超时命令取消时先向 PTY 写 `b"\x03"`，再以 3000 毫秒为限等提示标记确认 shell 就绪（`hosts/android/src/terminal.rs:899`）。
-4. 超时命令中断失败时会话关闭并移除，错误文本含 could not be interrupted（`hosts/android/src/terminal.rs:945`）。
+3. 超时命令取消时先向 PTY 写 `b"\x03"`，再以 3000 毫秒为限等提示标记确认 shell 就绪（`hosts/android/src/terminal.rs:892`、`hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51`）。
+4. `finish` 在命令结果为错误或超时中断失败时关闭并移除会话，并原样返回命令结果（`hosts/android/src/terminal.rs:919`）。
 
 ### 特权传输选择
 
@@ -281,7 +281,7 @@ Android Host 的能力由应用与独立模块所有者共享，模块应用侧�
 2. 否则特权查询经 JNI 方法 `terminalPrivilegeOperation` 发给 Java 侧桥接对象（`hosts/android/src/terminal_privilege.rs:72`）。
 3. `ShellPrivileges` 的 `select` 按 Root、Shizuku、App 顺序选择传输（`hosts/android/src/terminal_privilege.rs:24`）。
 4. 无 Root 参数且 Shizuku 未授权时选择 `ShellTransport::App`（`hosts/android/src/terminal_privilege.rs:29`）。
-5. Shizuku PTY 以 operation start 请求创建，响应给出 pid、readFd 与 writeFd（`hosts/android/src/terminal.rs:1874`）。
+5. Shizuku PTY 以 operation start 请求创建，响应给出 pid、readFd 与 writeFd（`hosts/android/src/terminal.rs:1855`）。
 
 ### 文档资源读写
 
