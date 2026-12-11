@@ -34,18 +34,18 @@ date: 2026-11-11
 变更审阅（`com.operit.change_review`）— 回复下方列出 AI 改过的文件，可一键撤销，也能在工作区里逐行对比；默认启用（`plugins/packages/buildin/change_review/manifest.json:3`）（`plugins/packages/buildin/change_review/manifest.json:13`）。
 角色卡（`com.operit.character_cards`）— 创建和编辑 AI 角色，或让多个角色一起群聊；每个角色都有自己的记忆库；默认禁用（`plugins/packages/buildin/character_cards/manifest.json:3`）（`plugins/packages/buildin/character_cards/manifest.json:3`）（`plugins/packages/buildin/character_cards/manifest.json:13`）。
 日常生活工具包（`com.operit.daily_life`）— 让 AI 帮你查天气、设提醒、看日期和设备状态，还能截屏；默认启用（`plugins/packages/buildin/daily_life/manifest.json:3`）（`plugins/packages/buildin/daily_life/manifest.json:13`）。
-Office 文档（`com.operit.office`）— 离线打开、编辑及保存 DOCX、PPTX 和 PDF；默认禁用（`plugins/packages/buildin/docs_editor/manifest.json:3`）（`plugins/packages/buildin/docs_editor/manifest.json:4`）（`plugins/packages/buildin/docs_editor/manifest.json:9`）。
+Office 文档（`com.operit.office`）— 离线打开、编辑及保存 DOCX、PPTX 和 PDF；默认禁用（`plugins/packages/buildin/docs_editor/manifest.json:3`）（`plugins/packages/buildin/docs_editor/manifest.json:4`）（`plugins/packages/buildin/docs_editor/manifest.json:10`）。
 目标模式（`com.operit.goal_mode_bundle`）— 给对话定一个目标，AI 会持续推进直到真正完成，状态显示在输入框上方；默认启用（`plugins/packages/buildin/goal_mode/manifest.json:3`）（`plugins/packages/buildin/goal_mode/manifest.json:16`）。
 消息翻译（`com.operit.message_translation`）— 长按任意聊天消息就能翻译，原文和译文对照显示；默认启用（`plugins/packages/buildin/message_translation/manifest.json:3`）（`plugins/packages/buildin/message_translation/manifest.json:16`）。
 计划模式（`com.operit.plan_mode_bundle`）— 开启后 AI 先和你商量好计划、不改动文件，你确认后一键开始实施；默认启用（`plugins/packages/buildin/plan_mode/manifest.json:3`）（`plugins/packages/buildin/plan_mode/manifest.json:16`）。
 工作流（`com.operit.workflow`）— 用可视化节点搭建自动化流程：条件分支、调用工具、定时运行，每次执行都有记录；默认禁用（`plugins/packages/buildin/workflow/manifest.json:3`）（`plugins/packages/buildin/workflow/manifest.json:17`）。
-自动化基础工具（Automatic_ui_base）— 操作设备系统界面和其他应用的基础 UI 自动化工具。默认关闭；需要平台提供整机自动化权限（`plugins/packages/buildin/automatic_ui_base/src/tools.ts:10`）；包默认禁用（`plugins/packages/buildin/automatic_ui_base/manifest.json:12`）。
+自动化基础工具（Automatic_ui_base）— 操作设备系统界面和其他应用的基础 UI 自动化工具。默认关闭；需要平台提供整机自动化权限（`plugins/packages/buildin/automatic_ui_base/src/tools.ts:10`）；包默认禁用（`plugins/packages/buildin/automatic_ui_base/manifest.json:13`）。
 AI 相互对话（ai_chat）— 调用AI模型API实现AI之间智能对话互动（`plugins/packages/buildin/ai_chat.ts:4`）（`plugins/packages/buildin/ai_chat.ts:11`）。
 Browser 自动化操作（browser）— 严格对齐 Playwright MCP 默认 browser 工具面的浏览器自动化工具集；默认启用（`plugins/packages/buildin/browser.ts:13`）（`plugins/packages/buildin/browser.ts:4`）。
 Crossref 学术文献查询（crossref）— Crossref 学术文献查询工具，提供 DOI 查询、关键词搜索、作者搜索等功能，帮助用户查找和获取学术文章元数据；默认启用（`plugins/packages/buildin/crossref.ts:14`）（`plugins/packages/buildin/crossref.ts:4`）。
 增强文件工具（`extended_file_tools`）— 基于 v2 VFS 的增强文件工具：检查存在、压缩、解压、打开和分享。移动、复制和文件信息由内置文件工具提供；默认启用（`plugins/packages/buildin/extended_file_tools.ts:7`）。
 Operit 平台编辑器（operit_editor）— 通过真实的 core command 执行入口管理 Operit2 的包、Skill、MCP、模型、偏好设置、聊天与工作区，返回实际执行结果；默认启用（`plugins/packages/buildin/operit_editor.ts:13`）（`plugins/packages/buildin/operit_editor.ts:4`）。
-超级管理员（`com.operit.super_admin`）— 独立命令执行与持久交互终端，命令结束后闲置 10 分钟自动清理，交互终端须显式关闭；默认启用（`plugins/packages/buildin/super_admin/manifest.json:3`）（`plugins/packages/buildin/super_admin/manifest.json:9`）（`plugins/packages/buildin/super_admin/manifest.json:12`）。
+超级管理员（`com.operit.super_admin`）— 独立命令执行与持久交互终端，命令结束后闲置 10 分钟自动清理，交互终端须显式关闭；默认启用（`plugins/packages/buildin/super_admin/manifest.json:3`）（`plugins/packages/buildin/super_admin/manifest.json:9`）（`plugins/packages/buildin/super_admin/manifest.json:13`）。
 系统工具（`system_tools`）— 提供系统设置、应用管理、通知、位置、设备信息和蓝牙操作；默认启用（`plugins/packages/buildin/system_tools.ts:7`）。
 时间（`time`）— 提供时间相关功能。实际上，激活本包的同时已经能够获取时间了；默认启用（`plugins/packages/buildin/time.ts:14`）（`plugins/packages/buildin/time.ts:4`）。
 
@@ -82,7 +82,7 @@ AI 相互对话声明了 env：`AI_API_BASE_URL`、`AI_API_KEY`、`AI_MODEL_NAME
 
 ### character_cards 为什么这么大
 
-角色卡的 src/ 共 108 个文件，其中 .ts 文件 105 个、合计 17512 行（`plugins/packages/buildin/character_cards/src/main.ts:1`）。
+角色卡的 src/ 共 109 个文件，其中 .ts 文件 106 个、合计 17610 行（`plugins/packages/buildin/character_cards/src/main.ts:1`）。
 对照：工作流的 src/ 共 15 个 .ts 文件、合计 3344 行（`plugins/packages/buildin/workflow/src/main.ts:1`）。
 角色卡另有 web/ 前端 3 个文件，其中 .ts 文件 2 个、合计 283 行（`plugins/packages/buildin/character_cards/web/app.ts:1`）。
 注：角色卡 src/ 的统计按上游 0f08fd43 清点，2026-11-15 对 ff5373fb6 复核无变化（102 个文件、99 个 .ts、15830 行）；web/ 按 ff5373fb6 重清点为 3 个文件、2 个 .ts、229 行；2026-11-18 对 753366ff4 复核：src/ 仍 102 个文件、99 个 .ts、合计 15865 行，web/ 仍 3 个文件、2 个 .ts、合计 236 行；行数只计 .ts 文件（src/ 另有 3 个 .json 文件不计）；2026-11-19 对 f9b7555 复核：src/ 仍 102 个文件、99 个 .ts、合计 15925 行，web/ 仍 3 个文件、2 个 .ts、合计 236 行。

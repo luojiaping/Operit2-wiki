@@ -277,15 +277,15 @@
 },
 {
 "fact": "PreferencesDataStore::newWithStorage 创建 Space 偏好 store",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2799"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2299"
 },
 {
 "fact": "newSpaceWithResolvedPath 构建一个同步偏好 store",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2821"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2321"
 },
 {
 "fact": "同步偏好 store 按存储路径生成 PreferencesSyncDescriptor",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2830"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2330"
 },
 {
 "fact": "print_connection_qr 打印二维码与连接码",

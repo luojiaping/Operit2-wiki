@@ -17,8 +17,8 @@ date: 2026-11-11
 - `PeerListener` 是监听器 trait（`core/crates/node/peer-link/src/lib.rs:115`）。
 - `HostPeerLink` 在 transport 子模块里实现（`core/crates/node/peer-link/src/lib.rs:11`）。
 - 各载体的具体实现在 transport 子模块，本页 seed 只含 lib.rs 的契约层，不展开各载体的实现细节（`core/crates/node/peer-link/src/lib.rs:10`）。
-- 载体是否可用取决于 Host 装了什么：`detectTransport` 在 Host 未安装 TCP Host 时直接返回 "TCP Host is not installed" 错误（`core/crates/node/peer-link/src/lib.rs:165`）。
-- 发现与配对节流由节点运行时的 `HostRuntimePeerService` 承载，详见 [[core-node-runtime|节点——节点运行时]]（`core/crates/node/runtime/src/peer/discovery.rs:28`）。
+- 载体是否可用取决于 Host 装了什么：`detectTransport` 在 Host 未安装 TCP Host 时直接返回 "TCP Host is not installed" 错误（`core/crates/node/peer-link/src/lib.rs:194`）。
+- 发现与配对节流由节点运行时的 `HostRuntimePeerService` 承载，详见 [[core-node-runtime|节点——节点运行时]]（`core/crates/node/runtime/src/peer/discovery.rs:30`）。
 - 路由宏在编译期给被注解方法生成包装器与路由元数据，运行时由包装器决定本地执行还是远端调用（`core/crates/node/route-macros/src/lib.rs:96`）。
 - peer-protocol.json 只剩 revisions 一项，列出 peer 协议修订版本（`core/peer-protocol.json:2`）。
 
@@ -30,12 +30,12 @@ date: 2026-11-11
 - `PeerListener` — 只接受连接，不意味鉴权或配对成功（`core/crates/node/peer-link/src/lib.rs:115`）
 - `PeerMessage` — untagged 请求/响应信封，保留 Call、Watch、Push（`core/crates/node/peer-link/src/lib.rs:51`）
 - `PeerEndpoint` — 节点身份与传输地址，nodeId 只是寻址元数据（`core/crates/node/peer-link/src/lib.rs:42`）
-- `detectTransport` — 一次即弃 TCP 探测判定载体（`core/crates/node/peer-link/src/lib.rs:161`）
+- `detectTransport` — 一次即弃 TCP 探测判定载体（`core/crates/node/peer-link/src/lib.rs:190`）
 - `HostPeerLink` — transport 子模块提供的 PeerLink 实现（`core/crates/node/peer-link/src/lib.rs:11`）
-- `subscribeDiscovery` — 订阅 `_operit-link._tcp.local.` 的 mDNS 发现（`core/crates/node/runtime/src/peer/discovery.rs:152`）
-- `DiscoveryState` — 发现共享缓存，records 缓存与 directory 目录共用刷新路径（`core/crates/node/runtime/src/peer/discovery.rs:7`）
-- `refreshDiscovery` — 并行刷新 LAN、目录与中继发现（`core/crates/node/runtime/src/peer/discovery.rs:169`）
-- `discoveredPeerEndpoints` — 从共享缓存取回发现记录并按节点过滤（`core/crates/node/runtime/src/peer/discovery.rs:244`）
+- `subscribeDiscovery` — 订阅 `_operit-link._tcp.local.` 的 mDNS 发现（`core/crates/node/runtime/src/peer/discovery.rs:168`）
+- `DiscoveryState` — 发现共享缓存，records 缓存与 directory 目录共用刷新路径（`core/crates/node/runtime/src/peer/discovery.rs:8`）
+- `refreshDiscovery` — 并行刷新 LAN、目录与中继发现（`core/crates/node/runtime/src/peer/discovery.rs:186`）
+- `discoveredPeerEndpoints` — 从共享缓存取回发现记录并按节点过滤（`core/crates/node/runtime/src/peer/discovery.rs:269`）
 - `PairingThrottle` — 内存令牌桶，限制确认与新建配对（`core/crates/node/runtime/src/peer/pairing_throttle.rs:76`）
 - `pairingSource` — 以实测来源地址分桶，串口与蓝牙各共用一桶（`core/crates/node/runtime/src/peer/pairing_throttle.rs:142`）
 - `operit_core_route` — 路由宏属性，生成包装器与路由元数据（`core/crates/node/route-macros/src/lib.rs:96`）
@@ -43,12 +43,12 @@ date: 2026-11-11
 - `__operit_core_permission_` 加原方法名 — 生成的元数据函数，返回 permission 字符串（`core/crates/node/route-macros/src/lib.rs:302`）
 - `expand_owned_core_route` — owned future 路由展开（`core/crates/node/route-macros/src/lib.rs:132`）
 - 主入口：传输侧是 PeerLink 的 `connect`（`core/crates/node/peer-link/src/lib.rs:130`）。
-- 主入口：监听侧是 PeerLink 的 `listen`（`core/crates/node/peer-link/src/lib.rs:139`）。
+- 主入口：监听侧是 PeerLink 的 `listen`（`core/crates/node/peer-link/src/lib.rs:168`）。
 - 主入口：路由侧是 `operit_core_route` 注解（`core/crates/node/route-macros/src/lib.rs:96`）。
 - 数据流向：调用方经 PeerLink 的 `connect` 建连（`core/crates/node/peer-link/src/lib.rs:130`）。
 - 数据流向：连接上传输 `PeerMessage` 信封，保留 Call、Watch、Push 三种操作（`core/crates/node/peer-link/src/lib.rs:51`）。
 - 数据流向：路由宏包装器按 `shouldRoute` 决定本地执行或远端调用（`core/crates/node/route-macros/src/lib.rs:394`）。
-- 数据流向：发现订阅 `_operit-link._tcp.local.` 服务，配对走令牌桶节流（`core/crates/node/runtime/src/peer/discovery.rs:152`）。
+- 数据流向：发现订阅 `_operit-link._tcp.local.` 服务，配对走令牌桶节流（`core/crates/node/runtime/src/peer/discovery.rs:168`）。
 
 ## 核心机制
 
@@ -62,42 +62,42 @@ date: 2026-11-11
 - `close` 是幂等的，唤醒等待中的 I/O；丢弃连接也必须释放 Host 资源（`core/crates/node/peer-link/src/lib.rs:110`）。
 - `accept` 返回 None 表示监听器已关闭（`core/crates/node/peer-link/src/lib.rs:121`）。
 - `localAddress` 返回实际绑定的 socket，含 Host 选定的端口；非网络传输没有 socket 地址（`core/crates/node/peer-link/src/lib.rs:118`）。
-- `listen` 只需本地 endpoint，远端 endpoint 在 accept 时到达（`core/crates/node/peer-link/src/lib.rs:139`）。
+- `listen` 只需本地 endpoint，远端 endpoint 在 accept 时到达（`core/crates/node/peer-link/src/lib.rs:168`）。
 - `connect` 接收显式传入的 HostManager、source、target 与 transport（`core/crates/node/peer-link/src/lib.rs:130`）。
 - `decode` 先由 `MessageDirection::read` 一次判定方向，不做推测性请求解码（`core/crates/node/peer-link/src/lib.rs:58`）。
 - 方向判定读 `body` 字段，再查 `result` 字段：存在为 Response，不存在为 Request（`core/crates/node/peer-link/src/lib.rs:87`）。
 - `decodeOwned` 直接从单个自有传输帧保留二进制参数（`core/crates/node/peer-link/src/lib.rs:66`）。
-- 串口帧计数器返回四个数：有效帧、CRC 错误、噪声字节、过期未完整 UART 帧（`core/crates/node/peer-link/src/lib.rs:148`）。
+- 串口帧计数器返回四个数：有效帧、CRC 错误、噪声字节、过期未完整 UART 帧（`core/crates/node/peer-link/src/lib.rs:177`）。
 
 ### 载体探测
 
-- `detectTransport` 用一次即弃 TCP 连接判定对端说哪种 Link 载体（`core/crates/node/peer-link/src/lib.rs:161`）。
-- 配对可从裸 `ip:port` 开始，无需用户先选传输方式（`core/crates/node/peer-link/src/lib.rs:153`）。
-- 探测 socket 在真实传输连接前关闭（`core/crates/node/peer-link/src/lib.rs:159`）。
-- 探测请求是 `GET /link`，带 `Upgrade: websocket` 与固定的 RFC 6455 示例 `Sec-WebSocket-Key`（`core/crates/node/peer-link/src/lib.rs:186`）。
-- 探测读等待 5 秒超时（`core/crates/node/peer-link/src/lib.rs:192`）。
-- 对端无字节关闭时判定为 Tcp，即帧式接收方丢弃了无法解析的长度头（`core/crates/node/peer-link/src/lib.rs:199`）。
-- 响应头不是 `HTTP/` 前缀时判定为 Tcp（`core/crates/node/peer-link/src/lib.rs:214`）。
-- 响应状态码 101 时判定为 WebSocket，其余 HTTP 状态判定为 Http（`core/crates/node/peer-link/src/lib.rs:220`）。
-- 探测的三种判定结果是 Http、WebSocket、Tcp；Serial 与 Bluetooth 不走这次探测（`core/crates/node/peer-link/src/lib.rs:220`）。
+- `detectTransport` 用一次即弃 TCP 连接判定对端说哪种 Link 载体（`core/crates/node/peer-link/src/lib.rs:190`）。
+- 配对可从裸 `ip:port` 开始，无需用户先选传输方式（`core/crates/node/peer-link/src/lib.rs:182`）。
+- 探测 socket 在真实传输连接前关闭（`core/crates/node/peer-link/src/lib.rs:188`）。
+- 探测请求是 `GET /link`，带 `Upgrade: websocket` 与固定的 RFC 6455 示例 `Sec-WebSocket-Key`（`core/crates/node/peer-link/src/lib.rs:215`）。
+- 探测读等待 5 秒超时（`core/crates/node/peer-link/src/lib.rs:221`）。
+- 对端无字节关闭时判定为 Tcp，即帧式接收方丢弃了无法解析的长度头（`core/crates/node/peer-link/src/lib.rs:228`）。
+- 响应头不是 `HTTP/` 前缀时判定为 Tcp（`core/crates/node/peer-link/src/lib.rs:243`）。
+- 响应状态码 101 时判定为 WebSocket，其余 HTTP 状态判定为 Http（`core/crates/node/peer-link/src/lib.rs:249`）。
+- 探测的三种判定结果是 Http、WebSocket、Tcp；Serial 与 Bluetooth 不走这次探测（`core/crates/node/peer-link/src/lib.rs:249`）。
 
 ### 发现与重连
 
 - 发现来源共享同一缓存与刷新路径，记录只是不可信的拨号提示（`core/crates/node/runtime/src/peer/discovery.rs:1`）。
-- `DiscoveryState` 持有 records 缓存与 directory 目录（`core/crates/node/runtime/src/peer/discovery.rs:7`）。
-- 发现订阅 `_operit-link._tcp.local.` 服务（`core/crates/node/runtime/src/peer/discovery.rs:152`）。
-- 发现记录由 `rememberDiscoveryRecords` 按 lan、fullName、nodeId 分组存入共享缓存，LAN 记录不过期（`core/crates/node/runtime/src/peer/discovery.rs:97`）。
-- 目录公告由 `rememberDirectoryRecords` 存入同一缓存，带过期租约（`core/crates/node/runtime/src/peer/discovery.rs:106`）。
-- `refreshDiscovery` 并行刷新 LAN、目录与中继发现，交互与后台调用方用同一来源与部分失败语义（`core/crates/node/runtime/src/peer/discovery.rs:169`）。
-- 目录查询失败时，未过期的目录提示仍可用，扫描结果记为成功（`core/crates/node/runtime/src/peer/discovery.rs:195`）。
-- 订阅失败记一条警告并返回 None（`core/crates/node/runtime/src/peer/discovery.rs:162`）。
-- 重连先试新发现的地址，再试已保存的 endpoint，非网络载体不受发现影响；Ice 载体只用发现地址、不试已保存 endpoint，候选为空时返回 PAIRING_QR_REQUIRED 错误（`core/crates/node/runtime/src/peer/discovery.rs:260`）。
-- 发现地址的传输由地址 URL scheme 推导：`http`/`https` 对应 Http，`ws`/`wss` 对应 WebSocket，其余对应 Tcp（`core/crates/node/runtime/src/peer/discovery.rs:248`）。
-- 已保存的 endpoint 若不在候选列表中，追加在列表末尾（Ice 载体不追加）（`core/crates/node/runtime/src/peer/discovery.rs:273`）。
-- 只有已鉴权的地址才会被提交：sessionId 或 sessionSecret 不符时返回 PEER_PAIRING_CHANGED 错误（`core/crates/node/runtime/src/peer/discovery.rs:281`）。
-- 并发的操作方编辑优先于正在进行的连接：endpoint 或 transport 已被改动时直接返回 Ok，不做变更（`core/crates/node/runtime/src/peer/discovery.rs:288`）。
-- 地址与传输已与目标一致时直接返回 Ok，不做任何事（`core/crates/node/runtime/src/peer/discovery.rs:289`）。
-- 地址更新成功后记日志并调用 `changed()`（`core/crates/node/runtime/src/peer/discovery.rs:293`）。
+- `DiscoveryState` 持有 records 缓存与 directory 目录（`core/crates/node/runtime/src/peer/discovery.rs:8`）。
+- 发现订阅 `_operit-link._tcp.local.` 服务（`core/crates/node/runtime/src/peer/discovery.rs:168`）。
+- 发现记录由 `rememberDiscoveryRecords` 按 lan、fullName、nodeId 分组存入共享缓存，LAN 记录不过期（`core/crates/node/runtime/src/peer/discovery.rs:103`）。
+- 目录公告由 `rememberDirectoryRecords` 存入同一缓存，带过期租约（`core/crates/node/runtime/src/peer/discovery.rs:113`）。
+- `refreshDiscovery` 并行刷新 LAN、目录与中继发现，交互与后台调用方用同一来源与部分失败语义（`core/crates/node/runtime/src/peer/discovery.rs:186`）。
+- 目录查询失败时，未过期的目录提示仍可用，扫描结果记为成功（`core/crates/node/runtime/src/peer/discovery.rs:220`）。
+- 订阅失败记一条警告并返回 None（`core/crates/node/runtime/src/peer/discovery.rs:178`）。
+- 重连先试新发现的地址，再试已保存的 endpoint，非网络载体不受发现影响；Ice 载体只用发现地址、不试已保存 endpoint，候选为空时返回 PAIRING_QR_REQUIRED 错误（`core/crates/node/runtime/src/peer/discovery.rs:285`）。
+- 发现地址的传输由地址 URL scheme 推导：`http`/`https` 对应 Http，`ws`/`wss` 对应 WebSocket，其余对应 Tcp（`core/crates/node/runtime/src/peer/discovery.rs:273`）。
+- 已保存的 endpoint 若不在候选列表中，追加在列表末尾（Ice 载体不追加）（`core/crates/node/runtime/src/peer/discovery.rs:298`）。
+- 只有已鉴权的地址才会被提交：sessionId 或 sessionSecret 不符时返回 PEER_PAIRING_CHANGED 错误（`core/crates/node/runtime/src/peer/discovery.rs:306`）。
+- 并发的操作方编辑优先于正在进行的连接：endpoint 或 transport 已被改动时直接返回 Ok，不做变更（`core/crates/node/runtime/src/peer/discovery.rs:313`）。
+- 地址与传输已与目标一致时直接返回 Ok，不做任何事（`core/crates/node/runtime/src/peer/discovery.rs:314`）。
+- 地址更新成功后记日志并调用 `changed()`（`core/crates/node/runtime/src/peer/discovery.rs:318`）。
 
 ### 配对节流
 
@@ -170,18 +170,18 @@ date: 2026-11-11
 - `PeerListener` — 监听器 trait（`core/crates/node/peer-link/src/lib.rs:115`）
 - `PeerLink` — 传输契约 trait（`core/crates/node/peer-link/src/lib.rs:132`）
 - `HostPeerLink` — transport 子模块提供的实现（`core/crates/node/peer-link/src/lib.rs:11`）
-- `detectTransport` — 一次即弃 TCP 探测判定载体（`core/crates/node/peer-link/src/lib.rs:161`）
-- `classifyEndpoint` — 发 WebSocket 升级探测并读状态码判定（`core/crates/node/peer-link/src/lib.rs:173`）
-- `serialFrameCounters` — 串口帧四元计数器（`core/crates/node/peer-link/src/lib.rs:148`）
+- `detectTransport` — 一次即弃 TCP 探测判定载体（`core/crates/node/peer-link/src/lib.rs:190`）
+- `classifyEndpoint` — 发 WebSocket 升级探测并读状态码判定（`core/crates/node/peer-link/src/lib.rs:202`）
+- `serialFrameCounters` — 串口帧四元计数器（`core/crates/node/peer-link/src/lib.rs:177`）
 - `DEFAULT_MAX_PEER_MESSAGE_BYTES` — 单条消息默认上限 4 MiB（`core/crates/node/peer-link/src/lib.rs:14`）
 - `MESSAGE_TOO_LARGE_ERROR` — 超限错误文本（`core/crates/node/peer-link/src/lib.rs:18`）
-- `subscribeDiscovery` — mDNS 发现订阅（`core/crates/node/runtime/src/peer/discovery.rs:152`）
-- `DiscoveryState` — 发现共享缓存（`core/crates/node/runtime/src/peer/discovery.rs:7`）
-- `refreshDiscovery` — 并行刷新 LAN、目录与中继发现（`core/crates/node/runtime/src/peer/discovery.rs:169`）
-- `discoveredPeerEndpoints` — 从共享缓存取回发现记录并按节点过滤（`core/crates/node/runtime/src/peer/discovery.rs:244`）
-- HostRuntimePeerService 的 `rememberDiscoveryRecords` — 按 lan、fullName、nodeId 分组留存发现记录（`core/crates/node/runtime/src/peer/discovery.rs:97`）
-- `reconnectionEndpoints` — 新发现地址优先于已保存 endpoint，Ice 只用发现地址（`core/crates/node/runtime/src/peer/discovery.rs:260`）
-- `saveAuthenticatedEndpoint` — 只提交已鉴权地址（`core/crates/node/runtime/src/peer/discovery.rs:281`）
+- `subscribeDiscovery` — mDNS 发现订阅（`core/crates/node/runtime/src/peer/discovery.rs:168`）
+- `DiscoveryState` — 发现共享缓存（`core/crates/node/runtime/src/peer/discovery.rs:8`）
+- `refreshDiscovery` — 并行刷新 LAN、目录与中继发现（`core/crates/node/runtime/src/peer/discovery.rs:186`）
+- `discoveredPeerEndpoints` — 从共享缓存取回发现记录并按节点过滤（`core/crates/node/runtime/src/peer/discovery.rs:269`）
+- HostRuntimePeerService 的 `rememberDiscoveryRecords` — 按 lan、fullName、nodeId 分组留存发现记录（`core/crates/node/runtime/src/peer/discovery.rs:103`）
+- `reconnectionEndpoints` — 新发现地址优先于已保存 endpoint，Ice 只用发现地址（`core/crates/node/runtime/src/peer/discovery.rs:285`）
+- `saveAuthenticatedEndpoint` — 只提交已鉴权地址（`core/crates/node/runtime/src/peer/discovery.rs:306`）
 - `PairingThrottle` — 内存令牌桶节流器（`core/crates/node/runtime/src/peer/pairing_throttle.rs:76`）
 - `TokenBucket` — 定容令牌桶，按墙钟回补（`core/crates/node/runtime/src/peer/pairing_throttle.rs:40`）
 - `pairingSource` — 以实测来源地址分桶（`core/crates/node/runtime/src/peer/pairing_throttle.rs:142`）
@@ -194,16 +194,16 @@ date: 2026-11-11
 
 ## 调用链
 
-1. 配对发起方先调 `detectTransport` 做一次即弃 TCP 探测，判定对端载体（`core/crates/node/peer-link/src/lib.rs:161`）。
-2. 探测发 `GET /link` 升级请求并读响应头：无字节关闭或非 HTTP 前缀判 Tcp，状态码 101 判 WebSocket，其余判 Http（`core/crates/node/peer-link/src/lib.rs:186`）。
-3. 探测读等待 5 秒超时（`core/crates/node/peer-link/src/lib.rs:192`）。
+1. 配对发起方先调 `detectTransport` 做一次即弃 TCP 探测，判定对端载体（`core/crates/node/peer-link/src/lib.rs:190`）。
+2. 探测发 `GET /link` 升级请求并读响应头：无字节关闭或非 HTTP 前缀判 Tcp，状态码 101 判 WebSocket，其余判 Http（`core/crates/node/peer-link/src/lib.rs:215`）。
+3. 探测读等待 5 秒超时（`core/crates/node/peer-link/src/lib.rs:221`）。
 4. 探测 socket 关闭后，调用方按判定结果经 PeerLink 的 `connect` 建连，传入显式 Host、source、target 与 transport（`core/crates/node/peer-link/src/lib.rs:130`）。
 5. 建连后双方收发 `PeerMessage` 信封（`core/crates/node/peer-link/src/lib.rs:51`）。
-6. 监听侧经 `listen` 只传本地 endpoint，远端 endpoint 在 accept 时到达（`core/crates/node/peer-link/src/lib.rs:139`）。
-7. 局域网发现：`subscribeDiscovery` 订阅 `_operit-link._tcp.local.` 服务（`core/crates/node/runtime/src/peer/discovery.rs:152`）。
-8. 发现记录由 `rememberDiscoveryRecords` 按 lan、fullName、nodeId 分组存入共享缓存（`core/crates/node/runtime/src/peer/discovery.rs:97`）。
-9. 重连时先试新发现的地址，再试已保存的 endpoint，Ice 只用发现地址（`core/crates/node/runtime/src/peer/discovery.rs:260`）。
-10. 新发现地址被采用前，`saveAuthenticatedEndpoint` 核对 sessionId 与 sessionSecret，不符返回 PEER_PAIRING_CHANGED（`core/crates/node/runtime/src/peer/discovery.rs:281`）。
+6. 监听侧经 `listen` 只传本地 endpoint，远端 endpoint 在 accept 时到达（`core/crates/node/peer-link/src/lib.rs:168`）。
+7. 局域网发现：`subscribeDiscovery` 订阅 `_operit-link._tcp.local.` 服务（`core/crates/node/runtime/src/peer/discovery.rs:168`）。
+8. 发现记录由 `rememberDiscoveryRecords` 按 lan、fullName、nodeId 分组存入共享缓存（`core/crates/node/runtime/src/peer/discovery.rs:103`）。
+9. 重连时先试新发现的地址，再试已保存的 endpoint，Ice 只用发现地址（`core/crates/node/runtime/src/peer/discovery.rs:285`）。
+10. 新发现地址被采用前，`saveAuthenticatedEndpoint` 核对 sessionId 与 sessionSecret，不符返回 PEER_PAIRING_CHANGED（`core/crates/node/runtime/src/peer/discovery.rs:306`）。
 11. 配对确认与新建各过两只令牌桶，先查后扣（`core/crates/node/runtime/src/peer/pairing_throttle.rs:89`）。
 12. 异步路由方法先由包装器问 `shouldRoute`，命中则远端调用，否则本地执行（`core/crates/node/route-macros/src/lib.rs:394`）。
 13. 状态流订阅：包装器按 `shouldRouteWatch` 与 `shouldUseLocalWatchSource` 分流远端订阅与本地源订阅（`core/crates/node/route-macros/src/lib.rs:374`）。

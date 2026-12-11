@@ -77,7 +77,7 @@ Space 只负责三件事：确定哪些 CoreNode 属于同一个协作范围、�
 现有 `CoreCallRequest`、`CoreWatchRequest`、`CorePushRequest`、`CoreEvent` 和 `CorePushItem` 保持不变。（docs/core-node-space-binding-architecture.md:290）
 架构文档用四字段图示说明经过 Peer Link 时增加的外层 `RoutedLink`，含 `spaceId`、`targetNodeId`、`ttl`、`payload`。（docs/core-node-space-binding-architecture.md:294）
 四字段图示是概念示意，省略了来源和路由种类。（docs/core-node-space-binding-architecture.md:294）
-实际序列化契约是六字段的 `RoutedCoreRequest<T>`，含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。（core/crates/foundation/link/src/protocol.rs:1024）
+实际序列化契约是六字段的 `RoutedCoreRequest<T>`，含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。（core/crates/foundation/link/src/protocol.rs:1033）
 peer/dispatch.rs 的 `encodeRouted` 用完整的 `RoutedCoreRequest<T>` 编码请求。（core/crates/node/runtime/src/peer/dispatch.rs:20）
 `payload` 是现有 Link 消息或 Space 控制消息，外层不携带 `chatId`、`Binding`、`envId`、文件路径或 Host 配置。（docs/core-node-space-binding-architecture.md:302）
 
@@ -229,7 +229,7 @@ Transport 消息协议和共享 Link 客户端均已覆盖 Call、Watch、Push�
 ## 关键符号
 
 - `RoutedLink` — 转发外层的四字段概念图示，省略了来源和路由种类（docs/core-node-space-binding-architecture.md:294）
-- `RoutedCoreRequest<T>` — 实际序列化类型，六字段：spaceId、originNodeId、targetNodeId、ttl、routeKind、payload（core/crates/foundation/link/src/protocol.rs:1021）
+- `RoutedCoreRequest<T>` — 实际序列化类型，六字段：spaceId、originNodeId、targetNodeId、ttl、routeKind、payload（core/crates/foundation/link/src/protocol.rs:1030）
 - `CoreNodeRouter` — 本地请求入口与逐跳转发器（docs/core-node-space-binding-architecture.md:359）
 - `RouteTable` — 运行时内部路由表，不是领域概念（docs/core-node-space-binding-architecture.md:132）
 - `LinkAdvertisement` — 有向链路公告，含往返时延、丢包、拥塞（docs/device-net-routing-distribution.md:38）

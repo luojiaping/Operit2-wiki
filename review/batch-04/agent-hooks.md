@@ -21,7 +21,7 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 - `ToolPkgChatRuntimeHookBridge` — 聊天运行时状态 hook 桥（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:27`）
 - `ToolPkgSummaryHookBridge` — 摘要 hook 桥，把 ToolPkg 摘要 hook 接入 Core 摘要管线（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:21`）
 - `SummaryHookRegistry` — Core 侧摘要 hook 注册表（`core/crates/provider/services/src/chat/hooks/SummaryHookRegistry.rs:59`）
-- `ToolPkgPreHookTimeout` — before-hook 共享截止时间的超时策略（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:12`）
+- `ToolPkgPreHookTimeout` — before-hook 分发范围内共享截止时间的超时策略（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:6`）
 - 主入口：`dispatchStateChanged` 派发聊天运行时状态变更通知（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:85`）
 - 主入口：`dispatchSummaryGenerateHooks` 在摘要生成三阶段派发摘要 hook（`core/crates/provider/services/src/chat/hooks/SummaryHookRegistry.rs:85`）
 - 数据流向（聊天运行时）：聊天执行状态变更 → `dispatchStateChanged` → 各注册 hook 的主函数（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:85`）。
@@ -77,8 +77,8 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 - `syncToolPkgRegistrations` 从已启用容器的 `chatRuntimeHooks` 同步聊天运行时 hook 注册（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:59`、`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:70`）。
 - 同步时每个注册的包名取容器 `packageName`，hook 标识取 hook 的 id，函数名取 hook 的 function（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:74`）。
 - 注册时订阅包目录变更监听，目录变化时重同步遗留桥的注册（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgCommonBridgePlugin.rs:39`）。
-- 聊天执行状态更新的发布路径调用 `dispatchToolPkgChatRuntimeStateChange`（`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1265`）。
-- `dispatchToolPkgChatRuntimeStateChange` 把聊天执行状态变更交给聊天运行时桥（`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1229`）。
+- 聊天执行状态更新的发布路径调用 `dispatchToolPkgChatRuntimeStateChange`（`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1266`）。
+- `dispatchToolPkgChatRuntimeStateChange` 把聊天执行状态变更交给聊天运行时桥（`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1230`）。
 - `dispatchStateChanged` 接收聊天 id、新状态、活跃聊天 id 与三组计数、当前轮次与任务标题，通知经 `scheduleToolPkgNotification` 异步发出（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:85`、`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:101`）。
 - 派发入口先取已注册的运行时状态，未注册时直接返回，不发出通知（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:96`）。
 - 异步任务克隆当前注册列表，注册为空时直接返回，不执行任何 hook（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:112`）。
@@ -99,15 +99,15 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 
 - before-hook 超时秒数来自持久化偏好，由 ToolPkgPreHookTimeout 的 `fromPreferences` 读取（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:12`）。
 - `fromSeconds` 把秒数钳制在 1 到 60 秒之间再换算为毫秒截止时间（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:20`）。
-- `ToolPkgPreHookTimeout` 跟踪一条 ToolPkg pre-hook 分发链共用的单个总截止时间（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:6`）。
+- `ToolPkgPreHookTimeout` 跟踪其分发范围内全部 handler 共用的单个 pre-hook 截止时间（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:6`）。
 - `forStage` 只对 11 个 before 阶段创建截止时间（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:46`）。
 - 11 个阶段是 before_process、before_prepare_history、before_finalize_prompt、before_send_to_model、before_prepare_summary_prompt、before_compose_system_prompt、compose_system_prompt_sections、build_tool_prompt、before_compose_tool_prompt、filter_tool_prompt_items、filter_tool_call_tools（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:36`）。
 - 不在名单内的阶段返回 None，不创建截止时间（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:46`）。
-- 有预算时先取 `remainingForHook` 的剩余时间，再调用带毫秒超时的 `runToolPkgMainHookWithTimeoutMillis`（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:68`）。
-- 无预算时调用不限时的 `runToolPkgMainHook`（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:91`）。
-- 有预算的 hook 跑完后若共享截止时间已过，返回 `reportToolPkgHookTimeout` 的超时错误（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:85`）。
-- 剩余时间为零时 `remainingForHook` 返回超时错误，链路不再启动下一个 hook（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:122`）。
-- `hasExpired` 用当前毫秒时间与截止时间比较判断共享截止时间是否已过（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:135`）。
+- 有预算时先取 `remainingTimeoutMillis` 的剩余时间（原 remainingForHook 已删除，由它承接），再调用带毫秒超时的 `runToolPkgMainHookWithTimeoutMillis`（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:69`）。
+- 无预算时调用不限时的 `runToolPkgMainHook`（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:93`）。
+- 有预算的 hook 跑完后若共享截止时间已过，返回 `reportToolPkgHookTimeout` 的超时错误（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:87`）。
+- 剩余时间耗尽时 `remainingTimeoutMillis` 返回 None，runHook 以 `reportToolPkgHookTimeout` 的超时错误返回，链路不再启动下一个 hook（原 remainingForHook 已删除）（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:69`）。
+- `remainingTimeoutMillis` 用截止时间减当前毫秒时间，剩余不为正时返回 None，判断其分发范围内共享的截止时间是否已过（原 hasExpired 已删除，由它承接）（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:112`）。
 
 ### hook 与 SummaryHook 的关系
 
@@ -138,7 +138,7 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 - `before_prepare_summary_prompt` 分发前先用 `buildSummaryPreparedHistory` 预生成 `prepared_history`，不再传空历史（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:305`）。
 - 分发后用 `reconcileSummaryPreparedHistory` 对账，取 hook 改动后的 preparedHistory（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:319`）。
 - before_prepare_summary_prompt 与 before_send_to_model 在超时名单内（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:35`）。
-- after_generate_summary 不在名单内、不创建截止时间（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:150`）。
+- after_generate_summary 不在名单内、不创建截止时间（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:132`）。
 - JS 侧摘要 hook 对象结果是 `ToolPkgSummaryHookObjectResult`，字段与摘要上下文对应（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1090`）。
 - 摘要机制的完整说明见 [[agent-compaction|上下文压缩与摘要]]。
 
@@ -154,7 +154,7 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 - `SummaryHookRegistry` — Core 侧摘要 hook 注册表（`core/crates/provider/services/src/chat/hooks/SummaryHookRegistry.rs:59`）
 - `SummaryHookContext` — 摘要 hook 的上下文（`core/crates/provider/services/src/chat/hooks/SummaryHookRegistry.rs:10`）
 - `SummaryHookMutation` — 摘要 hook 返回的变更（`core/crates/provider/services/src/chat/hooks/SummaryHookRegistry.rs:27`）
-- `ToolPkgPreHookTimeout` — before-hook 共享截止时间的超时策略（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:6`）
+- `ToolPkgPreHookTimeout` — before-hook 分发范围内共享截止时间的超时策略（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:6`）
 - `ToolPkgXmlRenderHookObjectResult` — XML 渲染 hook 的对象结果（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:18`）
 - `ToolPkgPromptHookObjectResult` — prompt hook 的对象结果（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:64`）
 - `ToolPkgToolLifecycleEventPayload` — 工具生命周期事件载荷（`core/crates/plugin/sdk/src/toolpkg/ToolPkgHookModels.rs:30`）
@@ -163,8 +163,8 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 
 ### 聊天运行时状态通知
 
-1. 聊天执行状态更新的发布路径调用 `dispatchToolPkgChatRuntimeStateChange`（`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1265`）。
-2. `dispatchToolPkgChatRuntimeStateChange` 把聊天执行状态变更交给聊天运行时桥（`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1229`）。
+1. 聊天执行状态更新的发布路径调用 `dispatchToolPkgChatRuntimeStateChange`（`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1266`）。
+2. `dispatchToolPkgChatRuntimeStateChange` 把聊天执行状态变更交给聊天运行时桥（`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1230`）。
 3. `dispatchStateChanged` 经 `scheduleToolPkgNotification` 把通知异步发出（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:85`、`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:101`）。
 4. 派发入口先取已注册的运行时状态，未注册时直接返回（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:96`）。
 5. 异步任务克隆当前注册列表，注册为空时直接返回（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:112`）。
@@ -188,9 +188,9 @@ Hooks 是 ToolPkg 向应用暴露的扩展机制：每个 hook 是一次注册�
 ### before-hook 超时
 
 1. 派发方按阶段调 `forStage` 取预算（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:46`）。
-2. 有预算时用剩余时间调 `runToolPkgMainHookWithTimeoutMillis`（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:70`）。
-3. 跑完后检查共享截止时间，过期返回超时错误（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:84`）。
-4. 剩余时间为零时不再启动下一个 hook（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:122`）。
+2. 有预算时用剩余时间调 `runToolPkgMainHookWithTimeoutMillis`（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:72`）。
+3. 跑完后检查共享截止时间，过期返回超时错误（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:86`）。
+4. 剩余时间耗尽时不再启动下一个 hook（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:69`）。
 5. 不在名单内的阶段不创建预算，不限时执行（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:46`）。
 
 ## 来源

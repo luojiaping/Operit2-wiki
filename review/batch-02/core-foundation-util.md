@@ -19,9 +19,9 @@ date: 2026-11-11
 ## AI 速览
 
 - `operit-util` — 共享工具 crate，提供日志与流式原语（core/crates/foundation/util/Cargo.toml:7）
-- `AppLogger` — 进程级应用日志器（core/crates/foundation/util/src/AppLogger.rs:173）
-- `LogEntry` — 一条内存与文件日志记录（core/crates/foundation/util/src/AppLogger.rs:52）
-- `LogFileWriteBatch` — 同步文件写入批，析构时刷入（core/crates/foundation/util/src/AppLogger.rs:115）
+- `AppLogger` — 进程级应用日志器（core/crates/foundation/util/src/AppLogger.rs:176）
+- `LogEntry` — 一条内存与文件日志记录（core/crates/foundation/util/src/AppLogger.rs:55）
+- `LogFileWriteBatch` — 同步文件写入批，析构时刷入（core/crates/foundation/util/src/AppLogger.rs:118）
 - `FileUtils` — 文件分类工具（core/crates/foundation/util/src/FileUtils.rs:3）
 - `ArchiveUtil` — 空占位 struct，无方法（core/crates/foundation/util/src/ArchiveUtil.rs:1）
 - `Stream` — 拉取式异步流 trait（core/crates/foundation/util/src/stream/Stream.rs:73）
@@ -29,9 +29,9 @@ date: 2026-11-11
 - `FnStream` — 冷流，生产者在收集时运行（core/crates/foundation/util/src/stream/Stream.rs:221）
 - `StreamCollector` — 向下游发送元素的接口（core/crates/foundation/util/src/stream/Stream.rs:133）
 - `StreamLogger` — 流诊断开关与写入口（core/crates/foundation/util/src/stream/Stream.rs:8）
-- 主入口：`AppLogger` 的 `configure_log_files` 绑定两个日志文件（core/crates/foundation/util/src/AppLogger.rs:172 core/crates/foundation/util/src/AppLogger.rs:294）
+- 主入口：`AppLogger` 的 `configure_log_files` 绑定两个日志文件（core/crates/foundation/util/src/AppLogger.rs:175 core/crates/foundation/util/src/AppLogger.rs:297）
 - 主入口：`Stream` 的 `collect` 收集流元素（core/crates/foundation/util/src/stream/Stream.rs:98）
-- 日志流向：调用方 → `write_entry` → 内存历史、日志文件与控制台（core/crates/foundation/util/src/AppLogger.rs:508）
+- 日志流向：调用方 → `write_entry` → 内存历史、日志文件与控制台（core/crates/foundation/util/src/AppLogger.rs:511）
 - 流流向：生产者 → `Stream` 的 `collect` → 收集器（core/crates/foundation/util/src/stream/Stream.rs:98）
 
 ## 核心机制
@@ -40,17 +40,17 @@ date: 2026-11-11
 
 - crate 名是 `operit-util`（core/crates/foundation/util/Cargo.toml:2）。
 - 版本是 2.0.0-preview.17（core/crates/foundation/util/Cargo.toml:3）。
-- operit-util 依赖 `operit-host-api`，路径指向 `../host-api`（core/crates/foundation/util/Cargo.toml:18）
+- operit-util 依赖 `operit-host-api`，路径指向 `../host-api`（core/crates/foundation/util/Cargo.toml:20）
 - 宿主能力边界见 [[core-foundation|基础层——共享契约与数据模型]]。
 - `ChatUtils` 的声明带 `#[cfg(feature = "full")]` 门（core/crates/foundation/util/src/lib.rs:8）。
 - `DocumentConversionUtil` 的声明带 `#[cfg(feature = "full")]` 门（core/crates/foundation/util/src/lib.rs:12）。
 - `TokenCacheManager` 的声明带 `#[cfg(feature = "full")]` 门（core/crates/foundation/util/src/lib.rs:46）。
-- Cargo.toml 的 `default` 特性包含 `full`（core/crates/foundation/util/Cargo.toml:13）
-- `full` 特性拉入 `regex`、`zip` 两个可选依赖（core/crates/foundation/util/Cargo.toml:14）。
-- `flate2` 不再是可选依赖，是直接依赖（core/crates/foundation/util/Cargo.toml:21）。
-- `regex` 是可选依赖（core/crates/foundation/util/Cargo.toml:26）。
-- `zip` 是可选依赖（core/crates/foundation/util/Cargo.toml:31）。
-- 三个门控模块随默认构建编译，因为 `default` 包含 `full`（core/crates/foundation/util/Cargo.toml:13）。
+- Cargo.toml 的 `default` 特性包含 `full`（core/crates/foundation/util/Cargo.toml:15）
+- `full` 特性拉入 `regex`、`zip` 两个可选依赖（core/crates/foundation/util/Cargo.toml:16）。
+- `flate2` 不再是可选依赖，是直接依赖（core/crates/foundation/util/Cargo.toml:23）。
+- `regex` 是可选依赖（core/crates/foundation/util/Cargo.toml:28）。
+- `zip` 是可选依赖（core/crates/foundation/util/Cargo.toml:33）。
+- 三个门控模块随默认构建编译，因为 `default` 包含 `full`（core/crates/foundation/util/Cargo.toml:15）。
 - `UpdateHttp` 是内部的私有模块，不对外公开（core/crates/foundation/util/src/lib.rs:18）。
 
 ### 子能力清点
@@ -80,86 +80,86 @@ date: 2026-11-11
 
 ### 日志：级别与 Verbose 分级
 
-- 优先级是 Android 兼容的：`VERBOSE`=2、`DEBUG`=3、`INFO`=4（core/crates/foundation/util/src/AppLogger.rs:14）。
-- `WARN`=5、`ERROR`=6、`ASSERT`=7（core/crates/foundation/util/src/AppLogger.rs:20）。
-- `VERBOSE_LEVEL_1` 至 `VERBOSE_LEVEL_3` 的值是 1 至 3（core/crates/foundation/util/src/AppLogger.rs:27）。
-- `VERBOSE_LEVEL_4` 至 `VERBOSE_LEVEL_6` 的值是 4 至 6（core/crates/foundation/util/src/AppLogger.rs:33）。
-- `VERBOSE_LEVEL_1` 是进程与配置生命周期诊断，`VERBOSE_LEVEL_2` 是用户操作阶段诊断，`VERBOSE_LEVEL_3` 是服务与工具调用边界诊断（core/crates/foundation/util/src/AppLogger.rs:26）。
-- `VERBOSE_LEVEL_4` 是组件与会话生命周期诊断，`VERBOSE_LEVEL_5` 是路由与持久化内部诊断，`VERBOSE_LEVEL_6` 是逐项逐块细节诊断（core/crates/foundation/util/src/AppLogger.rs:32）。
-- 默认启用文件日志与控制台日志，控制台最低级别是 `INFO`（core/crates/foundation/util/src/AppLogger.rs:151）。
-- 控制台 Verbose 上限默认是 `VERBOSE_LEVEL_6`，内存历史默认保留（core/crates/foundation/util/src/AppLogger.rs:154）。
+- 优先级是 Android 兼容的：`VERBOSE`=2、`DEBUG`=3、`INFO`=4（core/crates/foundation/util/src/AppLogger.rs:17）。
+- `WARN`=5、`ERROR`=6、`ASSERT`=7（core/crates/foundation/util/src/AppLogger.rs:23）。
+- `VERBOSE_LEVEL_1` 至 `VERBOSE_LEVEL_3` 的值是 1 至 3（core/crates/foundation/util/src/AppLogger.rs:30）。
+- `VERBOSE_LEVEL_4` 至 `VERBOSE_LEVEL_6` 的值是 4 至 6（core/crates/foundation/util/src/AppLogger.rs:36）。
+- `VERBOSE_LEVEL_1` 是进程与配置生命周期诊断，`VERBOSE_LEVEL_2` 是用户操作阶段诊断，`VERBOSE_LEVEL_3` 是服务与工具调用边界诊断（core/crates/foundation/util/src/AppLogger.rs:29）。
+- `VERBOSE_LEVEL_4` 是组件与会话生命周期诊断，`VERBOSE_LEVEL_5` 是路由与持久化内部诊断，`VERBOSE_LEVEL_6` 是逐项逐块细节诊断（core/crates/foundation/util/src/AppLogger.rs:35）。
+- 默认启用文件日志与控制台日志，控制台最低级别是 `INFO`（core/crates/foundation/util/src/AppLogger.rs:154）。
+- 控制台 Verbose 上限默认是 `VERBOSE_LEVEL_6`，内存历史默认保留（core/crates/foundation/util/src/AppLogger.rs:157）。
 
 ### 日志：条目与双文件 sink
 
-- `LogEntry` 含 `priority`、`verbose_level`、`tag`、`message`、`throwable` 与 `timestamp_ms` 六个字段（core/crates/foundation/util/src/AppLogger.rs:53）。
-- `LogEntry` 可序列化与反序列化（core/crates/foundation/util/src/AppLogger.rs:50）。
-- `configure_log_files` 同时绑定运行日志与 ToolPkg 日志两个文件路径（core/crates/foundation/util/src/AppLogger.rs:294）。
-- 任一日志文件准备失败时清空两个 sink、关闭文件日志并返回错误（core/crates/foundation/util/src/AppLogger.rs:314）。
-- `get_log_file` 返回已绑定的运行日志路径（core/crates/foundation/util/src/AppLogger.rs:326）。
-- `get_package_log_file` 返回已绑定的 ToolPkg 日志路径（core/crates/foundation/util/src/AppLogger.rs:336）。
-- 未绑定时 `get_log_file_path` 返回 `AppLogger log file is not bound` 错误（core/crates/foundation/util/src/AppLogger.rs:346）。
-- `TOOLPKG_LOG_TAG` 的值是 `ToolPkg`（core/crates/foundation/util/src/AppLogger.rs:39）。
-- `write_entry` 在 tag 等于 `TOOLPKG_LOG_TAG`（忽略大小写）时额外生成一行包日志（core/crates/foundation/util/src/AppLogger.rs:508 core/crates/foundation/util/src/AppLogger.rs:527）
-- 包日志从消息里提取 `toolPkgId` 等 token 写成 [PKG:...]（core/crates/foundation/util/src/AppLogger.rs:827）
-- 包日志从消息里提取 `script` 等 token 写成 [SCRIPT:...]（core/crates/foundation/util/src/AppLogger.rs:832）
-- 包日志从消息里提取 `plugin` 等 token 写成 [PLUGIN:...]（core/crates/foundation/util/src/AppLogger.rs:836）
-- `format_log_line` 输出 `时间戳 优先级/标签: 消息`（core/crates/foundation/util/src/AppLogger.rs:790）。
-- `format_log_line` 把 `throwable` 的每一行都带上相同前缀（core/crates/foundation/util/src/AppLogger.rs:790 core/crates/foundation/util/src/AppLogger.rs:807）
-- `priority_label` 对 `VERBOSE` 带级别时输出 V{级别}，否则输出单个字符（core/crates/foundation/util/src/AppLogger.rs:901）
-- `entries` 返回内存日志条目的快照（core/crates/foundation/util/src/AppLogger.rs:373）。
-- `entries_json` 把内存日志条目序列化为 JSON（core/crates/foundation/util/src/AppLogger.rs:382）。
-- `text` 通过文件系统宿主读回运行日志文件的文本（core/crates/foundation/util/src/AppLogger.rs:387）。
-- `package_text` 通过文件系统宿主读回 ToolPkg 日志文件的文本（core/crates/foundation/util/src/AppLogger.rs:398）。
+- `LogEntry` 含 `priority`、`verbose_level`、`tag`、`message`、`throwable` 与 `timestamp_ms` 六个字段（core/crates/foundation/util/src/AppLogger.rs:56）。
+- `LogEntry` 可序列化与反序列化（core/crates/foundation/util/src/AppLogger.rs:53）。
+- `configure_log_files` 同时绑定运行日志与 ToolPkg 日志两个文件路径（core/crates/foundation/util/src/AppLogger.rs:297）。
+- 任一日志文件准备失败时清空两个 sink、关闭文件日志并返回错误（core/crates/foundation/util/src/AppLogger.rs:317）。
+- `get_log_file` 返回已绑定的运行日志路径（core/crates/foundation/util/src/AppLogger.rs:329）。
+- `get_package_log_file` 返回已绑定的 ToolPkg 日志路径（core/crates/foundation/util/src/AppLogger.rs:339）。
+- 未绑定时 `get_log_file_path` 返回 `AppLogger log file is not bound` 错误（core/crates/foundation/util/src/AppLogger.rs:349）。
+- `TOOLPKG_LOG_TAG` 的值是 `ToolPkg`（core/crates/foundation/util/src/AppLogger.rs:42）。
+- `write_entry` 在 tag 等于 `TOOLPKG_LOG_TAG`（忽略大小写）时额外生成一行包日志（core/crates/foundation/util/src/AppLogger.rs:511 core/crates/foundation/util/src/AppLogger.rs:531）
+- 包日志从消息里提取 `toolPkgId` 等 token 写成 [PKG:...]（core/crates/foundation/util/src/AppLogger.rs:831）
+- 包日志从消息里提取 `script` 等 token 写成 [SCRIPT:...]（core/crates/foundation/util/src/AppLogger.rs:836）
+- 包日志从消息里提取 `plugin` 等 token 写成 [PLUGIN:...]（core/crates/foundation/util/src/AppLogger.rs:840）
+- `format_log_line` 输出 `时间戳 优先级/标签: 消息`（core/crates/foundation/util/src/AppLogger.rs:794）。
+- `format_log_line` 把 `throwable` 的每一行都带上相同前缀（core/crates/foundation/util/src/AppLogger.rs:794 core/crates/foundation/util/src/AppLogger.rs:811）
+- `priority_label` 对 `VERBOSE` 带级别时输出 V{级别}，否则输出单个字符（core/crates/foundation/util/src/AppLogger.rs:905）
+- `entries` 返回内存日志条目的快照（core/crates/foundation/util/src/AppLogger.rs:376）。
+- `entries_json` 把内存日志条目序列化为 JSON（core/crates/foundation/util/src/AppLogger.rs:385）。
+- `text` 通过文件系统宿主读回运行日志文件的文本（core/crates/foundation/util/src/AppLogger.rs:390）。
+- `package_text` 通过文件系统宿主读回 ToolPkg 日志文件的文本（core/crates/foundation/util/src/AppLogger.rs:401）。
 
 ### 日志：写入路径、批处理与轮转
 
-- `v` 写 `VERBOSE_LEVEL_1` 级别的诊断（core/crates/foundation/util/src/AppLogger.rs:409）。
-- `v_with_level` 对超出 `VERBOSE_LEVEL_1` 至 `VERBOSE_LEVEL_6` 的级别断言失败（core/crates/foundation/util/src/AppLogger.rs:414）。
-- `v_with_level` 在立即写入时写入成功返回 0、失败返回 -1（core/crates/foundation/util/src/AppLogger.rs:414）。
-- 批处理作用域内 `v_with_level` 只把日志行排入线程本地队列即返回 0，文件尚未实际写入，调用方不能据返回 0 判断已落盘（core/crates/foundation/util/src/AppLogger.rs:414 core/crates/foundation/util/src/AppLogger.rs:611）
-- `trace` 写 `VERBOSE_LEVEL_5` 级别的诊断，`trace_detail` 写 `VERBOSE_LEVEL_6` 级别的诊断（core/crates/foundation/util/src/AppLogger.rs:428）
-- `d` 写 `DEBUG` 级别，`i` 写 `INFO` 级别（core/crates/foundation/util/src/AppLogger.rs:438）
-- `w` 写 `WARN` 级别，`e` 写 `ERROR` 级别（core/crates/foundation/util/src/AppLogger.rs:448）
-- `wtf` 写 `ASSERT` 级别（core/crates/foundation/util/src/AppLogger.rs:453）。
-- `println` 显式指定优先级，`VERBOSE` 时带 `VERBOSE_LEVEL_1` 级别（core/crates/foundation/util/src/AppLogger.rs:458）。
-- `println_with_error` 把错误链附加到日志消息（core/crates/foundation/util/src/AppLogger.rs:472）。
-- `error_chain` 把错误与各级 `cause` 拼成 `caused by` 链（core/crates/foundation/util/src/AppLogger.rs:945）。
-- `extract_named_token` 在消息里找 name= 标记并取到空白或逗号为止的值（core/crates/foundation/util/src/AppLogger.rs:924）
-- `write_entry` 的时间戳取 `TimeUtils::currentTimeMillisU128`（core/crates/foundation/util/src/AppLogger.rs:508 core/crates/foundation/util/src/AppLogger.rs:515）
-- `write_entry` 在保留历史开启时把条目追加到内存历史（core/crates/foundation/util/src/AppLogger.rs:508 core/crates/foundation/util/src/AppLogger.rs:533）
-- `write_entry` 把运行日志行追加到运行日志文件并把结果记入 `write_result`（core/crates/foundation/util/src/AppLogger.rs:508 core/crates/foundation/util/src/AppLogger.rs:542）
-- `write_entry` 在立即写入时任一文件 sink 失败返回 `Err`（core/crates/foundation/util/src/AppLogger.rs:506）。
-- 控制台输出先走 `tryLogHostConsole`，失败时 `ERROR` 与 `ASSERT` 走 stderr、其余走 stdout（core/crates/foundation/util/src/AppLogger.rs:575）。
-- `is_loggable` 只比较级别与控制台最低级别，忽略 `tag` 参数（core/crates/foundation/util/src/AppLogger.rs:493）。
-- `is_verbose_loggable` 要求 `VERBOSE` 通过控制台阈值且级别在 `VERBOSE_LEVEL_1` 至当前上限内（core/crates/foundation/util/src/AppLogger.rs:498）。
-- `is_console_loggable` 要求优先级不低于控制台最低级别，`VERBOSE` 还要求级别不超过上限（core/crates/foundation/util/src/AppLogger.rs:908 core/crates/foundation/util/src/AppLogger.rs:917）
-- 调用 `set_retain_entries` 关闭保留时清空内存历史（core/crates/foundation/util/src/AppLogger.rs:196）
-- `set_console_min_level` 只接受 `VERBOSE` 至 `ASSERT` 之间的级别（core/crates/foundation/util/src/AppLogger.rs:233）。
-- `set_console_max_verbose_level` 只接受 `VERBOSE_LEVEL_1` 至 `VERBOSE_LEVEL_6`（core/crates/foundation/util/src/AppLogger.rs:253）。
-- `batch_file_writes` 合并一个同步作用域内的文件写入（core/crates/foundation/util/src/AppLogger.rs:177）。
-- `batch_future_file_writes` 只按每次同步轮询分批，future 让出或换线程前刷掉（core/crates/foundation/util/src/AppLogger.rs:185）。
-- `LogFileWriteBatch` 在 drop 时深度减 1，为 0 时取出全部攒写（core/crates/foundation/util/src/AppLogger.rs:124）。
-- 取出的攒写经 `append_line_with_rotation_cap` 按文件刷入（core/crates/foundation/util/src/AppLogger.rs:136）。
-- 刷入结果以 `let _ =` 丢弃，刷入失败无法回传给此前已结束的日志调用，调用方不能依赖返回值获知所有后续写入错误（core/crates/foundation/util/src/AppLogger.rs:136）。
-- `LogFileWriteBatch` 的刷入在解开过程也会执行（core/crates/foundation/util/src/AppLogger.rs:120）。
-- `append_line` 在批处理深度大于 0 时把同文件同宿主的写入合并到线程本地批（core/crates/foundation/util/src/AppLogger.rs:596）。
-- 追加时文件超过 4 MB 则轮转（core/crates/foundation/util/src/AppLogger.rs:633）：旧文件移到 .1 归档并重建空文件（core/crates/foundation/util/src/AppLogger.rs:675）
-- 轮转前删掉已存在的旧 .1 归档（core/crates/foundation/util/src/AppLogger.rs:663）
-- 追加时部分写入失败会丢弃已缓存的句柄，不重试该记录（core/crates/foundation/util/src/AppLogger.rs:643）。
-- 内存历史超过 4096 条时淘汰最旧记录，只保留最新 2048 条（core/crates/foundation/util/src/AppLogger.rs:691）。
-- `evict_log_file_oldest` 只在日志文件超过 4 MB 时裁剪（core/crates/foundation/util/src/AppLogger.rs:701）
-- 日志裁剪后写入一条 `oldest records evicted` 提示行（core/crates/foundation/util/src/AppLogger.rs:720）。
-- `ensure_log_file` 在绑定时裁剪上次运行留下的超大日志（core/crates/foundation/util/src/AppLogger.rs:746）
-- `ensure_log_file` 在路径是目录时返回错误（core/crates/foundation/util/src/AppLogger.rs:746）
-- `ensure_log_file` 在路径缺失时建父目录并创建空文件（core/crates/foundation/util/src/AppLogger.rs:746）
-- `reset_log_file` 关闭两个日志文件、把文件内容写空并清除内存条目（core/crates/foundation/util/src/AppLogger.rs:357）
-- `get_stack_trace_string` 在非 ESP-IDF 上用 `Backtrace::capture` 捕获栈（core/crates/foundation/util/src/AppLogger.rs:482）。
-- `get_stack_trace_string` 在 ESP-IDF 上返回 `Backtrace unavailable on ESP-IDF`（core/crates/foundation/util/src/AppLogger.rs:486）。
+- `v` 写 `VERBOSE_LEVEL_1` 级别的诊断（core/crates/foundation/util/src/AppLogger.rs:412）。
+- `v_with_level` 对超出 `VERBOSE_LEVEL_1` 至 `VERBOSE_LEVEL_6` 的级别断言失败（core/crates/foundation/util/src/AppLogger.rs:417）。
+- `v_with_level` 在立即写入时写入成功返回 0、失败返回 -1（core/crates/foundation/util/src/AppLogger.rs:417）。
+- 批处理作用域内 `v_with_level` 只把日志行排入线程本地队列即返回 0，文件尚未实际写入，调用方不能据返回 0 判断已落盘（core/crates/foundation/util/src/AppLogger.rs:417 core/crates/foundation/util/src/AppLogger.rs:615）
+- `trace` 写 `VERBOSE_LEVEL_5` 级别的诊断，`trace_detail` 写 `VERBOSE_LEVEL_6` 级别的诊断（core/crates/foundation/util/src/AppLogger.rs:431）
+- `d` 写 `DEBUG` 级别，`i` 写 `INFO` 级别（core/crates/foundation/util/src/AppLogger.rs:441）
+- `w` 写 `WARN` 级别，`e` 写 `ERROR` 级别（core/crates/foundation/util/src/AppLogger.rs:451）
+- `wtf` 写 `ASSERT` 级别（core/crates/foundation/util/src/AppLogger.rs:456）。
+- `println` 显式指定优先级，`VERBOSE` 时带 `VERBOSE_LEVEL_1` 级别（core/crates/foundation/util/src/AppLogger.rs:461）。
+- `println_with_error` 把错误链附加到日志消息（core/crates/foundation/util/src/AppLogger.rs:475）。
+- `error_chain` 把错误与各级 `cause` 拼成 `caused by` 链（core/crates/foundation/util/src/AppLogger.rs:949）。
+- `extract_named_token` 在消息里找 name= 标记并取到空白或逗号为止的值（core/crates/foundation/util/src/AppLogger.rs:928）
+- `write_entry` 的时间戳取 `TimeUtils::currentTimeMillisU128`（core/crates/foundation/util/src/AppLogger.rs:511 core/crates/foundation/util/src/AppLogger.rs:519）
+- `write_entry` 在保留历史开启时把条目追加到内存历史（core/crates/foundation/util/src/AppLogger.rs:511 core/crates/foundation/util/src/AppLogger.rs:537）
+- `write_entry` 把运行日志行追加到运行日志文件并把结果记入 `write_result`（core/crates/foundation/util/src/AppLogger.rs:511 core/crates/foundation/util/src/AppLogger.rs:546）
+- `write_entry` 在立即写入时任一文件 sink 失败返回 `Err`（core/crates/foundation/util/src/AppLogger.rs:509）。
+- 控制台输出先走 `tryLogHostConsole`，失败时 `ERROR` 与 `ASSERT` 走 stderr、其余走 stdout（core/crates/foundation/util/src/AppLogger.rs:579）。
+- `is_loggable` 只比较级别与控制台最低级别，忽略 `tag` 参数（core/crates/foundation/util/src/AppLogger.rs:496）。
+- `is_verbose_loggable` 要求 `VERBOSE` 通过控制台阈值且级别在 `VERBOSE_LEVEL_1` 至当前上限内（core/crates/foundation/util/src/AppLogger.rs:501）。
+- `is_console_loggable` 要求优先级不低于控制台最低级别，`VERBOSE` 还要求级别不超过上限（core/crates/foundation/util/src/AppLogger.rs:912 core/crates/foundation/util/src/AppLogger.rs:921）
+- 调用 `set_retain_entries` 关闭保留时清空内存历史（core/crates/foundation/util/src/AppLogger.rs:199）
+- `set_console_min_level` 只接受 `VERBOSE` 至 `ASSERT` 之间的级别（core/crates/foundation/util/src/AppLogger.rs:236）。
+- `set_console_max_verbose_level` 只接受 `VERBOSE_LEVEL_1` 至 `VERBOSE_LEVEL_6`（core/crates/foundation/util/src/AppLogger.rs:256）。
+- `batch_file_writes` 合并一个同步作用域内的文件写入（core/crates/foundation/util/src/AppLogger.rs:180）。
+- `batch_future_file_writes` 只按每次同步轮询分批，future 让出或换线程前刷掉（core/crates/foundation/util/src/AppLogger.rs:188）。
+- `LogFileWriteBatch` 在 drop 时深度减 1，为 0 时取出全部攒写（core/crates/foundation/util/src/AppLogger.rs:127）。
+- 取出的攒写经 `append_line_with_rotation_cap` 按文件刷入（core/crates/foundation/util/src/AppLogger.rs:139）。
+- 刷入结果以 `let _ =` 丢弃，刷入失败无法回传给此前已结束的日志调用，调用方不能依赖返回值获知所有后续写入错误（core/crates/foundation/util/src/AppLogger.rs:139）。
+- `LogFileWriteBatch` 的刷入在解开过程也会执行（core/crates/foundation/util/src/AppLogger.rs:123）。
+- `append_line` 在批处理深度大于 0 时把同文件同宿主的写入合并到线程本地批（core/crates/foundation/util/src/AppLogger.rs:600）。
+- 追加时文件超过 4 MB 则轮转（core/crates/foundation/util/src/AppLogger.rs:637）：旧文件移到 .1 归档并重建空文件（core/crates/foundation/util/src/AppLogger.rs:679）
+- 轮转前删掉已存在的旧 .1 归档（core/crates/foundation/util/src/AppLogger.rs:667）
+- 追加时部分写入失败会丢弃已缓存的句柄，不重试该记录（core/crates/foundation/util/src/AppLogger.rs:647）。
+- 内存历史超过 4096 条时淘汰最旧记录，只保留最新 2048 条（core/crates/foundation/util/src/AppLogger.rs:695）。
+- `evict_log_file_oldest` 只在日志文件超过 4 MB 时裁剪（core/crates/foundation/util/src/AppLogger.rs:705）
+- 日志裁剪后写入一条 `oldest records evicted` 提示行（core/crates/foundation/util/src/AppLogger.rs:724）。
+- `ensure_log_file` 在绑定时裁剪上次运行留下的超大日志（core/crates/foundation/util/src/AppLogger.rs:750）
+- `ensure_log_file` 在路径是目录时返回错误（core/crates/foundation/util/src/AppLogger.rs:750）
+- `ensure_log_file` 在路径缺失时建父目录并创建空文件（core/crates/foundation/util/src/AppLogger.rs:750）
+- `reset_log_file` 关闭两个日志文件、把文件内容写空并清除内存条目（core/crates/foundation/util/src/AppLogger.rs:360）
+- `get_stack_trace_string` 在非 ESP-IDF 上用 `Backtrace::capture` 捕获栈（core/crates/foundation/util/src/AppLogger.rs:485）。
+- `get_stack_trace_string` 在 ESP-IDF 上返回 `Backtrace unavailable on ESP-IDF`（core/crates/foundation/util/src/AppLogger.rs:489）。
 
 ### 日志：平台分支
 
-- ESP-IDF 上时间戳只用 UTC 日时钟字段输出（core/crates/foundation/util/src/AppLogger.rs:859）。
-- 非 ESP-IDF 上时间戳输出本地时间（core/crates/foundation/util/src/AppLogger.rs:872）。
+- ESP-IDF 上时间戳只用 UTC 日时钟字段输出（core/crates/foundation/util/src/AppLogger.rs:863）。
+- 非 ESP-IDF 上时间戳输出本地时间（core/crates/foundation/util/src/AppLogger.rs:876）。
 
 ### 文件分类
 
@@ -211,9 +211,9 @@ date: 2026-11-11
 
 ## 关键符号
 
-- `AppLogger` — 进程级应用日志器（core/crates/foundation/util/src/AppLogger.rs:173）
-- `LogEntry` — 一条内存与文件日志记录（core/crates/foundation/util/src/AppLogger.rs:52）
-- `LogFileWriteBatch` — 同步文件写入批，析构时刷入（core/crates/foundation/util/src/AppLogger.rs:115）
+- `AppLogger` — 进程级应用日志器（core/crates/foundation/util/src/AppLogger.rs:176）
+- `LogEntry` — 一条内存与文件日志记录（core/crates/foundation/util/src/AppLogger.rs:55）
+- `LogFileWriteBatch` — 同步文件写入批，析构时刷入（core/crates/foundation/util/src/AppLogger.rs:118）
 - `FileUtils` — 文件分类工具（core/crates/foundation/util/src/FileUtils.rs:3）
 - `ArchiveUtil` — 空占位 struct（core/crates/foundation/util/src/ArchiveUtil.rs:1）
 - `Stream` — 拉取式异步流 trait（core/crates/foundation/util/src/stream/Stream.rs:73）
@@ -223,26 +223,26 @@ date: 2026-11-11
 - `StreamLogger` — 流诊断开关与写入口（core/crates/foundation/util/src/stream/Stream.rs:8）
 - `CollectFuture` — 异步流收集返回的 future 类型（core/crates/foundation/util/src/stream/Stream.rs:63）
 - `ProducerFuture` — 冷流生产者返回的 future 类型（core/crates/foundation/util/src/stream/Stream.rs:66）
-- `VERBOSE`、`DEBUG`、`INFO` — 优先级 2、3、4（core/crates/foundation/util/src/AppLogger.rs:14）
-- `WARN`、`ERROR`、`ASSERT` — 优先级 5、6、7（core/crates/foundation/util/src/AppLogger.rs:20）
-- `VERBOSE_LEVEL_1` 至 `VERBOSE_LEVEL_3` — 细节分级 1 至 3（core/crates/foundation/util/src/AppLogger.rs:27）
-- `VERBOSE_LEVEL_4` 至 `VERBOSE_LEVEL_6` — 细节分级 4 至 6（core/crates/foundation/util/src/AppLogger.rs:33）
-- `TOOLPKG_LOG_TAG` — ToolPkg 日志标签，值是 `ToolPkg`（core/crates/foundation/util/src/AppLogger.rs:39）
-- `LOG_FILE_MAX_BYTES` — 单个日志文件 4 MB 上限（core/crates/foundation/util/src/AppLogger.rs:42）
-- `MAX_MEMORY_ENTRIES` — 内存历史 4096 条上限（core/crates/foundation/util/src/AppLogger.rs:46）
+- `VERBOSE`、`DEBUG`、`INFO` — 优先级 2、3、4（core/crates/foundation/util/src/AppLogger.rs:17）
+- `WARN`、`ERROR`、`ASSERT` — 优先级 5、6、7（core/crates/foundation/util/src/AppLogger.rs:23）
+- `VERBOSE_LEVEL_1` 至 `VERBOSE_LEVEL_3` — 细节分级 1 至 3（core/crates/foundation/util/src/AppLogger.rs:30）
+- `VERBOSE_LEVEL_4` 至 `VERBOSE_LEVEL_6` — 细节分级 4 至 6（core/crates/foundation/util/src/AppLogger.rs:36）
+- `TOOLPKG_LOG_TAG` — ToolPkg 日志标签，值是 `ToolPkg`（core/crates/foundation/util/src/AppLogger.rs:42）
+- `LOG_FILE_MAX_BYTES` — 单个日志文件 4 MB 上限（core/crates/foundation/util/src/AppLogger.rs:45）
+- `MAX_MEMORY_ENTRIES` — 内存历史 4096 条上限（core/crates/foundation/util/src/AppLogger.rs:49）
 
 ## 调用链
 
 ### 一次日志写入
 
-1. 调用方调 `AppLogger` 的 `i`（core/crates/foundation/util/src/AppLogger.rs:172 core/crates/foundation/util/src/AppLogger.rs:438）。
-2. `i` 调 `println`（core/crates/foundation/util/src/AppLogger.rs:439）。
-3. `println` 调 `write_entry`（core/crates/foundation/util/src/AppLogger.rs:458）。
-4. `write_entry` 取时间戳（core/crates/foundation/util/src/AppLogger.rs:508 core/crates/foundation/util/src/AppLogger.rs:515）。
-5. `write_entry` 把条目追加到内存历史（core/crates/foundation/util/src/AppLogger.rs:508 core/crates/foundation/util/src/AppLogger.rs:533）。
-6. `write_entry` 把日志行追加到日志文件（core/crates/foundation/util/src/AppLogger.rs:508 core/crates/foundation/util/src/AppLogger.rs:542）。
-7. 控制台输出先走 `tryLogHostConsole`（core/crates/foundation/util/src/AppLogger.rs:571）。
-8. 宿主控制台失败时 `ERROR` 与 `ASSERT` 走 stderr、其余走 stdout（core/crates/foundation/util/src/AppLogger.rs:575）。
+1. 调用方调 `AppLogger` 的 `i`（core/crates/foundation/util/src/AppLogger.rs:175 core/crates/foundation/util/src/AppLogger.rs:441）。
+2. `i` 调 `println`（core/crates/foundation/util/src/AppLogger.rs:442）。
+3. `println` 调 `write_entry`（core/crates/foundation/util/src/AppLogger.rs:461）。
+4. `write_entry` 取时间戳（core/crates/foundation/util/src/AppLogger.rs:511 core/crates/foundation/util/src/AppLogger.rs:519）。
+5. `write_entry` 把条目追加到内存历史（core/crates/foundation/util/src/AppLogger.rs:511 core/crates/foundation/util/src/AppLogger.rs:537）。
+6. `write_entry` 把日志行追加到日志文件（core/crates/foundation/util/src/AppLogger.rs:511 core/crates/foundation/util/src/AppLogger.rs:546）。
+7. 控制台输出先走 `tryLogHostConsole`（core/crates/foundation/util/src/AppLogger.rs:575）。
+8. 宿主控制台失败时 `ERROR` 与 `ASSERT` 走 stderr、其余走 stdout（core/crates/foundation/util/src/AppLogger.rs:579）。
 
 ### 一次 VecStream 收集
 

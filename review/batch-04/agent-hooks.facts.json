@@ -201,11 +201,11 @@
   },
   {
     "fact": "消息处理委托的 `dispatchToolPkgChatRuntimeStateChange` 把聊天执行状态变更交给聊天运行时桥。",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1229"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1230"
   },
   {
     "fact": "聊天执行状态更新的发布路径调用 `dispatchToolPkgChatRuntimeStateChange`。",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1265"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1266"
   },
   {
     "fact": "`TOOLPKG_EVENT_CHAT_RUNTIME` 的值是 toolpkg_chat_runtime。",
@@ -236,24 +236,24 @@
     "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:46"
   },
   {
-    "fact": "有预算时先取 `remainingForHook` 的剩余时间，再调用 `runToolPkgMainHookWithTimeoutMillis`。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:68"
+    "fact": "有预算时先取 `remainingTimeoutMillis` 的剩余时间（原 remainingForHook 已删除，由它承接），再调用 `runToolPkgMainHookWithTimeoutMillis`。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:69"
   },
   {
     "fact": "无预算时调用不限时的 `runToolPkgMainHook`。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:91"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:93"
   },
   {
     "fact": "有预算的 hook 跑完后若共享截止时间已过，返回 `reportToolPkgHookTimeout` 的超时错误。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:85"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:87"
   },
   {
-    "fact": "剩余时间为零时 `remainingForHook` 返回超时错误，链路不再启动下一个 hook。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:122"
+    "fact": "剩余时间耗尽时 `remainingTimeoutMillis` 返回 None，runHook 以 `reportToolPkgHookTimeout` 的超时错误返回，链路不再启动下一个 hook（原 remainingForHook 已删除）。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:69"
   },
   {
-    "fact": "`hasExpired` 用当前毫秒时间与截止时间比较判断共享截止时间是否已过。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:135"
+    "fact": "`remainingTimeoutMillis` 用截止时间减当前毫秒时间，剩余不为正时返回 None，判断其分发范围内共享的截止时间是否已过（原 hasExpired 已删除，由它承接）。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:112"
   },
   {
     "fact": "`runToolPkgMainHook` 是不限时的主 hook 入口。",
@@ -365,7 +365,7 @@
   },
   {
     "fact": "同文件的测试把 after_generate_summary 列为不创建截止时间的阶段。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:150"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:132"
   },
   {
     "fact": "`ToolPkgSummaryHookObjectResult` 是 JS 侧的摘要 hook 对象结果，含 `chatHistory`、`preparedHistory` 与 `systemPrompt`。",
