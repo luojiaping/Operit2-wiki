@@ -393,7 +393,7 @@
   },
   {
     "fact": "MANAGED_FILE_ROOTS 是 workspaces、聊天输出目录与旧版聊天附件目录三个托管根，VFS 路径与存储路径成对。",
-    "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:96"
+    "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:102"
   },
   {
     "fact": "WorkspaceFileSyncStore 的 owns 要求 domain 为 runtime_file 且路径被 manages 覆盖。",

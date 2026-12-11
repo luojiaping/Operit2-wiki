@@ -78,18 +78,18 @@ date: 2026-11-11
 - OHOS 静态 C++ 运行时保持私有，仅通过三个导出的推理 C 函数暴露。`tools/build_scripts/README.md:191`
 - 打包同时包含 `liboperit_flutter_bridge.so` 与 `liboperit_local_llm.so`。`tools/build_scripts/README.md:192`
 - 入口模块启用 `compressNativeLibs`，使 HAP 以压缩方式存放共享库。`tools/build_scripts/README.md:195`
-- 签名前终端打包在两个已声明包里保留 `qemu-harmonix-aarch64`、其传递 `DT_NEEDED` 库与 HNP 元数据。`tools/build_scripts/README.md:196`
+- 签名前构建暂存 `liboperit_linux_terminal.so`，HAP 必需原生库校验包含该库，不再打包 qemu-harmonix-aarch64 与 HNP。`tools/build_scripts/build_flutter_ohos.py:365`
 - 依赖检查排除操作系统提供的 `libc.so`，并拒绝缺失或 ELF 架构与选定目标不符的打包库。`tools/build_scripts/README.md:198`
-- 全系统模拟器、x86 客户程序与 QEMU-vroot 未引用的库不进入 HAP；离线 Alpine 工具仓库仍为终端、OCR 与 PDF 能力打包。`tools/build_scripts/README.md:202`
+- 终端不再打包 QEMU、HNP 与离线 Alpine APK 仓库；完整 rootfs 归档暂存到 rawfile/ohos-linux 供终端、OCR 与 PDF 能力使用。`tools/build_scripts/build_flutter_ohos.py:458`
 - ARM64 设备用 `build_flutter_ohos.py --target-platform ohos-arm64 --enforce-lockfile`。`tools/build_scripts/README.md:207`
 - x86_64 模拟器用 `build_flutter_ohos.py --target-platform ohos-x64 --enforce-lockfile`。`tools/build_scripts/README.md:210`
-- ARM64 仍是默认目标；每个目标选择各自的 Rust triple、Flutter 引擎 HAR、CMake ABI、打包原生库、HNP 目录与输出文件名。`tools/build_scripts/README.md:213`
+- ARM64 仍是默认目标；每个目标选择各自的 Rust triple、Flutter 引擎 HAR、CMake ABI、打包原生库与输出文件名。`tools/build_scripts/README.md:213`
 - Hvigor 插件读取 Flutter 的 `TARGET_PLATFORM` 参数并在内存中设置原生 ABI 过滤器。`tools/build_scripts/README.md:215`
 - 两个引擎依赖保持在清单中声明；切换目标不重写架构设置，也不删除已缓存的库。`tools/build_scripts/README.md:219`
 - 签名前构建检查全部必需原生库存在且每个打包的 ELF 与选定 ABI 匹配。`tools/build_scripts/README.md:221`
-- 同一选择在 `apps/flutter/app` 下用 `fvm flutter build hap --target-platform ohos-x64` 也可用，前提是已暂存所需的 Rust 库、HAR 与终端包。`tools/build_scripts/README.md:220`
-- x86_64 宿主 HNP 仍通过 `qemu-harmonix-aarch64` 运行共享的 ARM64 Alpine 客户机。`tools/build_scripts/README.md:223`
-- 模拟器构建需在 `apps/flutter/app/ohos/entry/hnp/x86_64/` 下提供两个 HNP 文件。`tools/build_scripts/README.md:225`
+- 同一选择在 apps/flutter/app 下用 fvm flutter build hap --target-platform ohos-x64 也可用，前提是已暂存所需的 Rust 库、HAR、内嵌 Linux 终端库与 rootfs 归档。`tools/build_scripts/build_flutter_ohos.py:413`
+- x86_64 宿主改用 iSH 后端运行 32 位 x86 Alpine guest，不再通过 qemu-harmonix-aarch64 运行 ARM64 Alpine 客户机。`hosts/common/operit-linux-runtime/README.md:17`
+- x86_64 模拟器构建需预先构建 x86 rootfs 归档，缺失时构建提示先运行 sudo bash tools/runtime/linux/build_rootfs_linux.sh x86。`tools/build_scripts/build_flutter_ohos.py:445`
 - `build_flutter_macos.py` 默认类型为 `sandbox`。`tools/build_scripts/README.md:253`
 - 每个 App 保留在 `tools/release/work/macos/<type>/Operit2.app`；签名读取该类型的保留 App 并写入 `tools/release/work/macos-sign/<type>/`。`tools/build_scripts/README.md:255`
 - 不得改签另一类型的 App 来代替重新构建。`tools/build_scripts/README.md:260`
@@ -123,7 +123,7 @@ date: 2026-11-11
 - 准备失败会停止构建，而不是下载旧归档；CI 缓存完整产物集并使用同一辅助脚本。`tools/build_scripts/README.md:345`
 - 手动构建 iOS V8：prepare_ios_v8.py --target aarch64-apple-ios --env-file tools/release/work/ios-v8/device.env。`tools/build_scripts/README.md:348`
 - Debug 使用常规可执行文件并做死代码剥离，禁用导出全部全局符号；已用的 WebAssembly 入口点与 Swift 引用的 Rust 桥入口点保持链接。`tools/build_scripts/README.md:352`
-- iSH 运行时为其内核 `printf`/`scanf` 函数加命名空间，使宿主 V8 调用继续使用 Darwin libc；该原生回归见 `tools/runtime/ios/ish/README.md`。`tools/build_scripts/README.md:354`
+- build_scripts README 仍写 iSH 运行时为其内核 `printf`/`scanf` 函数加命名空间、使宿主 V8 调用继续使用 Darwin libc，并指向 `tools/runtime/ios/ish/README.md`；该目录现只剩历史 iSH 缓存说明。`tools/build_scripts/README.md:354`
 - iOS V8 构建/缓存检查使用 `tools/tests` 下的 `test_ios_v8_build.py` 与 `test_apple_plugin_build.py`。`tools/build_scripts/README.md:362`
 - 引擎冒烟检查使用生产宿主 JavaScript 运行时、ToolPkg WASM API、真实 USearch 模块与角色记忆适配器。`tools/build_scripts/README.md:365`
 - 引擎冒烟检查覆盖标量与 i64 调用、JS 回调、SIMD、内存增长、边界陷阱、GC 引用、包导出权限与重复 realm/进程创建。`tools/build_scripts/README.md:369`

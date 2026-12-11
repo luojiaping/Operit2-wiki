@@ -53,7 +53,7 @@
  },
  {
   "fact": "该测试断言 AndroidRuntimeHost.kt 内 OperitRuntimeNative.emitRuntimeEvent 只出现一次调用。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:352"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:377"
  },
  {
   "fact": "Android 发布先校验 APK 的运行时资产再复制到 dist：verify_android_runtime_assets 在 publish_android_apk 之前执行。",

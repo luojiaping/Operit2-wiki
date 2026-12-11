@@ -137,7 +137,7 @@ date: 2026-11-11
 
 ### 工作区文件同步存储
 
-- `MANAGED_FILE_ROOTS` 是 `workspaces`、聊天输出目录与旧版聊天附件目录三个托管根，VFS 路径与存储路径成对（`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:96`）。
+- `MANAGED_FILE_ROOTS` 是 `workspaces`、聊天输出目录与旧版聊天附件目录三个托管根，VFS 路径与存储路径成对（`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:102`）。
 - WorkspaceFileSyncStore 的 `owns` 要求 `domain` 为 `runtime_file` 且路径被 `manages` 覆盖（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:111``core/crates/persistence/store/src/RuntimeFileSyncStore.rs:15`）。
 - WorkspaceFileSyncStore 的 `manages` 要求路径以托管根加斜杠开头（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:117`）。
 - `affectedBy` 覆盖托管路径及其祖先与后代路径（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:123`）。
@@ -161,7 +161,7 @@ date: 2026-11-11
 - `writePending` 的 `delete` 只在文件存在时删除（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:908``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:921`）。
 - `checkDestination` 拒绝目标路径上的符号链接与文件/目录类型冲突（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:948`）。
 - `managedDirectory` 取托管根下的第一段目录作为文件所属目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:989`）。
-- `managedVfsPath` 按 `MANAGED_FILE_ROOTS` 的 VFS/存储路径对映射托管路径，旧版聊天附件目录映射为 `/operitapp/data/data/chat_attachments`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:998``core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:96`）。
+- `managedVfsPath` 按 `MANAGED_FILE_ROOTS` 的 VFS/存储路径对映射托管路径，旧版聊天附件目录映射为 `/operitapp/data/data/chat_attachments`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:998``core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:102`）。
 - `validatePath` 要求托管路径属于 Space 所有权（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1004`）。
 - `captureReference` 为超限文件写 `.operit-ref.json` 边车保存 `FileReference`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:557``core/crates/persistence/store/src/FileSyncPolicy.rs:12`）。
 - 超限大文件只同步边车引用，原始大文件留在来源节点（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:400`）。

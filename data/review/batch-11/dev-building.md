@@ -29,7 +29,7 @@ date: 2026-11-11
 - `build_cli_linux_debian12.py` — Debian 12 容器内构建 Linux CLI，链接 glibc 2.36。`BUILDING.md:319`
 - `build_flutter_android.py` — Android 构建，运行插件打包、Rust 桥交叉构建与 Gradle `assembleRelease`。`BUILDING.md:701`
 - `build_flutter_ohos.py` — OpenHarmony HAP 构建。`BUILDING.md:888`
-- `tools/runtime/ios/arm64/build.sh` — iOS 运行时构建，产出宿主 CLI、设备/模拟器静态库与 `OperitArm64.xcframework`。`BUILDING.md:234`
+- `tools/runtime/linux/arm64/build.sh` — iOS 运行时构建，产出宿主 CLI、设备/模拟器静态库与 `OperitArm64.xcframework`。`BUILDING.md:234`
 - `wasm-bindgen-cli` 0.2.122 — Web 构建依赖，版本与桥的 `Cargo.lock` 匹配。`BUILDING.md:842`
 - `RUST_TOOLCHAIN_VERSION` — Rust 工具链钉死版本的来源，位于 `.github/workflows/`。`BUILDING.md:192`
 - `FVM_VERSION` — FVM 钉死版本的来源，位于 Flutter CI 工作流。`BUILDING.md:190`
@@ -86,13 +86,13 @@ date: 2026-11-11
 
 ### iOS 运行时钉死
 
-- iOS 运行时由 `hosts/ios/linux-runtime` 下独立的 C++ 源码构建，没有 iSH 或外部 ARM64 模拟器依赖。`BUILDING.md:232`
-- `tools/runtime/ios/arm64/build.sh` 构建宿主 CLI、iOS 设备/模拟器静态库与 `OperitArm64.xcframework`；Runner 通过 `apps/flutter/app/ios/build_arm64_runtime.sh` 调用同一构建。`BUILDING.md:234`
-- iOS 运行时钉死为仓库源码、C++17，来源是 `hosts/ios/linux-runtime/CMakeLists.txt`。`BUILDING.md:239`
-- Alpine minirootfs 钉死为 3.23.6、aarch64，归档 URL 与 SHA-256 在 `tools/runtime/ios/arm64/rootfs.json`。`BUILDING.md:240`
-- Alpine 包钉死为 v3.23 main/community、aarch64，由 `tools/runtime/ios/arm64/build_rootfs_linux.sh` 安装已签名的 APK 包。`BUILDING.md:241`
+- iOS 运行时由 `hosts/common/operit-linux-runtime/backends/arm64` 下独立的 C++ 源码构建，没有 iSH 或外部 ARM64 模拟器依赖。`BUILDING.md:232`
+- `tools/runtime/linux/arm64/build.sh` 构建宿主 CLI、iOS 设备/模拟器静态库与 `OperitArm64.xcframework`；Runner 通过 `apps/flutter/app/ios/build_arm64_runtime.sh` 调用同一构建。`BUILDING.md:234`
+- iOS 运行时钉死为仓库源码、C++17，来源是 `hosts/common/operit-linux-runtime/backends/arm64/CMakeLists.txt`。`BUILDING.md:239`
+- Alpine minirootfs 钉死为 3.23.6、aarch64，归档 URL 与 SHA-256 在 `tools/runtime/linux/arm64/rootfs.json`。`BUILDING.md:240`
+- Alpine 包钉死为 v3.23 main/community、aarch64，由 `tools/runtime/linux/arm64/build_rootfs_linux.sh` 安装已签名的 APK 包。`BUILDING.md:241`
 - iOS 运行时 Node.js 钉死为主版本 24，由 `tools/runtime/node24/verify_alpine_node24.py` 检查已安装 APK 数据库。`BUILDING.md:242`
-- 在 Linux 上用 `sudo bash tools/runtime/ios/arm64/build_rootfs_linux.sh` 构建完整开发根；脚本支持原生 AArch64 Linux 与配置了 qemu-user-static/binfmt 的 x86_64 Linux。`BUILDING.md:245`
+- 在 Linux 上用 `sudo bash tools/runtime/linux/arm64/build_rootfs_linux.sh` 构建完整开发根；脚本支持原生 AArch64 Linux 与配置了 qemu-user-static/binfmt 的 x86_64 Linux。`BUILDING.md:245`
 - QEMU 是构建工具，不内嵌进 iOS 应用；产物 `Runner/arm64-rootfs.tar.gz` 与 SHA-256 sidecar 由 iOS 工作流消费，`package_rootfs.py` 在发布到 Runner 前校验外部提供的 AArch64 归档。`BUILDING.md:247`
 - iOS 工作流使用 `macos-15`、Xcode 的 iOS SDK、CMake 与 Apple Clang 编译器；构建命令与 `.github/workflows/ios-flutter-build.yml`、`ios-app-package-build.yml` 与 `ios-arm64-runtime.yml` 保持同步。`BUILDING.md:252`
 
@@ -270,9 +270,9 @@ date: 2026-11-11
 - `build_flutter_android.py` — Android 构建，见 tools/build_scripts/build_flutter_android.py。`BUILDING.md:701`
 - `build_flutter_ohos.py` — OpenHarmony HAP 构建，见 tools/build_scripts/build_flutter_ohos.py。`BUILDING.md:888`
 - `build_flutter_android.py`、`build_flutter_ios.py`、`build_flutter_macos.py` — 应用构建脚本，在 `pub get` 前重新生成 Dart 代理代码。`BUILDING.md:617`
-- `tools/runtime/ios/arm64/build.sh` — iOS 运行时构建脚本。`BUILDING.md:234`
+- `tools/runtime/linux/arm64/build.sh` — iOS 运行时构建脚本。`BUILDING.md:234`
 - `build_arm64_runtime.sh` — Runner 调用 iOS 运行时构建的脚本，见 `apps/flutter/app/ios/build_arm64_runtime.sh`。`BUILDING.md:234`
-- `build_rootfs_linux.sh` — iOS 开发根构建脚本，见 `tools/runtime/ios/arm64/build_rootfs_linux.sh`。`BUILDING.md:245`
+- `build_rootfs_linux.sh` — iOS 开发根构建脚本，见 `tools/runtime/linux/arm64/build_rootfs_linux.sh`。`BUILDING.md:245`
 - `verify_alpine_node24.py` — 检查 iOS 运行时已安装 APK 数据库的 Node.js 主版本，见 `tools/runtime/node24/verify_alpine_node24.py`。`BUILDING.md:242`
 - `package_rootfs.py` — 校验外部提供的 AArch64 归档再发布到 Runner。`BUILDING.md:249`
 - `prepare_android_v8.py` — Gradle 构建自动运行的源码构建 V8 准备脚本，见 `tools/build_scripts/prepare_android_v8.py`。`BUILDING.md:691`
@@ -293,7 +293,7 @@ date: 2026-11-11
 - `apps/flutter/app/pubspec.lock` — Dart 依赖版本与托管包校验和的记录文件。`BUILDING.md:201`
 - `plugins/packages/buildin/workflow/pnpm-lock.yaml` — 工作流 JavaScript 依赖的解析来源。`BUILDING.md:207`
 - `resources/THIRD_PARTY_NOTICES.txt` — 从工作流 lockfile 重新生成的许可清单，不得手工编辑。`BUILDING.md:207`
-- `tools/runtime/ios/arm64/rootfs.json` — Alpine minirootfs 归档 URL 与 SHA-256 的记录文件。`BUILDING.md:240`
+- `tools/runtime/linux/arm64/rootfs.json` — Alpine minirootfs 归档 URL 与 SHA-256 的记录文件。`BUILDING.md:240`
 - `apps/flutter/app/android/gradle/wrapper/gradle-wrapper.properties` — Gradle 钉死版本的来源文件。`BUILDING.md:195`
 - `tools/release/secrets/android-signing.properties` — Android 发布签名文件。`BUILDING.md:107`
 - `tools/release/secrets/operit2-release.keystore` — Android 发布 keystore，保存在 git 之外并备份。`BUILDING.md:647`
@@ -323,8 +323,8 @@ date: 2026-11-11
 15. Web 链依赖：在 `plugins/packages/buildin/workflow` 运行 `corepack pnpm install --frozen-lockfile`，再加 `rustup target add wasm32-unknown-unknown` 与 `cargo install wasm-bindgen-cli --version 0.2.122 --locked`。`BUILDING.md:839`
 16. Web 链构建：在 `apps/flutter/app` 运行 `fvm flutter build web --release --no-wasm-dry-run --base-href /`。`BUILDING.md:855`
 17. Web 链发布：`Deploy Web Experience` 工作流把 `apps/flutter/app/build/web` 发布到 `gh-pages` 分支，供 `web.operit.app` 使用。`BUILDING.md:827`
-18. iOS 运行时链根：`sudo bash tools/runtime/ios/arm64/build_rootfs_linux.sh` 构建完整开发根；产物 `Runner/arm64-rootfs.tar.gz` 与 SHA-256 sidecar 由 iOS 工作流消费。`BUILDING.md:248`
-19. iOS 运行时链构建：`tools/runtime/ios/arm64/build.sh` 构建宿主 CLI、设备/模拟器静态库与 `OperitArm64.xcframework`。`BUILDING.md:234`
+18. iOS 运行时链根：`sudo bash tools/runtime/linux/arm64/build_rootfs_linux.sh` 构建完整开发根；产物 `Runner/arm64-rootfs.tar.gz` 与 SHA-256 sidecar 由 iOS 工作流消费。`BUILDING.md:248`
+19. iOS 运行时链构建：`tools/runtime/linux/arm64/build.sh` 构建宿主 CLI、设备/模拟器静态库与 `OperitArm64.xcframework`。`BUILDING.md:234`
 20. GNU 排障链汇编器：复制 `as.exe` 与 `ar.exe` 进 self-contained 目录。`BUILDING.md:138`
 21. GNU 排障链汇编器维护：`as.exe` 修复在每次 `rustup update` 后重新应用。`BUILDING.md:140`
 22. GNU 排障链编译器：把 `cc` 指向真正的 MinGW 或 Cygwin GCC，或改用 MSVC 工具链。`BUILDING.md:158`

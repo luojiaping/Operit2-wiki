@@ -1,7 +1,7 @@
 [
  {
   "fact": "MANAGED_FILE_ROOTS 由 workspaces、RUNTIME_CHAT_OUTPUTS_DIR_PATH 与 LEGACY_CHAT_ATTACHMENTS_DIR_PATH 三个受管存储根与其 VFS 入口配对组成",
-  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:96"
+  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:102"
  },
  {
   "fact": "WorkspaceFileSyncStore 的 manages 在路径以受管根加斜杠开头时返回真",
@@ -329,15 +329,15 @@
  },
  {
   "fact": "MANAGED_FILE_ROOTS 把 VFS_WORKSPACE_ROOT 与 WORKSPACE_DIR_PATH 配对",
-  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:97"
+  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:103"
  },
  {
   "fact": "MANAGED_FILE_ROOTS 把 VFS_OUTPUT_ROOT 与 RUNTIME_CHAT_OUTPUTS_DIR_PATH 配对",
-  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:98"
+  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:104"
  },
  {
   "fact": "MANAGED_FILE_ROOTS 把 /operitapp/data/data/chat_attachments 与 LEGACY_CHAT_ATTACHMENTS_DIR_PATH 配对",
-  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:99"
+  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:105"
  },
  {
   "fact": "同步复用 runtime_file 域、SHA-256 Blob、原有向量时钟、成员校验与传输，不增加第二套同步协议",
@@ -357,19 +357,19 @@
  },
  {
   "fact": "聊天文件变更快照保存在对应工作区的 .operit/backups/<聊天作用域>/，state.json 记录最近编辑轮次的文件变更，objects/ 保存按内容哈希寻址的文件字节",
-  "ref": "docs/workspace-file-sync.md:112"
+  "ref": "docs/workspace-file-sync.md:114"
  },
  {
   "fact": "每个聊天只保留最近一次涉及文件修改的轮次",
-  "ref": "docs/workspace-file-sync.md:113"
+  "ref": "docs/workspace-file-sync.md:115"
  },
  {
   "fact": ".operit 被快照捕获规则排除，避免备份把自身再次备份",
-  "ref": "docs/workspace-file-sync.md:117"
+  "ref": "docs/workspace-file-sync.md:119"
  },
  {
   "fact": "工作区本体中的备份文件按普通文件同步规则处理，外部挂载内的备份仍遵循外部挂载不参与同步的边界",
-  "ref": "docs/workspace-file-sync.md:117"
+  "ref": "docs/workspace-file-sync.md:119"
  },
  {
   "fact": "VFS 的 /virtual 入口挂到平台文件系统及授权资源后端，挂载与访问边界见 sync-vfs 页",
@@ -377,11 +377,11 @@
  },
  {
   "fact": "被排除的目录在遍历前剪枝，不复制内容，也不逐文件生成定位索引",
-  "ref": "docs/workspace-file-sync.md:107"
+  "ref": "docs/workspace-file-sync.md:109"
  },
  {
   "fact": "不得整体排除存放附件和定位文件的 .operit/",
-  "ref": "docs/workspace-file-sync.md:107"
+  "ref": "docs/workspace-file-sync.md:109"
  },
  {
   "fact": "WorkspaceFileSyncStore 的 owns 在操作域为 RUNTIME_FILE_SYNC_DOMAIN 且 manages 覆盖 entityId 时判定归属",

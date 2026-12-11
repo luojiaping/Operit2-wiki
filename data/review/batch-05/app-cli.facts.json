@@ -413,7 +413,7 @@
   },
   {
     "fact": "stageArchiveUpload 以流式分块暂存待导入的归档",
-    "ref": "apps/cli/src/cli/transfer.rs:293"
+    "ref": "apps/cli/src/cli/transfer.rs:291"
   },
   {
     "fact": "web 入口指向 https://web.operit.app/",
