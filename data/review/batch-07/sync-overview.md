@@ -118,9 +118,9 @@ date: 2026-11-11
 - 全局注册表持有弱引用，最后一个 Store owner 释放后，共享索引、账本和 Host 可以释放。`docs/sync-architecture.md:81`
 - 锁顺序为接收账本在前、按设备顺序的日志锁在后。`docs/sync-architecture.md:81`
 - 旧 `receive_state.json` 和 `pending/` 仅供首次迁移读取，提交后清理。`docs/sync-architecture.md:93`
-- `importLegacyJournal` 是已退休文件账本的唯一读取者，只在首次打开 SQL 事务账本时导入一次。`core/crates/persistence/store/src/SyncOperationStore.rs:1903`
-- 生产接收由 `receiveOperations` 经 `storeOriginals` 保存非 SQL-owned 操作，SQL-owned 操作由其 owner 提交收据并随待处理集返回。`core/crates/persistence/store/src/SyncOperationStore.rs:2059`
-- `storeOriginals` 在 SQL 事务内调 `Journal::put` 写原始操作，pending 时跳过 SQL-owned 操作。`core/crates/persistence/store/src/SyncOperationStore.rs:1968` `core/crates/persistence/store/src/SyncOperationStore.rs:1978`
+- `importLegacyJournal` 是已退休文件账本的唯一读取者，只在首次打开 SQL 事务账本时导入一次。`core/crates/persistence/store/src/SyncOperationStore.rs:1921`
+- 生产接收由 `receiveOperations` 经 `storeOriginals` 保存非 SQL-owned 操作，SQL-owned 操作由其 owner 提交收据并随待处理集返回。`core/crates/persistence/store/src/SyncOperationStore.rs:2095`
+- `storeOriginals` 在 SQL 事务内调 `Journal::put` 写原始操作，pending 时跳过 SQL-owned 操作。`core/crates/persistence/store/src/SyncOperationStore.rs:1995` `core/crates/persistence/store/src/SyncOperationStore.rs:2005`
 - SQL 完整快照仍携带所有表列和原始覆盖凭据，用于条件导出、修复与提交校验。`docs/sync-architecture.md:97`
 - 一致性清单只使用 `digest` 判断内容是否相同，由数据所属模块排除本地辅助信息后计算，不设置旧摘要回退或兼容字段。`docs/sync-architecture.md:97`
 - 聊天 owner 比较时排除 SQLite 本地分配的 `messages.messageId` 和 `message_variants.variantId`，按去掉本地列后的内容重新排序。`docs/sync-architecture.md:99`

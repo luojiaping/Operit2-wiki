@@ -317,79 +317,79 @@
   },
   {
     "fact": "`subscribeDiscovery` 经 Host 的 `serviceDiscoveryHost` 订阅 `_operit-link._tcp.local.`",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:152"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:168"
   },
   {
     "fact": "`subscribeDiscovery` 的回调把每条记录交给 `rememberDiscoveryRecords`",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:157"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:173"
   },
   {
     "fact": "`rememberDiscoveryRecords` 为已配对与未配对节点保留当前服务端的端点",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:97"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:103"
   },
   {
     "fact": "`reconnectionEndpoints` 在已保存端点之前尝试 `discoveredPeerEndpoints` 返回的新发现地址，保留非网络载体",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:263"
-  },
-  {
-    "fact": "`reconnectionEndpoints` 仅在已保存 transport 满足 `isDiscoverableTransport` 或为 `PeerTransport::Ice` 时使用已发现记录",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:263"
-  },
-  {
-    "fact": "`discoveredPeerEndpoints` 按 `nodeId` 等于目标节点筛选已发现对端",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:246"
-  },
-  {
-    "fact": "已发现对端地址按 URL scheme 映射为 `PeerTransport`：`http`/`https` 为 Http，`ws`/`wss` 为 WebSocket，其余为 Tcp",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:250"
-  },
-  {
-    "fact": "非 `PeerTransport::Ice` 的已保存端点在未包含于列表时作为后备追加到末尾，`PeerTransport::Ice` 的已保存端点不追加",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:272"
-  },
-  {
-    "fact": "`saveAuthenticatedEndpoint` 只提交已认证的地址，不恢复已删除或已替换的凭据",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:281"
-  },
-  {
-    "fact": "`saveAuthenticatedEndpoint` 在当前 `sessionId` 或 `sessionSecret` 与原始记录不同时返回 `PEER_PAIRING_CHANGED` 错误",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:284"
-  },
-  {
-    "fact": "saveAuthenticatedEndpoint 在当前端点或 transport 已被操作员改动时直接返回成功，不覆盖操作员的改动",
     "ref": "core/crates/node/runtime/src/peer/discovery.rs:288"
   },
   {
+    "fact": "`reconnectionEndpoints` 仅在已保存 transport 满足 `isDiscoverableTransport` 或为 `PeerTransport::Ice` 时使用已发现记录",
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:288"
+  },
+  {
+    "fact": "`discoveredPeerEndpoints` 按 `nodeId` 等于目标节点筛选已发现对端",
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:271"
+  },
+  {
+    "fact": "已发现对端地址按 URL scheme 映射为 `PeerTransport`：`http`/`https` 为 Http，`ws`/`wss` 为 WebSocket，其余为 Tcp",
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:275"
+  },
+  {
+    "fact": "非 `PeerTransport::Ice` 的已保存端点在未包含于列表时作为后备追加到末尾，`PeerTransport::Ice` 的已保存端点不追加",
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:297"
+  },
+  {
+    "fact": "`saveAuthenticatedEndpoint` 只提交已认证的地址，不恢复已删除或已替换的凭据",
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:306"
+  },
+  {
+    "fact": "`saveAuthenticatedEndpoint` 在当前 `sessionId` 或 `sessionSecret` 与原始记录不同时返回 `PEER_PAIRING_CHANGED` 错误",
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:309"
+  },
+  {
+    "fact": "saveAuthenticatedEndpoint 在当前端点或 transport 已被操作员改动时直接返回成功，不覆盖操作员的改动",
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:313"
+  },
+  {
     "fact": "saveAuthenticatedEndpoint 在当前端点与 transport 已等于新地址时直接返回成功，不重复写回",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:289"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:314"
   },
   {
     "fact": "saveAuthenticatedEndpoint 经 `updateOutboundEndpointLocked` 写回新端点与 transport",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:291"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:316"
   },
   {
     "fact": "`DiscoveryState` 把 LAN 与目录两路发现记录收进同一个缓存",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:7"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:8"
   },
   {
     "fact": "`CachedService` 的 `expires` 为空表示记录不过期",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:22"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:24"
   },
   {
     "fact": "`rememberDiscoveryRecords` 把 LAN 记录以 `expires` 为空记入缓存",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:100"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:106"
   },
   {
     "fact": "`refreshDiscovery` 并行刷新 LAN、目录与 relay 三路，交互与后台调用方用同一来源与部分失败语义",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:169"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:186"
   },
   {
     "fact": "目录通告记入缓存时过期时间取通告 TTL 与 `LEASE_MS` 的较小值",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:130"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:137"
   },
   {
     "fact": "目录缓存的未过期条目数达到 `MAX_PEERS` 时跳过新通告",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:121"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:128"
   },
   {
     "fact": "加入请求的存活期常量 `LIFETIME_MS` 为 15 分钟",

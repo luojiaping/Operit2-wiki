@@ -105,11 +105,11 @@
   },
   {
     "fact": "Space 偏好存储构造时创建同步描述符 PreferencesSyncDescriptor",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2830"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2330"
   },
   {
     "fact": "Space 偏好存储构造时创建同步日志 SyncOperationStore",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2836"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2336"
   },
   {
     "fact": "localStateSummary 调用 publishPreferenceOutboxes 发布偏好同步 outbox",

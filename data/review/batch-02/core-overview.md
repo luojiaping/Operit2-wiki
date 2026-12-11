@@ -74,8 +74,8 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 
 - CRATE_BOUNDARIES.md 规定的依赖方向是 `plugin-sdk/host-api` → `util` → `model` → `store` → `tools/local-models/providers/js-bridge` → `runtime` → `core-proxy/command-core`，箭头表示左侧定义可被右侧依赖（`core/CRATE_BOUNDARIES.md:63`）
 - CRATE_BOUNDARIES.md 规定 runtime 可以依赖其下层的子 crate，子 crate 不得依赖 `operit-runtime`；“全部子 crate”指方向链中 runtime 左侧的下层 crate，不是 workspace 的全部其他成员（`core/CRATE_BOUNDARIES.md:66`）
-- `operit-util` 依赖 `operit-host-api`（`core/crates/foundation/util/Cargo.toml:2` `core/crates/foundation/util/Cargo.toml:18`）
-- `operit-model` 依赖 `operit-util`、`operit-host-api` 与 `operit-link`（`core/crates/foundation/model/Cargo.toml:15`）
+- `operit-util` 依赖 `operit-host-api`（`core/crates/foundation/util/Cargo.toml:2` `core/crates/foundation/util/Cargo.toml:20`）
+- `operit-model` 依赖 `operit-util`、`operit-host-api` 与 `operit-link`（`core/crates/foundation/model/Cargo.toml:2` `core/crates/foundation/model/Cargo.toml:16`）
 - `operit-store` 依赖 `operit-model`（可选）、`operit-util`、`operit-host-api` 与 `operit-vfs`（`core/crates/persistence/store/Cargo.toml:2` `core/crates/persistence/store/Cargo.toml:27`）
 - `operit-tools` 依赖 `operit-plugin-sdk`、`operit-store`、`operit-model`、`operit-util`、`operit-host-api`，以及 `operit-link`、`operit-rslink-runtime`、`operit-route-macros`、`operit-edge-contract`（`core/crates/tool/services/Cargo.toml:2` `core/crates/tool/services/Cargo.toml:30`）
 - `operit-local-models` 依赖 `operit-host-api` 与 `operit-util`，不依赖 operit-runtime（`core/crates/provider/local-model/Cargo.toml:2` `core/crates/provider/local-model/Cargo.toml:14`）
@@ -89,8 +89,8 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 - `operit-proxy-local` 依赖 `operit-edge-contract`、`operit-node-runtime`、`operit-peer-link`（`core/crates/proxy/local/Cargo.toml:2` `core/crates/proxy/local/Cargo.toml:10`）
 - `operit-command-core` 依赖 `operit-runtime`、`operit-providers`、`operit-store`、`operit-host-api`、`operit-local-models`、`operit-model`、`operit-tools`、`operit-plugin-sdk`、`operit-util`（`core/crates/command/core/Cargo.toml:2` `core/crates/command/core/Cargo.toml:14`）
 - `operit-core-application` 依赖 `operit-runtime`、`operit-proxy-local`、`operit-node-runtime`、`operit-tools`、`operit-plugin-sdk`、`operit-plugin-sdk-ipc`、`operit-plugin-sdk-ipc-bridge`、`operit-host-api`、`operit-link`、`operit-util`（`core/crates/application/core/Cargo.toml:2` `core/crates/application/core/Cargo.toml:13`）
-- `operit-node-runtime` 依赖 `operit-peer-link`、`operit-host-api`、`operit-link`，以及可选的 `operit-rslink-runtime`、`operit-runtime`（features 为 javascript）、`operit-store`、`operit-tools`、`operit-util`（`core/crates/node/runtime/Cargo.toml:2` `core/crates/node/runtime/Cargo.toml:37`）
-- `operit-node-edge` 依赖 `operit-node-runtime`、`operit-host-api`、`operit-edge-contract`、`operit-link`（`edge/sdk/node/Cargo.toml:2` `edge/sdk/node/Cargo.toml:12`）
+- `operit-node-runtime` 依赖 `operit-peer-link`、`operit-host-api`、`operit-link`，以及可选的 `operit-rslink-runtime`、`operit-runtime`（features 为 javascript）、`operit-store`、`operit-tools`、`operit-util`（`core/crates/node/runtime/Cargo.toml:2` `core/crates/node/runtime/Cargo.toml:39`）
+- `operit-node-edge` 依赖 `operit-node-runtime`、`operit-host-api`、`operit-edge-contract`、`operit-link`（`edge/sdk/node/Cargo.toml:2` `edge/sdk/node/Cargo.toml:16`）
 - `operit-proxy-edge` 依赖 `operit-edge-contract`、`operit-host-api`、`operit-link`（`edge/sdk/proxy/Cargo.toml:2` `edge/sdk/proxy/Cargo.toml:12`）
 - `operit-edge-contract` 依赖 `operit-link`（`edge/sdk/contract/Cargo.toml:2` `edge/sdk/contract/Cargo.toml:11`）
 - `operit-plugin-theme` 的 `[dependencies]` 只有公开生态 crate，文档该句与实现一致（`core/crates/plugin/theme/Cargo.toml:2` `core/crates/plugin/theme/Cargo.toml:20`）
@@ -99,8 +99,8 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 ### 文档与实现的六处不一致（以 Cargo.toml 为准）
 
 - `core/CRATE_BOUNDARIES.md:74` 称 `operit-plugin-sdk` 只依赖公开生态 crate，但其 Cargo.toml 的 `[dependencies]` 列出 `operit-model`、`operit-plugin-sdk-macros`、`operit-plugin-theme`、`operit-host-api`、`operit-util`、`operit-vfs` 六个内部 crate（`core/crates/plugin/sdk/Cargo.toml:12` `core/crates/plugin/sdk/Cargo.toml:20`）
-- `operit-node-runtime` 以可选依赖引用 `operit-runtime`，features 为 javascript，这与 `core/CRATE_BOUNDARIES.md:66` 的子 crate 不得依赖 `operit-runtime` 规则冲突（`core/crates/node/runtime/Cargo.toml:39` `core/crates/node/runtime/Cargo.toml:2`）
-- core/CRATE_BOUNDARIES.md:90–91 列出的 `operit-node-edge` 依赖是 `operit-edge-contract`、Host API、Link 与小型序列化/任务原语，未列出 `operit-node-runtime`，但 `edge/sdk/node/Cargo.toml:10` 明确依赖 `operit-node-runtime`（`edge/sdk/node/Cargo.toml:10`）
+- `operit-node-runtime` 以可选依赖引用 `operit-runtime`，features 为 javascript，这与 `core/CRATE_BOUNDARIES.md:66` 的子 crate 不得依赖 `operit-runtime` 规则冲突（`core/crates/node/runtime/Cargo.toml:41` `core/crates/node/runtime/Cargo.toml:2`）
+- core/CRATE_BOUNDARIES.md:90–91 列出的 `operit-node-edge` 依赖是 `operit-edge-contract`、Host API、Link 与小型序列化/任务原语，未列出 `operit-node-runtime`，但 `edge/sdk/node/Cargo.toml:14` 明确依赖 `operit-node-runtime`（`edge/sdk/node/Cargo.toml:14`）
 - `core/CRATE_BOUNDARIES.md:92` 称 `operit-proxy-edge` 依赖 `operit-edge-contract` 与 Link，但 `edge/sdk/proxy/Cargo.toml:12` 还列出 `operit-host-api`（`edge/sdk/proxy/Cargo.toml:12`）
 - core/CRATE_BOUNDARIES.md:126–128 称 `operit-js-bridge` 用 `QuickJsExecutionProvider` 实现 `JsExecutionProvider`，但该名字在 `operit-js-bridge` 源码中不存在，实际实现是 `HostJsExecutionProvider`（`core/crates/plugin/javascript-bridge/src/javascript/JsExecutionProvider.rs:16`）
 - CRATE_BOUNDARIES.md 把宿主能力 trait 归于 `operit-host-api`，但新基线下 trait 定义已移到新 crate `operit-host-contract`，`operit-host-api` 只剩 `HostManager` 与对 `operit-host-contract` 的重导出（`core/crates/foundation/host-api/src/lib.rs:4` `core/crates/foundation/host-api/Cargo.toml:2` `core/crates/foundation/host-contract/Cargo.toml:2`）
@@ -192,7 +192,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 1. 子 crate 需要父级行为时，子 crate 定义 trait 并消费 trait 对象（`core/CRATE_BOUNDARIES.md:98`）
 2. 父级 `operit-runtime` 实现该 trait，例如 `RuntimeToolSupport` 实现 `ToolRuntimeSupport`（`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:249` `core/crates/runtime/application/Cargo.toml:2`）
 3. 父级 `operit-runtime` 安装该 trait，例如 `RuntimeProviderSupport` 实现 `ProviderRuntimeSupport`（`core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:538` `core/crates/runtime/application/Cargo.toml:2`）
-4. 按 trait 机制，子 crate 通过 trait 对象调用父级服务，不直接依赖 `operit-runtime` 的内部实现（`operit-node-runtime` 的 javascript 可选依赖除外，见不一致小节）（`core/CRATE_BOUNDARIES.md:98` `core/crates/node/runtime/Cargo.toml:2` `core/crates/node/runtime/Cargo.toml:39`）
+4. 按 trait 机制，子 crate 通过 trait 对象调用父级服务，不直接依赖 `operit-runtime` 的内部实现（`operit-node-runtime` 的 javascript 可选依赖除外，见不一致小节）（`core/CRATE_BOUNDARIES.md:98` `core/crates/node/runtime/Cargo.toml:2` `core/crates/node/runtime/Cargo.toml:41`）
 5. 修改协议相关源码后运行 Cargo 构建，构建扫描带 `operit_core_route` 注解的方法算路由契约指纹（`docs/peer-protocol-versioning.md:10`）
 6. 指纹变化时构建失败并打印新的 SHA-256，须在 `revisions` 末尾追加 version 递增的新记录（`docs/peer-protocol-versioning.md:66`）
 7. 指纹记录追加后，再次构建并执行 Core/Edge 互通回归，发布软件时无需再额外递增协议版本（`docs/peer-protocol-versioning.md:68`）

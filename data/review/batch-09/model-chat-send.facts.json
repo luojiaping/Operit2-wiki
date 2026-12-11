@@ -52,8 +52,8 @@
     "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:207"
   },
   {
-    "fact": "ChatInitialTurn 的 Execute 变体可带可选的 participantId",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:212"
+    "fact": "ChatInitialTurn 的 Execute 变体可带可选的 participantId 与 hideUserMessage",
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:211"
   },
   {
     "fact": "ChatSummaryPolicy 的 defer 推迟普通历史摘要，但工具循环的上下文限制仍触发压缩",
@@ -149,15 +149,15 @@
   },
   {
     "fact": "契约测试断言不带 summaryPolicy 的基础请求无法解析为 ChatSendRequest",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:611"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:622"
   },
   {
     "fact": "契约测试只接受 summaryPolicy 为 defer 或 after_reply 的值",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:612"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:623"
   },
   {
     "fact": "契约测试断言 summaryPolicy 为 automatic 的请求反序列化失败",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:620"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:631"
   },
   {
     "fact": "TypeScript 导出位于 plugins/types/v201/chat.d.ts 的 Chat 命名空间内",
@@ -172,8 +172,8 @@
     "ref": "plugins/types/v201/chat.d.ts:211"
   },
   {
-    "fact": "TypeScript 的 InitialTurn 为 record_only 或 execute，execute 可带 participantId",
-    "ref": "plugins/types/v201/chat.d.ts:205"
+    "fact": "TypeScript 的 InitialTurn 为 record_only 或 execute，execute 可带 participantId 与 hideUserMessage",
+    "ref": "plugins/types/v201/chat.d.ts:203"
   },
   {
     "fact": "TypeScript 的 SendEvent 含 part 与 completed 两种事件",

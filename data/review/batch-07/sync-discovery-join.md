@@ -19,13 +19,13 @@ date: 2026-11-11
 
 ## AI 速览
 
-- `subscribeDiscovery` — 经 Host 订阅局域网发现服务并缓存记录。`core/crates/node/runtime/src/peer/discovery.rs:152`
-- `rememberDiscoveryRecords` — 为已配对与未配对节点保留当前服务端的端点。`core/crates/node/runtime/src/peer/discovery.rs:97`
-- `reconnectionEndpoints` — 在已保存端点之前尝试 `discoveredPeerEndpoints` 返回的新发现地址，保留非网络载体。`core/crates/node/runtime/src/peer/discovery.rs:263`
-- `saveAuthenticatedEndpoint` — 只提交已认证的地址。`core/crates/node/runtime/src/peer/discovery.rs:281`
-- `DiscoveryState` — LAN 与目录两路发现记录的共享缓存。`core/crates/node/runtime/src/peer/discovery.rs:7`
-- `refreshDiscovery` — 并行刷新 LAN、目录与 relay 三路发现来源。`core/crates/node/runtime/src/peer/discovery.rs:169`
-- `discoveredPeerEndpoints` — 按 `nodeId` 筛选已发现对端并映射 transport。`core/crates/node/runtime/src/peer/discovery.rs:246`
+- `subscribeDiscovery` — 经 Host 订阅局域网发现服务并缓存记录。`core/crates/node/runtime/src/peer/discovery.rs:168`
+- `rememberDiscoveryRecords` — 为已配对与未配对节点保留当前服务端的端点。`core/crates/node/runtime/src/peer/discovery.rs:103`
+- `reconnectionEndpoints` — 在已保存端点之前尝试 `discoveredPeerEndpoints` 返回的新发现地址，保留非网络载体。`core/crates/node/runtime/src/peer/discovery.rs:288`
+- `saveAuthenticatedEndpoint` — 只提交已认证的地址。`core/crates/node/runtime/src/peer/discovery.rs:306`
+- `DiscoveryState` — LAN 与目录两路发现记录的共享缓存。`core/crates/node/runtime/src/peer/discovery.rs:8`
+- `refreshDiscovery` — 并行刷新 LAN、目录与 relay 三路发现来源。`core/crates/node/runtime/src/peer/discovery.rs:186`
+- `discoveredPeerEndpoints` — 按 `nodeId` 筛选已发现对端并映射 transport。`core/crates/node/runtime/src/peer/discovery.rs:271`
 - `PeerMessage` — Transport 公共消息，其未加标签的序列化直接保留 Link 信封。`docs/link-access-architecture.md:51`
 - `CoreLinkRequest` — Link 请求，含 Call、Watch、Push 三个变体。`docs/link-access-architecture.md:57`
 - `CoreLinkResponse` — Link 响应，含 Call、Watch、Push 三个变体。`docs/link-access-architecture.md:62`
@@ -121,21 +121,21 @@ date: 2026-11-11
 - 待清理项：部分路由失败后更换下一跳重发，位置在 `route_forwarding.rs` 的 `forwardOperation`，普通 target 可重提交，设备工具与硬件 target 被排除。`docs/link-access-architecture.md:258`
 - 待清理项：串口地址规范化包含平台判断，位置在 `peer-link/src/transport/serial.rs` 的 `endpointKey`，Windows 端口规范化仍位于 transport，Host 边界未完全收敛。`docs/link-access-architecture.md:259`
 - Transport 消息协议与共享 Link 客户端已覆盖 Call、Watch、Push，Router 执行路径与 Host 边界仍需要代码层整改。`docs/link-access-architecture.md:261`
-- `subscribeDiscovery` 的回调把每条记录交给 `rememberDiscoveryRecords`。`core/crates/node/runtime/src/peer/discovery.rs:157`
-- `reconnectionEndpoints` 仅在已保存 transport 满足 `isDiscoverableTransport` 或为 `PeerTransport::Ice` 时使用已发现记录。`core/crates/node/runtime/src/peer/discovery.rs:263`
-- `discoveredPeerEndpoints` 按 `nodeId` 等于目标节点筛选已发现对端。`core/crates/node/runtime/src/peer/discovery.rs:246`
-- 已发现对端地址按 URL scheme 映射为 `PeerTransport`：`http`/`https` 为 Http，`ws`/`wss` 为 WebSocket，其余为 Tcp。`core/crates/node/runtime/src/peer/discovery.rs:250`
-- 非 `PeerTransport::Ice` 的已保存端点在未包含于列表时作为后备追加到末尾，`PeerTransport::Ice` 的已保存端点不追加。`core/crates/node/runtime/src/peer/discovery.rs:272`
-- `saveAuthenticatedEndpoint` 在当前 `sessionId` 或 `sessionSecret` 与原始记录不同时返回 `PEER_PAIRING_CHANGED` 错误。`core/crates/node/runtime/src/peer/discovery.rs:284`
-- saveAuthenticatedEndpoint 在当前端点或 transport 已被操作员改动时直接返回成功，不覆盖操作员的改动。`core/crates/node/runtime/src/peer/discovery.rs:288`
-- saveAuthenticatedEndpoint 在当前端点与 transport 已等于新地址时直接返回成功，不重复写回。`core/crates/node/runtime/src/peer/discovery.rs:289`
-- saveAuthenticatedEndpoint 经 `updateOutboundEndpointLocked` 写回新端点与 transport。`core/crates/node/runtime/src/peer/discovery.rs:291`
-- `DiscoveryState` 把 LAN 与目录两路发现记录收进同一个缓存。`core/crates/node/runtime/src/peer/discovery.rs:7`
-- `CachedService` 的 `expires` 为空表示记录不过期。`core/crates/node/runtime/src/peer/discovery.rs:22`
-- `rememberDiscoveryRecords` 把 LAN 记录以 `expires` 为空记入缓存。`core/crates/node/runtime/src/peer/discovery.rs:100`
-- `refreshDiscovery` 并行刷新 LAN、目录与 relay 三路，交互与后台调用方用同一来源与部分失败语义。`core/crates/node/runtime/src/peer/discovery.rs:169`
-- 目录通告记入缓存时过期时间取通告 TTL 与 `LEASE_MS` 的较小值。`core/crates/node/runtime/src/peer/discovery.rs:130`
-- 目录缓存的未过期条目数达到 `MAX_PEERS` 时跳过新通告。`core/crates/node/runtime/src/peer/discovery.rs:121`
+- `subscribeDiscovery` 的回调把每条记录交给 `rememberDiscoveryRecords`。`core/crates/node/runtime/src/peer/discovery.rs:173`
+- `reconnectionEndpoints` 仅在已保存 transport 满足 `isDiscoverableTransport` 或为 `PeerTransport::Ice` 时使用已发现记录。`core/crates/node/runtime/src/peer/discovery.rs:288`
+- `discoveredPeerEndpoints` 按 `nodeId` 等于目标节点筛选已发现对端。`core/crates/node/runtime/src/peer/discovery.rs:271`
+- 已发现对端地址按 URL scheme 映射为 `PeerTransport`：`http`/`https` 为 Http，`ws`/`wss` 为 WebSocket，其余为 Tcp。`core/crates/node/runtime/src/peer/discovery.rs:275`
+- 非 `PeerTransport::Ice` 的已保存端点在未包含于列表时作为后备追加到末尾，`PeerTransport::Ice` 的已保存端点不追加。`core/crates/node/runtime/src/peer/discovery.rs:297`
+- `saveAuthenticatedEndpoint` 在当前 `sessionId` 或 `sessionSecret` 与原始记录不同时返回 `PEER_PAIRING_CHANGED` 错误。`core/crates/node/runtime/src/peer/discovery.rs:309`
+- saveAuthenticatedEndpoint 在当前端点或 transport 已被操作员改动时直接返回成功，不覆盖操作员的改动。`core/crates/node/runtime/src/peer/discovery.rs:313`
+- saveAuthenticatedEndpoint 在当前端点与 transport 已等于新地址时直接返回成功，不重复写回。`core/crates/node/runtime/src/peer/discovery.rs:314`
+- saveAuthenticatedEndpoint 经 `updateOutboundEndpointLocked` 写回新端点与 transport。`core/crates/node/runtime/src/peer/discovery.rs:316`
+- `DiscoveryState` 把 LAN 与目录两路发现记录收进同一个缓存。`core/crates/node/runtime/src/peer/discovery.rs:8`
+- `CachedService` 的 `expires` 为空表示记录不过期。`core/crates/node/runtime/src/peer/discovery.rs:24`
+- `rememberDiscoveryRecords` 把 LAN 记录以 `expires` 为空记入缓存。`core/crates/node/runtime/src/peer/discovery.rs:106`
+- `refreshDiscovery` 并行刷新 LAN、目录与 relay 三路，交互与后台调用方用同一来源与部分失败语义。`core/crates/node/runtime/src/peer/discovery.rs:186`
+- 目录通告记入缓存时过期时间取通告 TTL 与 `LEASE_MS` 的较小值。`core/crates/node/runtime/src/peer/discovery.rs:137`
+- 目录缓存的未过期条目数达到 `MAX_PEERS` 时跳过新通告。`core/crates/node/runtime/src/peer/discovery.rs:128`
 - 加入请求的存活期常量 `LIFETIME_MS` 为 15 分钟。`core/crates/node/runtime/src/peer/space_join.rs:22`
 - 评审员离线宽限期常量 `OFFLINE_GRACE_MS` 为 30000 毫秒。`core/crates/node/runtime/src/peer/space_join.rs:23`
 - 入站、出站、收件箱与结果四类加入记录分别由 `INBOUND`、`OUTBOUND`、`INBOX`、`RESULTS` 四个常量指向各自的运行时路径。`core/crates/node/runtime/src/peer/space_join.rs:18`
@@ -176,13 +176,13 @@ date: 2026-11-11
 
 ## 关键符号
 
-- `subscribeDiscovery` — 经 Host 订阅 `_operit-link._tcp.local.`，回调把记录交给 `rememberDiscoveryRecords`。`core/crates/node/runtime/src/peer/discovery.rs:152`
-- `rememberDiscoveryRecords` — 为已配对与未配对节点保留当前服务端的端点。`core/crates/node/runtime/src/peer/discovery.rs:97`
-- `reconnectionEndpoints` — 在已保存端点之前尝试 `discoveredPeerEndpoints` 返回的新发现地址，保留非网络载体。`core/crates/node/runtime/src/peer/discovery.rs:263`
-- `saveAuthenticatedEndpoint` — 只提交已认证的地址，不恢复已删除或已替换的凭据。`core/crates/node/runtime/src/peer/discovery.rs:281`
-- `DiscoveryState` — LAN 与目录两路发现记录的共享缓存。`core/crates/node/runtime/src/peer/discovery.rs:7`
-- `refreshDiscovery` — 并行刷新 LAN、目录与 relay 三路，交互与后台调用方用同一来源与部分失败语义。`core/crates/node/runtime/src/peer/discovery.rs:169`
-- `discoveredPeerEndpoints` — 按 `nodeId` 筛选已发现对端，地址按 URL scheme 映射 transport。`core/crates/node/runtime/src/peer/discovery.rs:246`
+- `subscribeDiscovery` — 经 Host 订阅 `_operit-link._tcp.local.`，回调把记录交给 `rememberDiscoveryRecords`。`core/crates/node/runtime/src/peer/discovery.rs:168`
+- `rememberDiscoveryRecords` — 为已配对与未配对节点保留当前服务端的端点。`core/crates/node/runtime/src/peer/discovery.rs:103`
+- `reconnectionEndpoints` — 在已保存端点之前尝试 `discoveredPeerEndpoints` 返回的新发现地址，保留非网络载体。`core/crates/node/runtime/src/peer/discovery.rs:288`
+- `saveAuthenticatedEndpoint` — 只提交已认证的地址，不恢复已删除或已替换的凭据。`core/crates/node/runtime/src/peer/discovery.rs:306`
+- `DiscoveryState` — LAN 与目录两路发现记录的共享缓存。`core/crates/node/runtime/src/peer/discovery.rs:8`
+- `refreshDiscovery` — 并行刷新 LAN、目录与 relay 三路，交互与后台调用方用同一来源与部分失败语义。`core/crates/node/runtime/src/peer/discovery.rs:186`
+- `discoveredPeerEndpoints` — 按 `nodeId` 筛选已发现对端，地址按 URL scheme 映射 transport。`core/crates/node/runtime/src/peer/discovery.rs:271`
 - `PeerMessage` — Transport 公共消息，其未加标签的序列化直接保留 Link 信封。`docs/link-access-architecture.md:51`
 - `CoreLinkRequest` — Link 请求，Call 变体为 `CoreCallRequest`，Watch 变体为 Snapshot、Open、Close，Push 变体为 Open、Item、Close。`docs/link-access-architecture.md:57`
 - `CoreLinkResponse` — Link 响应，Watch 变体为 Snapshot、Opened、Event、Closed 或错误，Push 变体为 Opened、ItemAccepted、Closed 或错误。`docs/link-access-architecture.md:62`
@@ -218,11 +218,11 @@ date: 2026-11-11
 
 ## 调用链
 
-1. 发现订阅：`subscribeDiscovery` 经 Host 订阅 `_operit-link._tcp.local.`。`core/crates/node/runtime/src/peer/discovery.rs:152`
-2. 记录缓存：回调把每条记录交给 `rememberDiscoveryRecords`。`core/crates/node/runtime/src/peer/discovery.rs:157`
-3. 后台刷新：可用性工作线程在出站网络对端离线时经 `refreshDiscovery` 并行刷新 LAN、目录与 relay。`core/crates/node/runtime/src/peer/discovery.rs:169`
-4. 重连选址：reconnectionEndpoints 在已保存的非 Ice 端点之前尝试新发现的地址，非 Ice 已保存端点作为后备追加到末尾。`core/crates/node/runtime/src/peer/discovery.rs:272`
-5. 地址提交：握手认证成功后 saveAuthenticatedEndpoint 经 `updateOutboundEndpointLocked` 写回新端点与 transport。`core/crates/node/runtime/src/peer/discovery.rs:291`
+1. 发现订阅：`subscribeDiscovery` 经 Host 订阅 `_operit-link._tcp.local.`。`core/crates/node/runtime/src/peer/discovery.rs:168`
+2. 记录缓存：回调把每条记录交给 `rememberDiscoveryRecords`。`core/crates/node/runtime/src/peer/discovery.rs:173`
+3. 后台刷新：可用性工作线程在出站网络对端离线时经 `refreshDiscovery` 并行刷新 LAN、目录与 relay。`core/crates/node/runtime/src/peer/discovery.rs:186`
+4. 重连选址：reconnectionEndpoints 在已保存的非 Ice 端点之前尝试新发现的地址，非 Ice 已保存端点作为后备追加到末尾。`core/crates/node/runtime/src/peer/discovery.rs:297`
+5. 地址提交：握手认证成功后 saveAuthenticatedEndpoint 经 `updateOutboundEndpointLocked` 写回新端点与 transport。`core/crates/node/runtime/src/peer/discovery.rs:316`
 6. 发起加入：`request` 先执行 `prepareRequest`，再执行 `refresh`。`core/crates/node/runtime/src/peer/space_join.rs:556`
 7. 准备提交：`prepareRequest` 先以 `PairingDirection` 的 Either 校验与目标设备的当前配对。`core/crates/node/runtime/src/peer/space_join.rs:565`
 8. 新建记录：新建的 `SpaceJoinRequest` 状态为 Pending，`expiresAt` 为当前时间加 `LIFETIME_MS`，经 `saveRecord` 保存到 OUTBOUND。`core/crates/node/runtime/src/peer/space_join.rs:635``core/crates/node/runtime/src/peer/space_join.rs:641`

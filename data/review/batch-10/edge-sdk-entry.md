@@ -37,17 +37,17 @@ date: 2026-11-11
 
 ### 功能开关
 
-- `default` feature 为空列表。edge/sdk/Cargo.toml:28
+- `default` feature 只含 `directory`；`directory` 以弱依赖方式启用 `operit-node-edge` 与 `operit-node-runtime` 的目录发现，未启用 `space` 时不拉入依赖。edge/sdk/Cargo.toml:28
 - `agent` 模块默认启用，无第三方依赖。edge/sdk/README.md:12
-- `space` feature 默认不启用，引入 `operit-node-edge`、`operit-node-runtime`、`operit-host-api`、`operit-link`、`operit-store`、`operit-edge-contract`、`operit-proxy-edge`。edge/sdk/Cargo.toml:30
-- `scene` feature 默认不启用，引入 `operit-edge-scene`。edge/sdk/Cargo.toml:32
-- `http-agent` feature 默认不启用，引入 `operit-host-api`、`serde_json`、`tokio`。edge/sdk/Cargo.toml:34
+- `space` feature 默认不启用，引入 `operit-node-edge`、`operit-node-runtime`、`operit-host-api`、`operit-link`、`operit-store`、`operit-edge-contract`、`operit-proxy-edge`。edge/sdk/Cargo.toml:32
+- `scene` feature 默认不启用，引入 `operit-edge-scene`。edge/sdk/Cargo.toml:34
+- `http-agent` feature 默认不启用，引入 `operit-host-api`、`serde_json`、`tokio`。edge/sdk/Cargo.toml:36
 - `http_agent` 模块仅在启用 `http-agent` feature 时公开。edge/sdk/src/lib.rs:8
 - `scene` 仅在产品需要可选场景渲染器时启用。edge/sdk/src/lib.rs:5
 - `space` feature 提供认证配对、成员关系与远程服务。edge/sdk/src/lib.rs:4
-- `tokio` 依赖仅启用 `sync` 与 `time` 功能。edge/sdk/Cargo.toml:38
-- `operit-node-runtime` 依赖关闭默认 feature 并启用 `peer-runtime`。edge/sdk/Cargo.toml:43
-- `operit-store` 依赖关闭默认 feature 并启用 `node-state`。edge/sdk/Cargo.toml:44
+- `tokio` 依赖仅启用 `sync` 与 `time` 功能。edge/sdk/Cargo.toml:40
+- `operit-node-runtime` 依赖关闭默认 feature 并启用 `peer-runtime`。edge/sdk/Cargo.toml:45
+- `operit-store` 依赖关闭默认 feature 并启用 `node-state`。edge/sdk/Cargo.toml:46
 
 ### 命名入口
 
@@ -186,6 +186,6 @@ date: 2026-11-11
 - `edge/sdk/src/http_agent.rs`
 - `edge/sdk/src/space_device.rs`
 - `edge/tools/check-sdk-dependencies.py`
-- 7 份 seed 文件合计 625 行（README 56、Cargo.toml 46、lib.rs 43、agent.rs 172、http_agent.rs 199、space_device.rs 83、check-sdk-dependencies.py 26），与大纲 `est_lines: 625` 一致；源码基线为 `AAswordman/Operit2 @ 364d1d594`（2026-11-11）。
+- 7 份 seed 文件中 `edge/sdk/Cargo.toml` 现为 48 行。
 - 范围说明：`EdgeNode::headless` 的定义不在本页 7 个 seed 文件中，本页只按 `edge/sdk/README.md` 第 17 行的说法转述其用途，不展开其构造细节。edge/sdk/README.md:17
-- 否定性结论核验方法：本页未作全仓零命中类断言；“默认零依赖”由 `default` 空列表与依赖审计脚本的默认组合检查共同支撑，脚本在默认组合包集合不为 1 个包时退出报错。edge/sdk/Cargo.toml:28
+- 否定性结论核验方法：本页未作全仓零命中类断言；“默认零依赖”由 `default` 只含弱依赖的 `directory` 与依赖审计脚本的默认组合检查共同支撑，脚本在默认组合包集合不为 1 个包时退出报错。edge/sdk/Cargo.toml:28

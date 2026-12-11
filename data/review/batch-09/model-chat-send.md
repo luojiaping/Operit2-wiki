@@ -44,7 +44,7 @@ date: 2026-11-11
 - `ChatSendRequest` 的 `Submit` 变体含 `chatId`、`runtime`、`input`、`turn` 与 `notifyReply` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:235`
 - `ChatTurnInput` 含 `text`、`attachments` 与 `replyToMessageTimestamp` 三个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:199`
 - `ChatInitialTurn` 只有 `record_only` 与 `execute` 两种形态。`core/crates/plugin/sdk/src/js_sdk/chat.rs:207`
-- `ChatInitialTurn` 的 `Execute` 变体可带可选的 `participantId`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:212`
+- `ChatInitialTurn` 的 `Execute` 变体可带可选的 `participantId` 与 `hideUserMessage`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:211`
 - `continue` 标识已提交的用户时间戳与显式 participant，不能重提文本、附件或回复目标。`docs/chat-send-api.md:57`
 - `Continue` 变体含 `userMessageTimestamp`、`participantId`、`notifyReply` 与 `summaryPolicy` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:244`
 - 每次 continuation 都要求显式 `summaryPolicy`，取值为 `defer` 或 `after_reply`。`docs/chat-send-api.md:60`
@@ -59,7 +59,7 @@ date: 2026-11-11
 - 文档写明 Core 核验 continue 的来源是真实用户行且未被另一用户行取代。`docs/chat-send-api.md:58`
 - TypeScript 的 `SendRequest` 类型含 `submit` 与 `continue` 两种形态。`plugins/types/v201/chat.d.ts:213`
 - TypeScript 的 `SummaryPolicy` 为 `defer` 或 `after_reply`。`plugins/types/v201/chat.d.ts:211`
-- TypeScript 的 `InitialTurn` 为 `record_only` 或 `execute`，`execute` 可带 `participantId`。`plugins/types/v201/chat.d.ts:205`
+- TypeScript 的 `InitialTurn` 为 `record_only` 或 `execute`，`execute` 可带 `participantId` 与 `hideUserMessage`。`plugins/types/v201/chat.d.ts:203`
 
 ### 请求校验
 
@@ -69,9 +69,9 @@ date: 2026-11-11
 - 提交附件的 `fileName` 或 `mimeType` 为空、`fileSize` 为负或 `nodeId` 为空字符串时请求被拒绝。`core/crates/plugin/sdk/src/js_sdk/chat.rs:264`
 - `ChatInitialTurn` 的 `Execute` 变体所带的 `participantId` 为空字符串时请求被拒绝。`core/crates/plugin/sdk/src/js_sdk/chat.rs:269`
 - `Continue` 要求 `userMessageTimestamp` 为正且 `participantId` 非空，否则请求被拒绝。`core/crates/plugin/sdk/src/js_sdk/chat.rs:274`
-- 契约测试断言不带 `summaryPolicy` 的基础请求无法解析为 `ChatSendRequest`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:611`
-- 契约测试只接受 `summaryPolicy` 为 `defer` 或 `after_reply` 的值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:612`
-- 契约测试断言 `summaryPolicy` 为 `automatic` 的请求反序列化失败。`core/crates/plugin/sdk/src/js_sdk/chat.rs:620`
+- 契约测试断言不带 `summaryPolicy` 的基础请求无法解析为 `ChatSendRequest`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:622`
+- 契约测试只接受 `summaryPolicy` 为 `defer` 或 `after_reply` 的值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:623`
+- 契约测试断言 `summaryPolicy` 为 `automatic` 的请求反序列化失败。`core/crates/plugin/sdk/src/js_sdk/chat.rs:631`
 
 ### 执行控制划分
 
@@ -216,7 +216,7 @@ date: 2026-11-11
 ## 来源
 
 - `docs/chat-send-api.md`：当前插件聊天发送契约文档，全文 384 行。
-- `core/crates/plugin/sdk/src/js_sdk/chat.rs`：Rust 权威实现，全文 736 行。
+- `core/crates/plugin/sdk/src/js_sdk/chat.rs`：Rust 权威实现，全文 747 行。
 - `plugins/types/v201/chat.d.ts`：TypeScript 导出；文档点名该文件，写作时另行读过并逐行核对了 Chat 命名空间内的发送方法签名。
 - 复核（2026-11-19，新基线 f9b7555）：chat.rs 新增预备/排程消息类型与 ChatHost 方法（`deliverPrepared`、`scheduleMessage`、`cancelScheduledMessage`、`listScheduledMessages`），ChatHost trait :330→:382，发送/取消/调用方法 :401–:431→:461–:491，附件与选项结构 :465–:513→:525–:574，契约测试 :527–:536→:587–:596；chat.d.ts 新增 `PreparedMessageRequest`/`ScheduledMessageRequest` 及四个方法导出，`call` :255→:286，`cancel` :260→:290，`sendMessage` :315→:361，`sendMessageStreaming` :319→:365；docs/chat-send-api.md 0 行改动；chat.rs 全文 606→696 行，chat.d.ts 471→517 行；事实条数不变（128 条），未为预备/排程消息新增事实。
 - 复核（2026-11-20，新基线 35cffab）：chat.rs 新增 `ChatScheduledGeneration` 与 `ChatScheduledMessageRequest.generation`（生成式排程回复），ChatHost trait :382→:399，发送/取消/调用方法 :460–:491→:477–:508，附件与选项结构 :525–:574→:542–:591，契约测试 :587–:596→:604–:613；chat.d.ts 新增 `ScheduledGeneration` 接口与 `ScheduledMessageRequest.generation`，`call` :286→:300，`cancel` :290→:304，`sendMessage` :361→:375，`sendMessageStreaming` :365→:379；results.rs 的 `ChatScheduledMessage` 新增 `text` 字段与 `preparing`/`invalidated` 状态（本页未引 results.rs，未立新事实）；docs/chat-send-api.md 0 行改动；chat.rs 全文 696→729 行，chat.d.ts 517→531 行；事实条数不变（128 条），未为生成式排程回复新增事实。
@@ -225,6 +225,8 @@ date: 2026-11-11
 - 复核（2026-11-29，新基线 abb0515）：docs/chat-send-api.md 新增 67 行（5a440a3b7 在回滚/编辑段后加 9 行消息定位与 CLI 回滚；文末新增 58 行 CLI completion 与 Headless Linux runtime events 两节，含 `--strict`、100 轮上限、run-stream、1 MiB 快照上限与 D-Bus 失败降级），其后全部引用 +9 行（:243→:252 … :304→:313）；chat.rs 与 chat.d.ts 0 行改动；docs 全文 309→376 行；事实条数不变（128 条），未为新增内容新增事实。
 
 复核（2026-12-10，新基线 3a47eb7）：ChatMessagePart 新增 arguments/providerData/incomplete 三字段，chat.d.ts 新增 ToolCallArguments/MessageProviderData 等结构化类型（未立新事实）；docs/chat-send-api.md 0 行改动；chat.rs 全文 729→736 行，chat.d.ts 531→690 行；事实条数不变（128 条）。
+
+复核（2026-12-12，新基线 1659ab9）：`ChatInitialTurn::Execute` 与 TypeScript `InitialTurn` 的 execute 形态新增可选 `hideUserMessage`（自动触发标记、保留上下文，未立新事实，既有形状事实已补字段）；chat.rs 新增隐藏自动执行契约测试，契约测试引用 +11 行（:611→:622 … :620→:631）；docs/chat-send-api.md 0 行改动；chat.rs 全文 736→747 行，chat.d.ts 690 行不变；事实条数不变（128 条）。
 
 否定性核验方法：2026-11-15 对基线 AAswordman/Operit2 @ ff5373fb6 的本地 checkout 执行 grep -c，`startTurn`、`waitTurn`、`cancelTurn`、`finishSequence` 在 chat.rs 与 chat.d.ts 中均为 0 命中；文档第 14-16 行亦写明四者不在当前作者契约内。
 

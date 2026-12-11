@@ -56,8 +56,8 @@
     "ref": "edge/sdk/node/README.md:24"
   },
   {
-    "fact": "当前 ESP32 应用支持原生设备服务、有界独立 HTTP 聊天与可选远程 Core 聊天",
-    "ref": "edge/sdk/node/README.md:27"
+    "fact": "当前 ESP32 通过已准入的入口 Core 使用 Binding 路由，固件不保存模型地址、API Key 或本地对话上下文",
+    "ref": "edge/docs/architecture.md:115"
   },
   {
     "fact": "配置 ToolPkg 在有能力的宿主上运行，设备配置保存后不必保持安装或运行",
@@ -153,55 +153,55 @@
   },
   {
     "fact": "DeviceIoService 定义 setDigitalOutput 与 getDigitalOutput",
-    "ref": "edge/sdk/node/src/service.rs:207"
+    "ref": "edge/sdk/node/src/service.rs:197"
   },
   {
     "fact": "watchDigitalOutput 打开一个数字输出的类型化状态流",
-    "ref": "edge/sdk/node/src/service.rs:213"
+    "ref": "edge/sdk/node/src/service.rs:203"
   },
   {
     "fact": "RobotFaceService 定义 setExpression 与 getExpression",
-    "ref": "edge/sdk/node/src/service.rs:222"
+    "ref": "edge/sdk/node/src/service.rs:212"
   },
   {
     "fact": "watchExpression 打开一个机器人表情的类型化状态流",
-    "ref": "edge/sdk/node/src/service.rs:228"
+    "ref": "edge/sdk/node/src/service.rs:218"
   },
   {
     "fact": "HostDeviceIoService 在 Host API 上实现类型化设备 I/O 操作",
-    "ref": "edge/sdk/node/src/service.rs:232"
+    "ref": "edge/sdk/node/src/service.rs:222"
   },
   {
     "fact": "setDigitalOutput 写入后向活跃订阅者发布已提交状态",
-    "ref": "edge/sdk/node/src/service.rs:287"
+    "ref": "edge/sdk/node/src/service.rs:277"
   },
   {
     "fact": "未安装 device I/O Host API 时 setDigitalOutput 返回 device I/O Host API is not installed 错误",
-    "ref": "edge/sdk/node/src/service.rs:287"
+    "ref": "edge/sdk/node/src/service.rs:277"
   },
   {
     "fact": "watchDigitalOutput 先读当前状态作初始快照再注册订阅",
-    "ref": "edge/sdk/node/src/service.rs:306"
+    "ref": "edge/sdk/node/src/service.rs:296"
   },
   {
     "fact": "createDeviceIoService 从 HostManager 构建设备 I/O 服务",
-    "ref": "edge/sdk/node/src/service.rs:329"
+    "ref": "edge/sdk/node/src/service.rs:319"
   },
   {
     "fact": "HostRobotFaceService 在 Host API 上实现类型化机器人表情操作",
-    "ref": "edge/sdk/node/src/service.rs:334"
+    "ref": "edge/sdk/node/src/service.rs:324"
   },
   {
     "fact": "createRobotFaceService 从 HostManager 构建机器人表情服务",
-    "ref": "edge/sdk/node/src/service.rs:417"
+    "ref": "edge/sdk/node/src/service.rs:407"
   },
   {
     "fact": "DeviceIoStateStream 释放时取消服务订阅",
-    "ref": "edge/sdk/node/src/service.rs:108"
+    "ref": "edge/sdk/node/src/service.rs:103"
   },
   {
     "fact": "RobotFaceStateStream 释放时取消服务订阅",
-    "ref": "edge/sdk/node/src/service.rs:194"
+    "ref": "edge/sdk/node/src/service.rs:184"
   },
   {
     "fact": "EdgeServiceError 携带一条类型化 Edge 服务操作失败的消息",
@@ -249,43 +249,43 @@
   },
   {
     "fact": "准入前调用只允许零跳，同 Space 控制与评审调用在直连上可带正 TTL",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:157"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:162"
   },
   {
     "fact": "NODE_SPACE_TARGET、NODE_SPACE_APPROVAL_TARGET 与 NODE_SPACE_CONTROL_TARGET 三个目标交给 Space 服务处理",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:152"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:158"
   },
   {
     "fact": "准入与控制目标的请求 spaceId 必须等于当前 Space 的 spaceId，否则返回 SPACE_ID_MISMATCH",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:175"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:186"
   },
   {
     "fact": "未安装 Space 服务时 Space 调用返回 EDGE_SPACE_UNAVAILABLE",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:166"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:172"
   },
   {
     "fact": "prepareRoutedCall 只处理 NODE_SPACE_TARGET 的 snapshot 方法",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:208"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:214"
   },
   {
     "fact": "prepareEncodedCall 只处理控制通道的 exchange 与 exchangeBounded、申请侧的 requestJoin、cancelJoin 与 joinStatus，以及 observeSpaceSnapshot",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:226"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:232"
   },
   {
     "fact": "routedWatchSnapshot 先执行 check 再分发",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:251"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:257"
   },
   {
     "fact": "routedWatch 先执行 check 再分发",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:259"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:265"
   },
   {
     "fact": "routedOpenPush 先执行 check 再分发",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:267"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:273"
   },
   {
     "fact": "spaceChannelScope 未安装 Space 服务时返回 Ok(None)",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:275"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:281"
   },
   {
     "fact": "DeviceIoStateStream 携带一个 Edge 服务 watch 的类型化数字输出状态",
@@ -293,7 +293,7 @@
   },
   {
     "fact": "RobotFaceStateStream 携带一个 Edge 服务 watch 的类型化机器人表情状态",
-    "ref": "edge/sdk/node/src/service.rs:116"
+    "ref": "edge/sdk/node/src/service.rs:111"
   },
   {
     "fact": "EdgeWatchHandler 是设备应用提供的原生输出流类型",
@@ -309,11 +309,11 @@
   },
   {
     "fact": "routedCall 先执行 check 再分发",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:128"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:130"
   },
   {
     "fact": "NODE_SPACE_TARGET 调用交给 Space 服务的 acceptPeerSpaceCall",
-    "ref": "edge/sdk/node/src/PeerRouter.rs:189"
+    "ref": "edge/sdk/node/src/PeerRouter.rs:195"
   },
   {
     "fact": "EdgePeerRouter 的 nodeLocalControlProjection 返回 true，Edge 的权限读取使用 NodeSpaceService 安装的节点本地授权",
