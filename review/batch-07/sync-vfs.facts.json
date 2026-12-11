@@ -140,16 +140,16 @@
 "ref": "docs/vfs-mounts.md:68"
 },
 {
-"fact": "终端在执行设备校验工作区归属后，将本机 VFS 路径交给选定的终端 Host；Android Host 可将系统外部存储提供者的已授权文档树映射到本地卷，并验证目录的直接文件系统权限",
+"fact": "终端在执行设备校验工作区归属后，将本机 VFS 地址及后端定位符交给选定终端的 `mountWorkingDirectory` Host 契约；Android document 挂载保留 `/virtual/android/documents/<mount-id>` 及 `/mnt` 别名，所有提供者统一通过 SAF 操作桥接，不解析 URI、卷 ID 或原生目录",
 "ref": "docs/vfs-mounts.md:76"
 },
 {
-"fact": "其他 SAF 提供者仍通过文档树访问，终端会报告该提供者无法提供原生工作目录；OCR 等要求原生文件路径的调用仍会拒绝文档资源定位符",
-"ref": "docs/vfs-mounts.md:76"
+"fact": "每次目录及路径操作均重新校验 SAF 授权，只读授权、撤销授权与提供者错误直接返回；OCR 等要求原生文件路径的调用仍会拒绝文档资源定位符",
+"ref": "docs/vfs-mounts.md:78"
 },
 {
-"fact": "文档记录已有 Rust、Flutter 及 Kotlin 本地回归测试，完整 APK 构建、真机 Termux 提供者访问与跨重启授权恢复仍需设备验证",
-"ref": "docs/vfs-mounts.md:74"
+"fact": "回归覆盖无宿主目录的内存文件提供者、PRoot seccomp 两种模式与 Android 真机独立桥接测试，完整 APK、Root chroot、Termux 提供者及跨重启授权恢复仍需应用级设备验证",
+"ref": "docs/vfs-mounts.md:80"
 },
 {
 "fact": "业务文件操作使用 `VisualFileSystem`",
@@ -420,8 +420,8 @@
 "ref": "core/crates/foundation/vfs/src/PathMapper.rs:41"
 },
 {
-"fact": "`ResolvedVfsPath` 的 `terminalDirectory` 让终端宿主翻译受支持的文档后端目录",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:56"
+"fact": "`ResolvedVfsPath` 的 `terminalDirectory` 经终端宿主 `mountWorkingDirectory` 把资源后端目录挂载进其文件系统",
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:55"
 },
 {
 "fact": "ResolvedVfsPath 的 `nativePath` 对文档/资源挂载返回错误，对原生后端返回 `physicalPath`",
@@ -429,123 +429,123 @@
 },
 {
 "fact": "`PathMapper` 的 `new` 要求传入 `RuntimeStorageHost`",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:92"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:93"
 },
 {
 "fact": "PathMapper 的 `builtinOnly` 明确排除持久挂载，只做内置路径映射，需要已注册挂载的运行时消费者必须用带 Host 的 `new`",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:106"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:108"
 },
 {
 "fact": "PathMapper 的 `workspaceCollectionPath` 返回 `VFS_WORKSPACE_ROOT` 常量（即 /operitapp/workspaces）",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:128"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:137"
 },
 {
 "fact": "PathMapper 的 `workspacePath` 在工作区集合根下为工作区 id 构建 VFS 路径",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:135"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:144"
 },
 {
 "fact": "PathMapper 的 `normalizeVfsPath` 规范化绝对 VFS 路径",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:145"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:154"
 },
 {
 "fact": "PathMapper 的 `runtimeDataPath` 要求存储路径以 `runtime/` 开头，并把它接在 `VFS_RUNTIME_ROOT` 常量（即 /operitapp/data）之下",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:151"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:160"
 },
 {
 "fact": "PathMapper 的 `canonicalizeVfsPath` 把 /sdcard 与 /storage/emulated/0 开头的旧共享存储别名转为身份拥有的插件存储路径",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:163"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:172"
 },
 {
 "fact": "PathMapper 的 `normalizeWorkspaceBindingPath` 接受绝对 VFS 路径或绝对宿主路径",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:178"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:187"
 },
 {
 "fact": "工作区绑定路径既不是 VFS 路径也不是绝对宿主路径时返回错误 `Workspace binding must use a VFS path or an absolute host path: {path}`",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:230"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:239"
 },
 {
 "fact": "PathMapper 的 `resolveFileToolPath` 在相对路径且无当前文件目录时返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:273"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:282"
 },
 {
 "fact": "相对路径的 `..` 越出 VFS 根时返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:281"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:290"
 },
 {
 "fact": "PathMapper 的 `resolveFileResourcePath` 接受 VFS 路径、原生绝对路径与相对于文件目录的路径",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:293"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:302"
 },
 {
 "fact": "原生兼容路径在任何宿主访问前先进入已挂载的 VFS",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:291"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:300"
 },
 {
 "fact": "resolveFileResourcePath 对 VFS 根路径调用 `canonicalizeVfsPath`，对其他绝对路径调用 `normalizeAbsoluteHostWorkspacePath`",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:301"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:310"
 },
 {
 "fact": "PathMapper 的 `joinVfsPath` 连接规范化 VFS 基路径与相对路径",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:319"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:328"
 },
 {
 "fact": "PathMapper 的 `relativePath` 在首段把 `ROOT_APP` 与 `ROOT_OPERITAPP`、ROOT_MNT 与 ROOT_VIRTUAL 视为同一挂载身份",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:338"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:347"
 },
 {
 "fact": "PathMapper 的 `relativeFileToolPath` 按同一挂载身份比较根别名，表达当前文件目录的稳定 VFS 定位符",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:368"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:377"
 },
 {
 "fact": "VFS 根目录 `/` 的条目只含 `hidden` 为 false 的 `VFS_ROOTS`，`ROOT_VIRTUAL` 仅在存在平台挂载时出现",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:391"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:400"
 },
 {
 "fact": "/app 与 /operitapp 的虚拟条目为 data、workspaces、outputs",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:398"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:407"
 },
 {
 "fact": "/mnt 与 /virtual 的条目来自 `mntMountEntries`，即已挂载的平台入口",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:399"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:409"
 },
 {
 "fact": "PathMapper 的 `resolve` 先查注册挂载，`mountRelativePath` 命中时按挂载解析",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:426"
-},
-{
-"fact": "`native` 后端挂载把 `mount.root` 与相对路径拼接为物理路径",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:433"
-},
-{
-"fact": "非 `native` 后端挂载把挂载编码为 `FileSystemResource` 定位符",
 "ref": "core/crates/foundation/vfs/src/PathMapper.rs:436"
 },
 {
-"fact": "/app 或 /operitapp 下的 data 解析到 `runtimeStoreRoot`",
+"fact": "`native` 后端挂载把 `mount.root` 与相对路径拼接为物理路径",
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:443"
+},
+{
+"fact": "非 `native` 后端挂载把挂载编码为 `FileSystemResource` 定位符",
 "ref": "core/crates/foundation/vfs/src/PathMapper.rs:446"
 },
 {
+"fact": "/app 或 /operitapp 下的 data 解析到 `runtimeStoreRoot`",
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:463"
+},
+{
 "fact": "/app 或 /operitapp 下的 `outputs` 解析到 `runtimeStoreRoot` 下的 `data/chat_outputs`",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:451"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:468"
 },
 {
 "fact": "/app 或 /operitapp 下的 workspaces 解析到 `workspaceCollectionRoot`",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:455"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:472"
 },
 {
 "fact": "Windows 盘符经 `normalizeDriveLetter` 规范化，未挂载的盘符返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:460"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:477"
 },
 {
 "fact": "`normalizeDriveLetter` 要求单个 ASCII 字母盘符并转为小写",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:766"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:783"
 },
 {
 "fact": "`/virtual/android/sdcard` 解析到 `/sdcard`，未挂载时返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:480"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:497"
 },
 {
 "fact": "`/virtual/android/root` 解析到 `/`，未挂载时返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:487"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:504"
 },
 {
 "fact": "`/virtual/linux` 是 Linux host 在 `POSIX_ROOTS` 中声明的挂载根，当前 host 为 Linux 时解析到 `/`，声明不符时报错",
@@ -557,47 +557,47 @@
 },
 {
 "fact": "`/data` 解析到 `/data`，未挂载时返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:503"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:520"
 },
 {
 "fact": "VFS 根 `/` 与裸挂载根是虚拟目录，resolve 返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:427"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:437"
 },
 {
 "fact": "未知 VFS 根返回 `Unknown VFS root` 错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:511"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:528"
 },
 {
 "fact": "`mapPhysicalChildToVfs` 对资源搜索结果校验 `backend` 与 `root` 与基路径一致，否则返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:525"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:542"
 },
 {
 "fact": "宿主返回的原生子路径不在解析基路径之下时返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:539"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:556"
 },
 {
 "fact": "VFS 路径必须以 `/` 开头，否则返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:550"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:567"
 },
 {
 "fact": "VFS 路径段 `.` 与 `..` 被拒绝",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:608"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:625"
 },
 {
 "fact": "Windows 盘符路径 D:/... 映射为 /virtual/windows/d/...",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:683"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:700"
 },
 {
 "fact": "非 VFS 的绝对宿主路径经 `nativePosixMount` 按当前 host 声明映射：macOS 进 /virtual/macos，Android 进 /virtual/android/root，其余 POSIX host 进各自的平台根，Windows 与浏览器返回错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:709"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:726"
 },
 {
 "fact": "`mntMountEntries` 只列出已挂载的平台入口：Windows 盘符、Android、当前 host 的 POSIX 挂载名",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:786"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:803"
 },
 {
 "fact": "`mntMountEntries` 在 `windowsDriveEntries` 非空时列出 Windows 盘符入口",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:790"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:807"
 },
 {
 "fact": "Windows 上 `windowsDriveExists` 检查 `盘符:/` 是否存在",
@@ -633,6 +633,6 @@
 },
 {
 "fact": "省略 Host 构造 `PathMapper` 是编译错误",
-"ref": "core/crates/foundation/vfs/src/PathMapper.rs:82"
+"ref": "core/crates/foundation/vfs/src/PathMapper.rs:83"
 }
 ]

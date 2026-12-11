@@ -10,7 +10,7 @@ date: 2026-11-11
 
 Android 运行时工具包为 Android 手机准备运行时二进制文件。`tools/runtime/android/README.md:3`
 iOS 运行时工具包的活动终端后端是独立的 AArch64 Linux 运行时。`tools/runtime/ios/README.md:3`
-OpenHarmony 运行时工具包产出 OpenHarmony PC 终端运行时。`tools/runtime/ohos/README.md:3`
+OpenHarmony 的旧 QEMU-vroot 工具包（tools/runtime/ohos/）产出 OpenHarmony PC 终端运行时，产品构建已改走共享内嵌 Linux 运行时。`tools/runtime/ohos/README.md:3`
 Web 运行时工具包产出面向 Web 宿主的 32 位 Buildroot V86 运行时套件。`tools/runtime/web/README.md:3`
 Android 运行时工具包的构建说明在 `BUILDING.md`。`tools/runtime/android/README.md:12`
 
@@ -22,21 +22,21 @@ Android 运行时工具包的构建说明在 `BUILDING.md`。`tools/runtime/andr
 `build_android_tools_wsl.sh` — Android 构建脚本，保持补丁与可编辑源码树同步。`tools/runtime/android/README.md:32`
 `arm64` — iOS 的 Rust 终端实现标识符。`tools/runtime/ios/README.md:13`
 `ios/build_arm64_runtime.sh` — 构建 iOS 的 ARM64 静态库。`tools/runtime/ios/README.md:9`
-`build.sh` — iOS 的 ARM64 构建脚本，负责 host、iOS device、iOS Simulator 与 XCFramework。`tools/runtime/ios/arm64/README.md:7`
-`qemu-harmonix-aarch64` — OpenHarmony 的 QEMU-vroot 可执行文件。`tools/runtime/ohos/README.md:5`
+`build.sh` — iOS 的 ARM64 构建脚本，负责 host、iOS device、iOS Simulator 与 XCFramework。`tools/runtime/linux/arm64/README.md:7`
+`qemu-harmonix-aarch64` — OpenHarmony 旧工具包的 QEMU-vroot 可执行文件，产品不再打包。`tools/runtime/ohos/README.md:5`
 `build_vroot_hnp_linux.sh` — OpenHarmony 的 HNP 构建脚本。`tools/runtime/ohos/README.md:34`
 `build_alpine_rootfs_linux.sh` — OpenHarmony 的 Alpine rootfs 构建脚本。`tools/runtime/ohos/README.md:35`
 `build_v86_runtime_wsl.sh` — Web 的 V86 运行时构建脚本。`tools/runtime/web/README.md:15`
 `publish_v86_runtime_r2.py` — Web 的 V86 运行时发布脚本。`tools/runtime/web/README.md:26`
 `v86_runtime_smoke.mjs` — Web 的 V86 运行时冒烟测试。`tools/runtime/web/README.md:61`
 Android 的构建入口是 `build_android_tools_wsl.sh`。`tools/runtime/android/README.md:32`
-iOS 的 ARM64 构建入口是 `build.sh`。`tools/runtime/ios/arm64/README.md:7`
+iOS 的 ARM64 构建入口是 `build.sh`。`tools/runtime/linux/arm64/README.md:7`
 OpenHarmony 的构建入口是 `build_vroot_hnp_linux.sh` 与 `build_alpine_rootfs_linux.sh`。`tools/runtime/ohos/README.md:34`
 Web 的构建入口是 `build_v86_runtime_wsl.sh`。`tools/runtime/web/README.md:15`
 Android 产物去向是 `apps/flutter/app/android/app/src/main/jniLibs/<abi>/` 与 `apps/flutter/app/android/app/src/main/assets/android-runtime/<abi>/`。`tools/runtime/android/README.md:51`
 iOS 产物去向是 `Runner/arm64-rootfs.tar.gz`，导入持久的 ARM64 根目录。`tools/runtime/ios/README.md:10`
-OpenHarmony 的 HNP 产物去向是 `apps/flutter/app/ohos/entry/hnp/arm64-v8a/`。`tools/runtime/ohos/README.md:20`
-OpenHarmony 的 Alpine 产物去向是 `apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-vroot/`。`tools/runtime/ohos/README.md:26`
+OpenHarmony 构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:440`
+OpenHarmony 生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:458`
 Web 产物去向是 `apps/flutter/app/web/runtime/generated/v86/`，再发布到 R2。`tools/runtime/web/README.md:24`
 
 ## 核心机制
@@ -64,16 +64,16 @@ Android 的 `rootfs.tar.gz.bin` 与 `rootfs.tar.gz.bin.sha256` 复制到 `apps/f
 
 ### iOS：独立的 AArch64 Linux 运行时，不是 V86
 
-iOS 的活动终端后端是位于 `hosts/ios/linux-runtime` 的独立 AArch64 Linux 运行时。`tools/runtime/ios/README.md:3`
-iOS 的 `arm64/` 负责构建、固定的 Alpine 输入、已验证的归档导入、完整开发根目录生成、静态库与 XCFramework。`tools/runtime/ios/README.md:5`
+iOS 的活动终端后端是位于 `hosts/common/operit-linux-runtime/backends/arm64` 的独立 AArch64 Linux 运行时。`tools/runtime/ios/README.md:3`
+iOS 的 `arm64/`（符号链接至 ../linux/arm64）负责构建、固定的 Alpine 输入、已验证的归档导入、完整开发根目录生成、静态库与 XCFramework。`tools/runtime/ios/README.md:5`
 iOS 生产环境的 CPU 与 Linux 兼容代码属于宿主运行时树。`tools/runtime/ios/README.md:7`
-iOS 的 ARM64 运行时实现归 `hosts/ios/linux-runtime/`，tools/runtime/ios/arm64/ 仅负责构建、下载、输入校验与可重建产物。`tools/runtime/ios/arm64/README.md:3`
-iOS 的 ARM64 默认根目录固定为 Alpine 3.23.6 aarch64。`tools/runtime/ios/arm64/README.md:31`
+iOS 的 ARM64 运行时实现归 `hosts/common/operit-linux-runtime/backends/arm64/`，tools/runtime/linux/arm64/ 仅负责构建、下载、输入校验与可重建产物。`tools/runtime/linux/arm64/README.md:3`
+iOS 的 ARM64 默认根目录固定为 Alpine 3.23.6 aarch64。`tools/runtime/linux/arm64/README.md:31`
 iOS 的 Flutter Runner 通过 `ios/build_arm64_runtime.sh` 构建 ARM64 静态库。`tools/runtime/ios/README.md:9`
 iOS 的 Flutter Runner 把 `Runner/arm64-rootfs.tar.gz` 导入持久的 ARM64 根目录。`tools/runtime/ios/README.md:10`
 iOS 的原生桥接提供真实 PTY、流式输出、中断、窗口尺寸、共享宿主目录与 shell 会话。`tools/runtime/ios/README.md:11`
 iOS 的 Rust 终端实现标识符是 `arm64`。`tools/runtime/ios/README.md:13`
-iOS 运行时实现细节见 [[host-ios-linux-runtime|iOS 内嵌 ARM64 Linux 运行时（vendored）]]，活动后端是 `hosts/ios/linux-runtime` 的独立 AArch64 Linux 运行时。`tools/runtime/ios/README.md:3`
+iOS 运行时实现细节见 [[host-ios-linux-runtime|iOS 内嵌 ARM64 Linux 运行时（vendored）]]，活动后端是 `hosts/common/operit-linux-runtime/backends/arm64` 的独立 AArch64 Linux 运行时。`tools/runtime/ios/README.md:3`
 Web 的 V86 运行时套件面向 Web 宿主，是 32 位 Buildroot 套件。`tools/runtime/web/README.md:3`
 iOS 原先的 iSH x86 桥接、源码获取与构建脚本、补丁与 CI 构建已被移除。`tools/runtime/ios/README.md:15`
 iOS 的 `ish/` 没有活动的构建目标。`tools/runtime/ios/README.md:16`
@@ -84,21 +84,21 @@ tools/runtime/web/README.md 写 iOS 使用带 Alpine rootfs 的 iSH，而不是�
 iOS 在已启动的 ARM64 模拟器上运行 `python3 tools/tests/run_arm64_simulator_smoke.py`，演练生产安装器与桥接。`tools/runtime/ios/README.md:20`
 iOS 更广泛的运行时命令与当前限制见 ARM64 工具指南与运行时状态文档。`tools/runtime/ios/README.md:22`
 
-### OpenHarmony：QEMU-vroot 与 HNP 包
+### OpenHarmony：共享内嵌 Linux 运行时与旧 QEMU-vroot 工具包
 
-OpenHarmony 运行时工具包产出 OpenHarmony PC 终端运行时。`tools/runtime/ohos/README.md:3`
-OpenHarmony 运行时工具包产出 `qemu-harmonix-aarch64`，即从 Harmonix 构建的 QEMU-vroot 可执行文件。`tools/runtime/ohos/README.md:5`
-OpenHarmony 运行时工具包产出一个 HNP 包，内含 QEMU-vroot 可执行文件及其 OpenHarmony 库。`tools/runtime/ohos/README.md:6`
-OpenHarmony 运行时工具包产出 Alpine 3.23.6 aarch64 基础镜像，外加离线 APK 仓库与校验和。`tools/runtime/ohos/README.md:7`
-OpenHarmony 终端属主通过 apk 安装 bash、python3、nodejs（Node.js 24）、npm、uv、pnpm、证书、curl、Git、SSH、Tesseract 语言数据、Poppler 与字体。`tools/runtime/ohos/README.md:8`
-OpenHarmony 的软件包升级保留用户的 rootfs 与已安装软件包数据库。`tools/runtime/ohos/README.md:10`
-OpenHarmony 的原始资产（`Raw assets`）在校验和（`checksum`）变化时按有界分块（`bounded chunks`）复制。`tools/runtime/ohos/README.md:12`
-OpenHarmony 的解压（`Extraction`）与软件包安装（`package installation`）在首次使用终端时发生，安装成功后移除暂存区（`staging`）与已解压的 APK 仓库（`APK repository`）。`tools/runtime/ohos/README.md:13`
-OpenHarmony 的活动网络 DNS 来自 OHOS 属主。`tools/runtime/ohos/README.md:14`
-OpenHarmony 的 `OCR` 与 `PDF preview` 共享该终端环境（`terminal environment`）。`tools/runtime/ohos/README.md:15`
-OpenHarmony 生成的 HNP 文件复制到 `apps/flutter/app/ohos/entry/hnp/arm64-v8a/`。`tools/runtime/ohos/README.md:20`
-OpenHarmony 生成的 Alpine 文件复制到 `apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-vroot/`。`tools/runtime/ohos/README.md:26`
-OpenHarmony 的 HNP 输出位置与 Alpine 输出位置都是构建输出，且被 Git 忽略。`tools/runtime/ohos/README.md:29`
+OpenHarmony 的旧 QEMU-vroot 工具包（tools/runtime/ohos/）产出 OpenHarmony PC 终端运行时，产品构建已改走共享内嵌 Linux 运行时。`tools/runtime/ohos/README.md:3`
+OpenHarmony 旧工具包产出 `qemu-harmonix-aarch64`，即从 Harmonix 构建的 QEMU-vroot 可执行文件；产品不再打包该可执行文件。`tools/runtime/ohos/README.md:5`
+OpenHarmony 旧工具包产出一个 HNP 包，内含 QEMU-vroot 可执行文件及其 OpenHarmony 库；产品构建不再打包 HNP。`tools/runtime/ohos/README.md:6`
+OpenHarmony 旧工具包产出 Alpine 3.23.6 aarch64 基础镜像，外加离线 APK 仓库与校验和；产品 rootfs 改由共享 Linux 工具构建完整归档。`tools/runtime/ohos/README.md:7`
+OpenHarmony 的 bash、python3、nodejs（Node.js 24）、npm、uv、pnpm、证书、curl、Git、SSH、Tesseract 语言数据、Poppler 与字体在构建 rootfs 时预装进完整归档，不再由终端属主在设备上 apk 安装。`tools/runtime/linux/build_rootfs_linux.sh:59`
+OpenHarmony 已安装 rootfs 只核对来源校验和，不一致时报错并保留用户数据，不做软件包升级替换。`hosts/ohos/src/terminal.rs:79`
+OpenHarmony 构建把校验过的 rootfs 归档复制为 rawfile 下的 `rootfs.tar.gz` 并写出其 SHA-256 校验和文件。`tools/build_scripts/build_flutter_ohos.py:459`
+OpenHarmony 的 rootfs 解压在首次使用终端时一次性发生，先解到暂存临时目录再整体改名为安装目录，不再有设备端软件包安装。`hosts/ohos/src/terminal.rs:87`
+OpenHarmony guest DNS 经 `OPERIT_LINUX_RESOLVER` 指向宿主 asset 目录的 resolv.conf。`hosts/ohos/src/terminal.rs:592`
+OpenHarmony 的 OCR 与 PDF 预览经同一内嵌 Linux 终端环境执行。`hosts/ohos/src/documents.rs:23`
+OpenHarmony 构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:440`
+OpenHarmony 生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:458`
+OpenHarmony 旧工具包的 HNP 输出位置与 Alpine 输出位置都是构建输出，且被 Git 忽略。`tools/runtime/ohos/README.md:29`
 OpenHarmony 在 Windows 上安装 OpenHarmony SDK 后从 Fedora WSL 构建。`tools/runtime/ohos/README.md:31`
 OpenHarmony 的 `build_vroot_hnp_linux.sh` 在调用时传入 `OHOS_SDK_HOME`。`tools/runtime/ohos/README.md:34`
 OpenHarmony 的 `build_alpine_rootfs_linux.sh` 以 root 身份运行。`tools/runtime/ohos/README.md:35`
@@ -159,8 +159,8 @@ iOS、OpenHarmony、Web 三个目录下不存在 BUILDING.md，核验方法见 #
 `ios/build_arm64_runtime.sh` — 构建 iOS 的 ARM64 静态库。`tools/runtime/ios/README.md:9`
 `Runner/arm64-rootfs.tar.gz` — iOS 导入持久 ARM64 根目录的归档。`tools/runtime/ios/README.md:10`
 `run_arm64_simulator_smoke.py` — iOS 的 ARM64 模拟器冒烟测试。`tools/runtime/ios/README.md:20`
-`build.sh` — iOS 的 ARM64 构建脚本。`tools/runtime/ios/arm64/README.md:7`
-`qemu-harmonix-aarch64` — OpenHarmony 的 QEMU-vroot 可执行文件。`tools/runtime/ohos/README.md:5`
+`build.sh` — iOS 的 ARM64 构建脚本。`tools/runtime/linux/arm64/README.md:7`
+`qemu-harmonix-aarch64` — OpenHarmony 旧工具包的 QEMU-vroot 可执行文件，产品不再打包。`tools/runtime/ohos/README.md:5`
 `build_vroot_hnp_linux.sh` — OpenHarmony 的 HNP 构建脚本。`tools/runtime/ohos/README.md:34`
 `build_alpine_rootfs_linux.sh` — OpenHarmony 的 Alpine rootfs 构建脚本。`tools/runtime/ohos/README.md:35`
 `test_rootfs_linux.sh` — OpenHarmony 的 ARM64 集成检查脚本。`tools/runtime/ohos/README.md:46`
@@ -178,15 +178,15 @@ iOS、OpenHarmony、Web 三个目录下不存在 BUILDING.md，核验方法见 #
 Android：`build_android_tools_wsl.sh` 同步补丁与可编辑源码树后编译。`tools/runtime/android/README.md:32`
 Android：编译产物复制到 `apps/flutter/app/android/app/src/main/jniLibs/<abi>/`，rootfs 产物复制到 `apps/flutter/app/android/app/src/main/assets/android-runtime/<abi>/`。`tools/runtime/android/README.md:51`
 Android：新安装的 PRoot 环境用 rootfs 内含的 resolv.conf 解析终端命令与 MCP 进程的域名。`tools/runtime/android/README.md:15`
-iOS：`build.sh` 构建 host、iOS device、iOS Simulator 与 XCFramework。`tools/runtime/ios/arm64/README.md:7`
+iOS：`build.sh` 构建 host、iOS device、iOS Simulator 与 XCFramework。`tools/runtime/linux/arm64/README.md:7`
 iOS：Flutter Runner 通过 `ios/build_arm64_runtime.sh` 构建 ARM64 静态库，并把 `Runner/arm64-rootfs.tar.gz` 导入持久的 ARM64 根目录。`tools/runtime/ios/README.md:9`
 iOS：原生桥接提供真实 PTY、流式输出、中断、窗口尺寸、共享宿主目录与 shell 会话。`tools/runtime/ios/README.md:11`
 iOS：在已启动的 ARM64 模拟器上运行 `python3 tools/tests/run_arm64_simulator_smoke.py`，演练生产安装器与桥接。`tools/runtime/ios/README.md:20`
-OpenHarmony：`build_vroot_hnp_linux.sh` 与 `build_alpine_rootfs_linux.sh` 从 Fedora WSL 构建。`tools/runtime/ohos/README.md:34`
-OpenHarmony：生成的 HNP 文件复制到 `apps/flutter/app/ohos/entry/hnp/arm64-v8a/`。`tools/runtime/ohos/README.md:20`
-OpenHarmony：生成的 Alpine 文件复制到 `apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-vroot/`。`tools/runtime/ohos/README.md:26`
-OpenHarmony：解压（`Extraction`）与软件包安装（`package installation`）在首次使用终端时发生，安装成功后移除暂存区（`staging`）与已解压的 APK 仓库（`APK repository`）。`tools/runtime/ohos/README.md:13`
-OpenHarmony：`OCR` 与 `PDF preview` 共享该终端环境（`terminal environment`）。`tools/runtime/ohos/README.md:15`
+OpenHarmony：旧工具包的 `build_vroot_hnp_linux.sh` 与 `build_alpine_rootfs_linux.sh` 从 Fedora WSL 构建。`tools/runtime/ohos/README.md:34`
+OpenHarmony：构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:440`
+OpenHarmony：生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:458`
+OpenHarmony：rootfs 解压在首次使用终端时一次性发生，先解到暂存临时目录再整体改名为安装目录，不再有设备端软件包安装。`hosts/ohos/src/terminal.rs:87`
+OpenHarmony：OCR 与 PDF 预览经同一内嵌 Linux 终端环境执行。`hosts/ohos/src/documents.rs:23`
 Web：`build_v86_runtime_wsl.sh` 在 Fedora WSL 构建。`tools/runtime/web/README.md:15`
 Web：构建产物（内核、压缩的 initramfs 与哈希清单）写入 `apps/flutter/app/web/runtime/generated/v86/`。`tools/runtime/web/README.md:24`
 Web：构建完成后运行 `node tools/runtime/web/v86_runtime_smoke.mjs`，再发布。`tools/runtime/web/README.md:61`
@@ -198,8 +198,12 @@ Web：串行代理在启动请求的解释器进程前传输工作区内容。`t
 
 - `tools/runtime/android/README.md`
 - `tools/runtime/ios/README.md`
-- `tools/runtime/ios/arm64/README.md`
+- `tools/runtime/linux/arm64/README.md`
 - `tools/runtime/ohos/README.md`
+- `tools/runtime/linux/build_rootfs_linux.sh`
+- `tools/build_scripts/build_flutter_ohos.py`
+- `hosts/ohos/src/terminal.rs`
+- `hosts/ohos/src/documents.rs`
 - `tools/runtime/web/README.md`
 - 源码基线：AAswordman/Operit2 @ `364d1d594`（2026-11-11）。
 - 否定性结论核验方法：2026-11-12 对基线 `364d1d594` 的本地 checkout 执行 `ls tools/runtime/android/BUILDING.md tools/runtime/ios/BUILDING.md tools/runtime/ohos/BUILDING.md tools/runtime/web/BUILDING.md`，仅 `tools/runtime/android/BUILDING.md` 存在，其余三个目录下无 BUILDING.md。

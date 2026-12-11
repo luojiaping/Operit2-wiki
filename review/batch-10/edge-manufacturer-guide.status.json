@@ -1,10 +1,10 @@
 {
   "issue": 90,
-  "source_commit": "fafd132",
+  "source_commit": "0d7a235",
   "source_repo": "operit2",
   "status": "approved",
   "summary": "厂商接入指南：三种需求的功能开关、最小装配六步、配对与空间授权的区分及 ESP32 模拟器内存预算。",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "approved_by_comment_id": 6854409902,
   "approved_by": "luojiaping",
   "approved_at": "2026-11-13 13:34 UTC"

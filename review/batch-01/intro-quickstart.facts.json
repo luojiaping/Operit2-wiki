@@ -337,15 +337,15 @@
 },
 {
 "fact": "Flutter 扫码确认后把连接码交给 _pair 配对",
-"ref": "apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:388"
+"ref": "apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:389"
 },
 {
 "fact": "Flutter 用连接码配对后调用 showSpaceJoinRequest 提交加入请求",
-"ref": "apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:341"
+"ref": "apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:342"
 },
 {
 "fact": "showSpaceJoinRequest 调用 requestDeviceSpaceJoin 提交加入申请",
-"ref": "apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart:110"
+"ref": "apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart:111"
 },
 {
 "fact": "Flutter 扫码确认提示写明确认后直接连接并提交加入，无需输入配对码",

@@ -155,7 +155,7 @@ export snapshot 导出快照（`apps/cli/src/cli/transfer.rs:53`）。
 `import` 支持 `operit1-snapshot` 迁移一代快照（`apps/cli/src/cli/transfer.rs:106`）。
 `backup` 子命令包含 `create`、`restore`、`inspect`（`apps/cli/src/cli/transfer.rs:120`）。
 快照导入按 64 KiB 分块上传（`apps/cli/src/cli/transfer.rs:11`）。
-`stageArchiveUpload` 以流式分块暂存待导入的归档（`apps/cli/src/cli/transfer.rs:293`）。
+`stageArchiveUpload` 以流式分块暂存待导入的归档（`apps/cli/src/cli/transfer.rs:291`）。
 `web` 入口指向 `https://web.operit.app/`（`apps/cli/src/cli/web.rs:3`）。
 `web` 子命令只接受 `open`（`apps/cli/src/cli/web.rs:6`）。
 
@@ -191,7 +191,7 @@ mcp_http_streaming.rs 包含流式响应与超时测试 `streamed_responses_and_
 - `discover_devices` — 浏览 mDNS 服务发现设备（`apps/cli/src/mdns.rs:51`）。
 - `run_tui_command` — TUI 入口（`apps/cli/src/tui/mod.rs:93`）。
 - `parse_shell_args` — 解析 shell 启动参数（`apps/cli/src/chat_runtime.rs:356`）。
-- `stageArchiveUpload` — 以流式分块暂存待导入的归档（`apps/cli/src/cli/transfer.rs:293`）。
+- `stageArchiveUpload` — 以流式分块暂存待导入的归档（`apps/cli/src/cli/transfer.rs:291`）。
 - `WEB_APP_URL` — web 入口地址 `https://web.operit.app/`（`apps/cli/src/cli/web.rs:3`）。
 
 ## 调用链

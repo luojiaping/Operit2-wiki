@@ -20,7 +20,7 @@ date: 2026-11-11
 - `WorkspaceFileSyncStore` — 受管工作区文件的扫描、发布与接收。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:59`
 - `FileSyncPolicy` — 一份 `.operit/sync.json` 策略，含 `version`、`ignoreFiles`、`exclude`、`maxFileBytes` 与 `maxTotalBytes` 五个字段。`core/crates/persistence/store/src/FileSyncPolicy.rs:20` `core/crates/persistence/store/src/FileSyncPolicy.rs:11`
 - `FileReference` — 超限原件的定位文件，含 `nodeId`、`path`、`fileName`、`fileSize` 与可选的 `modifiedAt`。`core/crates/persistence/store/src/FileSyncPolicy.rs:240`
-- `MANAGED_FILE_ROOTS` — 三个受管存储根与其 VFS 入口的配对：`workspaces`、产出目录与旧附件目录。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:96`
+- `MANAGED_FILE_ROOTS` — 三个受管存储根与其 VFS 入口的配对：`workspaces`、产出目录与旧附件目录。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:102`
 - `POLICY_PATH` — 策略文件相对路径 `.operit/sync.json`。`core/crates/persistence/store/src/FileSyncPolicy.rs:11`
 - 主入口函数：WorkspaceFileSyncStore 的 `scan`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:216`
 - 主入口函数：WorkspaceFileSyncStore 的 `trackPaths`，在写入前登记重扫意图，不直接扫描。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:256`
@@ -32,15 +32,15 @@ date: 2026-11-11
 - 工作区 VFS 入口 `/operitapp/workspaces/<目录>` 对应存储位置 `workspaces/<目录>`。`docs/workspace-file-sync.md:23`
 - 产出目录 VFS 入口 `/operitapp/outputs/<父对话创建时间>` 对应存储位置 `runtime/data/chat_outputs/<父对话创建时间>`。`docs/workspace-file-sync.md:24`
 - 旧附件 VFS 入口 `/operitapp/data/data/chat_attachments/<chatId>` 对应存储位置 `runtime/data/chat_attachments/<chatId>`。`docs/workspace-file-sync.md:25`
-- `MANAGED_FILE_ROOTS` 由 `workspaces`、`RUNTIME_CHAT_OUTPUTS_DIR_PATH` 与 `LEGACY_CHAT_ATTACHMENTS_DIR_PATH` 三个受管存储根与其 VFS 入口配对组成。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:96`
+- `MANAGED_FILE_ROOTS` 由 `workspaces`、`RUNTIME_CHAT_OUTPUTS_DIR_PATH` 与 `LEGACY_CHAT_ATTACHMENTS_DIR_PATH` 三个受管存储根与其 VFS 入口配对组成。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:102`
 - WorkspaceFileSyncStore 的 `manages` 在路径以受管根加斜杠开头时返回真。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:117`
 - WorkspaceFileSyncStore 的 `affectedBy` 覆盖受管路径与其祖先路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:123`
 - WorkspaceFileSyncStore 的 `owns` 在操作域为 `RUNTIME_FILE_SYNC_DOMAIN` 且 `manages` 覆盖 `entityId` 时判定归属。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:111`
 - scanUnlocked 对每个受管根下的目录条目调用 FileSyncPolicy 的 `loadForScan` 加载该目录的策略。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:367`
 - `managedDirectory` 取受管根下第一段作为拥有该文件的受管目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:989`
-- `MANAGED_FILE_ROOTS` 把 `VFS_WORKSPACE_ROOT` 与 `WORKSPACE_DIR_PATH` 配对。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:97`
-- `MANAGED_FILE_ROOTS` 把 `VFS_OUTPUT_ROOT` 与 `RUNTIME_CHAT_OUTPUTS_DIR_PATH` 配对。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:98`
-- `MANAGED_FILE_ROOTS` 把 `/operitapp/data/data/chat_attachments` 与 `LEGACY_CHAT_ATTACHMENTS_DIR_PATH` 配对。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:99`
+- `MANAGED_FILE_ROOTS` 把 `VFS_WORKSPACE_ROOT` 与 `WORKSPACE_DIR_PATH` 配对。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:103`
+- `MANAGED_FILE_ROOTS` 把 `VFS_OUTPUT_ROOT` 与 `RUNTIME_CHAT_OUTPUTS_DIR_PATH` 配对。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:104`
+- `MANAGED_FILE_ROOTS` 把 `/operitapp/data/data/chat_attachments` 与 `LEGACY_CHAT_ATTACHMENTS_DIR_PATH` 配对。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:105`
 - `validatePath` 要求路径属于受管路径且所有权为 `Space`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1004`
 - `validateFilePath` 要求受管文件属于某个受管目录，不接受目录本身作为文件路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1010`
 - FileSyncPolicy 的默认 `version` 为 1。`core/crates/persistence/store/src/FileSyncPolicy.rs:27`
@@ -67,8 +67,8 @@ date: 2026-11-11
 - `isControl` 判定路径等于受管目录下的 .operit/sync.json 或 `.operit` 目录本身。`core/crates/persistence/store/src/FileSyncPolicy.rs:229`
 - scanUnlocked 中控制路径与定位文件不计入单文件限额与总量预算，直接进入待同步清单。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:393`
 - scanUnlocked 在扫描开始时从文件清单、定位文件清单与推迟清单中剔除非便携路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:334`
-- 被排除的目录在遍历前剪枝，不复制内容，也不逐文件生成定位索引。`docs/workspace-file-sync.md:107`
-- 不得整体排除存放附件和定位文件的 `.operit/`。`docs/workspace-file-sync.md:107`
+- 被排除的目录在遍历前剪枝，不复制内容，也不逐文件生成定位索引。`docs/workspace-file-sync.md:109`
+- 不得整体排除存放附件和定位文件的 `.operit/`。`docs/workspace-file-sync.md:109`
 - 外部挂载目录 `/virtual/...` 与 `/data/...` 不会被扫描。`docs/workspace-file-sync.md:29`
 - WorkspaceFileSyncStore 的 `scan` 只扫描受管根，不查挂载的 VFS 目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:216`
 - 软链接、链接目录、失效链接、在 Windows 上的 junction/reparse point 以及非普通文件跳过，不跟随目标。`docs/workspace-file-sync.md:29`
@@ -121,15 +121,15 @@ date: 2026-11-11
 - 提升子对话、删除父对话、切换工作区不会改变已有产出目录。`docs/workspace-file-sync.md:27`
 - 创建时间相同允许共用同一产出目录。`docs/workspace-file-sync.md:27`
 - 产出区域不会被当作用户绑定的工作区。`docs/workspace-file-sync.md:27`
-- 聊天文件变更快照保存在对应工作区的 `.operit/backups/<聊天作用域>/`，`state.json` 记录最近编辑轮次的文件变更，`objects/` 保存按内容哈希寻址的文件字节。`docs/workspace-file-sync.md:112`
-- 每个聊天只保留最近一次涉及文件修改的轮次。`docs/workspace-file-sync.md:113`
-- `.operit` 被快照捕获规则排除，避免备份把自身再次备份。`docs/workspace-file-sync.md:117`
-- 工作区本体中的备份文件按普通文件同步规则处理，外部挂载内的备份仍遵循外部挂载不参与同步的边界。`docs/workspace-file-sync.md:117`
+- 聊天文件变更快照保存在对应工作区的 `.operit/backups/<聊天作用域>/`，`state.json` 记录最近编辑轮次的文件变更，`objects/` 保存按内容哈希寻址的文件字节。`docs/workspace-file-sync.md:114`
+- 每个聊天只保留最近一次涉及文件修改的轮次。`docs/workspace-file-sync.md:115`
+- `.operit` 被快照捕获规则排除，避免备份把自身再次备份。`docs/workspace-file-sync.md:119`
+- 工作区本体中的备份文件按普通文件同步规则处理，外部挂载内的备份仍遵循外部挂载不参与同步的边界。`docs/workspace-file-sync.md:119`
 
 ## 关键符号
 
 - `WorkspaceFileSyncStore` — 受管工作区文件的扫描、发布与接收。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:59`
-- `MANAGED_FILE_ROOTS` — 三个受管存储根与其 VFS 入口的配对：`workspaces`、产出目录与旧附件目录。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:96`
+- `MANAGED_FILE_ROOTS` — 三个受管存储根与其 VFS 入口的配对：`workspaces`、产出目录与旧附件目录。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:102`
 - WorkspaceFileSyncStore 的 `manages` — 判断路径是否属于受管根。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:117`
 - WorkspaceFileSyncStore 的 `affectedBy` — 覆盖受管路径与其祖先路径。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:123`
 - WorkspaceFileSyncStore 的 `owns` — 操作域为 `RUNTIME_FILE_SYNC_DOMAIN` 且 `manages` 覆盖 `entityId` 时判定归属。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:111`

@@ -2,7 +2,7 @@
 title: OpenHarmony Host
 module: hosts
 platforms: [ohos]
-sources: [hosts/ohos/README.md, hosts/ohos/Cargo.toml, hosts/ohos/src/lib.rs, hosts/ohos/src/terminal.rs, hosts/ohos/src/managed_runtime.rs, hosts/ohos/src/filesystem.rs, hosts/ohos/src/documents.rs, hosts/ohos/src/storage.rs, hosts/ohos/src/http.rs, hosts/ohos/src/local_inference.rs, hosts/ohos/src/system_operation.rs, hosts/ohos/src/tts_playback.rs, hosts/ohos/src/audio_playback.rs, hosts/ohos/src/bluetooth.rs]
+sources: [hosts/ohos/README.md, hosts/ohos/Cargo.toml, hosts/ohos/src/lib.rs, hosts/ohos/src/terminal.rs, hosts/ohos/src/linux_terminal.rs, hosts/ohos/src/managed_runtime.rs, hosts/ohos/src/filesystem.rs, hosts/ohos/src/documents.rs, hosts/ohos/src/storage.rs, hosts/ohos/src/http.rs, hosts/ohos/src/local_inference.rs, hosts/ohos/src/system_operation.rs, hosts/ohos/src/tts_playback.rs, hosts/ohos/src/audio_playback.rs, hosts/ohos/src/bluetooth.rs]
 date: 2026-11-11
 ---
 
@@ -12,17 +12,17 @@ date: 2026-11-11
 crate 名为 `operit-host-ohos-native`（`hosts/ohos/Cargo.toml:2`）。
 版本为 0.1.0（`hosts/ohos/Cargo.toml:3`）。
 声明 `publish = false`，不对外发布（`hosts/ohos/Cargo.toml:6`）。
-依赖项包括 `operit-host-local-inference`（`hosts/ohos/Cargo.toml:9`）。
-依赖项包括 `operit-host-api`（`hosts/ohos/Cargo.toml:10`）。
-依赖项包括 `operit-host-native-common`，并启用 terminal-rootfs、tcp、serial、fs、http、storage、terminal 特性（`hosts/ohos/Cargo.toml:11`）。
-依赖项包括 `operit-local-models`（`hosts/ohos/Cargo.toml:14`）。
-依赖项包括 `libloading` 0.8（`hosts/ohos/Cargo.toml:16`）。
+依赖项包括 `operit-host-local-inference`（`hosts/ohos/Cargo.toml:11`）。
+依赖项包括 `operit-host-api`（`hosts/ohos/Cargo.toml:12`）。
+依赖项包括 `operit-host-native-common`，并启用 terminal-rootfs、tcp、serial、fs、http、storage、terminal 特性（`hosts/ohos/Cargo.toml:13`）。
+依赖项包括 `operit-local-models`（`hosts/ohos/Cargo.toml:16`）。
+依赖项包括 `libloading` 0.8（`hosts/ohos/Cargo.toml:21`）。
 README 列出的初始能力包括 POSIX 应用文件访问（`hosts/ohos/README.md:9`）。
 README 列出的初始能力包括原生 HTTP（`hosts/ohos/README.md:10`）。
 README 列出的初始能力包括 runtime storage（`hosts/ohos/README.md:11`）。
 README 列出的初始能力包括 SQLite storage（`hosts/ohos/README.md:12`）。
 README 列出的初始能力包括 PTY 会话（`hosts/ohos/README.md:13`）。
-README 列出的初始能力包括经 QEMU-vroot Alpine 的托管 Python、Node、uv、pnpm 运行时（`hosts/ohos/README.md:14`）。
+初始能力包括经内嵌 Linux Alpine 的托管 Python、Node、uv、pnpm 运行时，终端标识仍为 qemu-vroot（`hosts/ohos/src/terminal.rs:358`）。
 README 列出的初始能力包括离线 Tesseract OCR 与 Poppler PDF 光栅化（`hosts/ohos/README.md:15`）。
 README 列出的初始能力包括 Flutter 自有浏览器交互（`hosts/ohos/README.md:16`）。
 README 列出的初始能力包括 Sherpa ONNX 本地推理（`hosts/ohos/README.md:17`）。
@@ -30,22 +30,22 @@ README 列出的初始能力包括 ArkTS AVPlayer 生成式 TTS 播放控制（`
 
 ## AI 速览
 
-- `OhosTerminalHost` — OpenHarmony PTY 终端 Host（`hosts/ohos/src/terminal.rs:240`）
-- `OhosVrootRuntime` — QEMU-vroot 运行时的路径与安装状态（`hosts/ohos/src/terminal.rs:38`）
-- `OhosTerminalBackend` — 区分 NativeShell 与 QemuVroot 两种终端后端（`hosts/ohos/src/terminal.rs:32`）
+- `OhosTerminalHost` — OpenHarmony PTY 终端 Host（`hosts/ohos/src/terminal.rs:101`）
+- `OhosVrootRuntime` — 内嵌 Linux 运行时的路径、解释器 API 与安装状态（`hosts/ohos/src/terminal.rs:37`）
+- `OhosTerminalBackend` — 区分 NativeShell 与 QemuVroot 两种终端后端（`hosts/ohos/src/terminal.rs:31`）
 - `OhosManagedRuntimeHost` — OpenHarmony 托管运行时 Host（`hosts/ohos/src/managed_runtime.rs:18`）
 - `OhosFileSystemHost` — OpenHarmony 文件系统 Host（`hosts/ohos/src/filesystem.rs:13`）
 - `OhosRuntimeStorageHost` — OpenHarmony 运行时存储 Host（`hosts/ohos/src/storage.rs:7`）
 - `OhosHttpHost` — OpenHarmony HTTP Host（`hosts/ohos/src/http.rs:11`）
-- `OhosLocalInferenceHost` — OpenHarmony 本地推理 Host（`hosts/ohos/src/local_inference.rs:14`）
+- `OhosLocalInferenceHost` — OpenHarmony 本地推理 Host（`hosts/ohos/src/local_inference.rs:19`）
 - `OhosSystemOperationHost` — OpenHarmony 系统操作 Host（`hosts/ohos/src/system_operation.rs:19`）
 - `OhosTtsPlaybackHost` — OpenHarmony TTS 播放 Host（`hosts/ohos/src/tts_playback.rs:17`）
 - `OhosTtsPlaybackCommand` — 含 command 与 audioPath 两个字段（`hosts/ohos/src/tts_playback.rs:8`）
 - `OhosAudioPlaybackHost` — OpenHarmony 音频播放 Host（`hosts/ohos/src/audio_playback.rs:22`）
 - `OhosMusicCommand` — 音乐播放命令枚举（`hosts/ohos/src/audio_playback.rs:11`）
 - `OhosBluetoothHost` — OpenHarmony 蓝牙 Host（`hosts/ohos/src/bluetooth.rs:17`）
-- 主入口函数是 `createRuntimeHostManager`，接受显式的 `runtimeRoot` 与 `workspaceRoot`（`hosts/ohos/src/lib.rs:47`）
-- 数据流向：调用方显式传入存储根目录，`createRuntimeHostManager` 组装 `HostManager`（`hosts/ohos/src/lib.rs:47`）
+- 主入口函数是 `createRuntimeHostManager`，接受显式的 `runtimeRoot` 与 `workspaceRoot`（`hosts/ohos/src/lib.rs:52`）
+- 数据流向：调用方显式传入存储根目录，`createRuntimeHostManager` 组装 `HostManager`（`hosts/ohos/src/lib.rs:52`）
 
 ## 核心机制
 
@@ -58,67 +58,67 @@ OHOS Host 不宣称 `SYSTEM_TTS`（`hosts/ohos/README.md:30`）。
 
 ### Host 组装与显式存储根
 
-`newOhosFileSystemHost` 创建 `OhosFileSystemHost`（`hosts/ohos/src/lib.rs:42`）。
-`createRuntimeHostManager` 接受显式的 `runtimeRoot` 与 `workspaceRoot`（`hosts/ohos/src/lib.rs:47`）。
+`newOhosFileSystemHost` 创建 `OhosFileSystemHost`（`hosts/ohos/src/lib.rs:47`）。
+`createRuntimeHostManager` 接受显式的 `runtimeRoot` 与 `workspaceRoot`（`hosts/ohos/src/lib.rs:52`）。
 OpenHarmony 应用存储根目录须传给 `operit_flutter_bridge_create_with_storage_roots_and_system_language`（`hosts/ohos/README.md:22`）。
 通用 bridge 创建函数不选择应用路径（`hosts/ohos/README.md:23`）。
-`NativeArchiveStagingHost` 以 `runtimeRoot` 创建（`hosts/ohos/src/lib.rs:60`）。
-`OhosRuntimeStorageHost` 由 `runtimeRoot` 与 `workspaceRoot` 创建（`hosts/ohos/src/lib.rs:68`）。
-`runtimeSqliteHost` 是 `runtimeStorageHost` 的 clone（`hosts/ohos/src/lib.rs:69`）。
-系统操作 Host 由 `fromOwnerCallbacks` 从语言读取、截图、文本识别、系统控制与通知发送五个所有者回调构造（`hosts/ohos/src/lib.rs:70`）。
-`HostManager` 由 `withFileSystemWebVisitAndSystemOperationHosts` 组装文件系统、网页访问与系统操作 Host（`hosts/ohos/src/lib.rs:77`）。
-`context.httpHost` 是 `OhosHttpHost` 的 new 结果（`hosts/ohos/src/lib.rs:84`）。
-`context.httpServerHost` 是 `NativeHttpServerHost`（`hosts/ohos/src/lib.rs:85`）。
-`context.tcpHost` 是 `NativeTcpHost`（`hosts/ohos/src/lib.rs:86`）。
-`context.serialPortHost` 是 `NativeSerialPortHost`（`hosts/ohos/src/lib.rs:88`）。
-`context.webSocketHost` 是 `OhosHttpHost` 的 new 结果（`hosts/ohos/src/lib.rs:89`）。
-`context.managedRuntimeHost` 取调用方传入的 `managedRuntimeHost`（`hosts/ohos/src/lib.rs:90`）。
-运行时组合以 `withLocalInferenceHost` 注册 `NativeLocalInferenceHost::withSpeech` 包装的 `OhosLocalInferenceHost` 的 new 结果（`hosts/ohos/src/lib.rs:95`）。
-服务发现 Host 是 `ServiceDiscoveryProvider` 的 default 结果（`hosts/ohos/src/lib.rs:100`）。
-`createJavaScriptRuntimeHost` 是 `operit_host_ohos_javascript::createJavaScriptRuntimeHost` 的重导出（`hosts/ohos/src/lib.rs:30`）。
-`OhosHostRuntimeTaskSchedulerHost` 是 `NativeHostRuntimeTaskSchedulerHost` 的重导出（`hosts/ohos/src/lib.rs:32`）。
+`NativeArchiveStagingHost` 以 `runtimeRoot` 创建（`hosts/ohos/src/lib.rs:65`）。
+`OhosRuntimeStorageHost` 由 `runtimeRoot` 与 `workspaceRoot` 创建（`hosts/ohos/src/lib.rs:73`）。
+`runtimeSqliteHost` 是 `runtimeStorageHost` 的 clone（`hosts/ohos/src/lib.rs:74`）。
+系统操作 Host 由 `fromOwnerCallbacks` 从语言读取、截图、文本识别、系统控制与通知发送五个所有者回调构造（`hosts/ohos/src/lib.rs:75`）。
+`HostManager` 由 `withFileSystemWebVisitAndSystemOperationHosts` 组装文件系统、网页访问与系统操作 Host（`hosts/ohos/src/lib.rs:82`）。
+`context.httpHost` 是 `OhosHttpHost` 的 new 结果（`hosts/ohos/src/lib.rs:89`）。
+`context.httpServerHost` 是 `NativeHttpServerHost`（`hosts/ohos/src/lib.rs:90`）。
+`context.tcpHost` 是 `NativeTcpHost`（`hosts/ohos/src/lib.rs:91`）。
+`context.serialPortHost` 是 `NativeSerialPortHost`（`hosts/ohos/src/lib.rs:93`）。
+`context.webSocketHost` 是 `OhosHttpHost` 的 new 结果（`hosts/ohos/src/lib.rs:94`）。
+`context.managedRuntimeHost` 取调用方传入的 `managedRuntimeHost`（`hosts/ohos/src/lib.rs:95`）。
+运行时组合以 `withLocalInferenceHost` 注册 `NativeLocalInferenceHost::withSpeech` 包装的 `OhosLocalInferenceHost` 的 new 结果（`hosts/ohos/src/lib.rs:100`）。
+服务发现 Host 是 `ServiceDiscoveryProvider` 的 default 结果（`hosts/ohos/src/lib.rs:105`）。
+`createJavaScriptRuntimeHost` 是 `operit_host_ohos_javascript::createJavaScriptRuntimeHost` 的重导出（`hosts/ohos/src/lib.rs:33`）。
+`OhosHostRuntimeTaskSchedulerHost` 是 `NativeHostRuntimeTaskSchedulerHost` 的重导出（`hosts/ohos/src/lib.rs:35`）。
 
 ### 终端：两种后端
 
 终端 Host 的 `PLATFORM` 为 `ohos`（`hosts/ohos/src/terminal.rs:18`）。
-`backendForTerminal` 只接受 native 与 shell、qemu-vroot 与 shell 两组实现与类型配对（`hosts/ohos/src/terminal.rs:278`）。
-QEMU-vroot 可执行文件路径由 `executablePath` 取 `libraryDirectory` 父目录下的 `bin/qemu-harmonix-aarch64`（`hosts/ohos/src/terminal.rs:58`）。
-`OhosTerminalHost` 的 `new` 接受显式的 runtimeRoot、workspaceRoot 与 bundleName（`hosts/ohos/src/terminal.rs:253`）。
-`OhosTerminalHost` 以 `sessionBackends` 记录每个会话的后端（`hosts/ohos/src/terminal.rs:244`）。
-`terminalInfo` 把 qemu-vroot 列为默认终端（`hosts/ohos/src/terminal.rs:478`）。
-qemu-vroot 条目 available 取 `isAvailable` 的结果（`hosts/ohos/src/terminal.rs:85`）。
-native 条目 available 取 `/bin/sh` 是否存在（`hosts/ohos/src/terminal.rs:494`）。
-`isAvailable` 在默认 rootfs 下要求 qemu-vroot 可执行文件、rootfs 归档与校验和文件三者都存在（`hosts/ohos/src/terminal.rs:85`）。
-`startPtySession` 对 qemu-vroot 要求工作目录为绝对路径（`hosts/ohos/src/terminal.rs:503`）。
-qemu-vroot 工作目录解析把原生目录映射为 `VROOT_HOST_MOUNT_ROOT` 前缀的 guest 路径（`hosts/ohos/src/terminal.rs:29`）。
-`createOrGetTypedSession` 固定走 `QEMU_VROOT_TERMINAL` 后端（`hosts/ohos/src/terminal.rs:593`）。
-`executeHiddenCommand` 固定走 QemuVroot 后端（`hosts/ohos/src/terminal.rs:655`）。
-`listSessions` 合并 native 与 vroot 两路会话并逐条记录后端（`hosts/ohos/src/terminal.rs:572`）。
-`closePtySession` 关闭 PTY 后移除会话后端记录（`hosts/ohos/src/terminal.rs:565`）。
+`backendForTerminal` 只接受 native 与 shell、qemu-vroot 与 shell 两组实现与类型配对（`hosts/ohos/src/terminal.rs:141`）。
+内嵌 Linux 终端由 `LinuxTerminalApi` 的 `load` 加载应用原生库 `liboperit_linux_terminal.so`，不再有 QEMU-vroot 可执行文件（`hosts/ohos/src/linux_terminal.rs:29`）。
+终端 Host 的 `new` 接受显式的 runtimeRoot、workspaceRoot 与 bundleName（`hosts/ohos/src/terminal.rs:118`）。
+`OhosTerminalHost` 以 `sessionBackends` 记录每个会话的后端（`hosts/ohos/src/terminal.rs:105`）。
+`terminalInfo` 把 qemu-vroot 列为默认终端（`hosts/ohos/src/terminal.rs:348`）。
+qemu-vroot 条目 available 取 `isAvailable` 的结果（`hosts/ohos/src/terminal.rs:357`）。
+native 条目 available 取 `/bin/sh` 是否存在（`hosts/ohos/src/terminal.rs:364`）。
+`isAvailable` 在默认 rootfs 下只要求 rootfs 归档与校验和文件都存在，自定义 rootfs 则要求 `bin/busybox` 存在（`hosts/ohos/src/terminal.rs:65`）。
+`startPtySession` 对 qemu-vroot 要求工作目录为绝对路径（`hosts/ohos/src/terminal.rs:373`）。
+qemu-vroot 工作目录解析把原生目录映射为 `VROOT_HOST_MOUNT_ROOT` 前缀的 guest 路径（`hosts/ohos/src/terminal.rs:340`）。
+`createOrGetTypedSession` 固定走 `QEMU_VROOT_TERMINAL` 后端（`hosts/ohos/src/terminal.rs:463`）。
+`executeHiddenCommand` 固定走 QemuVroot 后端（`hosts/ohos/src/terminal.rs:525`）。
+`listSessions` 合并 native 与 vroot 两路会话并逐条记录后端（`hosts/ohos/src/terminal.rs:442`）。
+`closePtySession` 关闭 PTY 后移除会话后端记录（`hosts/ohos/src/terminal.rs:435`）。
 
-### QEMU-vroot Alpine rootfs：校验、安装与更新
+### 内嵌 Linux Alpine rootfs：校验与一次性安装
 
-打包的 Alpine rootfs 目录名为 `alpine-3.23.6-aarch64`（`hosts/ohos/src/terminal.rs:24`）。
-打包的 Alpine rootfs 归档名为 `alpine-minirootfs-3.23.6-aarch64.tar.gz`（`hosts/ohos/src/terminal.rs:25`）。
-安装标记文件名为 `.operit-rootfs.sha256`（`hosts/ohos/src/terminal.rs:27`）。
-Host 根挂载点 `VROOT_HOST_MOUNT_ROOT` 为 `/mnt/host-root`（`hosts/ohos/src/terminal.rs:29`）。
-`ensureReady` 在默认 rootfs 下会在 vroot 会话启动前提取 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:95`）。
-归档安装前由 `verifyRootfsArchiveSha256` 校验归档 SHA-256（`hosts/ohos/src/terminal.rs:127`）。
-`readRootfsSha256` 要求校验和为 64 位十六进制字符并转小写（`hosts/ohos/src/terminal.rs:799`）。
-终端从 checksum 验证的离线 Alpine 仓库安装打包的包（`hosts/ohos/README.md:32`）。
-打包安装经 apk 以 `--no-network` 离线运行（`hosts/ohos/src/terminal.rs:182`）。
-rootfs 不存在时 payload 直接改名为 rootfs（`hosts/ohos/src/terminal.rs:169`）。
-已存在 rootfs 时安装经 apk 做 add --upgrade，不替换用户 rootfs（`hosts/ohos/src/terminal.rs:193`）。
-更新对已有 rootfs 运行 apk，用户安装的包与文件保留（`hosts/ohos/README.md:33`）。
-安装后经 ./bin/busybox --install -s 安装 shell 命令（`hosts/ohos/src/terminal.rs:211`）。
-宿主 asset 目录的 `resolv.conf` 不存在时创建空文件，guest 的 `etc/resolv.conf` 换成指向它的符号链接（`hosts/ohos/src/terminal.rs:221`）。
-Guest DNS 由活动 OHOS 所有者网络提供（`hosts/ohos/README.md:34`）。
-安装完成时把校验和写入 `VROOT_INSTALL_MARKER` 的 installing 临时文件再改名为安装标记（`hosts/ohos/src/terminal.rs:231`）。
-安装期间校验归档哈希与包载荷，就绪结果由当前进程的终端实例共享（`hosts/ohos/README.md:35`）。
-`verifyRootfsPayload` 要求 rootfs 内存在 `bin/busybox`、`sbin/apk`、`usr/bin/python3`、`usr/bin/node`、`usr/bin/uv`、`usr/bin/pnpm`、`usr/bin/tesseract`、`usr/bin/pdftoppm`（`hosts/ohos/src/terminal.rs:866`）。
-`createVrootShell` 为 QEMU-vroot Alpine 创建 PTY 启动器（`hosts/ohos/src/terminal.rs:706`）。
+打包资产目录名为 `ohos-linux`，rootfs 按宿主架构分目录安装（`hosts/ohos/src/terminal.rs:22`）。
+打包的 rootfs 归档名为 `rootfs.tar.gz`，校验和文件名为 `rootfs.tar.gz.sha256`（`hosts/ohos/src/terminal.rs:24`）。
+安装标记文件名为 `.operit-rootfs.sha256`（`hosts/ohos/src/terminal.rs:26`）。
+Host 根挂载点 `VROOT_HOST_MOUNT_ROOT` 为 `/mnt/host-root`（`hosts/ohos/src/terminal.rs:28`）。
+`ensureReady` 在默认 rootfs 下会在内嵌 Linux 会话启动前安装 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:71`）。
+归档安装前由 `verifyRootfsArchiveSha256` 校验归档 SHA-256（`hosts/ohos/src/terminal.rs:83`）。
+`readRootfsSha256` 要求校验和为 64 位十六进制字符并转小写（`hosts/ohos/src/terminal.rs:661`）。
+终端把 checksum 验证的完整 Alpine rootfs 归档一次性解压安装，不在设备上经 apk 装包（`hosts/ohos/src/terminal.rs:87`）。
+打包安装由 `extractRootfsArchive` 解压 gzip 的完整 rootfs 归档，不运行 apk（`hosts/ohos/src/terminal.rs:710`）。
+rootfs 不存在时先解压到同父目录的暂存临时目录，再整体改名为安装目录（`hosts/ohos/src/terminal.rs:87`）。
+已存在 rootfs 时只核对安装标记的来源校验和，不做 apk 升级、不替换用户 rootfs（`hosts/ohos/src/terminal.rs:79`）。
+已有 rootfs 的安装标记与打包归档校验和不一致时报错并保留用户数据，不替换已有 rootfs（`hosts/ohos/src/terminal.rs:79`）。
+x86_64 的 iSH rootfs 还要求 data 目录旁存在 `meta.db` fakefs 元数据库（`hosts/ohos/src/terminal.rs:735`）。
+宿主 asset 目录的 `resolv.conf` 以追加方式创建（不存在时为空文件），经 `OPERIT_LINUX_RESOLVER` 供 guest 解析使用，不再建符号链接（`hosts/ohos/src/terminal.rs:592`）。
+Guest DNS 经 `OPERIT_LINUX_RESOLVER` 环境变量指向宿主 asset 目录的 resolv.conf（`hosts/ohos/src/terminal.rs:592`）。
+安装时先把校验和写入暂存目录的 `VROOT_INSTALL_MARKER` 标记，再随暂存目录整体改名为安装目录（`hosts/ohos/src/terminal.rs:88`）。
+安装期间校验归档哈希与 rootfs 载荷，就绪状态由 `installationLock` 在终端实例间共享（`hosts/ohos/src/terminal.rs:73`）。
+`verifyRootfsPayload` 只校验 `bin/busybox` 的 ELF 架构与当前解释器匹配，不再逐个要求 apk、python3、node 等文件存在（`hosts/ohos/src/terminal.rs:723`）。
+`createVrootShell` 为内嵌 Linux Alpine 创建软件 PTY 启动器，经解释器 API 打开会话（`hosts/ohos/src/terminal.rs:576`）。
 vroot shell 在 guest 内执行 cd "$OPERIT_OHOS_HOST_WORKING_DIR" || exit; exec /bin/sh "$@"，参数为 operit-shell、-i（`hosts/ohos/src/terminal.rs:721`）。
-vroot 会话默认工作目录为 `VROOT_HOST_MOUNT_ROOT` 拼接 workspaceRoot（`hosts/ohos/src/terminal.rs:29`）。
+vroot 会话默认工作目录为 `VROOT_HOST_MOUNT_ROOT` 拼接 workspaceRoot（`hosts/ohos/src/terminal.rs:588`）。
 
 ### 托管运行时：路径映射
 
@@ -133,7 +133,7 @@ vroot 会话默认工作目录为 `VROOT_HOST_MOUNT_ROOT` 拼接 workspaceRoot�
 `resolveRuntimeExecutable` 在显式 executablePath 非空时使用该路径（`hosts/ohos/src/managed_runtime.rs:122`）。
 默认可执行文件为 Node 的 `/usr/bin/node`、Python 的 `/usr/bin/python3`、Uv 的 `/usr/bin/uv`、Pnpm 的 `/usr/bin/pnpm`（`hosts/ohos/src/managed_runtime.rs:134`）。
 `ManagedRuntimeProgram::Command` 按名字原样作可执行文件（`hosts/ohos/src/managed_runtime.rs:138`）。
-`runRuntimeCommand` 在 QEMU-vroot Alpine 内运行一次性命令并等待退出（`hosts/ohos/src/managed_runtime.rs:151`）。
+`runRuntimeCommand` 在内嵌 Linux Alpine（qemu-vroot 终端）内运行一次性命令并等待退出（`hosts/ohos/src/managed_runtime.rs:151`）。
 一次性运行时命令结果的 `stderr` 为空字符串（`hosts/ohos/src/managed_runtime.rs:161`）。
 
 ### 文件系统与存储
@@ -165,27 +165,27 @@ PDF 光栅化结果从 `pages.json` 读取有序 PNG 名（`hosts/ohos/src/docum
 
 ### 本地推理：Sherpa ONNX
 
-OHOS 本地推理加载 checksum 验证的 Sherpa ONNX 引擎，该引擎由本地模型注册表选中并来自已安装运行时目录（`hosts/ohos/README.md:25`）。
-`OhosLocalInferenceHost` 的 `new` 创建无状态 OHOS 本地推理 Host（`hosts/ohos/src/local_inference.rs:18`）。
+OHOS 本地推理加载应用打包的 Sherpa ONNX 引擎，加载前由 `validateBundledSpeechEngine` 校验引擎身份与目标平台（`hosts/ohos/src/local_inference.rs:761`）。
+`OhosLocalInferenceHost` 的 `new` 创建无状态 OHOS 本地推理 Host（`hosts/ohos/src/local_inference.rs:23`）。
 本地推理经 `libloading` 的 `Library` 动态加载 Sherpa 库（`hosts/ohos/src/local_inference.rs:7`）。
-`loadSherpaLibraries` 先加载 `libonnxruntime.so` 再加载 `libsherpa-onnx-c-api.so`（`hosts/ohos/src/local_inference.rs:747`）。
-本地推理线程数上限为 4（`hosts/ohos/src/local_inference.rs:921`）。
-`transcribeLocalSpeech` 经 `transcribeStreamingTransducer` 处理（`hosts/ohos/src/local_inference.rs:26`）。
-STT 请求的驱动须为 `SherpaOnnxStreamingTransducer`（`hosts/ohos/src/local_inference.rs:316`）。
-STT 特征采样率为 16_000，特征维为 80（`hosts/ohos/src/local_inference.rs:341`）。
-STT 解码方法为 `greedy_search`（`hosts/ohos/src/local_inference.rs:335`）。
-STT 推理 provider 为 cpu（`hosts/ohos/src/local_inference.rs:334`）。
-STT 的 `max_active_paths` 为 4，`enable_endpoint` 为 0（`hosts/ohos/src/local_inference.rs:374`）。
-`synthesizeLocalSpeech` 经 `synthesizeTts` 处理（`hosts/ohos/src/local_inference.rs:34`）。
-TTS 合成要求文本非空（`hosts/ohos/src/local_inference.rs:793`）。
-TTS 合成语速须有限且为正（`hosts/ohos/src/local_inference.rs:802`）。
-`validateTtsSpeakerId` 要求 speaker 在 0 到 speakerCount 减 1 之间（`hosts/ohos/src/local_inference.rs:821`）。
-TTS 驱动除 Vits、Matcha、Kitten 外均返回不支持错误（`hosts/ohos/src/local_inference.rs:577`）。
-TTS 合成在引擎 `speakerCount` 与 manifest 不一致时报错（`hosts/ohos/src/local_inference.rs:705`）。
-TTS 输出文件须不存在，父目录须存在（`hosts/ohos/src/local_inference.rs:895`）。
-TTS 输出文件长度不超过 44 字节时判为无效 WAV（`hosts/ohos/src/local_inference.rs:584`）。
-TTS 响应 `outputFormat` 为 wav（`hosts/ohos/src/local_inference.rs:592`）。
-声明的模型文件逃逸模型目录时报错（`hosts/ohos/src/local_inference.rs:861`）。
+`loadSherpaLibraries` 先加载 `libonnxruntime.so` 再加载 `libsherpa-onnx-c-api.so`（`hosts/ohos/src/local_inference.rs:750`）。
+本地推理线程数上限为 4（`hosts/ohos/src/local_inference.rs:934`）。
+`transcribeLocalSpeech` 经 `transcribeStreamingTransducer` 处理（`hosts/ohos/src/local_inference.rs:31`）。
+STT 请求的驱动须为 `SherpaOnnxStreamingTransducer`（`hosts/ohos/src/local_inference.rs:319`）。
+STT 特征采样率为 16_000，特征维为 80（`hosts/ohos/src/local_inference.rs:344`）。
+STT 解码方法为 `greedy_search`（`hosts/ohos/src/local_inference.rs:338`）。
+STT 推理 provider 为 cpu（`hosts/ohos/src/local_inference.rs:337`）。
+STT 的 `max_active_paths` 为 4，`enable_endpoint` 为 0（`hosts/ohos/src/local_inference.rs:377`）。
+`synthesizeLocalSpeech` 经 `synthesizeTts` 处理（`hosts/ohos/src/local_inference.rs:39`）。
+TTS 合成要求文本非空（`hosts/ohos/src/local_inference.rs:806`）。
+TTS 合成语速须有限且为正（`hosts/ohos/src/local_inference.rs:815`）。
+`validateTtsSpeakerId` 要求 speaker 在 0 到 speakerCount 减 1 之间（`hosts/ohos/src/local_inference.rs:834`）。
+TTS 驱动除 Vits、Matcha、Kitten 外均返回不支持错误（`hosts/ohos/src/local_inference.rs:580`）。
+TTS 合成在引擎 `speakerCount` 与 manifest 不一致时报错（`hosts/ohos/src/local_inference.rs:708`）。
+TTS 输出文件须不存在，父目录须存在（`hosts/ohos/src/local_inference.rs:908`）。
+TTS 输出文件长度不超过 44 字节时判为无效 WAV（`hosts/ohos/src/local_inference.rs:587`）。
+TTS 响应 `outputFormat` 为 wav（`hosts/ohos/src/local_inference.rs:595`）。
+声明的模型文件逃逸模型目录时报错（`hosts/ohos/src/local_inference.rs:874`）。
 
 ### 语音分工：合成、播放与系统 TTS 缺位
 
@@ -226,37 +226,37 @@ OhosBluetoothHost 的 `execute` 把命令与参数交给 controller 回调并解
 
 ## 关键符号
 
-- `createRuntimeHostManager` — 接受显式的 `runtimeRoot` 与 `workspaceRoot`，组装 OpenHarmony 运行时 `HostManager`（`hosts/ohos/src/lib.rs:47`）
-- `newOhosFileSystemHost` — 创建 `OhosFileSystemHost`（`hosts/ohos/src/lib.rs:42`）
-- `OhosTerminalHost` — OpenHarmony PTY 终端 Host（`hosts/ohos/src/terminal.rs:240`）
-- `OhosVrootRuntime` — QEMU-vroot 运行时的路径与安装状态（`hosts/ohos/src/terminal.rs:38`）
-- `OhosTerminalBackend` — 区分 NativeShell 与 QemuVroot 两种终端后端（`hosts/ohos/src/terminal.rs:32`）
+- `createRuntimeHostManager` — 接受显式的 `runtimeRoot` 与 `workspaceRoot`，组装 OpenHarmony 运行时 `HostManager`（`hosts/ohos/src/lib.rs:52`）
+- `newOhosFileSystemHost` — 创建 `OhosFileSystemHost`（`hosts/ohos/src/lib.rs:47`）
+- `OhosTerminalHost` — OpenHarmony PTY 终端 Host（`hosts/ohos/src/terminal.rs:101`）
+- `OhosVrootRuntime` — 内嵌 Linux 运行时的路径、解释器 API 与安装状态（`hosts/ohos/src/terminal.rs:37`）
+- `OhosTerminalBackend` — 区分 NativeShell 与 QemuVroot 两种终端后端（`hosts/ohos/src/terminal.rs:31`）
 - `OhosManagedRuntimeHost` — OpenHarmony 托管运行时 Host（`hosts/ohos/src/managed_runtime.rs:18`）
 - `OhosFileSystemHost` — OpenHarmony 文件系统 Host（`hosts/ohos/src/filesystem.rs:13`）
 - `OhosRuntimeStorageHost` — OpenHarmony 运行时存储 Host（`hosts/ohos/src/storage.rs:7`）
 - `OhosHttpHost` — OpenHarmony HTTP Host（`hosts/ohos/src/http.rs:11`）
-- `OhosLocalInferenceHost` — OpenHarmony 本地推理 Host（`hosts/ohos/src/local_inference.rs:14`）
+- `OhosLocalInferenceHost` — OpenHarmony 本地推理 Host（`hosts/ohos/src/local_inference.rs:19`）
 - `OhosSystemOperationHost` — OpenHarmony 系统操作 Host（`hosts/ohos/src/system_operation.rs:19`）
 - `OhosTtsPlaybackHost` — OpenHarmony TTS 播放 Host（`hosts/ohos/src/tts_playback.rs:17`）
 - `OhosTtsPlaybackCommand` — 含 command 与 audioPath 两个字段（`hosts/ohos/src/tts_playback.rs:8`）
 - `OhosAudioPlaybackHost` — OpenHarmony 音频播放 Host（`hosts/ohos/src/audio_playback.rs:22`）
 - `OhosMusicCommand` — 音乐播放命令枚举（`hosts/ohos/src/audio_playback.rs:11`）
 - `OhosBluetoothHost` — OpenHarmony 蓝牙 Host（`hosts/ohos/src/bluetooth.rs:17`）
-- `ensureReady` — 在 vroot 会话启动前提取 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:95`）
-- `verifyRootfsArchiveSha256` — 归档安装前校验归档 SHA-256（`hosts/ohos/src/terminal.rs:127`）
-- `readRootfsSha256` — 要求校验和为 64 位十六进制字符并转小写（`hosts/ohos/src/terminal.rs:799`）
-- `verifyRootfsPayload` — 要求 rootfs 内存在 `bin/busybox`、`sbin/apk`、`usr/bin/python3`、`usr/bin/node`、`usr/bin/uv`、`usr/bin/pnpm`、`usr/bin/tesseract`、`usr/bin/pdftoppm`（`hosts/ohos/src/terminal.rs:866`）
-- `createVrootShell` — 为 QEMU-vroot Alpine 创建 PTY 启动器（`hosts/ohos/src/terminal.rs:706`）
-- `terminalInfo` — 把 qemu-vroot 列为默认终端（`hosts/ohos/src/terminal.rs:478`）
+- `ensureReady` — 在内嵌 Linux 会话启动前安装 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:71`）
+- `verifyRootfsArchiveSha256` — 归档安装前校验归档 SHA-256（`hosts/ohos/src/terminal.rs:83`）
+- `readRootfsSha256` — 要求校验和为 64 位十六进制字符并转小写（`hosts/ohos/src/terminal.rs:661`）
+- `verifyRootfsPayload` — 只校验 `bin/busybox` 的 ELF 架构与当前解释器匹配（`hosts/ohos/src/terminal.rs:723`）
+- `createVrootShell` — 为内嵌 Linux Alpine 创建软件 PTY 启动器（`hosts/ohos/src/terminal.rs:576`）
+- `terminalInfo` — 把 qemu-vroot 列为默认终端（`hosts/ohos/src/terminal.rs:348`）
 - `resolveRuntimeExecutable` — 在显式 executablePath 非空时使用该路径（`hosts/ohos/src/managed_runtime.rs:122`）
-- `runRuntimeCommand` — 在 QEMU-vroot Alpine 内运行一次性命令并等待退出（`hosts/ohos/src/managed_runtime.rs:151`）
+- `runRuntimeCommand` — 在内嵌 Linux Alpine（qemu-vroot 终端）内运行一次性命令并等待退出（`hosts/ohos/src/managed_runtime.rs:151`）
 - `runtimeWorkspaceDir` — 位于 workspaceRoot 下的 `.operit` 与 `managed_runtime` 两级目录并创建目录（`hosts/ohos/src/managed_runtime.rs:116`）
 - `runTool` — 在超时或非零退出时返回含退出码与输出的错误（`hosts/ohos/src/documents.rs:22`）
 - `renderPdf` — 要求 scale 有限且为正（`hosts/ohos/src/documents.rs:92`）
-- `transcribeLocalSpeech` — 经 `transcribeStreamingTransducer` 处理（`hosts/ohos/src/local_inference.rs:26`）
-- `synthesizeLocalSpeech` — 经 `synthesizeTts` 处理（`hosts/ohos/src/local_inference.rs:34`）
-- `loadSherpaLibraries` — 先加载 `libonnxruntime.so` 再加载 `libsherpa-onnx-c-api.so`（`hosts/ohos/src/local_inference.rs:747`）
-- `validateTtsSpeakerId` — 要求 speaker 在 0 到 speakerCount 减 1 之间（`hosts/ohos/src/local_inference.rs:821`）
+- `transcribeLocalSpeech` — 经 `transcribeStreamingTransducer` 处理（`hosts/ohos/src/local_inference.rs:31`）
+- `synthesizeLocalSpeech` — 经 `synthesizeTts` 处理（`hosts/ohos/src/local_inference.rs:39`）
+- `loadSherpaLibraries` — 先加载 `libonnxruntime.so` 再加载 `libsherpa-onnx-c-api.so`（`hosts/ohos/src/local_inference.rs:750`）
+- `validateTtsSpeakerId` — 要求 speaker 在 0 到 speakerCount 减 1 之间（`hosts/ohos/src/local_inference.rs:834`）
 - `supportsSystemSpeech` — 返回 false（`hosts/ohos/src/tts_playback.rs:39`）
 - `speakText` — 返回 API 18 不提供系统 TTS 合成 Host 的错误（`hosts/ohos/src/tts_playback.rs:53`）
 - `supportsClassicListening` — 返回 true（`hosts/ohos/src/bluetooth.rs:53`）
@@ -265,13 +265,13 @@ OhosBluetoothHost 的 `execute` 把命令与参数交给 controller 回调并解
 
 ### vroot rootfs 就绪
 
-1. `isAvailable` 在默认 rootfs 下要求 qemu-vroot 可执行文件、rootfs 归档与校验和文件三者都存在（`hosts/ohos/src/terminal.rs:85`）。
-2. `ensureReady` 在默认 rootfs 下会在 vroot 会话启动前提取 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:95`）。
-3. 归档安装前由 `verifyRootfsArchiveSha256` 校验归档 SHA-256（`hosts/ohos/src/terminal.rs:127`）。
-4. rootfs 不存在时 payload 直接改名为 rootfs（`hosts/ohos/src/terminal.rs:169`）。
-5. 已存在 rootfs 时安装经 apk 做 add --upgrade，不替换用户 rootfs（`hosts/ohos/src/terminal.rs:193`）。
-6. `verifyRootfsPayload` 要求 rootfs 内存在 `bin/busybox`、`sbin/apk`、`usr/bin/python3`、`usr/bin/node`、`usr/bin/uv`、`usr/bin/pnpm`、`usr/bin/tesseract`、`usr/bin/pdftoppm`（`hosts/ohos/src/terminal.rs:866`）。
-7. 安装完成时把校验和写入 `VROOT_INSTALL_MARKER` 的 installing 临时文件再改名为安装标记（`hosts/ohos/src/terminal.rs:231`）。
+1. `isAvailable` 在默认 rootfs 下只要求 rootfs 归档与校验和文件都存在，自定义 rootfs 则要求 `bin/busybox` 存在（`hosts/ohos/src/terminal.rs:65`）。
+2. `ensureReady` 在默认 rootfs 下会在内嵌 Linux 会话启动前安装 checksum 验证的 Alpine rootfs（`hosts/ohos/src/terminal.rs:71`）。
+3. 归档安装前由 `verifyRootfsArchiveSha256` 校验归档 SHA-256（`hosts/ohos/src/terminal.rs:83`）。
+4. rootfs 不存在时先解压到同父目录的暂存临时目录，再整体改名为安装目录（`hosts/ohos/src/terminal.rs:87`）。
+5. 已存在 rootfs 时只核对安装标记的来源校验和，不做 apk 升级、不替换用户 rootfs（`hosts/ohos/src/terminal.rs:79`）。
+6. `verifyRootfsPayload` 只校验 `bin/busybox` 的 ELF 架构与当前解释器匹配，不再逐个要求 apk、python3、node 等文件存在（`hosts/ohos/src/terminal.rs:723`）。
+7. 安装时先把校验和写入暂存目录的 `VROOT_INSTALL_MARKER` 标记，再随暂存目录整体改名为安装目录（`hosts/ohos/src/terminal.rs:88`）。
 
 ### 托管运行时启动
 
@@ -284,8 +284,8 @@ OhosBluetoothHost 的 `execute` 把命令与参数交给 controller 回调并解
 
 ### 本地 TTS 合成到播放
 
-1. `synthesizeLocalSpeech` 经 `synthesizeTts` 处理（`hosts/ohos/src/local_inference.rs:34`）。
-2. TTS 响应 `outputFormat` 为 wav（`hosts/ohos/src/local_inference.rs:592`）。
+1. `synthesizeLocalSpeech` 经 `synthesizeTts` 处理（`hosts/ohos/src/local_inference.rs:39`）。
+2. TTS 响应 `outputFormat` 为 wav（`hosts/ohos/src/local_inference.rs:595`）。
 3. TTS 提供方经 Core 生成 runtime storage 音频，一个 ArkTS `AVPlayer` 拥有播放、暂停、恢复、停止与状态查询（`hosts/ohos/README.md:27`）。
 4. `playAudio` 以 play 命令发送音频路径（`hosts/ohos/src/tts_playback.rs:44`）。
 5. `speechState` 以 state 命令查询当前语音会话状态（`hosts/ohos/src/tts_playback.rs:75`）。
@@ -299,10 +299,10 @@ OhosBluetoothHost 的 `execute` 把命令与参数交给 controller 回调并解
 
 ### Host 组装
 
-1. `createRuntimeHostManager` 接受显式的 `runtimeRoot` 与 `workspaceRoot`（`hosts/ohos/src/lib.rs:47`）。
-2. `HostManager` 由 `withFileSystemWebVisitAndSystemOperationHosts` 组装文件系统、网页访问与系统操作 Host（`hosts/ohos/src/lib.rs:77`）。
-3. 运行时组合以 `withLocalInferenceHost` 注册 `NativeLocalInferenceHost::withSpeech` 包装的 `OhosLocalInferenceHost` 的 new 结果（`hosts/ohos/src/lib.rs:95`）。
-4. 服务发现 Host 是 `ServiceDiscoveryProvider` 的 default 结果（`hosts/ohos/src/lib.rs:100`）。
+1. `createRuntimeHostManager` 接受显式的 `runtimeRoot` 与 `workspaceRoot`（`hosts/ohos/src/lib.rs:52`）。
+2. `HostManager` 由 `withFileSystemWebVisitAndSystemOperationHosts` 组装文件系统、网页访问与系统操作 Host（`hosts/ohos/src/lib.rs:82`）。
+3. 运行时组合以 `withLocalInferenceHost` 注册 `NativeLocalInferenceHost::withSpeech` 包装的 `OhosLocalInferenceHost` 的 new 结果（`hosts/ohos/src/lib.rs:100`）。
+4. 服务发现 Host 是 `ServiceDiscoveryProvider` 的 default 结果（`hosts/ohos/src/lib.rs:105`）。
 
 ## 来源
 
@@ -310,6 +310,7 @@ OhosBluetoothHost 的 `execute` 把命令与参数交给 controller 回调并解
 - `hosts/ohos/Cargo.toml`
 - `hosts/ohos/src/lib.rs`
 - `hosts/ohos/src/terminal.rs`
+- `hosts/ohos/src/linux_terminal.rs`
 - `hosts/ohos/src/managed_runtime.rs`
 - `hosts/ohos/src/filesystem.rs`
 - `hosts/ohos/src/documents.rs`

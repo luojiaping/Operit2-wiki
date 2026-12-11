@@ -8,7 +8,7 @@ date: 2026-11-11
 
 ## 概述
 
-`QuickPluginCreatorDialog` 是实现包管理里“快速创作你的插件”入口的 `StatefulWidget` 对话框（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:9`）。
+`QuickPluginCreatorDialog` 是实现包管理里“快速创作你的插件”入口的 `StatefulWidget` 对话框（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:10`）。
 该入口只做准备工作，不自动生成源码、不自动配置编译器，也不自动安装或发布成品（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:19`）。
 准备完成后需求作为聊天草稿填入输入框，用户发送后才开始与 AI 协作开发（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:19`）。
 现场开发出的插件按本文“首次安装与测试”“同 ID 的修改与更新”“发布与交付”三节的流程处理，步骤通过 `operit_editor` 工具或系统工具 `execute_cli_command` 执行（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:98`）。
@@ -16,8 +16,8 @@ date: 2026-11-11
 
 ## AI 速览
 
-- `QuickPluginCreatorDialog` — 需求对话框（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:9`）
-- `show` — 打开需求对话框并返回确认后的开发需求（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:16`）
+- `QuickPluginCreatorDialog` — 需求对话框（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:10`）
+- `show` — 打开需求对话框并返回确认后的开发需求（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:17`）
 - `runQuickPluginCreatorSetup` — 准备创作资源并核验编辑器状态（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:22`）
 - `QuickPluginCreatorSetupResult` — 准备结果（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:6`）
 - `ensureQuickPluginCreatorSkillVisible` — 确保创作 Skill 对 AI 可见（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:28`）
@@ -26,28 +26,28 @@ date: 2026-11-11
 - `operit_editor` — 平台编辑工具包，开发期执行包命令的入口（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:19`）
 - `Operit 插件开发套件` — 插件创作 Skill，随包携带当前版本 `types/`（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:9`）
 - `api_version` — 新建 ToolPkg 显式声明 `2.0.1`（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:9`）
-- 主入口函数是 `show`（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:16`）
+- 主入口函数是 `show`（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:17`）
 - 数据流向：用户输入需求 → 确认时准备资源 → 需求填为聊天草稿 → 用户发送后开始与 AI 协作开发（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:19`）
-- 准备成功后对话框返回需求字符串（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:72`）
+- 准备成功后对话框返回需求字符串（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:73`）
 
 ## 核心机制
 
 ### 入口实际做什么
 
-对话框标题是“快速创作你的插件”（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:81`）。
-需求输入框是多行文本框，最少 4 行、最多 8 行（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:98`）。
-需求输入框的 `hintText` 举例“做一个可以批量整理下载目录图片并生成索引的工具”（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:102`）。
-需求输入为空时，对话框把 `_requirementError` 置为“请先输入插件需求”并阻止确认（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:53`）。
-输入内容变化时若已有错误提示则清除 `_requirementError`（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:106`）。
-确认时调用 `runQuickPluginCreatorSetup` 准备创作资源（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:61`）。
-准备进行中确认按钮与取消按钮均被禁用，确认按钮显示 `M3LoadingIndicator`（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:130`）。
-取消按钮点击后调用 `Navigator.of(context).pop()` 关闭对话框（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:125`）。
-确认按钮文案是“准备并前往聊天”（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:133`）。
-准备失败时对话框不关闭，停留在当前界面（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:65`）。
-准备失败时对话框在输入框下方以错误色显示 `setupResult` 的 `error`（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:116`）。
-准备成功后对话框返回需求字符串（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:72`）。
-对话框正文写明确认后准备并开放 `Operit 插件开发套件` Skill、启用 `operit_editor` 平台编辑工具包，然后跳转聊天并填入需求草稿（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:92`）。
-对话框正文写明发送草稿后才开始开发，本操作不会自动生成、安装或发布插件（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:92`）。
+对话框标题是“快速创作你的插件”（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:82`）。
+需求输入框是多行文本框，最少 4 行、最多 8 行（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:99`）。
+需求输入框的 `hintText` 举例“做一个可以批量整理下载目录图片并生成索引的工具”（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:103`）。
+需求输入为空时，对话框把 `_requirementError` 置为“请先输入插件需求”并阻止确认（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:54`）。
+输入内容变化时若已有错误提示则清除 `_requirementError`（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:107`）。
+确认时调用 `runQuickPluginCreatorSetup` 准备创作资源（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:62`）。
+准备进行中确认按钮与取消按钮均被禁用，确认按钮显示 `M3LoadingIndicator`（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:131`）。
+取消按钮点击后调用 `Navigator.of(context).pop()` 关闭对话框（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:126`）。
+确认按钮文案是“准备并前往聊天”（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:134`）。
+准备失败时对话框不关闭，停留在当前界面（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:66`）。
+准备失败时对话框在输入框下方以错误色显示 `setupResult` 的 `error`（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:117`）。
+准备成功后对话框返回需求字符串（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:73`）。
+对话框正文写明确认后准备并开放 `Operit 插件开发套件` Skill、启用 `operit_editor` 平台编辑工具包，然后跳转聊天并填入需求草稿（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:93`）。
+对话框正文写明发送草稿后才开始开发，本操作不会自动生成、安装或发布插件（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:93`）。
 
 ### 与 Operit 插件开发套件、operit_editor 的关系
 
@@ -153,10 +153,10 @@ host paths 和 host capabilities 当前并未通过 core command 暴露（`plugi
 
 ## 关键符号
 
-- `QuickPluginCreatorDialog` — 需求对话框（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:9`）
-- `show` — 打开需求对话框并返回确认后的开发需求（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:16`）
-- `_QuickPluginCreatorDialogState` — 对话框状态，持有需求输入控制器、进行中标志、准备结果与错误提示（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:33`）
-- `_confirm` — 校验需求并准备创作资源，成功时返回需求（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:46`）
+- `QuickPluginCreatorDialog` — 需求对话框（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:10`）
+- `show` — 打开需求对话框并返回确认后的开发需求（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:17`）
+- `_QuickPluginCreatorDialogState` — 对话框状态，持有需求输入控制器、进行中标志、准备结果与错误提示（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:34`）
+- `_confirm` — 校验需求并准备创作资源，成功时返回需求（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:47`）
 - `runQuickPluginCreatorSetup` — 准备函数（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:22`）
 - `QuickPluginCreatorSetupResult` — 准备结果（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:6`）
 - `ensureQuickPluginCreatorSkillVisible` — 确保创作 Skill 对 AI 可见（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:28`）
@@ -175,15 +175,15 @@ host paths 和 host capabilities 当前并未通过 core command 暴露（`plugi
 
 ## 调用链
 
-1. 用户在包管理打开“快速创作你的插件”，`QuickPluginCreatorDialog` 的 `show` 打开需求对话框（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:16`）。
-2. 用户输入需求并点击“准备并前往聊天”，`_confirm` 校验需求非空（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:46`）。
-3. 确认处理调用 `runQuickPluginCreatorSetup` 准备创作资源（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:61`）。
+1. 用户在包管理打开“快速创作你的插件”，`QuickPluginCreatorDialog` 的 `show` 打开需求对话框（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:17`）。
+2. 用户输入需求并点击“准备并前往聊天”，`_confirm` 校验需求非空（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:47`）。
+3. 确认处理调用 `runQuickPluginCreatorSetup` 准备创作资源（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:62`）。
 4. `runQuickPluginCreatorSetup` 先调用 `skillRepository` 的 `ensureQuickPluginCreatorSkillVisible`（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:22`）（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:28`）。
 5. 再调用 `packageManager` 的 `enablePackage` 启用 `operit_editor`，并用 `isPackageEnabled` 复核真实启用状态（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:31`）。
 6. 复核未通过时抛出 `StateError`（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:36`）。
 7. 准备流程捕获异常并返回 `success` 为 `false` 的结果（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:46`）。
 8. 复核通过后调用 `ToolPkgCatalogChangeBus` 的 `notifyCatalogChanged` 通知目录变更（`apps/flutter/app/lib/ui/features/packages/screens/QuickPluginCreatorSetupSupport.dart:38`）。
-9. 准备成功后对话框返回需求字符串（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:72`）。
+9. 准备成功后对话框返回需求字符串（`apps/flutter/app/lib/ui/features/packages/dialogs/QuickPluginCreatorDialog.dart:73`）。
 10. 需求作为聊天草稿填入输入框，用户发送后才开始与 AI 协作开发（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:19`）。
 11. 开发前调用 `execute_cli_command` 传入 `["skill", "show", "PackageBuilder"]` 读取 `Skill` 的真实目录与附件位置（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:65`）。
 12. 在已选定的终端会话中确定用户同意使用的可写目录，记为 `<dev_root>`（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:67`）。

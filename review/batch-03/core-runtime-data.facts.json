@@ -72,8 +72,8 @@
     "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:119"
   },
   {
-    "fact": "预览还含 importedFileCount、importedExternalFileCount、detectedDomains。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:124"
+    "fact": "预览还含 importedFileCount、importedExternalFileCount、detectedDomains、issues。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:127"
   },
   {
     "fact": "Operit1SnapshotPreview.detectedDomains 报告源中实际检测到的域，包括恢复时永不采纳的旧域。",
@@ -81,23 +81,23 @@
   },
   {
     "fact": "Operit1DataStoreFilePreview 含 fileName 与 keyCount。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:133"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:134"
   },
   {
-    "fact": "Operit1SnapshotImportResult 含 importedChats、importedMessages、importedTokenUsageRecords、importedTokenStatsModels。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:146"
+    "fact": "Operit1SnapshotImportResult 的 modelConfig 为可选值，另含 completedSections、issues、importedChats、importedMessages。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:145"
   },
   {
-    "fact": "导入结果还计数 importedFiles、importedExternalFiles、importedWorkspaces、importedWorkspaceFiles。",
+    "fact": "导入结果还计数 importedTokenUsageRecords、importedTokenStatsModels、importedFiles、importedExternalFiles、importedWorkspaces、importedWorkspaceFiles。",
     "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:154"
   },
   {
     "fact": "Operit1SnapshotImportResult.importedMemories 计数角色插件实际采纳的记忆记录。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:150"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:153"
   },
   {
     "fact": "Operit1SnapshotImportResult.importedMemoryLinks 计数采纳的记忆链接数，不是源快照中存在的链接数。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:152"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:155"
   },
   {
     "fact": "Operit1SnapshotImportProgress 含 stage、title、detail、progress、active 五个字段。",
@@ -105,235 +105,235 @@
   },
   {
     "fact": "空闲导入进度 stage 为 idle，title 为 等待导入，progress 为 0.0，active 为 false。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:173"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:176"
   },
   {
     "fact": "完成导入进度 stage 为 completed，progress 为 1.0，active 为 false。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:198"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:196"
   },
   {
     "fact": "导入进度流 OPERIT1_SNAPSHOT_IMPORT_PROGRESS_FLOW 是 OnceLock 包裹的 MutableStateFlow<Operit1SnapshotImportProgress>。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:208"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:211"
   },
   {
     "fact": "observeOperit1SnapshotImportProgress 返回导入进度的 StateFlow 供订阅。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:218"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:221"
   },
   {
     "fact": "publishOperit1SnapshotImportProgress 写日志。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:224"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:226"
   },
   {
     "fact": "导入进度经 operit1SnapshotImportProgressFlow().set_value 发布。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:235"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:238"
   },
   {
     "fact": "进度节流在完成数达到总数、首次发布或距上次发布达到 OPERIT1_PROGRESS_REPORT_INTERVAL_MS 时才发布进度。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:274"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:277"
   },
   {
     "fact": "Operit1ModelConfigSnapshotPreview 含 configs、chatConfigId、chatModelId、chatModelIndex。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:291"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:294"
   },
   {
     "fact": "Operit1ModelConfigPreview 含 configId、name、providerTypeId、providerDisplayName、endpoint、modelIds、selectedModelId、selectedModelIndex。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:304"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:307"
   },
   {
     "fact": "Operit1ModelConfigImportResult 含 providerId、providerTypeId、providerName、modelId、importedModelCount、chatBindingUpdated、skippedFields。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:318"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:321"
   },
   {
     "fact": "Operit1SnapshotImportManager 持有 paths、storageHost、storageWriteHost、sqliteHost 四个成员。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:328"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:329"
   },
   {
     "fact": "Operit1SnapshotImportManager::new 接收 RuntimeStorePaths 与三个存储宿主构造导入器。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:335"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:338"
   },
   {
     "fact": "inspectSnapshotSource 从范围可读源解析快照并返回 Operit1SnapshotPreview，含数据库计数。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:351"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:354"
   },
   {
-    "fact": "importSnapshotSource 记录开始与完成日志并返回 Operit1SnapshotImportResult。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:382"
+    "fact": "importSnapshotSource 按 sections 所选部分导入并返回 Operit1SnapshotImportResult。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:388"
   },
   {
-    "fact": "importSnapshotSourceInner 首先发布 parse 阶段进度 0.08。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:415"
+    "fact": "importSnapshotSourceInner 先校验 sections 非空且均为七个有效部分之一，再解析快照，异常内容记入 issues。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:424"
   },
   {
-    "fact": "model_config 阶段进度 0.22，调 importAllModelConfigsFromParsed 迁移全部模型配置。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:427"
+    "fact": "model_config 部分起始进度 0，调 importAllModelConfigsFromParsed 迁移模型配置。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:438"
   },
   {
-    "fact": "structured_preferences 阶段进度 0.36，只调 importSpeechPreferences 迁移语音配置，仅导入 TTS 配置。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:435"
+    "fact": "speech 部分起始进度 1/7，只调 importSpeechPreferences 迁移语音配置，仅导入 TTS 配置。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:439"
   },
   {
-    "fact": "preferences 阶段进度 0.50，调 importDataStorePreferences 迁移偏好设置。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:440"
+    "fact": "preferences 部分起始进度 2/7，调 importDataStorePreferences 迁移偏好设置。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:441"
   },
   {
-    "fact": "files 阶段进度 0.60，调 importSnapshotFiles 迁移资源文件。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:450"
+    "fact": "files 部分起始进度 3/7，调 importSnapshotFiles 迁移资源文件。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:443"
   },
   {
-    "fact": "chats 阶段进度 0.64，调 importChatDatabase 迁移聊天记录，随后调 importTokenStatistics。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:456"
+    "fact": "characters、chats、statistics 部分依次调 importCharactersAndMemory、importChatDatabase、importTokenStatistics，起始进度 4/7、5/7、6/7。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:460"
   },
   {
     "fact": "importSpeechPreferences 只采纳语音配置，旧角色卡、角色组、提示词标签与记忆记录仍留在源数据。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:485"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:480"
   },
   {
     "fact": "inspectModelConfigSnapshotSource 只读模型配置预览。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:495"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:491"
   },
   {
     "fact": "importModelConfigSnapshotSource 按 configId 与 modelId 导入单个模型配置。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:504"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:500"
   },
   {
     "fact": "模型配置的 modelId 须在其 modelIds 内，否则报错。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:532"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:527"
   },
   {
     "fact": "配置的 apiEndpoint 非空，否则报错缺少服务地址。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:538"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:534"
   },
   {
     "fact": "单配置导入用 buildOperit1ProviderProfile 以 DEFAULT_PROVIDER_ID 构建供应商档案。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:541"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:537"
   },
   {
     "fact": "单配置导入调用 ModelConfigManager::replaceDefaultProviderProfile 替换默认供应商档案。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:548"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:544"
   },
   {
     "fact": "单配置导入调用 FunctionalConfigManager::setModelForFunction(FunctionType::CHAT, DEFAULT_PROVIDER_ID, modelId) 绑定聊天功能模型。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:554"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:550"
   },
   {
     "fact": "只统计含非未采纳键的偏好文件，未采纳键由 isOperit1UnadoptedPreferenceKey 过滤。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:583"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:571"
   },
   {
     "fact": "user_preferences 文件先跑 UserPreferencesManager::migratePreferences(1)，再经 UserPreferencesManager::store 写入。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:604"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:589"
   },
   {
     "fact": "api_settings 文件跑 ApiPreferences::migratePreferences(1) 后经 ApiPreferences::store 写入。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:610"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:593"
   },
   {
     "fact": "github_auth 文件先跑 migrateOperit1GitHubUserInfo，再跑 GitHubAuthPreferences::migratePreferences(1)。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:617"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:599"
   },
   {
     "fact": "其余偏好文件默认写入 PreferencesDataStore::newWithStoragePath(self.storageHost.clone(), filePath)。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:622"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:606"
   },
   {
     "fact": "非字符串偏好值经 toTargetNativePreferenceEntry 转为目标原生条目。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:628"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:613"
   },
   {
-    "fact": "ENTRY_USER_PREFERENCES 在写入前还跑 migratePreferences(2) 与 migratePreferences(3)。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:634"
+    "fact": "ENTRY_USER_PREFERENCES 在写入前先做主题偏好迁移与不兼容外观跳过，再跑 migratePreferences(2) 与 migratePreferences(3)。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:617"
   },
   {
     "fact": "导入时 active_theme_config_id 置为 Value::Null，因为导入的普通外观不属于目标已选保存主题。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:646"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:641"
   },
   {
     "fact": "importChatDatabase 经 withStagedOperit1ChatDatabase 暂存聊天库后导入。",
     "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:680"
   },
   {
-    "fact": "聊天解析用 buildChatArchiveFromOperit1Database 从旧库构建归档。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:707"
+    "fact": "聊天解析用 buildChatArchiveFromOperit1Database 从旧库构建归档，单条聊天失败记入 issues。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:708"
   },
   {
-    "fact": "角色与记忆导入由 chats 阶段的 importChatDatabase 内调 importCharactersAndMemory 完成。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:713"
+    "fact": "角色与记忆导入由 characters 部分调 importCharactersAndMemory 完成，并启用已导入角色。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:460"
   },
   {
-    "fact": "归档绑定由 resolveOperit1ArchiveBindings 解析。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:714"
+    "fact": "归档绑定由 resolveOperit1ArchiveBindings 解析，失败记入 issues 不中断聊天导入。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:715"
   },
   {
-    "fact": "聊天归档经 ChatHistoryManager::importChatArchiveWithProgress 写入并带进度回调。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:739"
+    "fact": "聊天归档经 ChatHistoryManager::importChatArchiveWithSkipped 写入，带进度与跳过回调，失败聊天记入 issues。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:725"
   },
   {
-    "fact": "归档绑定由 publishOperit1ArchiveBindings 发布。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:755"
+    "fact": "归档绑定仅对未跳过的聊天逐个由 publishOperit1ArchiveBindings 发布，失败记入 issues。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:736"
   },
   {
-    "fact": "导入返回 (chatCount, messageCount, memoryCount, linkCount)。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:771"
+    "fact": "importChatDatabase 返回 (chatCount, messageCount)。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:740"
   },
   {
     "fact": "importTokenStatistics 仅当源 schema 为 Operit1RoomSchemaVersion::V21 时导入，否则返回 (0, 0)。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:779"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:747"
   },
   {
     "fact": "token 用量从 token_usage_records 表按 importKey、occurredAtMs、configId、provider、model、requestCount 与各 token 列读取。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:790"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:757"
   },
   {
     "fact": "token 用量行经 UsageStatisticsStore::recordTokenUsage 写入。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:808"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:779"
   },
   {
     "fact": "定价模型行经 statisticsStore.upsertTokenStatsModel 写入。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:823"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:798"
   },
   {
     "fact": "importSnapshotFiles 按 buildSnapshotFileCopyPlan 逐条复制快照文件。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:866"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:846"
   },
   {
-    "fact": "文件复制经 copyEntriesTo 逐条回调，由 writeArchiveReaderToStorage 写入目标存储。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:882"
+    "fact": "文件复制逐条经 writeArchiveEntryToStorage 写入目标存储，单条失败记入 issues 并继续。",
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:852"
   },
   {
     "fact": "文件导入结果 Operit1SnapshotFileImportResult 含 importedFiles、importedExternalFiles、importedWorkspaces、importedWorkspaceFiles。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:916"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:848"
   },
   {
     "fact": "暂存条目经 writeArchiveEntryToStorage 写入暂存路径，操作完成后经 storageHost.delete 删除。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:935"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:892"
   },
   {
     "fact": "SQLite 边车条目仅当快照中存在对应条目时才暂存。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:952"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:908"
   },
   {
     "fact": "聊天数据库条目 ENTRY_DATABASE 暂存到 OPERIT1_SNAPSHOT_SQLITE_INSPECTION_PATH。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:969"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:925"
   },
   {
     "fact": "暂存的聊天库经 sqliteHost.openSqliteDatabase 打开，再经 prepareOperit1RoomImport 规范化。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:986"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:940"
   },
   {
     "fact": "databaseCounts 经暂存库统计聊天与消息行数。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:997"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:953"
   },
   {
     "fact": "Operit1SnapshotImportManager.rs 末尾用 include! 引入 6 个 operit1 子文件：ModelMigration、PreferenceMigration、CharacterCards、ChatMigration、MemoryStorage、Parsing。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:1006"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:960"
   },
   {
     "fact": "Operit1SnapshotImportManager.rs 末尾还用 include! 引入 Operit1CharacterPluginMigration.rs。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:1016"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:971"
   },
   {
     "fact": "测试模块 snapshot_import_tests 位于 operit1/Operit1SnapshotImportTests.rs。",
-    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:1012"
+    "ref": "core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:968"
   },
   {
     "fact": "AgreementPreferences.rs 全文件只有一行 pub struct AgreementPreferences;，无字段、无方法。",
