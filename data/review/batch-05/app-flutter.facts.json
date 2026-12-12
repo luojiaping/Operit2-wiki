@@ -4,7 +4,7 @@
     "ref": "apps/flutter/app/pubspec.yaml:1"
   },
   {
-    "fact": "Flutter 应用的 version 是 2.0.0+67",
+    "fact": "Flutter 应用的 version 是 2.0.0+69",
     "ref": "apps/flutter/app/pubspec.yaml:19"
   },
   {
@@ -24,7 +24,7 @@
     "ref": "apps/flutter/app/README.md:4"
   },
   {
-    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.16",
+    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.17",
     "ref": "apps/flutter/app/.fvmrc:2"
   },
   {
@@ -281,7 +281,7 @@
   },
   {
     "fact": "OperitApp 是 StatefulWidget，位于 lib/ui/main/OperitApp.dart",
-    "ref": "apps/flutter/app/lib/ui/main/OperitApp.dart:20"
+    "ref": "apps/flutter/app/lib/ui/main/OperitApp.dart:21"
   },
   {
     "fact": "operit_ui 包名为 operit_ui，版本 0.1.0",

@@ -161,7 +161,7 @@
   },
   {
     "fact": "importSkillArchiveBytes 把 zip 字节解到以 .import_tmp_ 开头的临时目录",
-    "ref": "core/crates/persistence/store/src/ExtensionStore.rs:35"
+    "ref": "core/crates/persistence/store/src/ExtensionStore.rs:34"
   },
   {
     "fact": "importSkillArchiveBytes 在导入完成后删除临时目录",

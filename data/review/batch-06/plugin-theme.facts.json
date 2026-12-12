@@ -329,43 +329,43 @@
  },
  {
   "fact": "`moss_atelier` 的 `toolpkg_id` 为 `com.operit.moss_atelier`，`version` 为 `0.1.0`，`api_version` 为 `2.0.0`",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:4"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:3"
  },
  {
   "fact": "`moss_atelier` 的中文显示名为苔庭，英文显示名为 Moss Atelier",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:8"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:7"
  },
  {
   "fact": "示例包的 `enabled_by_default` 为 false",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:18"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:17"
  },
  {
   "fact": "中文描述为苔绿与暖砂两套外观模板，配有完整明暗配色、柔和背景与悬浮输入框",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:12"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:11"
  },
  {
   "fact": "示例包的 `themes` 包含 `moss` 模板",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:29"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:28"
  },
  {
   "fact": "第二套模板的 `id` 为 `dune`",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:45"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:47"
  },
  {
   "fact": "`moss` 模板的 `path` 为 `templates/moss/theme.json`，`preview` 为 `templates/moss/preview.png`",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:30"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:29"
  },
  {
   "fact": "模板资源清单登记 `theme.json`（`application/json`）、`preview.png`（`image/png`）、`assets/images/ambient.png`（`image/png`）三项",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:38"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:37"
  },
  {
   "fact": "`dune` 模板的 `path` 为 `templates/dune/theme.json`，`preview` 为 `templates/dune/preview.png`",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:46"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:48"
  },
  {
   "fact": "第二套模板的资源清单也是 `theme.json`、`preview.png`、`assets/images/ambient.png` 三项",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:56"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:57"
  },
  {
   "fact": "气泡贴图编辑以完整原图为固定编辑区，支持缩放、平移和恢复完整显示",

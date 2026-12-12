@@ -110,7 +110,7 @@ date: 2026-11-11
 - `moss_atelier` 的 `api_version` 为 `2.0.0`。`plugins/packages/external/moss_atelier/manifest.json:5`
 - character_cards 的 `logo` 字段取值为 `package_logo`。`plugins/packages/buildin/character_cards/manifest.json:16`
 - character_cards 的 `resources` 包含键为 `package_logo` 的资源。`plugins/packages/buildin/character_cards/manifest.json:26`
-- character_cards 的 `enabled_by_default` 为 true。`plugins/packages/buildin/character_cards/manifest.json:17`
+- character_cards 的 `enabled_by_default` 为 false。`plugins/packages/buildin/character_cards/manifest.json:17`
 - `workflow` 的 `enabled_by_default` 为 false。`plugins/packages/buildin/workflow/manifest.json:17`
 - moss_atelier 的 `enabled_by_default` 为 false。`plugins/packages/external/moss_atelier/manifest.json:17`
 - character_cards 声明 wasm 模块 `usearch`，`abi` 为 `memory`。`plugins/packages/buildin/character_cards/manifest.json:46`

@@ -73,7 +73,7 @@ importBundledExternalSkill 校验随包 SKILL.md 的 name 与请求的 Skill 名
 `ensureBuiltinSkills` 安装缺失的内置 Skill，安装后对 AI 隐藏，保留已有安装与开关（`core/crates/tool/services/src/tools/skill/SkillManager.rs:208`）。
 `bundledSkillNeedsUpdate` 逐文件比对随包资产与已安装 Skill，无随包更新源时返回 None（`core/crates/tool/services/src/tools/skill/SkillManager.rs:276`）。
 `importSkillArchiveBytes` 把 zip 字节解到临时目录（`core/crates/tool/services/src/tools/skill/SkillManager.rs:496`）。
-临时目录名以 `.import_tmp_` 开头（`core/crates/persistence/store/src/ExtensionStore.rs:35`）。
+临时目录名以 `.import_tmp_` 开头（`core/crates/persistence/store/src/ExtensionStore.rs:34`）。
 `importSkillArchiveBytes` 在导入完成后删除临时目录（`core/crates/tool/services/src/tools/skill/SkillManager.rs:528`）。
 importSkillArchiveBytesInner 调用 `unzipBytesToDirectory` 解压 zip（`core/crates/tool/services/src/tools/skill/SkillManager.rs:541`）。
 zip 解压用 `enclosed_name` 校验条目，指向目标目录外的条目被拒绝（`core/crates/tool/services/src/tools/skill/SkillManager.rs:838`）。

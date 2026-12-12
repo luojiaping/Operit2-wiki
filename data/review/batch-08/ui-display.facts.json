@@ -69,7 +69,7 @@
   },
   {
     "fact": "客户端解析 `label` 时依次选择完整语言标签、语言代码、`default`、`en`、首个声明文本。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:168"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:165"
   },
   {
     "fact": "没有声明文本时显示原始工具名。",

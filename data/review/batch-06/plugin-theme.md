@@ -13,8 +13,8 @@ date: 2026-11-11
 - 模板只是创建源：应用模板时烘焙成独立命名的 ThemeConfig，后续渲染只读配置与已复制的外观资源，不再依赖来源插件是否安装。(docs/theme-v1-contract.md:51)
 - 模板的视觉定义由 `theme-v1.schema.json` 约束，模板声明由 `theme-template.schema.json` 约束。(docs/theme-v1-contract.md:5)
 - 本页写 manifest 用法与安装同步，schema 本身的约束细节见 [[core-plugin-theme|插件——主题 v1 契约]]，包管理总貌见 [[plugin-toolpkg-overview|插件——ToolPkg 总览]]。(docs/theme-v1-contract.md:5)
-- 内置例子包含 `moss` 模板。(plugins/packages/external/moss_atelier/manifest.json:29)
-- 内置例子还包含 `dune` 模板。(plugins/packages/external/moss_atelier/manifest.json:45)
+- 内置例子包含 `moss` 模板。(plugins/packages/external/moss_atelier/manifest.json:28)
+- 内置例子还包含 `dune` 模板。(plugins/packages/external/moss_atelier/manifest.json:47)
 
 ## AI 速览
 
@@ -109,16 +109,16 @@ date: 2026-11-11
 
 ### moss_atelier：两套模板的例子
 
-- `moss_atelier` 的 `toolpkg_id` 为 `com.operit.moss_atelier`，`version` 为 `0.1.0`，`api_version` 为 `2.0.0`。(plugins/packages/external/moss_atelier/manifest.json:4)
-- `moss_atelier` 的中文显示名为苔庭，英文显示名为 Moss Atelier。(plugins/packages/external/moss_atelier/manifest.json:8)
-- `moss_atelier` 的中文描述为苔绿与暖砂两套外观模板，配有完整明暗配色、柔和背景与悬浮输入框。(plugins/packages/external/moss_atelier/manifest.json:3)
-- 示例包的 `enabled_by_default` 为 false。(plugins/packages/external/moss_atelier/manifest.json:18)
-- 示例包的 `themes` 包含 `moss` 模板。(plugins/packages/external/moss_atelier/manifest.json:29)
-- 第二套模板的 `id` 为 `dune`。(plugins/packages/external/moss_atelier/manifest.json:45)
-- `moss` 模板的 `path` 为 `templates/moss/theme.json`，`preview` 为 `templates/moss/preview.png`。(plugins/packages/external/moss_atelier/manifest.json:30)
-- 模板资源清单登记 `theme.json`（`application/json`）、`preview.png`（`image/png`）、`assets/images/ambient.png`（`image/png`）三项。(plugins/packages/external/moss_atelier/manifest.json:38)
-- `dune` 模板的 `path` 为 `templates/dune/theme.json`，`preview` 为 `templates/dune/preview.png`。(plugins/packages/external/moss_atelier/manifest.json:46)
-- 第二套模板的资源清单也是 `theme.json`、`preview.png`、`assets/images/ambient.png` 三项。(plugins/packages/external/moss_atelier/manifest.json:56)
+- `moss_atelier` 的 `toolpkg_id` 为 `com.operit.moss_atelier`，`version` 为 `0.1.0`，`api_version` 为 `2.0.0`。(plugins/packages/external/moss_atelier/manifest.json:3)
+- `moss_atelier` 的中文显示名为苔庭，英文显示名为 Moss Atelier。(plugins/packages/external/moss_atelier/manifest.json:7)
+- moss_atelier 的中文描述为苔绿与暖砂两套外观模板，配有完整明暗配色、柔和背景与悬浮输入框。(plugins/packages/external/moss_atelier/manifest.json:11)
+- 示例包的 `enabled_by_default` 为 false。(plugins/packages/external/moss_atelier/manifest.json:17)
+- 示例包的 `themes` 包含 `moss` 模板。(plugins/packages/external/moss_atelier/manifest.json:28)
+- 第二套模板的 `id` 为 `dune`。(plugins/packages/external/moss_atelier/manifest.json:47)
+- `moss` 模板的 `path` 为 `templates/moss/theme.json`，`preview` 为 `templates/moss/preview.png`。(plugins/packages/external/moss_atelier/manifest.json:29)
+- 模板资源清单登记 `theme.json`（`application/json`）、`preview.png`（`image/png`）、`assets/images/ambient.png`（`image/png`）三项。(plugins/packages/external/moss_atelier/manifest.json:37)
+- `dune` 模板的 `path` 为 `templates/dune/theme.json`，`preview` 为 `templates/dune/preview.png`。(plugins/packages/external/moss_atelier/manifest.json:48)
+- 第二套模板的资源清单也是 `theme.json`、`preview.png`、`assets/images/ambient.png` 三项。(plugins/packages/external/moss_atelier/manifest.json:57)
 
 ### Studio 预览与导出协议
 
