@@ -328,99 +328,99 @@
     "ref": "apps/android-module/src/Runtime.rs:159"
   },
   {
-    "fact": "已安装 rootfs 与模块校验和不一致时拒绝安装并保留已有环境",
-    "ref": "apps/android-module/src/Runtime.rs:197"
+    "fact": "rootfs 标记存在但已安装 rootfs 目录缺失时拒绝安装，要求先检查已有环境",
+    "ref": "apps/android-module/src/Runtime.rs:191"
   },
   {
     "fact": "无 rootfs 标记且已存在未提交 rootfs 时拒绝安装",
-    "ref": "apps/android-module/src/Runtime.rs:203"
+    "ref": "apps/android-module/src/Runtime.rs:195"
   },
   {
     "fact": "打包的 rootfs 校验和不匹配时拒绝安装",
-    "ref": "apps/android-module/src/Runtime.rs:216"
+    "ref": "apps/android-module/src/Runtime.rs:208"
   },
   {
     "fact": "rootfs 用模块自带的 liboperit_busybox.so 解压",
-    "ref": "apps/android-module/src/Runtime.rs:220"
+    "ref": "apps/android-module/src/Runtime.rs:212"
   },
   {
     "fact": "运行时可执行文件 busybox、bash、proot、loader 以符号链接指向模块库目录中的对应 .so",
-    "ref": "apps/android-module/src/Runtime.rs:236"
+    "ref": "apps/android-module/src/Runtime.rs:228"
   },
   {
     "fact": "环境变量 OPERIT_ANDROID_RUNTIME_DIR 指向运行时目录",
-    "ref": "apps/android-module/src/Runtime.rs:269"
+    "ref": "apps/android-module/src/Runtime.rs:261"
   },
   {
     "fact": "特权生命周期入口要求进程 euid 为 0，否则拒绝启动",
-    "ref": "apps/android-module/src/Runtime.rs:298"
+    "ref": "apps/android-module/src/Runtime.rs:290"
   },
   {
     "fact": "run 要求 model 与 language 均非空",
-    "ref": "apps/android-module/src/Runtime.rs:301"
+    "ref": "apps/android-module/src/Runtime.rs:293"
   },
   {
     "fact": "run 要求数据根目录为绝对路径",
-    "ref": "apps/android-module/src/Runtime.rs:306"
+    "ref": "apps/android-module/src/Runtime.rs:298"
   },
   {
     "fact": "run 以 run/core.lock 的排他锁保证同一模块 Core 只运行一份",
-    "ref": "apps/android-module/src/Runtime.rs:317"
+    "ref": "apps/android-module/src/Runtime.rs:309"
   },
   {
     "fact": "run 退出时删除 run/client.json、客户端凭证与 run/core.pid",
-    "ref": "apps/android-module/src/Runtime.rs:329"
+    "ref": "apps/android-module/src/Runtime.rs:321"
   },
   {
     "fact": "模块默认创建 identity-module 身份，bootstrap 的 confirmed 为 true，activeIdentityId 指向该身份",
-    "ref": "apps/android-module/src/Runtime.rs:356"
+    "ref": "apps/android-module/src/Runtime.rs:348"
   },
   {
     "fact": "身份 id 必须以 identity- 开头且仅含小写字母、数字与连字符",
-    "ref": "apps/android-module/src/Runtime.rs:367"
+    "ref": "apps/android-module/src/Runtime.rs:359"
   },
   {
     "fact": "bootstrap 的 runtimeRoot 与 workspaceRoot 与派生路径不一致时拒绝启动",
-    "ref": "apps/android-module/src/Runtime.rs:374"
+    "ref": "apps/android-module/src/Runtime.rs:366"
   },
   {
     "fact": "Core 经 PlatformRuntimeFactory 的 startBridge 以 StartupMetadata::AndroidPrivileged 启动",
-    "ref": "apps/android-module/src/Runtime.rs:384"
+    "ref": "apps/android-module/src/Runtime.rs:376"
   },
   {
     "fact": "特权启动元数据包含 model、language 与 secrets 目录",
-    "ref": "apps/android-module/src/Runtime.rs:390"
+    "ref": "apps/android-module/src/Runtime.rs:382"
   },
   {
     "fact": "Core 监听回环地址 127.0.0.1 的临时端口",
-    "ref": "apps/android-module/src/Runtime.rs:393"
+    "ref": "apps/android-module/src/Runtime.rs:385"
   },
   {
     "fact": "客户端 token 由 OsRng 生成 32 字节随机数并编码为十六进制",
-    "ref": "apps/android-module/src/Runtime.rs:395"
+    "ref": "apps/android-module/src/Runtime.rs:387"
   },
   {
     "fact": "ModuleEndpoint 的 protocol 为 1",
-    "ref": "apps/android-module/src/Runtime.rs:398"
+    "ref": "apps/android-module/src/Runtime.rs:390"
   },
   {
     "fact": "运行中的模块拒绝修改 runtimeRoot、workspaceRoot、activeIdentityId 与 confirmed",
-    "ref": "apps/android-module/src/Runtime.rs:418"
+    "ref": "apps/android-module/src/Runtime.rs:410"
   },
   {
     "fact": "Core 注册 SIGTERM 与 SIGINT 信号处理为 terminate",
-    "ref": "apps/android-module/src/Runtime.rs:463"
+    "ref": "apps/android-module/src/Runtime.rs:455"
   },
   {
     "fact": "Core 就绪后状态为 ready，说明独立模块 Core 正在回环上监听",
-    "ref": "apps/android-module/src/Runtime.rs:468"
+    "ref": "apps/android-module/src/Runtime.rs:460"
   },
   {
     "fact": "Core 由 LocalRuntimeTransport 的 serve 提供服务",
-    "ref": "apps/android-module/src/Runtime.rs:472"
+    "ref": "apps/android-module/src/Runtime.rs:464"
   },
   {
     "fact": "Core 退出时调用 application.shutdownNow()",
-    "ref": "apps/android-module/src/Runtime.rs:479"
+    "ref": "apps/android-module/src/Runtime.rs:471"
   }
 ]

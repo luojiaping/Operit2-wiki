@@ -23,14 +23,14 @@ Android 平台能力的具体实现继续放在 `hosts/android`（`apps/android-
 - `ModuleMain` 的 `main` — 模块入口函数，要求恰好 5 个参数（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:11`）
 - `runRuntime` — JNI 入口，启动特权 Core（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:30`）
 - `Java_app_operit_ModuleMain_runRuntime` — Rust 侧 JNI 实现（`apps/android-module/src/Runtime.rs:27`）
-- `run` — 特权生命周期入口（`apps/android-module/src/Runtime.rs:291`）
-- `run_core` — 装配 Core、发布客户端凭证并提供服务（`apps/android-module/src/Runtime.rs:336`）
+- `run` — 特权生命周期入口（`apps/android-module/src/Runtime.rs:283`）
+- `run_core` — 装配 Core、发布客户端凭证并提供服务（`apps/android-module/src/Runtime.rs:328`）
 - `prepare_environment` — 校验 rootfs 并部署运行时环境（`apps/android-module/src/Runtime.rs:169`）
 - `publish_client` — 向应用沙箱发布客户端凭证（`apps/android-module/src/Runtime.rs:109`）
 - `private_dir` — 创建权限 0o700 的私有目录并拒绝符号链接（`apps/android-module/src/Runtime.rs:136`）
 - `write_private` — 以 0o600 临时文件加 rename 提交控制文件（`apps/android-module/src/Runtime.rs:148`）
-- `ModuleEndpoint` — 客户端连接端点，protocol 为 1（`apps/android-module/src/Runtime.rs:398`）
-- PlatformRuntimeFactory 的 `startBridge` — 以特权元数据启动 Core（`apps/android-module/src/Runtime.rs:384`）
+- `ModuleEndpoint` — 客户端连接端点，protocol 为 1（`apps/android-module/src/Runtime.rs:390`）
+- PlatformRuntimeFactory 的 `startBridge` — 以特权元数据启动 Core（`apps/android-module/src/Runtime.rs:376`）
 - `operit-host-ctl` — 模块 supervisor 与客户端控制脚本（`apps/android-module/package/service.sh:6`）
 - customize.sh — 安装脚本，安装前校验 payload 校验和（`apps/android-module/package/customize.sh:21`）
 - service.sh — 开机启动 supervisor（`apps/android-module/package/service.sh:6`）
@@ -39,7 +39,7 @@ Android 平台能力的具体实现继续放在 `hosts/android`（`apps/android-
 - build.py — 模块构建器，默认输出 build/module-arm64-v8a/（`apps/android-module/build.py:23`）
 - module.prop — 模块元数据，id 为 `operit2`（`apps/android-module/package/module.prop:1`）
 - 主入口函数是 `ModuleMain` 的 `main`（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:11`）。
-- Core 在回环地址监听临时端口（`apps/android-module/src/Runtime.rs:393`）。
+- Core 在回环地址监听临时端口（`apps/android-module/src/Runtime.rs:385`）。
 - Flutter Activity 连接模块启动的 Core（`apps/android-module/README.md:58`）。
 
 ## 核心机制
@@ -58,7 +58,7 @@ Android 平台能力的具体实现继续放在 `hosts/android`（`apps/android-
 
 模块具有 Root 执行环境，系统能力通过 Host 接口提供（`apps/android-module/README.md:3`）。
 `ModuleMain` 的 `main` 校验进程 UID 为 0，否则拒绝启动（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:13`）。
-特权生命周期入口要求进程 euid 为 0，否则拒绝启动（`apps/android-module/src/Runtime.rs:298`）。
+特权生命周期入口要求进程 euid 为 0，否则拒绝启动（`apps/android-module/src/Runtime.rs:290`）。
 Android Host 以真实 Root UID 装配 Core（`apps/android-module/README.md:58`）。
 Root Core 由模块服务启动（`apps/android-module/README.md:54`）。
 模块安装需要已有启用的 KernelSU mounting metamodule，安装后重启（`apps/android-module/README.md:52`）。
@@ -117,30 +117,30 @@ service.sh 以 operit-host-ctl start 启动模块 supervisor，日志写入 `/da
 ModuleMain 的 `main` 要求恰好 5 个参数：deployment、data root、model、language 与 client UID（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:14`）。
 模块入口从部署目录加载 `system/app/Operit/lib/arm64/liboperit_flutter_bridge.so`（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:17`）。
 入口调用 JNI `runRuntime` 启动 Core，失败时以 `exitProcess(1)` 退出（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:20`）。
-`run` 要求 model 与 language 均非空（`apps/android-module/src/Runtime.rs:301`）。
-`run` 要求数据根目录为绝对路径（`apps/android-module/src/Runtime.rs:306`）。
-`run` 以 `run/core.lock` 的排他锁保证同一模块 Core 只运行一份（`apps/android-module/src/Runtime.rs:317`）。
-模块默认创建 `identity-module` 身份，bootstrap 的 confirmed 为 true，activeIdentityId 指向该身份（`apps/android-module/src/Runtime.rs:356`）。
-身份 id 必须以 `identity-` 开头且仅含小写字母、数字与连字符（`apps/android-module/src/Runtime.rs:367`）。
-bootstrap 的 `runtimeRoot` 与 `workspaceRoot` 与派生路径不一致时拒绝启动（`apps/android-module/src/Runtime.rs:374`）。
-Core 经 PlatformRuntimeFactory 的 `startBridge` 以 `StartupMetadata::AndroidPrivileged` 启动（`apps/android-module/src/Runtime.rs:384`）。
-特权启动元数据包含 model、language 与 secrets 目录（`apps/android-module/src/Runtime.rs:390`）。
-无 rootfs 标记且已存在未提交 rootfs 时拒绝安装（`apps/android-module/src/Runtime.rs:203`）。
-打包的 rootfs 校验和不匹配时拒绝安装（`apps/android-module/src/Runtime.rs:216`）。
-rootfs 用模块自带的 `liboperit_busybox.so` 解压（`apps/android-module/src/Runtime.rs:220`）。
-运行时可执行文件 busybox、bash、proot、loader 以符号链接指向模块库目录中的对应 .so（`apps/android-module/src/Runtime.rs:236`）。
-环境变量 `OPERIT_ANDROID_RUNTIME_DIR` 指向运行时目录（`apps/android-module/src/Runtime.rs:269`）。
-Core 监听回环地址 127.0.0.1 的临时端口（`apps/android-module/src/Runtime.rs:393`）。
-客户端 token 由 `OsRng` 生成 32 字节随机数并编码为十六进制（`apps/android-module/src/Runtime.rs:395`）。
-`ModuleEndpoint` 的 protocol 为 1（`apps/android-module/src/Runtime.rs:398`）。
+`run` 要求 model 与 language 均非空（`apps/android-module/src/Runtime.rs:293`）。
+`run` 要求数据根目录为绝对路径（`apps/android-module/src/Runtime.rs:298`）。
+`run` 以 `run/core.lock` 的排他锁保证同一模块 Core 只运行一份（`apps/android-module/src/Runtime.rs:309`）。
+模块默认创建 `identity-module` 身份，bootstrap 的 confirmed 为 true，activeIdentityId 指向该身份（`apps/android-module/src/Runtime.rs:348`）。
+身份 id 必须以 `identity-` 开头且仅含小写字母、数字与连字符（`apps/android-module/src/Runtime.rs:359`）。
+bootstrap 的 `runtimeRoot` 与 `workspaceRoot` 与派生路径不一致时拒绝启动（`apps/android-module/src/Runtime.rs:366`）。
+Core 经 PlatformRuntimeFactory 的 `startBridge` 以 `StartupMetadata::AndroidPrivileged` 启动（`apps/android-module/src/Runtime.rs:376`）。
+特权启动元数据包含 model、language 与 secrets 目录（`apps/android-module/src/Runtime.rs:382`）。
+无 rootfs 标记且已存在未提交 rootfs 时拒绝安装（`apps/android-module/src/Runtime.rs:195`）。
+打包的 rootfs 校验和不匹配时拒绝安装（`apps/android-module/src/Runtime.rs:208`）。
+rootfs 用模块自带的 `liboperit_busybox.so` 解压（`apps/android-module/src/Runtime.rs:212`）。
+运行时可执行文件 busybox、bash、proot、loader 以符号链接指向模块库目录中的对应 .so（`apps/android-module/src/Runtime.rs:228`）。
+环境变量 `OPERIT_ANDROID_RUNTIME_DIR` 指向运行时目录（`apps/android-module/src/Runtime.rs:261`）。
+Core 监听回环地址 127.0.0.1 的临时端口（`apps/android-module/src/Runtime.rs:385`）。
+客户端 token 由 `OsRng` 生成 32 字节随机数并编码为十六进制（`apps/android-module/src/Runtime.rs:387`）。
+`ModuleEndpoint` 的 protocol 为 1（`apps/android-module/src/Runtime.rs:390`）。
 `publish_client` 仅在 UID 属于 10000..100000 且拥有 /data/user/0/app.operit.module 沙箱时发布客户端凭证（`apps/android-module/src/Runtime.rs:112`）。
 客户端凭证写入 /data/user/0/app.operit.module/files/host-runtime/client.json（`apps/android-module/src/Runtime.rs:124`）。
-运行中的模块拒绝修改 `runtimeRoot`、`workspaceRoot`、`activeIdentityId` 与 `confirmed`（`apps/android-module/src/Runtime.rs:418`）。
-Core 注册 SIGTERM 与 SIGINT 信号处理为 `terminate`（`apps/android-module/src/Runtime.rs:463`）。
-Core 就绪后状态为 ready，说明独立模块 Core 正在回环上监听（`apps/android-module/src/Runtime.rs:468`）。
-Core 由 LocalRuntimeTransport 的 `serve` 提供服务（`apps/android-module/src/Runtime.rs:472`）。
-Core 退出时调用 `application.shutdownNow()`（`apps/android-module/src/Runtime.rs:479`）。
-`run` 退出时删除 `run/client.json`、客户端凭证与 `run/core.pid`（`apps/android-module/src/Runtime.rs:329`）。
+运行中的模块拒绝修改 `runtimeRoot`、`workspaceRoot`、`activeIdentityId` 与 `confirmed`（`apps/android-module/src/Runtime.rs:410`）。
+Core 注册 SIGTERM 与 SIGINT 信号处理为 `terminate`（`apps/android-module/src/Runtime.rs:455`）。
+Core 就绪后状态为 ready，说明独立模块 Core 正在回环上监听（`apps/android-module/src/Runtime.rs:460`）。
+Core 由 LocalRuntimeTransport 的 `serve` 提供服务（`apps/android-module/src/Runtime.rs:464`）。
+Core 退出时调用 `application.shutdownNow()`（`apps/android-module/src/Runtime.rs:471`）。
+`run` 退出时删除 `run/client.json`、客户端凭证与 `run/core.pid`（`apps/android-module/src/Runtime.rs:321`）。
 `private_dir` 创建权限 0o700 的私有目录并拒绝符号链接（`apps/android-module/src/Runtime.rs:136`）。
 `write_private` 以 0o600 临时文件加 rename 提交控制文件（`apps/android-module/src/Runtime.rs:148`）。
 状态写入数据根目录的 `run/status.json`（`apps/android-module/src/Runtime.rs:159`）。
@@ -156,7 +156,7 @@ Flutter Activity 连接模块启动的 Core（`apps/android-module/README.md:58`
 模块业务数据根目录为 `/data/adb/operit2`（`apps/android-module/package/operit-host-ctl:4`）。
 普通 App（`app.operit`）与模块客户端（`app.operit.module`）可以同时安装和运行，无需卸载普通 App（`apps/android-module/README.md:56`）。
 旧版同包名模块 APK 必须重新构建；从旧模块升级后，数据分区中的普通 App 可以继续保留，不自动迁移其数据（`apps/android-module/README.md:56`）。
-已安装 rootfs 与模块校验和不一致时拒绝安装并保留已有环境（`apps/android-module/src/Runtime.rs:196`）。
+rootfs 标记存在但已安装 rootfs 目录缺失时拒绝安装，要求先检查已有环境（`apps/android-module/src/Runtime.rs:191`）。
 uninstall.sh 仅调用 operit-host-ctl stop 停止 Core（`apps/android-module/package/uninstall.sh:4`）。
 `stop` 完成后报告系统客户端挂载与用户数据均保留（`apps/android-module/package/operit-host-ctl:103`）。
 `status` 子命令输出 `/data/adb/operit2/run/status.json`（`apps/android-module/package/operit-host-ctl:107`）。
@@ -167,18 +167,18 @@ uninstall.sh 仅调用 operit-host-ctl stop 停止 Core（`apps/android-module/p
 - `ModuleMain` 的 `main` — 入口函数，要求 5 个参数（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:11`）
 - `runRuntime` — JNI 入口声明，参数为 deployment、dataRoot、model、language、clientUid（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:30`）
 - `Java_app_operit_ModuleMain_runRuntime` — Rust 侧 JNI 实现（`apps/android-module/src/Runtime.rs:27`）
-- `run` — 特权生命周期入口（`apps/android-module/src/Runtime.rs:291`）
-- `run_core` — Core 装配与服务入口（`apps/android-module/src/Runtime.rs:336`）
+- `run` — 特权生命周期入口（`apps/android-module/src/Runtime.rs:283`）
+- `run_core` — Core 装配与服务入口（`apps/android-module/src/Runtime.rs:328`）
 - `prepare_environment` — rootfs 校验与运行时环境部署（`apps/android-module/src/Runtime.rs:169`）
 - `publish_client` — 客户端凭证发布（`apps/android-module/src/Runtime.rs:109`）
 - `private_dir` — 私有目录创建（`apps/android-module/src/Runtime.rs:136`）
 - `write_private` — 控制文件原子提交（`apps/android-module/src/Runtime.rs:148`）
 - `status` — 生命周期状态写入（`apps/android-module/src/Runtime.rs:159`）
 - `terminate` — 信号处理函数，置位 STOPPING（`apps/android-module/src/Runtime.rs:104`）
-- `ModuleEndpoint` — 客户端连接端点（`apps/android-module/src/Runtime.rs:398`）
-- PlatformRuntimeFactory 的 `startBridge` — Core 启动（`apps/android-module/src/Runtime.rs:384`）
-- `StartupMetadata::AndroidPrivileged` — 特权启动元数据（`apps/android-module/src/Runtime.rs:387`）
-- LocalRuntimeTransport 的 `serve` — Core 服务循环（`apps/android-module/src/Runtime.rs:472`）
+- `ModuleEndpoint` — 客户端连接端点（`apps/android-module/src/Runtime.rs:390`）
+- PlatformRuntimeFactory 的 `startBridge` — Core 启动（`apps/android-module/src/Runtime.rs:376`）
+- `StartupMetadata::AndroidPrivileged` — 特权启动元数据（`apps/android-module/src/Runtime.rs:379`）
+- LocalRuntimeTransport 的 `serve` — Core 服务循环（`apps/android-module/src/Runtime.rs:464`）
 - `APP_MARKER` — APK 模块标记（`apps/android-module/build.py:27`）
 - `APP_JNI` — 模块 JNI 入口名常量（`apps/android-module/build.py:29`）
 - `DEFAULT_OUTPUT` — 默认构建输出目录（`apps/android-module/build.py:23`）
@@ -211,11 +211,11 @@ uninstall.sh 仅调用 operit-host-ctl stop 停止 Core（`apps/android-module/p
 12. `supervise` 等待 `sys.boot_completed` 与 `sys.user.0.ce_available` 就绪（`apps/android-module/package/operit-host-ctl:61`）。
 13. `supervise` 用 `app_process` 启动 `ModuleMain`（`apps/android-module/package/operit-host-ctl:75`）。
 14. 模块入口加载 `liboperit_flutter_bridge.so` 并调用 `runRuntime`（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:17`）。
-15. 特权生命周期入口校验进程 euid 为 0（`apps/android-module/src/Runtime.rs:298`）。
-16. `run` 以 `run/core.lock` 加排他锁（`apps/android-module/src/Runtime.rs:317`）。
+15. 特权生命周期入口校验进程 euid 为 0（`apps/android-module/src/Runtime.rs:290`）。
+16. `run` 以 `run/core.lock` 加排他锁（`apps/android-module/src/Runtime.rs:309`）。
 17. run_core 经 `prepare_environment` 部署 rootfs 与运行时环境（`apps/android-module/src/Runtime.rs:169`）。
-18. run_core 经 `startBridge` 启动 Core（`apps/android-module/src/Runtime.rs:384`）。
-19. Core 在回环地址监听临时端口（`apps/android-module/src/Runtime.rs:393`）。
+18. run_core 经 `startBridge` 启动 Core（`apps/android-module/src/Runtime.rs:376`）。
+19. Core 在回环地址监听临时端口（`apps/android-module/src/Runtime.rs:385`）。
 20. 客户端凭证写入应用沙箱的 `client.json`（`apps/android-module/src/Runtime.rs:123`）。
 21. Flutter Activity 连接模块启动的 Core（`apps/android-module/README.md:58`）。
 22. `stop` 向 Core 发 SIGTERM（`apps/android-module/package/operit-host-ctl:95`）。
