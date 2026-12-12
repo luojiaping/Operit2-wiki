@@ -2,7 +2,7 @@
 title: 第一次运行
 module: intro
 platforms: [windows, linux, macos, android, ios, ohos, web]
-sources: [README.md, docs/device-space-lan-discovery.md, apps/flutter/app/web/README.md, apps/cli/src/cli/link.rs, apps/cli/src/cli/mod.rs, apps/cli/src/cli/transfer.rs, apps/cli/src/cli/web.rs, apps/cli/src/main.rs, apps/flutter/app/web_dev_config.yaml, core/crates/command/core/src/commands/storage.rs, core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs, core/crates/foundation/model/src/ModelConfigData.rs, core/crates/persistence/store/src/PreferencesDataStore.rs, core/crates/node/runtime/src/NodeSpaceService.rs, core/crates/node/runtime/src/peer/space_join.rs, apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart, apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart, apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart, apps/flutter/app/lib/l10n/generated/app_localizations_zh.dart]
+sources: [README.md, docs/device-space-lan-discovery.md, apps/flutter/app/web/README.md, apps/cli/src/cli/link.rs, apps/cli/src/cli/mod.rs, apps/cli/src/cli/transfer.rs, apps/cli/src/cli/web.rs, apps/cli/src/main.rs, apps/flutter/app/web_dev_config.yaml, core/crates/command/core/src/commands/storage.rs, core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs, core/crates/foundation/model/src/ModelConfigData.rs, core/crates/persistence/store/src/PreferencesDataStore.rs, core/crates/node/runtime/src/NodeSpaceService.rs, core/crates/node/runtime/src/peer/space_join.rs, apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart, apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart, apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart, apps/flutter/app/lib/l10n/app_zh.arb]
 date: 2026-11-11
 ---
 
@@ -114,7 +114,7 @@ TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`，不完整�
 `operit2 cli link qr http --no-discovery` 在没有守护进程或 TUI 属主运行时启动 HTTP 监听器并保持到 Ctrl-C（`docs/device-space-lan-discovery.md:137`）。
 `link qr` 的 `--json` 以无终端转义序列的形式输出连接信息（`docs/device-space-lan-discovery.md:142`）。
 交互式 `link session` 中 `qr` 显示同一连接码，`pair <connection-code>` 完成 QR 配对，`space` 命令提交或检查加入请求（`docs/device-space-lan-discovery.md:145`）。
-Flutter 扫码后点 `确认加入` 直接连接并提交加入请求，无需输入配对码（`apps/flutter/app/lib/l10n/generated/app_localizations_zh.dart:5609`）。
+Flutter 扫码后点 `确认加入` 直接连接并提交加入请求，无需输入配对码（`apps/flutter/app/lib/l10n/app_zh.arb:2948`）。
 
 ### Web Access
 
@@ -152,9 +152,9 @@ Provider 配置走另一条路，与上面这句 README 原则冲突：
 ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:189`）。
 `preferenceStore` 用 PreferencesDataStore 的 `newWithStorage` 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:162`）。
 `newWithStorage` 创建的是 `Space` 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2299`）。
-`writeProvider` 把整个 `ProviderProfile` 以 `provider_<id>` 为键写入同步偏好（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2102`）。
+`writeProvider` 把整个 `ProviderProfile` 以 `provider_<id>` 为键写入同步偏好（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2146`）。
 `ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`（`core/crates/foundation/model/src/ModelConfigData.rs:771`、`core/crates/foundation/model/src/ModelConfigData.rs:780`）。
-结论：Provider 凭证存在随配置同步的实现路径，加入 Space 不会自动复制不能作为当前实现的保证（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2102`）。
+结论：Provider 凭证存在随配置同步的实现路径，加入 Space 不会自动复制不能作为当前实现的保证（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2146`）。
 范围说明：以上只核实了代码里的同步偏好写入路径，没有做真实双设备同步实验，不保证另一台设备实际收到凭证。
 
 ## 关键符号
@@ -191,7 +191,7 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 11. 刷新申请：link space refresh [space-name] 对发出的申请调用 `refreshDeviceSpaceJoin` 并打印更新后的回执（`apps/cli/src/cli/link.rs:970`）。
 12. 成功判据：已批准的加入申请经 `adoptApprovedMembership` 落为 `Joined`（`core/crates/node/runtime/src/peer/space_join.rs:1328`）。
 13. 核对成员：用 operit2 cli link space show 核对 Space 名称与成员数量（`apps/cli/src/cli/link.rs:870`）。
-14. Flutter 扫码：扫码后点 `确认加入` 直接连接并提交加入请求，无需输入配对码（`apps/flutter/app/lib/l10n/generated/app_localizations_zh.dart:5609`）。
+14. Flutter 扫码：扫码后点 `确认加入` 直接连接并提交加入请求，无需输入配对码（`apps/flutter/app/lib/l10n/app_zh.arb:2948`）。
 15. 用浏览器访问：`operit2 cli web open` 打开 https://web.operit.app/（`apps/cli/src/cli/web.rs:6`）；打开页面不会自动让浏览器成为 `Space` 中的独立节点（`README.md:73`）。
 16. 备份：`operit2 cli export snapshot <path>` 导出快照（`apps/cli/src/cli/transfer.rs:53`），恢复用 `operit2 cli backup restore <path>`（`apps/cli/src/cli/transfer.rs:122`），检查用 `operit2 cli backup inspect <snapshot-zip-path>`（`apps/cli/src/cli/transfer.rs:123`）。
 
@@ -215,4 +215,4 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart
 - apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart
 - apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart
-- apps/flutter/app/lib/l10n/generated/app_localizations_zh.dart
+- apps/flutter/app/lib/l10n/app_zh.arb

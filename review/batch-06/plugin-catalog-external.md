@@ -33,7 +33,7 @@ subagents 通过安装并启用 dist/subagents.toolpkg 来使用（`plugins/pack
 subagents 的 enabled_by_default 为 false，installation_scope 为 space（`plugins/packages/external/subagents/manifest.json:15`）。
 moss_atelier 的 enabled_by_default 为 false（`plugins/packages/external/moss_atelier/manifest.json:17`）。
 worldbook 的 enabled_by_default 为 false（`plugins/packages/external/worldbook/manifest.json:21`）。
-wechat 的 enabled_by_default 为 false，installation_scope 为 device（`plugins/packages/external/wechat/manifest.json:12`）。
+wechat 的 enabled_by_default 为 false，installation_scope 为 device（`plugins/packages/external/wechat/manifest.json:15`）。
 message_insert 的 enabled_by_default 为 true（`plugins/packages/external/message_insert/manifest.json:15`）；显式声明为 true 的仅 message_insert，另有 debug_msg_dump 因省略该字段而缺省为 true。
 debug_msg_dump 的 manifest 省略 enabled_by_default，按宿主缺省规则实际默认启用（`plugins/packages/external/debug_msg_dump/manifest.json:1`；`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:788`）。
 context_limiter 的 ctx_limiter 子包 enabled_by_default 为 true（`plugins/packages/external/context_limiter/manifest.json:14`）。
@@ -60,7 +60,7 @@ subagents 工具子包的默认启用声明位于 src/tools.ts 的 METADATA 中�
 | sidebar_model_sites | com.operit.sidebar_model_sites | 0.1.0 | `plugins/packages/external/sidebar_model_sites/manifest.json:3` |
 | subagents | com.operit.subagents | 0.1.6 | `plugins/packages/external/subagents/manifest.json:3` |
 | template_try | com.operit.template_try_bundle | 0.1.0 | `plugins/packages/external/template_try/manifest.json:3` |
-| waifu | com.operit.waifu | 1.1.4 | `plugins/packages/external/waifu/manifest.json:3` |
+| waifu | com.operit.waifu | 1.1.5 | `plugins/packages/external/waifu/manifest.json:3` |
 | wechat | com.operit.wechat_bot | 1.2.1 | `plugins/packages/external/wechat/manifest.json:3` |
 | worldbook | com.operit.worldbook | 1.3.1 | `plugins/packages/external/worldbook/manifest.json:3` |
 
@@ -110,14 +110,14 @@ waifu 声明 id 为 waifu 的子包，入口为 dist/tools.js（`plugins/package
 
 #### wechat
 
-wechat 扫码连接微信，支持消息与媒体收发、独立聊天记录、角色卡和 Waifu 自动回复（`plugins/packages/external/wechat/manifest.json:9`）。
-wechat 依赖 com.operit.waifu 1.0.0 与 com.operit.character_cards 0.1.0（`plugins/packages/external/wechat/manifest.json:17`）。
+wechat 扫码连接微信，支持消息与媒体收发、独立聊天记录、角色卡和 Waifu 自动回复（`plugins/packages/external/wechat/manifest.json:12`）。
+wechat 以 optional_requires 依赖 com.operit.waifu 1.0.0 与 com.operit.character_cards 0.1.0（`plugins/packages/external/wechat/manifest.json:35`）。
 
 #### qqbot
 
 qqbot 通过宿主原生网络连接腾讯 QQ Bot，提供 C2C/群消息收发、事件队列和 AI 自动回复（`plugins/packages/external/qqbot/manifest.json:12`）。
 qqbot 的 installation_scope 为 device（`plugins/packages/external/qqbot/manifest.json:16`）。
-qqbot 依赖 com.operit.waifu 1.0.0 与 com.operit.character_cards 0.1.0（`plugins/packages/external/qqbot/manifest.json:26`）。
+qqbot 以 optional_requires 依赖 com.operit.waifu 1.0.0 与 com.operit.character_cards 0.1.0（`plugins/packages/external/qqbot/manifest.json:26`）。
 
 ### subagents 的启用与限制
 

@@ -82,8 +82,8 @@ AI 相互对话声明了 env：`AI_API_BASE_URL`、`AI_API_KEY`、`AI_MODEL_NAME
 
 ### character_cards 为什么这么大
 
-角色卡的 src/ 共 109 个文件，其中 .ts 文件 106 个、合计 17610 行（`plugins/packages/buildin/character_cards/src/main.ts:1`）。
-对照：工作流的 src/ 共 15 个 .ts 文件、合计 3344 行（`plugins/packages/buildin/workflow/src/main.ts:1`）。
+角色卡的 src/ 共 109 个文件，其中 .ts 文件 106 个、合计 18046 行（`plugins/packages/buildin/character_cards/src/main.ts:1`）。
+对照：工作流的 src/ 共 15 个 .ts 文件、合计 3516 行（`plugins/packages/buildin/workflow/src/main.ts:1`）。
 角色卡另有 web/ 前端 3 个文件，其中 .ts 文件 2 个、合计 283 行（`plugins/packages/buildin/character_cards/web/app.ts:1`）。
 注：角色卡 src/ 的统计按上游 0f08fd43 清点，2026-11-15 对 ff5373fb6 复核无变化（102 个文件、99 个 .ts、15830 行）；web/ 按 ff5373fb6 重清点为 3 个文件、2 个 .ts、229 行；2026-11-18 对 753366ff4 复核：src/ 仍 102 个文件、99 个 .ts、合计 15865 行，web/ 仍 3 个文件、2 个 .ts、合计 236 行；行数只计 .ts 文件（src/ 另有 3 个 .json 文件不计）；2026-11-19 对 f9b7555 复核：src/ 仍 102 个文件、99 个 .ts、合计 15925 行，web/ 仍 3 个文件、2 个 .ts、合计 236 行。
 角色卡的记忆查询结果类型是 `MemoryQueryResult`（`plugins/packages/buildin/character_cards/src/api.ts:256`）。
