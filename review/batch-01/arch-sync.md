@@ -20,7 +20,7 @@ date: 2026-11-11
 `SyncOperationStore` — 原始操作、身份指纹、接收凭据与日志查询（`docs/sync-architecture.md:18`）
 `PreferenceMerge` — 偏好 owner 声明与物化协调（`docs/sync-architecture.md:19`）
 `PreferencesDataStore` — 单数据集工作副本与原子提交（`docs/sync-architecture.md:20`）
-`Transaction::compaction` — 公共合并函数，Preference 同步用它选择有效事务（`docs/sync-architecture.md:140`）
+`Transaction::compaction` — 公共合并函数，Preference 同步用它选择有效事务（`docs/sync-architecture.md:142`）
 `Transaction.rs` — 事务模型的实现入口（`docs/transaction-model.md:189`）
 
 主入口：`SpacePersistenceSyncService`，负责授权、交换、分页、Blob 与调度（`docs/sync-architecture.md:17`）。
@@ -90,18 +90,18 @@ date: 2026-11-11
 
 ### 诊断日志
 
-- `sync_cycle.start` 记录本轮合并的唤醒来源，周期开始不表示执行了全量快照传输（`docs/sync-architecture.md:115`）。
-- `sync_gate.required` 记录进入对端同步流程的条件（`docs/sync-architecture.md:116`）。
-- `sync_pass.start/done/failed` 记录目标节点、调用来源、排队与执行耗时及失败后的重试时间（`docs/sync-architecture.md:117`）。
+- `sync_cycle.start` 记录本轮合并的唤醒来源，周期开始不表示执行了全量快照传输（`docs/sync-architecture.md:117`）。
+- `sync_gate.required` 记录进入对端同步流程的条件（`docs/sync-architecture.md:118`）。
+- `sync_pass.start/done/failed` 记录目标节点、调用来源、排队与执行耗时及失败后的重试时间（`docs/sync-architecture.md:119`）。
 - `sync_consistency.correct` 日志输出 `target`、`mode=full_snapshot`、`owner`、`reason`、`source`、`localDigest`、`remoteDigest`、`localContentBytes`、`remoteContentBytes`、`damaged`、`localRevision`、`remoteRevision` 字段；`reason` 取 `local-missing`、`remote-missing`、`damaged`、`restored-baseline`、`content-size`、`equal-revision-drift`、`revision-drift` 七值（`core/crates/node/runtime/src/SyncConsistency.rs:53` `core/crates/node/runtime/src/SyncConsistency.rs:62`）。
-- `docs/sync-architecture.md:118` 另列 `reason` 取 `content_digest_mismatch`、`local_file_missing`、`remote_file_missing` 三值（`docs/sync-architecture.md:118`）。
+- `docs/sync-architecture.md:120` 另列 `reason` 取 `content_digest_mismatch`、`local_file_missing`、`remote_file_missing` 三值（`docs/sync-architecture.md:120`）。
 - 但实际输出的 `reason` 取 `local-missing`、`remote-missing`、`damaged`、`restored-baseline`、`content-size`、`equal-revision-drift`、`revision-drift` 七值，与文档不一致（`core/crates/node/runtime/src/SyncConsistency.rs:50`）。
 - `sync_consistency.snapshot` 日志输出 `target`、`owner`、`source`、`coverageOnly`、`bytes`、`hash` 字段（`core/crates/node/runtime/src/SyncConsistency.rs:114`）。
-- `coverageOnly=true` 表示覆盖凭据，`bytes` 是导出的 Blob 大小（`docs/sync-architecture.md:119`）。
+- `coverageOnly=true` 表示覆盖凭据，`bytes` 是导出的 Blob 大小（`docs/sync-architecture.md:121`）。
 - `sync_consistency.applied` 日志输出 `target`、`mode=full_snapshot`、`owner`、`source` 字段（`core/crates/node/runtime/src/SyncConsistency.rs:86`）。
 - `sync_consistency.done` 日志输出 `target`、`mode=full_snapshot`、`corrections`、`complete`、`elapsedMs` 字段（`core/crates/node/runtime/src/SyncConsistency.rs:103`）。
 - 快照导出期间文件变化时，`snapshotChanged` 判定为版本竞争，校正直接返回 `false`，此处不输出 deferred 日志（`core/crates/node/runtime/src/SyncConsistency.rs:91`）。
-- 定位重复全量时先搜索 `mode=full_snapshot`，再按目标节点和时间对照 gate 与周期来源（`docs/sync-architecture.md:121`）。
+- 定位重复全量时先搜索 `mode=full_snapshot`，再按目标节点和时间对照 gate 与周期来源（`docs/sync-architecture.md:123`）。
 
 ### 事务模型与合并
 
@@ -118,11 +118,11 @@ date: 2026-11-11
 
 - 正常内容差异校正的前提为两端导出范围都未过期且最终内容仍不同（`docs/transaction-model.md:140`）。
 - 内容相同时仍会生成完整校正计划：correctionPlans 在 `Source::Equal` 且该 owner 在失败清单中，或任一端仍有该 owner 的 `pending` 或 `skipped` 原文时，按内容字节数、业务修订与节点优先序选权威端（`core/crates/node/runtime/src/SyncConsistency.rs:159`）。
-- 确定的能力／数据失败记录日志并封存为 `skip`，在本次任务的最终检查中强制复制该 `owner` 的完整快照；内容已经相同但有失败原件时仍重建该 owner 的初始化基线，健康 owner 不因其他文件失败而重导（`docs/sync-architecture.md:134`）。
-- 内容已经相同但仍有 `skip` 时也完成封存，矫正携带双方当次捕获的 `pending`／`skip` ID 与文件覆盖范围写入初始化事务，然后清理对应旧原文（`docs/sync-architecture.md:136`）。
+- 确定的能力／数据失败记录日志并封存为 `skip`，在本次任务的最终检查中强制复制该 `owner` 的完整快照；内容已经相同但有失败原件时仍重建该 owner 的初始化基线，健康 owner 不因其他文件失败而重导（`docs/sync-architecture.md:136`）。
+- 内容已经相同但仍有 `skip` 时也完成封存，矫正携带双方当次捕获的 `pending`／`skip` ID 与文件覆盖范围写入初始化事务，然后清理对应旧原文（`docs/sync-architecture.md:138`）。
 - 一致性校正由失败操作清单驱动：本轮失败操作 ID 收集进 `failed` 映射，传入 `synchronizeConsistency`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1009`）。
 - 交换中出现待处理操作或错误时，`recordPendingWork` 置对端 gate 的 `pendingWork` 为真（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:903` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:919`）；整轮同步完成时 `pendingWork` 按边界与 `pendingBodies` 重算：无边界或本轮有待传输文件体时为真（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1018`）。
-- 权威内容按内容字节数、业务修订、节点优先序依次比较选出：每个 owner 优先选完整且未损坏、同步业务内容字节数 `contentBytes` 更大的一端，大小相同时按业务修订、节点优先序决定（`docs/sync-architecture.md:142`）。
+- 权威内容按内容字节数、业务修订、节点优先序依次比较选出：每个 owner 优先选完整且未损坏、同步业务内容字节数 `contentBytes` 更大的一端，大小相同时按业务修订、节点优先序决定（`docs/sync-architecture.md:144`）。
 - 直接复制权威方的完整同步文件，并在两端保存相同初始化事务（`docs/transaction-model.md:146`、`docs/transaction-model.md:150`）。
 - 校正后的覆盖集合取双方已处理身份的并集，校正结果以事务合并封存（`docs/transaction-model.md:153`、`docs/transaction-model.md:160`）。
 - 故障恢复是人为规定的权威替换，允许权威内容不同于损坏历史的重放结果（`docs/transaction-model.md:166`、`docs/transaction-model.md:173`）。
@@ -137,7 +137,7 @@ date: 2026-11-11
 - `PreferenceMerge` — 偏好 owner 声明与物化协调（`docs/sync-architecture.md:19`）
 - `PreferencesDataStore` — 单数据集工作副本与原子提交（`docs/sync-architecture.md:20`）
 - `PreferenceLayout` — 节点本地的偏好布局管理，管文件的创建、设置所有权转移和旧路径退役（`docs/sync-architecture.md:50`）
-- `Transaction::compaction` — 公共合并函数，Preference 同步用它选择有效事务（`docs/sync-architecture.md:140`）
+- `Transaction::compaction` — 公共合并函数，Preference 同步用它选择有效事务（`docs/sync-architecture.md:142`）
 - `Transaction.rs` — 事务模型的实现入口（`docs/transaction-model.md:189`）
 - `receive_state.json` — 已退休的待应用记录账本，旧文件与 `pending/` 仅供首次迁移读取，提交后清理（`docs/sync-architecture.md:93`）
 - `transactions.sqlite` — 生产日志数据库（`docs/sync-architecture.md:77`）
@@ -160,7 +160,7 @@ date: 2026-11-11
 
 ## 来源
 
-- docs/sync-architecture.md（144 行，全文已读）
+- docs/sync-architecture.md（146 行，全文已读）
 - docs/transaction-model.md（189 行，全文已读）
 - docs/transaction-sync-contract.md（77 行，全文已读）
 - core/crates/node/runtime/src/SyncConsistency.rs（282 行，全文已读）

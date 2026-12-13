@@ -60,7 +60,7 @@ date: 2026-11-11
 ### Flutter 构建入口
 
 - `build_flutter_<platform>.py` 覆盖 Android、iOS、Linux、macOS、OpenHarmony、Windows 六个平台的 Flutter 构建。`tools/build_scripts/README.md:49`
-- `build_flutter_macos.py` 缺省为 `sandbox`。`tools/build_scripts/README.md:240`
+- `build_flutter_macos.py` 缺省为 `sandbox`。`tools/build_scripts/README.md:253`
 - Android 构建执行 flutter build apk --release --split-per-abi。`tools/build_scripts/build_flutter_android.py:186`
 - Android 构建限定 --target-platform android-arm64。`tools/build_scripts/build_flutter_android.py:190`
 - Android 构建传入 `--android-project-arg=operitRuntime=app`。`tools/build_scripts/build_flutter_android.py:192`

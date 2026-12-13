@@ -97,7 +97,7 @@
   },
   {
     "fact": "Flutter 侧图标映射新增 `info`、`screen`、`tap`、`double_tap`、`long_press`、`swipe`、`keyboard` 七个图标。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:356"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:362"
   },
   {
     "fact": "`icon` 缺省时 Flutter 侧解析为通用工具图标 `tool`。",
@@ -140,8 +140,8 @@
     "ref": "docs/tool-display-semantics.md:54"
   },
   {
-    "fact": "`proxy` / `package_proxy` 的目标尚未完整到达时使用通用展示。",
-    "ref": "docs/tool-display-semantics.md:54"
+    "fact": "proxy / package_proxy 的目标尚未完整到达时使用通用展示；package_proxy 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。",
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:448"
   },
   {
     "fact": "展示声明和结果载荷分别保存在已有 `MessagePart.attributes` 的 `display`、`result_data` 属性中。",

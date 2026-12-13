@@ -40,7 +40,7 @@
     "ref": "hosts/ohos/src/terminal.rs:358"
   },
   {
-    "fact": "README 列出的初始能力包括离线 Tesseract OCR 与 Poppler PDF 光栅化。",
+    "fact": "README 列出的初始能力包括使用 compact fast 模型的离线 Tesseract OCR 与 Poppler PDF 光栅化。",
     "ref": "hosts/ohos/README.md:15"
   },
   {
