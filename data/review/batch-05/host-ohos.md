@@ -23,7 +23,7 @@ README 列出的初始能力包括 runtime storage（`hosts/ohos/README.md:11`�
 README 列出的初始能力包括 SQLite storage（`hosts/ohos/README.md:12`）。
 README 列出的初始能力包括 PTY 会话（`hosts/ohos/README.md:13`）。
 初始能力包括经内嵌 Linux Alpine 的托管 Python、Node、uv、pnpm 运行时，终端标识仍为 qemu-vroot（`hosts/ohos/src/terminal.rs:358`）。
-README 列出的初始能力包括离线 Tesseract OCR 与 Poppler PDF 光栅化（`hosts/ohos/README.md:15`）。
+README 列出的初始能力包括使用 compact fast 模型的离线 Tesseract OCR 与 Poppler PDF 光栅化（`hosts/ohos/README.md:15`）。
 README 列出的初始能力包括 Flutter 自有浏览器交互（`hosts/ohos/README.md:16`）。
 README 列出的初始能力包括 Sherpa ONNX 本地推理（`hosts/ohos/README.md:17`）。
 README 列出的初始能力包括 ArkTS AVPlayer 生成式 TTS 播放控制（`hosts/ohos/README.md:18`）。

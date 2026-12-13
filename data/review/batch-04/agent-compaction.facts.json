@@ -149,11 +149,11 @@
   },
   {
     "fact": "执行中 `usageRatio` 达到 `tokenUsageThreshold` 时记 `chat.token_limit` 日志",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2598"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2618"
   },
   {
     "fact": "超限后调用 `onTokenLimitExceeded` 回调",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2623"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2643"
   },
   {
     "fact": "handleTokenLimitExceeded 有进行中摘要任务时只等 `summaryTaskForChat` 返回的任务完成，跳过无任务分支的 `isCurrentChatTurn` 回合归属校验",

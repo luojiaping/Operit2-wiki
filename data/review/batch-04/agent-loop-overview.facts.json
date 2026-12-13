@@ -413,11 +413,11 @@
   },
   {
     "fact": "工具结果的模型侧投影在供应商编译时以 `model_content` 替换 part 内容（compileHistoryForProvider）",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/StructuredToolCallBridge.rs:41"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/StructuredToolCallBridge.rs:42"
   },
   {
     "fact": "文件变更等工具结果的紧凑模型内容经 `model_content` 投影，展示内容不进入供应商历史（compileHistoryForProvider）",
-    "ref": "core/crates/provider/services/src/chat/llmprovider/StructuredToolCallBridge.rs:41"
+    "ref": "core/crates/provider/services/src/chat/llmprovider/StructuredToolCallBridge.rs:42"
   },
   {
     "fact": "总结用 `SUMMARY` 功能的模型配置与服务（`getModelConfigForFunction`、`getServiceForFunction`、`FunctionType::SUMMARY`）",
