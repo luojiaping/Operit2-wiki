@@ -37,59 +37,59 @@
   },
   {
     "fact": "operit-host-native-common 的 `fs` feature 启用 filesystem crate 并重导出 `PosixFileSystemHost` 与 `NativeFileAppendHandle`",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:35"
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:38"
   },
   {
     "fact": "operit-host-native-common 的 `http` feature 重导出 `NativeHttpHost` 与 `NativeHttpServerHost`",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:37"
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:40"
   },
   {
     "fact": "operit-host-native-common 的 `scheduler` feature 重导出 `NativeHostJavaScriptRuntimeHost`",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:41"
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:44"
   },
   {
     "fact": "operit-host-native-common 的 `scheduler` feature 重导出 `NativeHostRuntimeEventSchedulerHost`",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:43"
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:46"
   },
   {
     "fact": "operit-host-native-common 的 `storage` feature 重导出 `NativeArchiveStagingHost`",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:45"
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:48"
   },
   {
     "fact": "operit-host-native-common 的 `storage` feature 重导出 `NativeFileSecretStore` 与 `NativeRuntimeStorageHost`",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:47"
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:50"
   },
   {
     "fact": "operit-host-native-common 的 `terminal` feature 重导出 `NativePtyShellCommand` 与 `NativePtyTerminalHost`",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:49"
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:52"
   },
   {
     "fact": "operit-host-native-common 的 `terminal` feature 重导出 `TerminalManagedRuntimeLaunch` 与 `TerminalManagedRuntimeProcess`",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:53"
-  },
-  {
-    "fact": "operit-host-native-common 的 `tcp` feature 重导出 `NativeTcpHost`",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:67"
-  },
-  {
-    "fact": "operit-host-native-common 的 `serial` feature 重导出 `NativeSerialPortHost`",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:32"
-  },
-  {
-    "fact": "`SerialPort` 模块在 iOS、espidf 与 wasm32 上不编译（启用 `serial` feature 时）",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:27"
-  },
-  {
-    "fact": "`ServiceDiscovery` 模块在 espidf 与 wasm32 上不编译",
     "ref": "hosts/common/operit-host-native-common/src/lib.rs:56"
   },
   {
+    "fact": "operit-host-native-common 的 `tcp` feature 重导出 `NativeTcpHost`",
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:70"
+  },
+  {
+    "fact": "operit-host-native-common 的 `serial` feature 重导出 `NativeSerialPortHost`",
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:35"
+  },
+  {
+    "fact": "`SerialPort` 模块在 iOS、espidf 与 wasm32 上不编译（启用 `serial` feature 时）",
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:30"
+  },
+  {
+    "fact": "`ServiceDiscovery` 模块在 espidf 与 wasm32 上不编译",
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:59"
+  },
+  {
     "fact": "`Tcp` 模块在 espidf 与 wasm32 上不编译（启用 `tcp` feature 时）",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:62"
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:65"
   },
   {
     "fact": "`DaemonHost` 模块只在 `daemon` feature 下编译",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:13"
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:16"
   },
   {
     "fact": "`AppInstaller` 模块只在 `app-install` feature 下编译",
@@ -101,7 +101,7 @@
   },
   {
     "fact": "operit-host-native-common 重导出调度器的 `scheduleNativeBlockingTask`、`scheduleNativeServiceTask`、`scheduleNativeServiceTasks`、`NativeHostRuntimeTaskSchedulerHost` 与 `NativeTaskHandle`",
-    "ref": "hosts/common/operit-host-native-common/src/lib.rs:72"
+    "ref": "hosts/common/operit-host-native-common/src/lib.rs:75"
   },
   {
     "fact": "`ControlIo` 要求 `AsyncRead`、`AsyncWrite`、`Unpin` 与 `Send`",
@@ -289,27 +289,27 @@
   },
   {
     "fact": "`NativeHttpHost` 持有字节流、WebSocket 与 HTTP 客户端三张注册表",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:37"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:39"
   },
   {
     "fact": "`HttpClientPolicy` 由连接超时、读取超时、重定向、忽略证书与代理标识一个连接池",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:74"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:76"
   },
   {
     "fact": "WebSocket 发送队列容量为 64",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:108"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:110"
   },
   {
     "fact": "NativeHttpHost 的 `openWebSocket` 打开原生 WebSocket 并转发打开、消息与关闭回调",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:158"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:160"
   },
   {
     "fact": "NativeHttpHost 的 `closeWebSocket` 移除注册并置位取消信号",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:194"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:196"
   },
   {
     "fact": "NativeHttpHost 的 `imageDelivery` 返回 `HttpImageDelivery::Bytes`",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:477"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:479"
   },
   {
     "fact": "NativeHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应",
@@ -317,31 +317,31 @@
   },
   {
     "fact": "NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:482"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:484"
   },
   {
     "fact": "NativeHttpHost 的 `downloadFiles` 批量下载多个文件并上报进度",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:494"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:496"
   },
   {
     "fact": "断点续传时下载请求带 `RANGE` 头从已保留字节处继续",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:942"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:944"
   },
   {
     "fact": "`validateContentRange` 校验续传响应的起始位置与总量",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:1112"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:1114"
   },
   {
     "fact": "流式 HTTP 客户端把 `ignoreSsl` 传给 `danger_accept_invalid_certs`",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:843"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:845"
   },
   {
     "fact": "`NativeHttpServerHost` 由 `server` 子模块提供并在 http crate 入口重导出",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:11"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:13"
   },
   {
     "fact": "批量下载的并发任务数（并行上限）取 `maxConcurrency` 与文件总数中较小者",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:702"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:704"
   },
   {
     "fact": "`NativeRuntimeStorageHost` 用 `runtimeRoot` 与 `workspaceRoot` 两个物理根构造",
@@ -420,48 +420,48 @@
     "ref": "hosts/common/operit-host-native-storage/src/lib.rs:3"
   },
   {
-    "fact": "共享 PTY 宿主自报平台 `posix`、终端 `native`、默认类型 `bash`",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:27"
+    "fact": "共享 PTY 宿主自报平台 `posix`、终端 native、默认类型 `bash`",
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:46"
   },
   {
-    "fact": "PTY 输出上限为 16 MiB",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:24"
+    "fact": "`Posix` 的 `OUTPUT_LIMIT` 为 16 MiB（原 PTY_OUTPUT_LIMIT 已由 OUTPUT_LIMIT 承接）",
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:49"
   },
   {
     "fact": "NativePtyTerminalHost 的 `systemShell` 启动系统 `/bin/sh` 终端",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:287"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:316"
   },
   {
     "fact": "NativePtyTerminalHost 的 `customShell` 用 `NativePtyShellCommand` 配置启动一个显式 POSIX shell",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:295"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:325"
   },
   {
     "fact": "NativePtyTerminalHost 的 `loginShell` 创建带登录启动参数的原生 shell",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:315"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:346"
   },
   {
     "fact": "NativePtyTerminalHost 的 `withControllingTty` 选择 PTY 是否成为子进程的控制终端",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:309"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:340"
   },
   {
     "fact": "NativePtyTerminalHost 的 `probe` 以 1 行 1 列启动并关闭会话验证能力",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:336"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:368"
   },
   {
     "fact": "NativePtyTerminalHost 的 `executeHiddenCommand` 按执行器键复用隐藏会话",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:606"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:661"
   },
   {
     "fact": "NativePtyTerminalHost 的 `getSessionScreen` 返回渲染后的屏幕文本与行列数",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:683"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:738"
   },
   {
     "fact": "`requireNativeTerminal` 只接受 `TERMINAL` 终端实现",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1335"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1391"
   },
   {
     "fact": "`ptyCommandInput` 先经 `posixCommandLine` 编码命令再按协议追加完成标记",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1117"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1173"
   },
   {
     "fact": "超时取消的安顿等待为 3000 毫秒，清理失败时会话关闭并移除但仍返回原超时结果",
@@ -789,15 +789,15 @@
   },
   {
     "fact": "`buildHttpStreamClient` 构建 Host 的流式 HTTP 客户端",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:833"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:835"
   },
   {
     "fact": "downloadToFileAsync 写完临时文件后重命名发布到目标路径",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:509"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:511"
   },
   {
     "fact": "downloadToFileAsync 失败时删除临时文件",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:509"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:511"
   },
   {
     "fact": "crate 文档称 data-rescue 为 `Native Host boundary for offline rescue`",

@@ -2,7 +2,7 @@
 title: Linux Host
 module: hosts
 platforms: [linux]
-sources: [hosts/linux/Cargo.toml, hosts/linux/src/lib.rs, hosts/linux/src/tools/terminal/mod.rs, hosts/linux/src/tools/fs/mod.rs, hosts/linux/src/tools/runtime/mod.rs, hosts/linux/src/tools/storage/mod.rs, hosts/linux/src/tools/system/mod.rs, hosts/linux/src/tools/system/packages.rs, hosts/linux/src/tools/browser/mod.rs, hosts/linux/src/tools/http/mod.rs, hosts/linux/src/tools/audio/mod.rs, hosts/linux/src/tools/bluetooth/mod.rs, hosts/linux/src/tools/tts/mod.rs, hosts/linux/src/plugin_sdk_ipc.rs, hosts/common/managed_runtime_process.rs, hosts/linux/src/ui_native.rs, hosts/linux/src/ui_provider.rs, core/crates/foundation/host-contract/src/TerminalCommand.rs]
+sources: [hosts/linux/Cargo.toml, hosts/linux/src/lib.rs, hosts/linux/src/tools/terminal/mod.rs, hosts/common/operit-host-native-terminal/src/lib.rs, hosts/linux/src/tools/fs/mod.rs, hosts/linux/src/tools/runtime/mod.rs, hosts/linux/src/tools/storage/mod.rs, hosts/linux/src/tools/system/mod.rs, hosts/linux/src/tools/system/packages.rs, hosts/linux/src/tools/browser/mod.rs, hosts/linux/src/tools/http/mod.rs, hosts/linux/src/tools/audio/mod.rs, hosts/linux/src/tools/bluetooth/mod.rs, hosts/linux/src/tools/tts/mod.rs, hosts/linux/src/plugin_sdk_ipc.rs, hosts/common/managed_runtime_process.rs, hosts/linux/src/ui_native.rs, hosts/linux/src/ui_provider.rs, core/crates/foundation/host-contract/src/TerminalCommand.rs]
 date: 2026-11-11
 ---
 
@@ -18,7 +18,7 @@ HTTP 服务器、TCP 与串口 Host 直接取自 operit-host-native-common（`ho
 
 ## AI 速览
 
-- `LinuxTerminalHost` — Linux PTY 终端 Host（`hosts/linux/src/tools/terminal/mod.rs:31`）
+- `LinuxTerminalHost` — `PtyHost<Linux>` 类型别名，Linux PTY 终端 Host（`hosts/linux/src/tools/terminal/mod.rs:6`）
 - `LinuxFileSystemHost` — Linux 文件系统 Host（`hosts/linux/src/tools/fs/mod.rs:17`）
 - `LinuxManagedRuntimeHost` — Linux 托管运行时 Host（`hosts/linux/src/tools/runtime/mod.rs:17`）
 - `LinuxRuntimeStorageHost` — Linux 运行时存储与密钥 Host（`hosts/linux/src/tools/storage/mod.rs:13`）
@@ -53,7 +53,7 @@ HTTP 服务器、TCP 与串口 Host 直接取自 operit-host-native-common（`ho
 Linux Host crate 依赖 `operit-host-api`（`hosts/linux/Cargo.toml:20`）。
 Linux Host crate 依赖 `operit-host-native-common`，并启用 `tcp`、`serial`、`fs`、`http`、`scheduler`、`storage`、`app-install` 特性（`hosts/linux/Cargo.toml:21`）。
 Linux Host crate 依赖 `operit-host-native-plugin-sdk-ipc`（`hosts/linux/Cargo.toml:22`）。
-Linux Host crate 依赖 `portable-pty` 0.9.0（`hosts/linux/Cargo.toml:23`）。
+Linux Host crate 依赖 `operit-host-native-terminal`（原 portable-pty 直接依赖已移除）（`hosts/linux/Cargo.toml:23`）。
 `libc` 与 `zbus` 只在 `target_os` 为 linux 时作为依赖引入（`hosts/linux/Cargo.toml:33`）。
 
 ### 与 Android/Windows 同名 tools 的对照口径
@@ -65,30 +65,30 @@ TTS 由 Linux 自有实现提供（`hosts/linux/src/lib.rs:51`）。
 
 ### 终端：只要 bash 的 PTY
 
-`LinuxTerminalHost` 是 Linux PTY 终端 Host（`hosts/linux/src/tools/terminal/mod.rs:31`）。
-`PLATFORM` 为 linux，`TERMINAL` 为 native，`PRIMARY_TERMINAL_TYPE` 为 bash（`hosts/linux/src/tools/terminal/mod.rs:26`）。
-`terminalInfo` 的 `types` 只含一项，`terminalType` 为 bash，描述为 Linux bash terminal（`hosts/linux/src/tools/terminal/mod.rs:145`）。
-`normalizeTerminalType` 只接受 `PRIMARY_TERMINAL_TYPE`（`hosts/linux/src/tools/terminal/mod.rs:954`）。
-`requireNativeTerminal` 只接受 `TERMINAL` 这一种终端实现（`hosts/linux/src/tools/terminal/mod.rs:964`）。
-`linuxPtyCommand` 构造 bash `--noprofile` `--norc` -i 子进程（`hosts/linux/src/tools/terminal/mod.rs:797`）。
-PTY 环境设置 `TERM` 为 xterm-256color、`COLORTERM` 为 truecolor、`LANG` 为 C.UTF-8、`PS1` 为 $PWD $ （`hosts/linux/src/tools/terminal/mod.rs:803`）。
-`PROMPT_COMMAND` 在每次提示时输出 base64 编码的工作目录与退出码（`hosts/linux/src/tools/terminal/mod.rs:808`）。
-PTY 输出缓冲上限 `PTY_OUTPUT_LIMIT` 为 1024 * 1024 字节（`hosts/linux/src/tools/terminal/mod.rs:23`）。
-PTY 输出缓冲超限时从队首丢弃旧字节（`hosts/linux/src/tools/terminal/mod.rs:610`）。
-新建会话等待初始提示最长 10000 毫秒（`hosts/linux/src/tools/terminal/mod.rs:770`）。
-同一个终端会话同一时间只允许一条命令在执行（`hosts/linux/src/tools/terminal/mod.rs:557`）。
-命令超时时返回 exitCode -1 与 timedOut true，中断清理失败时会话关闭并移除但仍返回该超时结果（`hosts/linux/src/tools/terminal/mod.rs:630`、`hosts/linux/src/tools/terminal/mod.rs:687`）。
-取消超时命令时写入 \x03（`hosts/linux/src/tools/terminal/mod.rs:659`）。
+`LinuxTerminalHost` 是 `PtyHost<Linux>` 类型别名，Linux PTY 终端 Host 由共享 PTY 实现承接（`hosts/linux/src/tools/terminal/mod.rs:6`）。
+`Linux` 平台 `NAME` 为 linux，`TERMINAL` 为 native，`PRIMARY_TERMINAL_TYPE` 为 bash（原 PLATFORM 已由 `NAME` 承接）（`hosts/linux/src/tools/terminal/mod.rs:11`、`hosts/common/operit-host-native-terminal/src/lib.rs:26`）。
+`terminalInfo` 的 `types` 只含一项，`terminalType` 为 bash，描述为 Linux bash terminal（`hosts/common/operit-host-native-terminal/src/lib.rs:451`、`hosts/linux/src/tools/terminal/mod.rs:12`）。
+`normalizeTerminalType` 只接受 `PRIMARY_TERMINAL_TYPE`（`hosts/common/operit-host-native-terminal/src/lib.rs:381`、`hosts/common/operit-host-native-terminal/src/lib.rs:27`）。
+`requireNativeTerminal` 只接受 `TERMINAL` 这一种终端实现（`hosts/common/operit-host-native-terminal/src/lib.rs:1391`）。
+共享 `nativeBash` 构造 bash `--noprofile` `--norc` -i 子进程（原 linuxPtyCommand 已迁入共享终端）（`hosts/common/operit-host-native-terminal/src/lib.rs:127`、`hosts/common/operit-host-native-terminal/src/lib.rs:139`）。
+PTY 环境设置 `TERM` 为 xterm-256color、`COLORTERM` 为 truecolor、`LANG` 为 C.UTF-8、`PS1` 为 $PWD $ （`hosts/common/operit-host-native-terminal/src/lib.rs:1210`、`hosts/common/operit-host-native-terminal/src/lib.rs:1225`）。
+`PROMPT_COMMAND` 在每次提示时输出 base64 编码的工作目录与退出码（`hosts/common/operit-host-native-terminal/src/lib.rs:1233`）。
+PTY 输出缓冲上限为 `Linux` 的 `OUTPUT_LIMIT`，1024 * 1024 字节（原 PTY_OUTPUT_LIMIT 已由 `OUTPUT_LIMIT` 承接）（`hosts/linux/src/tools/terminal/mod.rs:14`）。
+`timeoutMs` 为 0 时，PTY 输出缓冲超限从队首丢弃旧字节（`hosts/common/operit-host-native-terminal/src/lib.rs:928`）。
+新建会话等待初始提示最长 10000 毫秒（`hosts/common/operit-host-native-terminal/src/lib.rs:1145`）。
+同一个终端会话同一时间只允许一条命令在执行（`hosts/common/operit-host-native-terminal/src/lib.rs:857`）。
+命令超时时返回 exitCode -1 与 timedOut true，中断清理失败时会话关闭并移除但仍返回该超时结果（`hosts/common/operit-host-native-terminal/src/lib.rs:917`、`hosts/common/operit-host-native-terminal/src/lib.rs:1006`）。
+取消超时命令时写入 \x03（`hosts/common/operit-host-native-terminal/src/lib.rs:965`）。
 取消超时命令后，共享的 `waitForTerminalEvent` 以 3000 毫秒为限等待中断就绪（`hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51`）。
-`listSessions` 遍历全部 PTY 会话并刷新退出码（`hosts/linux/src/tools/terminal/mod.rs:260`）。
-会话列表条目的 `sessionKind` 为 pty（`hosts/linux/src/tools/terminal/mod.rs:279`）。
-新建终端会话默认尺寸为 24 行 80 列（`hosts/linux/src/tools/terminal/mod.rs:324`）。
-`executorKey` 为空时默认取 default（`hosts/linux/src/tools/terminal/mod.rs:375`）。
-隐藏会话名形如 `hidden:{executorLabel}`（`hosts/linux/src/tools/terminal/mod.rs:510`）。
-`hiddenPtySessionId` 按 `executorKey` 复用已存在的隐藏会话（`hosts/linux/src/tools/terminal/mod.rs:490`）。
-input 与 control 至少一个非空（`hosts/linux/src/tools/terminal/mod.rs:405`）。
-`getSessionScreen` 返回会话当前屏幕内容与行列数（`hosts/linux/src/tools/terminal/mod.rs:443`）。
-PTY 提示标记前缀为 \x1b]133;OperitPrompt=（`hosts/linux/src/tools/terminal/mod.rs:24`）。
+`listSessions` 遍历全部 PTY 会话并刷新退出码（`hosts/common/operit-host-native-terminal/src/lib.rs:561`）。
+会话列表条目的 `sessionKind` 为 pty（`hosts/common/operit-host-native-terminal/src/lib.rs:574`）。
+新建终端会话默认尺寸为 24 行 80 列（`hosts/common/operit-host-native-terminal/src/lib.rs:588`）。
+`executorKey` 为空时默认取 default（`hosts/common/operit-host-native-terminal/src/lib.rs:661`）。
+隐藏会话名形如 `hidden:{executorLabel}`（`hosts/common/operit-host-native-terminal/src/lib.rs:797`）。
+`hiddenPtySessionId` 按 `executorKey` 复用已存在的隐藏会话（`hosts/common/operit-host-native-terminal/src/lib.rs:782`）。
+input 与 control 至少一个非空（`hosts/common/operit-host-native-terminal/src/lib.rs:693`）。
+`getSessionScreen` 返回会话当前屏幕内容与行列数（`hosts/common/operit-host-native-terminal/src/lib.rs:738`）。
+PTY 提示标记前缀为 \x1b]133;OperitPrompt=（`hosts/common/operit-host-native-terminal/src/lib.rs:24`）。
 
 ### 文件系统：绝对路径与桌面工具
 
@@ -268,7 +268,7 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 
 - `operit-host-linux-native` — Linux Host crate（`hosts/linux/Cargo.toml:2`）
 - `createRuntimeHostManager` — 组装 Linux 运行时 `HostManager` 的主入口（`hosts/linux/src/lib.rs:55`）
-- `LinuxTerminalHost` — Linux PTY 终端 Host（`hosts/linux/src/tools/terminal/mod.rs:31`）
+- `LinuxTerminalHost` — `PtyHost<Linux>` 类型别名，Linux PTY 终端 Host（`hosts/linux/src/tools/terminal/mod.rs:6`）
 - `LinuxFileSystemHost` — Linux 文件系统 Host（`hosts/linux/src/tools/fs/mod.rs:17`）
 - `LinuxManagedRuntimeHost` — Linux 托管运行时 Host（`hosts/linux/src/tools/runtime/mod.rs:17`）
 - `LinuxRuntimeStorageHost` — Linux 运行时存储与密钥 Host（`hosts/linux/src/tools/storage/mod.rs:13`）
@@ -285,8 +285,8 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 - `LinuxUiAutomationHost` — UI 自动化 Host（`hosts/linux/src/lib.rs:78`）
 - `captureScreenshotTo` — 截图字节经 VFS 能力写出（`hosts/linux/src/tools/system/mod.rs:141`）
 - `synthesizeSpeechBytes` — 导出合成音频字节（`hosts/linux/src/tools/tts/mod.rs:201`）
-- `PTY_OUTPUT_LIMIT` — PTY 输出缓冲上限，1024 * 1024 字节（`hosts/linux/src/tools/terminal/mod.rs:23`）
-- `PTY_PROMPT_MARKER_PREFIX` — PTY 提示标记前缀（`hosts/linux/src/tools/terminal/mod.rs:24`）
+- `OUTPUT_LIMIT` — Linux PTY 输出缓冲上限，1024 * 1024 字节（`hosts/linux/src/tools/terminal/mod.rs:14`）
+- `PTY_PROMPT_MARKER_PREFIX` — PTY 提示标记前缀（`hosts/common/operit-host-native-terminal/src/lib.rs:24`）
 - `validateSecretKey` — 校验 Host 密钥 key，只允许字母数字与 . _ -（`hosts/linux/src/tools/storage/mod.rs:197`）
 - `bluez_connection` — 建立 BlueZ 系统总线连接（`hosts/linux/src/tools/bluetooth/mod.rs:897`）
 - `rfcomm_channel` — 解析 RFCOMM 通道号（`hosts/linux/src/tools/bluetooth/mod.rs:802`）
@@ -295,12 +295,12 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 
 ### 终端执行一条命令
 
-1. `createOrGetSession` 新建或复用 bash 会话（`hosts/linux/src/tools/terminal/mod.rs:289`）
-2. 同一会话同一时间只允许一条命令在执行（`hosts/linux/src/tools/terminal/mod.rs:557`）
-3. 新建会话等待初始提示最长 10000 毫秒（`hosts/linux/src/tools/terminal/mod.rs:770`）
-4. 命令超时时返回 exitCode -1 与 timedOut true（`hosts/linux/src/tools/terminal/mod.rs:630`）
-5. 取消超时命令时写入 \x03（`hosts/linux/src/tools/terminal/mod.rs:659`）
-6. PTY 输出缓冲超限时从队首丢弃旧字节（`hosts/linux/src/tools/terminal/mod.rs:610`）
+1. `createOrGetSession` 新建或复用 bash 会话（`hosts/common/operit-host-native-terminal/src/lib.rs:583`）
+2. 同一会话同一时间只允许一条命令在执行（`hosts/common/operit-host-native-terminal/src/lib.rs:857`）
+3. 新建会话等待初始提示最长 10000 毫秒（`hosts/common/operit-host-native-terminal/src/lib.rs:1145`）
+4. 命令超时时返回 exitCode -1 与 timedOut true（`hosts/common/operit-host-native-terminal/src/lib.rs:917`）
+5. 取消超时命令时写入 \x03（`hosts/common/operit-host-native-terminal/src/lib.rs:965`）
+6. `timeoutMs` 为 0 时，PTY 输出缓冲超限从队首丢弃旧字节（`hosts/common/operit-host-native-terminal/src/lib.rs:928`）
 
 ### 安装一个应用
 
@@ -333,6 +333,7 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 - `hosts/linux/Cargo.toml`
 - `hosts/linux/src/lib.rs`
 - `hosts/linux/src/tools/terminal/mod.rs`
+- `hosts/common/operit-host-native-terminal/src/lib.rs`
 - `hosts/linux/src/tools/fs/mod.rs`
 - `hosts/linux/src/tools/runtime/mod.rs`
 - `hosts/linux/src/tools/storage/mod.rs`

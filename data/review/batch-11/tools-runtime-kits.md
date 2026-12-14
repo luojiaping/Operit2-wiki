@@ -94,7 +94,7 @@ OpenHarmony 的 rootfs（ohos profile）预装 bash、python3、nodejs（Node.js
 OpenHarmony 已安装 rootfs 只核对来源校验和，不一致时报错并保留用户数据，不做软件包升级替换。`hosts/ohos/src/terminal.rs:79`
 OpenHarmony 构建把校验过的 rootfs 归档复制为 rawfile 下的 `rootfs.tar.gz` 并写出其 SHA-256 校验和文件。`tools/build_scripts/build_flutter_ohos.py:459`
 OpenHarmony 的 rootfs 解压在首次使用终端时一次性发生，先解到暂存临时目录再整体改名为安装目录，不再有设备端软件包安装。`hosts/ohos/src/terminal.rs:87`
-OpenHarmony guest DNS 经 `OPERIT_LINUX_RESOLVER` 指向宿主 asset 目录的 resolv.conf。`hosts/ohos/src/terminal.rs:592`
+OpenHarmony guest DNS 经 `OPERIT_LINUX_RESOLVER` 指向宿主 asset 目录的 resolv.conf。`hosts/ohos/src/terminal.rs:599`
 OpenHarmony 的 OCR 与 PDF 预览经同一内嵌 Linux 终端环境执行。`hosts/ohos/src/documents.rs:23`
 OpenHarmony 构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:440`
 OpenHarmony 生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:458`

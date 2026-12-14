@@ -10,12 +10,12 @@ date: 2026-11-11
 
 operit2 是 Operit2 的命令行应用，包名 `operit-cli`，版本是 2.0.0-preview.53（`apps/cli/Cargo.toml:3`）。
 CLI 可执行文件名为 `operit2`（`apps/cli/Cargo.toml:13`）。
-无参数启动 operit2 进入 TUI（`apps/cli/src/lib.rs:83`）。
-operit2 rescue 把参数交给 `rescue` 的 `run`（`apps/cli/src/lib.rs:93`）。
-operit2 cli 把参数交给 `cli` 的 `run_cli_root`（`apps/cli/src/lib.rs:98`）。
-operit2 daemon 是已弃用别名，把参数交给 `gateway` 的 `run_deprecated`（`apps/cli/src/lib.rs:104`）。
-operit2 tui 把参数交给 `tui` 的 `run_tui_command`（`apps/cli/src/lib.rs:107`）。
-operit2 install 与 operit2 uninstall 把参数交给 `cli` 的 `run_cli_root`（`apps/cli/src/lib.rs:110`）。
+无参数启动 operit2 进入 TUI（`apps/cli/src/lib.rs:84`）。
+operit2 rescue 把参数交给 `rescue` 的 `run`（`apps/cli/src/lib.rs:94`）。
+operit2 cli 把参数交给 `cli` 的 `run_cli_root`（`apps/cli/src/lib.rs:99`）。
+operit2 daemon 是已弃用别名，把参数交给 `gateway` 的 `run_deprecated`（`apps/cli/src/lib.rs:105`）。
+operit2 tui 把参数交给 `tui` 的 `run_tui_command`（`apps/cli/src/lib.rs:108`）。
+operit2 install 与 operit2 uninstall 把参数交给 `cli` 的 `run_cli_root`（`apps/cli/src/lib.rs:111`）。
 CLI host 只在 Windows、Linux、macOS 上实现（`apps/cli/src/bootstrap.rs:48`）。
 CLI 不是瘦客户端：无 owner 时启动进程内短命 Core；有 owner 时复用 owner 的 Core（`apps/cli/src/cli/mod.rs:157`）（`apps/cli/src/core_proxy.rs:192`）。
 短命 CLI Core 在 owner 运行时关闭 Space 同步（`apps/cli/src/bootstrap.rs:205`）。
@@ -31,7 +31,7 @@ CLI 不是瘦客户端：无 owner 时启动进程内短命 Core；有 owner 时
 - 核心符号：`owner_link_command` — 有 owner 时把 link 管理命令发给 owner 执行（`apps/cli/src/gateway.rs:1370`）。
 - 核心符号：`run_tui_command` — TUI 入口（`apps/cli/src/tui/mod.rs:93`）。
 - 核心符号：`discover_devices` — 浏览 mDNS 服务发现设备（`apps/cli/src/mdns.rs:51`）。
-- 主入口函数：main 按首个参数分发到 TUI、CLI、gateway、daemon、rescue、安装、ACP（`apps/cli/src/lib.rs:80`）。
+- 主入口函数：main 按首个参数分发到 TUI、CLI、gateway、daemon、rescue、安装、ACP（`apps/cli/src/lib.rs:81`）。
 - 数据流向：用户输入 → run_cli_root_inner 分发 → 有 owner 时走控制通道复用 owner 的 Core，无 owner 时启动短命进程内 Core → 本地路径：Core 命令经 `GeneratedCoreProxy`（`apps/cli/src/core_proxy.rs:197`）发往 Core，由 `run_core_command_and_print` 执行并打印结果（`apps/cli/src/cli/mod.rs:1269`）；owner 路径：命令经 `try_run_cli_command` 走 owner 的控制通道（`apps/cli/src/gateway.rs:1448`）。
 
 ## 核心机制

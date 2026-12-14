@@ -37,7 +37,7 @@
   },
   {
     "fact": "初始能力包括经内嵌 Linux Alpine 的托管 Python、Node、uv、pnpm 运行时，终端标识仍为 qemu-vroot。",
-    "ref": "hosts/ohos/src/terminal.rs:358"
+    "ref": "hosts/ohos/src/terminal.rs:365"
   },
   {
     "fact": "README 列出的初始能力包括使用 compact fast 模型的离线 Tesseract OCR 与 Poppler PDF 光栅化。",
@@ -89,7 +89,7 @@
   },
   {
     "fact": "Guest DNS 经 `OPERIT_LINUX_RESOLVER` 环境变量指向宿主 asset 目录的 resolv.conf。",
-    "ref": "hosts/ohos/src/terminal.rs:592"
+    "ref": "hosts/ohos/src/terminal.rs:599"
   },
   {
     "fact": "安装期间校验归档哈希与 rootfs 载荷，就绪状态由 `installationLock` 在终端实例间共享。",
@@ -204,8 +204,8 @@
     "ref": "hosts/ohos/src/terminal.rs:141"
   },
   {
-    "fact": "内嵌 Linux 终端由 `LinuxTerminalApi` 的 `load` 加载应用原生库 `liboperit_linux_terminal.so`，不再有 QEMU-vroot 可执行文件。",
-    "ref": "hosts/ohos/src/linux_terminal.rs:29"
+    "fact": "内嵌 Linux 终端由 LinuxTerminalApi 的 `load` 加载应用原生库 `liboperit_linux_terminal.so`，不再有 QEMU-vroot 可执行文件。",
+    "ref": "hosts/ohos/src/linux_terminal.rs:38"
   },
   {
     "fact": "打包资产目录名为 `ohos-linux`，rootfs 按宿主架构分目录安装。",
@@ -237,11 +237,11 @@
   },
   {
     "fact": "`readRootfsSha256` 要求校验和为 64 位十六进制字符并转小写。",
-    "ref": "hosts/ohos/src/terminal.rs:661"
+    "ref": "hosts/ohos/src/terminal.rs:674"
   },
   {
     "fact": "打包安装由 `extractRootfsArchive` 解压 gzip 的完整 rootfs 归档，不运行 apk。",
-    "ref": "hosts/ohos/src/terminal.rs:710"
+    "ref": "hosts/ohos/src/terminal.rs:723"
   },
   {
     "fact": "rootfs 不存在时先解压到同父目录的暂存临时目录，再整体改名为安装目录。",
@@ -253,11 +253,11 @@
   },
   {
     "fact": "x86_64 的 iSH rootfs 还要求 data 目录旁存在 `meta.db` fakefs 元数据库。",
-    "ref": "hosts/ohos/src/terminal.rs:735"
+    "ref": "hosts/ohos/src/terminal.rs:748"
   },
   {
     "fact": "宿主 asset 目录的 `resolv.conf` 以追加方式创建（不存在时为空文件），经 `OPERIT_LINUX_RESOLVER` 供 guest 解析使用，不再建符号链接。",
-    "ref": "hosts/ohos/src/terminal.rs:592"
+    "ref": "hosts/ohos/src/terminal.rs:599"
   },
   {
     "fact": "安装时先把校验和写入暂存目录的 `VROOT_INSTALL_MARKER` 标记，再随暂存目录整体改名为安装目录。",
@@ -265,7 +265,7 @@
   },
   {
     "fact": "`verifyRootfsPayload` 只校验 `bin/busybox` 的 ELF 架构与当前解释器匹配，不再逐个要求 apk、python3、node 等文件存在。",
-    "ref": "hosts/ohos/src/terminal.rs:723"
+    "ref": "hosts/ohos/src/terminal.rs:736"
   },
   {
     "fact": "终端 Host 的 `new` 接受显式的 runtimeRoot、workspaceRoot 与 bundleName。",
@@ -277,51 +277,51 @@
   },
   {
     "fact": "`createVrootShell` 为内嵌 Linux Alpine 创建软件 PTY 启动器，经解释器 API 打开会话。",
-    "ref": "hosts/ohos/src/terminal.rs:576"
+    "ref": "hosts/ohos/src/terminal.rs:583"
   },
   {
     "fact": "vroot shell 在 guest 内执行 cd \"$OPERIT_OHOS_HOST_WORKING_DIR\" || exit; exec /bin/sh \"$@\"，参数为 operit-shell、-i。",
-    "ref": "hosts/ohos/src/terminal.rs:584"
+    "ref": "hosts/ohos/src/terminal.rs:591"
   },
   {
     "fact": "vroot 会话默认工作目录为 `VROOT_HOST_MOUNT_ROOT` 拼接 workspaceRoot。",
-    "ref": "hosts/ohos/src/terminal.rs:588"
+    "ref": "hosts/ohos/src/terminal.rs:595"
   },
   {
     "fact": "`terminalInfo` 把 qemu-vroot 列为默认终端。",
-    "ref": "hosts/ohos/src/terminal.rs:348"
+    "ref": "hosts/ohos/src/terminal.rs:355"
   },
   {
     "fact": "qemu-vroot 条目 available 取 `isAvailable` 的结果。",
-    "ref": "hosts/ohos/src/terminal.rs:357"
-  },
-  {
-    "fact": "native 条目 available 取 `/bin/sh` 是否存在。",
     "ref": "hosts/ohos/src/terminal.rs:364"
   },
   {
+    "fact": "native 条目 available 取 `/bin/sh` 是否存在。",
+    "ref": "hosts/ohos/src/terminal.rs:371"
+  },
+  {
     "fact": "`startPtySession` 对 qemu-vroot 要求工作目录为绝对路径。",
-    "ref": "hosts/ohos/src/terminal.rs:373"
+    "ref": "hosts/ohos/src/terminal.rs:380"
   },
   {
     "fact": "qemu-vroot 工作目录解析把原生目录映射为 `VROOT_HOST_MOUNT_ROOT` 前缀的 guest 路径。",
-    "ref": "hosts/ohos/src/terminal.rs:340"
+    "ref": "hosts/ohos/src/terminal.rs:347"
   },
   {
     "fact": "`createOrGetTypedSession` 固定走 `QEMU_VROOT_TERMINAL` 后端。",
-    "ref": "hosts/ohos/src/terminal.rs:463"
+    "ref": "hosts/ohos/src/terminal.rs:470"
   },
   {
     "fact": "`executeHiddenCommand` 固定走 QemuVroot 后端。",
-    "ref": "hosts/ohos/src/terminal.rs:525"
+    "ref": "hosts/ohos/src/terminal.rs:532"
   },
   {
     "fact": "`listSessions` 合并 native 与 vroot 两路会话并逐条记录后端。",
-    "ref": "hosts/ohos/src/terminal.rs:442"
+    "ref": "hosts/ohos/src/terminal.rs:449"
   },
   {
     "fact": "`closePtySession` 关闭 PTY 后移除会话后端记录。",
-    "ref": "hosts/ohos/src/terminal.rs:435"
+    "ref": "hosts/ohos/src/terminal.rs:442"
   },
   {
     "fact": "`OhosManagedRuntimeHost` 的 `new` 接受终端 Host 与 workspaceRoot。",

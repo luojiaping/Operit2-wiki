@@ -137,7 +137,7 @@
 },
 {
 "fact": "不带参数运行 operit2 进入 TUI",
-"ref": "apps/cli/src/lib.rs:82"
+"ref": "apps/cli/src/lib.rs:84"
 },
 {
 "fact": "operit2 cli version 显示 CLI、Core 与 Link 版本",
@@ -349,6 +349,6 @@
 },
 {
 "fact": "Flutter 扫码确认提示 `peerQrConfirmJoinHint` 写明确认后直接连接并提交加入，无需输入配对码",
-"ref": "apps/flutter/app/lib/l10n/app_zh.arb:2951"
+"ref": "apps/flutter/app/lib/l10n/app_zh.arb:2953"
 }
 ]
