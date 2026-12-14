@@ -1,27 +1,27 @@
 [
   {
     "fact": "ChatServiceCore 的 `compactChat` 是手动压缩入口，未传 chatId 时取当前聊天",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1811"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1807"
   },
   {
     "fact": "`compactChat` 手动压缩无视阈值，把当前聊天压缩成检查点",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1811"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1807"
   },
   {
     "fact": "compactChat 压缩前通过 `ChatModelBindingService::beginExecution` 取执行租约",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1818"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1814"
   },
   {
     "fact": "compactChat 压缩完成后调用 `release` 释放执行租约",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1837"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1833"
   },
   {
     "fact": "compactChat 在 `newEnhancedAiServiceForChat` 返回空时返回 false，不执行压缩",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1821"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1817"
   },
   {
     "fact": "compactChat 把压缩交给 `manuallySummarizeConversationForChat`，返回值表示是否压缩成功",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1830"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1826"
   },
   {
     "fact": "ChatServiceCore 的 `insertSummary` 只在用户或 AI 消息处插入总结，其他发送者直接失败",
@@ -57,11 +57,11 @@
   },
   {
     "fact": "resumeFromRouteContext 经 sendRoutedContinuation 把路由携带的 `runtimeChatHistory` 交给续跑发送",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:572"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:582"
   },
   {
     "fact": "路由变更测试断言切换后不产生摘要任务，`summaryTaskForChat` 返回空",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4186"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4182"
   },
   {
     "fact": "`ChatInputMenuSummary` 含 `currentWindowSize`、`inputTokenCount`、`outputTokenCount` 与 `maxContextTokens`",
@@ -69,19 +69,19 @@
   },
   {
     "fact": "chatInputMenuSummary 的 `maxContextTokens` 取自已解析模型配置的 `config.context.maxContextTokens`",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3428"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3424"
   },
   {
     "fact": "ChatServiceCore 的 `currentWindowSizeFlow` 暴露当前上下文窗口大小的状态流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3572"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3568"
   },
   {
     "fact": "ChatServiceCore 的 `inputTokenCountFlow` 暴露累计输入 token 数的状态流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3580"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3576"
   },
   {
     "fact": "ChatServiceCore 的 `outputTokenCountFlow` 暴露累计输出 token 数的状态流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3588"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3584"
   },
   {
     "fact": "syncTokenStatisticsForCurrentChat 把 ChatHistory 的 `inputTokens`、`outputTokens` 同步进 `tokenStatisticsDelegate`，窗口大小优先取已缓存上下文分解对应的窗口、否则取 ChatHistory 的 `currentWindowSize`，并随分解经 `setTokenCountsWithBreakdown` 同步",
@@ -89,11 +89,11 @@
   },
   {
     "fact": "ChatServiceCore 的 `resetTokenStatistics` 清空 `UsageStatisticsStore` 的全部 token 用量记录",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2304"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2300"
   },
   {
     "fact": "ChatServiceCore 的 `updateCumulativeStatistics` 为当前聊天重算累计 token 统计",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2328"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2324"
   },
   {
     "fact": "`ModelSummarySettings` 含 `enableSummary` 与 `summaryTokenThreshold` 两个字段",
@@ -117,31 +117,31 @@
   },
   {
     "fact": "MessageCoordinationDelegate 的 `prepareSummaryForSend` 在发送前做摘要检查",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:836"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:846"
   },
   {
     "fact": "发送前检查按 `SummarySendPolicy` 决策：`checkBeforeSend` 为真且无进行中摘要任务时才评估窗口占比",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:858"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:868"
   },
   {
     "fact": "窗口占比达到阈值时 prepareSummaryForSend 调用 `shouldGenerateSummary` 判断并启动摘要",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:874"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:884"
   },
   {
     "fact": "prepareSummaryForSend 启动的摘要不阻塞发送，其完成句柄以 `let _summaryCompletion` 丢弃",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:881"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:891"
   },
   {
     "fact": "发送前摘要检查的开关在续跑、自动续跑与 resume 时为假，三个标志是 `isContinuation`、`isAutoContinuation` 与 `isResume`",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:762"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:772"
   },
   {
     "fact": "checkSummaryAfterReply 回复后取窗口：单参与者用持久化的 `currentWindowSize`，多参与者才调用 `refreshStableContextWindow` 重算稳定窗口",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:936"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:946"
   },
   {
     "fact": "checkSummaryAfterReply 逐个参与者调用 `shouldGenerateSummary` 核对各自模型的摘要阈值",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:945"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:955"
   },
   {
     "fact": "在已准入回合完成、且回合工作要求回复后摘要（summaryPolicy 为 AfterReply）且结果已提交完成时，ToolRuntimeSupportService 调用 `checkSummaryAfterReply`",
@@ -149,67 +149,67 @@
   },
   {
     "fact": "执行中 `usageRatio` 达到 `tokenUsageThreshold` 时记 `chat.token_limit` 日志",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2618"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2644"
   },
   {
     "fact": "超限后调用 `onTokenLimitExceeded` 回调",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2643"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2669"
   },
   {
     "fact": "handleTokenLimitExceeded 有进行中摘要任务时只等 `summaryTaskForChat` 返回的任务完成，跳过无任务分支的 `isCurrentChatTurn` 回合归属校验",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1251"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1271"
   },
   {
     "fact": "handleTokenLimitExceeded 无进行中摘要任务时以 `autoContinue` 为真启动摘要",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1279"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1299"
   },
   {
     "fact": "handleTokenLimitExceeded 压缩后调用 `sendMessageInternal` 续跑同一已提交用户回合",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1296"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1316"
   },
   {
     "fact": "续跑时原执行租约以 `Some(request.executionLease)` 传入",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1313"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1333"
   },
   {
     "fact": "manuallySummarizeConversationForChat 在 `summaryTaskForChat` 返回进行中任务时直接返回 false",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1201"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1221"
   },
   {
     "fact": "manuallySummarizeConversationForChat 以 `autoContinue` 为假启动摘要",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1232"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1252"
   },
   {
     "fact": "manuallySummarizeConversationForChat 摘要失败时改由 `reportSummaryFailure` 上报：记日志并向 UI 弹 toast 提示上下文压缩失败，不再写入非致命错误事件流",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1215"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1235"
   },
   {
     "fact": "MessageCoordinationDelegate 的 `manuallySummarizeConversationForChat` 为显式指定的聊天启动用户请求的摘要并等待其 host 任务完成",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1194"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1214"
   },
   {
     "fact": "launchSummary 把摘要排成名为 `chat-summary` 的可取消 host 任务",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1020"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1030"
   },
   {
     "fact": "launchSummary 把输入处理状态置为 `Summarizing`，消息为 `chat_compressing_history`",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1012"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1022"
   },
   {
     "fact": "摘要插入位置取最新 AI 消息之后，由 `rposition` 内联计算",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1145"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1156"
   },
   {
-    "fact": "generateAndStoreSummary 生成摘要后调用 `addSummaryMessage` 持久化，成功后调用 `refreshStableContextWindow` 重算窗口",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1174"
+    "fact": "generateAndStoreSummary 生成摘要后调用 addSummaryMessage 持久化，成功后以当前 configuration 调 calculateStableWindowForHistoryFromDelegates 重算窗口并经 persistStableContextWindow 落盘，重算失败只记日志、不使摘要失败",
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1190"
   },
   {
     "fact": "ChatHistoryDelegate 的 `addSummaryMessage` 把摘要消息持久化到相邻消息时间戳之间",
-    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2450"
+    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2420"
   },
   {
     "fact": "ChatHistoryDelegate 的 `addSummaryMessage` 接受 `expectedHistory` 源快照校验，返回 `Result<Option<ChatMessage>, String>`",
-    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2452"
+    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2422"
   },
   {
     "fact": "summarizeMemory 只总结 `lastSummaryIndex` 之后的用户与 AI 消息，无上一次摘要时总结全部用户与 AI 消息",

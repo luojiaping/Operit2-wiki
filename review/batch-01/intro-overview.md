@@ -138,7 +138,7 @@ Operit2 采用从外到内逐层收紧的能力模型（README.md:110）：
    操作系统真正授予本机 Host 的文件、终端、网络和系统能力
 
 2. AI Capability Limit
-   用户为 AI 选择的 ReadOnly、WorkspaceWrite 或 Full 能力模式
+   用户为 AI 选择的 Disabled、ReadOnly、WorkspaceWrite 或 Full 四档能力模式
 
 3. User Tool Approval
    用户对具体工具调用的允许、询问或禁止
@@ -183,7 +183,7 @@ Rust Core、平台 Host、节点连接、持久化同步和插件运行时已经
 - `Skill` — 可导入、可见性可控的工作流和知识资源（README.md:62）
 - `MCP` — 外部模型上下文协议服务器接入点（README.md:63）
 - `Web Access` — 浏览器访问已运行 CoreNode 的入口（README.md:73）
-- `ReadOnly` / `WorkspaceWrite` / `Full` — 用户为 AI 选择的三档能力模式（README.md:120）
+- `Disabled` / `ReadOnly` / `WorkspaceWrite` / `Full` — 用户为 AI 选择的四档能力模式（`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:15`）
 - `operit2` — Rust CLI/TUI 可执行文件，无参数默认进入 TUI（README.md:176）
 
 ## 调用链

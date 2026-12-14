@@ -9,9 +9,9 @@ date: 2026-11-11
 ## 概述
 
 - manifest 是 ToolPkg 包的清单文件，解析结构体为 `ToolPkgManifest`。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:758`
-- 清单入口优先查找 `manifest.hjson`。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2965`
-- 清单入口在无 `manifest.hjson` 时查找 `manifest.json`。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2971`、`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2965`
-- `.hjson` 清单用 json5 解析。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:3039`
+- 清单入口优先查找 `manifest.hjson`。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2973`
+- 清单入口在无 `manifest.hjson` 时查找 `manifest.json`。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2979`、`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2973`
+- `.hjson` 清单用 json5 解析。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:3047`
 - 文档声明：`schema_version`、`api_version` 与 `version` 是三个不同的标识。`plugins/docs/V1_COMPATIBILITY.md:22`
 - 文档声明：`2.0.0` 面向多平台设计。`plugins/docs/V1_COMPATIBILITY.md:12`
 - 文档声明：`1.0.0` 与 `1.0.1` 是主要面向 Android 的旧版 API 形态。`plugins/docs/V1_COMPATIBILITY.md:9`
@@ -20,11 +20,11 @@ date: 2026-11-11
 
 - `ToolPkgManifest` — 清单解析结构体，字段全称以它为准。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:758`
 - `ToolPkgConfigScope` — `installation_scope` 字段使用的安装作用域类型。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:797`
-- `installation_scope` 只接受 `device` 与 `space` 两个取值。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:3712`
+- `installation_scope` 只接受 `device` 与 `space` 两个取值。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:3720`
 - ToolPkgArchiveParser 的 `readInstallationScope` — 在注册脚本执行前读取安装限制。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1078`
 - `ToolPkgApiVersion` — 解析后的 `major.minor.patch` 版本值。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:28`
 - `requireSupportedToolPkgApiVersion` — 校验声明的 api_version 是否在支持清单内。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:88`
-- `applyCompatibilityRequirements` — 为主版本为 1 的包追加兼容 requires。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2742`
+- `applyCompatibilityRequirements` — 为主版本为 1 的包追加兼容 requires。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2750`
 - `ToolPkgContainerRuntime` — 加载后保留 `version` 与 `apiVersion` 的运行时记录。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:627`
 - 主入口函数：ToolPkgArchiveParser 的 `readInstallationScope`。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1080`
 - 数据流向一句话：加载时 api_version 必须通过 `requireSupportedToolPkgApiVersion` 校验。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1132`
@@ -67,8 +67,8 @@ date: 2026-11-11
 
 - `installation_scope` 在 JSON 中写作 `installation_scope`，类型为 `Option<crate::javascript::ToolPkgConfigScope>`。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:797`
 - `installation_scope` 把安装限制为一个明确的 `device` 或 `space` 作用域。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:795`
-- `installation_scope` 只接受 `device` 与 `space` 两个取值。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:3712`
-- `installation_scope` 取 `workspace`、`local`、`SPACE`、true 或 1 时解析失败。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:3716`
+- `installation_scope` 只接受 `device` 与 `space` 两个取值。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:3720`
+- `installation_scope` 取 `workspace`、`local`、`SPACE`、true 或 1 时解析失败。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:3724`
 - `installation_scope` 省略时字段值为 None。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:797`
 - `readInstallationScope` 在注册脚本执行前读取安装限制。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1078`
 - 声明的 `installation_scope` 会被写回运行时 `manifestExtensions` 的 `installation_scope` 键。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1564`
@@ -89,9 +89,9 @@ date: 2026-11-11
 - SDK 支持的 `api_version` 只有 `1.0.0`、`1.0.1`、`2.0.0` 与 `2.0.1`。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:74`、`plugins/docs/V1_COMPATIBILITY.md:46`
 - 加载时 api_version 必须通过 `requireSupportedToolPkgApiVersion` 校验。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1132`
 - 未列入支持清单的 api_version 加载时被拒绝。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:88`
-- 兼容 requires 只对 api_version 主版本为 1 的包追加。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2742`
-- v1 包加载时自动追加 `com.operit.workflow`（>= `0.2.0`）为 requires。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2727`
-- v1 包加载时自动追加 `com.operit.character_cards`（>= `0.1.0`）为 requires。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2731`
+- 兼容 requires 只对 api_version 主版本为 1 的包追加。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2750`
+- v1 包加载时自动追加 `com.operit.workflow`（>= `0.2.0`）为 requires。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2735`
+- v1 包加载时自动追加 `com.operit.character_cards`（>= `0.1.0`）为 requires。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:2739`
 - 文档声明：Operit2 支持的 ToolPkg API 版本是 `2.0.0` 与 `2.0.1`，`1.0.0` 与 `1.0.1` 的加载兼容不完整。`plugins/docs/V1_COMPATIBILITY.md:5`
 - 文档声明：Operit1 完全支持 `1.0.0` 与 `1.0.1`。`plugins/docs/V1_COMPATIBILITY.md:9`
 - 文档声明：新 Operit2 包显式声明 `api_version` 为 `2.0.1`。`plugins/docs/V1_COMPATIBILITY.md:20`

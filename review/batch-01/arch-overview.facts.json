@@ -80,7 +80,7 @@
     "ref": "README.md:116"
   },
   {
-    "fact": "能力模型内层两层是 AI Capability Limit（ReadOnly、WorkspaceWrite、Full）与 User Tool Approval",
+    "fact": "能力模型内层两层是 AI Capability Limit（Disabled、ReadOnly、WorkspaceWrite、Full 四档）与 User Tool Approval",
     "ref": "README.md:119"
   },
   {

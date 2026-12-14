@@ -150,7 +150,7 @@ WebAssembly/browser Host 是浏览器运行时的本地能力边界，与 Web Ac
 
 能力模型从外到内分四层：App Runtime Sandbox 与 Host Authorization（`README.md:116`）。
 
-AI Capability Limit（ReadOnly、WorkspaceWrite、Full）与 User Tool Approval（`README.md:119`）。
+AI Capability Limit（Disabled、ReadOnly、WorkspaceWrite、Full 四档）与 User Tool Approval（`README.md:119`、`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:15`）。
 
 Space 成员资格不授予其他节点读取本机文件、使用本机终端或获得管理员/root 能力（`README.md:128`）。
 

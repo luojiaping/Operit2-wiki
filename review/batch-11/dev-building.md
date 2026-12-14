@@ -89,7 +89,7 @@ date: 2026-11-11
 - iOS 运行时由 `hosts/common/operit-linux-runtime/backends/arm64` 下独立的 C++ 源码构建，没有 iSH 或外部 ARM64 模拟器依赖。`BUILDING.md:232`
 - `tools/runtime/linux/arm64/build.sh` 构建宿主 CLI、iOS 设备/模拟器静态库与 `OperitArm64.xcframework`；Runner 通过 `apps/flutter/app/ios/build_arm64_runtime.sh` 调用同一构建。`BUILDING.md:234`
 - iOS 运行时钉死为仓库源码、C++17，来源是 `hosts/common/operit-linux-runtime/backends/arm64/CMakeLists.txt`。`BUILDING.md:239`
-- Alpine minirootfs 钉死为 3.23.6、aarch64，归档 URL 与 SHA-256 在 `tools/runtime/linux/arm64/rootfs.json`。`BUILDING.md:240`
+- Alpine minirootfs 钉死为 3.23.8、aarch64，归档 URL 与 SHA-256 在 tools/runtime/alpine-rootfs.json。`tools/runtime/alpine-rootfs.json:7`
 - Alpine 包钉死为 v3.23 main/community、aarch64，由 `tools/runtime/linux/arm64/build_rootfs_linux.sh` 安装已签名的 APK 包。`BUILDING.md:241`
 - iOS 运行时 Node.js 钉死为主版本 24，由 `tools/runtime/node24/verify_alpine_node24.py` 检查已安装 APK 数据库。`BUILDING.md:242`
 - 在 Linux 上用 `sudo bash tools/runtime/linux/arm64/build_rootfs_linux.sh` 构建完整开发根；脚本支持原生 AArch64 Linux 与配置了 qemu-user-static/binfmt 的 x86_64 Linux。`BUILDING.md:245`
