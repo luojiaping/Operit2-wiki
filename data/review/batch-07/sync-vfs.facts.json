@@ -241,167 +241,167 @@
 },
 {
 "fact": "`VisualFileSystem` 把宿主文件接口表现为规范化虚拟文件系统路径",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:12"
-},
-{
-"fact": "`VisualFileSystem` 持有 `host: Arc<dyn FileSystemHost>` 与 `mapper: PathMapper`",
 "ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:13"
 },
 {
-"fact": "VisualFileSystem 的 `fromStorage` 用宿主文件系统与 `RuntimeStorageHost` 构造 VFS",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:83"
+"fact": "`VisualFileSystem` 持有 `host: Arc<dyn FileSystemHost>`、`mapper: PathMapper` 与 `protectInternalWrites: bool`",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:14"
 },
 {
-"fact": "`fromStorage` 在 `runtimeRootDir` 不可用时返回错误",
+"fact": "VisualFileSystem 的 `fromStorage` 用宿主文件系统与 `RuntimeStorageHost` 构造 VFS",
 "ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:85"
 },
 {
+"fact": "`fromStorage` 在 `runtimeRootDir` 不可用时返回错误",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:87"
+},
+{
 "fact": "`fromStorage` 要求 `runtimeRootDir` 与 `workspaceRootDir` 均可用",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:86"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:88"
 },
 {
 "fact": "VisualFileSystem 的 `new` 用宿主文件系统与 `PathMapper` 构造 VFS 包装",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:108"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:110"
 },
 {
 "fact": "VisualFileSystem 的 `resolvePath` 经 `mapper.resolve` 把虚拟路径解析为映射宿主路径与 VFS 元数据",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:153"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:175"
 },
 {
 "fact": "VisualFileSystem 的 `runtimePath` 经 `PathMapper` 的 `runtimeDataPath` 返回声明运行时存储条目的 VFS 地址",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:159"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:181"
 },
 {
-"fact": "VisualFileSystem 的 `downloadFile` 先把 VFS 目标路径转为文件能力，再用 `downloadToFile` 下载请求",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:170"
+"fact": "VisualFileSystem 的 `downloadFile` 先把 VFS 目标路径转为文件能力并经 `resolveWritePath` 校验，再用 `downloadToFile` 下载请求",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:192"
 },
 {
 "fact": "VisualFileSystem 的 `listFiles` 在 mapper 提供虚拟目录条目时返回这些条目",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:206"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:228"
 },
 {
 "fact": "虚拟目录已有条目时，`listFiles` 再叠加其可访问的原生子项，同名条目不重复",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:211"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:233"
 },
 {
 "fact": "无虚拟目录条目时，`listFiles` 解析路径后委托宿主 `listFiles`",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:224"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:246"
 },
 {
 "fact": "VisualFileSystem 的 `readFile` 解析路径后读宿主 `physicalPath` 的文本",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:232"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:254"
 },
 {
 "fact": "VisualFileSystem 的 `readFileWithLimit` 解析路径后按 `maxBytes` 上限读宿主文本",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:241"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:263"
 },
 {
 "fact": "VisualFileSystem 的 `readFileBytes` 解析路径后读宿主 `physicalPath` 的原始字节",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:250"
-},
-{
-"fact": "VisualFileSystem 的 `writeFile` 解析路径后写文本，`append` 控制追加",
 "ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:272"
 },
 {
-"fact": "VisualFileSystem 的 `writeFileBytes` 解析路径后写原始字节",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:282"
+"fact": "VisualFileSystem 的 `writeFile` 经 `resolveWritePath` 解析路径后写文本，`append` 控制追加",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:294"
 },
 {
-"fact": "VisualFileSystem 的 `deleteFile` 解析路径后删除映射的宿主文件或目录，`recursive` 控制递归",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:301"
+"fact": "VisualFileSystem 的 `writeFileBytes` 经 `resolveWritePath` 解析路径后写原始字节",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:304"
+},
+{
+"fact": "VisualFileSystem 的 `deleteFile` 经 `resolveWritePath` 解析路径后删除映射的宿主文件或目录，`recursive` 控制递归",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:323"
 },
 {
 "fact": "VisualFileSystem 的 `fileExists` 对虚拟目录直接返回存在、目录、大小 0",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:311"
-},
-{
-"fact": "其余路径 `fileExists` 解析后委托宿主 `fileExists`",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:318"
-},
-{
-"fact": "VisualFileSystem 的 `moveFile` 先经 `validateTransfer` 校验（拒绝自身或自身子目录转移），再解析路径委托宿主 `moveFile`",
 "ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:333"
 },
 {
-"fact": "VisualFileSystem 的 `copyFile` 先经 `validateTransfer` 校验（拒绝自身或自身子目录转移），再解析路径委托宿主 `copyFile`，`recursive` 控制递归",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:345"
+"fact": "其余路径 `fileExists` 解析后委托宿主 `fileExists`",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:340"
 },
 {
-"fact": "VisualFileSystem 的 `makeDirectory` 解析路径后委托宿主 `makeDirectory`，`createParents` 控制建父目录",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:361"
+"fact": "VisualFileSystem 的 `moveFile` 先经 `validateTransfer` 校验（拒绝自身或自身子目录转移），再经 `resolveWritePath` 解析源与目标路径委托宿主 `moveFile`",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:355"
+},
+{
+"fact": "VisualFileSystem 的 `copyFile` 先经 `validateTransfer` 校验（拒绝自身或自身子目录转移），再解析源路径、经 `resolveWritePath` 解析目标路径委托宿主 `copyFile`，`recursive` 控制递归",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:367"
+},
+{
+"fact": "VisualFileSystem 的 `makeDirectory` 经 `resolveWritePath` 解析路径后委托宿主 `makeDirectory`，`createParents` 控制建父目录",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:383"
 },
 {
 "fact": "VisualFileSystem 的 `findFiles` 把请求路径解析为物理路径后调用宿主 `findFiles`",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:370"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:392"
 },
 {
 "fact": "搜索结果经 `mapPhysicalChildToVfs` 映回 VFS 路径",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:379"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:401"
 },
 {
 "fact": "VisualFileSystem 的 `fileInfo` 对虚拟目录返回 `virtualDirectoryInfo` 生成的元数据",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:387"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:409"
 },
 {
 "fact": "VisualFileSystem 的 `fileInfo` 把宿主返回元数据的 `path` 改写为解析出的 `vfsPath`",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:396"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:418"
 },
 {
 "fact": "VisualFileSystem 的 `grepCode` 把请求路径解析为物理路径后调用宿主 `grepCode`",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:403"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:425"
 },
 {
 "fact": "`grepCode` 的每个匹配文件路径经 `mapPhysicalChildToVfs` 改写为 VFS 路径",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:411"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:433"
 },
 {
-"fact": "VisualFileSystem 的 `zipFiles` 解析源与目标后委托宿主 `zipFiles`",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:428"
-},
-{
-"fact": "VisualFileSystem 的 `unzipFiles` 解析源与目标后委托宿主 `unzipFiles`",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:439"
-},
-{
-"fact": "VisualFileSystem 的 `openFile` 解析路径后用平台文件打开器打开映射的宿主文件",
+"fact": "VisualFileSystem 的 `zipFiles` 解析源路径、经 `resolveWritePath` 解析目标路径后委托宿主 `zipFiles`",
 "ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:450"
 },
 {
+"fact": "VisualFileSystem 的 `unzipFiles` 解析源路径、经 `resolveWritePath` 解析目标路径后委托宿主 `unzipFiles`",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:461"
+},
+{
+"fact": "VisualFileSystem 的 `openFile` 解析路径后用平台文件打开器打开映射的宿主文件",
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:472"
+},
+{
 "fact": "VisualFileSystem 的 `shareFile` 解析路径后经宿主分享映射的文件，`title` 为分享标题",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:459"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:481"
 },
 {
 "fact": "`hostErrorMessage` 把 `HostError` 转为桥接侧消息字符串，取 `error.message`",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:483"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:505"
 },
 {
 "fact": "`virtualDirectoryInfo` 生成合成虚拟目录元数据：存在、类型 `directory`、大小 0、权限 `rwx`",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:491"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:513"
 },
 {
 "fact": "测试断言下载与读取共享同一 VFS 路径，未知路径下载返回错误",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:576"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:598"
 },
 {
 "fact": "测试断言同一资源经 `/operitapp` 路径、`/app` 路径与相对路径解析后读出同一内容",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:726"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:828"
 },
 {
 "fact": "测试断言经 `/app` 写入的文件可经 `/operitapp` 读出同一内容",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:771"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:873"
 },
 {
 "fact": "测试断言 `fileInfo` 回显调用者使用的 VFS 根路径",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:782"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:884"
 },
 {
 "fact": "测试断言根目录列表含 `operitapp`，不含 `app`、`mnt`、`sdcard`、`data`",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:793"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:895"
 },
 {
 "fact": "测试经 `storageLocationPath` 把临时目录解析为当前 host 挂载根下的 VFS 路径，写入后断言 `fileInfo` 回显同一路径",
-"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:896"
+"ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:998"
 },
 {
 "fact": "`ROOT_APP`、`ROOT_MNT`、`ROOT_OPERITAPP`、`ROOT_VIRTUAL`、`ROOT_SDCARD`、`ROOT_DATA` 的值分别为 `app`、`mnt`、`operitapp`、`virtual`、`sdcard`、`data`",

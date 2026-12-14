@@ -76,7 +76,7 @@ date: 2026-11-11
 - 声明为 `fileDiff` 的工具还可以使用显式 `<file-diff>` 协议。`docs/tool-display-semantics.md:52`
 - 实时工具调用的展示声明附加在 Markdown XML 事件的 `display` 属性中。`docs/tool-display-semantics.md:54`
 - `proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。`docs/tool-display-semantics.md:54`
-- `proxy` / `package_proxy` 的目标尚未完整到达时使用通用展示；`package_proxy` 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。`apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:448`
+- `proxy` / `package_proxy` 的目标尚未完整到达时使用通用展示；`package_proxy` 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。`apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:420` `apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:448`
 - 展示声明和结果载荷分别保存在已有 `MessagePart.attributes` 的 `display`、`result_data` 属性中。`docs/tool-display-semantics.md:56`
 - 通用文本视图不额外附加重复的结构化结果。`docs/tool-display-semantics.md:56`
 - 完整结构化结果仅在现有单条工具结果预算内附加，超过预算时仍保留原有的有界文本结果。`docs/tool-display-semantics.md:56`

@@ -191,22 +191,22 @@ syncClockDigest 返回同步摘要（`core/crates/runtime/application/src/core/a
 syncOperationsSince 从 clock JSON 读取 includeProgress 标志、经 chatMessageSync.peerBases 取对端聊天消息基线并校验 receipt，聊天域操作导出时经 chatMessageSync.export 在有匹配基线时把未变或纯追加的 part 压成 delta（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1173`）。
 syncApplyOperations 先经 RuntimeFileSyncStore 把文件类操作水合为原始操作，聊天域操作再经 chatMessageSync.restore 还原 part delta，失败的记入 errors 与 failedOperationIds（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1208`）。
 syncApplyOperations 把操作接收进 journal 后应用待处理操作（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1218`）。
-syncApplyOperations 应用后先经 chatMessageSync.committed 更新聊天消息基线记录，再发布已应用变更（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1242`）。
-syncApplyImmediateBindingOperation 对单个路由传输的 Binding 操作直接应用，不移动持久同步时钟（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1259`）。
-dispatchSynchronizedChatChanges 对有活跃本地流的聊天跳过刷新（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1287`）。
-dispatchSynchronizedChatChanges 对无活跃本地流的聊天调用 refreshChatMessagesFromPersistence 刷新（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1305`）。
-dispatchSynchronizedChatChanges 在缺少任务调度 Host 时返回错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1292`）。
-syncBlobExists 检查本地 blob 是否存在而不读内容，保留各文件的独立失败（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1316`）。
-syncReadBlobChunk 读取一个有界同步 blob 分块供传给另一 CoreNode（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1325`）。
-runtimeSyncOperationStore 用 RUNTIME_SYNC_DIR_PATH 创建本应用实例拥有的持久同步操作存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1403`）。
-runtimeBindingStore 创建本应用实例拥有的 Binding 存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1415`）。
-runtimeNetworkControlStore 创建本应用实例拥有的同步 Space 授权与控制存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1424`）。
-runtimeFileSyncStore 创建本应用实例拥有的内容寻址运行时文件存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1447`）。
-pluginSqliteHost 要求已注册的运行时 SQLite Host，用于插件存储同步（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1459`）。
-applyNonPreferenceSyncOperation 只处理 RUNTIME_FILE_SYNC_DOMAIN 下 file 实体的 upsert 与 delete 操作（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1476`）。
-applyNonPreferenceSyncOperation 对其他域、实体或操作返回 unsupported sync operation 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1494`）。
-synchronizationDataset 按域解析数据集：聊天走 synchronizedChatId，插件存储走 PluginStorage::syncDatasetPath，网络控制走 spaceId，其余用 (entityType, entityId)（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1501`）。
-synchronizedChatId 只在 CHAT_SYNC_DOMAIN 下返回聊天 id；message 实体按冒号切分出聊天 id（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1512`）。
+syncApplyOperations 应用后先经 chatMessageSync.committed 更新聊天消息基线记录，再发布已应用变更（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1241`）。
+syncApplyImmediateBindingOperation 对单个路由传输的 Binding 操作直接应用，不移动持久同步时钟（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1258`）。
+dispatchSynchronizedChatChanges 对有活跃本地流的聊天跳过刷新（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1286`）。
+dispatchSynchronizedChatChanges 对无活跃本地流的聊天调用 refreshChatMessagesFromPersistence 刷新（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1304`）。
+dispatchSynchronizedChatChanges 在缺少任务调度 Host 时返回错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1291`）。
+syncBlobExists 检查本地 blob 是否存在而不读内容，保留各文件的独立失败（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1315`）。
+syncReadBlobChunk 读取一个有界同步 blob 分块供传给另一 CoreNode（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1324`）。
+runtimeSyncOperationStore 用 RUNTIME_SYNC_DIR_PATH 创建本应用实例拥有的持久同步操作存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1402`）。
+runtimeBindingStore 创建本应用实例拥有的 Binding 存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1414`）。
+runtimeNetworkControlStore 创建本应用实例拥有的同步 Space 授权与控制存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1423`）。
+runtimeFileSyncStore 创建本应用实例拥有的内容寻址运行时文件存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1446`）。
+pluginSqliteHost 要求已注册的运行时 SQLite Host，用于插件存储同步（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1458`）。
+applyNonPreferenceSyncOperation 只处理 RUNTIME_FILE_SYNC_DOMAIN 下 file 实体的 upsert 与 delete 操作（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1475`）。
+applyNonPreferenceSyncOperation 对其他域、实体或操作返回 unsupported sync operation 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1493`）。
+synchronizationDataset 按域解析数据集：聊天走 synchronizedChatId，插件存储走 PluginStorage::syncDatasetPath，网络控制走 spaceId，其余用 (entityType, entityId)（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1500`）。
+synchronizedChatId 只在 CHAT_SYNC_DOMAIN 下返回聊天 id；message 实体按冒号切分出聊天 id（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1511`）。
 
 ### 扩展、市场与主题预览
 
@@ -238,11 +238,11 @@ installApplicationUpdate 在 Core 内解析回执并经本地 Host 准备安装�
 ThemePreviewAsset 是只交给预览界面的内存资产，不是库记录，预览 API 从不写入它（`core/crates/runtime/application/src/core/application/OperitApplication.rs:82`）。
 ThemePreviewAsset 的 bytes 经 serde_bytes 以 MessagePack 二进制穿越 CoreLink 边界（`core/crates/runtime/application/src/core/application/OperitApplication.rs:84`）。
 ThemePreviewReceipt 携带校验回执、theme_id、version、theme_json 与 assets，不带选择或持久化结果（`core/crates/runtime/application/src/core/application/OperitApplication.rs:92`）。
-previewThemeArchive 只把 preview.png 与 assets/ 下的文件收进预览资产（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1349`）。
-previewToolPkgTheme 要求模板由该 ToolPkg 声明，否则返回 Theme template is not declared by this ToolPkg 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1382`）。
-validateThemeArchive 在归档中按 theme_id 查找模板，找不到时返回 Selected theme template is not declared by this ToolPkg 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1398`）。
-单元测试 preview_asset_bytes_use_messagepack_binary 校验主题预览资产可转为 CoreValue 映射（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1559`）。
-该测试断言 bytes 字段转为 CoreValue::Bytes（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1568`）。
+previewThemeArchive 只把 preview.png 与 assets/ 下的文件收进预览资产（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1348`）。
+previewToolPkgTheme 要求模板由该 ToolPkg 声明，否则返回 Theme template is not declared by this ToolPkg 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1381`）。
+validateThemeArchive 在归档中按 theme_id 查找模板，找不到时返回 Selected theme template is not declared by this ToolPkg 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1397`）。
+单元测试 preview_asset_bytes_use_messagepack_binary 校验主题预览资产可转为 CoreValue 映射（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1558`）。
+该测试断言 bytes 字段转为 CoreValue::Bytes（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1567`）。
 
 ### 日志与目录
 

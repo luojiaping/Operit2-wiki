@@ -13,39 +13,39 @@ date: 2026-11-11
 tool 域拥有工具契约、工具执行、内置工具、skills、包、MCP 与工具脚本。`core/crates/tool/README.md:3`
 services 是当前聚合工具 crate，包含工具执行、内置工具、权限、skills、包、MCP 与 JavaScript 工具支持。`core/crates/tool/README.md:9`
 README 的 Target Split 规划把 services 聚合拆为 contracts、runtime、builtin、skill、package、mcp 与 javascript 七个 crate。`core/crates/tool/README.md:13`
-`executeInvocations` 是批处理主入口。`core/crates/tool/services/src/ToolExecutionManager.rs:293`
+`executeInvocations` 是批处理主入口。`core/crates/tool/services/src/ToolExecutionManager.rs:303`
 包工具由 `PackageToolExecutor` 执行，其内部实现见 [[core-tool-packages-mcp|工具系统——包、技能与 MCP]]。`core/crates/tool/services/src/tools/AIToolHandler.rs:825`
 
 ## AI 速览
 
-`invocationsFromParts` — 从规范消息部件中选出已校验的工具调用，不检查部件的文本载荷。`core/crates/tool/services/src/ToolExecutionManager.rs:277`
+`invocationsFromParts` — 从规范消息部件中选出已校验的工具调用，不检查部件的文本载荷。`core/crates/tool/services/src/ToolExecutionManager.rs:287`
 `ToolRuntimeContext` — 本次执行的上下文：调用方聊天、参与者与工作区。`core/crates/tool/services/src/ToolExecutionManager.rs:24`
 `AITool` — 模型请求的解析形态：工具名与名值对参数。`core/crates/tool/services/src/ToolExecutionManager.rs:80`
 `ToolCall` — 结构化参数形态，参数以名值对映射保存。`core/crates/tool/services/src/ToolExecutionManager.rs:87`
 `resolveTarget` — 解析代理入口，把代理请求还原为目标工具调用。`core/crates/tool/services/src/ToolExecutionManager.rs:94`
-`SystemPromptOptions` — 提示词选项：`enable_tools` 与 `tool_visibility` 决定包系统段是否写入提示词。`core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:226`
-`ToolExecutionBatch` — 汇总结果、工具结果部件与路由变更意图。`core/crates/tool/services/src/ToolExecutionManager.rs:239`
-`executeInvocations` — 批处理主入口。`core/crates/tool/services/src/ToolExecutionManager.rs:293`
+`SystemPromptOptions` — 提示词选项：`permission_mode`（非 `Disabled`）与 `tool_visibility` 决定包系统段是否写入提示词。`core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:227`
+`ToolExecutionBatch` — 汇总结果、工具结果部件与路由变更意图。`core/crates/tool/services/src/ToolExecutionManager.rs:249`
+`executeInvocations` — 批处理主入口。`core/crates/tool/services/src/ToolExecutionManager.rs:303`
 `executeToolInvocation` — 单次执行入口。`core/crates/tool/services/src/tools/AIToolHandler.rs:1035`
 `AIToolHandler` — 注册表与执行管线：注册、可见性、hook、权限预检、执行。`core/crates/tool/services/src/tools/AIToolHandler.rs:93`
 `addToolHook` — 按 hook id 去重注册 hook。`core/crates/tool/services/src/tools/AIToolHandler.rs:329`
-`AiPermissionMode` — 权限模式三档：`ReadOnly`、`WorkspaceWrite`、`Full`。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:15`
-`RegisteredToolExecutor` — 四种执行契约：`Alias`、`Synchronous`、`Asynchronous`、`Shared`。`core/crates/tool/services/src/ToolExecutionManager.rs:534`
-`ToolAccessSpec` — 访问声明：效果与边界。`core/crates/tool/services/src/ToolExecutionManager.rs:600`
+`AiPermissionMode` — 权限模式四档：`Disabled`、`ReadOnly`、`WorkspaceWrite`、`Full`。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:16`
+`RegisteredToolExecutor` — 四种执行契约：`Alias`、`Synchronous`、`Asynchronous`、`Shared`。`core/crates/tool/services/src/ToolExecutionManager.rs:544`
+`ToolAccessSpec` — 访问声明：效果与边界。`core/crates/tool/services/src/ToolExecutionManager.rs:610`
 `registerAllTools` — 先注册公开工具，再注册内部工具。`core/crates/tool/services/src/tools/ToolRegistration.rs:59`
-`get_tool_catalog` — 工具目录入口。`core/crates/tool/services/src/tools/AIToolHandler.rs:1427`
+`get_tool_catalog` — 工具目录入口。`core/crates/tool/services/src/tools/AIToolHandler.rs:1435`
 数据流向：模型响应 → 解析 → 批处理 → 逐个执行 → 结果回填，步骤见 ## 调用链。
 
 ## 核心机制
 
 ### 解析
 
-`invocationsFromParts` 从规范消息部件中选出工具调用，不再从助手响应文本提取 XML 风格调用（旧 extractToolInvocations 已删除）。`core/crates/tool/services/src/ToolExecutionManager.rs:277`
-`invocationsFromParts` 只取 kind 为 `ToolCall` 的部件，部件 `incomplete`、缺 `toolCallId` 或工具名为空时报错。`core/crates/tool/services/src/ToolExecutionManager.rs:277`
-callId 为空或重复、或缺 `arguments`（typed arguments）时报错，参数经 `toolParameters` 转为名值对。`core/crates/tool/services/src/ToolExecutionManager.rs:277` `core/crates/tool/services/src/ToolExecutionManager.rs:284`
-`unescapeXml` 剥离输入首尾的 `<![CDATA[` 与 `]]>` 标记。`core/crates/tool/services/src/ToolExecutionManager.rs:471`
-`unescapeXml` 还原 `&lt;`、`&gt;`、`&amp;`、`&quot;`、`&apos;` 五种 XML 转义。`core/crates/tool/services/src/ToolExecutionManager.rs:471` `core/crates/tool/services/src/ToolExecutionManager.rs:483`
-每个 `ToolInvocation` 保留工具请求 `tool` 与调用标识 `callId`、部件标识 `partId`。`core/crates/tool/services/src/ToolExecutionManager.rs:226`
+`invocationsFromParts` 从规范消息部件中选出工具调用，不再从助手响应文本提取 XML 风格调用（旧 extractToolInvocations 已删除）。`core/crates/tool/services/src/ToolExecutionManager.rs:287`
+`invocationsFromParts` 只取 kind 为 `ToolCall` 的部件，部件 `incomplete`、缺 `toolCallId` 或工具名为空时报错。`core/crates/tool/services/src/ToolExecutionManager.rs:287`
+callId 为空或重复、或缺 `arguments`（typed arguments）时报错，参数经 `toolParameters` 转为名值对。`core/crates/tool/services/src/ToolExecutionManager.rs:287` `core/crates/tool/services/src/ToolExecutionManager.rs:294`
+`unescapeXml` 剥离输入首尾的 `<![CDATA[` 与 `]]>` 标记。`core/crates/tool/services/src/ToolExecutionManager.rs:481`
+`unescapeXml` 还原 `&lt;`、`&gt;`、`&amp;`、`&quot;`、`&apos;` 五种 XML 转义。`core/crates/tool/services/src/ToolExecutionManager.rs:481` `core/crates/tool/services/src/ToolExecutionManager.rs:493`
+每个 `ToolInvocation` 保留工具请求 `tool` 与调用标识 `callId`、部件标识 `partId`。`core/crates/tool/services/src/ToolExecutionManager.rs:236`
 
 ### 执行上下文
 
@@ -54,9 +54,9 @@ callId 为空或重复、或缺 `arguments`（typed arguments）时报错，参�
 `ToolRuntimeContext` 的 `executionData` 保存当前回合的执行数据，不持久化到消息上。`core/crates/tool/services/src/ToolExecutionManager.rs:35`
 `validateExecutionContext` 要求 `extensionOwner` 非空且无首尾空白，否则拒绝进入策略分发。`core/crates/tool/services/src/ToolExecutionManager.rs:51`
 两个任务局部变量保存上下文：`TOOL_RUNTIME_CONTEXT` 与 `TOOL_INVOCATION_CONTEXT`。`core/crates/tool/services/src/ToolExecutionManager.rs:18`
-`ToolInvocationContext` 的 `capture` 优先取当前任务局部的调用上下文。`core/crates/tool/services/src/ToolExecutionManager.rs:164`
-无任务局部上下文时，`capture` 回退到 handler 自身的 `invocationSnapshot`。`core/crates/tool/services/src/ToolExecutionManager.rs:167`
-`withHook` 把 hook id 记入快照的 `activeHooks`，`isHookActive` 查询该集合。`core/crates/tool/services/src/ToolExecutionManager.rs:197`
+`ToolInvocationContext` 的 `capture` 优先取当前任务局部的调用上下文。`core/crates/tool/services/src/ToolExecutionManager.rs:165`
+无任务局部上下文时，`capture` 回退到 handler 自身的 `invocationSnapshot`。`core/crates/tool/services/src/ToolExecutionManager.rs:168`
+`withHook` 把 hook id 记入快照的 `activeHooks`，`isHookActive` 查询该集合。`core/crates/tool/services/src/ToolExecutionManager.rs:207`
 
 ### 代理与曝光
 
@@ -67,41 +67,41 @@ CLI 代理已随曝光模式删除，代理入口只剩 `PACKAGE_PROXY_TOOL_NAME
 代理不能以另一个代理为目标。`core/crates/tool/services/src/ToolExecutionManager.rs:104`
 `PACKAGE_PROXY_TOOL_NAME` 的目标必须写成 `packageName:toolName` 格式，且方法名内不能再含冒号。`core/crates/tool/services/src/ToolExecutionManager.rs:105`
 代理的 `params` 必须是 JSON 对象或其旧版文本编码，否则报错。`core/crates/tool/services/src/ToolExecutionManager.rs:113`
-曝光模式已删除：工具列表不再按 FULL/CLI 两档分流，统一调 `registerDefaultTools` 注册默认工具后按宿主环境取 `SystemToolPrompts` 全量分类；提示词侧由 `SystemPromptOptions` 的 `enable_tools` 与 `tool_visibility` 控制包系统段是否写入。`core/crates/provider/services/src/chat/EnhancedAIService.rs:1356` `core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:226`
-调用未注册的工具时返回失败结果：`getToolExecutorOrActivate` 找不到执行器即报 `Tool not found`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1148`
-CLI 公开工具的概念已随曝光模式删除，旧 CLI 工具名不再注册，调用时返回 `Tool not found` 失败结果。`core/crates/tool/services/src/tools/AIToolHandler.rs:1151`
+曝光模式已删除：工具列表不再按 FULL/CLI 两档分流，统一调 `registerDefaultTools` 注册默认工具后按宿主环境取 `SystemToolPrompts` 全量分类；提示词侧由 `SystemPromptOptions` 的 `permission_mode`（非 `Disabled`）与 `tool_visibility` 控制包系统段是否写入。`core/crates/provider/services/src/chat/EnhancedAIService.rs:1376` `core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:227`
+调用未注册的工具时返回失败结果：`getToolExecutorOrActivate` 找不到执行器即报 `Tool not found`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1156`
+CLI 公开工具的概念已随曝光模式删除，旧 CLI 工具名不再注册，调用时返回 `Tool not found` 失败结果。`core/crates/tool/services/src/tools/AIToolHandler.rs:1159`
 CLI 公开工具的概念已随曝光模式删除，代理入口只剩 `PACKAGE_PROXY_TOOL_NAME`。`core/crates/tool/services/src/ToolExecutionManager.rs:95`
 
 ### 批处理
 
-`executeInvocations` 在批处理开始前校验 `ToolRuntimeContext`。`core/crates/tool/services/src/ToolExecutionManager.rs:293` `core/crates/tool/services/src/ToolExecutionManager.rs:313`
-`executeInvocations` 入口调用 `registerDefaultTools` 注册内置工具。`core/crates/tool/services/src/ToolExecutionManager.rs:293` `core/crates/tool/services/src/ToolExecutionManager.rs:336`
-`executeInvocations` 并发执行同一响应内的全部调用，结果仍按响应顺序返回。`core/crates/tool/services/src/ToolExecutionManager.rs:293` `core/crates/tool/services/src/ToolExecutionManager.rs:339`
-批处理不再在循环里向调用参数注入包调用上下文；调用方名字由 `executeInvocations` 存入 `ToolRuntimeContext` 的 `callerName`，随回合上下文经 `toolpkg_caller_context` 提供给 JS 执行侧。`core/crates/tool/services/src/ToolExecutionManager.rs:293` `core/crates/tool/services/src/ToolExecutionManager.rs:304` `core/crates/tool/services/src/tools/AIToolHandler.rs:1372`
-批处理中每个调用经 `executeToolInvocation` 以 `ToolExecutionPolicy::Ai` 执行。`core/crates/tool/services/src/ToolExecutionManager.rs:346`
-多结果合并时，失败项文本标为 `Step error`。`core/crates/tool/services/src/ToolExecutionManager.rs:403`
-多个原始结果以换行拼接成一个合并字符串。`core/crates/tool/services/src/ToolExecutionManager.rs:405`
-只有显示名为 `switch_core`、结果工具名为 `switch_core` 且成功时，才生成 `RouteChangeIntent`。`core/crates/tool/services/src/ToolExecutionManager.rs:417`
-`RouteChangeIntent` 的 `targetNodeId` 取自结果文本去首尾空白后的内容。`core/crates/tool/services/src/ToolExecutionManager.rs:420`
-同一批中后一个调用的路由意图会覆盖前一个。`core/crates/tool/services/src/ToolExecutionManager.rs:355`
-批处理用 `toolResultPart` 把每个结果生成工具结果部件，汇总进 `parts`。`core/crates/tool/services/src/ToolExecutionManager.rs:374`
-`ToolExecutionBatch` 汇总结果 `results`、工具结果部件 `parts` 与路由变更意图 `routeChangeIntent`。`core/crates/tool/services/src/ToolExecutionManager.rs:239`
+`executeInvocations` 在批处理开始前校验 `ToolRuntimeContext`。`core/crates/tool/services/src/ToolExecutionManager.rs:303` `core/crates/tool/services/src/ToolExecutionManager.rs:323`
+`executeInvocations` 入口调用 `registerDefaultTools` 注册内置工具。`core/crates/tool/services/src/ToolExecutionManager.rs:303` `core/crates/tool/services/src/ToolExecutionManager.rs:346`
+`executeInvocations` 并发执行同一响应内的全部调用，结果仍按响应顺序返回。`core/crates/tool/services/src/ToolExecutionManager.rs:303` `core/crates/tool/services/src/ToolExecutionManager.rs:349`
+批处理不再在循环里向调用参数注入包调用上下文；调用方名字由 `executeInvocations` 存入 `ToolRuntimeContext` 的 `callerName`，随回合上下文经 `toolpkg_caller_context` 提供给 JS 执行侧。`core/crates/tool/services/src/ToolExecutionManager.rs:303` `core/crates/tool/services/src/ToolExecutionManager.rs:314` `core/crates/tool/services/src/tools/AIToolHandler.rs:1380`
+批处理中每个调用经 `executeToolInvocation` 以 `ToolExecutionPolicy::Ai` 执行。`core/crates/tool/services/src/ToolExecutionManager.rs:356`
+多结果合并时，失败项文本标为 `Step error`。`core/crates/tool/services/src/ToolExecutionManager.rs:413`
+多个原始结果以换行拼接成一个合并字符串。`core/crates/tool/services/src/ToolExecutionManager.rs:415`
+只有显示名为 `switch_core`、结果工具名为 `switch_core` 且成功时，才生成 `RouteChangeIntent`。`core/crates/tool/services/src/ToolExecutionManager.rs:427`
+`RouteChangeIntent` 的 `targetNodeId` 取自结果文本去首尾空白后的内容。`core/crates/tool/services/src/ToolExecutionManager.rs:430`
+同一批中后一个调用的路由意图会覆盖前一个。`core/crates/tool/services/src/ToolExecutionManager.rs:365`
+批处理用 `toolResultPart` 把每个结果生成工具结果部件，汇总进 `parts`。`core/crates/tool/services/src/ToolExecutionManager.rs:384`
+`ToolExecutionBatch` 汇总结果 `results`、工具结果部件 `parts` 与路由变更意图 `routeChangeIntent`。`core/crates/tool/services/src/ToolExecutionManager.rs:249`
 
 ### 调用管线（单次执行）
 
 `executeToolInvocation` 先用 `ToolInvocationContext::capture` 捕获调用方上下文，再在该上下文作用域内执行。`core/crates/tool/services/src/tools/AIToolHandler.rs:1040`
 `resolveTarget` 解析失败时返回失败结果，不抛错中断批处理。`core/crates/tool/services/src/tools/AIToolHandler.rs:1099`
 `resolveTarget` 失败路径在 AI 策略下仍通知请求与结果 hook。`core/crates/tool/services/src/tools/AIToolHandler.rs:1095` `core/crates/tool/services/src/tools/AIToolHandler.rs:1105`
-拦截检查在代理目标解析之后、激活之前执行。`core/crates/tool/services/src/tools/AIToolHandler.rs:1140`
-工具未注册时先尝试激活，仍不存在返回 `Tool not found` 失败结果。`core/crates/tool/services/src/tools/AIToolHandler.rs:1151`
+拦截检查在代理目标解析之后、激活之前执行。`core/crates/tool/services/src/tools/AIToolHandler.rs:1148`
+工具未注册时先尝试激活，仍不存在返回 `Tool not found` 失败结果。`core/crates/tool/services/src/tools/AIToolHandler.rs:1159`
 `getToolExecutorOrActivate` 对包名:工具名先准备 MCP 包。`core/crates/tool/services/src/tools/AIToolHandler.rs:769`
 `getToolExecutor` 从注册表直接克隆已注册执行器的 `Arc` 共享句柄返回，不持有租约等待执行。`core/crates/tool/services/src/tools/AIToolHandler.rs:759`
-AI 调用才做权限预检：`prepared.access` 为 `Some` 时调用 `executeAccessPreflightAsync`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1161`
-执行器真正调用在 `prepared.invoke`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1167`
-内置工具执行器返回的结果必须与请求同名，失败结果必须带 `error`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1172`
-执行器返回空结果时，整个调用以错误结束。`core/crates/tool/services/src/tools/AIToolHandler.rs:1177`
-`executeTool` 以 `Direct` 策略执行并取最后一个结果。`core/crates/tool/services/src/tools/AIToolHandler.rs:1218`
-`Direct` 策略的调用不经过 AI 生命周期 hook 与权限预检。`core/crates/tool/services/src/ToolExecutionManager.rs:253`
+AI 调用才做权限预检：`prepared.access` 为 `Some` 时调用 `executeAccessPreflightAsync`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1169`
+执行器真正调用在 `prepared.invoke`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1175`
+内置工具执行器返回的结果必须与请求同名，失败结果必须带 `error`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1180`
+执行器返回空结果时，整个调用以错误结束。`core/crates/tool/services/src/tools/AIToolHandler.rs:1185`
+`executeTool` 以 `Direct` 策略执行并取最后一个结果。`core/crates/tool/services/src/tools/AIToolHandler.rs:1226`
+`Direct` 策略的调用不经过 AI 生命周期 hook 与权限预检。`core/crates/tool/services/src/ToolExecutionManager.rs:263`
 
 ### Hook
 
@@ -114,16 +114,16 @@ hook 拦截产生的失败结果 `error` 为 hook 给出的原因。`core/crates
 
 ### 执行器契约
 
-`ToolExecutor` 要求实现 `validateParameters`、`accessSpec` 与 `invokeAndStream` 三个方法。`core/crates/tool/services/src/ToolExecutionManager.rs:494`
-`AsyncToolExecutor` 的 `invokeAndStreamAsync` 接收 `ToolInvocationContext`。`core/crates/tool/services/src/ToolExecutionManager.rs:506` `core/crates/tool/services/src/ToolExecutionManager.rs:512`
-`SharedToolExecutor` 的 `prepare` 一次解码校验，`checkAccess` 为真时才声明 `access`。`core/crates/tool/services/src/ToolExecutionManager.rs:527`
-`RegisteredToolExecutor` 分 `Alias`、`Synchronous`、`Asynchronous`、`Shared` 四种执行契约。`core/crates/tool/services/src/ToolExecutionManager.rs:534`
-`Alias` 契约必须在取执行器前解析，直接 `prepare` 会报错。`core/crates/tool/services/src/ToolExecutionManager.rs:556`
-同步与异步执行器在 `prepare` 时先校验参数，校验失败返回错误信息。`core/crates/tool/services/src/ToolExecutionManager.rs:560`
-`prepare` 只在 `checkAccess` 为真时调用 `accessSpec` 取访问声明。`core/crates/tool/services/src/ToolExecutionManager.rs:562`
-`ToolEffect` 只有 `READ` 与 `WRITE` 两档。`core/crates/tool/services/src/ToolExecutionManager.rs:582`
-`ToolBoundary` 分 `None`、`FilePath` 与 `FilePair` 三种，文件边界各带读写效果。`core/crates/tool/services/src/ToolExecutionManager.rs:588`
-`ToolAccessSpec` 由 `effect` 与 `boundary` 组成。`core/crates/tool/services/src/ToolExecutionManager.rs:600`
+`ToolExecutor` 要求实现 `validateParameters`、`accessSpec` 与 `invokeAndStream` 三个方法。`core/crates/tool/services/src/ToolExecutionManager.rs:504`
+`AsyncToolExecutor` 的 `invokeAndStreamAsync` 接收 `ToolInvocationContext`。`core/crates/tool/services/src/ToolExecutionManager.rs:516` `core/crates/tool/services/src/ToolExecutionManager.rs:522`
+`SharedToolExecutor` 的 `prepare` 一次解码校验，`checkAccess` 为真时才声明 `access`。`core/crates/tool/services/src/ToolExecutionManager.rs:537`
+`RegisteredToolExecutor` 分 `Alias`、`Synchronous`、`Asynchronous`、`Shared` 四种执行契约。`core/crates/tool/services/src/ToolExecutionManager.rs:544`
+`Alias` 契约必须在取执行器前解析，直接 `prepare` 会报错。`core/crates/tool/services/src/ToolExecutionManager.rs:566`
+同步与异步执行器在 `prepare` 时先校验参数，校验失败返回错误信息。`core/crates/tool/services/src/ToolExecutionManager.rs:570`
+`prepare` 只在 `checkAccess` 为真时调用 `accessSpec` 取访问声明。`core/crates/tool/services/src/ToolExecutionManager.rs:572`
+`ToolEffect` 只有 `READ` 与 `WRITE` 两档。`core/crates/tool/services/src/ToolExecutionManager.rs:592`
+`ToolBoundary` 分 `None`、`FilePath` 与 `FilePair` 三种，文件边界各带读写效果。`core/crates/tool/services/src/ToolExecutionManager.rs:598`
+`ToolAccessSpec` 由 `effect` 与 `boundary` 组成。`core/crates/tool/services/src/ToolExecutionManager.rs:610`
 
 ### 注册
 
@@ -152,14 +152,14 @@ use_package 激活包成功后调用 `registerPackageTools` 注册该包的工�
 
 ### 权限
 
-`AiPermissionMode` 分 `ReadOnly`、`WorkspaceWrite` 与 `Full` 三档。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:15`
-未保存过权限模式时，getAiPermissionMode 默认返回 `WorkspaceWrite`。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:22`
-权限模式以 `ai_permission_mode` 为键持久化。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:104`
-`ReadOnly` 只允许 `READ` 效果，`WorkspaceWrite` 与 `Full` 允许全部效果。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:42`
-沙箱逃逸审批先查会话批准集：同一工具在本会话已批准则直接放行。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:207`
-未安装交互审批回调时，审批请求返回失败结果 Tool approval failed: Tool approval requester is not installed.，而不是默认拒绝。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:223`
-`ALLOW_SESSION` 把工具名记入会话批准集，本会话内后续调用不再询问。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:246`
-`checkSandboxEscapeApprovalAsync` 是沙箱逃逸审批的异步入口。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:185`
+`AiPermissionMode` 分 `Disabled`、`ReadOnly`、`WorkspaceWrite` 与 `Full` 四档。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:16`
+未保存过权限模式时，getAiPermissionMode 默认返回 `WorkspaceWrite`。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:23`
+权限模式以 `ai_permission_mode` 为键持久化。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:108`
+`Disabled` 不允许任何效果，`ReadOnly` 只允许 `READ` 效果，`WorkspaceWrite` 与 `Full` 允许全部效果。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:45`
+沙箱逃逸审批先查会话批准集：同一工具在本会话已批准则直接放行。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:211`
+未安装交互审批回调时，审批请求返回失败结果 Tool approval failed: Tool approval requester is not installed.，而不是默认拒绝。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:227`
+`ALLOW_SESSION` 把工具名记入会话批准集，本会话内后续调用不再询问。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:250`
+`checkSandboxEscapeApprovalAsync` 是沙箱逃逸审批的异步入口。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:189`
 `Full` 模式下工作区边界检查直接通过。`core/crates/tool/services/src/tools/AIToolHandler.rs:937`
 `READ` 效果的文件路径检查直接通过，不要求工作区。`core/crates/tool/services/src/tools/AIToolHandler.rs:962`
 `node:` 限定路径在目标设备上按其自身能力模式执行，不受本地工作区边界限制。`core/crates/tool/services/src/tools/AIToolHandler.rs:982`
@@ -174,71 +174,71 @@ use_package 激活包成功后调用 `registerPackageTools` 注册该包的工�
 
 `bindCallerContext` 先删除传入的同名 __operit_package_* 参数，再按回合上下文写入给定值。`core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:3656`
 包调用注入不再覆盖 PACKAGE_CALLER_NAME_PARAM、PACKAGE_CHAT_ID_PARAM 与 PACKAGE_CALLER_PARTICIPANT_ID_PARAM 三个参数；调用方名字、聊天与参与者改为由 `ToolRuntimeContext` 的 `callerName`、`callerChatId`、`callerParticipantId` 字段承载。`core/crates/tool/services/src/ToolExecutionManager.rs:27`
-PACKAGE_CALLER_OWNER_PARAM 不再由批处理注入；调用方所有者仍由 `ToolRuntimeContext` 的 `extensionOwner` 承载，并经 `toolpkg_caller_context` 提供给 JS 执行侧。`core/crates/tool/services/src/ToolExecutionManager.rs:33` `core/crates/tool/services/src/tools/AIToolHandler.rs:1372`
+PACKAGE_CALLER_OWNER_PARAM 不再由批处理注入；调用方所有者仍由 `ToolRuntimeContext` 的 `extensionOwner` 承载，并经 `toolpkg_caller_context` 提供给 JS 执行侧。`core/crates/tool/services/src/ToolExecutionManager.rs:33` `core/crates/tool/services/src/tools/AIToolHandler.rs:1380`
 包调用上下文绑定不再按包名判定是否为包工具；JS 执行时直接取回合上下文绑定 __operit_package_* 参数。`core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:3656`
 
 ### 展示名与目录
 
-`resolveDisplayToolName` 对代理工具显示目标工具名。`core/crates/tool/services/src/ToolExecutionManager.rs:425`
-工具目录中的内置工具 `source` 为 `builtin`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1458`
-工具目录中的包工具 `source` 为 `package`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1498`
-`execute_tool_call` 经 `executeToolInvocation` 以 `ToolExecutionPolicy::Direct` 执行。`core/crates/tool/services/src/tools/AIToolHandler.rs:1507` `core/crates/tool/services/src/tools/AIToolHandler.rs:1531`
-`reset` 清空注册表与可见性，并把 `defaultToolsRegistration` 重置为新的 OnceLock。`core/crates/tool/services/src/tools/AIToolHandler.rs:1226`
+`resolveDisplayToolName` 对代理工具显示目标工具名。`core/crates/tool/services/src/ToolExecutionManager.rs:435`
+工具目录中的内置工具 `source` 为 `builtin`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1466`
+工具目录中的包工具 `source` 为 `package`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1506`
+`execute_tool_call` 经 `executeToolInvocation` 以 `ToolExecutionPolicy::Direct` 执行。`core/crates/tool/services/src/tools/AIToolHandler.rs:1515` `core/crates/tool/services/src/tools/AIToolHandler.rs:1541`
+`reset` 清空注册表与可见性，并把 `defaultToolsRegistration` 重置为新的 OnceLock。`core/crates/tool/services/src/tools/AIToolHandler.rs:1234`
 
 ## 关键符号
 
 `ToolRuntimeContext` — 执行上下文结构。`core/crates/tool/services/src/ToolExecutionManager.rs:24`
 `AITool` — 模型请求的解析形态。`core/crates/tool/services/src/ToolExecutionManager.rs:80`
 `ToolCall` — 结构化参数形态。`core/crates/tool/services/src/ToolExecutionManager.rs:87`
-`ToolInvocation` — 单次工具调用：请求、callId 与 partId。`core/crates/tool/services/src/ToolExecutionManager.rs:226`
-`ToolExecutionBatch` — 批处理结果汇总。`core/crates/tool/services/src/ToolExecutionManager.rs:239`
-`SystemPromptOptions` — 提示词选项：`enable_tools` 与 `tool_visibility` 决定包系统段是否写入提示词。`core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:226`
-`ToolExecutionPolicy` — 执行策略枚举：`Ai` 与 `Direct`。`core/crates/tool/services/src/ToolExecutionManager.rs:250`
-`ToolExecutor` — 同步执行器契约。`core/crates/tool/services/src/ToolExecutionManager.rs:494`
-`AsyncToolExecutor` — 异步执行器契约。`core/crates/tool/services/src/ToolExecutionManager.rs:506`
-`SharedToolExecutor` — 共享执行器契约。`core/crates/tool/services/src/ToolExecutionManager.rs:527`
-`RegisteredToolExecutor` — 注册的执行器契约枚举。`core/crates/tool/services/src/ToolExecutionManager.rs:534`
-`ToolEffect` — 效果枚举：`READ` 与 `WRITE`。`core/crates/tool/services/src/ToolExecutionManager.rs:582`
-`ToolBoundary` — 边界枚举。`core/crates/tool/services/src/ToolExecutionManager.rs:588`
-`ToolAccessSpec` — 访问声明结构。`core/crates/tool/services/src/ToolExecutionManager.rs:600`
+`ToolInvocation` — 单次工具调用：请求、callId 与 partId。`core/crates/tool/services/src/ToolExecutionManager.rs:236`
+`ToolExecutionBatch` — 批处理结果汇总。`core/crates/tool/services/src/ToolExecutionManager.rs:249`
+`SystemPromptOptions` — 提示词选项：`permission_mode`（非 `Disabled`）与 `tool_visibility` 决定包系统段是否写入提示词。`core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:227`
+`ToolExecutionPolicy` — 执行策略枚举：`Ai` 与 `Direct`。`core/crates/tool/services/src/ToolExecutionManager.rs:260`
+`ToolExecutor` — 同步执行器契约。`core/crates/tool/services/src/ToolExecutionManager.rs:504`
+`AsyncToolExecutor` — 异步执行器契约。`core/crates/tool/services/src/ToolExecutionManager.rs:516`
+`SharedToolExecutor` — 共享执行器契约。`core/crates/tool/services/src/ToolExecutionManager.rs:537`
+`RegisteredToolExecutor` — 注册的执行器契约枚举。`core/crates/tool/services/src/ToolExecutionManager.rs:544`
+`ToolEffect` — 效果枚举：`READ` 与 `WRITE`。`core/crates/tool/services/src/ToolExecutionManager.rs:592`
+`ToolBoundary` — 边界枚举。`core/crates/tool/services/src/ToolExecutionManager.rs:598`
+`ToolAccessSpec` — 访问声明结构。`core/crates/tool/services/src/ToolExecutionManager.rs:610`
 `AIToolHandler` — 注册表与执行管线。`core/crates/tool/services/src/tools/AIToolHandler.rs:93`
 `AIToolHandlerState` — 注册表状态结构。`core/crates/tool/services/src/tools/AIToolHandler.rs:120`
 `ToolRegistrationVisibility` — 可见性枚举：`PUBLIC` 与 `INTERNAL`。`core/crates/tool/services/src/tools/AIToolHandler.rs:55`
-`ToolPermissionSystem` — 权限系统。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:73`
-`AiPermissionMode` — 权限模式枚举。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:15`
-`PermissionRequestResult` — 审批结果枚举。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:53`
-`invocationsFromParts` — 解析入口，从规范消息部件选出工具调用。`core/crates/tool/services/src/ToolExecutionManager.rs:277`
-`executeInvocations` — 批处理入口。`core/crates/tool/services/src/ToolExecutionManager.rs:293`
+`ToolPermissionSystem` — 权限系统。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:77`
+`AiPermissionMode` — 权限模式枚举。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:16`
+`PermissionRequestResult` — 审批结果枚举。`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:57`
+`invocationsFromParts` — 解析入口，从规范消息部件选出工具调用。`core/crates/tool/services/src/ToolExecutionManager.rs:287`
+`executeInvocations` — 批处理入口。`core/crates/tool/services/src/ToolExecutionManager.rs:303`
 `executeToolInvocation` — 单次执行入口。`core/crates/tool/services/src/tools/AIToolHandler.rs:1035`
-`executeTool` — `Direct` 策略执行入口。`core/crates/tool/services/src/tools/AIToolHandler.rs:1218`
+`executeTool` — `Direct` 策略执行入口。`core/crates/tool/services/src/tools/AIToolHandler.rs:1226`
 `registerAllTools` — 注册全部工具。`core/crates/tool/services/src/tools/ToolRegistration.rs:59`
 `registerDefaultTools` — 注册内置工具。`core/crates/tool/services/src/tools/AIToolHandler.rs:742`
-`get_tool_catalog` — 工具目录入口。`core/crates/tool/services/src/tools/AIToolHandler.rs:1427`
-`execute_tool_call` — JS 工具调用入口。`core/crates/tool/services/src/tools/AIToolHandler.rs:1507`
-`reset` — 清空注册表。`core/crates/tool/services/src/tools/AIToolHandler.rs:1226`
+`get_tool_catalog` — 工具目录入口。`core/crates/tool/services/src/tools/AIToolHandler.rs:1435`
+`execute_tool_call` — JS 工具调用入口。`core/crates/tool/services/src/tools/AIToolHandler.rs:1515`
+`reset` — 清空注册表。`core/crates/tool/services/src/tools/AIToolHandler.rs:1234`
 
 ## 调用链
 
-1. 模型响应部件经 `invocationsFromParts` 选为 `ToolInvocation` 列表。`core/crates/tool/services/src/ToolExecutionManager.rs:277`
-2. `executeInvocations` 校验 `ToolRuntimeContext`。`core/crates/tool/services/src/ToolExecutionManager.rs:293` `core/crates/tool/services/src/ToolExecutionManager.rs:313`
-3. `executeInvocations` 调用 `registerDefaultTools` 注册内置工具。`core/crates/tool/services/src/ToolExecutionManager.rs:293` `core/crates/tool/services/src/ToolExecutionManager.rs:336`
-4. 包调用上下文不再逐个注入调用参数；调用方名字存入 `ToolRuntimeContext` 的 `callerName`。`core/crates/tool/services/src/ToolExecutionManager.rs:304`
-5. 同批调用并发执行，结果按响应顺序收集。`core/crates/tool/services/src/ToolExecutionManager.rs:339`
-6. 每个调用经 `executeToolInvocation` 以 `ToolExecutionPolicy::Ai` 执行。`core/crates/tool/services/src/ToolExecutionManager.rs:346`
+1. 模型响应部件经 `invocationsFromParts` 选为 `ToolInvocation` 列表。`core/crates/tool/services/src/ToolExecutionManager.rs:287`
+2. `executeInvocations` 校验 `ToolRuntimeContext`。`core/crates/tool/services/src/ToolExecutionManager.rs:303` `core/crates/tool/services/src/ToolExecutionManager.rs:323`
+3. `executeInvocations` 调用 `registerDefaultTools` 注册内置工具。`core/crates/tool/services/src/ToolExecutionManager.rs:303` `core/crates/tool/services/src/ToolExecutionManager.rs:346`
+4. 包调用上下文不再逐个注入调用参数；调用方名字存入 `ToolRuntimeContext` 的 `callerName`。`core/crates/tool/services/src/ToolExecutionManager.rs:314`
+5. 同批调用并发执行，结果按响应顺序收集。`core/crates/tool/services/src/ToolExecutionManager.rs:349`
+6. 每个调用经 `executeToolInvocation` 以 `ToolExecutionPolicy::Ai` 执行。`core/crates/tool/services/src/ToolExecutionManager.rs:356`
 7. `executeToolInvocation` 用 `ToolInvocationContext::capture` 捕获调用方上下文。`core/crates/tool/services/src/tools/AIToolHandler.rs:1040`
 8. `resolveTarget` 解析失败时返回失败结果，不抛错中断批处理。`core/crates/tool/services/src/tools/AIToolHandler.rs:1099`
-9. 拦截检查在代理目标解析之后、激活之前执行。`core/crates/tool/services/src/tools/AIToolHandler.rs:1140`
-10. 工具未注册时先尝试激活，仍不存在返回 `Tool not found` 失败结果。`core/crates/tool/services/src/tools/AIToolHandler.rs:1151`
+9. 拦截检查在代理目标解析之后、激活之前执行。`core/crates/tool/services/src/tools/AIToolHandler.rs:1148`
+10. 工具未注册时先尝试激活，仍不存在返回 `Tool not found` 失败结果。`core/crates/tool/services/src/tools/AIToolHandler.rs:1159`
 11. `getToolExecutorOrActivate` 对包名:工具名先准备 MCP 包。`core/crates/tool/services/src/tools/AIToolHandler.rs:769`
 12. `getToolExecutor` 取已注册执行器的共享句柄。`core/crates/tool/services/src/tools/AIToolHandler.rs:759`
-13. 权限预检：`prepared.access` 为 `Some` 时调用 `executeAccessPreflightAsync`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1161`
-14. 执行器真正调用在 `prepared.invoke`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1167`
-15. 内置工具执行器返回的结果必须与请求同名，失败结果必须带 `error`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1172`
-16. 批处理用 `toolResultPart` 生成工具结果部件并汇总进 `parts`。`core/crates/tool/services/src/ToolExecutionManager.rs:374`
-17. 多个原始结果以换行拼接成一个合并字符串。`core/crates/tool/services/src/ToolExecutionManager.rs:405`
-18. 只有显示名为 `switch_core`、结果工具名为 `switch_core` 且成功时，才生成 `RouteChangeIntent`。`core/crates/tool/services/src/ToolExecutionManager.rs:417`
-19. `execute_tool_call` 经 `executeToolInvocation` 以 `ToolExecutionPolicy::Direct` 执行。`core/crates/tool/services/src/tools/AIToolHandler.rs:1507` `core/crates/tool/services/src/tools/AIToolHandler.rs:1531`
-20. `Direct` 策略的调用不经过 AI 生命周期 hook 与权限预检。`core/crates/tool/services/src/ToolExecutionManager.rs:253`
+13. 权限预检：`prepared.access` 为 `Some` 时调用 `executeAccessPreflightAsync`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1169`
+14. 执行器真正调用在 `prepared.invoke`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1175`
+15. 内置工具执行器返回的结果必须与请求同名，失败结果必须带 `error`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1180`
+16. 批处理用 `toolResultPart` 生成工具结果部件并汇总进 `parts`。`core/crates/tool/services/src/ToolExecutionManager.rs:384`
+17. 多个原始结果以换行拼接成一个合并字符串。`core/crates/tool/services/src/ToolExecutionManager.rs:415`
+18. 只有显示名为 `switch_core`、结果工具名为 `switch_core` 且成功时，才生成 `RouteChangeIntent`。`core/crates/tool/services/src/ToolExecutionManager.rs:427`
+19. `execute_tool_call` 经 `executeToolInvocation` 以 `ToolExecutionPolicy::Direct` 执行。`core/crates/tool/services/src/tools/AIToolHandler.rs:1515` `core/crates/tool/services/src/tools/AIToolHandler.rs:1541`
+20. `Direct` 策略的调用不经过 AI 生命周期 hook 与权限预检。`core/crates/tool/services/src/ToolExecutionManager.rs:263`
 
 ## 来源
 

@@ -15,7 +15,7 @@ date: 2026-11-11
 云端 Provider 适配与对话编排见 [[core-provider-services|Provider——服务聚合]]；在线模型目录见 [[model-catalog|模型目录与模型识别]]。
 STT 推理入口是宿主 crate 的 `transcribeLocalSpeech`，未绑定平台语音宿主时走桌面 Sherpa 转录（hosts/common/operit-host-local-inference/src/lib.rs:79）。
 TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语音宿主时走桌面 Sherpa 合成（hosts/common/operit-host-local-inference/src/lib.rs:102）。
-聊天推理的会话契约是 `LocalChatSession` 的 `generate`（core/crates/provider/local-model/src/LocalInference.rs:103）。
+聊天推理的会话契约是 `LocalChatSession` 的 `generate`（core/crates/provider/local-model/src/LocalInference.rs:106）。
 `LocalModelDownload` 与 `LocalModelHub` 只在 lib.rs 中声明（core/crates/provider/local-model/src/lib.rs:16），实现不在本页 seed 内。
 聊天原生推理改由宿主 crate 的 `generateLocalChat` 执行，经 chat.rs 的 `nativeGenerate` 调原生引擎（hosts/common/operit-host-local-inference/src/lib.rs:120）（hosts/common/operit-host-local-inference/src/chat.rs:68）。
 
@@ -101,7 +101,7 @@ TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语
 - `transcribe` 识别结果为空文本时记一条 LocalSTT 警告日志（hosts/common/operit-host-local-inference/src/speech.rs:18）（hosts/common/operit-host-local-inference/src/speech.rs:289）。
 - `LocalSttSegment` 记录 text、startMs 与 endMs（core/crates/provider/local-model/src/LocalInference.rs:31）。
 - `LocalSttResponse` 由 text 与 segments 组成（core/crates/provider/local-model/src/LocalInference.rs:39）。
-- `LocalSpeechToTextSession` 定义 transcribe 与 release（core/crates/provider/local-model/src/LocalInference.rs:81）。
+- `LocalSpeechToTextSession` 定义 transcribe 与 release（core/crates/provider/local-model/src/LocalInference.rs:84）。
 
 ### 语音合成：synthesize
 
@@ -118,7 +118,7 @@ TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语
 - TTS 临时输出路径由 LocalProviderService 生成，形如 /operitapp/data/temp/clean_on_exit/local-tts-{uuid}.wav（core/crates/runtime/application/src/services/LocalProviderService.rs:134）。
 - 合成后经 `filesystem` 读回 WAV 字节并删除临时文件，宿主返回的 outputFormat 固定为 wav（core/crates/runtime/application/src/services/LocalProviderService.rs:157）（hosts/common/operit-host-local-inference/src/speech.rs:115）。
 - `LocalTtsResponse` 的 audioBytes 是字节数组，outputFormat 记录输出格式（core/crates/provider/local-model/src/LocalInference.rs:57）。
-- `LocalTextToSpeechSession` 定义 synthesize 与 release（core/crates/provider/local-model/src/LocalInference.rs:92）。
+- `LocalTextToSpeechSession` 定义 synthesize 与 release（core/crates/provider/local-model/src/LocalInference.rs:95）。
 
 ### 引擎子进程与文件校验
 
@@ -160,9 +160,9 @@ TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语
 - `LocalModelProviderError` — provider 错误枚举（core/crates/provider/local-model/src/LocalModelProvider.rs:21）
 - `LocalModelSelection` — 推理请求选模型（core/crates/provider/local-model/src/LocalInference.rs:16）
 - `LocalInferenceError` — 推理错误：ModelNotLoaded、RequestFailed（core/crates/provider/local-model/src/LocalInference.rs:7）
-- `LocalSpeechToTextSession` — STT 会话契约（core/crates/provider/local-model/src/LocalInference.rs:81）
-- `LocalTextToSpeechSession` — TTS 会话契约（core/crates/provider/local-model/src/LocalInference.rs:92）
-- `LocalChatSession` — 聊天会话契约（core/crates/provider/local-model/src/LocalInference.rs:103）
+- `LocalSpeechToTextSession` — STT 会话契约（core/crates/provider/local-model/src/LocalInference.rs:84）
+- `LocalTextToSpeechSession` — TTS 会话契约（core/crates/provider/local-model/src/LocalInference.rs:95）
+- `LocalChatSession` — 聊天会话契约（core/crates/provider/local-model/src/LocalInference.rs:106）
 - `LocalModelRuntimeSupport` — runtime 索取本地模型能力的 trait（core/crates/provider/local-model/src/runtime_support.rs:9）
 - `LocalModelRuntimeContext` — support 实现的上下文包装（core/crates/provider/local-model/src/runtime_support.rs:22）
 

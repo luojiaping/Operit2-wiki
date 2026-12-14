@@ -341,7 +341,7 @@
   },
   {
     "fact": "syncApplyOperations 先经 RuntimeFileSyncStore 把文件类操作水合为原始操作，聊天域操作再经 chatMessageSync.restore 还原 part delta，失败的记入 errors 与 failedOperationIds。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1208"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1204"
   },
   {
     "fact": "syncApplyOperations 把操作接收进 journal 后应用待处理操作。",
@@ -349,31 +349,31 @@
   },
   {
     "fact": "syncApplyOperations 应用后先经 chatMessageSync.committed 更新聊天消息基线记录，再发布已应用变更。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1242"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1241"
   },
   {
     "fact": "syncApplyImmediateBindingOperation 对单个路由传输的 Binding 操作直接应用，不移动持久同步时钟。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1259"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1258"
   },
   {
     "fact": "dispatchSynchronizedChatChanges 对有活跃本地流的聊天跳过刷新。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1287"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1286"
   },
   {
     "fact": "dispatchSynchronizedChatChanges 对无活跃本地流的聊天调用 refreshChatMessagesFromPersistence 刷新。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1305"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1304"
   },
   {
     "fact": "dispatchSynchronizedChatChanges 在缺少任务调度 Host 时返回错误。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1292"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1291"
   },
   {
     "fact": "syncBlobExists 检查本地 blob 是否存在而不读内容，保留各文件的独立失败。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1316"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1315"
   },
   {
     "fact": "syncReadBlobChunk 读取一个有界同步 blob 分块供传给另一 CoreNode。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1325"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1324"
   },
   {
     "fact": "ThemePreviewAsset 是只交给预览界面的内存资产，不是库记录，预览 API 从不写入它。",
@@ -389,59 +389,59 @@
   },
   {
     "fact": "previewToolPkgTheme 要求模板由该 ToolPkg 声明，否则返回 Theme template is not declared by this ToolPkg 错误。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1382"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1381"
   },
   {
     "fact": "validateThemeArchive 在归档中按 theme_id 查找模板，找不到时返回 Selected theme template is not declared by this ToolPkg 错误。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1398"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1397"
   },
   {
     "fact": "previewThemeArchive 只把 preview.png 与 assets/ 下的文件收进预览资产。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1349"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1348"
   },
   {
     "fact": "runtimeSyncOperationStore 用 RUNTIME_SYNC_DIR_PATH 创建本应用实例拥有的持久同步操作存储。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1403"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1402"
   },
   {
     "fact": "runtimeBindingStore 创建本应用实例拥有的 Binding 存储。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1415"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1414"
   },
   {
     "fact": "runtimeNetworkControlStore 创建本应用实例拥有的同步 Space 授权与控制存储。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1424"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1423"
   },
   {
     "fact": "runtimeFileSyncStore 创建本应用实例拥有的内容寻址运行时文件存储。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1447"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1446"
   },
   {
     "fact": "pluginSqliteHost 要求已注册的运行时 SQLite Host，用于插件存储同步。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1459"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1458"
   },
   {
     "fact": "applyNonPreferenceSyncOperation 只处理 RUNTIME_FILE_SYNC_DOMAIN 下 file 实体的 upsert 与 delete 操作。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1476"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1475"
   },
   {
     "fact": "applyNonPreferenceSyncOperation 对其他域、实体或操作返回 unsupported sync operation 错误。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1494"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1493"
   },
   {
     "fact": "synchronizationDataset 按域解析数据集：聊天走 synchronizedChatId，插件存储走 PluginStorage::syncDatasetPath，网络控制走 spaceId，其余用 (entityType, entityId)。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1501"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1500"
   },
   {
     "fact": "synchronizedChatId 只在 CHAT_SYNC_DOMAIN 下返回聊天 id；message 实体按冒号切分出聊天 id。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1512"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1511"
   },
   {
     "fact": "单元测试 preview_asset_bytes_use_messagepack_binary 校验主题预览资产可转为 CoreValue 映射。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1559"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1558"
   },
   {
     "fact": "该测试断言 bytes 字段转为 CoreValue::Bytes。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1568"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1567"
   },
   {
     "fact": "importA2AConfig 把可移植 A2A 连接定义导入扩展与包注册表。",

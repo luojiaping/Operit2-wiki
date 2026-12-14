@@ -125,11 +125,11 @@
   },
   {
     "fact": "路由变更测试断言：执行中的会话拒绝切换，`beforeChangeRoute` 返回含 Conversation is executing 的错误",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4135"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4131"
   },
   {
     "fact": "路由变更测试断言：切换不总结、不改写会话，且切换后该会话无待处理总结任务（`summaryTaskForChat` 为空）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4181"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4177"
   },
   {
     "fact": "`insertSummary` 只在用户或 AI 消息处插入总结",
@@ -145,19 +145,19 @@
   },
   {
     "fact": "`compactChat` 手动把当前会话压缩为检查点，不论阈值",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1811"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1807"
   },
   {
     "fact": "`compactChat` 压缩前先为目标会话申请执行租约（`ChatModelBindingService::beginExecution`）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1816"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1812"
   },
   {
     "fact": "compactChat 压缩经 `manuallySummarizeConversationForChat` 执行",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1830"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1826"
   },
   {
     "fact": "compactChat 压缩完成后释放执行租约（`executionLease`）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1837"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1833"
   },
   {
     "fact": "`initializeChatConfiguration` 成功后只恢复一次持久化历史，存储失败可重试，不解析执行配置",
@@ -472,8 +472,8 @@
     "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:198"
   },
   {
-    "fact": "提示历史里工具元数据的暴露由 `SystemPromptOptions` 的 `enable_tools` 与 `tool_visibility` 控制，`getSystemPrompt` 仅当 `enable_tools` 为真且 `tool_visibility` 的 `use_package` 未显式关闭时才写入包系统段。",
-    "ref": "core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:226"
+    "fact": "提示历史里工具元数据的暴露由 `SystemPromptOptions` 的 `permission_mode` 与 `tool_visibility` 控制，`getSystemPrompt` 仅当 `permission_mode` 非 `Disabled` 且 `tool_visibility` 的 `use_package` 未显式关闭时才写入包系统段。",
+    "ref": "core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:227"
   },
   {
     "fact": "switch_core 工具以 `BuiltinToolName::SwitchCore` 注册为内置工具",
@@ -509,34 +509,34 @@
   },
   {
     "fact": "`prepareSummaryForSend` 在发送前启动快照压缩且不延迟发送",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:837"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:847"
   },
   {
     "fact": "快照压缩只在发送前检查开启且该会话无进行中总结任务时启动（`checkBeforeSend`、`summaryTaskForChat`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:859"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:869"
   },
   {
     "fact": "发送前检查用 `shouldGenerateSummary` 判断当前窗口是否达到阈值（`currentWindowSize`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:875"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:885"
   },
   {
     "fact": "达到阈值时以后台任务启动总结（`launchSummary`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:882"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:892"
   },
   {
     "fact": "回复完成后按每位参与者的配置阈值复查是否需要总结（`checkSummaryAfterReply`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:909"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:919"
   },
   {
     "fact": "`sendRoutedContinuation` 直接调用消息处理委托发送续发，不先做总结检查",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:538"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:548"
   },
   {
     "fact": "路由续发以恢复模式发送，不把空消息记入历史（`suppressUserMessageInHistory`、`isResume`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:586"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:596"
   },
   {
     "fact": "当配置的 `extensionOwner` 不是 `MODEL_CONFIGURATION_OWNER` 时，校验扩展归属与参与者是否与执行快照一致，不符返回错误",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:547"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:557"
   }
 ]

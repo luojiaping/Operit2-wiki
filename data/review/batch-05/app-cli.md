@@ -8,7 +8,7 @@ date: 2026-11-11
 
 ## 概述
 
-operit2 是 Operit2 的命令行应用，包名 `operit-cli`，版本是 2.0.0-preview.52（`apps/cli/Cargo.toml:3`）。
+operit2 是 Operit2 的命令行应用，包名 `operit-cli`，版本是 2.0.0-preview.53（`apps/cli/Cargo.toml:3`）。
 CLI 可执行文件名为 `operit2`（`apps/cli/Cargo.toml:13`）。
 无参数启动 operit2 进入 TUI（`apps/cli/src/lib.rs:83`）。
 operit2 rescue 把参数交给 `rescue` 的 `run`（`apps/cli/src/lib.rs:93`）。
@@ -57,7 +57,7 @@ model codex-login 不走 owner 路由（`apps/cli/src/gateway.rs:1492`）。
 
 `run_cli_root_inner` 按首个参数分发 CLI 命令（`apps/cli/src/cli/mod.rs:113`）。
 `CLI_COMMANDS` 表定义固有 CLI 命令族（`apps/cli/src/cli/mod.rs:1626`）。
-单元测试断言 `CLI_COMMANDS` 命令名唯一且均有描述（`apps/cli/src/cli/mod.rs:2137`）。
+单元测试断言 `CLI_COMMANDS` 命令名唯一且均有描述（`apps/cli/src/cli/mod.rs:2138`）。
 `read_cli_plugin_commands` 通过 plugin commands --json 读取插件命令目录（`apps/cli/src/cli/mod.rs:1678`）。
 插件命令与固有 CLI 命令同名时报错（`apps/cli/src/cli/mod.rs:1689`）。
 插件命令来自已启用插件的 Core 命令目录（`apps/cli/src/cli/mod.rs:1678`）。
