@@ -29,27 +29,27 @@
   },
   {
     "fact": "无参数启动 operit2 进入 TUI",
-    "ref": "apps/cli/src/lib.rs:83"
+    "ref": "apps/cli/src/lib.rs:84"
   },
   {
     "fact": "operit2 rescue 把参数交给 rescue::run",
-    "ref": "apps/cli/src/lib.rs:93"
+    "ref": "apps/cli/src/lib.rs:94"
   },
   {
     "fact": "operit2 cli 把参数交给 cli::run_cli_root",
-    "ref": "apps/cli/src/lib.rs:98"
+    "ref": "apps/cli/src/lib.rs:99"
   },
   {
     "fact": "operit2 daemon 是已弃用别名，把参数交给 gateway::run_deprecated",
-    "ref": "apps/cli/src/lib.rs:104"
+    "ref": "apps/cli/src/lib.rs:105"
   },
   {
     "fact": "operit2 tui 把参数交给 tui::run_tui_command",
-    "ref": "apps/cli/src/lib.rs:107"
+    "ref": "apps/cli/src/lib.rs:108"
   },
   {
     "fact": "operit2 install 与 operit2 uninstall 把参数交给 cli::run_cli_root",
-    "ref": "apps/cli/src/lib.rs:110"
+    "ref": "apps/cli/src/lib.rs:111"
   },
   {
     "fact": "create_cli_core_application 启动 CLI 的 CoreApplication",

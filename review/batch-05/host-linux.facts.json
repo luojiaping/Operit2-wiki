@@ -28,7 +28,7 @@
   "ref": "hosts/linux/Cargo.toml:14"
  },
  {
-  "fact": "Linux Host crate 依赖 portable-pty 0.9.0",
+  "fact": "Linux Host crate 依赖 operit-host-native-terminal（原 portable-pty 直接依赖已移除）",
   "ref": "hosts/linux/Cargo.toml:23"
  },
  {
@@ -88,60 +88,60 @@
   "ref": "hosts/linux/src/lib.rs:96"
  },
  {
-  "fact": "LinuxTerminalHost 是 Linux PTY 终端 Host",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:31"
+  "fact": "`LinuxTerminalHost` 是 `PtyHost<Linux>` 类型别名，Linux PTY 终端 Host 由共享 PTY 实现承接",
+  "ref": "hosts/linux/src/tools/terminal/mod.rs:6"
  },
  {
-  "fact": "PLATFORM 为 linux，TERMINAL 为 native，PRIMARY_TERMINAL_TYPE 为 bash",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:26"
+  "fact": "Linux 平台 NAME 为 linux，TERMINAL 为 native，PRIMARY_TERMINAL_TYPE 为 bash（原 PLATFORM 常量已由 NAME 承接）",
+  "ref": "hosts/linux/src/tools/terminal/mod.rs:11"
  },
  {
   "fact": "terminalInfo 的 types 只含一项，terminalType 为 bash，描述为 Linux bash terminal",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:145"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:451"
  },
  {
   "fact": "normalizeTerminalType 只接受 PRIMARY_TERMINAL_TYPE",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:954"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:381"
  },
  {
   "fact": "requireNativeTerminal 只接受 TERMINAL 这一种终端实现",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:964"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1391"
  },
  {
-  "fact": "linuxPtyCommand 构造 bash --noprofile --norc -i 子进程",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:797"
+  "fact": "共享 nativeBash 构造 bash --noprofile --norc -i 子进程（原 linuxPtyCommand 已迁入共享终端）",
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:127"
  },
  {
   "fact": "PTY 环境设置 TERM 为 xterm-256color、COLORTERM 为 truecolor、LANG 为 C.UTF-8、PS1 为 $PWD $ ",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:803"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1210"
  },
  {
   "fact": "PROMPT_COMMAND 在每次提示时输出 base64 编码的工作目录与退出码",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:808"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1233"
  },
  {
-  "fact": "PTY 输出缓冲上限 PTY_OUTPUT_LIMIT 为 1024 * 1024 字节",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:23"
+  "fact": "Linux 平台 OUTPUT_LIMIT 为 1024 * 1024 字节（原 PTY_OUTPUT_LIMIT 已由 OUTPUT_LIMIT 承接）",
+  "ref": "hosts/linux/src/tools/terminal/mod.rs:14"
  },
  {
-  "fact": "PTY 输出缓冲超限时从队首丢弃旧字节",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:610"
+  "fact": "timeoutMs 为 0 时，PTY 输出缓冲超限从队首丢弃旧字节",
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:928"
  },
  {
   "fact": "新建会话等待初始提示最长 10000 毫秒",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:770"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1145"
  },
  {
   "fact": "同一个终端会话同一时间只允许一条命令在执行",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:557"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:857"
  },
  {
   "fact": "命令超时时返回 exitCode -1 与 timedOut true，中断清理失败时会话关闭并移除但仍返回该超时结果",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:630"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:917"
  },
  {
   "fact": "取消超时命令时写入 \\x03",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:659"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:965"
  },
  {
   "fact": "取消超时命令后，共享的 `waitForTerminalEvent` 以 3000 毫秒为限等待中断就绪",
@@ -149,27 +149,27 @@
  },
  {
   "fact": "新建终端会话默认尺寸为 24 行 80 列",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:324"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:588"
  },
  {
   "fact": "executorKey 为空时默认取 default",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:375"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:661"
  },
  {
   "fact": "隐藏会话名形如 hidden:{executorLabel}",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:510"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:782"
  },
  {
   "fact": "input 与 control 至少一个非空",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:405"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:693"
  },
  {
   "fact": "getSessionScreen 返回会话当前屏幕内容与行列数",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:443"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:738"
  },
  {
   "fact": "PTY 提示标记前缀为 \\x1b]133;OperitPrompt=",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:24"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:24"
  },
  {
   "fact": "LinuxFileSystemHost 是 Linux 文件系统 Host",
@@ -717,11 +717,11 @@
  },
  {
   "fact": "listSessions 遍历全部 PTY 会话并刷新退出码",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:260"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:561"
  },
  {
   "fact": "会话列表条目的 sessionKind 为 pty",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:279"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:574"
  },
  {
   "fact": "getSystemLanguageCode 委托给 get_linux_system_language_code",
@@ -729,6 +729,6 @@
  },
  {
   "fact": "hiddenPtySessionId 按 executorKey 复用已存在的隐藏会话",
-  "ref": "hosts/linux/src/tools/terminal/mod.rs:490"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:782"
  }
 ]

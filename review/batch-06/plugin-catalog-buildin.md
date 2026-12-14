@@ -45,7 +45,7 @@ Browser 自动化操作（browser）— 严格对齐 Playwright MCP 默认 brows
 Crossref 学术文献查询（crossref）— Crossref 学术文献查询工具，提供 DOI 查询、关键词搜索、作者搜索等功能，帮助用户查找和获取学术文章元数据；默认启用（`plugins/packages/buildin/crossref.ts:14`）（`plugins/packages/buildin/crossref.ts:4`）。
 增强文件工具（`extended_file_tools`）— 基于 v2 VFS 的增强文件工具：检查存在、压缩、解压、打开和分享。移动、复制和文件信息由内置文件工具提供；默认启用（`plugins/packages/buildin/extended_file_tools.ts:7`）。
 Operit 平台编辑器（operit_editor）— 通过真实的 core command 执行入口管理 Operit2 的包、Skill、MCP、模型、偏好设置、聊天与工作区，返回实际执行结果；默认启用（`plugins/packages/buildin/operit_editor.ts:13`）（`plugins/packages/buildin/operit_editor.ts:4`）。
-超级管理员（`com.operit.super_admin`）— 独立命令执行与持久交互终端，命令结束后闲置 10 分钟自动清理，交互终端须显式关闭；默认启用（`plugins/packages/buildin/super_admin/manifest.json:3`）（`plugins/packages/buildin/super_admin/manifest.json:9`）（`plugins/packages/buildin/super_admin/manifest.json:13`）。
+超级管理员（`com.operit.super_admin`）— 独立命令执行与持久交互终端，一次性命令收集输出后立即关闭会话，交互终端显式关闭；默认启用（`plugins/packages/buildin/super_admin/manifest.json:3`）（`plugins/packages/buildin/super_admin/manifest.json:9`）（`plugins/packages/buildin/super_admin/manifest.json:13`）。
 系统工具（`system_tools`）— 提供系统设置、应用管理、通知、位置、设备信息和蓝牙操作；默认启用（`plugins/packages/buildin/system_tools.ts:7`）。
 时间（`time`）— 提供时间相关功能。实际上，激活本包的同时已经能够获取时间了；默认启用（`plugins/packages/buildin/time.ts:14`）（`plugins/packages/buildin/time.ts:4`）。
 

@@ -39,7 +39,7 @@ Operit2 处于 Preview 阶段，底层结构、数据格式、插件契约与跨
 
 主入口：
 
-- operit2：无参数进入 TUI（`apps/cli/src/lib.rs:82`）
+- operit2：无参数进入 TUI（`apps/cli/src/lib.rs:84`）
 - `operit2 cli link`：配对、发现与 Space 管理（`apps/cli/src/cli/link.rs:1453`）
 - `operit2 cli web open`：打开 Web Access（`apps/cli/src/cli/web.rs:6`）
 - `fvm flutter run`：启动 Flutter App（`README.md:197`）
