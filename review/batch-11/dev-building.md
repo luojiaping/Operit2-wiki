@@ -62,7 +62,7 @@ date: 2026-11-11
 ### 钉死的构建输入
 
 - BUILDING.md 把下列值称为仓库构建契约（repository build contract），基线于 2026 年 9 月 27 日验证通过；后续依赖变更仍需各自的平台构建与运行时冒烟测试。`BUILDING.md:183`
-- 钉死的 Flutter SDK 是 AAswordman/flutter-ohos 的 3.41.10-ohos-0.0.2-beta.operit.17，来源是 `apps/flutter/app/.fvmrc`，经 FVM 安装。`BUILDING.md:189`
+- 钉死的 Flutter SDK 是 AAswordman/flutter-ohos 的 3.41.10-ohos-0.0.2-beta.operit.18，来源是 `apps/flutter/app/.fvmrc`，经 FVM 安装。`BUILDING.md:189`
 - 钉死的 FVM 是 4.3.0，来源是 Flutter CI 工作流中的 `FVM_VERSION`。`BUILDING.md:190`
 - 钉死的 Dart SDK 是 `^3.10.8`，来源是 `apps/flutter/app/pubspec.yaml`，由钉死的 Flutter SDK 提供。`BUILDING.md:191`
 - 钉死的 Rust 工具链是 1.95.0，来源是 `.github/workflows/` 中的 `RUST_TOOLCHAIN_VERSION`，经 rustup 安装。`BUILDING.md:192`
@@ -200,7 +200,7 @@ date: 2026-11-11
 ### OpenHarmony
 
 - OpenHarmony 构建要求 OpenHarmony Flutter SDK，位于 `https://github.com/AAswordman/flutter-ohos.git`。`BUILDING.md:743`
-- 全部平台使用钉死的 Operit fork 发布 3.41.10-ohos-0.0.2-beta.operit.17，在 `apps/flutter/app/.fvmrc` 中配置；FVM 把带标签的源码安装到 `.fvm/flutter_sdk`。`BUILDING.md:746`
+- 全部平台使用钉死的 Operit fork 发布 3.41.10-ohos-0.0.2-beta.operit.18，在 `apps/flutter/app/.fvmrc` 中配置；FVM 把带标签的源码安装到 `.fvm/flutter_sdk`。`BUILDING.md:746`
 - 检出后在 `apps/flutter/app` 运行 `fvm install --skip-pub-get` 与 `fvm flutter precache --web --ohos`。`BUILDING.md:752`
 - 用户环境提供 FVM 4.3.0（经 Pub 缓存 bin 目录在 PATH 上）、经 Flutter 或 Dart SDK bin 目录在 PATH 上的 `dart`、指向 OpenHarmony SDK 根的 `OHOS_SDK_HOME`，以及在 PATH 上供 `hdc` 使用的所选 OpenHarmony SDK `toolchains` 目录。`BUILDING.md:757`
 - 更改用户环境变量后重启终端或 IDE，使新进程继承它们。`BUILDING.md:763`
