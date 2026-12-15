@@ -156,12 +156,12 @@ Watch 路由在生成的 Core 路由元数据中声明一个分发类：`Unicast
 切换 CoreNode 直接携带当前运行上下文续接，不触发会话总结或上下文压缩，也不以压缩成功作为切换前提。（docs/core-node-space-binding-architecture.md:384）
 切换必须发生在工具调用已经完成、工具结果已经持久化、下一轮模型请求尚未发起的边界上。（docs/core-node-space-binding-architecture.md:392）
 
-实际交接按提交调用链进行：先准备目标文件，再比较写入 `Binding`，安装 Binding operation，最后调用 `AfterChangeRoute`。
+实际交接按提交调用链进行：先准备目标文件元数据并在目标订阅文件下载，再比较写入 `Binding`，安装 Binding operation，最后调用 `AfterChangeRoute`。
 
-先准备目标文件：非离线接管时 RuntimeRemoteLinkService 在比较写入前调用 `prepareRouteFiles` 同步元数据并备齐目标聊天文件；手动选择执行设备且原 owner 为不可达远端节点的离线接管跳过文件准备。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1189）
-比较写入 `Binding`：`bindingStore.compareAndSet` 比较写入，提交后校验新归属等于目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1194）
-安装 Binding operation：`installRouteBindingOnTarget` 把 Binding operation 安装到目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1214）
-调用 `AfterChangeRoute`：`callChatCoreLifecycle` 触发目标节点的 `AfterChangeRoute` 生命周期回调，传入交接上下文。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1233）
+先准备目标元数据：非离线接管时 RuntimeRemoteLinkService 在比较写入前调用 `prepareRouteMetadata` 按原归属、目标顺序同步聊天文件元数据，在目标订阅文件下载，并校验目标同步时钟已包含所需元数据边界，缺失则中止且不改变归属；文件本体下载未完成只记 `route_change.files_deferred` 日志、不阻塞接管，本体传输留给目标订阅继续完成。手动选择执行设备且原 owner 为不可达远端节点的离线接管跳过这一步。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1259、core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1281）
+比较写入 `Binding`：`bindingStore.compareAndSet` 比较写入，提交后校验新归属等于目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193）
+安装 Binding operation：`installRouteBindingOnTarget` 把 Binding operation 安装到目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1213）
+调用 `AfterChangeRoute`：`callChatCoreLifecycle` 触发目标节点的 `AfterChangeRoute` 生命周期回调，传入交接上下文。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1232）
 目标接收上下文：`resumeFromRouteContext` 接收 `CoreRouteResumeContext`。（core/crates/runtime/application/src/services/ChatServiceCore.rs:935）
 取得本地执行 lease：目标节点打开聊天历史，并通过 `beginChatExecution` 取得本地执行 lease。（core/crates/runtime/application/src/services/ChatModelBindingService.rs:24）
 交给续接：目标节点把执行 lease 和交接上下文交给 `sendRoutedContinuation` 续接。（core/crates/runtime/application/src/services/ChatServiceCore.rs:982）
@@ -271,10 +271,10 @@ Transport 消息协议和共享 Link 客户端均已覆盖 Call、Watch、Push�
 2. node-A 验证 node-D 是可达的 Space 成员。（docs/core-node-space-binding-architecture.md:401）
 3. node-A 在一个事务内持久化 assistant 工具调用、工具结果、chat metadata 和同步操作。（docs/core-node-space-binding-architecture.md:402）
 4. 响应业务向 Router 返回只包含目标和不透明 payload 的 route transition。（docs/core-node-space-binding-architecture.md:403）
-5. Router 先调用 `prepareRouteFiles` 备齐目标文件，为提交做准备。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1189）
-6. Router 比较写入 Binding(chat-1) = node-D，提交成功后得到新的 generation 和 operation。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1194）
-7. Router 把 Binding operation 安装到 node-D。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1214）
-8. Router 调用 `AfterChangeRoute`，把交接上下文交给 node-D。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1233）
+5. Router 先调用 `prepareRouteMetadata` 同步聊天文件元数据到目标并在目标订阅文件下载，元数据边界齐备即可提交，文件本体未下载完不阻塞接管。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1259）
+6. Router 比较写入 Binding(chat-1) = node-D，提交成功后得到新的 generation 和 operation。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193）
+7. Router 把 Binding operation 安装到 node-D。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1213）
+8. Router 调用 `AfterChangeRoute`，把交接上下文交给 node-D。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1232）
 9. node-D 的 `resumeFromRouteContext` 接收 `CoreRouteResumeContext`。（core/crates/runtime/application/src/services/ChatServiceCore.rs:935）
 10. node-D 打开聊天历史，并通过 `beginChatExecution` 取得本地执行 lease。（core/crates/runtime/application/src/services/ChatModelBindingService.rs:24）
 11. node-D 把执行 lease 和交接上下文交给 `sendRoutedContinuation` 续接。（core/crates/runtime/application/src/services/ChatServiceCore.rs:982）

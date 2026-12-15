@@ -12,7 +12,7 @@ date: 2026-11-11
 
 包格式与加载器不在本页，在 [[core-plugin-sdk|插件——Plugin SDK]]；JS 桥的完整机制在 [[core-plugin-js-bridge|插件——JS 桥]]；工具注册与执行器选择见 [[core-tool-execution|工具系统——执行与注册]]。
 
-包工具和 MCP 工具以冒号分隔命名空间：包工具是 `packageName:toolName`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:35），MCP 工具是 `server_name:tool_name`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:345）。
+包工具和 MCP 工具以冒号分隔命名空间：包工具是 `packageName:toolName`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:35），MCP 工具是 `server_name:tool_name`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:363）。
 
 技能不走冒号命名：调用方用 use_package 工具传 `package_name` 参数激活（core/crates/tool/services/src/tools/ToolRegistration.rs:84）。
 
@@ -27,12 +27,12 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 - `SkillPackage` — 一个技能的记录：名、描述、目录、SKILL.md 路径（core/crates/tool/services/src/tools/skill/SkillPackage.rs:6）
 - `SkillManager` — 扫描、安装、删除技能，生成技能激活提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:18）
 - `MCPManager` — 按运行时存储属主隔离状态，注册 MCP 服务器并缓存桥接客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:21）
-- `MCPToolExecutor` — 按 `server_name:tool_name` 把调用发往 MCP 服务器并转换结果（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:67）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:345）
+- `MCPToolExecutor` — 按 `server_name:tool_name` 把调用发往 MCP 服务器并转换结果（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:69）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:363）
 - `MCPBridgeClient` — `mcp_runtime::plugins` 的桥接客户端，承载与 MCP 服务器的通信（core/crates/tool/services/src/tools/mcp/MCPManager.rs:5）
 - `materializeToolPkgResource` — 把 ToolPkg 资源物化为文件并返回 VFS 路径（core/crates/tool/services/src/tools/ToolJsRuntime.rs:110）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:178）
 - `invokeToolPkgIpc` — 调用 ToolPkg IPC 目标，带分阶段计时（core/crates/tool/services/src/tools/ToolJsRuntime.rs:243）
 - `inferToolPkgRuntime` — 按上下文键前缀推断 ToolPkg 运行时种类（core/crates/tool/services/src/tools/ToolJsRuntime.rs:552）
-- 主入口函数：包工具 PackageToolExecutor 的 `invokeAndStreamAsync`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:80），技能 SkillManager 的 `refreshAvailableSkills`（core/crates/tool/services/src/tools/skill/SkillManager.rs:67），MCP MCPToolExecutor 的 `invoke`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:337）
+- 主入口函数：包工具 PackageToolExecutor 的 `invokeAndStreamAsync`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:80），技能 SkillManager 的 `refreshAvailableSkills`（core/crates/tool/services/src/tools/skill/SkillManager.rs:67），MCP MCPToolExecutor 的 `invoke`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:355）
 - 数据流向一句话：模型发 `packageName:toolName` 或 `server_name:tool_name` 调用 → 对应执行器校验 → 包调用进 Host JS 执行器或技能提示词进上下文、MCP 调用经桥接客户端发往服务器 → 结构化结果转回 `ToolResult`。
 
 ## 核心机制
@@ -117,34 +117,34 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 
 ### MCP 工具调用
 
-- MCP 工具名须为 `server_name:tool_name`，少于两段报错（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:345）
-- 实际工具名取冒号后全部段落拼接（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:350）
-- 取不到客户端时报错 `Cannot connect to MCP server`，后跟服务器名与失败原因（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:355）
-- 客户端未激活时报错，提示先用 `use_package` 工具激活该包（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:370）
-- 调用前从工具定义的 `inputSchema` 的 `properties` 取参数声明（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:282）
-- 未在 `properties` 中声明的顶层参数会被过滤掉（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:289）
-- 保留的参数按声明的 `type` 经 `MCPToolParameter::smartConvert` 转换（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:296）
-- 无可用 `properties` 时保留全部参数，不猜测哪些有效（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:276）
-- 结果超过 `MAX_TEXT_RESULT_LENGTH` 时截断并追加改用文件操作或分页的提示（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:81）
-- 结果的 `content` 数组各项以换行连接成文本（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:112）
-- 除 `content` 外的键序列化为 JSON 元数据；元数据与内容同时存在时以空行连接（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:133）
-- `text` 内容若本身是 JSON 对象或数组则重新序列化，否则原样返回（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:163）
-- 图片超过内联上限时保存到文件，并提示用 `read_file` 查看（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:186）
-- 图片在预算内时注册到 `ImagePoolManager` 返回 media link，同时保存一份文件副本（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:250）
-- 图片预算耗尽时返回 `[Image omitted: attachment limit reached]`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:197）
-- 图片数据解码失败时返回占位说明，不产生死链接（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:174）
-- `resource` 内容有 `text` 时直接返回 `text`，否则返回 `[Resource: {uri}]`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:216）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:224）
-- 未知内容类型返回 [Unknown content type '{类型}': {内容}]（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:227）
-- 图片解码只接受 `Png`、`Jpeg`、`Gif` 与 `WebP`，其中 `Png` 与 `Jpeg` 须能读出尺寸（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:237）
-- 图片扩展名映射：`Jpeg`→`jpg`、`Gif`→`gif`、`WebP`→`webp`，其余→`png`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:259）
-- 图片保存文件名格式为 mcp-{毫秒时间戳}-{uuid}.{扩展名}（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:59）
-- 图片保存目标需要 `turn` 快照、运行时存储 Host 与文件目录，任一缺失则不持久化（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:45）
-- `getToolInfo` 经 `getClientForMetadata` 取工具列表，按名查找工具定义（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:269）
-- 参数值含 `U+FFFD` 替换字符时视为参数完整性违规（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:452）
-- 含 `U+FFFD` 的参数调用在到达 MCP 服务器前被阻止并报错（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:448）
-- MCP 工具的 `accessSpec` 声明 `effect` 为 `WRITE`、`boundary` 为 `None`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:468）
-- `invokeAndStreamAsync` 在调用前解析图片保存目标（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:475）
-- 包工具与 MCP 工具均声明 `effect` 为 `WRITE`、`boundary` 为 `None`，两者权限边界声明一致（core/crates/tool/services/src/tools/PackageToolExecutor.rs:68）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:468）
+- MCP 工具名须为 `server_name:tool_name`，少于两段报错（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:363）
+- 实际工具名取冒号后全部段落拼接（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:368）
+- 取不到客户端时报错 `Cannot connect to MCP server`，后跟服务器名与失败原因（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:373）
+- 客户端未激活时报错，提示先用 `use_package` 工具激活该包（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:388）
+- 调用前从工具定义的 `inputSchema` 的 `properties` 取参数声明（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:300）
+- 未在 `properties` 中声明的顶层参数会被过滤掉（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:307）
+- 保留的参数按声明的 `type` 经 `MCPToolParameter::smartConvert` 转换（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:314）
+- 无可用 `properties` 时保留全部参数，不猜测哪些有效（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:294）
+- 结果超过 `MAX_TEXT_RESULT_LENGTH` 时，`prepareTextResult`（承接已删除的 truncateResult）先把完整文本落盘到 VFS 的 clean_on_exit 目录下 `mcp-result-<uuid>.txt`，再返回预览并附 `read_file` 分页指引；落盘失败则整调用报错并提示勿重复调用（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:83、core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:106）
+- 结果的 `content` 数组各项以换行连接成文本（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:130）
+- 除 `content` 外的键序列化为 JSON 元数据；元数据与内容同时存在时以空行连接（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:151）
+- `text` 内容若本身是 JSON 对象或数组则重新序列化，否则原样返回（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:181）
+- 图片超过内联上限时保存到文件，并提示用 `read_file` 查看（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:204）
+- 图片在预算内时注册到 `ImagePoolManager` 返回 media link，同时保存一份文件副本（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:268）
+- 图片预算耗尽时返回 `[Image omitted: attachment limit reached]`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:215）
+- 图片数据解码失败时返回占位说明，不产生死链接（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:192）
+- `resource` 内容有 `text` 时直接返回 `text`，否则返回 `[Resource: {uri}]`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:234）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:242）
+- 未知内容类型返回 [Unknown content type '{类型}': {内容}]（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:245）
+- 图片解码只接受 `Png`、`Jpeg`、`Gif` 与 `WebP`，其中 `Png` 与 `Jpeg` 须能读出尺寸（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:255）
+- 图片扩展名映射：`Jpeg`→`jpg`、`Gif`→`gif`、`WebP`→`webp`，其余→`png`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:277）
+- 图片保存文件名格式为 mcp-{毫秒时间戳}-{uuid}.{扩展名}（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:61）
+- 图片保存目标需要 `turn` 快照、运行时存储 Host 与文件目录，任一缺失则不持久化（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:47）
+- `getToolInfo` 经 `getClientForMetadata` 取工具列表，按名查找工具定义（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:287）
+- 参数值含 `U+FFFD` 替换字符时视为参数完整性违规（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:479）
+- 含 `U+FFFD` 的参数调用在到达 MCP 服务器前被阻止并报错（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:475）
+- MCP 工具的 `accessSpec` 声明 `effect` 为 `WRITE`、`boundary` 为 `None`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:495）
+- `invokeAndStreamAsync` 在调用前解析图片保存目标（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:502）
+- 包工具与 MCP 工具均声明 `effect` 为 `WRITE`、`boundary` 为 `None`，两者权限边界声明一致（core/crates/tool/services/src/tools/PackageToolExecutor.rs:68）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:495）
 
 ### JS 运行时与 ToolPkg IPC
 
@@ -189,9 +189,9 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 - `SkillPackage` — 技能记录：名、描述、目录、SKILL.md 路径（core/crates/tool/services/src/tools/skill/SkillPackage.rs:6）
 - `SkillManager` — 技能扫描、安装、删除与提示词生成（core/crates/tool/services/src/tools/skill/SkillManager.rs:18）
 - `MCPManager` — MCP 服务器注册表与客户端缓存（core/crates/tool/services/src/tools/mcp/MCPManager.rs:9）
-- `MCPToolExecutor` — MCP 工具调用执行器（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:67）
+- `MCPToolExecutor` — MCP 工具调用执行器（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:69）
 - `MCPBridgeClient` — 与 MCP 服务器通信的桥接客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:5）
-- `ImageSaveTarget` — MCP 图片载荷的文件持久化目标（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:43）
+- `ImageSaveTarget` — MCP 图片载荷的文件持久化目标（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:45）
 - `JsPackageToolCallRequest` — SDK 包工具调用请求（core/crates/tool/services/src/tools/PackageToolExecutor.rs:97）
 - `JsPackageToolCallResult` — SDK 包工具调用结果（core/crates/tool/services/src/tools/PackageToolExecutor.rs:107）
 - `TOOLPKG_IPC_DISPATCH_FUNCTION_NAME` — ToolPkg IPC 分发函数名 `__operit_toolpkg_runtime_dispatch__`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:21）
@@ -217,12 +217,12 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 
 ### MCP 工具调用
 
-1. 模型发 `server_name:tool_name` 调用，MCPToolExecutor 的 `invoke` 按冒号切分服务器名与工具名（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:337）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:345）
+1. 模型发 `server_name:tool_name` 调用，MCPToolExecutor 的 `invoke` 按冒号切分服务器名与工具名（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:355）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:363）
 2. MCPManager 的 `getOrCreateClient` 取缓存客户端或建连（core/crates/tool/services/src/tools/mcp/MCPManager.rs:83）
-3. 客户端未激活时报错，提示先用 `use_package` 工具激活该包（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:370）
-4. 参数按 `inputSchema` 的 `properties` 过滤并按声明类型转换（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:282）
-5. `callToolWithArguments` 发起调用，响应按 `content` 项提取为文本（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:386）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:104）
-6. 超长结果截断并追加提示（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:81）
+3. 客户端未激活时报错，提示先用 `use_package` 工具激活该包（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:388）
+4. 参数按 `inputSchema` 的 `properties` 过滤并按声明类型转换（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:300）
+5. `callToolWithArguments` 发起调用，响应按 `content` 项提取为文本（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:404）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:122）
+6. 超长结果完整落盘到 clean_on_exit 目录，返回预览与 `read_file` 分页指引（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:83、core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:106）
 
 ### ToolPkg IPC 调用
 

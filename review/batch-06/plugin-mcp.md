@@ -12,11 +12,11 @@ date: 2026-11-11
 - 工具的 `script` 为 MCPJS 占位脚本，由 `generateScriptPlaceholder` 生成。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:103`
 - 占位脚本含服务器名、工具名与 endpoint，标记为 `MCPJS`。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:124`
 - MCP 服务器的工具经 `toToolPackage` 转成 `ToolPackage`，成为 Agent 可调用的工具。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:73`
-- `MCPToolExecutor` 实现 `AsyncToolExecutor`，承接 Agent 的工具调用。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:424`
+- `MCPToolExecutor` 实现 `AsyncToolExecutor`，承接 Agent 的工具调用。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:451`
 - MCP 服务器的本地配置由 `MCPLocalServer` 管理。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:12`
 - MCP 服务器的安装由 `MCPRepository` 负责。`core/crates/tool/services/src/tools/mcp_runtime/MCPRepository.rs:26`
 - MCP 服务器的运行期注册表与桥接客户端缓存由 `MCPManager` 持有。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:9`
-- 执行路径独立：MCP 走 `MCPToolExecutor`，不走 ToolPkg 脚本执行，ToolPkg 的总览见 [[plugin-toolpkg-overview|ToolPkg 2.0.0 总览]]。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:424`
+- 执行路径独立：MCP 走 `MCPToolExecutor`，不走 ToolPkg 脚本执行，ToolPkg 的总览见 [[plugin-toolpkg-overview|ToolPkg 2.0.0 总览]]。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:451`
 
 ## AI 速览
 
@@ -25,7 +25,7 @@ date: 2026-11-11
 - `MCPPackage` — 一台服务器的工具集合视图。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:11`
 - `MCPTool` — 一个 MCP 工具的名称、描述与参数。`core/crates/tool/services/src/tools/mcp/MCPTool.rs:4`
 - `MCPToolParameter` — 一个 MCP 工具参数的名称、类型、描述、必填与默认值。`core/crates/tool/services/src/tools/mcp/MCPToolParameter.rs:4`
-- `MCPToolExecutor` — MCP 工具的执行器，实现 `AsyncToolExecutor`。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:424`
+- `MCPToolExecutor` — MCP 工具的执行器，实现 `AsyncToolExecutor`。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:451`
 - `MCPLocalServer` — MCP 服务器配置、元数据与运行状态的本地存储。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:12`
 - `MCPRepository` — MCP 服务器的安装仓库。`core/crates/tool/services/src/tools/mcp_runtime/MCPRepository.rs:26`
 - `MCPConfig` — 本地 MCP 配置文档，含服务器表与插件元数据表。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:20`
@@ -107,26 +107,26 @@ date: 2026-11-11
 - MCPToolParameter 的 `smartConvert` 按声明的 `typeName` 转换字符串参数：`string` 原样保留，`number` 解析为数值，`boolean` 按是否等于 `true` 转换，`integer` 解析为整数。`core/crates/tool/services/src/tools/mcp/MCPToolParameter.rs:31`
 - 声明为 `float` 或 `double` 的字符串解析为浮点数，声明为 `array` 与 `object` 的解析为 JSON 数组与对象。`core/crates/tool/services/src/tools/mcp/MCPToolParameter.rs:40`
 - MCPToolParameter 的 `convertParameterValue` 只对字符串值调用 `smartConvert`。`core/crates/tool/services/src/tools/mcp/MCPToolParameter.rs:13`
-- MCPToolExecutor 的 `getToolInfo` 从元数据客户端取指定工具的定义。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:266`
-- `convertParameterTypes` 在无可用 `properties` 时保留参数而不猜测过滤。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:276`
-- `properties` 未声明的顶层参数名被过滤掉。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:286`
-- 参数转换按声明的 `type` 调用 `smartConvert` 转换参数值。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:294`
-- MCPToolExecutor 的 `validateParameters` 校验工具名是否符合 `server_name:tool_name` 格式。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:425`
-- 含 U+FFFD 替换字符的参数在调用前被拦截，不会到达 MCP 服务器。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:452`
-- MCPToolExecutor 的 `accessSpec` 声明 `effect` 为 `ToolEffect` 的 `WRITE`、`boundary` 为 `ToolBoundary` 的 `None`。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:466`
-- 调用成功时用 `extractContentFromResult` 提取结果内容。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:392`
-- 结果中 `content` 之外的字段作为元数据文本保留。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:123`
-- 把 `type` 为 `text` 的内容项转为文本。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:150`
-- 处理 `image` 内容项。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:163`
-- 处理 `resource` 内容项，优先返回其中 `text`。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:214`
-- resource 内容项无文本时返回 `uri` 标注。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:222`
-- `decodeValidatedImage` 只接受 PNG、JPEG、GIF、WebP 四种图片格式。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:237`
-- `registerImageBytes` 把图片字节注册进 `ImagePoolManager` 并返回媒体链接。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:249`
-- `imageFileExtension` 按图片格式取文件扩展名，JPEG 取 `jpg`、GIF 取 `gif`、WebP 取 `webp`、其余取 `png`。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:257`
-- `save` 把图片写进调用方当前文件目录，文件名为 mcp-{timestampMs}-{uuid}.{extension}。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:59`
-- `resolve` 在无 turn 快照时返回 `None`。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:46`
-- `resolve` 取 turn 快照的文件目录作为图片保存目标。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:46`
-- `truncateResult` 按 `ToolExecutionLimits` 的 `MAX_TEXT_RESULT_LENGTH` 截断过长结果。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:81`
+- MCPToolExecutor 的 `getToolInfo` 从元数据客户端取指定工具的定义。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:284`
+- `convertParameterTypes` 在无可用 `properties` 时保留参数而不猜测过滤。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:294`
+- `properties` 未声明的顶层参数名被过滤掉。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:304`
+- 参数转换按声明的 `type` 调用 `smartConvert` 转换参数值。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:312`
+- MCPToolExecutor 的 `validateParameters` 校验工具名是否符合 `server_name:tool_name` 格式。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:452`
+- 含 U+FFFD 替换字符的参数在调用前被拦截，不会到达 MCP 服务器。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:479`
+- MCPToolExecutor 的 `accessSpec` 声明 `effect` 为 `ToolEffect` 的 `WRITE`、`boundary` 为 `ToolBoundary` 的 `None`。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:493`
+- 调用成功时用 `extractContentFromResult` 提取结果内容。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:410`
+- 结果中 `content` 之外的字段作为元数据文本保留。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:141`
+- 把 `type` 为 `text` 的内容项转为文本。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:168`
+- 处理 `image` 内容项。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:181`
+- 处理 `resource` 内容项，优先返回其中 `text`。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:232`
+- resource 内容项无文本时返回 `uri` 标注。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:240`
+- `decodeValidatedImage` 只接受 PNG、JPEG、GIF、WebP 四种图片格式。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:255`
+- `registerImageBytes` 把图片字节注册进 `ImagePoolManager` 并返回媒体链接。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:267`
+- `imageFileExtension` 按图片格式取文件扩展名，JPEG 取 `jpg`、GIF 取 `gif`、WebP 取 `webp`、其余取 `png`。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:275`
+- `save` 把图片写进调用方当前文件目录，文件名为 mcp-{timestampMs}-{uuid}.{extension}。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:61`
+- `resolve` 在无 turn 快照时返回 `None`。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:48`
+- `resolve` 取 turn 快照的文件目录作为图片保存目标。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:48`
+- `prepareTextResult`（承接已删除的 truncateResult）按 `ToolExecutionLimits` 的 `MAX_TEXT_RESULT_LENGTH` 处理过长结果：未超限原样返回；超限时先把完整文本落盘到 VFS 的 clean_on_exit 目录（`RUNTIME_CLEAN_ON_EXIT_DIR_PATH`）下 `mcp-result-<uuid>.txt`，再返回前 `MAX_TEXT_RESULT_LENGTH` 字符的预览，预览头注明总字符数、完整结果路径与 `read_file` 分页指引（offset 为 1 起的行号、limit=200）。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:83` `core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:90` `core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:106`
 
 ## 关键符号
 
@@ -149,10 +149,10 @@ date: 2026-11-11
 - `MCPTool` — 工具的名称、描述与参数。`core/crates/tool/services/src/tools/mcp/MCPTool.rs:4`
 - `MCPToolParameter` — 工具参数的名称、类型、描述、必填与默认值。`core/crates/tool/services/src/tools/mcp/MCPToolParameter.rs:4`
 - MCPToolParameter 的 `smartConvert` — 按声明类型转换字符串参数。`core/crates/tool/services/src/tools/mcp/MCPToolParameter.rs:26`
-- `MCPToolExecutor` — MCP 工具的执行器。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:67`
-- MCPToolExecutor 的 `invoke` — 按 `server_name:tool_name` 分发调用。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:341`
-- MCPToolExecutor 的 `validateParameters` — 校验工具名格式与参数是否含 U+FFFD 替换字符。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:425`
-- MCPToolExecutor 的 `accessSpec` — 声明写效应与无边界。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:466`
+- `MCPToolExecutor` — MCP 工具的执行器。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:69`
+- MCPToolExecutor 的 `invoke` — 按 `server_name:tool_name` 分发调用。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:359`
+- MCPToolExecutor 的 `validateParameters` — 校验工具名格式与参数是否含 U+FFFD 替换字符。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:452`
+- MCPToolExecutor 的 `accessSpec` — 声明写效应与无边界。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:493`
 - `MCPLocalServer` — 配置、元数据与运行状态的本地存储。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:12`
 - `MCPConfig` — 本地 MCP 配置文档。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:20`
 - `ServerConfig` — 服务器部署字段。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:28`
@@ -186,13 +186,13 @@ date: 2026-11-11
 4. 注册：MCPManager 的 `registerServer` 注册或替换服务器配置。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:100`
 5. 发现：MCPPackage 的 `loadFromServer` 连接服务器并取工具元数据。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:29`
 6. 转换：MCPPackage 的 `toToolPackage` 把 MCP 工具转成 `ToolPackage`。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:73`
-7. 激活：未激活的服务调用时返回错误，提示用 `use_package` 工具以包名激活。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:370`
-8. 分发：MCPToolExecutor 的 `invoke` 把工具名按冒号切分，取服务器名与工具名。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:338`
-9. 连接：通过 `getOrCreateClient` 获取桥接客户端。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:351`
-10. 执行：调用 `callToolWithArguments` 执行远程工具。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:386`
-11. 结果提取：成功时用 `extractContentFromResult` 提取结果内容。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:392`
-12. 结果截断：提取出的内容经 `truncateResult` 截断。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:400`
-13. 图片：图片内容经 `registerImageBytes` 注册进 `ImagePoolManager` 并返回媒体链接。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:249`
+7. 激活：未激活的服务调用时返回错误，提示用 `use_package` 工具以包名激活。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:388`
+8. 分发：MCPToolExecutor 的 `invoke` 把工具名按冒号切分，取服务器名与工具名。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:356`
+9. 连接：通过 `getOrCreateClient` 获取桥接客户端。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:369`
+10. 执行：调用 `callToolWithArguments` 执行远程工具。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:404`
+11. 结果提取：成功时用 `extractContentFromResult` 提取结果内容。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:410`
+12. 结果准备：提取出的内容经 `prepareTextResult` 处理（承接已删除的 truncateResult）；超限落盘失败时整调用返回失败，错误提示 MCP 调用已完成但完整结果未能保存、勿为取输出重复调用（以免重复产生副作用）。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:415`
+13. 图片：图片内容经 `registerImageBytes` 注册进 `ImagePoolManager` 并返回媒体链接。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:267`
 
 ## 来源
 

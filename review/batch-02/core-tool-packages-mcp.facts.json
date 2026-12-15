@@ -245,111 +245,111 @@
   },
   {
     "fact": "MCP 工具名须为 server_name:tool_name，少于两段报错。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:342"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:360"
   },
   {
     "fact": "实际工具名取冒号后全部段落拼接。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:350"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:368"
   },
   {
     "fact": "取不到客户端时报错 Cannot connect to MCP server '{服务器}': {原因}。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:355"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:373"
   },
   {
     "fact": "客户端未激活时报错，提示先用 use_package 工具激活该包。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:370"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:388"
   },
   {
     "fact": "调用前从工具定义的 inputSchema.properties 取参数声明。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:282"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:300"
   },
   {
     "fact": "未在 properties 中声明的顶层参数会被过滤掉。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:289"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:307"
   },
   {
     "fact": "保留的参数按声明的 type 经 MCPToolParameter::smartConvert 转换。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:296"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:314"
   },
   {
     "fact": "无可用 properties 时保留全部参数，不猜测哪些有效。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:276"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:294"
   },
   {
-    "fact": "结果超过 MAX_TEXT_RESULT_LENGTH 时截断并追加改用文件操作或分页的提示。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:81"
+    "fact": "结果超过 MAX_TEXT_RESULT_LENGTH 时，prepareTextResult（承接已删除的 truncateResult）先把完整文本落盘到 VFS 的 clean_on_exit 目录下 mcp-result-<uuid>.txt，再返回预览并附 read_file 分页指引；落盘失败则整调用报错并提示勿重复调用。",
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:83"
   },
   {
     "fact": "结果的 content 数组各项以换行连接成文本。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:112"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:130"
   },
   {
     "fact": "除 content 外的键序列化为 JSON 元数据；元数据与内容同时存在时以空行连接。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:133"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:151"
   },
   {
     "fact": "text 内容若本身是 JSON 对象或数组则重新序列化，否则原样返回。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:163"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:181"
   },
   {
     "fact": "图片超过内联上限时保存到文件，并提示用 read_file 查看。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:186"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:204"
   },
   {
     "fact": "图片在预算内时注册到 ImagePoolManager 返回 media link，同时保存一份文件副本。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:208"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:226"
   },
   {
     "fact": "图片预算耗尽时返回 [Image omitted: attachment limit reached]。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:197"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:215"
   },
   {
     "fact": "图片数据解码失败时返回占位说明，不产生死链接。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:174"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:192"
   },
   {
     "fact": "resource 内容有 text 时直接返回 text，否则返回 [Resource: {uri}]。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:224"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:242"
   },
   {
     "fact": "未知内容类型返回 [Unknown content type '{类型}': {内容}]。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:227"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:245"
   },
   {
     "fact": "图片解码只接受 Png、Jpeg、Gif 与 WebP，其中 Png 与 Jpeg 须能读出尺寸。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:237"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:255"
   },
   {
     "fact": "图片扩展名映射：Jpeg→jpg、Gif→gif、WebP→webp，其余→png。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:259"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:277"
   },
   {
     "fact": "图片保存文件名格式为 mcp-{毫秒时间戳}-{uuid}.{扩展名}。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:59"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:61"
   },
   {
     "fact": "图片保存目标需要 turn 快照、运行时存储 Host 与文件目录，任一缺失则不持久化。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:45"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:47"
   },
   {
     "fact": "getToolInfo 经 getClientForMetadata 取工具列表，按名查找工具定义。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:269"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:287"
   },
   {
     "fact": "参数值含 U+FFFD 替换字符时视为参数完整性违规。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:320"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:338"
   },
   {
     "fact": "含 U+FFFD 的参数调用在到达 MCP 服务器前被阻止并报错。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:448"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:475"
   },
   {
     "fact": "MCP 工具的 accessSpec 声明 effect 为 WRITE、boundary 为 None。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:468"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:495"
   },
   {
     "fact": "invokeAndStreamAsync 在调用前解析图片保存目标。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:475"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:502"
   },
   {
     "fact": "ToolPkg IPC 分发函数名为 __operit_toolpkg_runtime_dispatch__。",

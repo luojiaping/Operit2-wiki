@@ -157,29 +157,29 @@ CoreNodeBindingStore::create 在 key 已存在时报错 `Binding already exists`
 
 CoreNodeBindingStore::createLocal 以本地节点为初始目标创建 Binding。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:155`
 
-CoreNodeBindingStore::compareAndSet 在当前节点与 `expectedNodeId` 不一致时返回 `Binding conflict` 错误。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:188`
+CoreNodeBindingStore::compareAndSet 在当前节点与 `expectedNodeId` 不一致时返回 `Binding conflict` 错误。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:199`
 
-CoreNodeBindingStore::compareAndSet 切换到不同目标并提交成功时 `generation` 加 1。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:201`
+CoreNodeBindingStore::compareAndSet 切换到不同目标并提交成功时 `generation` 加 1。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:212`
 
-CoreNodeBindingStore::compareAndSet 在目标与当前相同时直接返回当前记录与最新操作，不写新记录。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:174`
+CoreNodeBindingStore::compareAndSet 在目标与当前相同时直接返回当前记录与最新操作，不写新记录。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:185`
 
-CoreNodeBindingStore::delete 追加 `delete` 操作并清进程缓存，不要求目标执行节点在场。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:160`
+CoreNodeBindingStore::delete 追加 `delete` 操作并清进程缓存，不要求目标执行节点在场。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:171`
 
-CoreNodeBindingStore::applySyncedOperation 应用已同步的 Binding 操作，不产生新的本地操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:216`
+CoreNodeBindingStore::applySyncedOperation 应用已同步的 Binding 操作，不产生新的本地操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:227`
 
-CoreNodeBindingStore::applyBootstrapOperation 应用 Space 引导的 Binding 操作，跳过本地冲突过滤。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:222`
+CoreNodeBindingStore::applyBootstrapOperation 应用 Space 引导的 Binding 操作，跳过本地冲突过滤。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:233`
 
-CoreNodeBindingStore::applyImmediateOperation 用 `appendUnobservedOperation` 追加直接传输的操作，不推进持久化时钟。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:272`
+CoreNodeBindingStore::applyImmediateOperation 用 `appendUnobservedOperation` 追加直接传输的操作，不推进持久化时钟。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:283`
 
-`materializeBindingRecords` 按 `bindingOperationOrder` 取每个实体的最新操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:303`
+`materializeBindingRecords` 按 `bindingOperationOrder` 取每个实体的最新操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:314`
 
-只有 `upsert` 操作能成为当前 Binding 记录，delete 操作不产生记录。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:313`
+只有 `upsert` 操作能成为当前 Binding 记录，delete 操作不产生记录。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:324`
 
-`validateBindingOperation` 要求域、实体类型、操作名与 `EntityState` 语义四者一致。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:442`
+`validateBindingOperation` 要求域、实体类型、操作名与 `EntityState` 语义四者一致。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:453`
 
-Binding 的 `delete` 操作载荷必须为 `null`。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:452`
+Binding 的 `delete` 操作载荷必须为 `null`。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:463`
 
-Binding 的 `generation` 必须为正数。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:463`
+Binding 的 `generation` 必须为正数。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:474`
 
 同一 storage host 与同步根路径上的 Binding store 共享一份进程内缓存。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:60`
 
@@ -514,7 +514,7 @@ Binding 记录由 `RUNTIME_SYNC_DIR_PATH` 上的 `SyncOperationStore` 持久化�
 
 CoreNodeBindingStore::create 为新 key 创建 `generation` 为 1 的初始 Binding。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:149`
 
-CoreNodeBindingStore::compareAndSet 切换到不同目标并提交成功时 `generation` 加 1。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:201`
+CoreNodeBindingStore::compareAndSet 切换到不同目标并提交成功时 `generation` 加 1。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:212`
 
 CoreSpaceStore::initializeNamed 创建 `spaceRevision` 为 1 的成员记录。`core/crates/persistence/store/src/CoreSpaceStore.rs:210`
 
@@ -535,10 +535,10 @@ merge 经 `mergedProjection` 合并本地与对端成员，新 revision 取两�
 ## 来源
 
 - `core/crates/persistence/README.md`（13 行，100% 已读）
-- `core/crates/persistence/store/src/lib.rs`（92 行，100% 已读）
-- `core/crates/persistence/store/src/SqliteStore.rs`（647 行，100% 已读）
+- `core/crates/persistence/store/src/lib.rs`（93 行，100% 已读）
+- `core/crates/persistence/store/src/SqliteStore.rs`（675 行，100% 已读）
 - `core/crates/persistence/store/src/CoreNodeIdentityStore.rs`（155 行，100% 已读）
-- `core/crates/persistence/store/src/CoreNodeBindingStore.rs`（487 行，100% 已读）
+- `core/crates/persistence/store/src/CoreNodeBindingStore.rs`（495 行，100% 已读）
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3102 行，100% 已读）
 - `core/crates/persistence/store/src/PreferencesDataStore.rs`（3369 行，100% 已读）
 - `core/crates/persistence/store/src/NodePreferencesStore.rs`（544 行，100% 已读）

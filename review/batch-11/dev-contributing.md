@@ -81,12 +81,12 @@ date: 2026-11-11
 - 签署时确认理解贡献及签署记录会成为项目公开历史的一部分。`CONTRIBUTING.md:81`
 - CLA 的完整文本见仓库根目录 `CLA.md`，包含再许可、商业授权及签署方式。`CONTRIBUTING.md:12`
 - 第三方代码仍受其原始许可证约束。`CONTRIBUTING.md:83`
-- PR 模板的提交者确认要求确认已阅读 `CONTRIBUTING.md`。`.github/pull_request_template.md:41`
-- PR 模板的提交者确认要求已按 `CLA.md` 流程签署协议，或提供了覆盖本次贡献的既有签署记录；所有共同贡献者均有相应签署记录。`.github/pull_request_template.md:42`
-- PR 模板的提交者确认要求确认拥有本次提交内容的版权或必要授权。`.github/pull_request_template.md:43`
-- PR 模板的提交者确认要求确认已保留第三方代码、资源及其许可证和版权声明。`.github/pull_request_template.md:44`
-- PR 模板的提交者确认要求确认没有提交密钥、令牌、个人数据或本地构建产物。`.github/pull_request_template.md:45`
-- PR 模板的提交者确认要求确认已更新受影响的文档和测试，或在上文说明了原因。`.github/pull_request_template.md:46`
+- PR 模板的提交者确认要求确认已阅读 `CONTRIBUTING.md`。`.github/pull_request_template.md:34`
+- PR 模板的提交者确认要求已按 `CLA.md` 流程签署协议，或提供了覆盖本次贡献的既有签署记录；所有共同贡献者均有相应签署记录。`.github/pull_request_template.md:35`
+- PR 模板的提交者确认要求确认拥有本次提交内容的版权或必要授权。`.github/pull_request_template.md:36`
+- PR 模板的提交者确认要求确认已保留第三方代码、资源及其许可证和版权声明。`.github/pull_request_template.md:37`
+- PR 模板的提交者确认要求确认没有提交密钥、令牌、个人数据或本地构建产物。`.github/pull_request_template.md:38`
+- PR 模板的提交者确认要求确认已更新受影响的文档和测试，或在上文说明了原因。`.github/pull_request_template.md:39`
 
 ### 商业化与行为规范
 
@@ -109,7 +109,7 @@ date: 2026-11-11
 - `cargo check --manifest-path apps/cli/Cargo.toml` — Rust CLI 的本地检查命令。`CONTRIBUTING.md:37`
 - `fvm flutter analyze` — Flutter 应用的静态分析检查命令。`CONTRIBUTING.md:46`
 - `fvm flutter test` — Flutter 应用的测试检查命令。`CONTRIBUTING.md:47`
-- .github/pull_request_template.md — PR 模板，定义改动类型、影响范围、验证与提交者确认检查项。`.github/pull_request_template.md:38`
+- .github/pull_request_template.md — PR 模板，定义改动类型、影响范围、验证与提交者确认检查项。`.github/pull_request_template.md:32`
 
 ## 调用链
 
@@ -125,6 +125,6 @@ date: 2026-11-11
 ## 来源
 
 - CONTRIBUTING.md（95 行，全文已读）：贡献指南全文，本页全部事实的来源。`CONTRIBUTING.md:1`
-- .github/pull_request_template.md（50 行，全文已读）：PR 模板，改动类型、影响范围、验证与提交者确认检查项的来源。`.github/pull_request_template.md:5`
+- .github/pull_request_template.md（43 行，全文已读）：PR 模板，改动类型、影响范围、验证与提交者确认检查项的来源。`.github/pull_request_template.md:5`
 - `LICENSE`（首行已核验）：`LICENSE` 文件首行标明 GNU AFFERO GENERAL PUBLIC LICENSE Version 3，与 CONTRIBUTING.md 的 AGPL-3.0 声明一致。`LICENSE:1`
 - 本页事实全部来自上述三个文件在基线 AAswordman/Operit2 @ ff5373fb6 上的内容；`README.md` 与 `BUILDING.md` 仅在 CONTRIBUTING.md 的引用处出现，未展开引用其正文。`CONTRIBUTING.md:9`
