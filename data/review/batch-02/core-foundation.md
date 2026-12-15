@@ -125,7 +125,7 @@ displayMode 的默认值为 ChatMessageDisplayMode::NORMAL。 (`core/crates/foun
 
 ModelCatalog 是单元结构体，提供内置 provider 定义。 (`core/crates/foundation/model/src/ModelCatalog.rs:16`)
 provider 按 providerTypeId 大小写不敏感查找，找不到报错 catalog provider not found。 (`core/crates/foundation/model/src/ModelCatalog.rs:70`)
-fixedModels 只返回没有模型列表端点的 provider 的固定模型列表，其他 provider 返回空。 (`core/crates/foundation/model/src/ModelCatalog.rs:80`)
+fixedModels 返回该 provider 的内置补充模型元数据（按 providerTypeId 大小写不敏感过滤固定模型行），无固定行的 provider 返回空。 (`core/crates/foundation/model/src/ModelCatalog.rs:80`)
 providers 解析内置的 MODEL_CATALOG_PROVIDER_ROWS 返回 Provider 条目。 (`core/crates/foundation/model/src/ModelCatalog.rs:88`)
 MODEL_CATALOG_PROVIDER_ROWS 是内置的 provider 目录行表。 (`core/crates/foundation/model/src/ModelCatalog.rs:22`)
 Provider 目录行按竖线切分为 12 列（含 ru 俄语名列），列数不等于 12 时报错。 (`core/crates/foundation/model/src/ModelCatalog.rs:103`)
@@ -136,7 +136,7 @@ OPENAI_RESPONSES、OPENAI_RESPONSES_GENERIC、DEEPSEEK、OPENAI_CODEX 的内置�
 handlerId 固定为 http_json。 (`core/crates/foundation/model/src/ModelCatalog.rs:300`)
 list_models 操作的 requiresApiKey 在操作串冒号切分后的索引 17（第 18 段），balance 操作的在索引 5（第 6 段）。 (`core/crates/foundation/model/src/ModelCatalog.rs:313`)
 除固定模型外，其他模型由运行时下载的 models.dev 目录描述。 (`core/crates/foundation/model/src/ModelCatalog.rs:15`)
-OPENAI_CODEX 的固定模型含 gpt-5.5、gpt-5.5-fast、gpt-5.4、gpt-5.4-fast、gpt-6-astra、gpt-6-astra-fast。 (`core/crates/foundation/model/src/ModelCatalog.rs:473`)
+OPENAI_CODEX 的内置补充模型元数据含 gpt-5.5、gpt-5.5-fast、gpt-5.4、gpt-5.4-fast、gpt-6-astra、gpt-6-astra-fast。 (`core/crates/foundation/model/src/ModelCatalog.rs:473`)
 
 **Link 协议：值模型、增量与事件流。**
 
