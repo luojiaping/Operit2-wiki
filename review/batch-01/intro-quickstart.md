@@ -152,9 +152,9 @@ Provider 配置走另一条路，与上面这句 README 原则冲突：
 ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:189`）。
 `preferenceStore` 用 PreferencesDataStore 的 `newWithStorage` 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:162`）。
 `newWithStorage` 创建的是 `Space` 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2299`）。
-`writeProvider` 把整个 `ProviderProfile` 以 `provider_<id>` 为键写入同步偏好（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2148`）。
+`writeProvider` 把整个 `ProviderProfile` 以 `provider_<id>` 为键写入同步偏好（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2096`）。
 `ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`（`core/crates/foundation/model/src/ModelConfigData.rs:809`、`core/crates/foundation/model/src/ModelConfigData.rs:818`）。
-结论：Provider 凭证存在随配置同步的实现路径，加入 Space 不会自动复制不能作为当前实现的保证（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2148`）。
+结论：Provider 凭证存在随配置同步的实现路径，加入 Space 不会自动复制不能作为当前实现的保证（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2096`）。
 范围说明：以上只核实了代码里的同步偏好写入路径，没有做真实双设备同步实验，不保证另一台设备实际收到凭证。
 
 ## 关键符号

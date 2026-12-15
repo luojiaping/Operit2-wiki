@@ -97,7 +97,7 @@
   },
   {
     "fact": "writeProvider 把完整 ProviderProfile 作为同步偏好值写入 provider_<id> 键",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2148"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2096"
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",

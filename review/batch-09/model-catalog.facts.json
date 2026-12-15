@@ -128,31 +128,31 @@
     "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:50"
   },
   {
-    "fact": "MODEL_CATALOG_MODEL_ROWS 的表头注释说明其为无模型列表接口的服务商的固定列表，列依次为 provider、model、billing、input、cached input、output、per request、currency、context K、image、audio、video、builtin web search、tool call、structured tools",
-    "ref": "core/crates/foundation/model/collects/ModelCatalog.rs:2"
+    "fact": "MODEL_CATALOG_MODEL_ROWS 的首行注释说明其为已知订阅模型的内置元数据，列依次为 provider、model、billing、input、cached input、output、per request、currency、context K、image、audio、video、builtin web search、tool call、structured tools",
+    "ref": "core/crates/foundation/model/collects/ModelCatalog.rs:1"
   },
   {
-    "fact": "固定列表以 pub const MODEL_CATALOG_MODEL_ROWS 字符串常量手工维护",
+    "fact": "内置补充元数据行以 pub const MODEL_CATALOG_MODEL_ROWS 字符串常量手工维护",
     "ref": "core/crates/foundation/model/collects/ModelCatalog.rs:3"
   },
   {
-    "fact": "固定列表共 20 行模型记录，全部属于 OPENAI_CODEX",
+    "fact": "内置补充元数据行共 20 行模型记录，全部属于 OPENAI_CODEX",
     "ref": "core/crates/foundation/model/collects/ModelCatalog.rs:3"
   },
   {
-    "fact": "固定列表首行是 OPENAI_CODEX 的 gpt-5.3-codex-spark：TOKEN 计费，输入价 1.75、缓存输入价 0.175、输出价 14，上下文 128K，支持图片、内置联网搜索、工具调用与结构化工具，不支持音频与视频输入",
+    "fact": "内置补充元数据行首行是 OPENAI_CODEX 的 gpt-5.3-codex-spark：TOKEN 计费，输入价 1.75、缓存输入价 0.175、输出价 14，上下文 128K，支持图片、内置联网搜索、工具调用与结构化工具，不支持音频与视频输入",
     "ref": "core/crates/foundation/model/collects/ModelCatalog.rs:4"
   },
   {
-    "fact": "固定列表中 gpt-5.4 的输入价为 2.5、缓存输入价 0.25、输出价 15（USD，TOKEN 计费），上下文为 1050K，支持图片、内置联网搜索、工具调用与结构化工具，不支持音频与视频输入",
+    "fact": "内置补充元数据行中 gpt-5.4 的输入价为 2.5、缓存输入价 0.25、输出价 15（USD，TOKEN 计费），上下文为 1050K，支持图片、内置联网搜索、工具调用与结构化工具，不支持音频与视频输入",
     "ref": "core/crates/foundation/model/collects/ModelCatalog.rs:5"
   },
   {
-    "fact": "固定列表最后一行是 OPENAI_CODEX 的 gpt-6-sol-fast",
+    "fact": "内置补充元数据行最后一行是 OPENAI_CODEX 的 gpt-6-sol-fast",
     "ref": "core/crates/foundation/model/collects/ModelCatalog.rs:23"
   },
   {
-    "fact": "固定列表的列定义中没有思考档位相关列",
+    "fact": "内置补充元数据行的列定义中没有思考档位相关列",
     "ref": "core/crates/foundation/model/collects/ModelCatalog.rs:2"
   },
   {
@@ -188,7 +188,7 @@
     "ref": "docs/model-catalog.md:111"
   },
   {
-    "fact": "文档称没有模型列表接口的服务商（ChatGPT Codex）使用 ModelCatalog.rs 里手工维护的固定列表（文档说法；固定列表面向无模型列表接口的服务商已由代码注释验证）",
+    "fact": "文档称没有模型列表接口的服务商（ChatGPT Codex）使用 ModelCatalog.rs 里手工维护的固定列表（文档说法；代码注释已改为已知订阅模型的内置元数据，与文档说法不一致）",
     "ref": "docs/model-catalog.md:112"
   },
   {
@@ -252,8 +252,8 @@
     "ref": "docs/model-catalog.md:213"
   },
   {
-    "fact": "OPENAI_CODEX 跳过服务商列表抓取",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:784"
+    "fact": "OPENAI_CODEX 先抓取服务商远程模型列表，抓取后不再以 catalogModelIds 补充目录模型",
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:782"
   },
   {
     "fact": "ModelSpecResolver 的 new 对非 LOCAL_MODEL 且非 ToolPkg 动态供应商先要求完整目录；ToolPkg 动态供应商的模型由运行时服务描述，不要求 models.dev 目录",

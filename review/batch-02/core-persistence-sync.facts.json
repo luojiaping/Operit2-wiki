@@ -309,27 +309,27 @@
   },
   {
     "fact": "writeBlob 先校验引用再写 blob。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:465"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:466"
   },
   {
     "fact": "readBlob 读完 blob 后校验哈希与大小。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:519"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:520"
   },
   {
     "fact": "storeBlob 计算内容的 SHA-256 并写入 blobs/{hash}，返回引用。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:478"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:479"
   },
   {
     "fact": "blobPath 校验哈希后返回 {syncRoot}/blobs/{hash}。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:590"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:591"
   },
   {
     "fact": "hasBlob 校验引用后查 blob 是否存在，不存在时再查 live 文件源是否能提供，不读内容也不哈希。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:452"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:453"
   },
   {
     "fact": "readBlobChunk 在 offset 或 length 为负时报错。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:458"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:459"
   },
   {
     "fact": "requiredBlob 对任意操作先取 transaction_reference，无引用时非 runtime_file 域或非 Space 所有权返回 None，upsert 从 payload 解析引用，delete 返回 None。",
@@ -353,7 +353,7 @@
   },
   {
     "fact": "requireSpaceFile 拒绝未注册为 Space 同步的文件进入运行时文件同步。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:603"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:604"
   },
   {
     "fact": "upsert 操作读 blob 写文件、恢复 modifiedAt 并 flush 文件。",

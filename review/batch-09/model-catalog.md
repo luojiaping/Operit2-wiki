@@ -11,8 +11,8 @@ date: 2026-11-11
 - 模型目录来自 models.dev：拉取模型、添加模型和对话时用到的价格、上下文长度、能力与思考档位取自该目录；程序内置一份完整快照，首次安装离线也能进入模型界面并识别能力（文档说法；内置快照已由代码验证）。`docs/model-catalog.md:4`
 - 对话时用到的价格、上下文长度、能力与思考档位来自该目录，调用侧见 [[model-chat-send|模型调用与聊天发送契约]]。`docs/model-catalog.md:4`
 - 目录分两个文件下载，存到本机节点本地运行时存储；首次使用时先读本地完整下载，缺失时用内置快照兜底。`core/crates/runtime/application/src/services/ModelCatalogService.rs:86`
-- 没有模型列表接口的服务商（`OPENAI_CODEX`）不请求服务商模型列表接口，模型行来自 ModelCatalog.rs 里手工维护的固定列表。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:784`
-- 固定列表不等于绕过目录：`ModelSpecResolver::new` 在构造时先要求完整目录，`OPENAI_CODEX` 仍跳过服务商列表抓取。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:774` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:784`
+- `OPENAI_CODEX` 已有模型列表接口，先请求服务商远程模型列表；ModelCatalog.rs 里手工维护的行只作已知订阅模型的内置补充元数据。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:782` `core/crates/foundation/model/collects/ModelCatalog.rs:1`
+- 补充元数据不等于绕过目录：`ModelSpecResolver::new` 在构造时先要求完整目录，`OPENAI_CODEX` 抓取远程列表后不再以 `catalogModelIds` 补充目录模型。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:774` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:783`
 - ModelSpecResolver 的 `new` 对非 `LOCAL_MODEL`、非 ToolPkg 动态供应商先要求完整目录。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:99`
 - 本地运行的模型不依赖此目录（文档说法，本页 seed 代码未验证）。`docs/model-catalog.md:111`
 
@@ -31,11 +31,11 @@ date: 2026-11-11
 - `refreshCatalog` — 立即下载目录并返回状态。`core/crates/runtime/application/src/services/ModelCatalogService.rs:120`
 - `refreshCatalogIfStale` — 仅在本地副本缺失或超过一天时下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:129`
 - `startKeepingFresh` — 调度定期检查任务。`core/crates/runtime/application/src/services/ModelCatalogService.rs:141`
-- `MODEL_CATALOG_MODEL_ROWS` — 无模型列表接口的服务商的固定模型列表，共 20 行，全部属于 `OPENAI_CODEX`。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
+- `MODEL_CATALOG_MODEL_ROWS` — 已知订阅模型的内置补充元数据行，共 20 行，全部属于 `OPENAI_CODEX`。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
 - 主入口函数是 `requireCatalog`：立即返回在用目录。`core/crates/runtime/application/src/services/ModelCatalogService.rs:99`
 - 另一主入口是 `refreshCatalogIfStale`：仅在本地副本缺失或超过一天时下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:129`
 - 数据流向一句话：`PROVIDER_CATALOG_URL` 与 `LAB_CATALOG_URL` 下载到本机缓存，经 `ModelsDevCatalog::parse` 解析成在用目录。`core/crates/runtime/application/src/services/ModelCatalogService.rs:223`
-- 无模型列表接口的服务商改用 `MODEL_CATALOG_MODEL_ROWS` 固定列表。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
+- 已知订阅模型的补充元数据来自 `MODEL_CATALOG_MODEL_ROWS` 内置行。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
 
 ## 核心机制
 
@@ -86,15 +86,15 @@ date: 2026-11-11
 - `download` 在 HTTP 状态码不在 200-299 时返回带状态码的错误。`core/crates/runtime/application/src/services/ModelCatalogService.rs:230` `core/crates/runtime/application/src/services/ModelCatalogService.rs:247`
 - `storeCatalog` 先保存两个目录文件，再写入为目录标注下载时间的 stamp。`core/crates/runtime/application/src/services/ModelCatalogService.rs:255`
 
-### 固定列表：没有模型列表接口的服务商
+### 内置补充元数据行：已知订阅模型
 
-- 固定列表以 `pub const MODEL_CATALOG_MODEL_ROWS` 字符串常量手工维护。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
-- 固定列表的表头注释说明其为无模型列表接口的服务商的固定列表，列依次为 provider、model、billing、input、cached input、output、per request、currency、context K、image、audio、video、builtin web search、tool call、structured tools。`core/crates/foundation/model/collects/ModelCatalog.rs:2`
-- 固定列表共 20 行模型记录，全部属于 `OPENAI_CODEX`。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
-- 固定列表首行是 `OPENAI_CODEX` 的 `gpt-5.3-codex-spark`：TOKEN 计费，输入价 1.75、缓存输入价 0.175、输出价 14，上下文 128K，支持图片、内置联网搜索、工具调用与结构化工具，不支持音频与视频输入。`core/crates/foundation/model/collects/ModelCatalog.rs:4`
-- 固定列表中 `gpt-5.4` 的输入价为 2.5、缓存输入价 0.25、输出价 15（USD，TOKEN 计费），上下文为 1050K，支持图片、内置联网搜索、工具调用与结构化工具，不支持音频与视频输入。`core/crates/foundation/model/collects/ModelCatalog.rs:5`
-- 固定列表最后一行是 `OPENAI_CODEX` 的 `gpt-6-sol-fast`。`core/crates/foundation/model/collects/ModelCatalog.rs:23`
-- 固定列表的列定义中没有思考档位相关列。`core/crates/foundation/model/collects/ModelCatalog.rs:2`
+- 内置补充元数据行以 `pub const MODEL_CATALOG_MODEL_ROWS` 字符串常量手工维护。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
+- 内置补充元数据行的首行注释说明其为已知订阅模型的内置元数据，列依次为 provider、model、billing、input、cached input、output、per request、currency、context K、image、audio、video、builtin web search、tool call、structured tools。`core/crates/foundation/model/collects/ModelCatalog.rs:1`
+- 内置补充元数据行共 20 行模型记录，全部属于 `OPENAI_CODEX`。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
+- 内置补充元数据行首行是 `OPENAI_CODEX` 的 `gpt-5.3-codex-spark`：TOKEN 计费，输入价 1.75、缓存输入价 0.175、输出价 14，上下文 128K，支持图片、内置联网搜索、工具调用与结构化工具，不支持音频与视频输入。`core/crates/foundation/model/collects/ModelCatalog.rs:4`
+- 内置补充元数据行中 `gpt-5.4` 的输入价为 2.5、缓存输入价 0.25、输出价 15（USD，TOKEN 计费），上下文为 1050K，支持图片、内置联网搜索、工具调用与结构化工具，不支持音频与视频输入。`core/crates/foundation/model/collects/ModelCatalog.rs:5`
+- 内置补充元数据行最后一行是 `OPENAI_CODEX` 的 `gpt-6-sol-fast`。`core/crates/foundation/model/collects/ModelCatalog.rs:23`
+- 内置补充元数据行的列定义中没有思考档位相关列。`core/crates/foundation/model/collects/ModelCatalog.rs:2`
 
 ### 识别规则（文档说法）
 
@@ -147,7 +147,7 @@ date: 2026-11-11
 - `storeCatalog`：先保存两个目录文件，再写入为目录标注下载时间的 stamp。`core/crates/runtime/application/src/services/ModelCatalogService.rs:255`
 - `loadStoredCatalog`：从本地存储读回目录与下载时间；时间戳缺失时返回空。`core/crates/runtime/application/src/services/ModelCatalogService.rs:277`
 - `cachePath`：把目录文件定位在 `RUNTIME_MODELS_DEV_CACHE_DIR_PATH` 之下。`core/crates/runtime/application/src/services/ModelCatalogService.rs:326`
-- `MODEL_CATALOG_MODEL_ROWS`：无模型列表接口的服务商的固定模型列表，手工维护的字符串常量。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
+- `MODEL_CATALOG_MODEL_ROWS`：已知订阅模型的内置补充元数据行，手工维护的字符串常量。`core/crates/foundation/model/collects/ModelCatalog.rs:3`
 
 ## 调用链
 
@@ -163,7 +163,7 @@ date: 2026-11-11
 10. 下载成功后在用目录被替换，`updatedAt` 更新。`core/crates/runtime/application/src/services/ModelCatalogService.rs:205`
 11. 下载失败时记录 `lastError` 与 `lastFailureAt`，在用目录保持不变。`core/crates/runtime/application/src/services/ModelCatalogService.rs:215`
 12. `catalogStatus` 返回 `updatedAt` 与 `lastError`。`core/crates/runtime/application/src/services/ModelCatalogService.rs:110`
-- 13. 没有模型列表接口的服务商（`OPENAI_CODEX`）跳过服务商列表抓取，模型行来自固定列表；目录要求由 `ModelSpecResolver::new` 在构造时完成。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:774` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:784`
+- 13. `OPENAI_CODEX` 先抓取服务商远程模型列表，抓取后不再以 `catalogModelIds` 补充目录模型；目录要求由 `ModelSpecResolver::new` 在构造时完成。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:774` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:782`
 
 ## 来源
 
@@ -171,7 +171,7 @@ date: 2026-11-11
 - `core/crates/runtime/application/src/services/ModelCatalogService.rs`
 - `core/crates/foundation/model/collects/ModelCatalog.rs`
 - 三份 seed 文件合计 429 行（文档 112 行、服务 293 行、固定列表 24 行）；源码基线为 `AAswordman/Operit2 @ 59de537f6`（2026-11-16，本地 worktree 已核验 `git rev-parse HEAD`）。
-- 为核实固定列表与目录初始化的关系，另读 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs` 与 `ModelSpecResolver.rs`（基线 59de537f6；非本页 seed）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:784`
+- 为核实内置补充元数据行与目录初始化的关系，另读 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs` 与 `ModelSpecResolver.rs`（基线 59de537f6；非本页 seed）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:783`
 - 价格、上下文长度、能力、思考档位的来源，识别规则，用户设置与目录的关系，思考档位，命令行均为文档说法，本页两份代码 seed 未验证对应实现。`docs/model-catalog.md:4`
 - 否定性结论核验方法（2026-11-16，基线 59de537f6）：对三份 seed 文件执行 `grep -rn "getModelCatalogStatus|refreshModelCatalog|ModelProfile|ThinkingDialect"`，仅 `docs/model-catalog.md` 命中（:22、:24、:61、:69、:72），两份代码文件零命中；`grep -rn "thinking|reasoning"` 同样仅文档命中；固定列表列定义逐字读 `ModelCatalog.rs` 第 2 行表头注释，无思考档位相关列；`grep -c "^OPENAI_CODEX"` 得 20 行且无其他服务商行；代码中 `local` 仅出现在 `node-local download`（`ModelCatalogService.rs` 第 5 行）与 `node-local runtime storage`（第 290 行），无本地模型路径的表述，本地模型不依赖目录的说法只来自文档。`core/crates/foundation/model/collects/ModelCatalog.rs:2`
 - 未读文件：文档提到的 `core/crates/foundation/model/src/ModelsDevCatalog.rs` 不在本页 seed 清单中，未读未引。`docs/model-catalog.md:120`
