@@ -9,63 +9,63 @@
  },
  {
   "fact": "Android 设备信息由 Flutter owner 实现。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:37"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:51"
  },
  {
   "fact": "hosts/android 的 getDeviceInfo 要求 Android get_device_info 走 owner 通道。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:42"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:56"
  },
  {
   "fact": "OwnerSystemCapabilityChannel.kt 把 get_device_info 映射到 AndroidHostDeviceInfo.read。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:47"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:61"
  },
  {
   "fact": "Android 系统设置在宿主组装时绑定 settingReader 与 settingWriter。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:66"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:80"
  },
  {
   "fact": "共享 owner 设置适配器用 get_system_setting 与 modify_system_setting 平台无关协议读写设置。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:83"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:97"
  },
  {
   "fact": "Owner 端设置读取按 system、secure、global 三命名空间分别走 Settings.System、Settings.Secure、Settings.Global 的 getString。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:99"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:113"
  },
  {
   "fact": "NativeCrashActivity 以 :crash 进程运行。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:250"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:264"
  },
  {
   "fact": "Android 崩溃进程跳过重启动作与全部 Core 生命周期事件。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:248"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:262"
  },
  {
   "fact": "Android 运行时创建用独立的 runtimeCreationLock，与 runtimeLock 分离。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:277"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:291"
  },
  {
   "fact": "runtimeLock 只保护状态，不含 prepareAndroidRuntimePaths、AndroidRuntimeAssets.prepare、OperitRuntimeNative.create 与 destroy 等昂贵工作。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:220"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:234"
  },
  {
   "fact": "Android 宿主广播经 HostEventBridge 走非阻塞运行时事件槽。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:342"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:356"
  },
  {
   "fact": "该测试断言 AndroidRuntimeHost.kt 内 OperitRuntimeNative.emitRuntimeEvent 只出现一次调用。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:377"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:391"
  },
  {
   "fact": "Android 发布先校验 APK 的运行时资产再复制到 dist：verify_android_runtime_assets 在 publish_android_apk 之前执行。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:333"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:347"
  },
  {
   "fact": "Android Rust profile 跟随构建变体：debug 对应 debug，profile 与 release 对应 release。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:388"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:402"
  },
  {
   "fact": "ProGuard 保留 AndroidRuntimeHost 的 JNI 方法。",
-  "ref": "tools/tests/android_runtime_contracts.test.mjs:313"
+  "ref": "tools/tests/android_runtime_contracts.test.mjs:327"
  },
  {
   "fact": "内置工具目录由 SystemToolPrompts.rs 的公开提示与 SystemToolPromptsInternal.rs 的内部提示共同组成。",

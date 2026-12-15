@@ -381,11 +381,11 @@
   },
   {
     "fact": "系统提示后追加用户偏好文本（`USER.md:` 段），除非配置禁用了用户偏好描述（`disable_user_preference_description`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:848"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:854"
   },
   {
     "fact": "系统提示里的 `{{aiName}}` 与 `{aiName}` 占位符替换为 AI 名称",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:856"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:862"
   },
   {
     "fact": "prepare_conversation_history 不再归一化工具标记，历史轮次原样克隆进准备结果（`prepared_history`）",
@@ -445,7 +445,7 @@
   },
   {
     "fact": "空总结通不过 `validateSummaryContent` 校验",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:739"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:745"
   },
   {
     "fact": "总结的 token 用量在拿到服务端上报用量时才写回 Provider 模型（`updateTokensForProviderModel`），取上报的输入、计费输出与缓存输入 token",
@@ -453,19 +453,19 @@
   },
   {
     "fact": "总结请求按 `SUMMARY_GENERATION` 来源记用量统计（`recordProviderModelRequest`、`UsageRequestSource::SUMMARY_GENERATION`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:456"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:459"
   },
   {
     "fact": "总结提示由 buildSummaryPreparedHistory 按系统提示、历史、总结提问三段组装（`PromptTurnKind::SYSTEM`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:729"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:735"
   },
   {
     "fact": "会话标题由 `generateConversationTitle` 用标题生成功能的模型生成",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:489"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:492"
   },
   {
     "fact": "生成的会话标题经 `sanitizeConversationTitle` 清理：取首个非空行、去 Markdown 标记与控制字符、空白折叠，不再截到 40 字符",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:800"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:806"
   },
   {
     "fact": "附件相对路径改写只处理用户轮次（`PromptTurnKind::USER`）",

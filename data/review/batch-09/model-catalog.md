@@ -11,9 +11,9 @@ date: 2026-11-11
 - 模型目录来自 models.dev：拉取模型、添加模型和对话时用到的价格、上下文长度、能力与思考档位取自该目录；程序内置一份完整快照，首次安装离线也能进入模型界面并识别能力（文档说法；内置快照已由代码验证）。`docs/model-catalog.md:4`
 - 对话时用到的价格、上下文长度、能力与思考档位来自该目录，调用侧见 [[model-chat-send|模型调用与聊天发送契约]]。`docs/model-catalog.md:4`
 - 目录分两个文件下载，存到本机节点本地运行时存储；首次使用时先读本地完整下载，缺失时用内置快照兜底。`core/crates/runtime/application/src/services/ModelCatalogService.rs:86`
-- `OPENAI_CODEX` 已有模型列表接口，先请求服务商远程模型列表；ModelCatalog.rs 里手工维护的行只作已知订阅模型的内置补充元数据。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:782` `core/crates/foundation/model/collects/ModelCatalog.rs:1`
-- 补充元数据不等于绕过目录：`ModelSpecResolver::new` 在构造时先要求完整目录，`OPENAI_CODEX` 抓取远程列表后不再以 `catalogModelIds` 补充目录模型。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:774` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:783`
-- ModelSpecResolver 的 `new` 对非 `LOCAL_MODEL`、非 ToolPkg 动态供应商先要求完整目录。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:99`
+- `OPENAI_CODEX` 已有模型列表接口，先请求服务商远程模型列表；`MODEL_CATALOG_MODEL_ROWS` 手工维护行只作已知订阅模型的内置补充元数据。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:804` `core/crates/foundation/model/collects/ModelCatalog.rs:1`
+- 补充元数据不等于绕过目录：`ModelSpecResolver::new` 在构造时先要求完整目录，`OPENAI_CODEX` 抓取远程列表后不再以 `catalogModelIds` 补充目录模型。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:796` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:805`
+- ModelSpecResolver 的 `new` 对非 `LOCAL_MODEL`、非 ToolPkg 动态供应商先要求完整目录。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:101`
 - 本地运行的模型不依赖此目录（文档说法，本页 seed 代码未验证）。`docs/model-catalog.md:111`
 
 ## AI 速览
@@ -112,13 +112,13 @@ date: 2026-11-11
 
 ### 思考档位（文档说法）
 
-- 文档称模型能怎么思考取自 models.dev 条目的 `reasoning` 和 `reasoning_options`：一个开关、若干 effort 档位、一个 token 预算，或者都没有；厂商目录（`models.json`）不记录思考控制（文档说法，未在代码验证）。`docs/model-catalog.md:158`
-- 文档称思考档位统一成 `off`、`enabled`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`，界面在各种语言下都显示这些写法（文档说法，未在代码验证）。`docs/model-catalog.md:166`
-- 文档称档位按模型保存为 `ModelProfile.thinkingLevel`；没设置过的模型沿用最近一次在任意模型上设置的档位，换成该模型最接近的一档（文档说法，未在代码验证）。`docs/model-catalog.md:169`
-- 文档称目录没有或说得不对的模型，用户可自己描述为 `ModelProfile.thinkingOverride`，描述整体替换目录的说法（文档说法，未在代码验证）。`docs/model-catalog.md:172`
-- 文档称本机运行的本地模型由内置运行时处理，每个模型都可开关思考（文档说法，本页 seed 代码未验证）。`docs/model-catalog.md:173`
-- 文档给出命令行 `operit2 model catalog-status`、`operit2 model catalog-refresh` 与 `operit2 model thinking <provider-id> <model-id> [档位]`（文档说法，未在代码验证）。`docs/model-catalog.md:208`
-- 文档称 `provider-model-available-list` 的输出列出每个模型识别成的目录模型（文档说法，未在代码验证）。`docs/model-catalog.md:213`
+- 文档称模型能怎么思考取自 models.dev 条目的 `reasoning` 和 `reasoning_options`：一个开关、若干 effort 档位、一个 token 预算，或者都没有；厂商目录（`models.json`）不记录思考控制（文档说法，未在代码验证）。`docs/model-catalog.md:160`
+- 文档称思考档位统一成 `off`、`enabled`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`，界面在各种语言下都显示这些写法（文档说法，未在代码验证）。`docs/model-catalog.md:168`
+- 文档称档位按模型保存为 `ModelProfile.thinkingLevel`；没设置过的模型沿用最近一次在任意模型上设置的档位，换成该模型最接近的一档（文档说法，未在代码验证）。`docs/model-catalog.md:171`
+- 文档称目录没有或说得不对的模型，用户可自己描述为 `ModelProfile.thinkingOverride`，描述整体替换目录的说法（文档说法，未在代码验证）。`docs/model-catalog.md:174`
+- 文档称本机运行的本地模型由内置运行时处理，每个模型都可开关思考（文档说法，本页 seed 代码未验证）。`docs/model-catalog.md:175`
+- 文档给出命令行 `operit2 model catalog-status`、`operit2 model catalog-refresh` 与 `operit2 model thinking <provider-id> <model-id> [档位]`（文档说法，未在代码验证）。`docs/model-catalog.md:210`
+- 文档称 `provider-model-available-list` 的输出列出每个模型识别成的目录模型（文档说法，未在代码验证）。`docs/model-catalog.md:215`
 
 ## 关键符号
 
@@ -163,7 +163,7 @@ date: 2026-11-11
 10. 下载成功后在用目录被替换，`updatedAt` 更新。`core/crates/runtime/application/src/services/ModelCatalogService.rs:205`
 11. 下载失败时记录 `lastError` 与 `lastFailureAt`，在用目录保持不变。`core/crates/runtime/application/src/services/ModelCatalogService.rs:215`
 12. `catalogStatus` 返回 `updatedAt` 与 `lastError`。`core/crates/runtime/application/src/services/ModelCatalogService.rs:110`
-- 13. `OPENAI_CODEX` 先抓取服务商远程模型列表，抓取后不再以 `catalogModelIds` 补充目录模型；目录要求由 `ModelSpecResolver::new` 在构造时完成。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:774` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:782`
+- 13. `OPENAI_CODEX` 先抓取服务商远程模型列表，抓取后不再以 `catalogModelIds` 补充目录模型；目录要求由 `ModelSpecResolver::new` 在构造时完成。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:796` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:804`
 
 ## 来源
 
@@ -171,10 +171,10 @@ date: 2026-11-11
 - `core/crates/runtime/application/src/services/ModelCatalogService.rs`
 - `core/crates/foundation/model/collects/ModelCatalog.rs`
 - 三份 seed 文件合计 429 行（文档 112 行、服务 293 行、固定列表 24 行）；源码基线为 `AAswordman/Operit2 @ 59de537f6`（2026-11-16，本地 worktree 已核验 `git rev-parse HEAD`）。
-- 为核实内置补充元数据行与目录初始化的关系，另读 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs` 与 `ModelSpecResolver.rs`（基线 59de537f6；非本页 seed）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:783`
+- 为核实内置补充元数据行与目录初始化的关系，另读 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs` 与 `ModelSpecResolver.rs`（基线 59de537f6；非本页 seed）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:805`
 - 价格、上下文长度、能力、思考档位的来源，识别规则，用户设置与目录的关系，思考档位，命令行均为文档说法，本页两份代码 seed 未验证对应实现。`docs/model-catalog.md:4`
 - 否定性结论核验方法（2026-11-16，基线 59de537f6）：对三份 seed 文件执行 `grep -rn "getModelCatalogStatus|refreshModelCatalog|ModelProfile|ThinkingDialect"`，仅 `docs/model-catalog.md` 命中（:22、:24、:61、:69、:72），两份代码文件零命中；`grep -rn "thinking|reasoning"` 同样仅文档命中；固定列表列定义逐字读 `ModelCatalog.rs` 第 2 行表头注释，无思考档位相关列；`grep -c "^OPENAI_CODEX"` 得 20 行且无其他服务商行；代码中 `local` 仅出现在 `node-local download`（`ModelCatalogService.rs` 第 5 行）与 `node-local runtime storage`（第 290 行），无本地模型路径的表述，本地模型不依赖目录的说法只来自文档。`core/crates/foundation/model/collects/ModelCatalog.rs:2`
 - 未读文件：文档提到的 `core/crates/foundation/model/src/ModelsDevCatalog.rs` 不在本页 seed 清单中，未读未引。`docs/model-catalog.md:120`
-- 文档提到的 `core/crates/provider/services/src/chat/llmprovider/ThinkingDialect.rs` 同样不在本页 seed 清单中，未读未引。`docs/model-catalog.md:161`
-- 文档中"模型连接检测结果"一节超出本页四问范围，未写入正文。`docs/model-catalog.md:175`
+- 文档提到的 `core/crates/provider/services/src/chat/llmprovider/ThinkingDialect.rs` 同样不在本页 seed 清单中，未读未引。`docs/model-catalog.md:163`
+- 文档中"模型连接检测结果"一节超出本页四问范围，未写入正文。`docs/model-catalog.md:177`
 - 三份 seed 文件中无平台分支表述，`platforms: [all]` 指 Core 侧目录服务本身不区分 Host。

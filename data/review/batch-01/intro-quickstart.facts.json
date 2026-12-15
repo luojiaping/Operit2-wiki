@@ -261,19 +261,19 @@
 },
 {
 "fact": "ModelConfigManager 的模型配置 store 由 preferenceStore 创建",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:189"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:191"
 },
 {
 "fact": "preferenceStore 用 PreferencesDataStore::newWithStorage 打开偏好 store",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:162"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164"
 },
 {
 "fact": "writeProvider 把整个 ProviderProfile 以 provider_<id> 为键写入同步偏好",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2096"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2134"
 },
 {
 "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
-"ref": "core/crates/foundation/model/src/ModelConfigData.rs:818"
+"ref": "core/crates/foundation/model/src/ModelConfigData.rs:846"
 },
 {
 "fact": "PreferencesDataStore::newWithStorage 创建 Space 偏好 store",
@@ -349,6 +349,6 @@
 },
 {
 "fact": "Flutter 扫码确认提示 `peerQrConfirmJoinHint` 写明确认后直接连接并提交加入，无需输入配对码",
-"ref": "apps/flutter/app/lib/l10n/app_zh.arb:2955"
+"ref": "apps/flutter/app/lib/l10n/app_zh.arb:2958"
 }
 ]
