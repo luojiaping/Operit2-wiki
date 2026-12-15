@@ -25,7 +25,7 @@ hosts/tests/daemon.rs 只有 Unix daemon 传输的测试脚手架，没有独立
 ## AI 速览
 
 - operit-host-native-common — 聚合共享 crate 的 feature 门控入口（`hosts/common/operit-host-native-common/src/lib.rs:38`）
-- `PosixFileSystemHost` — 共享 POSIX 文件系统实现（`hosts/common/operit-host-native-filesystem/src/lib.rs:101`）
+- `PosixFileSystemHost` — 共享 POSIX 文件系统实现（`hosts/common/operit-host-native-filesystem/src/lib.rs:103`）
 - `NativeHttpHost` — 共享原生 HTTP、WebSocket 与下载实现（`hosts/common/operit-host-native-http/src/lib.rs:39`）
 - `NativeRuntimeStorageHost` — 共享运行时存储实现（`hosts/common/operit-host-native-storage/src/lib.rs:22`）
 - `NativeArchiveStagingHost` — 共享归档暂存实现（`hosts/common/operit-host-native-storage/src/lib.rs:373`）
@@ -47,7 +47,7 @@ hosts/tests/daemon.rs 只有 Unix daemon 传输的测试脚手架，没有独立
 
 ### 聚合入口与 feature 门控
 
-operit-host-native-common 的 `fs` feature 启用 filesystem crate 并重导出 `PosixFileSystemHost` 与 `NativeFileAppendHandle`（`hosts/common/operit-host-native-common/src/lib.rs:38`）。
+operit-host-native-common 的 `fs` feature 启用 filesystem crate 并重导出 `grepCode`、`FileCopyPermissions`、`NativeFileAppendHandle` 与 `PosixFileSystemHost`（`hosts/common/operit-host-native-common/src/lib.rs:38`）。
 operit-host-native-common 的 `http` feature 重导出 `NativeHttpHost` 与 `NativeHttpServerHost`（`hosts/common/operit-host-native-common/src/lib.rs:40`）。
 operit-host-native-common 的 `scheduler` feature 重导出 `NativeHostJavaScriptRuntimeHost`（`hosts/common/operit-host-native-common/src/lib.rs:44`）。
 operit-host-native-common 的 `scheduler` feature 重导出 `NativeHostRuntimeEventSchedulerHost`（`hosts/common/operit-host-native-common/src/lib.rs:46`）。
@@ -67,16 +67,16 @@ operit-host-native-common 重导出调度器的 `scheduleNativeBlockingTask`、`
 
 ### 文件系统
 
-PosixFileSystemHost 的 `new` 默认使用 Linux 环境描述符（`hosts/common/operit-host-native-filesystem/src/lib.rs:108`）。
-PosixFileSystemHost 的 `validatePath` 要求绝对 POSIX 路径（`hosts/common/operit-host-native-filesystem/src/lib.rs:147`）。
-PosixFileSystemHost 的 `openAppendFile` 先校验路径再打开追加描述符（`hosts/common/operit-host-native-filesystem/src/lib.rs:134`）。
-NativeFileAppendHandle 的 `open` 创建文件并读取一次起始长度（`hosts/common/operit-host-native-filesystem/src/lib.rs:41`）。
-PosixFileSystemHost 的 `findFiles` 用 glob 匹配文件（`hosts/common/operit-host-native-filesystem/src/lib.rs:337`）。
-遍历深度由 `request.maxDepth` 限制（`hosts/common/operit-host-native-filesystem/src/lib.rs:355`）。
-PosixFileSystemHost 的 `grepCode` 用正则匹配代码并支持上下文行（`hosts/common/operit-host-native-filesystem/src/lib.rs:425`）。
-PosixFileSystemHost 的 `zipFiles` 把源路径打包为 ZIP（`hosts/common/operit-host-native-filesystem/src/lib.rs:430`）。
-PosixFileSystemHost 的 `unzipFiles` 把 ZIP 解压到目标目录（`hosts/common/operit-host-native-filesystem/src/lib.rs:462`）。
-PosixFileSystemHost 的 `fileInfo` 对不存在的路径返回 `exists` 为 false 的 `FileInfo`（`hosts/common/operit-host-native-filesystem/src/lib.rs:385`）。
+PosixFileSystemHost 的 `new` 默认使用 Linux 环境描述符（`hosts/common/operit-host-native-filesystem/src/lib.rs:120`）。
+PosixFileSystemHost 的 `validatePath` 要求绝对 POSIX 路径（`hosts/common/operit-host-native-filesystem/src/lib.rs:166`）。
+PosixFileSystemHost 的 `openAppendFile` 先校验路径再打开追加描述符（`hosts/common/operit-host-native-filesystem/src/lib.rs:153`）。
+NativeFileAppendHandle 的 `open` 创建文件并读取一次起始长度（`hosts/common/operit-host-native-filesystem/src/lib.rs:43`）。
+PosixFileSystemHost 的 `findFiles` 用 glob 匹配文件（`hosts/common/operit-host-native-filesystem/src/lib.rs:356`）。
+遍历深度由 `request.maxDepth` 限制（`hosts/common/operit-host-native-filesystem/src/lib.rs:374`）。
+PosixFileSystemHost 的 `grepCode` 用正则匹配代码并支持上下文行（`hosts/common/operit-host-native-filesystem/src/lib.rs:444`）。
+PosixFileSystemHost 的 `zipFiles` 把源路径打包为 ZIP（`hosts/common/operit-host-native-filesystem/src/lib.rs:449`）。
+PosixFileSystemHost 的 `unzipFiles` 把 ZIP 解压到目标目录（`hosts/common/operit-host-native-filesystem/src/lib.rs:481`）。
+PosixFileSystemHost 的 `fileInfo` 对不存在的路径返回 `exists` 为 false 的 `FileInfo`（`hosts/common/operit-host-native-filesystem/src/lib.rs:404`）。
 
 ### HTTP、WebSocket 与下载
 
@@ -193,8 +193,8 @@ SharedBuffer 的 `retain` 断言指针非空且已密封后克隆 `Bytes`（`hos
 共享实现以 trait 实现形态提供能力，平台 Host 持有并组装这些实现（`hosts/android/src/filesystem.rs:14`）。
 Android 的 HTTP 实现内部持有 `operit_host_native_common::NativeHttpHost`，Android 侧见 [[host-android|Android Host]]（`hosts/android/src/http.rs:11`）。
 iOS 的终端实现引用 `operit_host_native_common::NativePtyTerminalHost`，iOS 侧见 [[host-ios|iOS Host]]（`hosts/ios/src/terminal.rs:9`）。
-PosixFileSystemHost 的 async `openFile` 报错，共享 POSIX 文件宿主不拥有平台 `open_file`（`hosts/common/operit-host-native-filesystem/src/lib.rs:492`）。
-PosixFileSystemHost 的 async `shareFile` 报错，共享 POSIX 文件宿主不拥有平台 `share_file`（`hosts/common/operit-host-native-filesystem/src/lib.rs:498`）。
+PosixFileSystemHost 的 async `openFile` 报错，共享 POSIX 文件宿主不拥有平台 `open_file`（`hosts/common/operit-host-native-filesystem/src/lib.rs:511`）。
+PosixFileSystemHost 的 async `shareFile` 报错，共享 POSIX 文件宿主不拥有平台 `share_file`（`hosts/common/operit-host-native-filesystem/src/lib.rs:517`）。
 平台专属的 IPC 传输不在共享 crate 里，plugin-sdk-client 在 Windows 上引入 `../../windows/src/plugin_sdk_ipc.rs`（`hosts/plugin-sdk-client/src/lib.rs:7`）。
 plugin-sdk-client 在 Linux 上引入 `../../linux/src/plugin_sdk_ipc.rs`（`hosts/plugin-sdk-client/src/lib.rs:12`）。
 plugin-sdk-client 在 Android 上引入 `../../android/src/plugin_sdk_ipc.rs`（`hosts/plugin-sdk-client/src/lib.rs:17`）。
@@ -279,8 +279,8 @@ operit-host-data-rescue 的 crate 文档称其为 `Native Host boundary for offl
 ## 关键符号
 
 - `operit-host-native-common` — 聚合入口 crate（`hosts/common/operit-host-native-common/Cargo.toml:2`）
-- `PosixFileSystemHost` — 共享 POSIX 文件系统实现（`hosts/common/operit-host-native-filesystem/src/lib.rs:101`）
-- `NativeFileAppendHandle` — 共享追加写文件句柄（`hosts/common/operit-host-native-filesystem/src/lib.rs:34`）
+- `PosixFileSystemHost` — 共享 POSIX 文件系统实现（`hosts/common/operit-host-native-filesystem/src/lib.rs:103`）
+- `NativeFileAppendHandle` — 共享追加写文件句柄（`hosts/common/operit-host-native-filesystem/src/lib.rs:36`）
 - `NativeHttpHost` — 共享 HTTP、WebSocket 与下载实现（`hosts/common/operit-host-native-http/src/lib.rs:39`）
 - `NativeHttpServerHost` — 共享 HTTP 服务端实现（`hosts/common/operit-host-native-http/src/lib.rs:13`）
 - `HttpClientPolicy` — HTTP 连接池策略标识（`hosts/common/operit-host-native-http/src/lib.rs:76`）

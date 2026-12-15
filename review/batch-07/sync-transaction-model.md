@@ -105,8 +105,8 @@ date: 2026-11-11
 - SqlDataset 的 `coverage` 合并已提交事务身份、初始化覆盖与初始化事务操作身份。`core/crates/persistence/store/src/Transaction.rs:1665`
 - SqlDataset 的 `initialization` 返回当前已保存的初始化事务操作。`core/crates/persistence/store/src/Transaction.rs:1659`
 - 提交快照时在定义给出时经 `restore_schema` 恢复表结构声明。`core/crates/persistence/store/src/Transaction.rs:1892`
-- SQL 快照的投影内容摘要由 `snapshot` 以 `projected` 为真计算，本地列规则由 `local_columns` 按归属与表名选定（承接已删除的 projected_content_summary）。`core/crates/persistence/store/src/transaction/SqlState.rs:232` `core/crates/persistence/store/src/transaction/SqlState.rs:117`
-- `project` 按 `local_columns` 剔除本地列投影单行，投影摘要按行指纹去重计数（承接已删除的 project_sql_table）。`core/crates/persistence/store/src/transaction/SqlState.rs:133`
+- SQL 快照的投影内容摘要由 `snapshot` 以 `projected` 为真计算，是否需要独立投影由 `needs_projection` 按 `local_columns` 的本地列与 `chat_extensions` 的聊天 `pluginExtensions` 表共同决定（承接已删除的 projected_content_summary）。`core/crates/persistence/store/src/transaction/SqlState.rs:252` `core/crates/persistence/store/src/transaction/SqlState.rs:140` `core/crates/persistence/store/src/transaction/SqlState.rs:150`
+- `project` 按 `local_columns` 剔除本地列，并把 `chats`、`messages`、`message_variants` 的 `pluginExtensions` 按 JSON 规范键序重编码后投影单行，投影摘要按行指纹去重计数（承接已删除的 project_sql_table）。`core/crates/persistence/store/src/transaction/SqlState.rs:145` `core/crates/persistence/store/src/transaction/SqlState.rs:136`
 - `Target` 分 `Data(Owner)` 与 `Transaction(String)` 两种目标。`core/crates/persistence/store/src/Transaction.rs:132`
 - `root` 沿事务目标链追溯到一阶事务。`core/crates/persistence/store/src/Transaction.rs:1204`
 - 高阶事务只允许修改目标事务的 `edits` 字段，其余元数据不可变。`core/crates/persistence/store/src/Transaction.rs:1185`
@@ -169,7 +169,7 @@ date: 2026-11-11
 - Snapshot 的 `content_digest` — 只对数据值做摘要，与重放账本无关。`core/crates/persistence/store/src/Transaction.rs:1335`
 - Snapshot 的 `replace` — 以 `token` 做 CAS，期望 `token` 不符时返回 `false`。`core/crates/persistence/store/src/Transaction.rs:1343`
 - Snapshot 的 `replay` — 只重放未被 `covered` 覆盖的事务。`core/crates/persistence/store/src/Transaction.rs:1363`
-- `snapshot` 的投影摘要 — 以 `projected` 为真剔除 `local_columns` 选定的本地列（承接已删除的 projected_content_summary）。`core/crates/persistence/store/src/transaction/SqlState.rs:232` `core/crates/persistence/store/src/transaction/SqlState.rs:117`
+- `snapshot` 的投影摘要 — 以 `projected` 为真计算，`needs_projection` 按本地列与聊天 `pluginExtensions` 表决定是否独立投影（承接已删除的 projected_content_summary）。`core/crates/persistence/store/src/transaction/SqlState.rs:252` `core/crates/persistence/store/src/transaction/SqlState.rs:140` `core/crates/persistence/store/src/transaction/SqlState.rs:150`
 - `Manifest` — 有线比较视图，字段为 `owner`、`node`、`revision`、`restoration`、`token` 与 `digest`。`core/crates/persistence/store/src/Transaction.rs:1377` `core/crates/persistence/store/src/Transaction.rs:1383`
 - `Correction` — 合并两端 `covered` 的校正结果。`core/crates/persistence/store/src/Transaction.rs:1446` `core/crates/persistence/store/src/Transaction.rs:1460`
 - `compare_manifests` — 在两端 `owner` 不一致时返回错误。`core/crates/persistence/store/src/Transaction.rs:1399`
@@ -185,7 +185,7 @@ date: 2026-11-11
 - `Form` — 要求实现 `migrate` 与 `apply_rule`。`core/crates/persistence/store/src/Transaction.rs:1936`
 - `serialized_digest` — 用 `Sha256` 对序列化形式做摘要。`core/crates/persistence/store/src/Transaction.rs:1284`
 - `operation_digest` — 对事务引用返回其内容哈希，否则对事务操作做摘要。`core/crates/persistence/store/src/Transaction.rs:63`
-- `project` — 按 `local_columns` 剔除本地列投影单行（承接已删除的 project_sql_table）。`core/crates/persistence/store/src/transaction/SqlState.rs:133`
+- `project` — 按 `local_columns` 剔除本地列，并把聊天表的 `pluginExtensions` 按 JSON 规范键序重编码后投影单行（承接已删除的 project_sql_table）。`core/crates/persistence/store/src/transaction/SqlState.rs:145`
 
 ## 调用链
 

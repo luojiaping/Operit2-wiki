@@ -36,7 +36,7 @@
     "ref": "hosts/common/operit-host-native-common/Cargo.toml:9"
   },
   {
-    "fact": "operit-host-native-common 的 `fs` feature 启用 filesystem crate 并重导出 `PosixFileSystemHost` 与 `NativeFileAppendHandle`",
+    "fact": "operit-host-native-common 的 `fs` feature 启用 filesystem crate 并重导出 `grepCode`、`FileCopyPermissions`、`NativeFileAppendHandle` 与 `PosixFileSystemHost`",
     "ref": "hosts/common/operit-host-native-common/src/lib.rs:38"
   },
   {
@@ -245,47 +245,47 @@
   },
   {
     "fact": "PosixFileSystemHost 的 `new` 默认使用 Linux 环境描述符",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:108"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:120"
   },
   {
     "fact": "PosixFileSystemHost 的 `validatePath` 要求绝对 POSIX 路径",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:147"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:166"
   },
   {
     "fact": "PosixFileSystemHost 的 `openAppendFile` 先校验路径再打开追加描述符",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:134"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:153"
   },
   {
     "fact": "NativeFileAppendHandle 的 `open` 创建文件并读取一次起始长度",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:41"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:43"
   },
   {
     "fact": "PosixFileSystemHost 的 `findFiles` 用 glob 匹配文件",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:337"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:356"
   },
   {
     "fact": "PosixFileSystemHost 的 `grepCode` 用正则匹配代码并支持上下文行",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:425"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:444"
   },
   {
     "fact": "PosixFileSystemHost 的 `zipFiles` 把源路径打包为 ZIP",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:430"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:449"
   },
   {
     "fact": "PosixFileSystemHost 的 `unzipFiles` 把 ZIP 解压到目标目录",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:462"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:481"
   },
   {
     "fact": "PosixFileSystemHost 的 async `openFile` 报错，共享 POSIX 文件宿主不拥有平台 `open_file`",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:492"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:511"
   },
   {
     "fact": "PosixFileSystemHost 的 async `shareFile` 报错，共享 POSIX 文件宿主不拥有平台 `share_file`",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:498"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:517"
   },
   {
     "fact": "PosixFileSystemHost 的 `fileInfo` 对不存在的路径返回 `exists` 为 false 的 `FileInfo`",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:385"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:404"
   },
   {
     "fact": "`NativeHttpHost` 持有字节流、WebSocket 与 HTTP 客户端三张注册表",
@@ -769,7 +769,7 @@
   },
   {
     "fact": "遍历深度由 `request.maxDepth` 限制",
-    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:355"
+    "ref": "hosts/common/operit-host-native-filesystem/src/lib.rs:374"
   },
   {
     "fact": "托管运行时启动命令最后以 `exec` 替换 shell 执行程序",

@@ -165,7 +165,7 @@
   },
   {
     "fact": "`--scope` 的取值由 `ReleaseScope` 枚举定义。",
-    "ref": "tools/release/build_release.py:1306"
+    "ref": "tools/release/build_release.py:1310"
   },
   {
     "fact": "`ReleaseScope` 有 `cli`、`app`、`full`、`none` 四个取值。",
@@ -173,7 +173,7 @@
   },
   {
     "fact": "`ReleaseScope.NONE` 对应 `ReleaseProduct.NONE`，不构建任何产品。",
-    "ref": "tools/release/build_release.py:1295"
+    "ref": "tools/release/build_release.py:1299"
   },
   {
     "fact": "`download_action_artifacts.py` 在把发布资产复制进 `tools/release/dist` 之前，验证每个请求的 run 都以 `success` 结论完成。",

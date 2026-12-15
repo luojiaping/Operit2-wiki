@@ -78,7 +78,7 @@ date: 2026-11-11
 - OHOS 静态 C++ 运行时保持私有，仅通过三个导出的推理 C 函数暴露。`tools/build_scripts/README.md:195`
 - 打包同时包含 `liboperit_flutter_bridge.so` 与 `liboperit_local_llm.so`。`tools/build_scripts/README.md:195`
 - 入口模块启用 `compressNativeLibs`，使 HAP 以压缩方式存放共享库。`tools/build_scripts/README.md:198`
-- 签名前构建暂存 `liboperit_linux_terminal.so`，HAP 必需原生库校验包含该库，不再打包 qemu-harmonix-aarch64 与 HNP。`tools/build_scripts/build_flutter_ohos.py:365`
+- 签名前构建暂存 `liboperit_linux_terminal.so`，HAP 必需原生库校验包含该库，不再打包 qemu-harmonix-aarch64 与 HNP。`tools/build_scripts/build_flutter_ohos.py:409`
 - 原生库检查拒绝缺失依赖与目标 ABI 不匹配的打包库。`tools/build_scripts/README.md:204`
 - 终端不再打包 QEMU、HNP 与离线 Alpine APK 仓库；小型 Alpine rootfs 归档暂存到 rawfile/ohos-linux 供终端、OCR 与 PDF 能力使用，GCC、CMake 等构建工具需要时在 guest 内用 apk 安装。`tools/build_scripts/README.md:199`
 - ARM64 设备用 `build_flutter_ohos.py --target-platform ohos-arm64 --enforce-lockfile`。`tools/build_scripts/README.md:211`
@@ -89,7 +89,7 @@ date: 2026-11-11
 - 签名前构建检查全部必需原生库存在且每个打包的 ELF 与选定 ABI 匹配。`tools/build_scripts/README.md:222`
 - 同一选择在 apps/flutter/app 下用 fvm flutter build hap --target-platform ohos-x64 也可用，前提是已暂存所需的 Rust 库、HAR、内嵌 Linux 终端库与 rootfs 归档。`tools/build_scripts/README.md:224`
 - x86_64 宿主改用 iSH 后端运行 32 位 x86 Alpine guest，不再通过 qemu-harmonix-aarch64 运行 ARM64 Alpine 客户机。`hosts/common/operit-linux-runtime/README.md:17`
-- x86_64 模拟器构建需预先构建 x86 rootfs 归档，缺失时构建提示先运行 sudo bash tools/runtime/linux/build_rootfs_linux.sh x86。`tools/build_scripts/build_flutter_ohos.py:445`
+- x86_64 模拟器构建需预先构建 x86 rootfs 归档，缺失时构建提示先运行 sudo bash tools/runtime/linux/build_rootfs_linux.sh x86。`tools/build_scripts/build_flutter_ohos.py:489`
 - `build_flutter_macos.py` 默认类型为 `sandbox`。`tools/build_scripts/README.md:253`
 - 每个 App 保留在 `tools/release/work/macos/<type>/Operit2.app`；签名读取该类型的保留 App 并写入 `tools/release/work/macos-sign/<type>/`。`tools/build_scripts/README.md:255`
 - 不得改签另一类型的 App 来代替重新构建。`tools/build_scripts/README.md:257`
@@ -222,7 +222,7 @@ date: 2026-11-11
 
 ## 来源
 
-- seed 文件：tools/build_scripts/README.md，全文 474 行，已读完。`tools/build_scripts/README.md:1`
+- seed 文件：tools/build_scripts/README.md，全文 517 行，已读完。`tools/build_scripts/README.md:1`
 - 本页只读了该 seed 文件；该文件只说明 build_scripts 的入口与规则，未给出 `tools/` 全树的分类表，正文因此不写 `tools/` 其他子目录的分类。`tools/build_scripts/README.md:1`
 - 源码基线：AAswordman/Operit2 @ ff5373fb6。`tools/build_scripts/README.md:1`
 - 构建脚本入口细节见 [[tools-build-scripts|构建脚本入口]]，发布流程见 [[tools-release|发布流程]]，Windows 安装器见 [[tools-windows-installer|Windows MSI 安装器与卸载数据清理]]。`tools/build_scripts/README.md:1`
