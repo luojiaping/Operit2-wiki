@@ -2,7 +2,7 @@
 title: Provider——服务聚合
 module: core
 platforms: [all]
-sources: 6
+sources: 8
 date: 2026-11-11
 ---
 
@@ -21,10 +21,10 @@ date: 2026-11-11
 
 - `AIService` — 全部模型供应商的公共异步接口。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:202）
 - `SendMessageRequest` — 一次供应商请求的完整载荷。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:19）
-- `TokenCounts` — 输入、缓存输入、输出三项 token 计数。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:34）
+- `TokenCounts` — 输入总量、其子集缓存输入、输出三项 token 计数。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:34）
 - `AiServiceError` — 供应商共享的错误类型。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:98）
 - `SharedAiResponseStream` — 供应商结构化响应事件流（`AiResponseEvent`）。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:8）
-- `ClaudeProvider` — Anthropic 协议的供应商适配器。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:30）
+- `ClaudeProvider` — Anthropic 协议的供应商适配器。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:33）
 - `EnhancedAIService` — 对话编排服务。（core/crates/provider/services/src/chat/EnhancedAIService.rs:87）
 - `MessageCancellationToken` — 每轮发送的取消门。（core/crates/provider/services/src/chat/EnhancedAIService.rs:225）
 - `ChatGuidanceInbox` — 轮次间传递用户指导的收件箱。（core/crates/provider/services/src/chat/EnhancedAIService.rs:271）
@@ -55,9 +55,9 @@ date: 2026-11-11
 
 - `AIService` 是 `Send + Sync` 的异步 trait，是全部模型供应商的公共接口。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:202）
 - `SendMessageRequest` 包含 `chat_history`、`model_parameters`、`thinking`、`stream`、`available_tools`、`preserve_think_in_history`、`enable_retry`、`on_non_fatal_error`、`on_tool_invocation`。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:24）
-- `TokenCounts` 含 `input`、`cached_input`、`output` 三个 i64 计数。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:34）
+- `TokenCounts` 含 `input`、`cached_input`、`output` 三个 i64 计数；`input` 是含缓存的输入总量，`cached_input` 是其子集。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:34）
 - `AiServiceError` 有 `ProviderNotImplemented`、`RequestCancelled`、`FirstOutputTimeout`、`ConnectionFailed`、`RequestFailed`、`TokenCalculationFailed` 六个变体。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:100）（core/crates/provider/services/src/chat/llmprovider/AIService.rs:106）
-- `AIService` 的 `input_token_count`、`cached_input_token_count`、`output_token_count` 默认实现都返回 0。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:202）（core/crates/provider/services/src/chat/llmprovider/AIService.rs:214）
+- `AIService` 的 `input_token_count` 返回含缓存输入的累计总量；`input_token_count`、`cached_input_token_count`、`output_token_count` 默认实现都返回 0。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:202）（core/crates/provider/services/src/chat/llmprovider/AIService.rs:209）（core/crates/provider/services/src/chat/llmprovider/AIService.rs:219）
 - `AIService` 的 `provider_model` 默认返回 `"UNKNOWN:unknown"`。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:202）（core/crates/provider/services/src/chat/llmprovider/AIService.rs:234）
 - `AIService` 的 `get_models_list` 默认实现返回 `ProviderNotImplemented` 错误。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:202）（core/crates/provider/services/src/chat/llmprovider/AIService.rs:245）
 - `AIService` 的 `send_message` 默认实现先经 `prepare_history` 与 `validate_history` 处理历史再调 `send_provider_message`，后者默认返回 `ProviderNotImplemented` 错误。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:255）（core/crates/provider/services/src/chat/llmprovider/AIService.rs:269）（core/crates/provider/services/src/chat/llmprovider/AIService.rs:273）
@@ -72,56 +72,56 @@ date: 2026-11-11
 
 ### ClaudeProvider：Anthropic 适配器
 
-- `ClaudeProvider` 的字段含 `api_endpoint`、`key_getter`、`model_name`、`provider_type`、`enable_tool_call`、`custom_headers`，以及默认关闭的 `enable_claude_1h_prompt_cache`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:34）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:40）
-- ClaudeProvider 的 `new` 默认关闭 1 小时提示缓存。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:157）
-- `with_claude_1h_prompt_cache` 是 builder 方法，用于开启 1 小时提示缓存。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:186）
-- `create_request_body` 写入 `model`、`messages`、`stream`，`system` 非空时才写入，`max_tokens` 未指定时补默认值。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:284）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:293）
-- 只有 `enable_tool_call` 为真且 `available_tools` 非空时，请求体才带 `tools`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:298）
-- 请求体经 `ThinkingDialect::Anthropic` 应用思考方言，再加已启用的模型参数。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:305）
-- `fit_max_tokens_to_thinking_budget` 在思考预算不小于 `max_tokens` 时，若用户显式设置了 `max_tokens` 则返回错误，否则把 `max_tokens` 扩为 budget 加 `DEFAULT_MAX_TOKENS`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1205）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1225）
-- `DEFAULT_MAX_TOKENS` 是 4096。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1198）
-- `build_serialized_history` 先经 `StructuredToolCallBridge::compileHistoryForProvider` 编译历史。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:335）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:338）
-- SYSTEM 轮拼进 `system` 提示词，SUMMARY 与 USER 轮映射为 user 角色消息。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:336）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:341）
-- ASSISTANT 与 TOOL_CALL 轮映射为 assistant 角色消息，`enable_tool_call` 为真时 `build_serialized_history` 内联把未标 `incomplete` 的 `ToolCall` part 转为 `tool_use` 块。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:344）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:347）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:335）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:362）
-- TOOL_RESULT 轮映射为 user 角色消息，`enable_tool_call` 为真时 `ToolResult` part 内联转为 `tool_result` 块，`is_error` 由 part 的 `status` 属性是否不为 `success` 决定。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:344）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:347）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:366）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:368）
+- `ClaudeProvider` 的字段含 `api_endpoint`、`key_getter`、`model_name`、`provider_type`、`enable_tool_call`、`custom_headers`，以及 `anthropic_prompt_cache_policy`（`AnthropicPromptCachePolicy` 类型）。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:33）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:41）
+- ClaudeProvider 的 `new` 把 `anthropic_prompt_cache_policy` 置为 `AnthropicPromptCachePolicy::default()`，即 `FiveMinutes`（默认 5 分钟缓存，不是关闭）。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:158）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:173）（core/crates/foundation/model/src/ModelConfigData.rs:500）
+- `with_anthropic_prompt_cache_policy` 是 builder 方法，按 `AnthropicPromptCachePolicy` 设置自动缓存断点策略，不改调用方自带的 `cache_control`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:187）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:395）
+- `create_request_body` 写入 `model`、`messages`、`stream`，`system` 非空时才写入，`max_tokens` 未指定时补默认值。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:288）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:297）
+- 只有 `enable_tool_call` 为真且 `available_tools` 非空时，请求体才带 `tools`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:302）
+- 请求体经 `ThinkingDialect::Anthropic` 应用思考方言，再加已启用的模型参数。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:309）
+- `fit_max_tokens_to_thinking_budget` 在思考预算不小于 `max_tokens` 时，若用户显式设置了 `max_tokens` 则返回错误，否则把 `max_tokens` 扩为 budget 加 `DEFAULT_MAX_TOKENS`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1152）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1172）
+- `DEFAULT_MAX_TOKENS` 是 4096。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1145）
+- `build_serialized_history` 先经 `StructuredToolCallBridge::compileHistoryForProvider` 编译历史。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:339）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:342）
+- SYSTEM 轮拼进 `system` 提示词，SUMMARY 与 USER 轮映射为 user 角色消息。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:340）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:345）
+- ASSISTANT 与 TOOL_CALL 轮映射为 assistant 角色消息，`enable_tool_call` 为真时 `build_serialized_history` 内联把未标 `incomplete` 的 `ToolCall` part 转为 `tool_use` 块。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:348）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:351）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:339）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:366）
+- TOOL_RESULT 轮映射为 user 角色消息，`enable_tool_call` 为真时 `ToolResult` part 内联转为 `tool_result` 块，`is_error` 由 part 的 `status` 属性是否不为 `success` 决定。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:348）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:351）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:370）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:372）
 - 未配对工具调用不再补造 tool_result：发送前 `prepare_history` 把无配对结果的调用标为 `incomplete`，跨 `is_tool_history_boundary` 的 USER、SYSTEM、SUMMARY 上下文边界时同样失效；`validate_history` 对仍未终结的配对返回错误。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:256）（core/crates/provider/services/src/chat/llmprovider/AIService.rs:257）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:100）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:16）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:25）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:172）
-- `tool_result` 块的 `tool_use_id` 原样取 part 的 `toolCallId`、不再清洗，无 id 时返回错误。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:367）
+- `tool_result` 块的 `tool_use_id` 原样取 part 的 `toolCallId`、不再清洗，无 id 时返回错误。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:371）
 - 历史末尾未配对调用同样在发送前被标 `incomplete` 并排除，不再追加 user 消息。（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:170）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:172）
-- `system` 提示词为空时 `system` 字段为 Null，否则为单个 text 块数组。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:380）
-- `cache_control_object` 在开启 1 小时缓存时带 ttl 为 `"1h"`，否则只有 type 为 ephemeral。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:382）
-- `apply_stable_cache_breakpoints` 给 `tools` 与 `system` 数组的最后一个块补 `cache_control`，已有的 `cache_control` 不被覆盖。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:390）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:397）
-- `apply_stable_cache_breakpoints` 给最后一条消息的最后一个内容块补 `cache_control`，已有的 `cache_control` 不被覆盖。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:416）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:438）
-- `build_tool_definitions_for_claude` 把每个 `ToolPrompt` 转为 `name`、`description`、`input_schema`，参数 JSON 解析失败时用空对象 schema 兜底。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:491）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:497）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:503）
-- `build_content_array` 把文本中的图片链接转为 base64 image 内容块。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:515）
-- 内容块为空时，`build_content_array` 返回 `"[Empty]"` 文本块。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:515）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:545）
-- `add_parameters` 只写入 `isEnabled` 的模型参数。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:550）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:556）
-- 请求头固定为 `application/json` 与 `anthropic-version` 2023-06-01。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:571）
-- `x-api-key` 请求头改由 `key_getter` 在 `sendHttpRequest` 里经 `KeyAuthentication::Header` 附加，`headers` 只拼固定头与 `custom_headers`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:236）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:572）
-- OpenAI 兼容口径下，`prompt_tokens` 需减去缓存 token 才得到 `input_base`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:672）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:708）
-- Anthropic 口径下 `input_tokens` 本身不含缓存读与缓存创建，缓存创建 token 另行加回 `input`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:685）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:713）
-- `cached_input` 取 `cache_read_input_tokens`，依次回退到 `prompt_tokens_details/cached_tokens`、`input_tokens_details/cached_tokens`、`cached_tokens`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:640）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:643）
-- 无 `usage` 字段时，token 计数回退到 `TokenCacheManager` 的本地状态。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:50）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:616）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:623）
-- `ClaudeProvider` 的 `provider_model` 返回以冒号拼接的 provider 标识与 `model_name`，绑定本地网关时 provider 标识为 `LOCAL_GATEWAY`，否则为 `provider_type`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:763）
-- `reset_token_counts` 清零 `TokenCacheManager`、四项 token 计数，并把服务端上报的用量快照 `reportedUsage` 置空。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:50）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:777）
-- `cancel_streaming` 把 `cancelled` 置为真。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:785）
-- `send_provider_message` 流式与非流式都经 Host 任务调度器以后台任务 `"claude-response"` 发送，错误写入终端失败。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:791）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:798）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:811）
-- `send_provider_message` 立即返回 `SharedAiResponseStream` 共享结构化事件流，非流式请求在后台任务内执行并逐事件转发。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:794）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:803）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:805）
-- `calculate_input_tokens` 用与发送时相同的序列化内容做预估，且不更新已存储的 token 计数。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:821）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:827）
-- `send_streaming_message` 在发送前发出 savepoint 修订。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:833）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:835）
-- 流式重试时发出 rollback 修订并重置 token 计数。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:878）
-- 流式重试要求 `request.enable_retry` 为真且未达 `LlmRetryPolicy::MAX_RETRY_ATTEMPTS`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:875）
-- 非流式重试同样要求 `enable_retry` 为真且未达 `MAX_RETRY_ATTEMPTS`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:896）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:925）
-- 非流式响应按有无 `choices` 字段区分 OpenAI 兼容与 Anthropic 两种解析：有 `choices` 按 OpenAI 口径算 `usage`，否则按 Anthropic 口径。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:940）
-- 非流式响应由 `parse_anthropic_non_streaming` 生成结构化事件，经 `response_stream_from_events` 包成响应流返回。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:946）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1169）
-- `process_streaming_response` 对 JSON 媒体类型直接按非流式解析，否则按 SSE 解码。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:951）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:959）
-- `"[DONE]"` 事件标志流式响应完成。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1026）
-- `message_stop` 事件标志流式响应完成。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1160）
-- 流在完成前结束时返回 `ConnectionFailed`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1010）
-- `content_block_start` 的 `tool_use` 块仅在 `enable_tool_call` 为真时处理，先发布标 `incomplete` 的结构化工具调用 part，按内容块序号收集参数，块停止后按序发布完整调用。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1064）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1078）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1088）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1090）
-- `thinking` 内容块转为 `AiResponseEvent::thinking` 思考事件。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1095）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1103）
-- `parse_anthropic_non_streaming` 把 `text` 与 `thinking` 块分别转为文本事件与思考事件。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1169）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1176）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1178）
-- `parse_anthropic_non_streaming` 的 `tool_use` 块仅在 `enable_tool_call` 为真时经 `received_tool_call` 转为结构化工具调用事件。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1169）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1182）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1183）
-- 无 `content` 数组时，`parse_anthropic_non_streaming` 回退读取 `choices/0/message/content`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1169）
+- `system` 提示词为空时 `system` 字段为 Null，否则为单个 text 块数组。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:384）
+- `apply_stable_cache_breakpoints` 按策略生成 `cache_control`：`OneHour` 带 ttl 为 `"1h"`，其余启用策略只有 type 为 ephemeral；`Disabled` 时不补任何自动断点。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:389）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:395）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:398）
+- `apply_stable_cache_breakpoints` 给 `tools` 与 `system` 数组的最后一个块补 `cache_control`；但请求顶层或任一内容块已有 `cache_control` 时整组自动断点都不补，已有的不被覆盖。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:389）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:390）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:402）
+- `apply_stable_cache_breakpoints` 给最后两条消息各自最后一个非 `thinking`/`redacted_thinking` 内容块补 `cache_control`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:389）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:414）
+- `build_tool_definitions_for_claude` 把每个 `ToolPrompt` 转为 `name`、`description`、`input_schema`，参数 JSON 解析失败时用空对象 schema 兜底。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:487）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:493）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:499）
+- `build_content_array` 把文本中的图片链接转为 base64 image 内容块。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:511）
+- 内容块为空时，`build_content_array` 返回 `"[Empty]"` 文本块。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:511）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:541）
+- `add_parameters` 只写入 `isEnabled` 的模型参数。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:546）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:552）
+- 请求头固定为 `application/json` 与 `anthropic-version` 2023-06-01。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:567）
+- `x-api-key` 请求头改由 `key_getter` 在 `sendHttpRequest` 里经 `KeyAuthentication::Header` 附加，`headers` 只拼固定头与 `custom_headers`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:240）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:568）
+- OpenAI 兼容口径下 `usage` 经 `ProviderUsageNormalizer::openai` 归一化，`prompt_tokens`/`input_tokens` 本身含缓存读、不再减缓存，`input` 取 `totalInputTokens`，`cached_input` 是其子集。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:634）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:650）（core/crates/provider/services/src/chat/llmprovider/ProviderUsageNormalizer.rs:12）
+- Anthropic 口径下 `input_tokens` 本身不含 `cache_read_input_tokens` 与 `cache_creation_input_tokens`，归一化的 `totalInputTokens` 把两者加回并作为 `input`（缓存项只报一部分时总量未知，`input` 回退本地估算）。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:638）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:650）（core/crates/provider/services/src/chat/llmprovider/ProviderUsageNormalizer.rs:58）（core/crates/provider/services/src/chat/llmprovider/ProviderUsageNormalizer.rs:68）
+- `cached_input` 取归一化的 `cachedInputTokens` 并钳制不超过 `input`；OpenAI 口径依次取 `prompt_tokens_details/cached_tokens`、`input_tokens_details/cached_tokens`、`prompt_cache_hit_tokens`、`cache_read_input_tokens`、`cached_tokens`，Anthropic 口径依次取 `cache_read_input_tokens`、`input_tokens_details/cached_tokens`、`cached_tokens`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:645）（core/crates/provider/services/src/chat/llmprovider/ProviderUsageNormalizer.rs:14）（core/crates/provider/services/src/chat/llmprovider/ProviderUsageNormalizer.rs:21）（core/crates/provider/services/src/chat/llmprovider/ProviderUsageNormalizer.rs:60）
+- 无 `usage` 字段时，token 计数回退到 `TokenCacheManager` 的本地状态。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:55）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:604）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:623）
+- `ClaudeProvider` 的 `provider_model` 返回以冒号拼接的 provider 标识与 `model_name`，绑定本地网关时 provider 标识为 `LOCAL_GATEWAY`，否则为 `provider_type`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:710）
+- `reset_token_counts` 清零 `TokenCacheManager`、四项 token 计数，并把服务端上报的用量快照 `reportedUsage` 置空。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:55）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:717）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:723）
+- `cancel_streaming` 把 `cancelled` 置为真。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:732）
+- `send_provider_message` 流式与非流式都经 Host 任务调度器以后台任务 `"claude-response"` 发送，错误写入终端失败。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:738）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:745）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:758）
+- `send_provider_message` 立即返回 `SharedAiResponseStream` 共享结构化事件流，非流式请求在后台任务内执行并逐事件转发。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:741）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:750）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:752）
+- `calculate_input_tokens` 用与发送时相同的序列化内容做预估，且不更新已存储的 token 计数。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:768）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:774）
+- `send_streaming_message` 在发送前发出 savepoint 修订。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:780）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:782）
+- 流式重试时发出 rollback 修订并重置 token 计数。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:825）
+- 流式重试要求 `request.enable_retry` 为真且未达 `LlmRetryPolicy::MAX_RETRY_ATTEMPTS`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:822）
+- 非流式重试同样要求 `enable_retry` 为真且未达 `MAX_RETRY_ATTEMPTS`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:843）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:872）
+- 非流式响应按有无 `choices` 字段区分 OpenAI 兼容与 Anthropic 两种解析：有 `choices` 按 OpenAI 口径算 `usage`，否则按 Anthropic 口径。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:887）
+- 非流式响应由 `parse_anthropic_non_streaming` 生成结构化事件，经 `response_stream_from_events` 包成响应流返回。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:893）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1116）
+- `process_streaming_response` 对 JSON 媒体类型直接按非流式解析，否则按 SSE 解码。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:898）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:906）
+- `"[DONE]"` 事件标志流式响应完成。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:973）
+- `message_stop` 事件标志流式响应完成。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1107）
+- 流在完成前结束时返回 `ConnectionFailed`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:957）
+- `content_block_start` 的 `tool_use` 块仅在 `enable_tool_call` 为真时处理，先发布标 `incomplete` 的结构化工具调用 part，按内容块序号收集参数，块停止后按序发布完整调用。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1011）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1025）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1035）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1037）
+- `thinking` 内容块转为 `AiResponseEvent::thinking` 思考事件。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1042）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1050）
+- `parse_anthropic_non_streaming` 把 `text` 与 `thinking` 块分别转为文本事件与思考事件。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1116）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1123）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1125）
+- `parse_anthropic_non_streaming` 的 `tool_use` 块仅在 `enable_tool_call` 为真时经 `received_tool_call` 转为结构化工具调用事件。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1116）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1129）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1130）
+- 无 `content` 数组时，`parse_anthropic_non_streaming` 回退读取 `choices/0/message/content`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1116）
 
 ### EnhancedAIService：对话编排
 
@@ -260,10 +260,10 @@ date: 2026-11-11
 
 - `AIService` — 全部模型供应商的公共异步接口。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:202）
 - `SendMessageRequest` — 一次供应商请求的完整载荷。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:19）
-- `TokenCounts` — 输入、缓存输入、输出三项 token 计数。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:34）
+- `TokenCounts` — 输入总量、其子集缓存输入、输出三项 token 计数。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:34）
 - `AiServiceError` — 供应商共享的错误类型。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:98）
 - `SharedAiResponseStream` — 供应商结构化响应事件流（`AiResponseEvent`）。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:8）
-- `ClaudeProvider` — Anthropic 协议的供应商适配器。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:30）
+- `ClaudeProvider` — Anthropic 协议的供应商适配器。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:33）
 - `EnhancedAIService` — 对话编排服务。（core/crates/provider/services/src/chat/EnhancedAIService.rs:87）
 - `MessageCancellationToken` — 每轮发送的取消门。（core/crates/provider/services/src/chat/EnhancedAIService.rs:225）
 - `ChatGuidanceInbox` — 轮次间传递用户指导的收件箱。（core/crates/provider/services/src/chat/EnhancedAIService.rs:271）
@@ -275,7 +275,7 @@ date: 2026-11-11
 - `ChatConfigurationResult` — 一次执行的参与者档案与执行快照。（core/crates/provider/services/src/runtime_support.rs:228）
 - `ChatConfigurationPurpose` — Display 与 Execution 两种配置目的。（core/crates/provider/services/src/runtime_support.rs:58）
 - `ProviderFunctionModelBinding` — `providerId` 与 `modelId` 的绑定。（core/crates/provider/services/src/runtime_support.rs:23）
-- `DEFAULT_MAX_TOKENS` — 未指定 `max_tokens` 时的默认值 4096。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1198）
+- `DEFAULT_MAX_TOKENS` — 未指定 `max_tokens` 时的默认值 4096。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:1145）
 - `ChatToolAccess` — 工具来源策略：内置工具、包、技能、MCP 服务器的允许清单。（core/crates/provider/services/src/runtime_support.rs:192）
 - `ChatParticipantProfile` — 一位执行参与者的完整档案：身份、提示词、模型绑定、语音配置、工具访问、资源路由。（core/crates/provider/services/src/runtime_support.rs:202）（core/crates/provider/services/src/runtime_support.rs:208）
 
@@ -293,9 +293,9 @@ date: 2026-11-11
 10. 收集响应流，记录 `CollectResponseStream` 阶段，落 token 用量时记录 `PersistTokenUsage` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2282）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2320）
 11. `processStreamCompletion` 循环：`completeResponseRound` 定稿或返回工具动作，`handleToolInvocation` 执行工具，`processToolResults` 把工具结果送回模型。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2827）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2867）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2873）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2893）
 12. 无工具调用时定稿助手回复，注销执行上下文，记录 `UnregisterExecutionContext` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2470）
-13. ClaudeProvider 的 `send_provider_message` 流式与非流式都经 Host 任务调度器以后台任务 `"claude-response"` 发送，错误写入终端失败。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:791）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:798）
-14. `create_request_body` 组装 Anthropic 请求体：`model`、`messages`、`stream`、`system`、`max_tokens`、条件 `tools`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:280）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:288）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:295）
-15. `process_streaming_response` 对 JSON 媒体类型按非流式解析，否则按 SSE 解码事件流。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:951）
+13. ClaudeProvider 的 `send_provider_message` 流式与非流式都经 Host 任务调度器以后台任务 `"claude-response"` 发送，错误写入终端失败。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:738）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:745）
+14. `create_request_body` 组装 Anthropic 请求体：`model`、`messages`、`stream`、`system`、`max_tokens`、条件 `tools`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:284）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:292）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:299）
+15. `process_streaming_response` 对 JSON 媒体类型按非流式解析，否则按 SSE 解码事件流。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:898）
 16. `resume` 在目标 CoreNode 上同步历史后直接复用 `sendMessage` 恢复模型处理，见 [[arch-routing|路由与转发]]。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1763）
 
 ## 来源
@@ -305,4 +305,6 @@ date: 2026-11-11
 - core/crates/provider/services/src/chat/EnhancedAIService.rs
 - core/crates/provider/services/src/chat/llmprovider/AIService.rs
 - core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs
+- core/crates/provider/services/src/chat/llmprovider/ProviderUsageNormalizer.rs
+- core/crates/foundation/model/src/ModelConfigData.rs
 - core/crates/provider/services/src/runtime_support.rs

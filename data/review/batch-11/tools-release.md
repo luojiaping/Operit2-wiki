@@ -28,10 +28,10 @@ docs/release-versioning.md 是 Operit2 app 与 CLI 发布版本的事实来源�
 - tools/release/download_action_artifacts.py — 从成功的 GitHub Actions run 收集发布资产进 `tools/release/dist`。`docs/release-versioning.md:351`
 - tools/release/release_interactive.py — 交互式拼出 build_release.py 命令并执行。`tools/release/release_interactive.py:117`
 - `release_version()` — 读取 CLI 与 runtime 的 Cargo 版本并校验一致。`tools/release/build_release.py:431`
-- `publish_release` — 创建或复用 GitHub 发布并上传 dist 资产。`tools/release/build_release.py:1195`
+- `publish_release` — 创建或复用 GitHub 发布并上传 dist 资产。`tools/release/build_release.py:1199`
 - `cli_package_path` — 用 `release_asset_name` 生成版本化归档路径。`tools/release/build_release.py:696`
 - `GithubReleaseUtil.rs` — 更新器实现，位于 `core/crates/foundation/util/src/GithubReleaseUtil.rs`。`docs/release-versioning.md:435`
-- 主入口：build_release.py 的 `main()`，`--scope` 默认值为 “full”。`tools/release/build_release.py:1306`
+- 主入口：build_release.py 的 `main()`，`--scope` 默认值为 “full”。`tools/release/build_release.py:1310`
 - 数据流向：Cargo 与 pubspec 版本 → `build_release.py` 校验与构建 → `tools/release/dist` 暂存资产 → `publish_dist.py` 上传到 GitHub Release → 更新器按通道与精确文件名发现更新。`docs/release-versioning.md:270`
 
 ## 核心机制
@@ -299,51 +299,53 @@ write_unix_cli_installer_files() 生成 Unix CLI 包的 `uninstall.sh`。`tools/
 
 `build_ohos_app` 调用 `build_flutter_ohos.py` 构建 OpenHarmony 应用包。`tools/release/build_release.py:989`
 
-build_ohos_app() 的输出文件名为 `release_asset_name("app", "ohos", "arm64", "hap")`。`tools/release/build_release.py:1000`
+传 `--release-signing-properties` 指向 secrets 下 `harmonyos-signing.properties` 的 Huawei distribution 签名。`tools/release/build_release.py:999`
 
-`build_host_app` 在 Windows 分支调用 `build_flutter_windows.py`。`tools/release/build_release.py:1009`
+build_ohos_app() 的 `--output` 为 `release_asset_name("app", "ohos", "arm64", "hap")`，`--app-output` 为同名 `.app`（AppGallery 上传包）。`tools/release/build_release.py:1002`
 
-build_host_app() 在 Linux 分支调用 `build_flutter_linux.py`。`tools/release/build_release.py:1029`
+`build_host_app` 在 Windows 分支调用 `build_flutter_windows.py`。`tools/release/build_release.py:1013`
 
-build_host_app() 在 macOS 分支对 “sandbox” 与 “unsandbox” 两种类型各调用一次 `build_flutter_macos.py`。`tools/release/build_release.py:1046`
+build_host_app() 在 Linux 分支调用 `build_flutter_linux.py`。`tools/release/build_release.py:1033`
 
-`build_cli_target` 构建前调用 `prepare_plugin_assets()` 生成 ToolPkg 资产。`tools/release/build_release.py:1114`
+build_host_app() 在 macOS 分支对 “sandbox” 与 “unsandbox” 两种类型各调用一次 `build_flutter_macos.py`。`tools/release/build_release.py:1050`
 
-build_cli_target() 构建后用 `verify_cli_plugin_assets` 校验 CLI 二进制。`tools/release/build_release.py:1144`
+`build_cli_target` 构建前调用 `prepare_plugin_assets()` 生成 ToolPkg 资产。`tools/release/build_release.py:1118`
 
-`build_host_cli` 调用 `build_cli_current.py` 并传 `--arches`。`tools/release/build_release.py:1158`
+build_cli_target() 构建后用 `verify_cli_plugin_assets` 校验 CLI 二进制。`tools/release/build_release.py:1148`
 
-`check_release_environment` 按所选产品映射 `environment_products`：App 与 CLI 都选则为 “all”，仅 App 为 “app”，仅 CLI 为 “cli”。`tools/release/build_release.py:1172`
+`build_host_cli` 调用 `build_cli_current.py` 并传 `--arches`。`tools/release/build_release.py:1162`
 
-check_release_environment() 把环境检查委托给 `check_build_environment.py`。`tools/release/build_release.py:1182`
+`check_release_environment` 按所选产品映射 `environment_products`：App 与 CLI 都选则为 “all”，仅 App 为 “app”，仅 CLI 为 “cli”。`tools/release/build_release.py:1176`
 
-`publish_release` 先校验 `DIST_DIR` 内文件，为空时报错 `No release assets were produced`。`tools/release/build_release.py:1195`
+check_release_environment() 把环境检查委托给 `check_build_environment.py`。`tools/release/build_release.py:1186`
 
-`publish_release` 在既有 GitHub 发布存在且 `prerelease` 标志不一致时报错。`tools/release/build_release.py:1195`
+`publish_release` 先校验 `DIST_DIR` 内文件，为空时报错 `No release assets were produced`。`tools/release/build_release.py:1199`
 
-publish_release() 创建新发布时 `tag_name` 与 `name` 均为 tag，`body` 为 `Operit2 {tag}`，`draft` 与 `prerelease` 按参数传入。`tools/release/build_release.py:1219`
+`publish_release` 在既有 GitHub 发布存在且 `prerelease` 标志不一致时报错。`tools/release/build_release.py:1199`
 
-publish_release() 上传每个资产前先删除同名既有资产，再调用 `upload_release_asset` 上传。`tools/release/build_release.py:1235`
+publish_release() 创建新发布时 `tag_name` 与 `name` 均为 tag，`body` 为 `Operit2 {tag}`，`draft` 与 `prerelease` 按参数传入。`tools/release/build_release.py:1223`
 
-`verify_github_publish_access` 对目标仓库发 GET 请求做发布前检查，失败时报 GitHub publish preflight failed。`tools/release/build_release.py:1239`
+publish_release() 上传每个资产前先删除同名既有资产，再调用 `upload_release_asset` 上传。`tools/release/build_release.py:1239`
 
-`delete_existing_release_asset` 按资产 id 发 DELETE 请求删除同名既有 GitHub 发布资产，资产 id 非整数时报错。`tools/release/build_release.py:1255`
+`verify_github_publish_access` 对目标仓库发 GET 请求做发布前检查，失败时报 GitHub publish preflight failed。`tools/release/build_release.py:1243`
 
-`upload_release_asset` 以 `application/octet-stream` 把资产字节 POST 到上传地址，期望返回 201。`tools/release/build_release.py:1274`
+`delete_existing_release_asset` 按资产 id 发 DELETE 请求删除同名既有 GitHub 发布资产，资产 id 非整数时报错。`tools/release/build_release.py:1259`
 
-`products_for_scope` 拒绝把 `--products` 与 `--scope app`、`--scope cli` 或 `--scope none` 联用。`tools/release/build_release.py:1284`
+`upload_release_asset` 以 `application/octet-stream` 把资产字节 POST 到上传地址，期望返回 201。`tools/release/build_release.py:1278`
 
-products_for_scope() 拒绝把 `--products none` 与 “app” 或 “cli” 联用。`tools/release/build_release.py:1299`
+`products_for_scope` 拒绝把 `--products` 与 `--scope app`、`--scope cli` 或 `--scope none` 联用。`tools/release/build_release.py:1288`
 
-`main()` 中 `--scope` 默认值为 “full”。`tools/release/build_release.py:1306`
+products_for_scope() 拒绝把 `--products none` 与 “app” 或 “cli” 联用。`tools/release/build_release.py:1303`
 
-`main()` 中 `--wsl-distro` 默认值为 `FedoraLinux-43`。`tools/release/build_release.py:1308`
+`main()` 中 `--scope` 默认值为 “full”。`tools/release/build_release.py:1310`
 
-main() 提供 `--check-environment` 选项，检查发布构建需求后退出。`tools/release/build_release.py:1315`
+`main()` 中 `--wsl-distro` 默认值为 `FedoraLinux-43`。`tools/release/build_release.py:1312`
 
-main() 中 `--cli-arches` 默认值为 “host”。`tools/release/build_release.py:1316`
+main() 提供 `--check-environment` 选项，检查发布构建需求后退出。`tools/release/build_release.py:1319`
 
-main() 设置环境变量 `RUSTFLAGS` 为 `-Awarnings`。`tools/release/build_release.py:1319`
+main() 中 `--cli-arches` 默认值为 “host”。`tools/release/build_release.py:1320`
+
+main() 设置环境变量 `RUSTFLAGS` 为 `-Awarnings`。`tools/release/build_release.py:1323`
 
 publish_dist.py 从 `build_release` 导入 `DEFAULT_RELEASE_REPO`、`DIST_DIR`、`load_env_file`、`parse_semver`、`release_version` 与 `validate_release_assets`，并从 `gh_publish` 导入 `publish`。`tools/release/publish_dist.py:12`
 
@@ -411,16 +413,16 @@ download_action_artifacts.py 的 `main()` 逐个处理每个 --run-id，并打�
 
 ## 调用链
 
-本地构建链路按以下顺序执行。`tools/release/build_release.py:1321`
+本地构建链路按以下顺序执行。`tools/release/build_release.py:1325`
 
-1. main() 调用 `release_version()` 与 `flutter_platform_version()`，再校验 Flutter 平台版本与所选产品。`tools/release/build_release.py:1321`
-2. main() 在 --check-environment 时调用 `check_release_environment` 后直接返回。`tools/release/build_release.py:1325`
-3. main() 在 --clean-dist 时清空 `DIST_DIR`，否则只确保 `DIST_DIR` 存在。`tools/release/build_release.py:1329`
-4. main() 每次运行清空 `WORK_DIR`。`tools/release/build_release.py:1333`
-5. main() 按 `build_android_app`、`build_android_module`、`build_ohos_app`、`build_host_app` 的顺序构建 App 资产。`tools/release/build_release.py:1335`
-6. main() 在 CLI 在所选产品内时调用 `build_host_cli`。`tools/release/build_release.py:1341`
-7. main() 在未传 --no-wsl 且产品不为 “none” 时调用 `build_wsl_linux`。`tools/release/build_release.py:1344`
-8. main() 在 App 在所选产品内时调用 `increment_flutter_platform_build_number` 递增平台版本的 build number。`tools/release/build_release.py:1354`
+1. main() 调用 `release_version()` 与 `flutter_platform_version()`，再校验 Flutter 平台版本与所选产品。`tools/release/build_release.py:1325`
+2. main() 在 --check-environment 时调用 `check_release_environment` 后直接返回。`tools/release/build_release.py:1329`
+3. main() 在 --clean-dist 时清空 `DIST_DIR`，否则只确保 `DIST_DIR` 存在。`tools/release/build_release.py:1333`
+4. main() 每次运行清空 `WORK_DIR`。`tools/release/build_release.py:1337`
+5. main() 按 `build_android_app`、`build_android_module`、`build_ohos_app`、`build_host_app` 的顺序构建 App 资产。`tools/release/build_release.py:1339`
+6. main() 在 CLI 在所选产品内时调用 `build_host_cli`。`tools/release/build_release.py:1345`
+7. main() 在未传 --no-wsl 且产品不为 “none” 时调用 `build_wsl_linux`。`tools/release/build_release.py:1348`
+8. main() 在 App 在所选产品内时调用 `increment_flutter_platform_build_number` 递增平台版本的 build number。`tools/release/build_release.py:1358`
 
 云端收集链路按以下顺序执行。`docs/release-versioning.md:348`
 
@@ -446,7 +448,7 @@ download_action_artifacts.py 的 `main()` 逐个处理每个 --run-id，并打�
 
 - `tools/release/RELEASE_SPEC.md`（9 行）：版本、tag、通道与包资产规则的定义指向与 `build_release.py` 的遵循要求。`tools/release/RELEASE_SPEC.md:3`
 - `docs/release-versioning.md`（484 行）：版本格式、通道、包资产、版本来源、构建与发布规则、云端构建、更新测试。`docs/release-versioning.md:3`
-- `tools/release/build_release.py`（1373 行）：构建发布资产的主脚本，分段读完。`tools/release/build_release.py:1304`
+- `tools/release/build_release.py`（1377 行）：构建发布资产的主脚本，分段读完。`tools/release/build_release.py:1308`
 - `tools/release/publish_dist.py`（88 行）：上传已暂存资产的发布脚本。`tools/release/publish_dist.py:59`
 - `tools/release/release_interactive.py`（122 行）：交互式发布入口。`tools/release/release_interactive.py:95`
 - `tools/release/download_action_artifacts.py`（103 行）：大纲第三问点名、与本页流程直接相关的同目录文件，已全读；它不在大纲 seed_files 列表中。`tools/release/download_action_artifacts.py:35`

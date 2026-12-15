@@ -448,12 +448,12 @@
     "ref": "core/crates/persistence/store/src/Transaction.rs:63"
   },
   {
-    "fact": "SQL 快照的投影内容摘要由 sql_state 的 snapshot 以 projected 为真计算，本地列规则由 local_columns 按归属与表名选定（承接已删除的 projected_content_summary）",
-    "ref": "core/crates/persistence/store/src/transaction/SqlState.rs:232"
+    "fact": "SQL 快照的投影内容摘要由 sql_state 的 snapshot 以 projected 为真计算，是否需要独立投影由 needs_projection 按 local_columns 的本地列与 chat_extensions 的聊天 pluginExtensions 表共同决定（承接已删除的 projected_content_summary）",
+    "ref": "core/crates/persistence/store/src/transaction/SqlState.rs:252"
   },
   {
-    "fact": "project 按 local_columns 剔除本地列投影单行，投影摘要按行指纹去重计数（承接已删除的 project_sql_table）",
-    "ref": "core/crates/persistence/store/src/transaction/SqlState.rs:133"
+    "fact": "project 按 local_columns 剔除本地列，并把 chats、messages、message_variants 的 pluginExtensions 按 JSON 规范键序重编码后投影单行，投影摘要按行指纹去重计数（承接已删除的 project_sql_table）",
+    "ref": "core/crates/persistence/store/src/transaction/SqlState.rs:145"
   },
   {
     "fact": "Transaction.rs 声明 transaction/Compaction.rs 为 compaction 模块",

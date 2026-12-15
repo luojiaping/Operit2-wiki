@@ -253,11 +253,11 @@
   },
   {
     "fact": "OPENAI_CODEX 跳过服务商列表抓取",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:782"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:784"
   },
   {
     "fact": "ModelSpecResolver 的 new 对非 LOCAL_MODEL 且非 ToolPkg 动态供应商先要求完整目录；ToolPkg 动态供应商的模型由运行时服务描述，不要求 models.dev 目录",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:97"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:99"
   },
   {
     "fact": "BUNDLED_CATALOG 以 include_bytes! 内嵌 assets/models_dev/catalog.json.gz 快照",
@@ -293,6 +293,6 @@
   },
   {
     "fact": "服务商列表抓取前不再显式调用 requireCatalog 与 refreshCatalogIfStale，目录要求由 ModelSpecResolver::new 在构造时完成",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:772"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:774"
   }
 ]
