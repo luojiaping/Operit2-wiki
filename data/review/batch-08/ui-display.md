@@ -9,7 +9,7 @@ date: 2026-11-11
 ## 概述
 
 - 本页讲工具调用在界面上如何展示，以及 WebView 里应用缩放与页面缩放如何分开工作。`core/crates/plugin/sdk/src/js_sdk/tool_display.rs:1`
-- 工具的展示信息由工具所有者声明，Core 在消息展示投影中传递，Flutter 负责渲染。`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:258`
+- 工具的展示信息由工具所有者声明，Core 在消息展示投影中传递，Flutter 负责渲染。`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:259`
 - 工具名称、参数名称、运行平台和结果的自然语言文案都不用于推断展示语义。`core/crates/plugin/sdk/src/js_sdk/tool_display.rs:5`
 - Flutter 应用支持 Android、iOS、macOS、Windows、Linux、OHOS 与 Web。`apps/flutter/app/README.md:15`
 - 应用缩放与各浏览器的页面缩放相互独立。`apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:30`
@@ -106,13 +106,13 @@ date: 2026-11-11
 - iOS 的 WKWebView 后端使用 Flutter/UIKit 复合，页面缩放走 WKWebView pageZoom。`apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:36`
 - Android 的 WebView 后端使用 Flutter 平台视图复合，页面缩放走既有 WebView zoom API。`apps/flutter/thirdparty/webview_flutter_android/lib/src/android_webview_controller.dart:743` `apps/flutter/thirdparty/webview_flutter_android/lib/src/android_webview_controller.dart:1319`
 - Windows 的 WebView2 后端使用 Flutter/原生复合，页面缩放走 WebView2 zoom factor，指针转发使用 Flutter 本地坐标。`apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_controller.dart:1219` `apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_native.dart:1304`
-- OHOS 的 ArkWeb 后端使用 Flutter/OHOS 平台视图复合，页面缩放走主帧 CSS zoom 的每引擎桥接。`apps/flutter/thirdparty/webview_all_ohos/OPERIT_CHANGES.md:15` `apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1124`
+- OHOS 的 ArkWeb 后端使用 Flutter/OHOS 平台视图复合，页面缩放走主帧 CSS zoom 的每引擎桥接。`apps/flutter/thirdparty/webview_all_ohos/OPERIT_CHANGES.md:15` `apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1126`
 - Web 的 iframe 后端使用 Flutter/DOM 复合，页面缩放走裁剪、反向尺寸与缩放的 iframe。`apps/flutter/thirdparty/webview_all_web/lib/src/web_webview_controller.dart:171`
 - 旧版 ArkWeb SDK 缺乏绝对原生浏览器缩放 API。`apps/flutter/thirdparty/webview_all_ohos/OPERIT_CHANGES.md:16`
 - OHOS 页面缩放桥接使用页面级 CSS zoom，运行在应用的 JavaScript 已启用浏览器上。`apps/flutter/thirdparty/webview_all_ohos/OPERIT_CHANGES.md:20`
 - OHOS 桥接在重置时恢复先前已有的内联根缩放。`apps/flutter/thirdparty/webview_all_ohos/ohos/src/main/ets/com.abandoft.webview_all_ohos/PageZoomScript.ts:22`
 - 应用缩放本身不需要页面 JavaScript。`apps/flutter/thirdparty/webview_all_ohos/OPERIT_CHANGES.md:14`
-- OHOS 控制器用 `NativeWebViewZoom` 只发页面缩放，因为平台视图已复合应用绘制缩放，再乘应用缩放会翻倍。`apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1124`
+- OHOS 控制器用 `NativeWebViewZoom` 只发页面缩放，因为平台视图已复合应用绘制缩放，再乘应用缩放会翻倍。`apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1126`
 
 ### Windows 复合与 iOS 几何
 
@@ -169,8 +169,8 @@ date: 2026-11-11
 - apps/flutter/app/tool/windows_native_composition_probe.dart（150 行）
 - apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart（331 行）
 - apps/flutter/thirdparty/webview_all_linux/lib/src/linux_webview_controller.dart（1025 行）
-- apps/flutter/thirdparty/webview_all_ohos/OPERIT_CHANGES.md（20 行）
-- apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart（2445 行）
+- apps/flutter/thirdparty/webview_all_ohos/OPERIT_CHANGES.md（32 行）
+- apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart（2442 行）
 - apps/flutter/thirdparty/webview_all_ohos/ohos/src/main/ets/com.abandoft.webview_all_ohos/PageZoomScript.ts（37 行）
 - apps/flutter/thirdparty/webview_all_web/lib/src/web_webview_controller.dart（1653 行）
 - apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_controller.dart（1662 行）
@@ -190,7 +190,7 @@ date: 2026-11-11
 - core/crates/plugin/sdk/src/js_sdk/tool_display_labels.json（118 行）
 - core/crates/plugin/sdk/src/js_sdk/tool_types.rs（341 行）
 - core/crates/plugin/sdk/src/package.rs（164 行）
-- core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs（3873 行）
+- core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs（3891 行）
 - core/crates/tool/services/src/ConversationMarkupManager.rs（160 行）
 - core/crates/tool/services/src/tools/AIToolHandler.rs（4756 行）
 - tools/tests/webview_zoom.test.mjs（109 行）

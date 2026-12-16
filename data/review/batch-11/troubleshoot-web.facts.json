@@ -128,8 +128,8 @@
   "ref": "apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_controller.dart:1219"
  },
  {
-  "fact": "OHOS / ArkWeb 后端使用 Flutter/OHOS 平台视图合成，页面缩放经每引擎桥接用主帧 CSS zoom，输入映射沿用已有平台视图输入映射。",
-  "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1125"
+  "fact": "OHOS / ArkWeb 后端默认使用原生显示合成（displayWithHybridComposition 默认 true），ArkWeb 留在 ArkUI 显示与输入树中直接接收触摸、鼠标与滚轮输入，页面缩放仍经每引擎桥接用主帧 CSS zoom。",
+  "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1608"
  },
  {
   "fact": "Web / iframe 后端使用 Flutter/DOM 合成，页面缩放用裁剪、反向定尺寸并缩放的 iframe，浏览器 DOM 变换映射指针输入，含跨域帧。",
@@ -157,11 +157,11 @@
  },
  {
   "fact": "OHOS 桥接把页面缩放脚本作为 document-start 脚本与用户脚本分开保留，对当前文档应用缩放，重置时恢复预先存在的内联根缩放，应用缩放本身不需要页面 JavaScript",
-  "ref": "apps/flutter/thirdparty/webview_all_ohos/ohos/src/main/ets/com.abandoft.webview_all_ohos/WebViewPlatformView.ets:407"
+  "ref": "apps/flutter/thirdparty/webview_all_ohos/ohos/src/main/ets/com.abandoft.webview_all_ohos/WebViewPlatformView.ets:405"
  },
  {
   "fact": "应用缩放本身不要求页面 JavaScript，OHOS 页面缩放脚本只处理页面缩放因子",
-  "ref": "apps/flutter/thirdparty/webview_all_ohos/ohos/src/main/ets/com.abandoft.webview_all_ohos/WebViewPlatformView.ets:407"
+  "ref": "apps/flutter/thirdparty/webview_all_ohos/ohos/src/main/ets/com.abandoft.webview_all_ohos/WebViewPlatformView.ets:405"
  },
  {
   "fact": "WebView2 直接向 Windows 引擎提供合成视觉，Flutter 平台视图层决定放置、变换、裁剪与绘制顺序。",

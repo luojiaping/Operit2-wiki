@@ -829,7 +829,7 @@
   },
   {
     "fact": "MCP 工具缓存不再由该服务的方法返回，改由 `RuntimePackageManager` 的 `cachedMcpTools` 字段持有。",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:393"
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:398"
   },
   {
     "fact": "builtinPluginAssets 返回运行时拥有的内置包资产",

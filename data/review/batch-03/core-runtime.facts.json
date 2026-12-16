@@ -497,259 +497,259 @@
   },
   {
     "fact": "AIMessageManager 是无字段的单元 struct。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:43"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:44"
   },
   {
     "fact": "AIMessageManager::initialize 初始化运行时的 ChatManagerState（聊天操作注册表与最近活跃聊天键，按 handler 分运行时保存）。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:231"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:232"
   },
   {
     "fact": "无 chatId 的发送使用默认聊天键 __DEFAULT_CHAT__。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:37"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:38"
   },
   {
     "fact": "对话回顾条目上限为 100 条，其中头部保留 30 条。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:40"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:41"
   },
   {
     "fact": "applyConfigurationIdentity 给 sender 为 ai 的消息写入 host.chat.identity（配置档案名与头像 URI），其余 sender 移除该键。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:215"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:216"
   },
   {
     "fact": "applyConfigurationIdentity 在 extensionOwner 键下写入 participantId。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:226"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:227"
   },
   {
     "fact": "buildUserMessageContent 先经 InputProcessor::process_user_input 处理用户输入。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:242"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:243"
   },
   {
     "fact": "buildUserMessageContent 在 proxySenderName 非空且正文不含 proxy_sender 标记时追加 proxy_sender 标签。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:269"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:270"
   },
   {
     "fact": "buildUserMessageContent 在 workspacePath 非空且正文不含 workspace_attachment 标记时追加 workspace_attachment 标签。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:288"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:289"
   },
   {
     "fact": "buildUserMessageContent 经 buildReplyTag 为回复消息生成 reply 标签。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:276"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:277"
   },
   {
     "fact": "buildUserMessageContent 过滤掉空白部分后用空格连接成最终内容。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:316"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:317"
   },
   {
     "fact": "buildRecordedUserMessageContent 只序列化原始用户输入，不选参与者、不调模型、不改写已提交文本。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:324"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:325"
   },
   {
     "fact": "sendMessage 把本次发送登记进 ChatOperationRegistry 并分配递增的操作 id；无 chatId 时聊天键取默认值。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:354"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:355"
   },
   {
     "fact": "ChatOperationRegistry::register 用 checked_add 递增操作 id，溢出时 expect 报错。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:131"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:132"
   },
   {
     "fact": "ChatOperationRegistry 的 get_mut 与 remove 只在 operationId 匹配时操作，避免旧清理删掉新发送。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:141"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:142"
   },
   {
     "fact": "sendMessage 在 promptHistoryOverride 给定时直接用它，否则从聊天记录经 getMemoryFromMessages 生成记忆。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:380"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:381"
   },
   {
     "fact": "sendMessage 把历史中的图片与媒体链接上限均取 i32::MAX，不再按 ApiPreferences 的每用户回合数截断。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:393"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:394"
   },
   {
     "fact": "sendMessage 先问 ToolPkgMessageProcessingBridge 是否有匹配的消息处理插件。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:399"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:400"
   },
   {
     "fact": "插件匹配时 sendMessage 直接返回插件执行流并结束本次操作，不调用 Provider。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:423"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:424"
   },
   {
     "fact": "sendMessage 的流式开关取自 ApiPreferences 的 disableStreamOutput，缺省为 false 即开启流式。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:428"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:429"
   },
   {
     "fact": "预发送钩子等待期间操作被取消时，sendMessage 返回 RequestCancelled。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:486"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:487"
   },
   {
     "fact": "resume 为 true 时 sendMessage 调用 EnhancedAIService::resume，否则调用 sendMessageWithConfiguration。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:490"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:491"
   },
   {
     "fact": "Provider 返回流后先登记到操作记录，未登记成功时关闭流并返回 RequestCancelled。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:520"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:521"
   },
   {
     "fact": "响应清理以 ai-message-manager-response-cleanup 为名提交给 Host 任务调度器，收完流后结束操作。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:528"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:529"
   },
   {
     "fact": "清理任务提交失败时取消本次操作并返回 RequestFailed。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:538"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:539"
   },
   {
-    "fact": "summarizeMemory 只汇总上一次 summary 之后的用户与 AI 消息。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:562"
+    "fact": "summarizeMemory 的待汇总集只取上一次 summary 之后的用户与 AI 消息。",
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:563"
   },
   {
     "fact": "待汇总消息为空时 summarizeMemory 返回 Ok(None)。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:599"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:600"
   },
   {
     "fact": "summarizeMemory 在 autoContinue 为 true 时在摘要后追加中文继续句。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:632"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:635"
   },
   {
     "fact": "摘要消息的输入/输出 token 取自生成摘要返回的 usage（input/output/cached_input）。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:648"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:651"
   },
   {
     "fact": "summarizeMemory 返回 sender 为 summary 的 ChatMessage。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:640"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:643"
   },
   {
     "fact": "shouldGenerateSummary 要求开启摘要、maxTokens 大于 0 且当前 token 占比达到 tokenUsageThreshold。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:704"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:707"
   },
   {
     "fact": "getMemoryFromMessages 从最后一条 summary 消息起取相关消息，无 summary 时取全部消息。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:710"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:713"
   },
   {
     "fact": "isolateParticipants 开启时，getMemoryFromMessages 按持久化参与者 id 区分己方与他人消息，他人发言转为 [From role: 名字] 的用户回合。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:725"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:728"
   },
   {
     "fact": "isolateParticipants 开启时，AI 消息缺持久化作者或缺展示身份时 getMemoryFromMessages 返回错误。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:723"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:726"
   },
   {
     "fact": "labelUserMessages 开启时，getMemoryFromMessages 给用户消息加 [From user] 前缀。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:747"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:750"
   },
   {
     "fact": "getMemoryFromMessages 把 sender 为 summary 的消息转为 SUMMARY 回合。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:751"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:755"
   },
   {
     "fact": "assistantPromptTurnsFromParts 把消息的规范 parts 原样装入单个 ASSISTANT 回合，不再转成文本协议。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:777"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785"
   },
   {
     "fact": "ToolCall 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_CALL 回合。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:777"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785"
   },
   {
     "fact": "ToolResult 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_RESULT 回合。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:777"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785"
   },
   {
     "fact": "buildReplyTag 把回复内容截断到 100 字符并加省略号。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:782"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:790"
   },
   {
     "fact": "buildAttachmentTag 对同步附件用 nodeId 拼 `VfsPath::nodePath` 地址，经 `localFilePath` 解析本机副本路径。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:831"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:839"
   },
   {
     "fact": "非本节点附件直接返回普通 attachment 标签，不读文件 Host。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:836"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:844"
   },
   {
     "fact": "直接图片附件失败时记错误日志并回退为普通附件，不中止整次发送。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:859"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:867"
   },
   {
     "fact": "直接音频附件经 buildDirectMediaAttachmentTag 生成媒体链接。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:872"
-  },
-  {
-    "fact": "直接视频附件经 buildDirectMediaAttachmentTag 生成媒体链接。",
     "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:880"
   },
   {
+    "fact": "直接视频附件经 buildDirectMediaAttachmentTag 生成媒体链接。",
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:888"
+  },
+  {
     "fact": "直接图片附件注册要求 VFS，读不到字节或文件为空时报错；经 fileResource 与 FileSource::readBytes 读取。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:916"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:924"
   },
   {
     "fact": "图片池返回 imageId 为 error 时直接图片附件注册失败。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:925"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:933"
   },
   {
     "fact": "附件属性含 id、filename、type，nodeId 非空时加 node_id。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:993"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1001"
   },
   {
     "fact": "工具路径以 /app/、/operitapp/、/mnt/、/virtual/ 开头时附件属性加 path，fileSize 大于 0 时加 size。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1005"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1013"
   },
   {
     "fact": "cancelCurrentOperation 取消最近活跃聊天的操作。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1063"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1071"
   },
   {
     "fact": "cancelOperation 把空 chatId 当作默认聊天键。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1072"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1080"
   },
   {
     "fact": "cancelOperationForId 先从注册表取走操作，无操作时直接返回 Ok。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1077"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1085"
   },
   {
     "fact": "取消时立即调用 cancellationToken.cancel()。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1090"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1098"
   },
   {
     "fact": "取消时关闭 operation.responseStream。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1104"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1112"
   },
   {
     "fact": "取消最后调用 enhancedAiService.cancelConversation 并返回其结果。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1106"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1114"
   },
   {
     "fact": "cancelAllOperations 快照当前全部操作并逐个按 id 取消。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1122"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1130"
   },
   {
     "fact": "cancelAllOperations 把各聊天的取消错误用分号连接后返回。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1127"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1135"
   },
   {
     "fact": "appendConversationReview 把对话回顾上限控制在 100 条：超限时保留前 30 条与后 70 条，中间省略并注明条数。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1150"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1158"
   },
   {
     "fact": "cleanSummarySourceMessage 对 AI 消息经 condenseAssistantMessageForReview 取回顾文本（空结果返回空串），对其他消息去掉 memory 标签块与媒体链接。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1186"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1194"
   },
   {
     "fact": "condenseAssistantMessageForReview 丢弃 Thinking 部分。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1222"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1230"
   },
   {
     "fact": "condenseAssistantMessageForReview 超过 25 段时只保留前 12 段与后 10 段并注明省略段数。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1222"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1230"
   },
   {
     "fact": "messageTimingNow 记录当前毫秒时间戳。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:191"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:192"
   },
   {
     "fact": "logMessageTiming 按“阶段 耗时=Nms”记录阶段耗时。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:204"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:205"
   },
   {
     "fact": "calculateStableContextWindow 委托 calculateStableContextWindowWithBreakdown 估算窗口，该方法经 getMemoryFromMessages 生成记忆后调用 estimateRequestWindowFromMemoryWithBreakdown。",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:660"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:663"
   },
   {
     "fact": "VFS 缺失时，newWithContext 在聊天初始化的 hostManager.vfs().expect(\"Chat runtime requires VFS\") 处直接 panic（无条件）。",

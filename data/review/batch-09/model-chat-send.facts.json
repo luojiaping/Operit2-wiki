@@ -289,23 +289,23 @@
   },
   {
     "fact": "引导不是第二次普通发送，也不获取另一个执行租约，只把文本入队到活动轮次",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1878"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1888"
   },
   {
     "fact": "活动聊天轮次拥有共享 FIFO 收件箱，provider 在已完成的工具结果之后、开始下一个模型请求之前查看该收件箱",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2584"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2615"
   },
   {
     "fact": "引导不取消在途的 provider 请求或工具调用，也不自己消费收件箱，provider 只查看待处理条目",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:268"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:273"
   },
   {
     "fact": "在已完成物理响应边界，外层聊天轮次提交当前助手段，再逐条抽干并持久化每条引导条目为各自可见的用户消息",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1580"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1590"
   },
   {
     "fact": "多条引导条目按 FIFO 顺序恰好消费一次，截止后到达的条目留给下一段",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:321"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:326"
   },
   {
     "fact": "最终回执仍标识原始用户提交，同时返回最终助手修订",
@@ -313,11 +313,11 @@
   },
   {
     "fact": "空的最终收件箱会原子关闭，之后的引导请求收到错误而不是被滞留在已完成的轮次中",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:321"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:326"
   },
   {
     "fact": "取消关闭收件箱且只丢弃尚未提交的条目",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:341"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:346"
   },
   {
     "fact": "该 Flutter/Core 控制路由不是新的插件 SDK 方法",
@@ -477,15 +477,15 @@
   },
   {
     "fact": "隔离的助手消息按其持久化 participant ID 在已认证配置 owner 下归属，其他 participant 的有序 Markdown 发言成为前缀为 [From role: name] 的用户参考上下文",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:739"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:742"
   },
   {
     "fact": "其他 participant 的 thinking、status 与工具协议被排除，群组用户输入前缀为 [From user]",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:746"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:749"
   },
   {
     "fact": "投影从最新摘要开始，不从改名卡片、重复显示名或当前群组成员推断历史作者，缺失必需作者或显示身份是错误",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:718"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:721"
   },
   {
     "fact": "最终回复后 Core 检查已配置的摘要阈值：单参与者用持久化聊天窗口（同发送前检查），多参与者才刷新会话窗口并检查每个已配置模型的阈值，超阈值调度规范摘要任务且 `autoContinue` 为 false",
@@ -505,10 +505,10 @@
   },
   {
     "fact": "`hideUserMessage` 为真时 Core 以 `HIDDEN_PLACEHOLDER` 展示模式记录用户消息，同时在持久化历史与模型上下文中保留原始 parts",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2047"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2061"
   },
   {
-    "fact": "隐藏用户行在 Flutter 转录中只显示紧凑占位符，点击打开完整原文纯文本；隐藏行省略复制、编辑重发与插件上下文菜单动作，并排除在多消息文本复制之外",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/style/common/HiddenUserMessagePlaceholder.dart:37"
+    "fact": "隐藏用户行在 Flutter 转录中只经 ChatTimelineMarker 显示紧凑占位符，点击打开完整原文纯文本；隐藏行省略复制、编辑重发与插件上下文菜单动作，并排除在多消息文本复制之外",
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/style/common/HiddenUserMessagePlaceholder.dart:10"
   }
 ]

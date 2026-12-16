@@ -349,6 +349,6 @@
 },
 {
 "fact": "Flutter 扫码确认提示 `peerQrConfirmJoinHint` 写明确认后直接连接并提交加入，无需输入配对码",
-"ref": "apps/flutter/app/lib/l10n/app_zh.arb:2958"
+"ref": "apps/flutter/app/lib/l10n/app_zh.arb:2959"
 }
 ]
