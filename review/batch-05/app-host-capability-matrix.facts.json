@@ -1292,24 +1292,24 @@
     "ref": "hosts/ios/src/serial.rs:11"
   },
   {
-    "fact": "一个 `CoreNode` 只有一个 `OperitApplication` 和一个 `HostManager`",
-    "ref": "docs/core-node-space-binding-architecture.md:494"
+    "fact": "`OperitApplication` 持有一个 `HostManager` 字段",
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:110"
   },
   {
-    "fact": "文件系统、终端、浏览器、HTTP 和平台交互都来自该节点自己的 `HostManager`",
-    "ref": "docs/core-node-space-binding-architecture.md:51"
+    "fact": "文件系统、终端、浏览器、HTTP 和平台交互槽位都挂在该节点的 `HostManager` 上",
+    "ref": "core/crates/foundation/host-api/src/HostManager.rs:151"
   },
   {
     "fact": "Host 决定实际可用的系统能力，runtime 与用户批准都不能提升 Host 权限",
-    "ref": "docs/permission-access-architecture.md:8"
+    "ref": "docs/permission-access-architecture.md:11"
   },
   {
-    "fact": "`Full` 不赋予 root、管理员权限或远端节点没有的能力",
-    "ref": "docs/permission-access-architecture.md:22"
+    "fact": "Full 模式不赋予 root、管理员权限或远端节点没有的能力",
+    "ref": "docs/permission-access-architecture.md:11"
   },
   {
-    "fact": "业务文件操作使用 `VisualFileSystem`，不得把调用方路径直接交给 `FileSystemHost`",
-    "ref": "docs/filesystem-access-boundary.md:3"
+    "fact": "`VisualFileSystem` 包住 `FileSystemHost`，以虚拟路径呈现宿主文件 API",
+    "ref": "core/crates/foundation/vfs/src/VisualFileSystem.rs:13"
   },
   {
     "fact": "环境描述符以 `fs.read`、`fs.write` 等能力标签做描述性元数据，实际执行由运行时权限与 Host 实现层负责",

@@ -2,7 +2,7 @@
 title: Host 共享实现
 module: hosts
 platforms: [android, ios, linux, macos, windows]
-sources: [hosts/common/operit-host-native-common/src/lib.rs, hosts/common/operit-host-native-common/src/DaemonHost.rs, hosts/common/operit-host-native-common/src/ManagedRuntimePty.rs, hosts/common/operit-host-native-common/src/SerialPort.rs, hosts/common/operit-host-native-common/src/ServiceDiscovery.rs, hosts/common/operit-host-native-common/src/SharedBuffer.rs, hosts/common/operit-host-native-common/src/Tcp.rs, hosts/common/operit-host-native-filesystem/src/lib.rs, hosts/common/operit-host-native-http/src/lib.rs, hosts/common/operit-host-native-storage/src/lib.rs, hosts/common/operit-host-native-terminal/src/lib.rs, hosts/common/operit-host-native-scheduler/src/lib.rs, hosts/common/operit-host-native-plugin-sdk-ipc/src/lib.rs, hosts/common/operit-host-data-rescue/src/lib.rs, hosts/common/chromium_browser.rs, hosts/common/terminal_command.rs, hosts/unix/daemon.rs, hosts/plugin-sdk-client/src/lib.rs, hosts/tests/daemon.rs, docs/data-rescue.md, apps/cli/src/rescue.rs, hosts/common/operit-host-native-common/Cargo.toml, hosts/common/operit-host-native-filesystem/Cargo.toml, hosts/common/operit-host-native-http/Cargo.toml, hosts/common/operit-host-native-storage/Cargo.toml, hosts/common/operit-host-native-terminal/Cargo.toml, hosts/common/operit-host-native-scheduler/Cargo.toml, hosts/common/operit-host-native-plugin-sdk-ipc/Cargo.toml, hosts/common/operit-host-data-rescue/Cargo.toml, hosts/apple/src/lib.rs, hosts/linux/src/lib.rs, hosts/windows/src/lib.rs, hosts/android/src/lib.rs, hosts/windows/src/tools/terminal/mod.rs, hosts/android/src/http.rs, hosts/android/src/filesystem.rs, hosts/ios/src/terminal.rs]
+sources: [hosts/common/operit-host-native-common/src/lib.rs, hosts/common/operit-host-native-common/src/DaemonHost.rs, hosts/common/operit-host-native-common/src/ManagedRuntimePty.rs, hosts/common/operit-host-native-common/src/SerialPort.rs, hosts/common/operit-host-native-common/src/ServiceDiscovery.rs, hosts/common/operit-host-native-common/src/SharedBuffer.rs, hosts/common/operit-host-native-common/src/Tcp.rs, hosts/common/operit-host-native-filesystem/src/lib.rs, hosts/common/operit-host-native-http/src/lib.rs, hosts/common/operit-host-native-storage/src/lib.rs, hosts/common/operit-host-native-terminal/src/lib.rs, hosts/common/operit-host-native-scheduler/src/lib.rs, hosts/common/operit-host-native-plugin-sdk-ipc/src/lib.rs, hosts/common/operit-host-data-rescue/src/lib.rs, hosts/common/chromium_browser.rs, hosts/common/terminal_command.rs, hosts/unix/daemon.rs, hosts/plugin-sdk-client/src/lib.rs, hosts/tests/daemon.rs, hosts/web/src/data_rescue.rs, apps/cli/src/rescue.rs, hosts/common/operit-host-native-common/Cargo.toml, hosts/common/operit-host-native-filesystem/Cargo.toml, hosts/common/operit-host-native-http/Cargo.toml, hosts/common/operit-host-native-storage/Cargo.toml, hosts/common/operit-host-native-terminal/Cargo.toml, hosts/common/operit-host-native-scheduler/Cargo.toml, hosts/common/operit-host-native-plugin-sdk-ipc/Cargo.toml, hosts/common/operit-host-data-rescue/Cargo.toml, hosts/apple/src/lib.rs, hosts/linux/src/lib.rs, hosts/windows/src/lib.rs, hosts/android/src/lib.rs, hosts/windows/src/tools/terminal/mod.rs, hosts/android/src/http.rs, hosts/android/src/filesystem.rs, hosts/ios/src/terminal.rs]
 date: 2026-11-11
 ---
 
@@ -251,7 +251,7 @@ StorageLease 的 `acquire` 在维护模式取独占锁、在普通模式取共�
 普通启动时若 `data-rescue/commit.json` 存在则拒绝启动（`hosts/common/operit-host-data-rescue/src/lib.rs:38`）。
 NativeRescueSession 的 `open` 不解析启动配置即取得独占维护访问（`hosts/common/operit-host-data-rescue/src/lib.rs:70`）。
 NativeRescueSession 的 `open_file_secrets` 启用 CLI profile-file 密钥契约（`hosts/common/operit-host-data-rescue/src/lib.rs:77`）。
-启动描述返回体中标注布局 `operit.files.v1`（`hosts/common/operit-host-data-rescue/src/lib.rs:118`）。
+启动描述返回体中标注布局 `operit.files.v1`（`hosts/common/operit-host-data-rescue/src/lib.rs:119`）。
 NativeRescueHost 的 `layout` 返回 `operit.files.v1`（`hosts/common/operit-host-data-rescue/src/lib.rs:673`）。
 `RescueRoots` 包含 `runtime_root`、`workspace_root` 与可选的 `cli_config_root`（`hosts/common/operit-host-data-rescue/src/lib.rs:48`）。
 `SECRET_KEYS` 只注册两项密钥（`core/crates/persistence/rescue/src/secrets.rs:9`）。
@@ -263,12 +263,12 @@ NativeRescueHost 的 `resume_restore` 只恢复已持久化的发布计划（`ho
 NativeRescueHost 的 `discard_restore` 拒绝丢弃已发布导入的日志（`hosts/common/operit-host-data-rescue/src/lib.rs:931`）。
 导出前若存在未完成导入，`list_files` 直接拒绝（`hosts/common/operit-host-data-rescue/src/lib.rs:682`）。
 
-### 数据救援、CLI rescue 与 docs/data-rescue.md 的关系
+### 数据救援与 CLI rescue 的关系
 
-数据救援入口独立运行，不依赖 Core、SQLite、插件加载、常规启动解析或用户偏好（`docs/data-rescue.md:3`）。
-CLI 入口为 `operit2 rescue describe`、`export`、`inspect`、`import` 或 `resume`（`docs/data-rescue.md:14`）。
-原生归档用 `operit.files.v1` 布局，浏览器存储用独立的 `operit.browser.v1` 布局（`docs/data-rescue.md:20`）。
-原生与浏览器归档在本版本中故意不互通（`docs/data-rescue.md:44`）。
+数据救援入口独立运行，不依赖 Core、SQLite、插件加载、常规启动解析或用户偏好（`apps/cli/src/rescue.rs:1`）。
+CLI 入口为 `operit2 rescue describe`、`export`、`inspect`、`import` 或 `resume`（`apps/cli/src/rescue.rs:85`）。
+原生归档用 `operit.files.v1` 布局，浏览器存储用独立的 `operit.browser.v1` 布局（`hosts/common/operit-host-data-rescue/src/lib.rs:119`、`hosts/web/src/data_rescue.rs:60`）。
+原生与浏览器归档使用不同布局，浏览器物理存储与原生目录发布相互独立（`hosts/web/src/data_rescue.rs:60`）。
 CLI rescue 入口不启动 Core、不打开 SQLite（`apps/cli/src/rescue.rs:1`）。
 CLI rescue 帮助列出 describe、export、inspect、import、resume 五条命令（`apps/cli/src/rescue.rs:85`）。
 CLI rescue 的 import 要求 `--confirm`（`apps/cli/src/rescue.rs:150`）。
@@ -360,7 +360,7 @@ operit-host-data-rescue 的 crate 文档称其为 `Native Host boundary for offl
 - `hosts/unix/daemon.rs`
 - `hosts/plugin-sdk-client/src/lib.rs`
 - `hosts/tests/daemon.rs`
-- `docs/data-rescue.md`
+- `hosts/web/src/data_rescue.rs`
 - `apps/cli/src/rescue.rs`
 - `hosts/common/operit-host-native-common/Cargo.toml`
 - `hosts/common/operit-host-native-filesystem/Cargo.toml`

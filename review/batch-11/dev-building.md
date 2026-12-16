@@ -15,7 +15,7 @@ date: 2026-11-11
 - 仓库布局：`core/crates` 是共享 Rust 运行时 crate。`BUILDING.md:12`
 - 仓库布局：`hosts` 是原生宿主实现。`BUILDING.md:13`
 - 仓库布局：`tools/release` 是发布构建与发布脚本。`BUILDING.md:14`
-- 仓库布局：`docs/release-versioning.md` 定义版本、tag、通道与资产命名规则。`BUILDING.md:15`
+- 仓库布局：`tools/release/RELEASE_SPEC.md` 定义版本、tag、通道与资产命名规则。`BUILDING.md:15`
 - 构建脚本入口见 [[tools-build-scripts|构建脚本入口]]，发布流程见 [[tools-release|发布流程]]，tools 总览见 [[tools-overview|tools 总览]]。`BUILDING.md:3`
 
 ## AI 速览
@@ -155,7 +155,7 @@ date: 2026-11-11
 - `publish_dist.py --check-only` 只校验 staging 文件与 GitHub 凭据而不上传。`BUILDING.md:581`
 - `publish_dist.py --draft` 以草稿形式发布 staging 文件。`BUILDING.md:587`
 - 构建发布脚本从 `apps/cli/Cargo.toml`、`core/crates/operit-runtime/Cargo.toml` 与 `apps/flutter/app/pubspec.yaml` 读取版本。`BUILDING.md:593`
-- 版本、tag、构建号与更新器资产规则定义在 `docs/release-versioning.md`。`BUILDING.md:601`
+- 版本、tag、构建号与更新器资产规则定义在 `tools/release/RELEASE_SPEC.md`。`BUILDING.md:601`
 
 ### 本地 CLI 检查
 
@@ -298,7 +298,7 @@ date: 2026-11-11
 - `tools/release/secrets/android-signing.properties` — Android 发布签名文件。`BUILDING.md:107`
 - `tools/release/secrets/operit2-release.keystore` — Android 发布 keystore，保存在 git 之外并备份。`BUILDING.md:647`
 - `tools/release/secrets/ohos-signing/ohos-signing.properties` — OpenHarmony 发布签名材料。`BUILDING.md:897`
-- `docs/release-versioning.md` — 版本、tag、构建号与更新器资产规则的定义文件。`BUILDING.md:601`
+- `tools/release/RELEASE_SPEC.md` — 版本、tag、构建号与更新器资产规则的定义文件。`BUILDING.md:601`
 - `requiredOperitAndroidRuntimeLibraries` — 缺失 Android 运行时产物时失败的 Gradle 检查。`BUILDING.md:678`
 - `liboperit_busybox.so`、`liboperit_proot.so`、`rootfs.tar.gz.bin` — CI 产生且要求 WSL 的 Android 运行时产物。`BUILDING.md:678`
 - `OperitArm64.xcframework` — iOS 运行时构建产物之一。`BUILDING.md:234`

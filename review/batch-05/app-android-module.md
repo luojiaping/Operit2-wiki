@@ -210,7 +210,7 @@ uninstall.sh 仅调用 operit-host-ctl stop 停止 Core（`apps/android-module/p
 11. 开机 service.sh 启动 operit-host-ctl start（`apps/android-module/package/service.sh:6`）。
 12. `supervise` 等待 `sys.boot_completed` 与 `sys.user.0.ce_available` 就绪（`apps/android-module/package/operit-host-ctl:61`）。
 13. `supervise` 用 `app_process` 启动 `ModuleMain`（`apps/android-module/package/operit-host-ctl:75`）。
-14. 模块入口加载 `liboperit_flutter_bridge.so` 并调用 `runRuntime`（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:17`）。
+14. 模块入口加载 `liboperit_flutter_bridge.so` 并调用 `runRuntime`（`apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:20`）。
 15. 特权生命周期入口校验进程 euid 为 0（`apps/android-module/src/Runtime.rs:290`）。
 16. `run` 以 `run/core.lock` 加排他锁（`apps/android-module/src/Runtime.rs:309`）。
 17. run_core 经 `prepare_environment` 部署 rootfs 与运行时环境（`apps/android-module/src/Runtime.rs:169`）。

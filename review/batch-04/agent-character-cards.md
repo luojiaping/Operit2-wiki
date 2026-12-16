@@ -80,7 +80,7 @@ date: 2026-11-11
 - 插件注册 `chat.configuration.delete` 公开 API，Core 删会话后用它释放插件侧绑定。(plugins/packages/buildin/character_cards/src/public-api.ts:123)
 - `chatConfigurationDeleteApi` 只接受 host 调用方；无绑定时直接返回已删除，不报错。(plugins/packages/buildin/character_cards/src/public-api.ts:83)
 - `deleteChatBinding` 删 `binding_` 键并报告该绑定是否真实存在过。(plugins/packages/buildin/character_cards/src/storage/chats.ts:128)
-- Core 删会话后经该 API 释放插件绑定，历史快照仍保留，Core 不直接调绑定业务 API。(plugins/packages/buildin/character_cards/README.md:212)
+- Core 删会话后经该 API 释放插件绑定，历史快照仍保留，Core 不直接调绑定业务 API。(plugins/packages/buildin/character_cards/README.md:211)
 - `chatsForMemoryOwner` 反查属于某记忆 owner 的全部绑定聊天。(plugins/packages/buildin/character_cards/src/storage/chats.ts:58)
 
 ### 角色提示词如何组装进对话
@@ -106,8 +106,8 @@ date: 2026-11-11
 - 卡片未指定 TTS 配置时用请求的默认 TTS 配置。(plugins/packages/buildin/character_cards/src/domain.ts:340)
 - 执行数据 `ExecutionData` 含 version、selection、promptFunctionType、primaryOwnerKey、profile 与 participants。(plugins/packages/buildin/character_cards/src/chat-markers.ts:13)
 - 单卡执行要求恰好一个参与者且其 id 等于卡片 id。(plugins/packages/buildin/character_cards/src/chat-markers.ts:117)
-- 群组执行把身份约束与有序成员名加进各参与者的提示词，同一档案冻结进消息快照。(plugins/packages/buildin/character_cards/README.md:204)
-- 单卡执行只用卡片自己的 authored 提示词。(plugins/packages/buildin/character_cards/README.md:207)
+- 群组执行把身份约束与有序成员名加进各参与者的提示词，同一档案冻结进消息快照。(plugins/packages/buildin/character_cards/README.md:203)
+- 单卡执行只用卡片自己的 authored 提示词。(plugins/packages/buildin/character_cards/README.md:206)
 
 ### 角色卡与主题配置的关系
 

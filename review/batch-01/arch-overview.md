@@ -2,7 +2,7 @@
 title: 整体架构（总览）
 module: arch
 platforms: [all]
-sources: [README.md, docs/core-node-space-binding-architecture.md, core/CRATE_BOUNDARIES.md, core/crates/node/peer-link/Cargo.toml, core/crates/node/runtime/Cargo.toml, core/crates/runtime/application/Cargo.toml, core/crates/application/core/Cargo.toml, core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs, core/crates/foundation/model/src/ModelConfigData.rs, core/crates/persistence/store/src/PreferencesDataStore.rs, core/crates/node/runtime/src/SpacePersistenceSyncService.rs]
+sources: [README.md, docs/core-node-space-binding-architecture.md, core/CRATE_BOUNDARIES.md, core/crates/application/core/src/lib.rs, core/crates/node/runtime/src/CoreNodeRouter.rs, core/crates/node/runtime/src/SpacePersistenceSyncService.rs, core/crates/foundation/link/src/protocol.rs, core/crates/persistence/store/src/CoreSpaceStore.rs, core/crates/persistence/store/src/CoreNodeBindingStore.rs, core/crates/command/core/src/link.rs]
 date: 2026-11-11
 ---
 
@@ -24,109 +24,113 @@ Space 组织节点间的协作与持久化同步，Binding 记录哪个节点继
 
 ## AI 速览
 
-- `CoreNode` — 运行 Operit Core 的应用实例（`docs/core-node-space-binding-architecture.md:42`）
-- `Space` — 节点成员、路由与持久化同步的范围（`docs/core-node-space-binding-architecture.md:28`）
-- `Binding` — key 对应的下一次路由执行由哪个 CoreNode 完成（`docs/core-node-space-binding-architecture.md:146`）
-- `OperitApplication` — CoreNode 内的应用本体（`docs/core-node-space-binding-architecture.md:44`）
-- `LocalCoreProxy` — CoreNode 内的本地代理（`docs/core-node-space-binding-architecture.md:45`）
+- `CoreNode` — 运行 Core 的实例，使用所在设备的 Host 能力（`docs/core-node-space-binding-architecture.md:10`）
+- `Space` — 定义成员和协作范围，加入不自动获得存储或系统权限（`docs/core-node-space-binding-architecture.md:9`）
+- `Binding` — 把业务对象绑定到节点和执行代次，决定谁推进下一步（`docs/core-node-space-binding-architecture.md:11`）
+- `OperitApplication` — CoreNode 内的应用本体，持有 HostManager 与聊天运行时（`core/crates/runtime/application/src/core/application/OperitApplication.rs:108`）
+- `LocalCoreProxy` — 本地类型化代理，持有 OperitApplication（`core/crates/proxy/local/src/lib.rs:37`）
 - `HostManager` — 拥有活跃 host 能力集与生命周期侧 host 句柄（`core/CRATE_BOUNDARIES.md:140`）
-- `CoreNodeRouter` — 本机请求路由入口（`docs/core-node-space-binding-architecture.md:353`）
-- `SpacePersistenceSyncService` — CoreNode 启动后长期运行的持久化同步服务（`docs/core-node-space-binding-architecture.md:207`）
-- `RoutedLink` — Peer Link 转发的外层封装（`docs/core-node-space-binding-architecture.md:294`）
+- `CoreNodeRouter` — 本机请求路由入口，处理 Binding 与 Space 路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:65`）
+- `SpacePersistenceSyncService` — CoreNode 启动后变更触发的持久化同步服务（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`）
+- `RoutedCoreRequest<T>` — Peer Link 转发的路由信封（旧架构文档称 RoutedLink）（`core/crates/foundation/link/src/protocol.rs:1030`）
 - `operit-runtime` — 父编排 crate，拥有应用启动与服务装配（`core/CRATE_BOUNDARIES.md:41`）
 - `operit-host-api` — host 能力 trait 与 HostManager 的边界（`core/CRATE_BOUNDARIES.md:9`）
 
-主入口：本地 App 始终首先进入本机 CoreNodeRouter；CLI 提供配对、发现、连接、会话、传输方式与 Space 成员管理入口（`README.md:48`）。
+主入口：本地 App 经 `LocalCoreProxy` 进入本机 Core，跨节点请求经 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:218` `core/crates/node/runtime/src/CoreNodeRouter.rs:65`）。
 
-数据流向一句话：持久化业务数据经 SpacePersistenceSyncService 在获准成员间持续同步（`docs/core-node-space-binding-architecture.md:207`），实时调用经 RoutedLink 转发到 Binding 指定的 CoreNode（`docs/core-node-space-binding-architecture.md:299`）。
+CLI 提供配对、发现、连接、会话、传输方式与 Space 成员管理入口（`README.md:44`），link 命令面含 code、inspect、pair-start、pair-code、pair-finish、pair-cancel、connect、endpoint-set 与 host（`core/crates/command/core/src/link.rs:100`）。
+
+数据流向一句话：持久化业务数据经 `SpacePersistenceSyncService` 在获准成员间持续同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`），实时调用经 `RoutedCoreRequest<T>` 转发到 Binding 指定的 CoreNode（`core/crates/foundation/link/src/protocol.rs:1030`）。
 
 ## 核心机制
 
 ### 核心概念与执行模型
 
-执行模型只包含 `CoreNode` 与 `Binding` 两个概念（`docs/core-node-space-binding-architecture.md:24`）。
+执行归属由 `CoreNode`（能在哪里执行）与 `Binding`（谁推进下一步）回答，`Space` 只定义成员和协作范围（`docs/core-node-space-binding-architecture.md:10`）。
 
-`Space` 是节点成员、路由与持久化同步的范围，不是执行容器，不拥有 Agent、聊天或运行时（`docs/core-node-space-binding-architecture.md:28`）。
+`Space` 定义成员和协作范围，不是执行容器，不拥有 Agent、聊天或运行时（`docs/core-node-space-binding-architecture.md:9`）。
 
-架构中不引入 Chat Core、Agent Core、`Env`、`Placement`、`Lease`、`Circuit`、`Capability` 或远程数据放置 `Ownership` 模型（`docs/core-node-space-binding-architecture.md:34`）。
+架构把协作范围、执行位置与下一步执行者拆为 `Space`、`CoreNode`、`Binding` 三个问题，不另设远程数据放置模型（`docs/core-node-space-binding-architecture.md:10`）。
 
-`CoreNode` 由 `nodeId`、`OperitApplication`、`LocalCoreProxy`、`HostManager` 组成（`docs/core-node-space-binding-architecture.md:44`）。
+一棵 Core 树由 `CoreApplication` 持有：`LocalCoreProxy`（内含 OperitApplication 与 HostManager）、`CoreNodeRouter` 与访问服务（`core/crates/application/core/src/lib.rs:70` `core/crates/proxy/local/src/lib.rs:37`）。
 
-每个 `CoreNode` 只有一个 `OperitApplication` 和一个 `HostManager`（`docs/core-node-space-binding-architecture.md:494`）。
+CoreApplication 的 `start` 只创建一个 `OperitApplication` 并装入 `LocalCoreProxy`，HostManager 由配置传入该应用（`core/crates/application/core/src/lib.rs:84`）。
 
-`CoreNode` 之间地位对等，服务监听方、连接发起方与请求执行方只是一次连接或调用中的角色（`docs/core-node-space-binding-architecture.md:57`）。
+Space 内节点地位对等，监听连接、发起调用、保存数据和执行任务是不同角色，不能由其中一个推出其余三个（`README.md:21` `docs/core-node-space-binding-architecture.md:13`）。
 
-`Space` 由 `spaceId` 与 `members` 组成，members 是 nodeId 的集合（`docs/core-node-space-binding-architecture.md:64`）。
+`CoreSpace` 由 `spaceId`、`spaceName`、`spaceRevision` 与 `members` 组成，members 是 nodeId 字符串集合（`core/crates/persistence/store/src/CoreSpaceStore.rs:24`）。
 
-`Space` 只负责三件事：确定协作范围、确定哪些已认证连接可承载 Space 流量、确定持久化数据在哪些 `CoreNode` 间持续同步（`docs/core-node-space-binding-architecture.md:69`）。
+`Space` 定义成员和协作范围；获准提供存储的成员复制业务数据，加入空间不自动获得存储或系统权限（`docs/core-node-space-binding-architecture.md:13`）。
 
-`Space` 不表达执行位置，也不表达数据归属（`docs/core-node-space-binding-architecture.md:77`）。
+`Space` 不表达执行位置，也不表达数据归属；切换执行者只改变后续执行权，不搬迁副本（`docs/core-node-space-binding-architecture.md:11`）。
 
-配对完成后不会自动加入设备空间（`docs/core-node-space-binding-architecture.md:93`）。
+配对不是 Space 准入，配对完成后不会自动加入设备空间（`core/crates/node/runtime/README.md:19`）。
 
-`Binding` 由 `key`、`nodeId`、`generation` 组成，只表达 key 对应的下一次路由执行由哪个 `CoreNode` 完成（`docs/core-node-space-binding-architecture.md:146`）。
+`CoreNodeBindingRecord` 由 `key`、`nodeId`、`generation` 组成，只表达 key 对应的下一次路由执行由哪个 CoreNode 完成（`core/crates/persistence/store/src/CoreNodeBindingStore.rs:82`）。
 
-`Binding` 不表示业务数据位于目标节点；聊天路由直接使用现有 `chatId` 作为 key（`docs/core-node-space-binding-architecture.md:151`）。
+聊天路由直接使用现有 `chatId` 作为 Binding key；`Binding` 不表示业务数据位于目标节点（`core/crates/runtime/application/src/services/ChatServiceCore.rs:886`）。
 
-每次比较写入成功后 `generation` 单调递增，同时标识目标节点即将执行的 continuation（`docs/core-node-space-binding-architecture.md:176`）。
+`compareAndSet` 比较写入成功后 `generation` 递增一；旧执行者观察到代次变化就不能再发起下一轮（`core/crates/persistence/store/src/CoreNodeBindingStore.rs:185` `core/crates/persistence/store/src/CoreNodeBindingStore.rs:214`）。
 
-`list_core_nodes` 只读取本机已经同步的 Space 成员视图（`docs/core-node-space-binding-architecture.md:164`）。
+`list_core_nodes` 读取本机 Space 成员视图，并结合活跃 Peer 路由计划计算每个成员的可达性（`core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:815` `core/crates/node/runtime/src/CoreNodeRouter.rs:1693`）。
 
-`switch_core` 在调用时按同一份路由视图校验目标，目标不是 Space 成员或当前不可达时工具直接返回失败（`docs/core-node-space-binding-architecture.md:169`）。
+`switch_core` 在调用时按同一份路由视图校验目标，目标不是可达的 Space 成员或不能承载 Core 执行时工具直接返回失败（`core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:820` `core/crates/tool/services/src/tools/ToolRegistration.rs:1498`）。
 
 ### 两条独立的数据路径
 
 持久化同步与实时传输是两条独立路径。
 
-`SpacePersistenceSyncService` 是 CoreNode 启动后长期运行的服务，经认证路由与可达成员持续交换本地操作日志和向量时钟（`docs/core-node-space-binding-architecture.md:207`）。
+`SpacePersistenceSyncService` 是 CoreNode 启动后变更触发的服务，经认证路由与可达成员交换操作日志与同步时钟（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`）。
 
-内置 `admin`、`user`、`relay` 角色均具有 `storage.provide`；业务副本同步只在双方具备 storage.provide 且实际提供 Core 存储服务时运行（`docs/core-node-space-binding-architecture.md:190`）。
+内置 `admin` 角色为通配能力，`user` 与 `relay` 显式含 `storage.provide`；业务副本同步只在双方均获 storage.provide 且实际提供 Core 存储服务时运行（`core/crates/persistence/store/src/NetworkControlStore.rs:1240` `core/crates/node/runtime/src/peer/sync_dispatch.rs:118`）。
 
-具备存储复制授权、处于正常变更门控状态的可达成员在每个同步周期使用 `syncClockDigest` 探针判断是否需要完整交换（`docs/core-node-space-binding-architecture.md:223`）。
+本地状态摘要先发布偏好 outbox，再取 `syncClockDigest` 摘要作为本机变化信号，供门控判断是否需要完整交换（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:723`）。
 
 同步门控先处理退避、待处理工作与失败重试，退避未到期时本轮跳过（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:783`）。
 
-未获存储复制授权的成员走 `authority_only` 分支，不调用 `probeRemoteClockSummary`，直接继续控制交换（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:798`）。
+未获存储复制授权的成员走 `authority_only` 分支，不调用 `probeRemoteClockSummary`，直接继续控制交换（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:801`）。
 
 只有正常存储复制门控分支才调用 `probeRemoteClockSummary`，经 `PeerSyncMethod::SyncClockDigest` 读取对端时钟摘要（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:829`）。
 
-同步页单侧一页最多 `DEFAULT_SYNC_PAGE_BYTES`（4 MiB）（`docs/core-node-space-binding-architecture.md:238`）。
+同步页单侧一页最多 `DEFAULT_SYNC_PAGE_BYTES`（8 MiB）（`core/crates/persistence/store/src/SyncOperationStore.rs:41`）。
 
-下列数据保持节点本地，不进入 Space 持久化同步：CoreNode 身份私钥、两两配对密钥和 session、`HostManager` 平台状态、本机监听地址、本机平台能力与临时交互句柄（`docs/core-node-space-binding-architecture.md:263`）。
+下列数据保持节点本地，不进入 Space 持久化同步：CoreNode 身份与私钥、两两配对密钥和 session、HostManager 平台状态、本机监听地址、本机平台能力与临时交互句柄（`README.md:129` `core/crates/persistence/store/src/CoreNodeIdentityStore.rs:120`）。
 
-实时传输承载 Core call、Core watch、Core push、stream event、Agent turn continuation、Host interaction response、Space 路由控制消息（`docs/core-node-space-binding-architecture.md:279`）。
+实时传输的线协议只有 `Call`、`Watch`、`Push` 三族，承载 Core 调用、订阅事件、流式输入、Agent continuation 与 Space 路由控制消息（`core/crates/foundation/link/README.md:8`）。
 
-实时传输不负责复制持久化业务数据；实时 continuation 要求的同步时钟只是交接屏障，不表示数据迁移（`docs/core-node-space-binding-architecture.md:285`）。
+实时 Link 承载结果流，离线后可恢复的事实由持久化同步保证；收到交接消息本身不能推进同步时钟（`docs/core-node-space-binding-architecture.md:20` `docs/core-node-space-binding-architecture.md:30`）。
 
-`requiredClock` 是持久化同步屏障；execution generation 来自 Binding 比较写入（`docs/core-node-space-binding-architecture.md:412`）。
+交接前先同步路由元数据，再以当前 owner 为期望比较写入 Binding；execution generation 来自该比较写入（`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1188` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193`）。
 
 ### 路由与转发
 
-`RoutedLink` 由 `spaceId`、`targetNodeId`、`ttl`、`payload` 组成（`docs/core-node-space-binding-architecture.md:299`）。
+`RoutedCoreRequest<T>` 由 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload` 组成（`core/crates/foundation/link/src/protocol.rs:1033`）。
 
-外层不携带 `chatId`、`Binding`、`envId`、文件路径或 Host 配置（`docs/core-node-space-binding-architecture.md:299`）。
+外层字段只有上述六项，不携带 chatId、envId、文件路径或 Host 配置；`SpaceBinding` 变体表示在相邻 Space 路由器解析 `Binding`（`core/crates/foundation/link/src/protocol.rs:1033` `core/crates/foundation/link/src/protocol.rs:1023`）。
 
-每个 CoreNode 保存 Space 拓扑，第一跳必须是当前活跃且获准承载该 Space 流量的直接 Peer Link（`docs/core-node-space-binding-architecture.md:317`）。
+每个 CoreNode 保存 Space 拓扑记录，转发时第一跳取活跃且获准承载该 Space 流量的直接 Peer（`core/crates/persistence/store/src/CoreSpaceStore.rs:117` `core/crates/node/runtime/src/CoreNodeRouter.rs:756`）。
 
-`ttl` 每转发一次减一；无有效路径、TTL 用尽或目标不属于 Space 时属于路由失败（`docs/core-node-space-binding-architecture.md:326`）。
+转发时 `ttl` 减一；ttl 为零、目标不属于 Space 或无活跃路径时属于路由失败（`core/crates/node/runtime/src/CoreNodeRouter.rs:748` `core/crates/node/runtime/src/CoreNodeRouter.rs:736`）。
 
-本地 App 始终首先进入本机 `CoreNodeRouter`（`docs/core-node-space-binding-architecture.md:353`）。
+本地 App 经 `LocalCoreProxy` 进入本机 Core，跨节点请求再经本机 `CoreNodeRouter` 路由（`core/crates/application/core/src/lib.rs:218` `core/crates/node/runtime/src/CoreNodeRouter.rs:65`）。
 
-只有模型执行、工具循环、取消当前执行与实时执行状态进入 Binding 路由；聊天历史读取、配置编辑等持久化数据操作在本地 Core 执行（`docs/core-node-space-binding-architecture.md:367`）。
+带 `Binding` 注解的方法（聊天发送、恢复、取消、本地推理、ToolPkg 路由等）进入 Binding 路由；未注解的方法留在本地 Core 执行（`core/crates/runtime/application/src/services/ChatServiceCore.rs:886`）。
 
-请求类型由真实 Core 方法上的 `operit_core_route` 注解声明，经 typed Core codegen 生成；未标注的方法始终留在本地 Core（`docs/core-node-space-binding-architecture.md:376`）。
+请求类型由真实 Core 方法上的 `operit_core_route` 注解声明，经 codegen 生成 `GeneratedSpaceRoute` 路由表（`core/crates/node/route-macros/src/lib.rs:101` `core/crates/node/runtime/src/lib.rs:28`）。
 
 ### 工具边界切换 CoreNode
 
-切换 `CoreNode` 的边界是工具调用已完成、工具结果已持久化、下一轮模型请求尚未发起（`docs/core-node-space-binding-architecture.md:390`）。
+切换执行节点的边界是工具结果已持久化、下一轮模型请求尚未发起（`docs/core-node-space-binding-architecture.md:17`）。
 
 任务交接的边界是工具结果已持久化且下一轮模型请求尚未开始；交接不移动进行中的模型请求、终端进程或浏览器会话（`README.md:23`）。
 
-每轮模型请求开始前，CoreNode 必须确认 Binding(chatId) 指向自己；只有当前执行节点能够提交 Agent 发起的切换（`docs/core-node-space-binding-architecture.md:431`）。
+Binding 路由段以 nodeId 与 `generation` 双重确认仍为当前段（`bindingStillCurrent`）；Agent 发起的切换以当前 owner 为期望提交，离线接管是另一条路径（`core/crates/node/runtime/src/CoreNodeRouter.rs:1673`）。
 
-每一跳只接受已配对 Peer 的签名流量（`docs/core-node-space-binding-architecture.md:475`）。
+每一跳的 `previousNodeId` 必须来自运行时认证，收到信封后验证上一跳、原始发起者与目标均为该 Space 成员（`core/crates/node/runtime/src/CoreNodeRouter.rs:1920` `core/crates/node/runtime/src/CoreNodeRouter.rs:803`）。
 
-Space 把多个已配对 CoreNode 组成同一个持续同步网络；Binding 决定一个聊天的下一步在哪个 CoreNode 执行；实时转发层把现有 Link 调用和 Agent continuation 送到该节点（`docs/core-node-space-binding-architecture.md:508`）。
+`Space` 定义协作范围；`Binding` 把业务对象绑定到节点和执行代次（`docs/core-node-space-binding-architecture.md:11`）。
+
+入口节点保持一条逻辑响应流，按新 Binding 接入下一段执行（`docs/core-node-space-binding-architecture.md:30`）。
 
 ### 平台入口与能力边界
 
@@ -148,9 +152,11 @@ Web Access 让浏览器访问正在运行的 CoreNode，打开页面不会自动
 
 WebAssembly/browser Host 是浏览器运行时的本地能力边界，与 Web Access 是两条不同工程路径（`README.md:101`）。
 
-能力模型从外到内分四层：App Runtime Sandbox 与 Host Authorization（`README.md:116`）。
+能力模型从外到内分四层：外层两层是 App Runtime Sandbox 与 Host Authorization（`README.md:113`）。
 
-AI Capability Limit（Disabled、ReadOnly、WorkspaceWrite、Full 四档）与 User Tool Approval（`README.md:119`、`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:15`）。
+第三层是 AI Capability Limit（`Disabled`、`ReadOnly`、`WorkspaceWrite`、`Full` 四档）（`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:15`）。
+
+第四层是 User Tool Approval（`README.md:122`）。
 
 Space 成员资格不授予其他节点读取本机文件、使用本机终端或获得管理员/root 能力（`README.md:128`）。
 
@@ -168,7 +174,7 @@ Space 偏好存储构造时创建同步日志 `SyncOperationStore`（`core/crate
 
 `localStateSummary` 调用 `publishPreferenceOutboxes` 发布偏好同步 outbox（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:723`）。
 
-偏好（`preferences`）属于 Space 持久化同步的载荷类别（`docs/core-node-space-binding-architecture.md:210`）。
+偏好（`preferences`）是 Space 持久化同步的操作域（`core/crates/persistence/store/src/PreferencesDataStore.rs:1827`）。
 
 因此 Provider 凭证存在随配置同步的路径，不能与设备身份、配对密钥及 OS 权限统称为“不复制”。
 
@@ -210,25 +216,25 @@ Space 偏好存储构造时创建同步日志 `SyncOperationStore`（`core/crate
 
 两个 proxy crate 都不拥有运行时行为、host 实现、provider 逻辑、工具逻辑或存储（`core/CRATE_BOUNDARIES.md:187`）。
 
-架构文档 §8 的模块对照表使用目录式写法，本页按下表核对为当前 crate 名。
+旧架构文档的模块对照表已随文档缩减删除，下表按当前 crate 名与职责核对。
 
-node/peer-link 对应当前 crate `operit-peer-link`（`core/crates/node/peer-link/Cargo.toml:2`）。
+node/peer-link 目录对应当前 crate `operit-peer-link`（`core/crates/node/peer-link/Cargo.toml:2`）。
 
-node/runtime 对应当前 crate `operit-node-runtime`（`core/crates/node/runtime/Cargo.toml:2`）。
+node/runtime 目录对应当前 crate `operit-node-runtime`（`core/crates/node/runtime/Cargo.toml:2`）。
 
-runtime/application 对应当前 crate `operit-runtime`（`core/crates/runtime/application/Cargo.toml:2`）。
+runtime/application 目录对应当前 crate `operit-runtime`（`core/crates/runtime/application/Cargo.toml:2`）。
 
-application/core 对应当前 crate `operit-core-application`（`core/crates/application/core/Cargo.toml:2`）。
+application/core 目录对应当前 crate `operit-core-application`（`core/crates/application/core/Cargo.toml:2`）。
 
-| 模块（现名） | 职责 | 架构文档 §8 写法 |
+| 模块（现名） | 职责 | 目录式写法 |
 | --- | --- | --- |
-| operit-store | 操作日志、收据、`Binding` 与各存储 owner 的提交；拓扑记录与确定性路由计算（`docs/core-node-space-binding-architecture.md:457`） | `operit-store` |
-| operit-link | `Call`、`Watch`、`Push`、事件、错误和流的协议契约（`docs/core-node-space-binding-architecture.md:458`） | `operit-link` |
-| operit-peer-link | 认证连接承载、心跳、请求关联和连接生命周期（`docs/core-node-space-binding-architecture.md:459`） | `node/peer-link` |
-| operit-node-runtime | 配对与成员策略、`CoreNodeRouter`、逐跳转发、共享 Watch 与同步调度（`docs/core-node-space-binding-architecture.md:460`） | `node/runtime` |
-| operit-proxy-local | 本机类型化代理与业务分发（`docs/core-node-space-binding-architecture.md:461`） | `operit-proxy-local` |
-| operit-runtime | 单节点业务运行时、模型工具循环与 handoff（`docs/core-node-space-binding-architecture.md:462`） | `runtime/application` |
-| operit-core-application | 组装 Core、Proxy、Node 与 Host 的应用树（`docs/core-node-space-binding-architecture.md:463`） | `application/core` |
+| operit-store | 操作日志、收据、Binding 与各存储 owner 的提交；拓扑记录与确定性路由计算（`core/CRATE_BOUNDARIES.md:15` `core/crates/persistence/store/src/CoreNodeBindingStore.rs:82`） | `operit-store` |
+| operit-link | `Call`、`Watch`、`Push` 三族线协议，含事件、错误和流的契约（`core/crates/foundation/link/README.md:8`） | `operit-link` |
+| operit-peer-link | transport-only 承载契约，只搬运标准 Link 操作，不做配对、授权、路由或持久化（`core/crates/node/peer-link/src/lib.rs:2`） | node/peer-link |
+| operit-node-runtime | 路由、配对、认证会话、Space 成员资格、Peer 连接生命周期与同步调度（`core/crates/node/runtime/README.md:3`） | node/runtime |
+| operit-proxy-local | 本机类型化代理生成与本地分发（`core/CRATE_BOUNDARIES.md:45`） | `operit-proxy-local` |
+| operit-runtime | 父编排 crate，拥有应用启动、服务装配与聊天服务生命周期（`core/CRATE_BOUNDARIES.md:41`） | runtime/application |
+| operit-core-application | `CoreApplication` 组装 Core、Proxy、Node 与 Host 的应用树（`core/crates/application/core/src/lib.rs:70`） | application/core |
 
 ## 关键符号
 
@@ -237,13 +243,13 @@ application/core 对应当前 crate `operit-core-application`（`core/crates/app
 - `operit-model` — runtime、store、tools、providers、proxy 生成与 host-facing DTO 共用的数据结构（`core/CRATE_BOUNDARIES.md:13`）
 - `operit-store` — 持久化层，含 DAO/repository 代码、偏好存储、SQLite/ObjectBox 风格 helper、同步存储与存储 host 注册（`core/CRATE_BOUNDARIES.md:15`）
 - `operit-plugin-sdk` — 可发布的插件契约、独立 JavaScript 包解析与管理、固定 JavaScript 工具 API、Compose DSL、`ToolPkg` 归档解析/加载、完整包查询、hook 分发与 JavaScript 执行契约（`core/CRATE_BOUNDARIES.md:17`）
-- `operit-plugin-theme` — 只含运行时无关的 theme v1 schema；只依赖公共生态 crate；不做 I/O、Host 调用、运行时启动、插件执行、持久化或主题应用（`core/CRATE_BOUNDARIES.md:20`）
+- `operit-plugin-theme` — 只含运行时无关的 theme v1 schema；只依赖公共生态 crate；不做 I/O、Host 调用、运行时启动、插件执行、持久化或主题应用（`core/CRATE_BOUNDARIES.md:21`）
 - `operit-tools` — 工具系统，含内置工具、`ToolPkg`、`MCP`、skill 包、权限感知工具注册、包生命周期管理、工具执行元数据与工具侧运行时支持 trait（`core/CRATE_BOUNDARIES.md:27`）
 - `operit-local-models` — 本地模型清单、已装模型注册表契约、存储路径 helper 与本地 STT/TTS/聊天会话接口；运行时侧操作经 `LocalModelRuntimeSupport` 暴露（`core/CRATE_BOUNDARIES.md:31`）
 - `operit-providers` — provider 契约与内置实现，含 `AIService`、provider 请求/结果/流类型、`ProviderRuntimeSupport`、LLM 适配器、对话编排、TTS/STT/market 服务（`core/CRATE_BOUNDARIES.md:34`）
 - `operit-js-bridge` — JavaScript 引擎集成与 JS 侧 ToolPkg 执行面，实现 operit-plugin-sdk 暴露的 JS 执行 trait（`core/CRATE_BOUNDARIES.md:38`）
 - `operit-runtime` — 父编排 crate，拥有应用启动、服务装配、插件资产、偏好、工作区服务、聊天服务生命周期、provider 支持实现与 tool 支持实现（`core/CRATE_BOUNDARIES.md:41`）
-- `operit-proxy-local` — 构建时代理生成与本地分发，扫描选定公共面并生成 Rust 与 Dart 代理代码（`core/CRATE_BOUNDARIES.md:44`）
+- `operit-proxy-local` — 构建时代理生成与本地分发，扫描选定公共面并生成 Rust 与 Dart 代理代码（`core/CRATE_BOUNDARIES.md:45`）
 - `operit-link` — 传输协议与 client/server 原语（`core/CRATE_BOUNDARIES.md:48`）
 - `operit-edge-contract` — 只含共享 Edge Service 地址与属性名，不含 Host 实现或 Link 分发（`core/CRATE_BOUNDARIES.md:49`）
 - `operit-node-edge` — 轻量设备侧 Edge Core 节点，是设备能力节点，不是 Space 架构定义的完整 CoreNode 组合（`core/CRATE_BOUNDARIES.md:51`）
@@ -251,24 +257,47 @@ application/core 对应当前 crate `operit-core-application`（`core/crates/app
 
 ## 调用链
 
-1. 本地 App 发起请求，始终首先进入本机 `CoreNodeRouter`（`docs/core-node-space-binding-architecture.md:353`）。
-2. 普通请求进入 `LocalCoreProxy`；带注解的 Binding 请求经 `Binding(key)` 路由到目标 CoreNode（`docs/core-node-space-binding-architecture.md:361`）。
-3. 模型工具循环在工具调用边界切换 CoreNode：模型产生 `switch_core`，源节点验证目标是可达的 Space 成员，在一个事务内持久化 assistant 工具调用、工具结果、chat metadata 与同步操作，Router 比较写入 Binding(chatId)，把 Binding record 与 operation 放入 Link route context 发送到目标节点（`docs/core-node-space-binding-architecture.md:400`）。
-4. 目标节点的 Router 在调用业务恢复方法前应用并校验 Binding operation，响应业务等待 `requiredClock`，加载已同步 assistant 消息并使用 switch_core 的工具结果发起下一轮模型请求（`docs/core-node-space-binding-architecture.md:412`）。
-5. 响应流属于一次用户发起的 execution，不属于执行 CoreNode；最初接受请求的 `CoreNodeRouter` 保持上游流，当前执行节点只产生该 execution 的后续事件（`docs/core-node-space-binding-architecture.md:447`）。
-6. `SpacePersistenceSyncService` 经认证路由与可达成员持续交换本地操作日志和向量时钟，同步不依赖当前 Binding（`docs/core-node-space-binding-architecture.md:207`）。
-7. CLI 入口：`operit2 cli link serve`、`operit2 cli link discover`、`operit2 cli link connect`、`operit2 cli link space join`、`operit2 cli link space show`（`README.md:48`）。
+1. 本地 App 发起请求，经 `LocalCoreProxy` 进入本机 Core（`core/crates/application/core/src/lib.rs:218`）。
+2. 普通请求在本地分发；带注解的 Binding 请求生成 `GeneratedCoreRoute` 的 Binding 变体并按 Binding 记录解析目标 CoreNode（`core/crates/node/runtime/src/lib.rs:9`）。
+3. 模型产生 switch_core 后，`requestChangeRoute` 校验目标为可达的 Space 成员且具执行能力，在当前 owner 上执行 beforeChangeRoute、同步路由元数据，再比较写入 Binding 并把提交操作安装到目标节点（`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1084`）。
+4. 目标节点安装 Binding 操作后经 `afterChangeRoute` 以随路由携带的 resumeContext 恢复聊天，发起下一轮模型请求（`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1213` `core/crates/runtime/application/src/services/ChatServiceCore.rs:1017`）。
+5. 响应流属于一次用户发起的 execution；入口节点保持这条逻辑流，按新 Binding 接入下一段执行，CoreNodeRouter 维护路由段（`docs/core-node-space-binding-architecture.md:30` `core/crates/application/core/src/lib.rs:228`）。
+6. `SpacePersistenceSyncService` 经认证路由与可达成员交换操作日志与同步时钟，同步不依赖当前 Binding（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`）。
+7. CLI 入口：link discover、code、inspect、pair-start、pair-code、pair-finish、pair-cancel、connect、endpoint-set、host、listen、session、space、control、doctor（`core/crates/command/core/src/link.rs:100` `apps/cli/src/cli/link.rs:242`）。
 
 ## 来源
 
-- README.md
-- docs/core-node-space-binding-architecture.md
-- core/CRATE_BOUNDARIES.md
-- core/crates/node/peer-link/Cargo.toml（§8 名称核对用）
-- core/crates/node/runtime/Cargo.toml（§8 名称核对用）
-- core/crates/runtime/application/Cargo.toml（§8 名称核对用）
-- core/crates/application/core/Cargo.toml（§8 名称核对用）
-- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（Provider 配置经 Space 偏好存储同步）
-- core/crates/foundation/model/src/ModelConfigData.rs（ProviderProfile 含 apiKey、apiKeyPool）
-- core/crates/persistence/store/src/PreferencesDataStore.rs（Space 偏好存储的同步日志与描述符）
-- core/crates/node/runtime/src/SpacePersistenceSyncService.rs（同步门控与偏好 outbox 发布）
+- README.md（265 行）
+- docs/core-node-space-binding-architecture.md（30 行）
+- core/CRATE_BOUNDARIES.md（188 行）
+- core/crates/application/core/src/lib.rs（280 行，CoreApplication 组合与入口）
+- core/crates/node/runtime/src/CoreNodeRouter.rs（6192 行，Binding/Space 路由与转发）
+- core/crates/node/runtime/src/SpacePersistenceSyncService.rs（1983 行，同步门控与偏好 outbox 发布）
+- core/crates/node/runtime/src/RuntimeRemoteLinkService.rs（1578 行，路由切换提交）
+- core/crates/node/runtime/src/peer/sync_dispatch.rs（136 行，存储复制授权门控）
+- core/crates/node/runtime/README.md（198 行，node runtime 职责与配对边界）
+- core/crates/node/runtime/src/lib.rs（219 行，生成路由表类型）
+- core/crates/foundation/link/README.md（89 行，Call/Watch/Push 线协议）
+- core/crates/foundation/link/src/protocol.rs（1250 行，RoutedCoreRequest 信封）
+- core/crates/node/peer-link/src/lib.rs（298 行，transport-only 契约）
+- core/crates/persistence/store/src/CoreSpaceStore.rs（3102 行，CoreSpace 与拓扑记录）
+- core/crates/persistence/store/src/CoreNodeBindingStore.rs（495 行，Binding 记录与比较写入）
+- core/crates/persistence/store/src/NetworkControlStore.rs（1874 行，内置角色）
+- core/crates/persistence/store/src/SyncOperationStore.rs（2340 行，同步页上限）
+- core/crates/persistence/store/src/CoreNodeIdentityStore.rs（155 行，节点本地身份存储）
+- core/crates/persistence/store/src/PreferencesDataStore.rs（3369 行，Space 偏好存储的同步日志与描述符）
+- core/crates/runtime/application/src/services/ChatServiceCore.rs（4669 行，Binding 注解方法与路由恢复）
+- core/crates/runtime/application/src/core/application/OperitApplication.rs（1577 行，应用本体）
+- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4196 行，Provider 配置经 Space 偏好存储同步）
+- core/crates/foundation/model/src/ModelConfigData.rs（1064 行，ProviderProfile 含 apiKey、apiKeyPool）
+- core/crates/proxy/local/src/lib.rs（615 行，LocalCoreProxy）
+- core/crates/tool/services/src/tools/ToolPermissionSystem.rs（294 行，AI 能力四档）
+- core/crates/tool/services/src/tools/ToolRegistration.rs（1724 行，switch_core 目标校验）
+- core/crates/provider/services/src/chat/config/SystemToolPrompts.rs（914 行，list_core_nodes/switch_core 工具说明）
+- core/crates/node/route-macros/src/lib.rs（796 行，operit_core_route 注解）
+- core/crates/command/core/src/link.rs（112 行，link 命令面）
+- apps/cli/src/cli/link.rs（340 行，link usage）
+- core/crates/node/peer-link/Cargo.toml（31 行，crate 名核对用）
+- core/crates/node/runtime/Cargo.toml（71 行，crate 名核对用）
+- core/crates/runtime/application/Cargo.toml（73 行，crate 名核对用）
+- core/crates/application/core/Cargo.toml（32 行，crate 名核对用）

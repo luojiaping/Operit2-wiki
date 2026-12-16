@@ -110,12 +110,12 @@ JS 桥接把深度上限设为 128、节点上限设为 1000000（`hosts/web/src
 JS 桥接的待处理 Promise 注册表上限为 4096（`hosts/web/src/javascript_promises.js:19`）。
 安全整数范围内的小数部分为零的数字保留为 `i64` 或 `u64`（`hosts/web/src/javascript_runtime.rs:449`）。
 Host 数据不支持 `BigInt`（`hosts/web/src/javascript_promises.js:33`）。
-Host 参数含循环引用时抛 `TypeError`（`hosts/web/src/javascript_promises.js:37`）。
-`ByteArray` 参数经 `transferValue` 转移底层的 buffer（`hosts/web/src/javascript_promises.js:85`）。
+Host 参数含循环引用时抛 `TypeError`（`hosts/web/src/javascript_promises.js:36`）。
+`ByteArray` 参数经 `transferValue` 转移底层的 buffer（`hosts/web/src/javascript_promises.js:84`）。
 异步绑定要求作用域为字符串（`hosts/web/src/javascript_promises.js:97`）。
 Promise 请求标识在 9007199254740991 处耗尽（`hosts/web/src/javascript_promises.js:110`）。
-`settle` 在调用完成处理前先从待处理表删除请求（`hosts/web/src/javascript_promises.js:135`）。
-`cancel` 以 JavaScript execution was cancelled 拒绝该作用域的待处理 Promise（`hosts/web/src/javascript_promises.js:145`）。
+`settle` 在调用完成处理前先从待处理表删除请求（`hosts/web/src/javascript_promises.js:133`）。
+`cancel` 以 JavaScript execution was cancelled 拒绝该作用域的待处理 Promise（`hosts/web/src/javascript_promises.js:143`）。
 `__operitHostPromiseRegistry` 冻结后提供 `binding`、`scopedBinding`、`syncBinding`、`snapshotResult`、`settle`、`cancel`（`hosts/web/src/javascript_promises.js:156`）。
 `snapshotResult` 对非 JSON 兼容的生命周期返回值抛 `TypeError`（`hosts/web/src/javascript_promises.js:71`）。
 中断信号是 16 字节 `SharedArrayBuffer` 上的 `Int32Array`（`hosts/web/src/javascript_runtime.rs:70`）。

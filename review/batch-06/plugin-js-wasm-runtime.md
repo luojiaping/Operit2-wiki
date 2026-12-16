@@ -63,14 +63,14 @@ ToolPkg.wasm 的 `read` 返回模块字节的副本（`core/crates/plugin/sdk/sr
 `call` 首次调用时创建默认实例并缓存到 `defaults`，创建失败时删除缓存并重新抛错（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:110`）。
 `call` 只调用 `allowed` 清单内声明的导出，否则抛错（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:46`）。
 `fn.apply` 调用导出函数并先经 `scalarArguments` 校验参数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:49`）。
-标量结果为有限数字，`bigint` 结果转为十进制字符串（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:52`）。
+标量结果为有限数字，`bigint` 结果转为十进制字符串（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:51`）。
 内存导出默认名为 `memory`，要求其为 `WebAssembly.Memory`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:41`）。
 `readMemory` 按偏移与长度返回内存切片（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:56`）。
 `writeMemory` 只接受 `Uint8Array` 写入（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:60`）。
 `scalarArguments` 在参数为 `undefined` 或 `null` 时返回空数组（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:8`）。
 `i32` 参数为整数且在 -2147483648 至 2147483647 范围内（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:15`）。
-`i64` 参数转为 `BigInt` 并校验 64 位有符号范围（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:19`）。
-`f32` 与 `f64` 参数有限，数字或数字字符串均转为 `Number`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:24`）。
+`i64` 参数转为 `BigInt` 并校验 64 位有符号范围（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:20`）。
+`f32` 与 `f64` 参数有限，数字或数字字符串均转为 `Number`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:23`）。
 `range` 在偏移或长度越界时抛 `RangeError`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:30`）。
 导出名去空白后为空时返回 `ToolPkg WASM export name is required` 错误（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:17`）。
 模块字节为空时返回 `ToolPkg WASM module bytes are empty` 错误（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:20`）。
@@ -159,7 +159,7 @@ ToolPkg.wasm 的 `call` 参数只有模块 id、导出名与 `args`，无超时�
 - `wasmTypeName` — wasmi 值类型到 JS 侧类型名的映射（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:181`）
 - `__operitCreateToolPkgWasmApi` — JS 侧 ToolPkg.wasm API 工厂（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:67`）
 - `__operitNativeLoadToolPkgWasm` — JS 侧取回 Wasm 模块字节与元数据的宿主函数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:79`）
-- `scalarArguments` — JS 侧 Wasm 标量参数校验与转换（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:8`）
+- `scalarArguments` — JS 侧 Wasm 标量参数校验与转换（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:7`）
 - `ToolPkgLoader` — ToolPkg 归档加载器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:11`）
 - loadToolPkgFromExternalFile — 已删除，外部文件加载改由调用方直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）
 - loadToolPkgFromBundledExternalAsset — 已删除，捆绑外部资源加载改由调用方直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）
@@ -217,8 +217,8 @@ ToolPkg.wasm 的 `call` 参数只有模块 id、导出名与 `args`，无超时�
 
 ## 来源
 
-- `core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs`
-- `core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js`
-- `core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs`
-- `core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs`
-- `plugins/types/v200/quickjs-runtime.d.ts`
+- `core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs`（241 行）
+- `core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js`（124 行）
+- `core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs`（80 行）
+- `core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs`（896 行）
+- `plugins/types/v200/quickjs-runtime.d.ts`（46 行）

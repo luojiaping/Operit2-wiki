@@ -2,7 +2,7 @@
 title: ToolPkg 2.0.0 总览
 module: plugins
 platforms: [all]
-sources: [plugins/README.md, plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md, plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md, docs/toolpkg-runtime.md, plugins/docs/V1_COMPATIBILITY.md]
+sources: [plugins/README.md, plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md, plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md, plugins/docs/V1_COMPATIBILITY.md, core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs, core/crates/persistence/store/src/ExtensionStore.rs]
 date: 2026-11-11
 ---
 
@@ -25,9 +25,9 @@ ToolPkg 支持将多个功能相关的子包（`subpackages`）组织在一起�
 - `registerToolPkg` — 包注册函数，在独立的临时 JavaScript engine 中执行，60 秒期限仅为格式指南要求，注册链路实际不执行该期限，详见“注册与执行上下文”一节（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）
 - `ToolPkg.ipc` — 跨上下文共享状态与调用能力的显式通道（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:605`）
 - `ToolPkg.wasm.call` — 调用 native WASM runtime 的导出函数，当前 ABI 支持 `i32`、`i64`、`f32`、`f64` 标量参数和返回值（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:317`）
-- `ToolPkg.getConfigDir` — 包配置目录，在模块顶层、`registerToolPkg()` 内和执行期间均可用（`docs/toolpkg-runtime.md:115`）
-- `ToolPkg.route` — 路由装饰器，`binding` 是包含现有 Core Binding key 的参数的从零开始的位置（`docs/toolpkg-runtime.md:38`）
-- `installation_scope` — 固定安装范围为 `device` 或 `space`（`docs/toolpkg-runtime.md:9`）
+- `ToolPkg.getConfigDir` — 包配置目录，在模块顶层、`registerToolPkg` 内和执行期间均可用（`core/crates/plugin/javascript-bridge/src/javascript/tests/JsEngineTests.rs:3927`）
+- ToolPkg.`route` — 路由装饰器，`binding` 是包含现有 Core Binding key 的参数的从零开始的位置（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3722`）（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3863`）
+- `installation_scope` — 固定安装范围为 `device` 或 `space`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:796`）
 - 主入口函数是 `registerToolPkg`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）
 
 ## 核心机制
@@ -93,16 +93,16 @@ Java/Kotlin Bridge 仅适用于已提供 Java Bridge 的 host，不代表所有�
 
 ### 安装范围与远程路由
 
-manifest 可以用 `"installation_scope": "device"` 或 `"installation_scope": "space"` 固定安装范围，固定范围的包不能安装或移动到另一范围（`docs/toolpkg-runtime.md:9`）。
-Device 安装拥有本地数据，Space 安装拥有同步数据（`docs/toolpkg-runtime.md:11`）。
-Goal 和 Plan 都要求 `space` 安装，状态保存在各自的数据库中，与聊天工作区无关（`docs/toolpkg-runtime.md:11`）。
-包环境变量属于安装所有者，包括其全部子包；Space 安装同步这些配置快照，device 安装保留在本地（`docs/toolpkg-runtime.md:13`）。
-只有 `space` 安装的包才能对外暴露远程实现（`docs/toolpkg-runtime.md:57`）。
-`@ToolPkg.route({ binding: 0 })` 装饰的方法可被路由，`binding` 是包含现有 Core Binding key 的参数的从零开始的位置（`docs/toolpkg-runtime.md:38`）。
-示例用 `ToolPkg.getSpaceDataDir()` 拼接 `goals.sqlite` 路径打开 Space 数据目录下的数据库（`docs/toolpkg-runtime.md:41`）。
-`ToolPkg.getConfigDir()` 在模块顶层、`registerToolPkg()` 内和执行期间均可用（`docs/toolpkg-runtime.md:115`）。
-只有 `submit_requested` 和 pre-hooks 共享一个总期限，默认 10 秒，可在高级工具设置中配置为 1 至 60 秒（`docs/toolpkg-runtime.md:182`）。
-`Tools.Files.write(path, content, append)` 返回 `FileApplyResultData`，与 `toolCall("write_file", ...)` 相同（`docs/toolpkg-runtime.md:105`）。
+manifest 可以用 `installation_scope` 固定安装范围为 `device` 或 `space`，固定范围的包不能安装或移动到另一范围（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:796`）。
+Device 安装拥有本地数据，Space 安装拥有同步数据（`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:296`）。
+Goal 和 Plan 都要求 `space` 安装，状态保存在各自的数据库中，与聊天工作区无关（`plugins/packages/buildin/goal_mode/manifest.json:24`）（`plugins/packages/buildin/plan_mode/manifest.json:38`）。
+包环境变量属于安装所有者，包括其全部子包；Space 安装同步这些配置快照，device 安装保留在本地（`core/crates/persistence/store/src/ExtensionStore.rs:801`）。
+只有 `space` 安装的包才能对外暴露远程实现（`core/crates/tool/services/src/tools/packTool/ToolPkgRouteRuntime.rs:34`）。
+`@ToolPkg.route({ binding: 0 })` 装饰的方法可被路由，`binding` 是包含现有 Core Binding key 的参数的从零开始的位置（`plugins/packages/buildin/goal_mode/src/shared/goal_mode_ipc.ts:78`）（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3863`）。
+示例用 `ToolPkg.getSpaceDataDir()` 拼接 `goals.sqlite` 路径打开 Space 数据目录下的数据库（`plugins/packages/buildin/goal_mode/src/shared/goal_mode_persistence.ts:9`）。
+`ToolPkg.getConfigDir()` 在模块顶层、`registerToolPkg` 内和执行期间均可用（`core/crates/plugin/javascript-bridge/src/javascript/tests/JsEngineTests.rs:3927`）。
+只有 `submit_requested` 和 pre-hooks 共享一个总期限，默认 4 秒，可在高级工具设置中配置为 1 至 60 秒（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatInputHookBridge.rs:19`）（`core/crates/runtime/application/src/data/preferences/ApiPreferences.rs:28`）。
+`function write(path: string, content: string, append?: boolean)` 返回 `FileApplyResultData`，与 toolCall("write_file", ...) 相同（`plugins/types/v201/files.d.ts:196`）（`plugins/types/v201/tool-types.d.ts:25`）。
 
 ### 同 ID 更新与打包
 
@@ -133,12 +133,12 @@ Goal 和 Plan 都要求 `space` 安装，状态保存在各自的数据库中，
 - `ToolPkg.ipc` — 跨上下文通道（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:605`）
 - `ToolPkg.readResource` — 读取资源（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:695`）
 - `ToolPkg.wasm.call` — 调用 WASM 导出函数（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:317`）
-- `installation_scope` — 固定安装范围为 `device` 或 `space`（`docs/toolpkg-runtime.md:9`）
-- `ToolPkg.getSpaceDataDir` — Space 数据目录（`docs/toolpkg-runtime.md:41`）
-- `ToolPkg.getConfigDir` — 包配置目录（`docs/toolpkg-runtime.md:115`）
-- `ToolPkg.route` — 路由装饰器（`docs/toolpkg-runtime.md:38`）
-- `FileApplyResultData` — 文件写回执（`docs/toolpkg-runtime.md:105`）
-- `submit_requested` — 与 pre-hooks 共享总期限的提交事件（`docs/toolpkg-runtime.md:182`）
+- `installation_scope` — 固定安装范围为 `device` 或 `space`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:796`）
+- ToolPkg.`getSpaceDataDir` — Space 数据目录（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3858`）
+- `ToolPkg.getConfigDir` — 包配置目录（`core/crates/plugin/javascript-bridge/src/javascript/tests/JsEngineTests.rs:3927`）
+- ToolPkg.`route` — 路由装饰器（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3722`）
+- `FileApplyResultData` — 文件写回执（`plugins/types/v201/results.d.ts:528`）
+- `submit_requested` — 与 pre-hooks 共享总期限的提交事件（`plugins/types/v201/toolpkg.d.ts:772`）
 - `sync_plugin_packages.py` — 主仓库内置与 external 资源同步脚本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:853`）
 - `types/` — 按 ToolPkg API 版本索引的 TypeScript 声明，每个版本一份 README（`plugins/README.md:15`）
 - `types/v100/` — 独立手写的 v1 声明快照（`plugins/docs/V1_COMPATIBILITY.md:26`）
@@ -153,16 +153,17 @@ Goal 和 Plan 都要求 `space` 安装，状态保存在各自的数据库中，
 6. `ToolPkg.registerToolboxUiModule` 与 `ToolPkg.registerUiRoute` 注册 UI 模块与路由（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:481`）。
 7. 运行时按 `main`、`ui`、`sandbox`、`provider` 分发执行上下文（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:567`）。
 8. 跨上下文共享状态或调用能力时显式使用 `ToolPkg.ipc`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:605`）。
-9. 只有 `submit_requested` 和 pre-hooks 共享一个总期限，默认 10 秒（`docs/toolpkg-runtime.md:182`）。
-10. 超时终止所属 hook，报告错误并中止依赖操作（`docs/toolpkg-runtime.md:185`）。
+9. 只有 `submit_requested` 和 pre-hooks 共享一个总期限，默认 4 秒（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatInputHookBridge.rs:19`）（`core/crates/runtime/application/src/data/preferences/ApiPreferences.rs:28`）。
+10. 超时终止所属 hook，报告错误并中止依赖操作（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:62`）。
 
 ## 来源
 
-- plugins/README.md
-- plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md
-- plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md
-- docs/toolpkg-runtime.md
-- plugins/docs/V1_COMPATIBILITY.md
+- plugins/README.md（78 行）
+- plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md（1457 行）
+- plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md（142 行）
+- plugins/docs/V1_COMPATIBILITY.md（428 行）
+- core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs（3728 行）
+- core/crates/persistence/store/src/ExtensionStore.rs（1341 行）
 
 类型声明目录对照：旧 `types-v1/` 改名承接为 `types/v100/`；`types/` 下按 `api_version` 分 `v100`、`v200`、`v201` 三套声明。
 

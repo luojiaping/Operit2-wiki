@@ -721,111 +721,111 @@
   },
   {
     "fact": "bindRuntimeServices 绑定工具处理器与 provider 运行时上下文，重复绑定返回错误",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:192"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:194"
   },
   {
     "fact": "bindChatHistoryManager 捕获与聊天 delegate 共享的规范记录管理器，重复绑定返回错误",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:217"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:219"
   },
   {
     "fact": "bindDeviceToolRuntime 安装设备工具运行时，重复初始化返回错误",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:339"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:354"
   },
   {
     "fact": "closeDeviceTransports 关闭指定归属的设备传输",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:342"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:357"
   },
   {
     "fact": "executeDeviceTool 在设备工具路由未初始化时返回失败结果而不 panic",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:346"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:361"
   },
   {
     "fact": "bindCoreNodeToolRuntime 安装外部 Core 代理提供的实时路由能力",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:356"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:371"
   },
   {
     "fact": "coreNodeRouteState 从已安装的外部 Core 代理读取当前路由状态，未安装时返回错误",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:367"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:382"
   },
   {
     "fact": "bindCoreRouteChangeHandler 安装归属 Core 应用提供的路由变更控制器，重复绑定返回错误",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:379"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:394"
   },
   {
     "fact": "requestCoreRouteChange 经已安装的控制器请求路由变更，未绑定时返回错误",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:393"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:408"
   },
   {
     "fact": "listModelSummaries 读取全部真实配置模型记录并校验公开 SDK 形状",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:413"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:428"
   },
   {
     "fact": "synthesizeSpeech 经 TtsSynthesisService 按配置合成语音，未指定配置时用当前 TTS 配置",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:424"
-  },
-  {
-    "fact": "speakSpeech 按解析出的系统语音配置朗读，interrupt 缺省为 true，pitch 缺省为 1.0",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:463"
-  },
-  {
-    "fact": "speakSpeech 经 TtsPlaybackService 的 speakConfigured 异步播放，播放前由其用 TtsCleaner 清洗文本",
     "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:439"
   },
   {
-    "fact": "transcribeSpeech 经 SttRecognitionService 转录语音，未指定配置时用当前配置",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:495"
+    "fact": "speakSpeech 按解析出的系统语音配置朗读，interrupt 缺省为 true，pitch 缺省为 1.0",
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:478"
   },
   {
-    "fact": "listTtsConfigs 读取全部真实配置语音记录，不参考角色偏好",
+    "fact": "speakSpeech 经 TtsPlaybackService 的 speakConfigured 异步播放，播放前由其用 TtsCleaner 清洗文本",
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:454"
+  },
+  {
+    "fact": "transcribeSpeech 经 SttRecognitionService 转录语音，未指定配置时用当前配置",
     "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:510"
   },
   {
+    "fact": "listTtsConfigs 读取全部真实配置语音记录，不参考角色偏好",
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:525"
+  },
+  {
     "fact": "listThemeConfigs 从规范普通偏好账本读取全部命名外观记录",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:521"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:536"
   },
   {
     "fact": "applyThemeConfig 只应用确切存在的命名主题，id 为空或含首尾空白时返回错误",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:529"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:544"
   },
   {
     "fact": "getCurrentTtsConfigId 读取当前规范语音 id",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:539"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:554"
   },
   {
     "fact": "setCurrentTtsConfigId 写入当前语音 id，要求 id 为确切非空文本",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:546"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:561"
   },
   {
     "fact": "`readToolSourceCatalog` 从已注册工具、内置分类与可用包汇总工具源目录。",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:554"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:569"
   },
   {
     "fact": "readToolSourceCatalog 读取四类真实工具来源注册表：内置工具、包、技能、MCP 服务器",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:554"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:569"
   },
   {
     "fact": "readEnvironmentVariable 读取一个已存储环境变量",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:647"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:662"
   },
   {
     "fact": "writeEnvironmentVariable 写入一个已存储环境变量",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:654"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:669"
   },
   {
     "fact": "removeEnvironmentVariable 删除一个已存储环境变量",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:661"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:676"
   },
   {
     "fact": "buildBuiltinAndInternalCategories 返回内置与内部工具提示词分类，语言由 useEnglish 选择",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:668"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:683"
   },
   {
     "fact": "AI 可见的内置工具名集合不再由独立方法返回，内置分类改由 `buildBuiltinAndInternalCategories` 按宿主环境生成。",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:668"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:683"
   },
   {
     "fact": "技能包的 AI 可见性不再由列表方法返回，改由 `isSkillVisibleToAi` 按技能名逐项查询。",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:728"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:743"
   },
   {
     "fact": "MCP 工具缓存不再由该服务的方法返回，改由 `RuntimePackageManager` 的 `cachedMcpTools` 字段持有。",
@@ -833,79 +833,79 @@
   },
   {
     "fact": "builtinPluginAssets 返回运行时拥有的内置包资产",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:704"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:719"
   },
   {
     "fact": "bundledExternalPluginAssets 返回运行时拥有的捆绑外部包资产",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:710"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:725"
   },
   {
     "fact": "bundledExternalSkillAssets 返回运行时拥有的捆绑外部技能资产",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:722"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:737"
   },
   {
     "fact": "isSkillVisibleToAi 判断指定技能对 AI 包激活是否可见",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:728"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:743"
   },
   {
     "fact": "setSkillVisibleToAi 更新技能包的 AI 可见性",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:734"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:749"
   },
   {
     "fact": "generateMcpPluginDescription 经功能模型能力生成 MCP 描述，不用会话档案",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:742"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:757"
   },
   {
     "fact": "startChatServices 启动父级聊天服务，取 MAIN 与 FLOATING 两个核心",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:783"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:798"
   },
   {
     "fact": "stopChatServices 停止父级聊天服务并清空核心与计数器",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:796"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:811"
   },
   {
     "fact": "`chatAgentStatus` 返回指定聊天代理的当前执行状态（含是否正在处理）；原 isChatProcessing 已改名承接。",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:805"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:820"
   },
   {
     "fact": "switchMainChat 在 MAIN 槽位核心上切换主聊天",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:816"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:831"
   },
   {
     "fact": "createChatRuntime 创建工作区会话，不设为当前聊天时只用共享记录管理器与发布流",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:833"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:848"
   },
   {
     "fact": "readChatExtension 不取聊天 holder 锁，直接从规范记录读取指定归属的扩展",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:901"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:916"
   },
   {
     "fact": "writeChatExtension 只替换一个归属命名空间，经记录事务与执行守卫写入",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:920"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:935"
   },
   {
     "fact": "deleteChatExtension 只删除一个归属命名空间，经记录事务与执行守卫删除",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:940"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:955"
   },
   {
     "fact": "openPluginChatMessage 准入恰好一次已认证发送并拥有其生成、最终收据与清理",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:952"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:967"
   },
   {
     "fact": "requestPluginChatCancellation 同步捕获归属以便排队取消不指向后续执行",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:995"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1010"
   },
   {
     "fact": "sendChatMessage 在 Holder 之外调用权威提交钩子，只等待发起回合的实际提交收据",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1026"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1041"
   },
   {
     "fact": "callChatModel 直接调用配置的功能模型，不记入聊天历史",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1092"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1107"
   },
   {
     "fact": "runtimeChatSlotToRuntimeSlot 把工具 crate 的 MAIN/FLOATING 槽位映射为运行时 holder 槽位",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1479"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1494"
   },
   {
     "fact": "RuntimeTerminalSessionInfo 发布终端会话元数据，含 sessionId、平台、终端类型、工作目录与命令运行状态",
@@ -1029,7 +1029,7 @@
   },
   {
     "fact": "builtinSkillNames 返回无需启用 AI 可见性的内置技能名",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:716"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:731"
   },
   {
     "fact": "RuntimeProviderSupport 的 dataDir 接口已删除，modelBindingForFunction、resolvedModelConfig、providerProfile 三函数改用运行时存储宿主的配置管理器，不再接收 rootDir 参数",

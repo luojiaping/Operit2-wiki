@@ -36,7 +36,7 @@ date: 2026-11-11
 - 主入口：`codegen` 二进制接受命令、SDK 源码根、声明输出根三个参数（core/crates/plugin/codegen/src/main.rs:12）
 - 主入口：plugin/sdk 的 build.rs 在构建时依次运行 generate_js_tools_runtime、generate_declaration_tree、generate_builtin_tool_names（core/crates/plugin/sdk/build.rs:55）
 - 数据流向：Rust SDK 源码 → codegen → TypeScript 声明树、js_tools.js、builtin_tool_names.rs（core/crates/plugin/sdk/build.rs:55）
-- 数据流向：Core 代理扫描 → 四语言客户端与路由白名单（core/crates/proxy/local/build.rs:53）
+- 数据流向：Core 代理扫描 → 四语言客户端与路由白名单（core/crates/proxy/local/build.rs:54）
 - 数据流向：插件 SDK 客户端 → PluginSdkIpcMessage 帧 → PluginSdkIpcServer → Link 目标（core/crates/plugin/sdk-ipc/src/server.rs:192）
 
 ## 核心机制
@@ -220,7 +220,7 @@ date: 2026-11-11
 - render_kotlin_models 为纯单元枚举生成 enum class 加 decode 与 toMessagePackValue（core/crates/plugin/codegen/src/client_codegen.rs:774）。
 - `kotlin_type` 把 Uint8List 换为 ByteArray、Object? 换为 Any?、bool 换为 Boolean、int 换为 Int、double 换为 Double（core/crates/plugin/codegen/src/client_codegen.rs:787）。
 - `reachable_sdk_types` 从全部对象方法的返回值与参数出发收集可达的可序列化类型集合（core/crates/plugin/codegen/src/client_codegen.rs:817）。
-- 客户端生成的扫描源头是 [[core-proxy|代理生成——扫描、发射器与本地代理运行时]] 的 `scan_core_proxy`（core/crates/proxy/local/build.rs:33）。
+- 客户端生成的扫描源头是 [[core-proxy|代理生成——扫描、发射器与本地代理运行时]] 的 `scan_core_proxy`（core/crates/proxy/local/build.rs:34）。
 
 ### sdk-ipc 的帧与分工
 
@@ -298,10 +298,10 @@ date: 2026-11-11
 - `OperitPluginSdkIpcBridge` 只有 36 行，结构体只持有一个 PluginSdkIpcServer（core/crates/plugin/sdk-ipc-bridge/src/lib.rs:10）。
 - OperitPluginSdkIpcBridge 的 `new` 接受宿主、任务调度器、端点、Link 目标与路由白名单，直接构造 PluginSdkIpcServer，不引入工具专属处理器（core/crates/plugin/sdk-ipc-bridge/src/lib.rs:19）。
 - OperitPluginSdkIpcBridge 的 `start` 与 stop 直接转发给内部服务器，返回 Result<(), CoreLinkError>（core/crates/plugin/sdk-ipc-bridge/src/lib.rs:31）。
-- CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge，端点用 PluginSdkIpcEndpoint::standard()，目标为节点路由，路由白名单为 pluginSdkSurface()（core/crates/application/core/src/lib.rs:172）。
-- 桥接器创建后立即启动（core/crates/application/core/src/lib.rs:178）。
-- 创建桥接器时缺少宿主任务调度器直接返回 Plugin SDK IPC requires a Host task scheduler 错误（core/crates/application/core/src/lib.rs:167）。
-- 应用侧组装见 [[core-application|应用组装——CoreApplication 门面]]（core/crates/application/core/src/lib.rs:172）。
+- CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge，端点用 PluginSdkIpcEndpoint::standard()，目标为节点路由，路由白名单为 pluginSdkSurface()（core/crates/application/core/src/lib.rs:180）。
+- 桥接器创建后立即启动（core/crates/application/core/src/lib.rs:186）。
+- 创建桥接器时缺少宿主任务调度器直接返回 Plugin SDK IPC requires a Host task scheduler 错误（core/crates/application/core/src/lib.rs:175）。
+- 应用侧组装见 [[core-application|应用组装——CoreApplication 门面]]（core/crates/application/core/src/lib.rs:180）。
 
 ### 构建时触发
 
@@ -312,8 +312,8 @@ date: 2026-11-11
 - 未知命令返回 unknown codegen command 错误（core/crates/plugin/codegen/src/main.rs:26）。
 - plugin/sdk 的 build.rs 在构建时依次运行 generate_js_tools_runtime（输出 OUT_DIR/js_tools.js）、generate_declaration_tree（输出 OUT_DIR/types）、generate_builtin_tool_names（输出 OUT_DIR/builtin_tool_names.rs）（core/crates/plugin/sdk/build.rs:55）。
 - sdk 的 build.rs 把声明输出目录定为 OUT_DIR/types，源码变化时 cargo 重新运行构建脚本（core/crates/plugin/sdk/build.rs:15）。
-- proxy/local 的 build.rs 先用 scan_core_proxy 扫描 Core 代理（core/crates/proxy/local/build.rs:33）。
-- proxy/local 的 build.rs 把客户端写到仓库根的 plugins/sdk/clients，把路由白名单写到 OUT_DIR/plugin_sdk_surface.rs（core/crates/proxy/local/build.rs:53）。
+- proxy/local 的 build.rs 先用 scan_core_proxy 扫描 Core 代理（core/crates/proxy/local/build.rs:34）。
+- proxy/local 的 build.rs 把客户端写到仓库根的 plugins/sdk/clients，把路由白名单写到 OUT_DIR/plugin_sdk_surface.rs（core/crates/proxy/local/build.rs:54）。
 - tool/services 的 build.rs 在每次构建时用 check_tool_registration_contract 校验 tool_types.rs 与 ToolRegistration.rs 的一致性（core/crates/tool/services/build.rs:16）。
 
 ### 声明宏
@@ -356,10 +356,10 @@ date: 2026-11-11
 ## 调用链
 
 1. 构建时，plugin/sdk 的 build.rs 依次运行 generate_js_tools_runtime、generate_declaration_tree、generate_builtin_tool_names（core/crates/plugin/sdk/build.rs:55）。
-2. 构建时，proxy/local 的 build.rs 用 scan_core_proxy 扫描 Core 代理，生成四语言客户端与路由白名单（core/crates/proxy/local/build.rs:53）。
+2. 构建时，proxy/local 的 build.rs 用 scan_core_proxy 扫描 Core 代理，生成四语言客户端与路由白名单（core/crates/proxy/local/build.rs:54）。
 3. 构建时，tool/services 的 build.rs 用 check_tool_registration_contract 校验工具注册与 Rust SDK 工具映射一致（core/crates/tool/services/build.rs:16）。
-4. 应用启动时，CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge（core/crates/application/core/src/lib.rs:172）。
-5. 桥接器创建后立即启动，start 转发给内部 PluginSdkIpcServer（core/crates/application/core/src/lib.rs:178）。
+4. 应用启动时，CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge（core/crates/application/core/src/lib.rs:180）。
+5. 桥接器创建后立即启动，start 转发给内部 PluginSdkIpcServer（core/crates/application/core/src/lib.rs:186）。
 6. 插件调用时，PluginSdkClient::call 把请求登记到 pendingCalls 后发送 Call 帧（core/crates/plugin/sdk-ipc/src/client.rs:141）。
 7. 服务端收到 Call 帧后，handleCall 先校验路由是否暴露，未暴露直接返回错误 CallResponse，否则转发给 Link 目标并回发响应（core/crates/plugin/sdk-ipc/src/server.rs:230）。
 8. 插件订阅时，PluginSdkClient::watch 把订阅登记到 pendingWatches 与 watches，发送 WatchOpen（core/crates/plugin/sdk-ipc/src/client.rs:188）。

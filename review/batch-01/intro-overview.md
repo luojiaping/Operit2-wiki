@@ -35,7 +35,7 @@ Operit2 的一句话定位是 *An Agent core that connects your device space*（
 - MCP — 外部模型上下文协议服务器接入点（README.md:63）
 - Web Access — 浏览器访问已运行 CoreNode 的入口（README.md:73）
 
-主入口：`operit2`（无参数默认进入 TUI，README.md:181），命令参数以 `operit2 --help` 的实际输出为准（README.md:54）。
+主入口：`operit2`（无参数默认进入 TUI，README.md:180），命令参数以 `operit2 --help` 的实际输出为准（README.md:54）。
 
 数据流向一句话：用户在发起设备开始任务 → 工具结果持久化后同步记录到达目标节点 → 目标节点继续执行 → 进展经异步同步回到其他设备（README.md:23）。
 
@@ -69,12 +69,14 @@ Space 中的节点地位对等。Linux 云端设备可以因长期在线或具�
 CLI 已提供配对、发现、连接、session、传输方式和 Space 成员管理入口。节点之间使用 Link Access 建立认证连接，再由 PeerLink 承载 Space 请求和同步流量，适合在本地或受控局域网环境中试验（README.md:44）。
 
 ```powershell
-operit2 cli link serve --bind <address:port> --token <strong-token>
+operit2 cli link listen <http|ws|tcp|serial|bluetooth> [--bind <host:port>]
 operit2 cli link discover
-operit2 cli link connect <url> --token <token> --save <session-name>
-operit2 cli link space join <session-name>
+operit2 cli link connect <node-id>
+operit2 cli link space join [device-name|number]
 operit2 cli link space show
 ```
+
+注意：README 示例仍写 `link serve --bind <address:port> --token <strong-token>` 与 `link connect <url> --token <token> --save <session-name>`（README.md:47），与源码 usage 不一致；上表按源码 usage 写（`apps/cli/src/cli/link.rs:245`）。
 
 命令参数以 `operit2 --help` 和 `operit2 cli` 的实际输出为准。不要使用默认开发 token 对公网监听，也不要把 token、私钥或真实业务数据放入公开日志或截图（README.md:54）。
 
@@ -121,7 +123,7 @@ operit2 cli backup restore <snapshot.zip>
 | Web Access | 访问某个已运行 CoreNode 的浏览器入口 | 不是自动加入 Space 的浏览器节点，也不是中心化 Agent Server（README.md:100） |
 | WebAssembly/browser Host | 浏览器运行时的本地能力边界 | 与 Web Access 访问面分开，具体能力取决于浏览器和当前 Web 构建模式（README.md:101） |
 | Linux 云端设备 | Space 中的普通 CoreNode | 长期在线可以承担更多任务，但不因此拥有中心身份（README.md:102） |
-| ESP32 Edge Node | 设备原生业务与 Edge Service 能力节点 | 保存身份、配对、空间控制及自身配置；支持有界独立运行和按需使用 Core，不保存完整业务副本（README.md:103） |
+| ESP32 Edge Node | 设备原生业务与 Edge Service 能力节点 | 拥有本地配置和有界运行，参与 Space 控制并可消费 Core 服务，不保存完整业务副本（README.md:103） |
 | Server | 未来的部署形态和 Host 方向 | 当前仓库还没有可以直接发布的完整 Server 产品（README.md:104） |
 
 仓库包含多平台 Host 适配路径，但“能够构建”不等于“已经完成跨设备互操作验证”（README.md:106）。
@@ -154,7 +156,7 @@ Operit2 采用从外到内逐层收紧的能力模型（README.md:110）：
 - 同步偏好存储创建时建立 `PreferencesSyncDescriptor`（core/crates/persistence/store/src/PreferencesDataStore.rs:2330）
 - 同步偏好存储创建时建立 `SyncOperationStore` 同步操作存储（core/crates/persistence/store/src/PreferencesDataStore.rs:2336）
 - ModelConfigManager 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>`（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2134）
-- 该 `ProviderProfile` 包含 `apiKey` 和 `apiKeyPool`（core/crates/foundation/model/src/ModelConfigData.rs:837、core/crates/foundation/model/src/ModelConfigData.rs:846）
+- 该 `ProviderProfile` 包含 `apiKey` 和 `apiKeyPool`（core/crates/foundation/model/src/ModelConfigData.rs:837、core/crates/foundation/model/src/ModelConfigData.rs:846、core/crates/foundation/model/src/ModelConfigData.rs:848）
 - 因此 Provider 凭证存在随配置同步的路径，不能把它与设备身份、配对密钥、OS 权限统称“不复制”（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2134）
 - 该路径与 README.md:129 的“不复制”原则存在冲突（README.md:129）
 - 本页未做真实双设备同步实验，上述路径是否实际触发同步未验证
@@ -184,7 +186,7 @@ Rust Core、平台 Host、节点连接、持久化同步和插件运行时已经
 - `MCP` — 外部模型上下文协议服务器接入点（README.md:63）
 - `Web Access` — 浏览器访问已运行 CoreNode 的入口（README.md:73）
 - `Disabled` / `ReadOnly` / `WorkspaceWrite` / `Full` — 用户为 AI 选择的四档能力模式（`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:15`）
-- `operit2` — Rust CLI/TUI 可执行文件，无参数默认进入 TUI（README.md:176）
+- `operit2` — Rust CLI/TUI 可执行文件，无参数默认进入 TUI（README.md:180）
 
 ## 调用链
 
@@ -197,32 +199,33 @@ Rust Core、平台 Host、节点连接、持久化同步和插件运行时已经
 
 ### 节点加入 Space（CLI）
 
-1. `operit2 cli link serve --bind <address:port> --token <strong-token>` 启动监听（README.md:47）
-2. `operit2 cli link discover` 发现节点（README.md:47）
-3. `operit2 cli link connect <url> --token <token> --save <session-name>` 建立认证连接并保存 session（README.md:47）
-4. `operit2 cli link space join <session-name>` 加入 Space（README.md:47）
-5. `operit2 cli link space show` 查看 Space 状态（README.md:47）
+1. `operit2 cli link listen <http|ws|tcp|serial|bluetooth>` 启动监听（`apps/cli/src/cli/link.rs:252`）
+2. `operit2 cli link discover` 发现节点（`apps/cli/src/cli/link.rs:241`）
+3. `operit2 cli link pair [device-name|connection-code]` 配对（`apps/cli/src/cli/link.rs:240`）；已配对节点用 `operit2 cli link connect <node-id>` 等待其认证通道（`apps/cli/src/cli/link.rs:245`）
+4. operit2 cli link space `join [device-name|number]` 提交加入 Space 申请（`apps/cli/src/cli/link.rs:253`）
+5. operit2 cli link space show 查看 Space 状态（`apps/cli/src/cli/link.rs:253`）
 
 ### Web Access 本地开发
 
-1. 在 `apps/flutter/app` 目录运行（apps/flutter/app/web/README.md:23）
-2. 运行命令是 `fvm flutter run -d web-server`（apps/flutter/app/web/README.md:30）
-3. 浏览器打开 `http://127.0.0.1:4835`（apps/flutter/app/web/README.md:30）
-4. Flutter 原生读取 `web_dev_config.yaml`，不需要单独的 Node 代理进程（apps/flutter/app/web/README.md:18）
+1. 在 `apps/flutter/app` 目录运行（apps/flutter/app/web/README.md:25）
+2. 运行命令是 `fvm flutter run -d web-server`（apps/flutter/app/web/README.md:32）
+3. 浏览器打开 `http://127.0.0.1:4835`（apps/flutter/app/web/README.md:32）
+4. Flutter 原生读取 `web_dev_config.yaml`，不需要单独的 Node 代理进程（apps/flutter/app/web/README.md:20）
 5. 开发服务器地址由 web_dev_config.yaml 配置为 127.0.0.1:4835（apps/flutter/app/web_dev_config.yaml:4）
-6. 新版 README 已改为单终端方式，不再有双终端加 Node 代理流程：在 `apps/flutter/app` 运行 `fvm flutter run -d web-server`，打开 `http://127.0.0.1:4835`（README.md:212）
+6. 新版 README 已改为单终端方式，不再有双终端加 Node 代理流程：在 `apps/flutter/app` 运行 `fvm flutter run -d web-server`，打开 `http://127.0.0.1:4835`（README.md:207）
 
 ## 来源
 
-- README.md（269 行，全文已读）
-- README-zh.md（264 行，全文已读）
+- README.md（265 行，全文已读）
+- README-zh.md（265 行，全文已读）
 - core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（核对 preferenceStore、writeProvider 相关行）
 - core/crates/foundation/model/src/ModelConfigData.rs（核对 ProviderProfile 字段）
 - core/crates/persistence/store/src/PreferencesDataStore.rs（核对 newWithStorage 与同步存储创建）
 - apps/flutter/app/web/README.md（核对 Web 开发流程）
 - apps/flutter/app/web_dev_config.yaml（核对开发服务器地址）
 - edge/boards/pb_sbc01_h3/Cargo.toml（核对板卡入口）
+- apps/cli/src/cli/link.rs（340 行，核对 link usage）
 
 两份白皮书 PDF（docs/Operit2-Technical-Whitepaper.pdf、docs/Operit2技术白皮书.pdf）只核存在，未读正文，本页不引用白皮书内容。
 
-架构文档中标注为“目标”“计划”或“演进方向”的内容，不代表所有平台已经实现；判断当前实际行为时，以源码、命令帮助输出、构建结果和目标平台运行结果为准（README.md:250）。
+架构文档中标注为“目标”“计划”或“演进方向”的内容，不代表所有平台已经实现；判断当前实际行为时，以源码、命令帮助输出、构建结果和目标平台运行结果为准（README.md:245）。

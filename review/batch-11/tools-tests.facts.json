@@ -77,7 +77,7 @@
  },
  {
   "fact": "内部目录由 internalToolCategoriesEnSource 与 internalToolCategoriesCnSource 提供。",
-  "ref": "tools/tests/builtin_tool_catalog.test.mjs:27"
+  "ref": "tools/tests/builtin_tool_catalog.test.mjs:38"
  },
  {
   "fact": "英文与中文两套目录各自断言每个内置工具恰好出现一次。",

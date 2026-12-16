@@ -1,11 +1,11 @@
 [
   {
     "fact": "工具的展示信息由工具所有者声明，Core 在消息展示投影中传递，Flutter 负责渲染。",
-    "ref": "docs/tool-display-semantics.md:3"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:258"
   },
   {
     "fact": "工具名称、参数名称、运行平台和结果的自然语言文案都不用于推断展示语义。",
-    "ref": "docs/tool-display-semantics.md:3"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:5"
   },
   {
     "fact": "`ToolResultMap` 中展示声明与工具名和结果类型放在一起。",
@@ -41,7 +41,7 @@
   },
   {
     "fact": "tool_display_labels.json 为 `list` 提供英文 `List` 与中文 `列出`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display_labels.json:19"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display_labels.json:22"
   },
   {
     "fact": "`ToolResultRenderer` 的取值为 `Directory`、`FileDiff` 与默认的 `Text`。",
@@ -73,31 +73,31 @@
   },
   {
     "fact": "没有声明文本时显示原始工具名。",
-    "ref": "docs/tool-display-semantics.md:40"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:472"
   },
   {
     "fact": "`resultRenderer` 缺省或未知值时，Flutter 侧回退为通用文本视图 `ToolResultRenderer.text`。",
     "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:156"
   },
   {
-    "fact": "Flutter 不根据工具名、返回值的 `__type` 或对象是否含有某些字段自动选择结果视图。",
-    "ref": "docs/tool-display-semantics.md:42"
+    "fact": "Flutter 不根据工具名、返回值的 __type 或对象是否含有某些字段自动选择结果视图，只按声明的 `resultRenderer` 选择。",
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:330"
   },
   {
     "fact": "目录视图读取含 `path` 与 `entries` 数组的结构，条目含 `name`、`isDirectory`、`size`。",
-    "ref": "docs/tool-display-semantics.md:44"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:425"
   },
   {
     "fact": "文件差异视图读取含 `operation` 与 `diffContent` 的结构，`operation` 含 `path` 与 `details`。",
-    "ref": "docs/tool-display-semantics.md:44"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:405"
   },
   {
-    "fact": "`icon` 支持 `file`、`folder`、`edit`、`delete`、`search`、`terminal`、`web`、`download`、`package`、`time`、`notification`、`clipboard`、`audio`。",
-    "ref": "docs/tool-display-semantics.md:46"
+    "fact": "`icon` 支持 file、folder、edit、image、delete、search、terminal、web、download、package、time、notification、clipboard、audio。",
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:350"
   },
   {
     "fact": "Flutter 侧图标映射新增 `info`、`screen`、`tap`、`double_tap`、`long_press`、`swipe`、`keyboard` 七个图标。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:362"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:363"
   },
   {
     "fact": "`icon` 缺省时 Flutter 侧解析为通用工具图标 `tool`。",
@@ -105,63 +105,63 @@
   },
   {
     "fact": "`icon` 不改变执行行为或权限。",
-    "ref": "docs/tool-display-semantics.md:46"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:345"
   },
   {
     "fact": "没有 `display` 的工具使用通用展示。",
-    "ref": "docs/tool-display-semantics.md:48"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:472"
   },
   {
     "fact": "非法的 `display` 声明使元数据加载返回错误，不会静默丢弃对应工具。",
-    "ref": "docs/tool-display-semantics.md:48"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:105"
   },
   {
     "fact": "Core 从当前运行时的有效插件声明读取展示信息，不向其他身份、节点或 Host 查询展示信息。",
-    "ref": "docs/tool-display-semantics.md:48"
+    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:671"
   },
   {
-    "fact": "Core 保留原生 `ToolResultData`，Flutter 只按工具声明的 `resultRenderer` 选择结果视图，然后校验数据结构。",
-    "ref": "docs/tool-display-semantics.md:52"
+    "fact": "Core 保留原生 `ToolResultData`，仅当声明的 `result_renderer` 非 `Text` 时附加结构化结果载荷；Flutter 按声明选择结果视图并校验数据结构。",
+    "ref": "core/crates/tool/services/src/ConversationMarkupManager.rs:45"
   },
   {
     "fact": "目录数据来自执行 Host 返回的数据，不扫描 Flutter 所在设备。",
-    "ref": "docs/tool-display-semantics.md:52"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:391"
   },
   {
-    "fact": "声明为 `fileDiff` 的工具还可以使用显式 `<file-diff>` 协议。",
-    "ref": "docs/tool-display-semantics.md:52"
+    "fact": "声明为文件差异视图的工具还可以使用显式 `<file-diff>` 协议。",
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:417"
   },
   {
     "fact": "实时工具调用的展示声明附加在 Markdown XML 事件的 `display` 属性中。",
-    "ref": "docs/tool-display-semantics.md:54"
+    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:723"
   },
   {
     "fact": "`proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。",
-    "ref": "docs/tool-display-semantics.md:54"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:888"
   },
   {
     "fact": "proxy / package_proxy 的目标尚未完整到达时使用通用展示；package_proxy 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。",
     "ref": "apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:449"
   },
   {
-    "fact": "展示声明和结果载荷分别保存在已有 `MessagePart.attributes` 的 `display`、`result_data` 属性中。",
-    "ref": "docs/tool-display-semantics.md:56"
+    "fact": "展示声明和结果载荷分别保存在消息部件属性的 `display`、`result_data` 中。",
+    "ref": "core/crates/tool/services/src/ConversationMarkupManager.rs:45"
   },
   {
     "fact": "通用文本视图不额外附加重复的结构化结果。",
-    "ref": "docs/tool-display-semantics.md:56"
+    "ref": "core/crates/tool/services/src/ConversationMarkupManager.rs:44"
   },
   {
     "fact": "完整结构化结果仅在现有单条工具结果预算内附加，超过预算时仍保留原有的有界文本结果。",
-    "ref": "docs/tool-display-semantics.md:56"
+    "ref": "core/crates/tool/services/src/ConversationMarkupManager.rs:48"
   },
   {
     "fact": "提供给模型的工具结果及历史序列化排除 `display`、`result_data` 和 `model_content`。",
-    "ref": "docs/tool-display-semantics.md:80"
+    "ref": "core/crates/foundation/model/src/MessagePartCodec.rs:227"
   },
   {
     "fact": "工具分组继续使用既有 `ThinkToolsXmlNodeGrouper` / `ToolCallResultMergeRender` 机制。",
-    "ref": "docs/tool-display-semantics.md:80"
+    "ref": "apps/flutter/app/test/stream_markdown_merge_reuse_test.dart:11"
   },
   {
     "fact": "测试断言 `ReadFile` 的 `display()` 结果 `target_parameter` 为 `path`、`icon` 为 `file`、`result_renderer` 为 `Text`。",
@@ -177,31 +177,31 @@
   },
   {
     "fact": "Flutter 应用支持 Android、iOS、macOS、Windows、Linux、OHOS 与 Web。",
-    "ref": "docs/webview-rendering.md:3"
+    "ref": "apps/flutter/app/README.md:15"
   },
   {
     "fact": "应用缩放与各浏览器的页面缩放相互独立。",
-    "ref": "docs/webview-rendering.md:4"
+    "ref": "apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:30"
   },
   {
     "fact": "视觉上内容按应用缩放与页面缩放的乘积缩放。",
-    "ref": "docs/webview-rendering.md:5"
+    "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/native_webview_zoom.dart:38"
   },
   {
     "fact": "应用缩放回到 1x 时不重置浏览器已选的页面缩放。",
-    "ref": "docs/webview-rendering.md:6"
+    "ref": "apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:31"
   },
   {
     "fact": "`WebViewScaleScope` 提供应用缩放且不改变 host DPR。",
-    "ref": "docs/webview-rendering.md:10"
+    "ref": "apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:24"
   },
   {
     "fact": "`WebViewScaleScope` 是 `InheritedWidget`，其 `scale` 必须是祖先总缩放而非屏幕 DPR。",
     "ref": "apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:24"
   },
   {
-    "fact": "`PlatformWebViewController` 的 `requiresNativeApplicationZoom` 按后端能力选择策略，不由共享 widget 的 macOS-only 分支决定。",
-    "ref": "docs/webview-rendering.md:11"
+    "fact": "`requiresNativeApplicationZoom` 按后端能力选择策略，共享 widget 不含 macOS-only 分支。",
+    "ref": "tools/tests/webview_zoom.test.mjs:88"
   },
   {
     "fact": "`requiresNativeApplicationZoom` 的默认值为 `false`。",
@@ -233,91 +233,91 @@
   },
   {
     "fact": "macOS 的 WKWebView 后端使用未缩放原生视口加原生内容缩放，页面缩放走 WKWebView `pageZoom`。",
-    "ref": "docs/webview-rendering.md:16"
+    "ref": "apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:25"
   },
   {
     "fact": "Linux 的 WebKitGTK 后端使用未缩放原生视口加原生内容缩放，页面缩放走 WebKitGTK zoom level。",
-    "ref": "docs/webview-rendering.md:17"
+    "ref": "apps/flutter/thirdparty/webview_all_linux/lib/src/linux_webview_controller.dart:817"
   },
   {
-    "fact": "iOS 的 WKWebView 后端使用 Flutter/UIKit 复合，页面缩放走 WKWebView `pageZoom`。",
-    "ref": "docs/webview-rendering.md:18"
+    "fact": "iOS 的 WKWebView 后端使用 Flutter/UIKit 复合，页面缩放走 WKWebView pageZoom。",
+    "ref": "apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:36"
   },
   {
     "fact": "Android 的 WebView 后端使用 Flutter 平台视图复合，页面缩放走既有 WebView zoom API。",
-    "ref": "docs/webview-rendering.md:19"
+    "ref": "apps/flutter/thirdparty/webview_flutter_android/lib/src/android_webview_controller.dart:743"
   },
   {
     "fact": "Windows 的 WebView2 后端使用 Flutter/原生复合，页面缩放走 WebView2 zoom factor，指针转发使用 Flutter 本地坐标。",
-    "ref": "docs/webview-rendering.md:20"
+    "ref": "apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_controller.dart:1219"
   },
   {
     "fact": "OHOS 的 ArkWeb 后端使用 Flutter/OHOS 平台视图复合，页面缩放走主帧 CSS zoom 的每引擎桥接。",
-    "ref": "docs/webview-rendering.md:21"
+    "ref": "apps/flutter/thirdparty/webview_all_ohos/OPERIT_CHANGES.md:15"
   },
   {
     "fact": "Web 的 iframe 后端使用 Flutter/DOM 复合，页面缩放走裁剪、反向尺寸与缩放的 iframe。",
-    "ref": "docs/webview-rendering.md:22"
+    "ref": "apps/flutter/thirdparty/webview_all_web/lib/src/web_webview_controller.dart:171"
   },
   {
     "fact": "原生覆盖后端在视口周围取消应用绘制缩放、按显示尺寸布局视口，并把 `applicationZoom * pageZoom` 发给原生页面 API。",
-    "ref": "docs/webview-rendering.md:26"
+    "ref": "apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:30"
   },
   {
     "fact": "同一 widget 结构在所有缩放级别下保持不变，避免重建 platform view。",
-    "ref": "docs/webview-rendering.md:28"
+    "ref": "apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:318"
   },
   {
     "fact": "复合后端保留应用绘制缩放，把应用因子再发给页面 API 会使内容缩放两次，因此其 capability flag 保持 `false`。",
-    "ref": "docs/webview-rendering.md:31"
+    "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:434"
   },
   {
     "fact": "iframe 页面缩放实现不检查嵌入文档，支持跨域内容与禁用 JavaScript。",
-    "ref": "docs/webview-rendering.md:32"
+    "ref": "apps/flutter/thirdparty/webview_all_web/lib/src/web_webview_controller.dart:161"
   },
   {
     "fact": "旧版 ArkWeb SDK 缺乏绝对原生浏览器缩放 API。",
-    "ref": "docs/webview-rendering.md:35"
+    "ref": "apps/flutter/thirdparty/webview_all_ohos/OPERIT_CHANGES.md:16"
   },
   {
     "fact": "OHOS 页面缩放桥接使用页面级 CSS zoom，运行在应用的 JavaScript 已启用浏览器上。",
-    "ref": "docs/webview-rendering.md:36"
+    "ref": "apps/flutter/thirdparty/webview_all_ohos/OPERIT_CHANGES.md:20"
   },
   {
     "fact": "OHOS 桥接在重置时恢复先前已有的内联根缩放。",
-    "ref": "docs/webview-rendering.md:38"
+    "ref": "apps/flutter/thirdparty/webview_all_ohos/ohos/src/main/ets/com.abandoft.webview_all_ohos/PageZoomScript.ts:22"
   },
   {
     "fact": "应用缩放本身不需要页面 JavaScript。",
-    "ref": "docs/webview-rendering.md:39"
+    "ref": "apps/flutter/thirdparty/webview_all_ohos/OPERIT_CHANGES.md:14"
   },
   {
     "fact": "OHOS 控制器用 `NativeWebViewZoom` 只发页面缩放，因为平台视图已复合应用绘制缩放，再乘应用缩放会翻倍。",
     "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1124"
   },
   {
-    "fact": "Windows 上 WebView2 直接向 Windows 引擎提供 composition visual，原生浏览器显示使用 composition visual，不用 Flutter Texture 或连续截屏。",
-    "ref": "docs/webview-rendering.md:85"
+    "fact": "Windows 上引擎所有的 composition visual 直接赋给浏览器控制器，原生浏览器显示不经 Flutter Texture 或连续截屏。",
+    "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.cc:329"
   },
   {
     "fact": "Windows 后端存储使用预乘 alpha 的 DXGI swapchain。",
-    "ref": "docs/webview-rendering.md:84"
+    "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.cc:329"
   },
   {
-    "fact": "DirectComposition 用 `AddVisual(visual, FALSE, nullptr)` 按 Flutter 由后向前的绘制顺序追加图层。",
-    "ref": "docs/webview-rendering.md:88"
+    "fact": "DirectComposition 用 AddVisual(visual, FALSE, nullptr) 按 Flutter 由后向前的绘制顺序追加图层。",
+    "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/plugin/windows_host_api.cc:271"
   },
   {
     "fact": "Flutter 对话框与模态屏障必须覆盖浏览器并拦截指针输入。",
-    "ref": "docs/webview-rendering.md:89"
+    "ref": "apps/flutter/app/test/windows_native_composition_test.dart:30"
   },
   {
     "fact": "SDK 版本钉在 `apps/flutter/app/.fvmrc`。",
-    "ref": "docs/webview-rendering.md:91"
+    "ref": ".github/workflows/ios-flutter-build.yml:79"
   },
   {
     "fact": "iOS 后端用 `OperitSafeWebView` 在 UIKit 布局前校验有限的 frame 与 bounds 值。",
-    "ref": "docs/webview-rendering.md:103"
+    "ref": "apps/flutter/thirdparty/webview_flutter_wkwebview/darwin/webview_flutter_wkwebview/Sources/OperitWebViewSafety/include/OperitSafeWebView.h:11"
   },
   {
     "fact": "`OperitSafeWebView` 是 `WKWebView` 的子类。",
@@ -325,22 +325,22 @@
   },
   {
     "fact": "非法几何停用受影响的原生视图，`CALayerInvalidGeometry` 在 Objective-C 边界隔离，布局调用结束后经现有导航错误通道上报一次。",
-    "ref": "docs/webview-rendering.md:105"
+    "ref": "apps/flutter/thirdparty/webview_flutter_wkwebview/darwin/Tests/WebViewGeometryTests.m:138"
   },
   {
     "fact": "失败的视图不再布局或复用。",
-    "ref": "docs/webview-rendering.md:107"
+    "ref": "apps/flutter/thirdparty/webview_flutter_wkwebview/darwin/webview_flutter_wkwebview/Sources/OperitWebViewSafety/OperitSafeWebView.m:140"
   },
   {
-    "fact": "维护检查从 `apps/flutter/app` 运行 `fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart`。",
-    "ref": "docs/webview-rendering.md:159"
+    "fact": "维护检查覆盖 application_zoom_webview_test.dart 与 windows_native_composition_test.dart 两个测试文件。",
+    "ref": "apps/flutter/app/test/application_zoom_webview_test.dart:10"
   },
   {
-    "fact": "`windows_native_composition_probe.dart` 是裁剪、排序、对话框与指针路由的独立验收夹具。",
-    "ref": "docs/webview-rendering.md:163"
+    "fact": "`NativeCompositionProbe` 是裁剪、排序、对话框与指针路由的独立验收夹具。",
+    "ref": "apps/flutter/app/tool/windows_native_composition_probe.dart:11"
   },
   {
-    "fact": "`webview_zoom.test.mjs` 检查脚本与通道契约。",
-    "ref": "docs/webview-rendering.md:165"
+    "fact": "webview_zoom.test.mjs 检查 OHOS 页面缩放脚本与 operit/webview_zoom 通道契约。",
+    "ref": "tools/tests/webview_zoom.test.mjs:103"
   }
 ]

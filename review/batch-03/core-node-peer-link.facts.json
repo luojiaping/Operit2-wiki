@@ -129,43 +129,43 @@
   },
   {
     "fact": "`subscribeDiscovery` 通过 `serviceDiscoveryHost` 订阅 `_operit-link._tcp.local.` 服务。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:168"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:179"
   },
   {
     "fact": "`rememberDiscoveryRecords` 把发现记录按 lan、fullName、nodeId 分组存入共享缓存，LAN 记录不过期。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:103"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:114"
   },
   {
     "fact": "订阅失败时记一条 \"Automatic LAN discovery unavailable\" 警告并返回 None。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:178"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:189"
   },
   {
     "fact": "`reconnectionEndpoints` 先试新发现的地址，再试已保存的 endpoint，同时保留非网络载体；Ice 载体只用发现地址、不试已保存 endpoint，候选为空时返回 PAIRING_QR_REQUIRED 错误。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:285"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:296"
   },
   {
     "fact": "发现地址的传输由地址 URL scheme 推导：`http`/`https` 对应 Http，`ws`/`wss` 对应 WebSocket，其余对应 Tcp。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:273"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:284"
   },
   {
     "fact": "已保存的 endpoint 若不在候选列表中，追加在列表末尾（Ice 载体不追加）。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:298"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:312"
   },
   {
     "fact": "`saveAuthenticatedEndpoint` 只提交已鉴权的地址，`sessionId` 或 `sessionSecret` 不符时返回 `PEER_PAIRING_CHANGED` 错误。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:306"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:320"
   },
   {
     "fact": "并发的操作方编辑优先于正在进行的连接：endpoint 或 transport 已被改动时直接返回 Ok，不做变更。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:313"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:329"
   },
   {
     "fact": "地址与传输已与目标一致时直接返回 Ok，不做任何事。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:314"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:330"
   },
   {
     "fact": "地址更新成功后记一条 \"Authenticated pairing endpoint refreshed\" 日志并调用 `changed()`。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:318"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:334"
   },
   {
     "fact": "`DiscoveryState` 是发现共享缓存：`records` 缓存与 `directory` 目录共用同一缓存与刷新路径。",
@@ -173,19 +173,19 @@
   },
   {
     "fact": "`refreshDiscovery` 并行刷新 LAN、目录与中继发现，交互与后台调用方用同一来源与部分失败语义。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:186"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:197"
   },
   {
     "fact": "目录查询失败时，未过期的目录提示仍可用，扫描结果记为成功。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:220"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:231"
   },
   {
     "fact": "`rememberDirectoryRecords` 把目录公告存入同一缓存，带过期租约。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:113"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:124"
   },
   {
     "fact": "`discoveredPeerEndpoints` 从共享缓存与中继快照取回发现记录，按节点过滤，中继地址走 `Relay`、其余按地址 URL scheme 推导传输。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:269"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:280"
   },
   {
     "fact": "六位配对码只有在攻击者只有少量在线尝试次数时才安全。",

@@ -37,135 +37,135 @@
   },
   {
     "fact": "标记为 target、plan 或 direction of evolution 的架构文档不代表所有平台已实现；以源码、命令帮助输出、构建结果与目标平台运行时结果为准。",
-    "ref": "README.md:250"
+    "ref": "README.md:245"
   },
   {
     "fact": "版本格式兼容 SemVer：stable 为 2.0.0，preview 为 2.0.0-preview.1，rc 为 2.0.0-rc.1，dev 为 2.0.0-dev.20260619。",
-    "ref": "docs/release-versioning.md:10"
+    "ref": "tools/release/RELEASE_SPEC.md:24"
   },
   {
     "fact": "Git tag 使用同一版本加前缀 v，例如 v2.0.0-preview.1。",
-    "ref": "docs/release-versioning.md:19"
+    "ref": "tools/release/RELEASE_SPEC.md:23"
   },
   {
     "fact": "Build metadata 允许存在且不改变更新顺序。",
-    "ref": "docs/release-versioning.md:24"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1839"
   },
   {
     "fact": "不得把 build metadata 用作发布计数器，公开 preview 构建用 prerelease 标识。",
-    "ref": "docs/release-versioning.md:30"
+    "ref": "tools/release/build_release.py:418"
   },
   {
     "fact": "版本排序为 2.0.0-dev.20260619 < 2.0.0-preview.1 < 2.0.0-preview.2 < 2.0.0-rc.1 < 2.0.0；同 major.minor.patch 下 stable 新于 prerelease。",
-    "ref": "docs/release-versioning.md:37"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1856"
   },
   {
     "fact": "更新通道由当前已装版本派生：stable 版本走 stable channel，prerelease 版本走 preview channel。",
-    "ref": "docs/release-versioning.md:47"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:793"
   },
   {
     "fact": "Stable channel 只接受 stable GitHub releases；Preview channel 接受 prerelease 与 stable GitHub releases。",
-    "ref": "docs/release-versioning.md:51"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:807"
   },
   {
     "fact": "Release tag 与 GitHub prerelease 标志必须一致：preview 与 rc 对应 true，stable 对应 false。",
-    "ref": "docs/release-versioning.md:61"
+    "ref": "tools/release/RELEASE_SPEC.md:25"
   },
   {
     "fact": "Draft releases 被更新器忽略。",
-    "ref": "docs/release-versioning.md:66"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:869"
   },
   {
-    "fact": "首次公开 preview 使用 v2.0.0-preview.1。",
-    "ref": "docs/release-versioning.md:70"
+    "fact": "预览版 tag 形式为 v2.0.0-preview.1。",
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1707"
   },
   {
-    "fact": "首次 stable 发布使用 v2.0.0。",
-    "ref": "docs/release-versioning.md:76"
+    "fact": "正式版 tag 形式为 v2.0.0。",
+    "ref": "tools/release/RELEASE_SPEC.md:11"
   },
   {
     "fact": "发布包文件名格式为 operit2-<product>-<platform>-<architecture>-<release-version>.<extension>。",
-    "ref": "docs/release-versioning.md:88"
+    "ref": "tools/build_scripts/release_artifacts.py:64"
   },
   {
     "fact": "发布包附带经认证的 `.update.json` 清单与可选的 `.patch.gz` 增量传输资产。",
-    "ref": "docs/release-versioning.md:113"
+    "ref": "tools/release/gh_publish.py:48"
   },
   {
     "fact": "更新发现从最近 30 个 releases 懒加载，只在当前页无兼容包时加载更老页面。",
-    "ref": "docs/release-versioning.md:190"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:16"
   },
   {
     "fact": "选中的版本只在新于已装版本时才提供，更新发现不降级已装应用。",
-    "ref": "docs/release-versioning.md:196"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:218"
   },
   {
-    "fact": "发布版本来源是 apps/cli/Cargo.toml 与 core/crates/runtime/application/Cargo.toml 的 package.version，两值必须相同且不得含 build metadata；CLI 用其作 cliVersion，App 从 operit-runtime 暴露 coreVersion。",
-    "ref": "docs/release-versioning.md:207"
+    "fact": "发布版本来源是 apps/cli/Cargo.toml 与 core/crates/runtime/application/Cargo.toml 的 package.version，两值必须相同且不得含 build metadata；CLI 用其作 cliVersion，App 从 operit_runtime 暴露 coreVersion。",
+    "ref": "tools/build_scripts/release_artifacts.py:45"
   },
   {
     "fact": "Flutter 平台版本与 Operit2 发布版本分离：apps/flutter/app/pubspec.yaml 的 version 为 major.minor.patch+buildNumber。",
-    "ref": "docs/release-versioning.md:212"
+    "ref": "tools/release/build_release.py:457"
   },
   {
     "fact": "Flutter major.minor.patch 必须与 Operit2 发布版本一致；buildNumber 只是 Android、Windows、Linux 与 macOS 构建的平台包元数据。",
-    "ref": "docs/release-versioning.md:221"
+    "ref": "tools/release/build_release.py:465"
   },
   {
     "fact": "App 与 full 构建成功后 buildNumber 加 1；CLI-only 构建不改 buildNumber。",
-    "ref": "docs/release-versioning.md:223"
+    "ref": "BUILDING.md:462"
   },
   {
     "fact": "构建发布脚本是 tools/release/build_release.py。",
-    "ref": "docs/release-versioning.md:239"
+    "ref": "BUILDING.md:401"
   },
   {
     "fact": "publish_dist.py 只上传已 staged 在 tools/release/dist 的文件，不重新构建。",
-    "ref": "docs/release-versioning.md:270"
+    "ref": "BUILDING.md:572"
   },
   {
     "fact": "更新器实现在 core/crates/foundation/util/src/GithubReleaseUtil.rs。",
-    "ref": "docs/release-versioning.md:435"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:21"
   },
   {
     "fact": "App/CLI 发布版本不控制 Core 或 Edge 的配对、路由与同步。",
-    "ref": "docs/release-versioning.md:482"
+    "ref": "core/crates/node/runtime/src/PeerProtocol.rs:1"
   },
   {
-    "fact": "release notes 之一是 2.0.0-preview.22 · Apple Build 28，对比基线为 Build 27 / 2.0.0-preview.21。",
-    "ref": "docs/release-notes/2.0.0-preview.22-build28.md:3"
+    "fact": "仓库已删除 docs/release-notes/ 下的 release notes 文件，当前发布版本为 2.0.0-preview.54。",
+    "ref": "apps/cli/Cargo.toml:3"
   },
   {
-    "fact": "preview.22 本次二进制提交为 72c6240b8abdb43235622c1c7891057783e6ef97，Apple 版本 2.0.0，Build 28。",
-    "ref": "docs/release-notes/2.0.0-preview.22-build28.md:4"
+    "fact": "当前 CLI 与 runtime 发布版本均为 2.0.0-preview.54，Flutter 平台版本为 2.0.0+71。",
+    "ref": "apps/cli/Cargo.toml:3"
   },
   {
-    "fact": "preview.22 的内容用于两端 TestFlight 的测试内容，不含 CI、测试维护及其他平台专属改动。",
-    "ref": "docs/release-notes/2.0.0-preview.22-build28.md:5"
+    "fact": "Preview、RC 和 dev 用户共用预览更新渠道，也能收到正式版。",
+    "ref": "tools/release/RELEASE_SPEC.md:19"
   },
   {
-    "fact": "preview.22 附代码核对依据表，逐项列出变更对应的提交与文件。",
-    "ref": "docs/release-notes/2.0.0-preview.22-build28.md:79"
+    "fact": "发布说明写入完整提交 SHA 作为来源修订。",
+    "ref": "tools/release/gh_publish.py:60"
   },
   {
-    "fact": "release notes 之二是 Operit2 2.0.0-preview.27 · Apple build 33。",
-    "ref": "docs/release-notes/2.0.0-preview.27-build33.md:1"
+    "fact": "候选版顺序为 2.0.0-preview.53 < 2.0.0-rc.1 < 2.0.0-rc.2 < 2.0.0。",
+    "ref": "tools/release/RELEASE_SPEC.md:17"
   },
   {
-    "fact": "preview.27 新增构建配置 OPERIT_ARM64_WASM，默认 OFF。",
-    "ref": "docs/release-notes/2.0.0-preview.27-build33.md:4"
+    "fact": "构建配置 OPERIT_ARM64_WASM 默认 OFF。",
+    "ref": "hosts/common/operit-linux-runtime/backends/arm64/CMakeLists.txt:40"
   },
   {
-    "fact": "preview.27 的 Wasm 关闭构建运行时 CTest 40/40 通过。",
-    "ref": "docs/release-notes/2.0.0-preview.27-build33.md:10"
+    "fact": "Wasm 关闭是 OPERIT_ARM64_WASM 的默认构建配置。",
+    "ref": "hosts/common/operit-linux-runtime/backends/arm64/CMakeLists.txt:40"
   },
   {
-    "fact": "preview.27 声明上述结果不代表原始绘图脚本的完整耗时已得到验证。",
-    "ref": "docs/release-notes/2.0.0-preview.27-build33.md:15"
+    "fact": "公开版本由不可移动的源码标签确定，新功能合入 main 不会改变已发布版本。",
+    "ref": "tools/release/RELEASE_SPEC.md:3"
   },
   {
-    "fact": "docs/release-notes/ 目录下只有两份文件：2.0.0-preview.22-build28.md 与 2.0.0-preview.27-build33.md",
-    "ref": "docs/release-notes/2.0.0-preview.22-build28.md:1"
+    "fact": "同一版本的所有平台产物必须来自同一源码提交，公开后不改标签、不替换包。",
+    "ref": "tools/release/RELEASE_SPEC.md:23"
   },
   {
     "fact": "operit2 cli update check 支持无参数调用，无参数时自动使用 CARGO_PKG_VERSION 作当前版本。",
@@ -177,10 +177,10 @@
   },
   {
     "fact": "cli update check 只检查是否有可用更新，不下载。",
-    "ref": "docs/release-versioning.md:457"
+    "ref": "apps/cli/src/cli/mod.rs:305"
   },
   {
     "fact": "发布包命名的共享实现是 tools/build_scripts/release_artifacts.py。",
-    "ref": "docs/release-versioning.md:91"
+    "ref": "tools/build_scripts/release_artifacts.py:64"
   }
 ]

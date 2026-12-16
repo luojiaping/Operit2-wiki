@@ -18,7 +18,7 @@ date: 2026-11-11
 - `HostPeerLink` 在 transport 子模块里实现（`core/crates/node/peer-link/src/lib.rs:11`）。
 - 各载体的具体实现在 transport 子模块，本页 seed 只含 lib.rs 的契约层，不展开各载体的实现细节（`core/crates/node/peer-link/src/lib.rs:10`）。
 - 载体是否可用取决于 Host 装了什么：`detectTransport` 在 Host 未安装 TCP Host 时直接返回 "TCP Host is not installed" 错误（`core/crates/node/peer-link/src/lib.rs:194`）。
-- 发现与配对节流由节点运行时的 `HostRuntimePeerService` 承载，详见 [[core-node-runtime|节点——节点运行时]]（`core/crates/node/runtime/src/peer/discovery.rs:30`）。
+- 发现与配对节流由节点运行时的 `HostRuntimePeerService` 承载，详见 [[core-node-runtime|节点——节点运行时]]（`core/crates/node/runtime/src/peer/discovery.rs:41`）。
 - 路由宏在编译期给被注解方法生成包装器与路由元数据，运行时由包装器决定本地执行还是远端调用（`core/crates/node/route-macros/src/lib.rs:96`）。
 - peer-protocol.json 只剩 revisions 一项，列出 peer 协议修订版本（`core/peer-protocol.json:2`）。
 
@@ -32,10 +32,10 @@ date: 2026-11-11
 - `PeerEndpoint` — 节点身份与传输地址，nodeId 只是寻址元数据（`core/crates/node/peer-link/src/lib.rs:42`）
 - `detectTransport` — 一次即弃 TCP 探测判定载体（`core/crates/node/peer-link/src/lib.rs:190`）
 - `HostPeerLink` — transport 子模块提供的 PeerLink 实现（`core/crates/node/peer-link/src/lib.rs:11`）
-- `subscribeDiscovery` — 订阅 `_operit-link._tcp.local.` 的 mDNS 发现（`core/crates/node/runtime/src/peer/discovery.rs:168`）
+- `subscribeDiscovery` — 订阅 `_operit-link._tcp.local.` 的 mDNS 发现（`core/crates/node/runtime/src/peer/discovery.rs:179`）
 - `DiscoveryState` — 发现共享缓存，records 缓存与 directory 目录共用刷新路径（`core/crates/node/runtime/src/peer/discovery.rs:8`）
-- `refreshDiscovery` — 并行刷新 LAN、目录与中继发现（`core/crates/node/runtime/src/peer/discovery.rs:186`）
-- `discoveredPeerEndpoints` — 从共享缓存取回发现记录并按节点过滤（`core/crates/node/runtime/src/peer/discovery.rs:269`）
+- `refreshDiscovery` — 并行刷新 LAN、目录与中继发现（`core/crates/node/runtime/src/peer/discovery.rs:197`）
+- `discoveredPeerEndpoints` — 从共享缓存取回发现记录并按节点过滤（`core/crates/node/runtime/src/peer/discovery.rs:280`）
 - `PairingThrottle` — 内存令牌桶，限制确认与新建配对（`core/crates/node/runtime/src/peer/pairing_throttle.rs:76`）
 - `pairingSource` — 以实测来源地址分桶，串口与蓝牙各共用一桶（`core/crates/node/runtime/src/peer/pairing_throttle.rs:142`）
 - `operit_core_route` — 路由宏属性，生成包装器与路由元数据（`core/crates/node/route-macros/src/lib.rs:96`）
@@ -48,7 +48,7 @@ date: 2026-11-11
 - 数据流向：调用方经 PeerLink 的 `connect` 建连（`core/crates/node/peer-link/src/lib.rs:130`）。
 - 数据流向：连接上传输 `PeerMessage` 信封，保留 Call、Watch、Push 三种操作（`core/crates/node/peer-link/src/lib.rs:51`）。
 - 数据流向：路由宏包装器按 `shouldRoute` 决定本地执行或远端调用（`core/crates/node/route-macros/src/lib.rs:394`）。
-- 数据流向：发现订阅 `_operit-link._tcp.local.` 服务，配对走令牌桶节流（`core/crates/node/runtime/src/peer/discovery.rs:168`）。
+- 数据流向：发现订阅 `_operit-link._tcp.local.` 服务，配对走令牌桶节流（`core/crates/node/runtime/src/peer/discovery.rs:179`）。
 
 ## 核心机制
 
@@ -85,19 +85,19 @@ date: 2026-11-11
 
 - 发现来源共享同一缓存与刷新路径，记录只是不可信的拨号提示（`core/crates/node/runtime/src/peer/discovery.rs:1`）。
 - `DiscoveryState` 持有 records 缓存与 directory 目录（`core/crates/node/runtime/src/peer/discovery.rs:8`）。
-- 发现订阅 `_operit-link._tcp.local.` 服务（`core/crates/node/runtime/src/peer/discovery.rs:168`）。
-- 发现记录由 `rememberDiscoveryRecords` 按 lan、fullName、nodeId 分组存入共享缓存，LAN 记录不过期（`core/crates/node/runtime/src/peer/discovery.rs:103`）。
-- 目录公告由 `rememberDirectoryRecords` 存入同一缓存，带过期租约（`core/crates/node/runtime/src/peer/discovery.rs:113`）。
-- `refreshDiscovery` 并行刷新 LAN、目录与中继发现，交互与后台调用方用同一来源与部分失败语义（`core/crates/node/runtime/src/peer/discovery.rs:186`）。
-- 目录查询失败时，未过期的目录提示仍可用，扫描结果记为成功（`core/crates/node/runtime/src/peer/discovery.rs:220`）。
-- 订阅失败记一条警告并返回 None（`core/crates/node/runtime/src/peer/discovery.rs:178`）。
-- 重连先试新发现的地址，再试已保存的 endpoint，非网络载体不受发现影响；Ice 载体只用发现地址、不试已保存 endpoint，候选为空时返回 PAIRING_QR_REQUIRED 错误（`core/crates/node/runtime/src/peer/discovery.rs:285`）。
-- 发现地址的传输由地址 URL scheme 推导：`http`/`https` 对应 Http，`ws`/`wss` 对应 WebSocket，其余对应 Tcp（`core/crates/node/runtime/src/peer/discovery.rs:273`）。
-- 已保存的 endpoint 若不在候选列表中，追加在列表末尾（Ice 载体不追加）（`core/crates/node/runtime/src/peer/discovery.rs:298`）。
-- 只有已鉴权的地址才会被提交：sessionId 或 sessionSecret 不符时返回 PEER_PAIRING_CHANGED 错误（`core/crates/node/runtime/src/peer/discovery.rs:306`）。
-- 并发的操作方编辑优先于正在进行的连接：endpoint 或 transport 已被改动时直接返回 Ok，不做变更（`core/crates/node/runtime/src/peer/discovery.rs:313`）。
-- 地址与传输已与目标一致时直接返回 Ok，不做任何事（`core/crates/node/runtime/src/peer/discovery.rs:314`）。
-- 地址更新成功后记日志并调用 `changed()`（`core/crates/node/runtime/src/peer/discovery.rs:318`）。
+- 发现订阅 `_operit-link._tcp.local.` 服务（`core/crates/node/runtime/src/peer/discovery.rs:179`）。
+- 发现记录由 `rememberDiscoveryRecords` 按 lan、fullName、nodeId 分组存入共享缓存，LAN 记录不过期（`core/crates/node/runtime/src/peer/discovery.rs:114`）。
+- 目录公告由 `rememberDirectoryRecords` 存入同一缓存，带过期租约（`core/crates/node/runtime/src/peer/discovery.rs:124`）。
+- `refreshDiscovery` 并行刷新 LAN、目录与中继发现，交互与后台调用方用同一来源与部分失败语义（`core/crates/node/runtime/src/peer/discovery.rs:197`）。
+- 目录查询失败时，未过期的目录提示仍可用，扫描结果记为成功（`core/crates/node/runtime/src/peer/discovery.rs:231`）。
+- 订阅失败记一条警告并返回 None（`core/crates/node/runtime/src/peer/discovery.rs:189`）。
+- 重连先试新发现的地址，再试已保存的 endpoint，非网络载体不受发现影响；Ice 载体只用发现地址、不试已保存 endpoint，候选为空时返回 PAIRING_QR_REQUIRED 错误（`core/crates/node/runtime/src/peer/discovery.rs:296`）。
+- 发现地址的传输由地址 URL scheme 推导：`http`/`https` 对应 Http，`ws`/`wss` 对应 WebSocket，其余对应 Tcp（`core/crates/node/runtime/src/peer/discovery.rs:284`）。
+- 已保存的 endpoint 若不在候选列表中，追加在列表末尾（Ice 载体不追加）（`core/crates/node/runtime/src/peer/discovery.rs:312`）。
+- 只有已鉴权的地址才会被提交：sessionId 或 sessionSecret 不符时返回 PEER_PAIRING_CHANGED 错误（`core/crates/node/runtime/src/peer/discovery.rs:320`）。
+- 并发的操作方编辑优先于正在进行的连接：endpoint 或 transport 已被改动时直接返回 Ok，不做变更（`core/crates/node/runtime/src/peer/discovery.rs:329`）。
+- 地址与传输已与目标一致时直接返回 Ok，不做任何事（`core/crates/node/runtime/src/peer/discovery.rs:330`）。
+- 地址更新成功后记日志并调用 `changed()`（`core/crates/node/runtime/src/peer/discovery.rs:334`）。
 
 ### 配对节流
 
@@ -175,13 +175,13 @@ date: 2026-11-11
 - `serialFrameCounters` — 串口帧四元计数器（`core/crates/node/peer-link/src/lib.rs:177`）
 - `DEFAULT_MAX_PEER_MESSAGE_BYTES` — 单条消息默认上限 4 MiB（`core/crates/node/peer-link/src/lib.rs:14`）
 - `MESSAGE_TOO_LARGE_ERROR` — 超限错误文本（`core/crates/node/peer-link/src/lib.rs:18`）
-- `subscribeDiscovery` — mDNS 发现订阅（`core/crates/node/runtime/src/peer/discovery.rs:168`）
+- `subscribeDiscovery` — mDNS 发现订阅（`core/crates/node/runtime/src/peer/discovery.rs:179`）
 - `DiscoveryState` — 发现共享缓存（`core/crates/node/runtime/src/peer/discovery.rs:8`）
-- `refreshDiscovery` — 并行刷新 LAN、目录与中继发现（`core/crates/node/runtime/src/peer/discovery.rs:186`）
-- `discoveredPeerEndpoints` — 从共享缓存取回发现记录并按节点过滤（`core/crates/node/runtime/src/peer/discovery.rs:269`）
-- HostRuntimePeerService 的 `rememberDiscoveryRecords` — 按 lan、fullName、nodeId 分组留存发现记录（`core/crates/node/runtime/src/peer/discovery.rs:103`）
-- `reconnectionEndpoints` — 新发现地址优先于已保存 endpoint，Ice 只用发现地址（`core/crates/node/runtime/src/peer/discovery.rs:285`）
-- `saveAuthenticatedEndpoint` — 只提交已鉴权地址（`core/crates/node/runtime/src/peer/discovery.rs:306`）
+- `refreshDiscovery` — 并行刷新 LAN、目录与中继发现（`core/crates/node/runtime/src/peer/discovery.rs:197`）
+- `discoveredPeerEndpoints` — 从共享缓存取回发现记录并按节点过滤（`core/crates/node/runtime/src/peer/discovery.rs:280`）
+- HostRuntimePeerService 的 `rememberDiscoveryRecords` — 按 lan、fullName、nodeId 分组留存发现记录（`core/crates/node/runtime/src/peer/discovery.rs:114`）
+- `reconnectionEndpoints` — 新发现地址优先于已保存 endpoint，Ice 只用发现地址（`core/crates/node/runtime/src/peer/discovery.rs:296`）
+- `saveAuthenticatedEndpoint` — 只提交已鉴权地址（`core/crates/node/runtime/src/peer/discovery.rs:320`）
 - `PairingThrottle` — 内存令牌桶节流器（`core/crates/node/runtime/src/peer/pairing_throttle.rs:76`）
 - `TokenBucket` — 定容令牌桶，按墙钟回补（`core/crates/node/runtime/src/peer/pairing_throttle.rs:40`）
 - `pairingSource` — 以实测来源地址分桶（`core/crates/node/runtime/src/peer/pairing_throttle.rs:142`）
@@ -200,10 +200,10 @@ date: 2026-11-11
 4. 探测 socket 关闭后，调用方按判定结果经 PeerLink 的 `connect` 建连，传入显式 Host、source、target 与 transport（`core/crates/node/peer-link/src/lib.rs:130`）。
 5. 建连后双方收发 `PeerMessage` 信封（`core/crates/node/peer-link/src/lib.rs:51`）。
 6. 监听侧经 `listen` 只传本地 endpoint，远端 endpoint 在 accept 时到达（`core/crates/node/peer-link/src/lib.rs:168`）。
-7. 局域网发现：`subscribeDiscovery` 订阅 `_operit-link._tcp.local.` 服务（`core/crates/node/runtime/src/peer/discovery.rs:168`）。
-8. 发现记录由 `rememberDiscoveryRecords` 按 lan、fullName、nodeId 分组存入共享缓存（`core/crates/node/runtime/src/peer/discovery.rs:103`）。
-9. 重连时先试新发现的地址，再试已保存的 endpoint，Ice 只用发现地址（`core/crates/node/runtime/src/peer/discovery.rs:285`）。
-10. 新发现地址被采用前，`saveAuthenticatedEndpoint` 核对 sessionId 与 sessionSecret，不符返回 PEER_PAIRING_CHANGED（`core/crates/node/runtime/src/peer/discovery.rs:306`）。
+7. 局域网发现：`subscribeDiscovery` 订阅 `_operit-link._tcp.local.` 服务（`core/crates/node/runtime/src/peer/discovery.rs:179`）。
+8. 发现记录由 `rememberDiscoveryRecords` 按 lan、fullName、nodeId 分组存入共享缓存（`core/crates/node/runtime/src/peer/discovery.rs:114`）。
+9. 重连时先试新发现的地址，再试已保存的 endpoint，Ice 只用发现地址（`core/crates/node/runtime/src/peer/discovery.rs:296`）。
+10. 新发现地址被采用前，`saveAuthenticatedEndpoint` 核对 sessionId 与 sessionSecret，不符返回 PEER_PAIRING_CHANGED（`core/crates/node/runtime/src/peer/discovery.rs:320`）。
 11. 配对确认与新建各过两只令牌桶，先查后扣（`core/crates/node/runtime/src/peer/pairing_throttle.rs:89`）。
 12. 异步路由方法先由包装器问 `shouldRoute`，命中则远端调用，否则本地执行（`core/crates/node/route-macros/src/lib.rs:394`）。
 13. 状态流订阅：包装器按 `shouldRouteWatch` 与 `shouldUseLocalWatchSource` 分流远端订阅与本地源订阅（`core/crates/node/route-macros/src/lib.rs:374`）。
