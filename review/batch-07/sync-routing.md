@@ -8,7 +8,7 @@ date: 2026-11-11
 
 ## 概述
 
-- 新版文档以概念层说明设备网络的路由与分发：底层网络传数据，Operit 决定经过哪些已认证成员、实时数据从哪里复制。`docs/device-net-routing-distribution.md:3`
+- 文档以概念层说明设备网络的路由与分发，并写明已选路径上的 Watch 分发：底层网络传数据，Operit 决定经过哪些已认证成员、实时数据从哪里复制。`docs/device-net-routing-distribution.md:3`
 - 路由覆盖由已认证成员与当前有效邻接关系构成的有向图，两个方向的排队与丢包不假定对称。`docs/device-net-routing-distribution.md:7`
 - 本页讲加权选路与共享上游的分发判据；调用路由与 Binding 由 [[arch-routing|路由与转发]] 讲，本页不展开。`docs/device-net-routing-distribution.md:3`
 - 底层网络解决两个地址之间怎样传递数据，Operit 决定经过哪些已认证成员以及一份实时数据从哪里开始复制，两层决策独立。`docs/device-net-routing-distribution.md:3`
@@ -23,9 +23,9 @@ date: 2026-11-11
 
 - `CoreSpaceLinkAdvertisement` — 一条有向活跃 Peer Link 的测量质量广告，含平滑往返时间与千分比指标。`core/crates/persistence/store/src/CoreSpaceStore.rs:62`
 - `CoreSpaceRoutePlan` — 解析出的路由计划，只含从第一跳到目标的节点序列。`core/crates/persistence/store/src/CoreSpaceStore.rs:96`
-- 共享上游判据 — 快照能否替代此前的全部事件。`docs/device-net-routing-distribution.md:28`
+- 共享上游判据 — 能否为新观察者提供完整起点（当前快照或完整回放）。`docs/link-access-architecture.md:17`
 - 慢消费者隔离 — 耗尽自己的队列时结束该订阅并报告原因。`docs/device-net-routing-distribution.md:30`
-- `routeTtl` — 以 Space 成员数作为初始跳数预算。`core/crates/node/runtime/src/CoreNodeRouter.rs:1856`
+- `routeTtl` — 以 Space 成员数作为初始跳数预算。`core/crates/node/runtime/src/CoreNodeRouter.rs:1821`
 - `NODE_SYNC_TARGET` — 对端同步调用的目标，值为 `$node.sync`。`core/crates/node/runtime/src/PeerSync.rs:5`
 - `PeerSyncMethod` — 对端同步的完整远程调用面枚举，含 20 个方法变体。`core/crates/node/runtime/src/PeerSync.rs:21`
 - `PeerSyncPushMethod` — 对端同步推送方法枚举，含 `SyncReceiveBlob` 与 `SyncReceiveBlobs` 两个变体。`core/crates/node/runtime/src/PeerSync.rs:126`
@@ -45,17 +45,17 @@ date: 2026-11-11
 - 边合格的条件之一是广告未过期。`core/crates/persistence/store/src/CoreSpaceStore.rs:1190`
 - 边合格的条件之一是本地源端点的边指向活跃直连 Peer。`core/crates/persistence/store/src/CoreSpaceStore.rs:1196`
 - 广告校验要求 `channelEpoch` 非空、`sequence` 为正、过期时间晚于测量时间。`core/crates/persistence/store/src/CoreSpaceStore.rs:1753`
-- 每跳转发前重新检查 Space、目标成员资格与剩余跳数预算。`core/crates/node/runtime/src/CoreNodeRouter.rs:734`
+- 每跳转发前重新检查 Space、目标成员资格与剩余跳数预算。`core/crates/node/runtime/src/CoreNodeRouter.rs:738`
 - 路由器用 Dijkstra 在未过期的有向链路测量上求活跃第一跳。`core/crates/persistence/store/src/CoreSpaceStore.rs:1077`
 - 边代价是整数，用饱和加法与饱和乘法计算。`core/crates/persistence/store/src/CoreSpaceStore.rs:1768`
 - 边代价公式为 1000 + 10 * `smoothedRttMs` + 25 * `lossPermille` + 10 * `congestionPermille`。`core/crates/persistence/store/src/CoreSpaceStore.rs:1770`
 - 每跳固定代价防止代价近似时无谓增加中继。`docs/device-net-routing-distribution.md:15`
 - 代价系数写死在 `linkCost` 中，不是协议字段。`core/crates/persistence/store/src/CoreSpaceStore.rs:1767`
 - 总代价相等时按第一跳标识的字典序打破平局。`core/crates/persistence/store/src/CoreSpaceStore.rs:1168`
-- 无合格路径时返回 `CORE_NODE_UNREACHABLE`，不凭成员关系凭空造边。`core/crates/node/runtime/src/CoreNodeRouter.rs:786`
-- 初始跳数预算为 Space 成员数，每转发一跳减一，耗尽时报错。`core/crates/node/runtime/src/CoreNodeRouter.rs:1856` `core/crates/node/runtime/src/CoreNodeRouter.rs:748`
-- Call、Watch、Push 转发时逐跳重新解析下一跳，失败的相邻设备会被排除后重试其他第一跳。`core/crates/node/runtime/src/route_forwarding.rs:114`
-- 共享上游的判据是快照能否替代此前的全部事件。`docs/device-net-routing-distribution.md:28`
+- 无合格路径时返回 `CORE_NODE_UNREACHABLE`，不凭成员关系凭空造边。`core/crates/node/runtime/src/CoreNodeRouter.rs:790`
+- 初始跳数预算为 Space 成员数，每转发一跳减一，耗尽时报错。`core/crates/node/runtime/src/CoreNodeRouter.rs:1821` `core/crates/node/runtime/src/CoreNodeRouter.rs:752`
+- Call、Watch、Push 转发时逐跳重新解析下一跳，失败的相邻设备会被排除后重试其他第一跳。`core/crates/node/runtime/src/route_forwarding.rs:123`
+- 共享上游的判据是能否为新观察者提供完整起点（当前快照或完整回放）。`docs/link-access-architecture.md:17`
 - 终端输出、工具执行事件和纯增量日志缺少快照替代性质，不能只给晚加入者最后一个片段。`docs/device-net-routing-distribution.md:28`
 - 可共享的状态从完整快照开始，再按顺序接收后续替换。`docs/device-net-routing-distribution.md:28`
 - 两个请求的参数相同，不能推出它们拥有相同的订阅语义。`docs/device-net-routing-distribution.md:28`
@@ -68,19 +68,19 @@ date: 2026-11-11
 - 概念模型把队列占用计入边代价，但当前发布的 `congestionPermille` 固定为 0。`core/crates/node/runtime/src/peer/mesh/topology.rs:108`
 - 共享上游构成以源为根的分发：A 到 B 只传一次，B 再分发给 C 与 D。`docs/device-net-routing-distribution.md:21`
 - `CoreLinkWatchRequest` 的变体含 `Snapshot`、`Open` 与 `Close`。`core/crates/foundation/link/src/protocol.rs:962`
-- `CoreEventKind` 的变体含 `Snapshot`、`Changed`、`Delta` 与 `Completed`。`core/crates/foundation/link/src/protocol.rs:1074`
+- `CoreEventKind` 的变体含 `Snapshot`、`Changed`、`Delta` 与 `Completed`。`core/crates/foundation/link/src/protocol.rs:1076`
 - 共享数据时每个订阅者的身份与顺序仍独立保留。`docs/device-net-routing-distribution.md:30`
 - 测试验证加权路由偏好低延迟两跳路径而非慢速直连。`core/crates/persistence/store/src/CoreSpaceStore.rs:2358`
 - 过期广告与非成员目标在选路时被跳过，不产生合格边。`core/crates/persistence/store/src/CoreSpaceStore.rs:1190`
-- 概念验证拓扑中 C 与 D 经 B 订阅 A，A 到 B 每份更新只传一次。`docs/device-net-routing-distribution.md:21`
-- 概念验证中慢消费者结束自己的订阅，不让其他消费者一起等待。`docs/device-net-routing-distribution.md:30`
+- 已选路径上的分发只合并已有公共路径：C 与 D 经 B 订阅 A 时，A 到 B 每份更新只传一次。`docs/device-net-routing-distribution.md:34`
+- 分发中队列溢出只关闭该慢观察者并记录原因，不让其他消费者一起等待。`docs/device-net-routing-distribution.md:38`
 - 链路断开后过期公告不能让已经断开的边重新可用。`docs/device-net-routing-distribution.md:7`
 - 持久同步先与直连配对对端交换 Space 投影，再枚举当前 Space 成员，对可达成员做同步。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:477`
 - 多跳成员经路由路径参与持久同步，不要求与源设备直连配对。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:481`
 - 拓扑记录同时含直连对端集合与链路广告，移除对端时其广告一并剪除。`core/crates/persistence/store/src/CoreSpaceStore.rs:119`
 - 心跳探针与平滑往返时间测量在 peer 心跳模块，拓扑发布在 mesh 拓扑模块。`core/crates/node/runtime/src/peer/heartbeat.rs:19`
 - `reachableNextHopThroughPeers` 用 Dijkstra 在未过期有向测量上解析活跃第一跳。`core/crates/persistence/store/src/CoreSpaceStore.rs:1079`
-- `nextActiveHopAvoiding` 排除上一跳与已失败相邻设备后解析下一跳。`core/crates/node/runtime/src/CoreNodeRouter.rs:756`
+- `nextActiveHopAvoiding` 排除上一跳与已失败相邻设备后解析下一跳。`core/crates/node/runtime/src/CoreNodeRouter.rs:760`
 - Watch 生命周期在 Link 协议层区分为快照、打开与关闭三种请求。`core/crates/foundation/link/src/protocol.rs:961`
 - PeerSync.rs 实现类型化的对端同步协议，本地管理目标永不暴露。`core/crates/node/runtime/src/PeerSync.rs:1`
 - PeerSyncMethod 枚举包含 `SyncReadSnapshot`、`SyncReadCoverage`、`SyncRepairSnapshot`、`SyncOperationsSince`、`SyncApplyOperations`、`SyncBlobExists`、`SyncReadBlobChunk`、`SyncSendBlobs`、`SyncApplyImmediateBindingOperation`、`SyncPrepareChatFiles`、`SyncChatFileBoundary`。`core/crates/node/runtime/src/PeerSync.rs:31` `core/crates/node/runtime/src/PeerSync.rs:38`
@@ -98,10 +98,10 @@ date: 2026-11-11
 - `CoreSpaceRoutePlan` — 路由计划，含 `path`，并提供 `firstHop` 与 `hops`。`core/crates/persistence/store/src/CoreSpaceStore.rs:104` `core/crates/persistence/store/src/CoreSpaceStore.rs:110`
 - `reachableNextHopThroughPeers` — 用 Dijkstra 解析活跃第一跳。`core/crates/persistence/store/src/CoreSpaceStore.rs:1079`
 - `linkCost` — 计算一条有向链路的整数代价。`core/crates/persistence/store/src/CoreSpaceStore.rs:1767`
-- `routeTtl` — 以 Space 成员数作为初始跳数预算。`core/crates/node/runtime/src/CoreNodeRouter.rs:1856`
-- `CORE_NODE_UNREACHABLE` — 无合格路径时的错误码。`core/crates/node/runtime/src/CoreNodeRouter.rs:786`
+- `routeTtl` — 以 Space 成员数作为初始跳数预算。`core/crates/node/runtime/src/CoreNodeRouter.rs:1821`
+- `CORE_NODE_UNREACHABLE` — 无合格路径时的错误码。`core/crates/node/runtime/src/CoreNodeRouter.rs:790`
 - `CoreLinkWatchRequest` — Watch 生命周期请求，含 `Snapshot`、`Open`、`Close`。`core/crates/foundation/link/src/protocol.rs:962`
-- `CoreEventKind` — 事件种类，含 `Snapshot`、`Changed`、`Delta`、`Completed`。`core/crates/foundation/link/src/protocol.rs:1074`
+- `CoreEventKind` — 事件种类，含 `Snapshot`、`Changed`、`Delta`、`Completed`。`core/crates/foundation/link/src/protocol.rs:1076`
 - `NODE_SYNC_TARGET` — 对端同步调用的目标，值为 `$node.sync`。`core/crates/node/runtime/src/PeerSync.rs:5`
 - `PeerSyncMethod` — 对端同步的完整远程调用面枚举。`core/crates/node/runtime/src/PeerSync.rs:21`
 - `PeerSyncMethod` 的 `requiresStorageProvider` — 判断一个同步方法是否需要存储提供者。`core/crates/node/runtime/src/PeerSync.rs:47`
@@ -123,8 +123,8 @@ date: 2026-11-11
 5. 代价计算：边代价按 1000 + 10 * `smoothedRttMs` + 25 * `lossPermille` + 10 * `congestionPermille` 计算。`core/crates/persistence/store/src/CoreSpaceStore.rs:1770`
 6. 选路：用 Dijkstra 在合格边构成的有向图上求活跃第一跳。`core/crates/persistence/store/src/CoreSpaceStore.rs:1077`
 7. 平局处理：总代价相等时按第一跳标识的字典序打破平局。`core/crates/persistence/store/src/CoreSpaceStore.rs:1168`
-8. 循环保护：初始跳数预算为 Space 成员数，每转发一跳减一。`core/crates/node/runtime/src/CoreNodeRouter.rs:1856` `core/crates/node/runtime/src/CoreNodeRouter.rs:748`
-9. 分发判据：快照能否替代此前的全部事件，决定能否共享上游。`docs/device-net-routing-distribution.md:28`
+8. 循环保护：初始跳数预算为 Space 成员数，每转发一跳减一。`core/crates/node/runtime/src/CoreNodeRouter.rs:1821` `core/crates/node/runtime/src/CoreNodeRouter.rs:752`
+9. 分发判据：能否为新观察者提供完整起点（当前快照或完整回放），决定能否共享上游。`docs/link-access-architecture.md:17`
 10. 共享打开：C 和 D 经 B 订阅 A 时，B 提供完整当前状态，A 到 B 只传一次。`docs/device-net-routing-distribution.md:21`
 11. 快照分发：晚加入者先收到完整当前状态，再按顺序接收后续替换。`docs/device-net-routing-distribution.md:28`
 12. 事件独立：订阅身份、顺序、取消和失败各自独立。`docs/device-net-routing-distribution.md:30`
@@ -137,14 +137,14 @@ date: 2026-11-11
 
 ## 来源
 
-- `docs/device-net-routing-distribution.md`（32 行，概念文档：有向图与边代价、Dijkstra 与平局、共享上游判据、慢消费者隔离；只讲概念，不定义具体类型）
+- `docs/device-net-routing-distribution.md`（40 行，概念文档：有向图与边代价、Dijkstra 与平局、共享上游判据、已选路径上的分发、慢消费者隔离；只讲概念，不定义具体类型）
 - `docs/link-access-architecture.md`（26 行，概念文档：Transport/Peer/Router/业务四层判断、Call/Watch/Push 生命周期、协议版本独立性）
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3102 行，拓扑记录与链路广告、过期与成员过滤、Dijkstra 选路与整数代价、路由计划）
 - `core/crates/node/runtime/src/peer/mesh/topology.rs`（222 行，邻接与链路广告发布、拓扑交换传播）
 - `core/crates/node/runtime/src/peer/heartbeat.rs`（139 行，心跳探针与平滑往返时间）
-- `core/crates/node/runtime/src/CoreNodeRouter.rs`（6192 行，逐跳成员与跳数检查、下一跳解析、不可达错误）
-- `core/crates/node/runtime/src/route_forwarding.rs`（171 行，Call/Watch/Push 转发与失败相邻设备排除）
-- `core/crates/foundation/link/src/protocol.rs`（1250 行，Watch 生命周期请求与事件种类）
+- `core/crates/node/runtime/src/CoreNodeRouter.rs`（6157 行，逐跳成员与跳数检查、下一跳解析、不可达错误）
+- `core/crates/node/runtime/src/route_forwarding.rs`（180 行，Call/Watch/Push 转发与失败相邻设备排除）
+- `core/crates/foundation/link/src/protocol.rs`（1252 行，Watch 生命周期请求与事件种类）
 - `core/crates/node/runtime/src/PeerSync.rs`（245 行，对端同步的类型化调用面）
 - `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（1983 行，持久同步扇出：投影交换后枚举成员对可达者同步）
-- 否定性结论核验方法：旧设计文档中的共享 Watch 中枢、路由决策与分发类等命名在新树 Rust 源码中零命中，本页已改写为概念表述或现存符号。核验命令为 grep -rn 'SharedWatchHub|RouteDecision|SnapshotShared|PEER_WATCH_CONSUMER_SLOW' --include='*.rs' core edge（2026-12-16，对新基线 7fbfa2b）：四者均零命中；链路广告的现存类型为 CoreSpaceLinkAdvertisement。
+- 否定性结论核验方法：旧设计文档中的共享 Watch 中枢、路由决策与分发类等命名在新树 Rust 源码中零命中，本页已改写为概念表述或现存符号。核验命令为 grep -rn 'SharedWatchHub|RouteDecision|SnapshotShared|PEER_WATCH_CONSUMER_SLOW' --include='*.rs' core edge（2026-12-17，对新基线 4a0a1cd）：四者均零命中；链路广告的现存类型为 CoreSpaceLinkAdvertisement。

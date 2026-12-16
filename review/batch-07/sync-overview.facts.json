@@ -5,7 +5,7 @@
   },
   {
     "fact": "配对、成员资格、路由可达性和存储授权分别校验。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1949"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1914"
   },
   {
     "fact": "本地业务变更经数据集原子提交、持久 outbox 进入操作日志。",

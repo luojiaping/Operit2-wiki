@@ -10,7 +10,7 @@ date: 2026-11-11
 
 - 本页讲同一局域网内的设备如何被发现、如何配对、如何加入对方的 Space。`core/crates/node/runtime/src/peer/discovery.rs:179`
 - 发现查询 `_operit-link._tcp.local.`，不枚举 IP 地址。`core/crates/node/runtime/src/peer/discovery.rs:179`
-- 设备仅在已配置的网络监听器运行且 `discoveryEnabled` 启用时才广播。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1479`
+- 设备仅在已配置的网络监听器运行且 `discoveryEnabled` 启用时才广播。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1485`
 - 默认监听器为 HTTP 与 WebSocket，监听 OS 分配的端口并绑定 `0.0.0.0`。`core/crates/node/runtime/src/PeerStateStore.rs:174`
 - 已发现的 `nodeId` 只是拨号提示，不是授权依据。`core/crates/node/runtime/src/peer/discovery.rs:280`
 - 配对本身不授予 Space 成员资格与业务权限：配对授权方向、Space 成员准入、业务权限分别检查，单向配对不产生反向授权。`docs/link-access-architecture.md:12`
@@ -50,11 +50,11 @@ date: 2026-11-11
 
 ## 核心机制
 
-- TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1675`
-- 不完整的广播被拒绝并给出诊断信息，不编造协议数据。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1675`
+- TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1681`
+- 不完整的广播被拒绝并给出诊断信息，不编造协议数据。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1681`
 - 添加设备对话框执行 5 秒主动扫描。`apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:258`
 - 刷新时重启共享查询，同时保留订阅句柄，不只读旧快照，也不创建竞争的浏览器。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:243`
-- 本地设备与已配对设备被有意排除在添加设备结果之外，包括当前离线的已配对设备。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1682`
+- 本地设备与已配对设备被有意排除在添加设备结果之外，包括当前离线的已配对设备。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1688`
 - 被排除设备的已解析端点仍可供连接层使用。`core/crates/node/runtime/src/peer/discovery.rs:280`
 - 可用性工作线程即使在添加设备对话框关闭时也订阅同一个 Host 浏览器。`core/crates/node/runtime/src/peer/availability.rs:70`
 - 离线的已配对网络设备用排序后的已发现地址重连，已保存地址作为后备。`core/crates/node/runtime/src/peer/discovery.rs:296`
@@ -74,13 +74,13 @@ date: 2026-11-11
 - Flutter 应用在 iOS 与 macOS 上声明 `_operit-link._tcp` 与本地网络权限说明。`apps/flutter/app/ios/Runner/Info.plist:99`
 - `ServiceDiscovery` 日志记录所选的原生浏览接口、已解析地址与端口、守护进程错误、广播与扫描总数。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:198`
 - Apple 权限拒绝被明确报告，不会变成一次空的成功扫描。`hosts/apple/src/service_discovery.rs:766`
-- 运行时记录本地、已配对、无效、可添加四类发现过滤总数。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1702`
+- 运行时记录本地、已配对、无效、可添加四类发现过滤总数。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1708`
 - 两端都必须放行本地组播 DNS 流量（UDP 5353 到 224.0.0.251 / ff02::fb）与到已广播监听端口的入站连接。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:402`
 - AP/客户端隔离、组播过滤与防火墙策略属于网络配置问题，不由另一发现协议绕过。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:402`
 - v2 连接码携带节点 ID、显示名、实时网络地址与 5 分钟有效的随机邀请密钥。`core/crates/node/runtime/src/PeerConnectionCode.rs:15`
 - 扫描器经连接码直接发起配对，打开连接前不要求手动输入配对码。`apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:297`
 - 二维码确认经已有的 SPAKE2 配对交换认证并提交 Space 加入请求，该路径两端都不显示手动配对码对话框。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:241`
-- 同意绑定到所显示的 Space 与当前配对，旧邀请不能授权加入另一 Space。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1386`
+- 同意绑定到所显示的 Space 与当前配对，旧邀请不能授权加入另一 Space。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1392`
 - 二维码地址来自活动监听套接字与 Host 当前网络接口，通配符绑定、端口 0、环回与无作用域 IPv6 链路本地地址从不发布。`core/crates/node/runtime/src/PeerConnectionCode.rs:145`
 - Host 枚举接口时不启动 mDNS 浏览器或广播，因此二维码连接在发现关闭时仍可用。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:626`
 - 连接码不绕过防火墙，也不在隔离网络之间建立连通性。`core/crates/node/runtime/src/PeerConnectionCode.rs:145`
@@ -92,7 +92,7 @@ date: 2026-11-11
 - `CoreLinkRequest` 的 Push 变体为 Open、Item、Close。`core/crates/foundation/link/src/session.rs:45`
 - `CoreLinkResponse` 的 Watch 变体为 Snapshot、Opened、Event、Closed 或错误。`core/crates/foundation/link/src/session.rs:45`
 - `CoreLinkResponse` 的 Push 变体为 Opened、ItemAccepted、Closed 或错误。`core/crates/foundation/link/src/session.rs:45`
-- `watchSnapshot` 属于 Watch，`openPush`、发送 item 与关闭属于 Push 的生命周期，不增加基础操作族。`core/crates/node/runtime/src/CoreNodeRouter.rs:3320`
+- `watchSnapshot` 属于 Watch，`openPush`、发送 item 与关闭属于 Push 的生命周期，不增加基础操作族。`core/crates/node/runtime/src/CoreNodeRouter.rs:3283`
 - `RuntimePeerService` 与 `PeerRouter` 都具备对应的节点通信入口。`edge/sdk/node/src/peer.rs:13`
 - `SessionSpaceClient` 的 `openPush` 为输入流分配独立请求 ID，重校绑定的 Space 接入身份，再经同一已认证 Peer runtime 打开 Push。`core/crates/node/runtime/src/peer/space_client.rs:91`
 - 控制目标 `$peer.pairing` 用于身份握手与配对确认。`core/crates/node/runtime/src/HostRuntimePeerService.rs:33`
@@ -106,19 +106,19 @@ date: 2026-11-11
 - 旧版本配对收到 `PAIRING_PROTOCOL_UPGRADE_REQUIRED`，需要先升级，而不是静默退回旧确认方式。`core/crates/node/runtime/src/HostRuntimePeerService.rs:41`
 - finish 阶段把六位配对码作为 SPAKE2（Ed25519 group）口令，不再发送可用 root 离线校验的 HMAC。`core/crates/node/runtime/src/HostRuntimePeerService.rs:622`
 - 确认次数受跨会话令牌桶限制（全局与单来源），新建配对的 start 也受创建速率限制。`core/crates/node/runtime/src/peer/pairing_throttle.rs:18`
-- `routeKind` 取值为 Target、SpaceRoute、SpaceBinding 三种。`core/crates/node/runtime/src/CoreNodeRouter.rs:2103`
+- routeKind 取值为 Target、SpaceRoute、SpaceBinding、BindingWatch { generation } 四种。`core/crates/foundation/link/src/protocol.rs:1017`
 - peer/dispatch.rs 在 Call、Watch、Push Open 的标准请求 args 中编码完整的 `RoutedCoreRequest`。`core/crates/node/runtime/src/peer/dispatch.rs:38`
 - HTTP、WebSocket、TCP、Serial、Bluetooth 五种 transport 共用 `FramedPeerConnection` 消息层。`core/crates/node/peer-link/src/transport/stream.rs:32`
 - MessagePack 是产品 Link 的统一编码。`core/crates/foundation/link/src/codec.rs:199`
-- HTTP、WebSocket、TCP 使用同一个网络监听端口，每种 transport 只注册自己的处理器。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1479`
-- 端口为 0 时只分配一次，后续 transport 使用实际端口；移除一种 transport 保留其它处理器，最后一种关闭后才释放端口。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1463`
+- HTTP、WebSocket、TCP 使用同一个网络监听端口，每种 transport 只注册自己的处理器。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1485`
+- 端口为 0 时只分配一次，后续 transport 使用实际端口；移除一种 transport 保留其它处理器，最后一种关闭后才释放端口。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1469`
 - 裸 `ip:port` 用一次一次性 TCP 探测连接分类，发送 WebSocket 升级请求后按首个响应判定载体。`core/crates/node/peer-link/src/lib.rs:187`
 - 探测判定规则为：`HTTP/…` 且状态 `101` 是 WebSocket，任何其他 `HTTP/…` 状态是 HTTP，无字节即断开是 TCP。`core/crates/node/peer-link/src/lib.rs:191`
 - 判定后地址按载体规范化，pending 配对记录保存规范化后的端点，后续重拨与观测地址刷新使用同一路径。`core/crates/node/runtime/src/HostRuntimePeerService.rs:434`
 - Transport 只通过 Host API 执行 I/O，不持有配对、Space 策略或业务 dispatch。`docs/link-access-architecture.md:7`
 - 目标不可达必须保持目标语义并明确报告错误，禁止静默改成本机执行。`docs/link-access-architecture.md:24`
-- 待清理项：不可达 Binding 改成本机，位置在 CoreNodeRouter 的 `effectiveBinding`，本次请求的有效执行节点被静默替换。`core/crates/node/runtime/src/CoreNodeRouter.rs:453`
-- 待清理项：部分路由失败后更换下一跳重发，位置在 route_forwarding 的 `forwardOperation`，普通 target 可重提交，设备工具与硬件 target 被排除。`core/crates/node/runtime/src/route_forwarding.rs:100`
+- 待清理项：不可达 Binding 改成本机，位置在 CoreNodeRouter 的 `effectiveBinding`，本次请求的有效执行节点被静默替换。`core/crates/node/runtime/src/CoreNodeRouter.rs:457`
+- 待清理项：部分路由失败后更换下一跳重发，位置在 route_forwarding 的 `forwardOperation`，普通 target 可重提交，设备工具与硬件 target 被排除。`core/crates/node/runtime/src/route_forwarding.rs:109`
 - 待清理项：串口地址规范化包含平台判断，位置在 serial transport 的 `endpointKey`，Windows 端口规范化仍位于 transport，Host 边界未完全收敛。`core/crates/node/peer-link/src/transport/serial.rs:13`
 - Transport 消息协议与共享 Link 客户端已覆盖 Call、Watch、Push，Router 执行路径与 Host 边界仍需要代码层整改。`docs/link-access-architecture.md:7`
 - `subscribeDiscovery` 的回调把每条记录交给 `rememberDiscoveryRecords`。`core/crates/node/runtime/src/peer/discovery.rs:184`
@@ -244,11 +244,11 @@ date: 2026-11-11
 - `docs/link-access-architecture.md`（26 行）
 - `core/crates/node/runtime/src/peer/discovery.rs`（339 行）
 - `core/crates/node/runtime/src/peer/space_join.rs`（1565 行）
-- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2498 行）
+- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2504 行）
 - `core/crates/node/runtime/src/PeerConnectionCode.rs`（242 行）
 - `core/crates/node/runtime/src/peer/availability.rs`（207 行）
 - `core/crates/node/runtime/src/peer/crypto.rs`（974 行）
-- `core/crates/node/runtime/src/peer/dispatch.rs`（449 行）
+- `core/crates/node/runtime/src/peer/dispatch.rs`（464 行）
 - `core/crates/node/runtime/src/peer/pairing_throttle.rs`（202 行）
 - `hosts/common/operit-host-native-common/src/ServiceDiscovery.rs`（633 行）
 - `hosts/apple/src/service_discovery.rs`（880 行）

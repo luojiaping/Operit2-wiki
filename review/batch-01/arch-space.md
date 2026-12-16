@@ -25,7 +25,7 @@ Space 不表达执行位置，也不表达数据归属；业务副本由具备 `
 - `members` — Space 的成员集合，元素为 `nodeId`。`core/crates/persistence/store/src/CoreSpaceStore.rs:28` `core/crates/persistence/store/src/CoreSpaceStore.rs:89`
 - `CoreNode` — 运行 Operit Core 的应用实例；Space 的成员。`docs/core-node-space-binding-architecture.md:10`
 - `Binding` — 把业务对象绑定到节点和执行代次；切换执行者只改变后续执行权，不搬迁副本。`docs/core-node-space-binding-architecture.md:11`
-- `Peer Link` — 一个经过配对凭证或空间连接凭证认证的直接通道；多个 Peer Link 组成 Space 的实际网络拓扑。`core/crates/node/runtime/src/CoreNodeRouter.rs:623`
+- `Peer Link` — 一个经过配对凭证或空间连接凭证认证的直接通道；多个 Peer Link 组成 Space 的实际网络拓扑。`core/crates/node/runtime/src/CoreNodeRouter.rs:627`
 - `CoreSpaceRoutePlan` — 多跳路由计划（旧文档称 RouteTable）；是运行时实现，不是领域概念。`core/crates/persistence/store/src/CoreSpaceStore.rs:96`
 - `SpacePersistenceSyncService` — 通过 Router 与可达成员同步持久化数据，含分页、Blob 与调度；CoreNode 启动后长期运行。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`
 - `RuntimeRemoteLinkService` — 加入和退出走的普通 service call 宿主。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:140`
@@ -65,13 +65,13 @@ Space 不表达执行位置，也不表达数据归属；业务副本由具备 `
 
 发现查询 `_operit-link._tcp.local.`，不枚举 IP 地址。`core/crates/node/runtime/src/peer/discovery.rs:266`
 
-设备只在已配置的网络监听器运行且 `discoveryEnabled` 启用时才广播；默认监听器是 HTTP 和 WebSocket，使用操作系统分配的端口，绑定 `0.0.0.0`。`core/crates/node/runtime/src/PeerStateStore.rs:175` `core/crates/node/runtime/src/HostRuntimePeerService.rs:1479`
+设备只在已配置的网络监听器运行且 `discoveryEnabled` 启用时才广播；默认监听器是 HTTP 和 WebSocket，使用操作系统分配的端口，绑定 `0.0.0.0`。`core/crates/node/runtime/src/PeerStateStore.rs:175` `core/crates/node/runtime/src/HostRuntimePeerService.rs:1485`
 
-TXT 元数据必须包含 `nodeId`、`displayName` 和 `transports`；不完整广播会被拒绝并给出诊断，不会编造协议数据。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1675`
+TXT 元数据必须包含 `nodeId`、`displayName` 和 `transports`；不完整广播会被拒绝并给出诊断，不会编造协议数据。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1681`
 
 添加设备对话框执行 5 秒主动扫描（后台刷新为 3 秒）；手动扫描重启与可用性 worker 共享的同一 Host 浏览器查询，订阅随 worker 存续。`apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:258` `core/crates/node/runtime/src/peer/availability.rs:178`
 
-本地设备和已配对设备有意排除在添加设备结果之外，包括当前离线的已配对设备；已解析的端点仍可供连接层使用。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1657` `core/crates/node/runtime/src/peer/discovery.rs:279`
+本地设备和已配对设备有意排除在添加设备结果之外，包括当前离线的已配对设备；已解析的端点仍可供连接层使用。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1663` `core/crates/node/runtime/src/peer/discovery.rs:279`
 
 发现的宿主实现按平台划分：Windows、Linux、Android 和 OHOS 的 Host 均安装共享原生 mDNS 提供方，守护进程及其浏览器工作线程归 Host 所有；Android 在守护进程打开套接字前获取 Wi-Fi 组播锁，关闭后释放。`hosts/windows/src/lib.rs:82` `hosts/linux/src/lib.rs:94` `hosts/android/src/lib.rs:110` `hosts/ohos/src/lib.rs:105` `hosts/android/src/service_discovery.rs:13` `hosts/android/src/service_discovery.rs:53`
 
@@ -79,13 +79,13 @@ iOS 和 macOS 使用系统 Bonjour DNS-SD 守护进程，不使用应用自有�
 
 两端都必须允许本地组播 DNS 流量（UDP 5353 到 224.0.0.251 / ff02::fb）以及到广播监听端口的入站连接；AP 隔离、组播过滤和防火墙策略是网络配置问题，不由另一套发现协议绕过。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:1`
 
-发现、配对和加入设备空间按以下顺序进行：发现一个可连接的 Operit，使用现有配对握手建立直接信任，用户明确选择是否加入对方设备空间，双方通过普通 Link call 采用同一个 Space 投影，双方开始交换成员可达信息和持久化同步操作。`core/crates/node/runtime/src/peer/discovery.rs:266` `core/crates/node/runtime/src/RuntimePeerService.rs:111` `core/crates/node/runtime/src/NodeSpaceService.rs:310` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:871` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`
+发现、配对和加入设备空间按以下顺序进行：发现一个可连接的 Operit，使用现有配对握手建立直接信任，用户明确选择是否加入对方设备空间，双方通过普通 Link call 采用同一个 Space 投影，双方开始交换成员可达信息和持久化同步操作。`core/crates/node/runtime/src/peer/discovery.rs:266` `core/crates/node/runtime/src/RuntimePeerService.rs:114` `core/crates/node/runtime/src/NodeSpaceService.rs:310` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:871` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`
 
-配对不授予 Space 成员资格，配对完成后不会自动加入设备空间。`core/crates/node/runtime/src/RuntimePeerService.rs:111`
+配对不授予 Space 成员资格，配对完成后不会自动加入设备空间。`core/crates/node/runtime/src/RuntimePeerService.rs:114`
 
 加入和退出不是新的 Link 协议族，也没有 space/join-request 一类协议路径；它们是 `RuntimeRemoteLinkService` 上的普通 service call，直接 join 调用会被拒绝并要求先提交加入审批。配对只建立两个节点之间的直接可信连接。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:140` `core/crates/node/runtime/src/NodeSpaceService.rs:391`
 
-Space 成员关系使请求可以经过其他成员逐跳到达目标节点，路由信封保留原始调用者身份，不会把中间节点与目标节点伪装成直接配对关系。`core/crates/node/runtime/src/CoreNodeRouter.rs:637` `core/crates/node/runtime/src/CoreNodeRouter.rs:685`
+Space 成员关系使请求可以经过其他成员逐跳到达目标节点，路由信封保留原始调用者身份，不会把中间节点与目标节点伪装成直接配对关系。`core/crates/node/runtime/src/CoreNodeRouter.rs:641` `core/crates/node/runtime/src/CoreNodeRouter.rs:689`
 
 加入申请只允许合并一个与目标不同的源空间。`core/crates/node/runtime/src/peer/space_join.rs:859`
 
@@ -129,7 +129,7 @@ Space 持久化同步只交换 `SYNC_DOMAINS` 六个域；下列数据不在其�
 
 ### Peer Link 与路由表
 
-一个经过配对凭证或空间连接凭证认证的直接通道称为 `Peer Link`；多个 Peer Link 组成 Space 的实际网络拓扑。`core/crates/node/runtime/src/CoreNodeRouter.rs:623`
+一个经过配对凭证或空间连接凭证认证的直接通道称为 `Peer Link`；多个 Peer Link 组成 Space 的实际网络拓扑。`core/crates/node/runtime/src/CoreNodeRouter.rs:627`
 
 节点发布自己活跃的直接 Peer Link 邻居与链路质量拓扑；请求方据此解析多跳 `CoreSpaceRoutePlan`（旧文档称 RouteTable）。`core/crates/persistence/store/src/CoreSpaceStore.rs:852` `core/crates/persistence/store/src/CoreSpaceStore.rs:96`
 
@@ -144,7 +144,7 @@ Space 持久化同步只交换 `SYNC_DOMAINS` 六个域；下列数据不在其�
 - `members` — Space 的成员集合，元素为 `nodeId`。`core/crates/persistence/store/src/CoreSpaceStore.rs:28` `core/crates/persistence/store/src/CoreSpaceStore.rs:89`
 - `CoreNode` — 运行 Operit Core 的应用实例。`docs/core-node-space-binding-architecture.md:10`
 - `Binding` — 把业务对象绑定到节点和执行代次。`docs/core-node-space-binding-architecture.md:11`
-- `Peer Link` — 一个经过配对凭证或空间连接凭证认证的直接通道。`core/crates/node/runtime/src/CoreNodeRouter.rs:623`
+- `Peer Link` — 一个经过配对凭证或空间连接凭证认证的直接通道。`core/crates/node/runtime/src/CoreNodeRouter.rs:627`
 - `CoreSpaceRoutePlan` — 多跳路由计划（旧文档称 RouteTable）；运行时实现，不是领域概念。`core/crates/persistence/store/src/CoreSpaceStore.rs:96`
 - `SpacePersistenceSyncService` — 通过 Router 与可达成员同步持久化数据，含分页、Blob 与调度。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`
 - `SyncOperationStore` — 原始操作、接收凭据与日志查询。`core/crates/persistence/store/src/SyncOperationStore.rs:502`
@@ -157,8 +157,8 @@ Space 持久化同步只交换 `SYNC_DOMAINS` 六个域；下列数据不在其�
 
 ## 调用链
 
-1. 发现：查询 `_operit-link._tcp.local.`；TXT 元数据必须包含 `nodeId`、`displayName` 和 `transports`。`core/crates/node/runtime/src/peer/discovery.rs:266` `core/crates/node/runtime/src/HostRuntimePeerService.rs:1675`
-2. 配对：使用现有配对握手建立直接信任，配对不授予 Space 成员资格。`core/crates/node/runtime/src/RuntimePeerService.rs:111`
+1. 发现：查询 `_operit-link._tcp.local.`；TXT 元数据必须包含 `nodeId`、`displayName` 和 `transports`。`core/crates/node/runtime/src/peer/discovery.rs:266` `core/crates/node/runtime/src/HostRuntimePeerService.rs:1681`
+2. 配对：使用现有配对握手建立直接信任，配对不授予 Space 成员资格。`core/crates/node/runtime/src/RuntimePeerService.rs:114`
 3. 加入：用户明确选择是否加入对方设备空间，加入审批与配对、同步成员关系分开。`core/crates/node/runtime/src/NodeSpaceService.rs:310`
 4. 采用同一个 Space 投影：双方通过普通 Link call 采用同一个 Space 投影。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:871`
 5. 开始交换：双方开始交换成员可达信息和持久化同步操作。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`
@@ -178,12 +178,12 @@ Space 持久化同步只交换 `SYNC_DOMAINS` 六个域；下列数据不在其�
 - `core/crates/persistence/store/src/PreferencesDataStore.rs`（3369 行，定义区段已读）
 - `core/crates/persistence/store/src/PreferenceMerge.rs`（901 行，定义区段已读）
 - `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（1983 行，门控、同步域与投影交换区段已读）
-- `core/crates/node/runtime/src/CoreNodeRouter.rs`（6192 行，Peer Link 图与多跳路由区段已读）
+- `core/crates/node/runtime/src/CoreNodeRouter.rs`（6157 行，Peer Link 图与多跳路由区段已读）
 - `core/crates/node/runtime/src/NodeSpaceService.rs`（914 行，Space 协议分发区段已读）
 - `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1578 行，加入、退出与重命名区段已读）
-- `core/crates/node/runtime/src/RuntimePeerService.rs`（239 行，配对与发现契约区段已读）
+- `core/crates/node/runtime/src/RuntimePeerService.rs`（242 行，配对与发现契约区段已读）
 - `core/crates/node/runtime/src/NodeServices.rs`（413 行，配对方向区段已读）
-- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2498 行，广播与发现过滤区段已读）
+- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2504 行，广播与发现过滤区段已读）
 - `core/crates/node/runtime/src/PeerStateStore.rs`（2065 行，监听器默认值区段已读）
 - `core/crates/node/runtime/src/peer/discovery.rs`（339 行，查询与订阅区段已读）
 - `core/crates/node/runtime/src/peer/availability.rs`（207 行，共享浏览器刷新区段已读）

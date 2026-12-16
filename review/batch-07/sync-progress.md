@@ -165,7 +165,7 @@ date: 2026-11-11
 - 2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：未验收范围包括 Mac 发起的全新配对、二维码、真机网络和本地网络授权、旧配对数据迁移、原身份加入失败、完整文件同步。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：此前服务驱动的原生集成测试有配对与加入成功记录，但完整同步测试未通过；新编写的双向传输矩阵未完成执行，已移除未验收的临时测试脚本；这些结果均不替代上述实际界面验证。`apps/flutter/app/integration_test/device_space_sync_native_test.dart:28`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：用户报告两端均为最新版，发现设备后不出配对码，二维码能解析但确认后无动作，切换 TCP / HTTP / WebSocket 无效。`core/crates/node/runtime/src/peer/space_join.rs:1306`
-- 2026-11-11 联调记录（代码版本 dc4079ab9）写明：按用户回忆的英文，该故障与源码中的 `PEER_PROTOCOL_UPGRADE_REQUIRED` 的对应关系尚无错误原文确认；该分支检查消息中的 `protocol` 是否缺失，与 `PEER_PROTOCOL_MISMATCH`（明确收到不同版本号）不同。`core/crates/node/runtime/src/HostRuntimePeerService.rs:2178`
+- 2026-11-11 联调记录（代码版本 dc4079ab9）写明：按用户回忆的英文，该故障与源码中的 `PEER_PROTOCOL_UPGRADE_REQUIRED` 的对应关系尚无错误原文确认；该分支检查消息中的 `protocol` 是否缺失，与 `PEER_PROTOCOL_MISMATCH`（明确收到不同版本号）不同。`core/crates/node/runtime/src/HostRuntimePeerService.rs:2184`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：不能仅凭该错误断定用户没有升级，用户另一环境的这次故障也尚未复现。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：源码中 outbound `Hello`、inbound `HelloReply` 的 transcript 都主动写入当前协议。`core/crates/node/runtime/src/HostRuntimePeerService.rs:218`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：新增生产握手的二进制 `Link` 编码回归测试中，双向平台信息都能完成 `hello`/`authorize`，接收端生成配对码；缺少身份字段时按请求、回复分别拒绝并保留具体错误阶段。`core/crates/node/runtime/src/HostRuntimePeerService.rs:2`
@@ -177,7 +177,7 @@ date: 2026-11-11
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：当时按仓库构建要求追加开发中的协议修订 v14，既有 v1–v13 保持不变；当时构建互测两端一起使用 v14。`core/peer-protocol.json:56`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：原生 pairing 相关 36 项通过（包含实际 TCP / HTTP / WebSocket、二维码、新增 4 项等待上限和 2 项二进制握手测试），协议校验与构建保护 6 项通过。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：Flutter 的设备操作、二维码、空间加入共 57 项通过；改动 Dart 文件静态检查通过；macOS debug 与 iOS simulator debug 原生构建均成功；这些自动化测试不替代实际 iOS / Mac 界面测试。`core/crates/node/runtime/src/peer/space_join.rs:1306`
-- 2026-11-11 v14 实际界面反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）时间为 01:25–01:29（Asia/Shanghai），两端均重新构建并启动，构建生成的协议版本均为 14；当前协议账本最新为 v46。`core/peer-protocol.json:184`
+- 2026-11-11 v14 实际界面反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）时间为 01:25–01:29（Asia/Shanghai），两端均重新构建并启动，构建生成的协议版本均为 14；当前协议账本最新为 v47。`core/peer-protocol.json:188`
 - 2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：Mac 新建并切换身份 Mac-to-iOS-v14，iOS 新建并切换第三个未命名身份。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：本次都使用正常应用入口，没有用服务调用替代点击。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：Mac 引导选择加入已有空间，在“添加设备”发现 iOS，点击设备；iOS 实际弹出配对码，Mac 出现输入窗口；通过 Mac 窗口输入后点击“完成连接”。`core/crates/node/runtime/src/peer/space_join.rs:1306`
@@ -281,9 +281,9 @@ date: 2026-11-11
 - `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（1983 行）
 - `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1578 行）
 - `core/crates/node/runtime/src/peer/space_join.rs`（1565 行）
-- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2498 行）
+- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2504 行）
 - `core/crates/node/runtime/src/PeerProtocol.rs`（133 行）
-- `core/peer-protocol.json`（188 行）
+- `core/peer-protocol.json`（192 行）
 - `apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart`（526 行）
 - `apps/flutter/app/lib/ui/common/device/DeviceSpaceState.dart`（196 行）
 - `apps/flutter/app/lib/ui/theme/OperitTheme.dart`（2142 行）
@@ -295,4 +295,4 @@ date: 2026-11-11
 - `tools/tests/check_peer_protocol.py`（54 行）
 - `plugins/tools/sync_plugin_packages.py`（1081 行）
 - 历史说明：2026-10-25 验证与 2026-11-11 联调的原始记录文档已不在当前树，本页保留其结论转述并锚到最接近的存活源码；具体数值（测试项数、节点/请求 ID、日志行数等）无法在当前树复核。
-- 范围说明：2026-11-11 联调针对代码版本 dc4079ab9、Core 2.0.0-preview.31、协议 v13/v14/v15，与当前基线不是同一版本；当前协议账本最新为 v46。`core/peer-protocol.json:184`
+- 范围说明：2026-11-11 联调针对代码版本 dc4079ab9、Core 2.0.0-preview.31、协议 v13/v14/v15，与当前基线不是同一版本；当前协议账本最新为 v47。`core/peer-protocol.json:188`

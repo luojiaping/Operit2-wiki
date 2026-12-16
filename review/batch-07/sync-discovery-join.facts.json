@@ -5,7 +5,7 @@
   },
   {
     "fact": "设备仅在已配置的网络监听器运行且 `discoveryEnabled` 启用时才广播",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1479"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1485"
   },
   {
     "fact": "默认监听器为 HTTP 与 WebSocket，监听 OS 分配的端口并绑定 `0.0.0.0`",
@@ -13,11 +13,11 @@
   },
   {
     "fact": "TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1675"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1681"
   },
   {
     "fact": "不完整的广播被拒绝并给出诊断信息，不编造协议数据",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1675"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1681"
   },
   {
     "fact": "添加设备对话框执行 5 秒主动扫描",
@@ -29,7 +29,7 @@
   },
   {
     "fact": "本地设备与已配对设备被有意排除在添加设备结果之外，包括当前离线的已配对设备",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1682"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1688"
   },
   {
     "fact": "被排除设备的已解析端点仍可供连接层使用",
@@ -113,7 +113,7 @@
   },
   {
     "fact": "运行时记录本地、已配对、无效、可添加四类发现过滤总数",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1702"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1708"
   },
   {
     "fact": "两端都必须放行本地组播 DNS 流量（UDP 5353 到 224.0.0.251 / ff02::fb）与到已广播监听端口的入站连接",
@@ -137,7 +137,7 @@
   },
   {
     "fact": "同意绑定到所显示的 Space 与当前配对，旧邀请不能授权加入另一 Space",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1386"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1392"
   },
   {
     "fact": "二维码地址来自活动监听套接字与 Host 当前网络接口，通配符绑定、端口 0、环回与无作用域 IPv6 链路本地地址从不发布",
@@ -189,7 +189,7 @@
   },
   {
     "fact": "`watchSnapshot` 属于 Watch，`openPush`、发送 item 与关闭属于 Push 的生命周期，不增加基础操作族",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:3320"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:3283"
   },
   {
     "fact": "`CoreLinkClient` 与 `CoreLinkSharedClient` 的入口均为 `call`、`watchSnapshot`、`watch`、`openPush`",
@@ -256,8 +256,8 @@
     "ref": "core/crates/node/runtime/src/NodeSpaceService.rs:711"
   },
   {
-    "fact": "`routeKind` 取值为 Target、SpaceRoute、SpaceBinding 三种",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:2103"
+    "fact": "routeKind 取值为 Target、SpaceRoute、SpaceBinding、BindingWatch { generation } 四种",
+    "ref": "core/crates/foundation/link/src/protocol.rs:1017"
   },
   {
     "fact": "peer/dispatch.rs 在 Call、Watch、Push Open 的标准请求 args 中编码完整的 `RoutedCoreRequest`",
@@ -273,11 +273,11 @@
   },
   {
     "fact": "HTTP、WebSocket、TCP 使用同一个网络监听端口，每种 transport 只注册自己的处理器",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1479"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1485"
   },
   {
     "fact": "端口为 0 时只分配一次，后续 transport 使用实际端口；移除一种 transport 保留其它处理器，最后一种关闭后才释放端口",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1463"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1469"
   },
   {
     "fact": "裸 `ip:port` 用一次一次性 TCP 探测连接分类，发送 WebSocket 升级请求后按首个响应判定载体",
@@ -301,11 +301,11 @@
   },
   {
     "fact": "待清理项：不可达 Binding 改成本机，位置在 CoreNodeRouter 的 `effectiveBinding`，本次请求的有效执行节点被静默替换",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:453"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:457"
   },
   {
     "fact": "待清理项：部分路由失败后更换下一跳重发，位置在 route_forwarding 的 `forwardOperation`，普通 target 可重提交，设备工具与硬件 target 被排除",
-    "ref": "core/crates/node/runtime/src/route_forwarding.rs:100"
+    "ref": "core/crates/node/runtime/src/route_forwarding.rs:109"
   },
   {
     "fact": "待清理项：串口地址规范化包含平台判断，位置在 serial transport 的 `endpointKey`，Windows 端口规范化仍位于 transport，Host 边界未完全收敛",

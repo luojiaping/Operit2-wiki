@@ -71,9 +71,9 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 `Binding` 改变不移动数据，见 `docs/core-node-space-binding-architecture.md:11`。
 一个 chat 的同一执行轮次只有一个节点可以推进，见 `docs/core-node-space-binding-architecture.md:3`。
 原节点离线时可把后续执行交给可达且有资格的成员，接管不自动续跑旧任务，见 `docs/core-node-space-binding-architecture.md:26`。
-`effectiveBinding` 在目标不可达时只修改返回副本的 `nodeId`，不写回持久化 `Binding`，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:453`。
+`effectiveBinding` 在目标不可达时只修改返回副本的 `nodeId`，不写回持久化 `Binding`，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:457`。
 `generation` 在比较写入成功后递增，见 `core/crates/persistence/store/src/CoreNodeBindingStore.rs:214`。
-因此该基线实现只支持本次选择本地执行，不能承诺持久化 `Binding` 已完成原子接管，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:453`。
+因此该基线实现只支持本次选择本地执行，不能承诺持久化 `Binding` 已完成原子接管，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:457`。
 
 ### Space 不表达执行位置与数据归属
 
@@ -146,7 +146,7 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 - core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4196 行）
 - core/crates/foundation/model/src/ModelConfigData.rs（1064 行）
 - core/crates/persistence/store/src/PreferencesDataStore.rs（3369 行）
-- core/crates/node/runtime/src/CoreNodeRouter.rs（6192 行）
+- core/crates/node/runtime/src/CoreNodeRouter.rs（6157 行）
 - core/crates/node/runtime/src/RuntimeRemoteLinkService.rs（1578 行）
 - core/crates/node/runtime/src/peer/space_join.rs（1565 行）
 - core/crates/node/runtime/src/peer/sync_dispatch.rs（136 行）

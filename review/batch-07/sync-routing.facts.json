@@ -1,6 +1,6 @@
 [
   {
-    "fact": "新版文档以概念层说明设备网络的路由与分发：底层网络传数据，Operit 决定经过哪些已认证成员、实时数据从哪里复制",
+    "fact": "文档以概念层说明设备网络的路由与分发，并写明已选路径上的 Watch 分发：底层网络传数据，Operit 决定经过哪些已认证成员、实时数据从哪里复制",
     "ref": "docs/device-net-routing-distribution.md:3"
   },
   {
@@ -81,7 +81,7 @@
   },
   {
     "fact": "每跳转发前重新检查 Space、目标成员资格与剩余跳数预算",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:734"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:738"
   },
   {
     "fact": "路由器用 Dijkstra 在未过期的有向链路测量上求活跃第一跳",
@@ -113,19 +113,19 @@
   },
   {
     "fact": "无合格路径时返回 `CORE_NODE_UNREACHABLE`，不凭成员关系凭空造边",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:786"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:790"
   },
   {
     "fact": "`routeTtl` 以 Space 成员数作为初始跳数预算",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1856"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1821"
   },
   {
     "fact": "Call、Watch、Push 转发时逐跳重新解析下一跳，失败的相邻设备会被排除后重试其他第一跳",
-    "ref": "core/crates/node/runtime/src/route_forwarding.rs:114"
+    "ref": "core/crates/node/runtime/src/route_forwarding.rs:123"
   },
   {
-    "fact": "共享上游的判据是快照能否替代此前的全部事件",
-    "ref": "docs/device-net-routing-distribution.md:28"
+    "fact": "共享上游的判据是能否为新观察者提供完整起点（当前快照或完整回放）",
+    "ref": "docs/link-access-architecture.md:17"
   },
   {
     "fact": "终端输出、工具执行事件和纯增量日志缺少快照替代性质，不能只给晚加入者最后一个片段",
@@ -181,7 +181,7 @@
   },
   {
     "fact": "`CoreEventKind` 的变体含 `Snapshot`、`Changed`、`Delta` 与 `Completed`",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1074"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1076"
   },
   {
     "fact": "共享数据时每个订阅者的身份与顺序仍独立保留",
@@ -197,7 +197,7 @@
   },
   {
     "fact": "`nextActiveHopAvoiding` 排除上一跳与已失败相邻设备后解析下一跳",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:756"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:760"
   },
   {
     "fact": "Watch 生命周期在 Link 协议层区分为快照、打开与关闭三种请求",
@@ -212,12 +212,12 @@
     "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1190"
   },
   {
-    "fact": "概念验证拓扑中 C 与 D 经 B 订阅 A，A 到 B 每份更新只传一次",
-    "ref": "docs/device-net-routing-distribution.md:21"
+    "fact": "已选路径上的分发只合并已有公共路径：C 与 D 经 B 订阅 A 时，A 到 B 每份更新只传一次",
+    "ref": "docs/device-net-routing-distribution.md:34"
   },
   {
-    "fact": "概念验证中慢消费者结束自己的订阅，不让其他消费者一起等待",
-    "ref": "docs/device-net-routing-distribution.md:30"
+    "fact": "分发中队列溢出只关闭该慢观察者并记录原因，不让其他消费者一起等待",
+    "ref": "docs/device-net-routing-distribution.md:38"
   },
   {
     "fact": "链路断开后过期公告不能让已经断开的边重新可用",

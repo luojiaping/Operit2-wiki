@@ -181,7 +181,7 @@
   },
   {
     "fact": "list_core_nodes 读取本机 Space 成员视图，并结合活跃 Peer 路由计划计算每个成员的可达性",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1693"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1658"
   },
   {
     "fact": "switch_core 在调用时按同一份路由视图校验目标，目标不是 Space 成员或当前不可达时工具直接返回失败",
@@ -229,15 +229,15 @@
   },
   {
     "fact": "RoutedCoreRequest 由 spaceId、originNodeId、targetNodeId、ttl、routeKind、payload 组成；外层不携带 chatId、envId、文件路径或 Host 配置",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1030"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1032"
   },
   {
     "fact": "每个 CoreNode 保存 Space 拓扑，第一跳必须是当前活跃且获准承载该 Space 流量的直接 Peer Link",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:756"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:760"
   },
   {
     "fact": "ttl 每转发一次减一；无有效路径、TTL 用尽或目标不属于 Space 时属于路由失败",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:748"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:752"
   },
   {
     "fact": "本地 App 经 LocalCoreProxy 进入本机 Core，跨节点请求再经本机 CoreNodeRouter 路由",
@@ -261,11 +261,11 @@
   },
   {
     "fact": "Binding 路由段以 nodeId 与 generation 双重确认仍为当前段；Agent 发起的切换以当前 owner 为期望提交，离线接管是另一条路径",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1673"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1638"
   },
   {
     "fact": "收到路由信封后验证 spaceId 与本机 Space 一致，且上一跳、原始发起者与目标均为该 Space 成员",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:803"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:807"
   },
   {
     "fact": "Space 定义协作范围；Binding 把业务对象绑定到节点和执行代次，切换执行者只改变后续执行权，不搬迁副本",

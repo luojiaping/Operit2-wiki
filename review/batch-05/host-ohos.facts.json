@@ -37,7 +37,7 @@
   },
   {
     "fact": "初始能力包括经内嵌 Linux Alpine 的托管 Python、Node、uv、pnpm 运行时，终端标识仍为 qemu-vroot。",
-    "ref": "hosts/ohos/src/terminal.rs:365"
+    "ref": "hosts/ohos/src/terminal.rs:364"
   },
   {
     "fact": "README 列出的初始能力包括使用 compact fast 模型的离线 Tesseract OCR 与 Poppler PDF 光栅化。",
@@ -81,19 +81,19 @@
   },
   {
     "fact": "终端把 checksum 验证的完整 Alpine rootfs 归档一次性解压安装，不在设备上经 apk 装包。",
-    "ref": "hosts/ohos/src/terminal.rs:87"
+    "ref": "hosts/ohos/src/terminal.rs:86"
   },
   {
     "fact": "已有 rootfs 的安装标记与打包归档校验和不一致时报错并保留用户数据，不替换已有 rootfs。",
-    "ref": "hosts/ohos/src/terminal.rs:79"
+    "ref": "hosts/ohos/src/terminal.rs:78"
   },
   {
     "fact": "Guest DNS 经 `OPERIT_LINUX_RESOLVER` 环境变量指向宿主 asset 目录的 resolv.conf。",
-    "ref": "hosts/ohos/src/terminal.rs:599"
+    "ref": "hosts/ohos/src/terminal.rs:598"
   },
   {
     "fact": "安装期间校验归档哈希与 rootfs 载荷，就绪状态由 `installationLock` 在终端实例间共享。",
-    "ref": "hosts/ohos/src/terminal.rs:73"
+    "ref": "hosts/ohos/src/terminal.rs:72"
   },
   {
     "fact": "通用 Flutter 音频 widgets 使用所有者 audioplayers 协议适配器。",
@@ -197,11 +197,11 @@
   },
   {
     "fact": "终端 Host 的 `PLATFORM` 为 `ohos`。",
-    "ref": "hosts/ohos/src/terminal.rs:18"
+    "ref": "hosts/ohos/src/terminal.rs:17"
   },
   {
     "fact": "`backendForTerminal` 只接受 native 与 shell、qemu-vroot 与 shell 两组实现与类型配对。",
-    "ref": "hosts/ohos/src/terminal.rs:141"
+    "ref": "hosts/ohos/src/terminal.rs:140"
   },
   {
     "fact": "内嵌 Linux 终端由 LinuxTerminalApi 的 `load` 加载应用原生库 `liboperit_linux_terminal.so`，不再有 QEMU-vroot 可执行文件。",
@@ -209,119 +209,119 @@
   },
   {
     "fact": "打包资产目录名为 `ohos-linux`，rootfs 按宿主架构分目录安装。",
-    "ref": "hosts/ohos/src/terminal.rs:22"
+    "ref": "hosts/ohos/src/terminal.rs:21"
   },
   {
     "fact": "打包的 rootfs 归档名为 `rootfs.tar.gz`，校验和文件名为 `rootfs.tar.gz.sha256`。",
-    "ref": "hosts/ohos/src/terminal.rs:24"
+    "ref": "hosts/ohos/src/terminal.rs:23"
   },
   {
     "fact": "安装标记文件名为 `.operit-rootfs.sha256`。",
-    "ref": "hosts/ohos/src/terminal.rs:26"
+    "ref": "hosts/ohos/src/terminal.rs:25"
   },
   {
     "fact": "Host 根挂载点 `VROOT_HOST_MOUNT_ROOT` 为 `/mnt/host-root`。",
-    "ref": "hosts/ohos/src/terminal.rs:28"
+    "ref": "hosts/ohos/src/terminal.rs:27"
   },
   {
     "fact": "`isAvailable` 在默认 rootfs 下只要求 rootfs 归档与校验和文件都存在，自定义 rootfs 则要求 `bin/busybox` 存在。",
-    "ref": "hosts/ohos/src/terminal.rs:65"
+    "ref": "hosts/ohos/src/terminal.rs:64"
   },
   {
     "fact": "`ensureReady` 在默认 rootfs 下会在内嵌 Linux 会话启动前安装 checksum 验证的 Alpine rootfs。",
-    "ref": "hosts/ohos/src/terminal.rs:71"
+    "ref": "hosts/ohos/src/terminal.rs:70"
   },
   {
     "fact": "归档安装前由 `verifyRootfsArchiveSha256` 校验归档 SHA-256。",
-    "ref": "hosts/ohos/src/terminal.rs:83"
+    "ref": "hosts/ohos/src/terminal.rs:82"
   },
   {
     "fact": "`readRootfsSha256` 要求校验和为 64 位十六进制字符并转小写。",
-    "ref": "hosts/ohos/src/terminal.rs:674"
+    "ref": "hosts/ohos/src/terminal.rs:673"
   },
   {
-    "fact": "打包安装由 `extractRootfsArchive` 解压 gzip 的完整 rootfs 归档，不运行 apk。",
-    "ref": "hosts/ohos/src/terminal.rs:723"
+    "fact": "打包安装由 `extractRootfsArchive` 经共享 `TerminalRootfs::extractBundled` 解压 gzip 的完整 rootfs 归档（原 tar::Archive::unpack 已由其承接），不运行 apk。",
+    "ref": "hosts/ohos/src/terminal.rs:722"
   },
   {
     "fact": "rootfs 不存在时先解压到同父目录的暂存临时目录，再整体改名为安装目录。",
-    "ref": "hosts/ohos/src/terminal.rs:87"
+    "ref": "hosts/ohos/src/terminal.rs:86"
   },
   {
     "fact": "已存在 rootfs 时只核对安装标记的来源校验和，不做 apk 升级、不替换用户 rootfs。",
-    "ref": "hosts/ohos/src/terminal.rs:79"
+    "ref": "hosts/ohos/src/terminal.rs:78"
   },
   {
     "fact": "x86_64 的 iSH rootfs 还要求 data 目录旁存在 `meta.db` fakefs 元数据库。",
-    "ref": "hosts/ohos/src/terminal.rs:748"
+    "ref": "hosts/ohos/src/terminal.rs:745"
   },
   {
     "fact": "宿主 asset 目录的 `resolv.conf` 以追加方式创建（不存在时为空文件），经 `OPERIT_LINUX_RESOLVER` 供 guest 解析使用，不再建符号链接。",
-    "ref": "hosts/ohos/src/terminal.rs:599"
+    "ref": "hosts/ohos/src/terminal.rs:598"
   },
   {
     "fact": "安装时先把校验和写入暂存目录的 `VROOT_INSTALL_MARKER` 标记，再随暂存目录整体改名为安装目录。",
-    "ref": "hosts/ohos/src/terminal.rs:88"
+    "ref": "hosts/ohos/src/terminal.rs:87"
   },
   {
     "fact": "`verifyRootfsPayload` 只校验 `bin/busybox` 的 ELF 架构与当前解释器匹配，不再逐个要求 apk、python3、node 等文件存在。",
-    "ref": "hosts/ohos/src/terminal.rs:736"
+    "ref": "hosts/ohos/src/terminal.rs:733"
   },
   {
     "fact": "终端 Host 的 `new` 接受显式的 runtimeRoot、workspaceRoot 与 bundleName。",
-    "ref": "hosts/ohos/src/terminal.rs:118"
+    "ref": "hosts/ohos/src/terminal.rs:117"
   },
   {
     "fact": "`OhosTerminalHost` 以 `sessionBackends` 记录每个会话的后端。",
-    "ref": "hosts/ohos/src/terminal.rs:105"
+    "ref": "hosts/ohos/src/terminal.rs:104"
   },
   {
     "fact": "`createVrootShell` 为内嵌 Linux Alpine 创建软件 PTY 启动器，经解释器 API 打开会话。",
-    "ref": "hosts/ohos/src/terminal.rs:583"
+    "ref": "hosts/ohos/src/terminal.rs:582"
   },
   {
     "fact": "vroot shell 在 guest 内执行 cd \"$OPERIT_OHOS_HOST_WORKING_DIR\" || exit; exec /bin/sh \"$@\"，参数为 operit-shell、-i。",
-    "ref": "hosts/ohos/src/terminal.rs:591"
+    "ref": "hosts/ohos/src/terminal.rs:590"
   },
   {
     "fact": "vroot 会话默认工作目录为 `VROOT_HOST_MOUNT_ROOT` 拼接 workspaceRoot。",
-    "ref": "hosts/ohos/src/terminal.rs:595"
+    "ref": "hosts/ohos/src/terminal.rs:594"
   },
   {
     "fact": "`terminalInfo` 把 qemu-vroot 列为默认终端。",
-    "ref": "hosts/ohos/src/terminal.rs:355"
+    "ref": "hosts/ohos/src/terminal.rs:354"
   },
   {
     "fact": "qemu-vroot 条目 available 取 `isAvailable` 的结果。",
-    "ref": "hosts/ohos/src/terminal.rs:364"
+    "ref": "hosts/ohos/src/terminal.rs:363"
   },
   {
     "fact": "native 条目 available 取 `/bin/sh` 是否存在。",
-    "ref": "hosts/ohos/src/terminal.rs:371"
+    "ref": "hosts/ohos/src/terminal.rs:370"
   },
   {
     "fact": "`startPtySession` 对 qemu-vroot 要求工作目录为绝对路径。",
-    "ref": "hosts/ohos/src/terminal.rs:380"
+    "ref": "hosts/ohos/src/terminal.rs:379"
   },
   {
     "fact": "qemu-vroot 工作目录解析把原生目录映射为 `VROOT_HOST_MOUNT_ROOT` 前缀的 guest 路径。",
-    "ref": "hosts/ohos/src/terminal.rs:347"
+    "ref": "hosts/ohos/src/terminal.rs:346"
   },
   {
     "fact": "`createOrGetTypedSession` 固定走 `QEMU_VROOT_TERMINAL` 后端。",
-    "ref": "hosts/ohos/src/terminal.rs:470"
+    "ref": "hosts/ohos/src/terminal.rs:469"
   },
   {
     "fact": "`executeHiddenCommand` 固定走 QemuVroot 后端。",
-    "ref": "hosts/ohos/src/terminal.rs:532"
+    "ref": "hosts/ohos/src/terminal.rs:531"
   },
   {
     "fact": "`listSessions` 合并 native 与 vroot 两路会话并逐条记录后端。",
-    "ref": "hosts/ohos/src/terminal.rs:449"
+    "ref": "hosts/ohos/src/terminal.rs:448"
   },
   {
     "fact": "`closePtySession` 关闭 PTY 后移除会话后端记录。",
-    "ref": "hosts/ohos/src/terminal.rs:442"
+    "ref": "hosts/ohos/src/terminal.rs:441"
   },
   {
     "fact": "`OhosManagedRuntimeHost` 的 `new` 接受终端 Host 与 workspaceRoot。",
@@ -657,15 +657,15 @@
   },
   {
     "fact": "`OhosTerminalHost` 是 OpenHarmony PTY 终端 Host。",
-    "ref": "hosts/ohos/src/terminal.rs:101"
+    "ref": "hosts/ohos/src/terminal.rs:100"
   },
   {
     "fact": "`OhosVrootRuntime` 持有内嵌 Linux 运行时的路径、解释器 API 与安装状态。",
-    "ref": "hosts/ohos/src/terminal.rs:37"
+    "ref": "hosts/ohos/src/terminal.rs:36"
   },
   {
     "fact": "`OhosTerminalBackend` 区分 NativeShell 与 QemuVroot 两种终端后端。",
-    "ref": "hosts/ohos/src/terminal.rs:31"
+    "ref": "hosts/ohos/src/terminal.rs:30"
   },
   {
     "fact": "`OhosManagedRuntimeHost` 是 OpenHarmony 托管运行时 Host。",

@@ -241,11 +241,11 @@
   },
   {
     "fact": "effectiveBinding 在绑定目标不可达时只修改返回副本的 nodeId，不写回持久化 Binding",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:453"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:457"
   },
   {
     "fact": "effectiveBinding 只支持本次选择本地执行，不承诺持久化 Binding 已完成原子接管",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:453"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:457"
   },
   {
     "fact": "加入请求要求当前配对关系。",

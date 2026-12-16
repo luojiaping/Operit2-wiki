@@ -91,10 +91,10 @@ OpenHarmony 旧工具包的 QEMU-vroot 可执行文件 qemu-harmonix-aarch64 已
 OpenHarmony 旧工具包的 HNP 包已删除，终端打包改用小型 Alpine rootfs，选定的 Linux 运行时与带校验和的 rootfs 打包到 `resources/rawfile/ohos-linux/`。`tools/build_scripts/README.md:202`
 OpenHarmony 的 Alpine rootfs 由共享 Linux 工具按 ohos profile 构建完整归档，不再产出离线 APK 仓库；垫片输出仍写到 rawfile/ohos-vroot/ 下的 `alpine-minirootfs-3.23.8-aarch64.tar.gz`。`tools/runtime/ohos/build_alpine_rootfs_linux.sh:12` `tools/runtime/alpine-rootfs.json:7`
 OpenHarmony 的 rootfs（ohos profile）预装 bash、python3、nodejs（Node.js 24）、npm、uv、pnpm、证书、Poppler、Tesseract 与字体，在构建 rootfs 时装进完整归档，不再由终端属主在设备上 apk 安装；curl、Git、SSH 等构建工具不在默认包内，需要时在 guest 内用 apk 安装。`tools/runtime/linux/build_rootfs_linux.sh:65`
-OpenHarmony 已安装 rootfs 只核对来源校验和，不一致时报错并保留用户数据，不做软件包升级替换。`hosts/ohos/src/terminal.rs:79`
+OpenHarmony 已安装 rootfs 只核对来源校验和，不一致时报错并保留用户数据，不做软件包升级替换。`hosts/ohos/src/terminal.rs:78`
 OpenHarmony 构建把校验过的 rootfs 归档复制为 rawfile 下的 `rootfs.tar.gz` 并写出其 SHA-256 校验和文件。`tools/build_scripts/build_flutter_ohos.py:503`
-OpenHarmony 的 rootfs 解压在首次使用终端时一次性发生，先解到暂存临时目录再整体改名为安装目录，不再有设备端软件包安装。`hosts/ohos/src/terminal.rs:87`
-OpenHarmony guest DNS 经 `OPERIT_LINUX_RESOLVER` 指向宿主 asset 目录的 resolv.conf。`hosts/ohos/src/terminal.rs:599`
+OpenHarmony 的 rootfs 解压在首次使用终端时一次性发生，先解到暂存临时目录再整体改名为安装目录，不再有设备端软件包安装。`hosts/ohos/src/terminal.rs:86`
+OpenHarmony guest DNS 经 `OPERIT_LINUX_RESOLVER` 指向宿主 asset 目录的 resolv.conf。`hosts/ohos/src/terminal.rs:598`
 OpenHarmony 的 OCR 与 PDF 预览经同一内嵌 Linux 终端环境执行。`hosts/ohos/src/documents.rs:23`
 OpenHarmony 构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:484`
 OpenHarmony 生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:502`
@@ -185,7 +185,7 @@ iOS：在已启动的 ARM64 模拟器上运行 `python3 tools/tests/run_arm64_si
 OpenHarmony：垫片 build_alpine_rootfs_linux.sh 以 root 身份转发到共享的 `build_rootfs_linux.sh` 构建 rootfs。`tools/runtime/ohos/build_alpine_rootfs_linux.sh:14`
 OpenHarmony：构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:484`
 OpenHarmony：生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:502`
-OpenHarmony：rootfs 解压在首次使用终端时一次性发生，先解到暂存临时目录再整体改名为安装目录，不再有设备端软件包安装。`hosts/ohos/src/terminal.rs:87`
+OpenHarmony：rootfs 解压在首次使用终端时一次性发生，先解到暂存临时目录再整体改名为安装目录，不再有设备端软件包安装。`hosts/ohos/src/terminal.rs:86`
 OpenHarmony：OCR 与 PDF 预览经同一内嵌 Linux 终端环境执行。`hosts/ohos/src/documents.rs:23`
 Web：`build_v86_runtime_wsl.sh` 在 Fedora WSL 构建。`tools/runtime/web/README.md:15`
 Web：构建产物（内核、压缩的 initramfs 与哈希清单）写入 `apps/flutter/app/web/runtime/generated/v86/`。`tools/runtime/web/README.md:24`
