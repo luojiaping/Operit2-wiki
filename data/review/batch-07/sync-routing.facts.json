@@ -1,239 +1,239 @@
 [
   {
-    "fact": "文档定义多设备 Space 的路由与实时数据分发算法",
-    "ref": "docs/device-net-routing-distribution.md:5"
+    "fact": "新版文档以概念层说明设备网络的路由与分发：底层网络传数据，Operit 决定经过哪些已认证成员、实时数据从哪里复制",
+    "ref": "docs/device-net-routing-distribution.md:3"
   },
   {
-    "fact": "文档定义多设备 Space 的路由与实时数据分发算法，覆盖由已认证 Peer Links 构成的应用层 overlay",
+    "fact": "路由覆盖由已认证成员与当前有效邻接关系构成的有向图，两个方向的排队与丢包不假定对称",
     "ref": "docs/device-net-routing-distribution.md:7"
   },
   {
-    "fact": "文档不定义设备角色、执行位置、身份，以及 EasyTier 这类承载层使用的 NAT 穿越算法",
-    "ref": "docs/device-net-routing-distribution.md:8"
+    "fact": "选择路径不能替代逐跳的身份与授权检查",
+    "ref": "docs/device-net-routing-distribution.md:17"
   },
   {
-    "fact": "EasyTier 这类承载层选择两个可达虚拟地址之间的物理包路径，Operit 选择 Core 请求的下一个已认证 Peer Link 并决定一个实时源在哪里复制，两者是独立的决策",
-    "ref": "docs/device-net-routing-distribution.md:11"
+    "fact": "底层网络解决两个地址之间怎样传递数据，Operit 决定经过哪些已认证成员以及一份实时数据从哪里开始复制，两层决策独立",
+    "ref": "docs/device-net-routing-distribution.md:3"
   },
   {
-    "fact": "文档的目标之一是选择代价最小的活跃路由，而不只是 overlay 跳数最少的路由",
-    "ref": "docs/device-net-routing-distribution.md:19"
+    "fact": "直连未必代价最低：直连的额外延迟、丢包与拥塞代价超过绕行时，两个短跳优于直连",
+    "ref": "docs/device-net-routing-distribution.md:15"
   },
   {
-    "fact": "文档的目标之一是共享的实时状态源在一条边上只发一次，再在共同中间节点分发",
+    "fact": "共享上游时一份更新在共同边上只传一次，再由共同中间节点分发",
     "ref": "docs/device-net-routing-distribution.md:21"
   },
   {
-    "fact": "文档的目标之一是保持每个逻辑 Watch 的顺序、完成、取消与失败行为",
-    "ref": "docs/device-net-routing-distribution.md:23"
+    "fact": "即使数据可共享，订阅身份、顺序、取消和失败仍然独立",
+    "ref": "docs/device-net-routing-distribution.md:30"
   },
   {
-    "fact": "文档的目标之一是让过载可见，并隔离慢订阅者而不阻塞其他订阅者",
-    "ref": "docs/device-net-routing-distribution.md:25"
+    "fact": "慢消费者耗尽自己的队列时应结束该订阅并报告原因，不能让所有人一起等待，也不能静默丢掉中间事件",
+    "ref": "docs/device-net-routing-distribution.md:30"
   },
   {
-    "fact": "文档的目标之一是只使用已认证的 Space 成员与活跃的直连 Peer Links",
-    "ref": "docs/device-net-routing-distribution.md:26"
+    "fact": "成员资格决定候选顶点，当前有效且获准承载流量的邻接关系决定边",
+    "ref": "docs/device-net-routing-distribution.md:7"
   },
   {
-    "fact": "LinkAdvertisement 的字段为 sourceNodeId、targetNodeId、channelEpoch、sequence、measuredAt、expiresAt、smoothedRttMs、lossPermille、congestionPermille",
-    "ref": "docs/device-net-routing-distribution.md:37"
+    "fact": "`CoreSpaceLinkAdvertisement` 的字段为 `targetNodeId`、`channelEpoch`、`sequence`、`measuredAt`、`expiresAt`、`smoothedRttMs`、`lossPermille`、`congestionPermille`",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:65"
   },
   {
-    "fact": "channelEpoch 在 Peer Link 重建时变化，sequence 在该 epoch 内单调递增",
-    "ref": "docs/device-net-routing-distribution.md:47"
+    "fact": "发布广告时 `channelEpoch` 取通道 generation 的字符串，`sequence` 取当前毫秒数加一",
+    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:103"
   },
   {
-    "fact": "接收方为每条有向边保留最新的 LinkAdvertisement，并在 expiresAt 丢弃广告",
-    "ref": "docs/device-net-routing-distribution.md:48"
+    "fact": "同一目标的本地广告只保留一条新记录，选路时跳过已过期的广告",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:906"
   },
   {
-    "fact": "直连 Peer Link 用带序号的心跳请求与回显测量往返时间，保留有界的最近样本窗口，再发布指数加权移动平均值",
-    "ref": "docs/device-net-routing-distribution.md:51"
+    "fact": "心跳同一时刻只保留一个未决探针，只测当前探针的回显，平滑往返时间按 (7*旧值+样本)/8 更新",
+    "ref": "core/crates/node/runtime/src/peer/heartbeat.rs:44"
   },
   {
-    "fact": "loss 是错过测量窗口的心跳序号占比，congestion 是帧被承载层接受前观测到的有界出站帧队列占用率",
-    "ref": "docs/device-net-routing-distribution.md:53"
+    "fact": "当前发布广告时 `lossPermille` 与 `congestionPermille` 固定写 0，尚未实测填充",
+    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:107"
   },
   {
-    "fact": "广告在实质变化时发出，并按固定刷新间隔发出，实质变化阈值、整数化与刷新周期防止遥测把持久同步日志变成心跳传输",
-    "ref": "docs/device-net-routing-distribution.md:58"
+    "fact": "拓扑发布间隔为 15 秒，邻接与链路广告有效期为 45 秒，邻接刷新余量为 20 秒",
+    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:41"
   },
   {
-    "fact": "Space 拓扑控制面把最新广告带给每个成员",
-    "ref": "docs/device-net-routing-distribution.md:61"
+    "fact": "拓扑记录经现有活跃邻居交换传播，不等待 blob 或持久化收据",
+    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:152"
   },
   {
-    "fact": "边合格的条件之一是两端都是当前 Space 成员",
-    "ref": "docs/device-net-routing-distribution.md:66"
+    "fact": "边合格的条件之一是目标是当前 Space 成员",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1191"
   },
   {
     "fact": "边合格的条件之一是广告未过期",
-    "ref": "docs/device-net-routing-distribution.md:67"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1190"
   },
   {
-    "fact": "边合格的条件之一是本地源端点是一条活跃的直连 Peer Link",
-    "ref": "docs/device-net-routing-distribution.md:68"
+    "fact": "边合格的条件之一是本地源端点的边指向活跃直连 Peer",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1196"
   },
   {
-    "fact": "边合格的条件之一是边有合法的 channel epoch 与 sequence",
-    "ref": "docs/device-net-routing-distribution.md:69"
+    "fact": "广告校验要求 `channelEpoch` 非空、`sequence` 为正、过期时间晚于测量时间",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1753"
   },
   {
-    "fact": "本地源端点的合格规则保护路由不受陈旧拓扑投影影响，每个远程中间节点在转发前执行同样的合格检查",
-    "ref": "docs/device-net-routing-distribution.md:72"
+    "fact": "每跳转发前重新检查 Space、目标成员资格与剩余跳数预算",
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:734"
   },
   {
-    "fact": "路由器用 Dijkstra 算法计算有向最短路径树，图由合格的 LinkAdvertisement 构成",
-    "ref": "docs/device-net-routing-distribution.md:78"
+    "fact": "路由器用 Dijkstra 在未过期的有向链路测量上求活跃第一跳",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1077"
   },
   {
-    "fact": "边代价是整数，对持有相同链路状态代系的所有节点保持稳定",
-    "ref": "docs/device-net-routing-distribution.md:80"
+    "fact": "边代价是整数，用饱和加法与饱和乘法计算",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1768"
   },
   {
-    "fact": "边代价公式为 cost(u, v) = 1000 + 10 * smoothedRttMs(u, v) + 25 * lossPermille(u, v) + 10 * congestionPermille(u, v)",
-    "ref": "docs/device-net-routing-distribution.md:84"
+    "fact": "边代价公式为 1000 + 10 * `smoothedRttMs` + 25 * `lossPermille` + 10 * `congestionPermille`",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1770"
   },
   {
-    "fact": "基础代价 1000 防止一串各自低延迟的链路靠累积舍入噪声取胜",
-    "ref": "docs/device-net-routing-distribution.md:89"
+    "fact": "每跳固定代价防止代价近似时无谓增加中继",
+    "ref": "docs/device-net-routing-distribution.md:15"
   },
   {
-    "fact": "代价系数是配置常量，不是协议字段",
-    "ref": "docs/device-net-routing-distribution.md:91"
+    "fact": "代价系数写死在 `linkCost` 中，不是协议字段",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1767"
   },
   {
-    "fact": "RouteDecision 包含 destinationNodeId、nextHopNodeId、totalCost、topologyGeneration",
-    "ref": "docs/device-net-routing-distribution.md:96"
+    "fact": "`CoreSpaceRoutePlan` 只含 `path`，即从第一跳到目标的节点序列",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:96"
   },
   {
-    "fact": "总代价相等时选择字典序最小的第一跳，使独立路由器收敛到同一路径并使测试确定",
-    "ref": "docs/device-net-routing-distribution.md:103"
+    "fact": "总代价相等时按第一跳标识的字典序打破平局",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1168"
   },
   {
-    "fact": "无合格路径的路由查找返回不可达错误，绝不凭成员关系或陈旧广告凭空造边",
-    "ref": "docs/device-net-routing-distribution.md:105"
+    "fact": "无合格路径时返回 `CORE_NODE_UNREACHABLE`，不凭成员关系凭空造边",
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:786"
   },
   {
-    "fact": "RoutedCoreRequest.ttl 是硬循环上限，初始 TTL 为合格顶点数，每转发一跳减一",
-    "ref": "docs/device-net-routing-distribution.md:108"
+    "fact": "`routeTtl` 以 Space 成员数作为初始跳数预算",
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1856"
   },
   {
-    "fact": "路由器为新调用、Watch 打开或 Push 打开重新计算路由，已打开的 Watch 与 Push 在其生命周期内保留既有物理路径",
-    "ref": "docs/device-net-routing-distribution.md:111"
+    "fact": "Call、Watch、Push 转发时逐跳重新解析下一跳，失败的相邻设备会被排除后重试其他第一跳",
+    "ref": "core/crates/node/runtime/src/route_forwarding.rs:114"
   },
   {
-    "fact": "Watch 路由在生成的 Core 路由元数据中声明一个分发类：Unicast 或 SnapshotShared",
-    "ref": "docs/device-net-routing-distribution.md:119"
+    "fact": "共享上游的判据是快照能否替代此前的全部事件",
+    "ref": "docs/device-net-routing-distribution.md:28"
   },
   {
-    "fact": "Unicast 用于执行事件、工具流、增量、仅追加日志，以及任何后来订阅者必须看到完整历史的序列，且总是打开独立的上游流",
-    "ref": "docs/device-net-routing-distribution.md:125"
+    "fact": "终端输出、工具执行事件和纯增量日志缺少快照替代性质，不能只给晚加入者最后一个片段",
+    "ref": "docs/device-net-routing-distribution.md:28"
   },
   {
-    "fact": "SnapshotShared 用于有完整当前快照及后续替换的状态投影，新接入的订阅者先收到最新缓存快照再收到后续变化",
-    "ref": "docs/device-net-routing-distribution.md:129"
+    "fact": "可共享的状态从完整快照开始，再按顺序接收后续替换",
+    "ref": "docs/device-net-routing-distribution.md:28"
   },
   {
-    "fact": "一条路由不能仅因两个序列化请求看起来相等就进入 SnapshotShared 类",
-    "ref": "docs/device-net-routing-distribution.md:131"
+    "fact": "两个请求的参数相同，不能推出它们拥有相同的订阅语义",
+    "ref": "docs/device-net-routing-distribution.md:28"
   },
   {
-    "fact": "生成的声明是分发分类的唯一权威，传输层不从对象 id、方法名、参数名或事件负载推断分类",
-    "ref": "docs/device-net-routing-distribution.md:134"
+    "fact": "数据可以共用，订阅身份、顺序、取消和失败仍然独立",
+    "ref": "docs/device-net-routing-distribution.md:30"
   },
   {
-    "fact": "每个路由器拥有一个 SharedWatchHub，SnapshotShared 条目以 (spaceId, targetNodeId, routeKind, target, propertyName, canonicalArguments, topologyGeneration) 为键",
-    "ref": "docs/device-net-routing-distribution.md:141"
+    "fact": "C 和 D 都经 B 订阅 A 时，若 B 能提供完整当前状态，更新在 A 到 B 上只需传一次",
+    "ref": "docs/device-net-routing-distribution.md:21"
   },
   {
-    "fact": "canonicalArguments 是排除请求 id 后的结构化 Link 编解码表示，Core Value 映射已有确定键序，键使用其编码字节而非文本搜索或子串约定",
-    "ref": "docs/device-net-routing-distribution.md:147"
+    "fact": "即使可共享，目标、授权范围、参数和路由代次也必须兼容",
+    "ref": "docs/device-net-routing-distribution.md:30"
   },
   {
-    "fact": "SharedWatchEntry 恰好拥有一个上游 Watch，包含 latestSnapshot、upstreamSubscription、downstreamSubscribers、routeDecision",
-    "ref": "docs/device-net-routing-distribution.md:155"
+    "fact": "晚加入者由共同中间节点提供完整的当前状态，再接收后续变化",
+    "ref": "docs/device-net-routing-distribution.md:21"
   },
   {
-    "fact": "第一个消费者沿加权路由打开上游 Watch，快照已存入后进入的消费者在其自己的逻辑订阅 id 上收到该快照",
-    "ref": "docs/device-net-routing-distribution.md:162"
+    "fact": "一个消费者取消时其他消费者应继续接收，最后一个消费者离开才释放上游",
+    "ref": "docs/device-net-routing-distribution.md:30"
   },
   {
-    "fact": "changed 事件按源顺序复制给每个活跃消费者，完成事件关闭全部消费者并移除条目，最后一个消费者取消时关闭上游 Watch 并移除条目",
-    "ref": "docs/device-net-routing-distribution.md:164"
+    "fact": "共享时每个逻辑订阅的顺序、取消与失败保持独立",
+    "ref": "docs/device-net-routing-distribution.md:30"
   },
   {
-    "fact": "每个下游订阅者有有界事件队列，触及上限时该逻辑订阅以 PEER_WATCH_CONSUMER_SLOW 关闭，不拖慢源端或其他消费者",
-    "ref": "docs/device-net-routing-distribution.md:169"
+    "fact": "慢消费者耗尽自己的队列时结束该订阅并报告原因，不拖慢其他消费者",
+    "ref": "docs/device-net-routing-distribution.md:30"
   },
   {
-    "fact": "队列占用计入链路拥塞度量，用于后续路由决策",
-    "ref": "docs/device-net-routing-distribution.md:171"
+    "fact": "概念模型把队列占用计入边代价，但当前发布的 `congestionPermille` 固定为 0",
+    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:108"
   },
   {
-    "fact": "共享 Watch 条目构成以源为根的反向最短路径树，C 与 D 经 B 订阅 A 的同一 SnapshotShared 源时只产生一条 A 到 B 的上游流与两条 B 到消费者的流，源事件只经过 A-B 一次",
-    "ref": "docs/device-net-routing-distribution.md:179"
+    "fact": "共享上游构成以源为根的分发：A 到 B 只传一次，B 再分发给 C 与 D",
+    "ref": "docs/device-net-routing-distribution.md:21"
   },
   {
-    "fact": "控制面保持个体化与已认证，包含 CoreLinkWatchRequest::Open、CoreLinkWatchRequest::Close、路由错误与 LinkAdvertisement",
-    "ref": "docs/device-net-routing-distribution.md:190"
+    "fact": "`CoreLinkWatchRequest` 的变体含 `Snapshot`、`Open` 与 `Close`",
+    "ref": "core/crates/foundation/link/src/protocol.rs:962"
   },
   {
-    "fact": "数据面只有在 SnapshotShared 声明核查通过后才可共享，共享内容为 CoreEvent 的 snapshot 与 changed 事件",
-    "ref": "docs/device-net-routing-distribution.md:197"
+    "fact": "`CoreEventKind` 的变体含 `Snapshot`、`Changed`、`Delta` 与 `Completed`",
+    "ref": "core/crates/foundation/link/src/protocol.rs:1074"
   },
   {
-    "fact": "每个下游事件按该消费者的逻辑请求 id 重写，每个消费者流内保留原始源顺序",
-    "ref": "docs/device-net-routing-distribution.md:199"
+    "fact": "共享数据时每个订阅者的身份与顺序仍独立保留",
+    "ref": "docs/device-net-routing-distribution.md:30"
   },
   {
-    "fact": "文档划分的模块职责表中，operit-peer-link/connection 负责心跳回显、本地度量、有界帧队列与逐消费者事件投递",
-    "ref": "docs/device-net-routing-distribution.md:207"
+    "fact": "心跳探针与平滑往返时间测量在 peer 心跳模块，拓扑发布在 mesh 拓扑模块",
+    "ref": "core/crates/node/runtime/src/peer/heartbeat.rs:19"
   },
   {
-    "fact": "文档划分的模块职责表中，operit-store/CoreSpaceStore 负责一条含直连对端与链路度量的持久化拓扑记录、过期过滤、有向 Dijkstra 与确定性路由决策",
-    "ref": "docs/device-net-routing-distribution.md:208"
+    "fact": "`reachableNextHopThroughPeers` 用 Dijkstra 在未过期有向测量上解析活跃第一跳",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1079"
   },
   {
-    "fact": "文档划分的模块职责表中，operit-node-runtime/CoreNodeRouter 为新操作选择路由并拥有 SharedWatchHub",
-    "ref": "docs/device-net-routing-distribution.md:209"
+    "fact": "`nextActiveHopAvoiding` 排除上一跳与已失败相邻设备后解析下一跳",
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:756"
   },
   {
-    "fact": "文档划分的模块职责表中，operit-link 与路由代码生成负责为每个真实 Core Watch 路由声明 Unicast 或 SnapshotShared",
-    "ref": "docs/device-net-routing-distribution.md:210"
+    "fact": "Watch 生命周期在 Link 协议层区分为快照、打开与关闭三种请求",
+    "ref": "core/crates/foundation/link/src/protocol.rs:961"
   },
   {
-    "fact": "文档的验证拓扑之一是直连高延迟边与两跳低延迟路径，Dijkstra 选择总代价更低的路径",
-    "ref": "docs/device-net-routing-distribution.md:215"
+    "fact": "测试验证加权路由偏好低延迟两跳路径而非慢速直连",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:2358"
   },
   {
-    "fact": "文档的验证拓扑之一是过期的广告或不活跃的本地 Peer Link 导致路由不存在",
-    "ref": "docs/device-net-routing-distribution.md:218"
+    "fact": "过期广告与非成员目标在选路时被跳过，不产生合格边",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1190"
   },
   {
-    "fact": "文档的验证拓扑之一是 C 与 D 经 B 订阅 A 的同一 SnapshotShared 源时，B 持有一个上游 Watch 并在 A-B 上每个事件只发一次",
-    "ref": "docs/device-net-routing-distribution.md:220"
+    "fact": "概念验证拓扑中 C 与 D 经 B 订阅 A，A 到 B 每份更新只传一次",
+    "ref": "docs/device-net-routing-distribution.md:21"
   },
   {
-    "fact": "文档的验证拓扑之一是慢速共享订阅者关闭时不拖慢健康消费者",
-    "ref": "docs/device-net-routing-distribution.md:224"
+    "fact": "概念验证中慢消费者结束自己的订阅，不让其他消费者一起等待",
+    "ref": "docs/device-net-routing-distribution.md:30"
   },
   {
-    "fact": "文档的验证拓扑之一是承载层关闭结束受影响的树分支，不影响无关订阅",
-    "ref": "docs/device-net-routing-distribution.md:226"
+    "fact": "链路断开后过期公告不能让已经断开的边重新可用",
+    "ref": "docs/device-net-routing-distribution.md:7"
   },
   {
-    "fact": "持久同步 worker 先通过直连配对交换已认证的 Space 投影，再枚举经加权路由图可达的每个当前 Space 成员并与之做常规向量时钟交换",
-    "ref": "docs/device-net-routing-distribution.md:231"
+    "fact": "持久同步先与直连配对对端交换 Space 投影，再枚举当前 Space 成员，对可达成员做同步",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:477"
   },
   {
-    "fact": "多跳成员直接经既有路由 Core 调用路径参与反熵，不要求在源设备上有出站配对记录",
-    "ref": "docs/device-net-routing-distribution.md:234"
+    "fact": "多跳成员经路由路径参与持久同步，不要求与源设备直连配对",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:481"
   },
   {
-    "fact": "直连对端拓扑与链路质量度量同属一个 Space 拥有的拓扑实体，移除直连 Peer Link 会移除其拓扑边与质量度量，没有当前拓扑边的度量不能产生合格路由",
-    "ref": "docs/device-net-routing-distribution.md:240"
+    "fact": "拓扑记录同时含直连对端集合与链路广告，移除对端时其广告一并剪除",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:119"
   },
   {
     "fact": "该文件实现类型化的对端同步协议，本地管理目标永不暴露",
@@ -253,7 +253,7 @@
   },
   {
     "fact": "PeerSyncMethod 枚举包含 SyncReadSnapshot、SyncReadCoverage、SyncRepairSnapshot、SyncOperationsSince、SyncApplyOperations、SyncBlobExists、SyncReadBlobChunk、SyncSendBlobs、SyncApplyImmediateBindingOperation、SyncPrepareChatFiles、SyncChatFileBoundary",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:31"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:36"
   },
   {
     "fact": "PeerSyncMethod 的 requiresStorageProvider 对 SyncClock、SyncClockDigest、SyncOperationsSince、SyncApplyOperations、SyncBlobExists、SyncReadBlobChunk、SyncSendBlobs、SyncConsistency、SyncReadSnapshot、SyncReadCoverage、SyncRepairSnapshot、SyncRequest、SyncProgress、SyncPrepareChatFiles、SyncChatFileBoundary 返回 true",
@@ -288,7 +288,7 @@
     "ref": "core/crates/node/runtime/src/PeerSync.rs:115"
   },
   {
-    "fact": "ApplyOperations 的字段为 operations，类型为 Vec<SyncOperation>，且该结构体用 deny_unknown_fields 拒绝未知字段",
+    "fact": "ApplyOperations 的字段为 operations，类型为 `Vec<SyncOperation>`，且该结构体用 deny_unknown_fields 拒绝未知字段",
     "ref": "core/crates/node/runtime/src/PeerSync.rs:120"
   },
   {

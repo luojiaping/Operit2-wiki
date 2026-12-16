@@ -65,47 +65,47 @@
 },
 {
 "fact": "不带参数运行 operit2 默认进入 TUI",
-"ref": "README.md:181"
+"ref": "README.md:180"
 },
 {
 "fact": "Flutter App 从 apps/flutter/app 目录运行，fvm flutter run -d windows 中的 windows 只是示例设备名",
-"ref": "README.md:197"
+"ref": "README.md:199"
 },
 {
 "fact": "README 的 Web Access 开发步骤是单终端 fvm flutter run -d web-server，在 apps/flutter/app 运行并打开 http://127.0.0.1:4835",
-"ref": "README.md:212"
+"ref": "README.md:207"
 },
 {
 "fact": "README 的 Web Access 开发不再经过代理，没有 --upstream-port 与 4836 端口，开发服务器直接位于 http://127.0.0.1:4835",
-"ref": "README.md:212"
+"ref": "README.md:207"
 },
 {
-"fact": "operit2 cli link 的子命令清单是 discover、qr、pair、unpair、peers、prompts、listen、session、space、doctor、control、stream-probe、edge-call",
-"ref": "apps/cli/src/cli/link.rs:1453"
+"fact": "operit2 cli link 的 usage 子命令清单是 discover、qr、pair、unpair、peers、prompts、listen、session、space、doctor、control、stream-probe、edge-call",
+"ref": "apps/cli/src/cli/link.rs:236"
 },
 {
 "fact": "operit2 cli link listen 接受 http、ws、tcp、serial、bluetooth 五种传输方式，支持 --automatic-port、--fixed-port 与 --bind <host:port>",
-"ref": "apps/cli/src/cli/link.rs:1463"
+"ref": "apps/cli/src/cli/link.rs:252"
 },
 {
 "fact": "operit2 cli link discover 接受 --timeout-ms 参数",
-"ref": "apps/cli/src/cli/link.rs:1458"
+"ref": "apps/cli/src/cli/link.rs:241"
 },
 {
 "fact": "link discover 的默认超时是 2000 毫秒",
-"ref": "apps/cli/src/cli/link.rs:820"
+"ref": "core/crates/command/core/src/link/pairing.rs:157"
 },
 {
 "fact": "operit2 cli link space show 显示 Space 名称与成员数量",
-"ref": "apps/cli/src/cli/link.rs:870"
+"ref": "core/crates/command/core/src/link/space.rs:151"
 },
 {
 "fact": "operit2 cli link space join 接受设备名或编号作为选择器",
-"ref": "apps/cli/src/cli/link.rs:1464"
+"ref": "apps/cli/src/cli/link.rs:253"
 },
 {
 "fact": "operit2 cli link qr 接受 http、ws、tcp 传输方式选择，支持 --bind <host:port> 与 --no-discovery",
-"ref": "apps/cli/src/cli/link.rs:1459"
+"ref": "apps/cli/src/cli/link.rs:248"
 },
 {
 "fact": "operit2 cli identity list 列出本地身份与当前活动身份",
@@ -149,74 +149,74 @@
 },
 {
 "fact": "发现查询 _operit-link._tcp.local.，不枚举 IP 地址",
-"ref": "docs/device-space-lan-discovery.md:5"
+"ref": "core/crates/node/runtime/src/peer/discovery.rs:266"
 },
 {
-"fact": "设备仅在已配置的网络监听器运行且 discoveryEnabled 开启时才广播，默认监听器是 HTTP 与 WebSocket，OS 分配端口，绑定 0.0.0.0",
-"ref": "docs/device-space-lan-discovery.md:7"
+"fact": "默认监听配置绑定 0.0.0.0:0、传输方式为 HTTP 与 WebSocket、discoveryEnabled 开启，广播只在发现开启且有网络传输时进行",
+"ref": "core/crates/node/runtime/src/PeerStateStore.rs:174"
 },
 {
 "fact": "TXT 元数据必须包含 nodeId、displayName 与 transports，不完整的广播会被拒绝并给出诊断",
-"ref": "docs/device-space-lan-discovery.md:9"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1675"
 },
 {
-"fact": "添加设备对话框执行 5 秒主动扫描，刷新重启共享查询并保留订阅句柄",
-"ref": "docs/device-space-lan-discovery.md:11"
+"fact": "添加设备面板手动扫描的发现超时是 5000 毫秒，之后每 5 秒后台刷新",
+"ref": "apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:258"
 },
 {
-"fact": "本地设备与已配对设备有意从添加设备结果中排除，包括当前离线的已配对设备",
-"ref": "docs/device-space-lan-discovery.md:14"
+"fact": "本地设备与已配对设备从添加设备候选中排除",
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1658"
 },
 {
-"fact": "离线的已配对网络设备按已发现地址排序重连，已保存地址作为后备，每个备选地址的连接与认证尝试有界",
-"ref": "docs/device-space-lan-discovery.md:19"
+"fact": "重连端点先用已发现地址排序，已保存地址作为后备追加",
+"ref": "core/crates/node/runtime/src/peer/discovery.rs:310"
 },
 {
-"fact": "已发现的 nodeId 只是拨号提示，会话握手验证预期节点并证明持有现有配对密钥后，运行时把成功的地址与传输方式持久化到出站配对记录",
-"ref": "docs/device-space-lan-discovery.md:27"
+"fact": "认证成功后才把地址与传输方式提交到出站配对记录，未认证的发现地址不落盘",
+"ref": "core/crates/node/runtime/src/peer/discovery.rs:320"
 },
 {
-"fact": "认证失败不改变已保存的端点，并发的解除配对或凭证替换不会被进行中的连接撤销",
-"ref": "docs/device-space-lan-discovery.md:31"
+"fact": "并发的解除配对或凭证替换不会被进行中的连接撤销，配对已变化时认证端点提交被拒绝",
+"ref": "core/crates/node/runtime/src/peer/discovery.rs:324"
 },
 {
-"fact": "Windows、Linux、Android 与 OHOS 使用共享原生 mDNS 提供方，守护进程与浏览器工作线程归 Host 所有",
-"ref": "docs/device-space-lan-discovery.md:38"
+"fact": "Windows、Linux、Android 与 OHOS 使用共享原生 mDNS 提供方",
+"ref": "hosts/windows/src/lib.rs:82"
 },
 {
-"fact": "iOS 与 macOS 使用系统 Bonjour DNS-SD 守护进程，不使用应用自有的 UDP 组播套接字，macOS CLI 安装同样的 Apple 发现 Host",
-"ref": "docs/device-space-lan-discovery.md:43"
+"fact": "iOS 与 macOS 使用系统 Bonjour 守护进程做服务发现，macOS 安装同样的 Apple 发现 Host",
+"ref": "hosts/apple/src/service_discovery.rs:1"
 },
 {
-"fact": "两端都必须放行本地组播 DNS 流量（UDP 5353 到 224.0.0.251 / ff02::fb）与到已广播监听器端口的入站连接",
-"ref": "docs/device-space-lan-discovery.md:61"
+"fact": "共享原生 mDNS 提供方共用一个 mDNS 守护进程与一个可主动刷新的浏览器",
+"ref": "hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:1"
 },
 {
-"fact": "v2 连接码携带节点 ID、显示名、实时网络地址与 5 分钟有效的随机邀请密钥",
-"ref": "docs/device-space-lan-discovery.md:115"
+"fact": "v2 连接码携带节点 ID、显示名、网络地址与邀请密钥，邀请有效期 5 分钟",
+"ref": "core/crates/node/runtime/src/PeerConnectionCode.rs:10"
 },
 {
 "fact": "扫码确认通过已有的 SPAKE2 配对交换认证并提交 Space 加入请求，该路径不显示手动配对码对话框",
-"ref": "docs/device-space-lan-discovery.md:117"
+"ref": "core/crates/node/runtime/src/PeerConnectionCode.rs:1"
 },
 {
-"fact": "相机扫码在 Android、iOS、macOS 与 web 上可用，其他 Host 导入图片或粘贴连接码",
-"ref": "docs/device-space-lan-discovery.md:110"
+"fact": "相机扫码在 Android、iOS、macOS 与 web 上可用",
+"ref": "apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart:64"
 },
 {
-"fact": "operit2 cli link qr http --no-discovery 在没有守护进程或 TUI 属主运行时启动 HTTP 监听器并保持到 Ctrl-C",
-"ref": "docs/device-space-lan-discovery.md:137"
+"fact": "operit2 cli link qr 在没有属主运行时按给定传输启动监听器并保持到 Ctrl-C，已有 Core 运行时只显示其实时连接码",
+"ref": "apps/cli/src/cli/link/terminal.rs:211"
 },
 {
-"fact": "link qr 的 --json 以无终端转义序列的形式输出连接信息",
-"ref": "docs/device-space-lan-discovery.md:142"
+"fact": "link qr 的 --json 以结构化 JSON 输出连接码与设备信息，不输出终端二维码",
+"ref": "apps/cli/src/cli/link/terminal.rs:278"
 },
 {
-"fact": "交互式 link session 中 qr 显示同一连接码，pair <connection-code> 完成 QR 配对，space 命令提交或检查加入请求",
-"ref": "docs/device-space-lan-discovery.md:145"
+"fact": "交互式 link session 中 qr 显示同一连接码，pair <connection-code> 完成 QR 配对",
+"ref": "apps/cli/src/cli/link/terminal.rs:412"
 },
 {
-"fact": "部署服务器必须为每个应用资产发送 COOP same-origin、COEP require-corp、CORP same-origin 三个响应头，线程化 Sherpa ONNX WebAssembly 才能运行本地 STT 与 TTS",
+"fact": "部署服务器必须为每个应用资产发送 COOP same-origin、COEP require-corp、CORP same-origin 三个响应头，跨域隔离的浏览器上下文是运行时同步 Host 通道与插件工作线程的前提",
 "ref": "apps/flutter/app/web/README.md:11"
 },
 {
@@ -252,12 +252,12 @@
 "ref": "apps/flutter/app/web/README.md:60"
 },
 {
-"fact": "ServiceDiscovery 日志记录选定的原生浏览接口、解析到的地址与端口、守护进程错误、广播与扫描总数",
-"ref": "docs/device-space-lan-discovery.md:52"
+"fact": "ServiceDiscovery 日志记录解析到的服务、地址与端口",
+"ref": "hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:201"
 },
 {
-"fact": "RuntimePeerService 记录原始广播总数与本地、已配对、无效、可添加四类过滤总数",
-"ref": "docs/device-space-lan-discovery.md:57"
+"fact": "发现过滤日志记录本地、已配对、无效与候选四类总数",
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1703"
 },
 {
 "fact": "ModelConfigManager 的模型配置 store 由 preferenceStore 创建",
@@ -289,35 +289,35 @@
 },
 {
 "fact": "print_connection_qr 打印二维码与连接码",
-"ref": "apps/cli/src/cli/link.rs:374"
+"ref": "apps/cli/src/cli/link/terminal.rs:273"
 },
 {
-"fact": "link pair 收到 operit:// 连接码时用 startPairingFromCode 配对，成功后直接返回，不输入六位码",
-"ref": "apps/cli/src/cli/link.rs:264"
+"fact": "link pair 收到 operit:// 连接码时走 pair-code 分支用邀请密钥配对，不输入六位码",
+"ref": "apps/cli/src/cli/link/terminal.rs:420"
 },
 {
-"fact": "link pair 不带连接码时走手动配对分支，在接收设备上读六位码并用 finishPairing 完成",
-"ref": "apps/cli/src/cli/link.rs:269"
+"fact": "link pair 不带连接码时走手动配对分支，在接收设备上读六位码后用 confirm 完成",
+"ref": "apps/cli/src/cli/link/terminal.rs:444"
 },
 {
 "fact": "link space join 只提交加入申请并打印回执",
-"ref": "apps/cli/src/cli/link.rs:945"
+"ref": "core/crates/command/core/src/link/space.rs:57"
 },
 {
 "fact": "加入申请回执打印申请人、状态、Space 名与审批人",
-"ref": "apps/cli/src/cli/link.rs:1028"
+"ref": "core/crates/command/core/src/link/space.rs:251"
 },
 {
 "fact": "link space requests incoming/outgoing 分别列出收到与发出的加入申请",
-"ref": "apps/cli/src/cli/link.rs:951"
+"ref": "core/crates/command/core/src/link/space.rs:64"
 },
 {
 "fact": "link space approve/reject 由 Space 一侧对收到的加入申请做决定",
-"ref": "apps/cli/src/cli/link.rs:979"
+"ref": "core/crates/command/core/src/link/space.rs:93"
 },
 {
 "fact": "link space refresh 对发出的加入申请调用 refreshDeviceSpaceJoin 并打印更新后的回执",
-"ref": "apps/cli/src/cli/link.rs:970"
+"ref": "core/crates/command/core/src/link/space.rs:81"
 },
 {
 "fact": "加入审批与配对、同步成员关系是分开的步骤",
@@ -329,7 +329,7 @@
 },
 {
 "fact": "已批准的加入申请经 adoptApprovedMembership 落为 Joined",
-"ref": "core/crates/node/runtime/src/peer/space_join.rs:1328"
+"ref": "core/crates/node/runtime/src/peer/space_join.rs:1343"
 },
 {
 "fact": "Flutter 扫码对话框的 Confirm join 按钮确认后返回扫到的连接码",

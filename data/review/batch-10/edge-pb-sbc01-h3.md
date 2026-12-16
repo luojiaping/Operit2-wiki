@@ -184,9 +184,9 @@ date: 2026-11-11
 - `edge/boards/pb_sbc01_h3/src/face_console.rs`：脸部控制台渲染器，全文 123 行。
 - `edge/boards/pb_sbc01_h3/board/src/lib.rs`：板级 profile、机器人脸部宿主与状态文件格式，全文 246 行。
 
-否定性核验方法：2026-11-12 对基线 AAswordman/Operit2 @ 364d1d594 的本地 checkout 执行 `grep -rn "setExpression" edge/boards/pb_sbc01_h3/README.md edge/boards/pb_sbc01_h3/board/README.md edge/boards/pb_sbc01_h3/src/main.rs edge/boards/pb_sbc01_h3/src/app.rs edge/boards/pb_sbc01_h3/src/config.rs edge/boards/pb_sbc01_h3/src/face_console.rs edge/boards/pb_sbc01_h3/board/src/lib.rs`，命中 5 处：`src/app.rs:25`（booting）、`src/app.rs:54`（online）、`board/src/lib.rs:134`（定义）、`board/src/lib.rs:216` 与 `:237`（测试）；因此本页只写控制器在启动前设 booting、监听启动后设 online，不写其他表情切换点。
+否定性核验方法：2026-11-12 对基线 AAswordman/Operit2 @ 364d1d594 的本地 checkout 执行 `grep -rn "setExpression" edge/boards/pb_sbc01_h3/README.md edge/boards/pb_sbc01_h3/board/README.md edge/boards/pb_sbc01_h3/src/main.rs edge/boards/pb_sbc01_h3/src/app.rs edge/boards/pb_sbc01_h3/src/config.rs edge/boards/pb_sbc01_h3/src/face_console.rs edge/boards/pb_sbc01_h3/board/src/lib.rs`，命中 5 处：`edge/boards/pb_sbc01_h3/src/app.rs:25`（booting）、`edge/boards/pb_sbc01_h3/src/app.rs:54`（online）、`edge/boards/pb_sbc01_h3/board/src/lib.rs:134`（定义）、`edge/boards/pb_sbc01_h3/board/src/lib.rs:216` 与 `edge/boards/pb_sbc01_h3/board/src/lib.rs:237`（测试）；因此本页只写控制器在启动前设 booting、监听启动后设 online，不写其他表情切换点。
 
-否定性核验方法（续）：同日同基线执行 `grep -rn "withRobotFaceHost\|withHostEnvironment" edge/boards/pb_sbc01_h3/board/src/lib.rs`，唯一命中为 `board/src/lib.rs:68` 与 `:69`；`installIntoHostManager` 除机器人脸部宿主外只注册环境描述符，不注册第二个板级能力。
+否定性核验方法（续）：同日同基线执行 `grep -rn "withRobotFaceHost\|withHostEnvironment" edge/boards/pb_sbc01_h3/board/src/lib.rs`，唯一命中为 `edge/boards/pb_sbc01_h3/board/src/lib.rs:68` 与 `edge/boards/pb_sbc01_h3/board/src/lib.rs:69`；`installIntoHostManager` 除机器人脸部宿主外只注册环境描述符，不注册第二个板级能力。
 
 范围说明：控制器只在 Linux 上启动；脸部渲染器本身无平台门控，但其状态文件由 Linux 控制器写出。`edge/boards/pb_sbc01_h3/src/main.rs:27`
 

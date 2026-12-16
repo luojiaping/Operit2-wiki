@@ -88,7 +88,7 @@ iOS 更广泛的运行时命令与当前限制见 ARM64 工具指南与运行时
 
 OpenHarmony 的旧 QEMU-vroot 工具包已删除，tools/runtime/ohos/ 只剩 build_alpine_rootfs_linux.sh 转发垫片，转发到共享的 `build_rootfs_linux.sh` 构建 rootfs，产品构建走共享内嵌 Linux 运行时。`tools/runtime/ohos/build_alpine_rootfs_linux.sh:14`
 OpenHarmony 旧工具包的 QEMU-vroot 可执行文件 qemu-harmonix-aarch64 已随工具包删除，产品打包的是 `liboperit_linux_terminal.so` 等内嵌 Linux 终端库。`tools/build_scripts/build_flutter_ohos.py:409`
-OpenHarmony 旧工具包的 HNP 包已删除，终端打包改用小型 Alpine rootfs，选定的 Linux 运行时与带校验和的 rootfs 打包到 `resources/rawfile/ohos-linux/`。`tools/build_scripts/README.md:204`
+OpenHarmony 旧工具包的 HNP 包已删除，终端打包改用小型 Alpine rootfs，选定的 Linux 运行时与带校验和的 rootfs 打包到 `resources/rawfile/ohos-linux/`。`tools/build_scripts/README.md:202`
 OpenHarmony 的 Alpine rootfs 由共享 Linux 工具按 ohos profile 构建完整归档，不再产出离线 APK 仓库；垫片输出仍写到 rawfile/ohos-vroot/ 下的 `alpine-minirootfs-3.23.8-aarch64.tar.gz`。`tools/runtime/ohos/build_alpine_rootfs_linux.sh:12` `tools/runtime/alpine-rootfs.json:7`
 OpenHarmony 的 rootfs（ohos profile）预装 bash、python3、nodejs（Node.js 24）、npm、uv、pnpm、证书、Poppler、Tesseract 与字体，在构建 rootfs 时装进完整归档，不再由终端属主在设备上 apk 安装；curl、Git、SSH 等构建工具不在默认包内，需要时在 guest 内用 apk 安装。`tools/runtime/linux/build_rootfs_linux.sh:65`
 OpenHarmony 已安装 rootfs 只核对来源校验和，不一致时报错并保留用户数据，不做软件包升级替换。`hosts/ohos/src/terminal.rs:79`

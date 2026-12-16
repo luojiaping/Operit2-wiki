@@ -20,7 +20,8 @@ sources:
   - hosts/ios/README.md
   - hosts/README.md
   - docs/permission-access-architecture.md
-  - docs/filesystem-access-boundary.md
+  - core/crates/foundation/vfs/src/VisualFileSystem.rs
+  - core/crates/runtime/application/src/core/application/OperitApplication.rs
   - docs/core-node-space-binding-architecture.md
 date: 2026-11-11
 ---
@@ -230,10 +231,10 @@ Web 的 localInference 执行已安装的 Sherpa ONNX Web STT 与 TTS 包 (hosts
 
 1. 平台方调用本平台的 `createRuntimeHostManager`，传入运行时根与工作区根 (hosts/android/src/lib.rs:88)
 2. create 函数经复合构造器或单个 with 调用填充 HostManager 槽位，如 `withFileSystemWebVisitSystemOperationAndManagedRuntimeHosts` 一次填充七个槽位 (core/crates/foundation/host-api/src/HostManager.rs:415)
-3. Core 经 `HostManager` 字段取 trait 对象调用平台实现；文件系统、终端、浏览器、HTTP 和平台交互都来自该节点自己的 `HostManager` (docs/core-node-space-binding-architecture.md:51)
+3. Core 经 `HostManager` 字段取 trait 对象调用平台实现；文件系统、终端、浏览器、HTTP 和平台交互槽位都挂在该节点的 `HostManager` 上 (core/crates/foundation/host-api/src/HostManager.rs:151)
 4. 槽位未注册时取用方报错：未注册 HTTP server 时 `defaultHttpServerHost` 返回明确错误 (core/crates/foundation/host-api/src/HostManager.rs:22)
-5. 业务文件操作不直接调 `FileSystemHost`，先经 `VisualFileSystem` 解析路径 (docs/filesystem-access-boundary.md:3)
-6. 权限检查在 Host 侧收口：Host 决定实际可用的系统能力，runtime 与用户批准都不能提升 Host 权限 (docs/permission-access-architecture.md:8)
+5. `VisualFileSystem` 包住 `FileSystemHost`，以虚拟路径呈现宿主文件 API (core/crates/foundation/vfs/src/VisualFileSystem.rs:13)
+6. 权限检查在 Host 侧收口：Host 决定实际可用的系统能力，runtime 与用户批准都不能提升 Host 权限 (docs/permission-access-architecture.md:11)
 
 ## 来源
 
@@ -262,7 +263,8 @@ Web 的 localInference 执行已安装的 Sherpa ONNX Web STT 与 TTS 包 (hosts
 - hosts/ios/README.md
 - hosts/README.md
 - docs/permission-access-architecture.md
-- docs/filesystem-access-boundary.md
+- core/crates/foundation/vfs/src/VisualFileSystem.rs
+- core/crates/runtime/application/src/core/application/OperitApplication.rs
 - docs/core-node-space-binding-architecture.md
 - 矩阵生成脚本：/tmp/gen_host_matrix.py(能力 trait 枚举、HostManager 槽位解析、七平台注册解析、矩阵表与 facts 草稿生成)
 - facts.json 共 344 条：脚本生成 315 条，人工追加 29 条方法与文档事实

@@ -56,76 +56,76 @@
     "ref": "docs/transaction-model.md:29"
   },
   {
-    "fact": "文档将 Transaction.rs 列为事务模型的实现入口",
-    "ref": "docs/transaction-model.md:189"
+    "fact": "Transaction 模块由 store 入口以 `pub mod Transaction` 公开声明，路径指向 Transaction.rs",
+    "ref": "core/crates/persistence/store/src/lib.rs:23"
   },
   {
     "fact": "契约准则规定业务修改以事务为单位原子提交，由后来修改生效，最终同步后两个文件一致",
-    "ref": "docs/transaction-sync-contract.md:6"
+    "ref": "docs/transaction-sync-contract.md:5"
   },
   {
-    "fact": "契约定义数据接口 f 为 DataStore 和 SQL 共有的逻辑访问与变换接口，暴露路径、归属、字段和值以及设置、删除、增量操作语义",
-    "ref": "docs/transaction-sync-contract.md:14"
+    "fact": "契约定义数据接口 f 为 DataStore、SQL 和普通文件共有的逻辑访问与变换接口，暴露路径、归属、字段和值以及设置、删除、增量操作语义",
+    "ref": "docs/transaction-sync-contract.md:13"
   },
   {
     "fact": "契约定义事务为以 SQL 记录承载的一组原子修改，含固定身份、顺序、目标和操作",
-    "ref": "docs/transaction-sync-contract.md:15"
+    "ref": "docs/transaction-sync-contract.md:14"
   },
   {
     "fact": "契约定义修改顺序为因果上后发生的修改排在后面，并发修改按统一逻辑时间和稳定身份排序",
-    "ref": "docs/transaction-sync-contract.md:16"
+    "ref": "docs/transaction-sync-contract.md:15"
   },
   {
     "fact": "契约定义 preference 迁移为格式迁移，转换同一数据集内部的字段、类型和编码，例如 name → displayName",
-    "ref": "docs/transaction-sync-contract.md:17"
+    "ref": "docs/transaction-sync-contract.md:16"
   },
   {
     "fact": "契约定义 layout 迁移为归属迁移，移动路径、转交模块或明确退休旧来源，本机持有执行进度",
-    "ref": "docs/transaction-sync-contract.md:18"
+    "ref": "docs/transaction-sync-contract.md:17"
   },
   {
     "fact": "契约定义 SQL 迁移为格式迁移，转换表结构及行的表示，数据库结构版本与业务修改版本分别记录",
-    "ref": "docs/transaction-sync-contract.md:19"
+    "ref": "docs/transaction-sync-contract.md:18"
   },
   {
     "fact": "契约定义 merge 为将两端事务按统一顺序和规则计算为一致的业务状态",
-    "ref": "docs/transaction-sync-contract.md:20"
+    "ref": "docs/transaction-sync-contract.md:19"
   },
   {
     "fact": "契约定义事务合并为用等价的较新事务或完整基线替代已覆盖历史，持久保存覆盖身份后删除旧 payload",
-    "ref": "docs/transaction-sync-contract.md:21"
+    "ref": "docs/transaction-sync-contract.md:20"
   },
   {
     "fact": "契约定义 merge rule 为数据所属模块声明的合并策略，包括冲突、删除、内容判同和引用处理",
-    "ref": "docs/transaction-sync-contract.md:22"
+    "ref": "docs/transaction-sync-contract.md:21"
   },
   {
     "fact": "契约要求乱序、重复到达或离线修改按统一顺序合并，每个事务效果计入一次",
-    "ref": "docs/transaction-sync-contract.md:32"
+    "ref": "docs/transaction-sync-contract.md:31"
   },
   {
     "fact": "契约要求同一字段先赋值 A 再赋值 AB 时保留 AB 的原身份和顺序，删除被覆盖的 A",
-    "ref": "docs/transaction-sync-contract.md:34"
+    "ref": "docs/transaction-sync-contract.md:33"
   },
   {
     "fact": "契约要求旧事务同时修改 x、y 而新事务仅覆盖 x 时，y 仍有效，旧事务整体保留",
-    "ref": "docs/transaction-sync-contract.md:35"
+    "ref": "docs/transaction-sync-contract.md:34"
   },
   {
     "fact": "契约要求收到未来格式时原文进入待处理，升级就绪后应用",
-    "ref": "docs/transaction-sync-contract.md:41"
+    "ref": "docs/transaction-sync-contract.md:40"
   },
   {
     "fact": "契约要求旧路径事务晚到时按 layout 映射交给当前归属",
-    "ref": "docs/transaction-sync-contract.md:42"
+    "ref": "docs/transaction-sync-contract.md:41"
   },
   {
     "fact": "契约要求同版本、本轮增量已交换且比较未过期、内容仍不同时判为同步错误，选权威快照覆盖并再次比较",
-    "ref": "docs/transaction-sync-contract.md:54"
+    "ref": "docs/transaction-sync-contract.md:53"
   },
   {
-    "fact": "契约要求同一规则通过 f 作用于 DataStore、业务 SQL 及 SQL 事务视图",
-    "ref": "docs/transaction-sync-contract.md:67"
+    "fact": "同一规则经共同 f 表示 `Form` 作用于完整数据与 SQL 事务效果，Data 与 Transaction 均实现该接口",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1936"
   },
   {
     "fact": "Transaction.rs 的 Backend 只有 DataStore 与 Sql 两项，未含 File",

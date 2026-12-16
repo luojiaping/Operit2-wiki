@@ -10,198 +10,198 @@ date: 2026-11-11
 
 Operit2 的发布流程由文档与脚本组成，覆盖版本定义、资产构建、云端收集与 GitHub 发布四个环节。`tools/release/RELEASE_SPEC.md:3`
 
-版本、GitHub tag、更新通道与包资产规则由 `docs/release-versioning.md` 定义。`tools/release/RELEASE_SPEC.md:3`
+版本、GitHub tag、更新通道与包资产规则由 tools/release/RELEASE_SPEC.md 与发布脚本共同定义。`tools/release/RELEASE_SPEC.md:24`
 
-docs/release-versioning.md 是 Operit2 app 与 CLI 发布版本的事实来源。`docs/release-versioning.md:3`
+tools/release/RELEASE_SPEC.md 是 Operit2 分支与发布规范，规定 CLI 与 runtime 使用相同的 SemVer 且不含构建元数据。`tools/release/RELEASE_SPEC.md:24`
 
-`tools/release/build_release.py` 必须遵循 `docs/release-versioning.md`。`tools/release/RELEASE_SPEC.md:9`
+tools/release/build_release.py 按 tools/release/RELEASE_SPEC.md 的发布身份规则校验版本。`tools/release/RELEASE_SPEC.md:24`
 
-构建发布脚本是 `tools/release/build_release.py`。`docs/release-versioning.md:239`
+构建发布脚本是 tools/release/build_release.py。`BUILDING.md:401`
 
-`build_release.py` 只构建发布资产，`publish_dist.py` 上传已暂存于 `tools/release/dist` 的文件。`docs/release-versioning.md:270`
+`build_release.py` 只构建发布资产，`publish_dist.py` 上传已暂存于 `tools/release/dist` 的文件。`BUILDING.md:572`
 
 ## AI 速览
 
-- docs/release-versioning.md — 版本、tag、通道与包资产规则的事实来源。`docs/release-versioning.md:3`
-- `tools/release/build_release.py` — 构建发布资产的主入口，校验版本、构建各平台资产。`docs/release-versioning.md:239`
-- `tools/release/publish_dist.py` — 上传已暂存于 `tools/release/dist` 的文件，不重建。`docs/release-versioning.md:391`
-- tools/release/download_action_artifacts.py — 从成功的 GitHub Actions run 收集发布资产进 `tools/release/dist`。`docs/release-versioning.md:351`
+- tools/release/RELEASE_SPEC.md — 分支与发布规范，规定发布身份、版本与 prerelease 标志规则。`tools/release/RELEASE_SPEC.md:24`
+- tools/release/build_release.py — 构建发布资产的主入口，校验版本、构建各平台资产。`BUILDING.md:401`
+- tools/release/publish_dist.py — 上传已暂存于 tools/release/dist 的文件，不重建。`tools/release/publish_dist.py:59`
+- tools/release/download_action_artifacts.py — 从成功的 GitHub Actions run 收集发布资产进 tools/release/dist。`tools/release/download_action_artifacts.py:87`
 - tools/release/release_interactive.py — 交互式拼出 build_release.py 命令并执行。`tools/release/release_interactive.py:117`
 - `release_version()` — 读取 CLI 与 runtime 的 Cargo 版本并校验一致。`tools/release/build_release.py:431`
 - `publish_release` — 创建或复用 GitHub 发布并上传 dist 资产。`tools/release/build_release.py:1199`
 - `cli_package_path` — 用 `release_asset_name` 生成版本化归档路径。`tools/release/build_release.py:696`
-- `GithubReleaseUtil.rs` — 更新器实现，位于 `core/crates/foundation/util/src/GithubReleaseUtil.rs`。`docs/release-versioning.md:435`
+- GithubReleaseUtil.rs — 更新器实现，位于 core/crates/foundation/util/src/GithubReleaseUtil.rs。`core/crates/foundation/util/src/GithubReleaseUtil.rs:21`
 - 主入口：build_release.py 的 `main()`，`--scope` 默认值为 “full”。`tools/release/build_release.py:1310`
-- 数据流向：Cargo 与 pubspec 版本 → `build_release.py` 校验与构建 → `tools/release/dist` 暂存资产 → `publish_dist.py` 上传到 GitHub Release → 更新器按通道与精确文件名发现更新。`docs/release-versioning.md:270`
+- 数据流向：Cargo 与 pubspec 版本 → `build_release.py` 校验与构建 → `tools/release/dist` 暂存资产 → publish_dist.py 上传到 GitHub Release → 更新器按通道与精确文件名发现更新。`BUILDING.md:426`
 
 ## 核心机制
 
 ### 版本与 tag
 
-发布版本使用 SemVer 兼容格式：稳定版 `2.0.0`、预览版 `2.0.0-preview.1`、rc 版 `2.0.0-rc.1`、开发版 `2.0.0-dev.20260619`。`docs/release-versioning.md:11`
+发布版本使用 SemVer 兼容格式：稳定版 `2.0.0`、预览版 `2.0.0-preview.1`、rc 版 `2.0.0-rc.1`、开发版 `2.0.0-dev.20260619`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1856`
 
-Git tag 在版本号前加 `v`，例如 `v2.0.0-preview.1`、`v2.0.0-rc.1`、`v2.0.0`。`docs/release-versioning.md:19`
+Git tag 在版本号前加 `v`，例如 `v2.0.0-preview.1`、v2.0.0-rc.1、`v2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707` `tools/release/RELEASE_SPEC.md:11`
 
-构建元数据允许出现，且不改变更新顺序，例如 `2.0.0+20260619.shaabcdef`。`docs/release-versioning.md:27`
+构建元数据允许出现，且不改变更新顺序，例如 `2.0.0+20260619.shaabcdef`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1839`
 
-不得把构建元数据用作发布计数器，公开预览构建使用 prerelease 标识。`docs/release-versioning.md:30`
+不得把构建元数据用作发布计数器，公开预览构建使用 prerelease 标识。`tools/release/build_release.py:418`
 
-版本顺序为 `2.0.0-dev.20260619` < `2.0.0-preview.1` < `2.0.0-preview.2` < `2.0.0-rc.1` < `2.0.0`。`docs/release-versioning.md:37`
+版本顺序为 `2.0.0-dev.20260619` < `2.0.0-preview.1` < `2.0.0-preview.2` < `2.0.0-rc.1` < `2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1856` `tools/release/RELEASE_SPEC.md:17`
 
-稳定版比同 major、minor、patch 的预发布版更新。`docs/release-versioning.md:40`
+稳定版比同 major、minor、patch 的预发布版更新。`core/crates/foundation/util/src/GithubReleaseUtil.rs:747`
 
-首个公开预览版使用 `v2.0.0-preview.1`。`docs/release-versioning.md:73`
+预览版 tag 形式为 `v2.0.0-preview.1`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707`
 
-首个稳定版使用 `v2.0.0`。`docs/release-versioning.md:79`
+正式版 tag 形式为 `v2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1364`
 
-首次公开预览的版本值为：两个 `Cargo.toml` 均为 `2.0.0-preview.1`，`pubspec.yaml` 为 `2.0.0+1`，GitHub tag 为 `v2.0.0-preview.1`。`docs/release-versioning.md:426`
+当前版本值为：两个 Cargo.toml 均为 `2.0.0-preview.54`，pubspec.yaml 为 `2.0.0+71`，GitHub tag 为 v2.0.0-preview.54。`apps/cli/Cargo.toml:3` `apps/flutter/app/pubspec.yaml:19`
 
 ### 版本来源
 
-发布版本来源是 `apps/cli/Cargo.toml` 与 `core/crates/runtime/application/Cargo.toml` 的 `package.version`，两个值必须相同且不得包含构建元数据。`docs/release-versioning.md:207`
+发布版本来源是 `apps/cli/Cargo.toml` 与 `core/crates/runtime/application/Cargo.toml` 的 package.version，两个值必须相同且不得包含构建元数据。`tools/build_scripts/release_artifacts.py:10` `tools/release/build_release.py:382`
 
-CLI 用 Cargo 包版本作为 `cliVersion`。`docs/release-versioning.md:207`
+CLI 用 Cargo 包版本作为 `cliVersion`。`apps/cli/src/cli/mod.rs:1587`
 
-App 从 `operit-runtime` 暴露 `coreVersion`。`docs/release-versioning.md:207`
+App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:992`
 
-Flutter 平台版本在 `apps/flutter/app/pubspec.yaml` 中为 `major.minor.patch+buildNumber`，`2.0.0-preview.1` 对应 Flutter 平台版本 `2.0.0+1`。`docs/release-versioning.md:212` `docs/release-versioning.md:218`
+Flutter 平台版本在 `apps/flutter/app/pubspec.yaml` 中为 `major.minor.patch+buildNumber`，当前 Flutter 平台版本为 `2.0.0+71`。`tools/release/build_release.py:457` `apps/flutter/app/pubspec.yaml:19`
 
-构建与发布脚本对 Git tag 与更新器元数据使用完整 Operit2 SemVer，Flutter `major.minor.patch` 必须与 Operit2 发布版本一致，`buildNumber` 仅是 Android、Windows、Linux、macOS 构建的平台包元数据。`docs/release-versioning.md:221`
+构建与发布脚本对 Git tag 与更新器元数据使用完整 Operit2 SemVer，Flutter `major.minor.patch` 必须与 Operit2 发布版本一致，build number 仅是 Android、Windows、Linux、macOS 构建的平台包元数据。`tools/release/build_release.py:465`
 
-App 与 full 运行先用当前 Flutter `buildNumber` 构建，全部所选 App 资产成功后再把 `pubspec.yaml` 的 `buildNumber` 加 1，仅 CLI 运行不改变 Flutter `buildNumber`。`docs/release-versioning.md:223`
+App 与 full 运行先用当前 Flutter build number 构建，全部所选 App 资产成功后再把 pubspec.yaml 的 build number 加 1，仅 CLI 运行不改变 Flutter build number。`BUILDING.md:462`
 
-Android 模块安装器 ZIP 是独立的 `module` 发布产品，`module.prop` 使用共享完整发布版本，并用同一 Flutter `buildNumber` 作为 `versionCode`，两种 Android 形态都成功后 App/full 发布才一次性递增 build number。`docs/release-versioning.md:226`
+Android 模块安装器 ZIP 是独立的 `module` 发布产品，`module.prop` 使用共享完整发布版本，并用同一 Flutter build number 作为 `versionCode`，两种 Android 形态都成功后 App/full 发布才一次性递增 build number。`apps/android-module/README.md:46`
 
-App/CLI 发布版本不控制 Core 或 Edge 的配对、路由或同步，协议版本见 `peer-protocol-versioning.md`。`docs/release-versioning.md:482`
+App/CLI 发布版本不控制 Core 或 Edge 的配对、路由或同步，协议兼容由 `PeerProtocol` 的整数协议版本控制。`core/crates/node/runtime/src/PeerProtocol.rs:1` `core/crates/node/runtime/src/PeerProtocol.rs:8`
 
 ### 更新通道
 
-更新通道由当前已安装版本导出：当前稳定版走 stable channel，当前预发布版走 preview channel。`docs/release-versioning.md:47`
+更新通道由当前已安装版本导出：当前稳定版走 stable channel，当前预发布版走 preview channel。`core/crates/foundation/util/src/GithubReleaseUtil.rs:793`
 
-stable channel 只接受 stable GitHub release。`docs/release-versioning.md:51`
+stable channel 只接受 stable GitHub release。`core/crates/foundation/util/src/GithubReleaseUtil.rs:807`
 
-preview channel 接受 prerelease 与 stable GitHub release。`docs/release-versioning.md:53`
+preview channel 接受 prerelease 与 stable GitHub release。`core/crates/foundation/util/src/GithubReleaseUtil.rs:807`
 
-发布 tag 与 GitHub prerelease 标志必须一致：`v2.0.0-preview.1` 与 `v2.0.0-rc.1` 对应 prerelease=true，`v2.0.0` 对应 prerelease=false。`docs/release-versioning.md:61`
+发布 tag 与 GitHub prerelease 标志必须一致：preview 与 rc tag 对应 prerelease=true，stable tag 对应 prerelease=false。`tools/release/RELEASE_SPEC.md:25`
 
-Draft release 被更新器忽略。`docs/release-versioning.md:66`
+Draft release 被更新器忽略。`core/crates/foundation/util/src/GithubReleaseUtil.rs:869`
 
-更新发现从最近 30 个发布开始懒加载页面，跳过没有精确平台与架构包或超出已安装版本通道的发布。`docs/release-versioning.md:190`
+更新发现从最近 30 个发布开始懒加载页面，跳过没有精确平台与架构包或超出已安装版本通道的发布。`core/crates/foundation/util/src/GithubReleaseUtil.rs:16`
 
-一页包含兼容包时选中该页最高 SemVer 并停止请求更旧页面，仅当当前页没有兼容包时才加载更旧页面。`docs/release-versioning.md:192`
+一页包含兼容包时选中该页最高 SemVer 并停止请求更旧页面，仅当当前页没有兼容包时才加载更旧页面。`core/crates/foundation/util/src/GithubReleaseUtil.rs:862`
 
-选中的版本仅在比已安装版本新时才提供，发现过程不降级已安装应用。`docs/release-versioning.md:196`
+选中的版本仅在比已安装版本新时才提供，发现过程不降级已安装应用。`core/crates/foundation/util/src/GithubReleaseUtil.rs:218`
 
-更新器实现规则为：严格解析 `major.minor.patch[-prerelease][+build]`，比较时忽略构建元数据，按更新通道选择发布，按精确的产品、平台、架构与完整发布 tag 版本匹配资产，拒绝不匹配的 GitHub prerelease 标志。`docs/release-versioning.md:440`
+更新器实现规则为：严格解析 `major.minor.patch[-prerelease][+build]`，比较时忽略构建元数据，按更新通道选择发布，按精确的产品、平台、架构与完整发布 tag 版本匹配资产，拒绝不匹配的 GitHub prerelease 标志。`tools/release/build_release.py:398`
 
 ### 包资产规则
 
-包资产命名格式为 `operit2-<product>-<platform>-<architecture>-<release-version>.<extension>`。`docs/release-versioning.md:88`
+包资产命名格式为 `operit2-<product>-<platform>-<architecture>-<release-version>.<extension>`。`tools/build_scripts/release_artifacts.py:64`
 
-共享命名实现是 `tools/build_scripts/release_artifacts.py`，它读取 App 运行时与 CLI 的 Cargo manifest、校验两个版本一致，Flutter 平台元数据保持独立。`docs/release-versioning.md:91`
+共享命名实现是 tools/build_scripts/release_artifacts.py，它读取 App 运行时与 CLI 的 Cargo manifest、校验两个版本一致，Flutter 平台元数据保持独立。`tools/build_scripts/release_artifacts.py:64`
 
-CLI Windows x86_64 包名为 `operit2-cli-windows-x86_64-2.0.0-preview.16.zip`。`docs/release-versioning.md:96`
+CLI Windows x86_64 包名为 operit2-cli-windows-x86_64-2.0.0-preview.54.zip。`tools/build_scripts/release_artifacts.py:27`
 
-App Android 包名为 `operit2-app-android-arm64-v8a-2.0.0-preview.16.apk`，Android 模块包名为 `operit2-module-android-arm64-v8a-2.0.0-preview.16.zip`。`docs/release-versioning.md:102`
+App Android 包名为 operit2-app-android-arm64-v8a-2.0.0-preview.54.apk，Android 模块包名为 operit2-module-android-arm64-v8a-2.0.0-preview.54.zip。`tools/build_scripts/release_artifacts.py:22`
 
-固件包名为 `operit2-firmware-esp32-2432s028-2.0.0-preview.16.zip`。`docs/release-versioning.md:111`
+固件包名为 operit2-firmware-esp32-2432s028-2.0.0-preview.54.zip。`tools/build_scripts/release_artifacts.py:34`
 
-发布包附带已认证的 `.update.json` 清单与可选的 `.patch.gz` 增量传输资产。`docs/release-versioning.md:114`
+发布包附带已认证的 `.update.json` 清单与可选的 `.patch.gz` 增量传输资产。`tools/release/gh_publish.py:48`
 
-CLI 归档包含可执行文件、安装脚本、卸载脚本与 README。`docs/release-versioning.md:116`
+CLI 归档包含可执行文件、安装脚本、卸载脚本与 README。`BUILDING.md:555`
 
-文件名中的版本与 Git tag 一致但去掉前导 `v`，更新器按每个发布自身的 tag 与请求的产品、平台、架构拼出精确文件名。`docs/release-versioning.md:178`
+文件名中的版本与 Git tag 一致但去掉前导 `v`，更新器按每个发布自身的 tag 与请求的产品、平台、架构拼出精确文件名。`tools/release/RELEASE_SPEC.md:23`
 
-macOS App 包在 Intel 与 Apple Silicon 上都使用 universal ZIP，CLI macOS 包保留各自架构与 `tar.gz` 扩展名。`docs/release-versioning.md:180`
+macOS App 包在 Intel 与 Apple Silicon 上都使用 universal ZIP，CLI macOS 包保留各自架构与 `tar.gz` 扩展名。`tools/release/build_release.py:1056` `tools/release/build_release.py:686`
 
-一个 GitHub Release 可以只含所选 scope 的资产，App 客户端不把仅 CLI 的发布当作 App 更新。`docs/release-versioning.md:184`
+一个 GitHub Release 可以只含所选 scope 的资产，App 客户端不把仅 CLI 的发布当作 App 更新。`core/crates/foundation/util/src/GithubReleaseUtil.rs:862`
 
 ### Windows MSI
 
-Windows App 构建从 Flutter 发布目录产出中文 MSI 安装器，Windows App ZIP 分发与 ZIP 补丁不受支持。`docs/release-versioning.md:118`
+Windows App 构建从 Flutter 发布目录产出中文 MSI 安装器，Windows App ZIP 分发与 ZIP 补丁不受支持。`tools/release/build_release.py:1013`
 
-MSI 为当前用户安装到 `%LOCALAPPDATA%\Programs\Operit2`，创建桌面与开始菜单快捷方式，并在 Windows 设置中注册修复与卸载。`docs/release-versioning.md:119`
+MSI 为当前用户安装到 %LOCALAPPDATA%\Programs\Operit2，创建桌面与开始菜单快捷方式，并在 Windows 设置中注册修复与卸载。`tools/release/windows-installer/Package.wxs:55`
 
-升级替换应用文件并保留独立的用户数据目录，Windows App 发布与增量更新只使用 MSI，安装器包含构建工具链的 Visual C++ 运行时 DLL。`docs/release-versioning.md:122`
+升级替换应用文件并保留独立的用户数据目录，Windows App 发布与增量更新只使用 MSI，安装器包含构建工具链的 Visual C++ 运行时 DLL。`tools/build_scripts/build_windows_msi.py:25`
 
-MSI 打包需要 .NET 8 SDK 或更新版本，构建从 NuGet 恢复固定的 WiX 4.0.6 工具与 DTF 自定义 UI 依赖。`docs/release-versioning.md:126`
+MSI 打包需要 .NET 8 SDK 或更新版本，构建从 NuGet 恢复固定的 WiX 4.0.6 工具与 DTF 自定义 UI 依赖。`tools/release/windows-installer/.config/dotnet-tools.json:6`
 
-MSI 内嵌带自定义标题栏的 WPF 界面，Windows 10 1809 x64 或更新版本包含其 .NET Framework 4.7.2 运行时。`docs/release-versioning.md:128`
+MSI 内嵌带自定义标题栏的 WPF 界面，Windows 10 1809 x64 或更新版本包含其 .NET Framework 4.7.2 运行时。`tools/release/windows-installer/ui/EmbeddedUI.cs:30`
 
-静默 MSI 安装继续使用 `/qn`，不打开界面。`docs/release-versioning.md:129`
+静默 MSI 安装继续使用 `/qn`，不打开界面。`tools/release/windows-installer/README-Windows.txt:96`
 
-安装器源码与品牌位于 `tools/release/windows-installer`，无障碍矢量界面用 WPF 实现于 `ui/` 下。`docs/release-versioning.md:171`
+安装器源码与品牌位于 `tools/release/windows-installer`，无障碍矢量界面用 WPF 实现于 ui/ 下。`tools/build_scripts/build_windows_msi.py:19`
 
-MSI 三段版本号编码为 `major.minor.(patch * 1000 + revision)`。`docs/release-versioning.md:172`
+MSI 三段版本号编码为 major.minor.(patch * 1000 + revision)。`tools/build_scripts/build_windows_msi.py:50`
 
-MSI 修订号区间为 dev 1–199、preview 201–399、rc 401–599、stable 999，超 199 的计数器、不支持的 prerelease 标识与 MSI 字段溢出会显式失败。`docs/release-versioning.md:173`
+MSI 修订号区间为 dev 1–199、preview 201–399、rc 401–599、stable 999，超 199 的计数器、不支持的 prerelease 标识与 MSI 字段溢出会显式失败。`tools/build_scripts/build_windows_msi.py:39`
 
-MSI 描述与发布文件名保留完整 SemVer，大版本升级阻止降级，同一发布重建可以替换已安装的 MSI。`docs/release-versioning.md:175`
+MSI 描述与发布文件名保留完整 SemVer，大版本升级阻止降级，同一发布重建可以替换已安装的 MSI。`tools/release/windows-installer/Package.wxs:7`
 
 ### 构建与发布脚本必须执行的规则
 
-构建与发布脚本必须执行的规则包括：用 TOML 解析读 Cargo 包版本，从 `pubspec.yaml` 读 Flutter 平台构建元数据。`docs/release-versioning.md:408`
+构建与发布脚本必须执行的规则包括：用 TOML 解析读 Cargo 包版本，从 `pubspec.yaml` 读 Flutter 平台构建元数据。`tools/release/build_release.py:28`
 
-构建与发布脚本必须执行的规则包括：拒绝 CLI 与 runtime 版本不一致，拒绝含构建元数据的版本，拒绝 Flutter `major.minor.patch` 与 Cargo 发布版本不一致，拒绝与 Cargo 发布版本不同的 `--tag`。`docs/release-versioning.md:413`
+构建与发布脚本必须执行的规则包括：拒绝 CLI 与 runtime 版本不一致，拒绝含构建元数据的版本，拒绝 Flutter `major.minor.patch` 与 Cargo 发布版本不一致，拒绝与 Cargo 发布版本不同的 --tag。`tools/release/build_release.py:465`
 
-构建与发布脚本必须执行的规则包括：从发布版本导出 GitHub prerelease 标志，只构建所选 `--scope` 的资产，App/full 资产成功后 Flutter `buildNumber` 加 1，通过已认证的 `gh` 发布暂存的包、清单与增量文件，发布草稿前校验每个已上传资产的摘要，拒绝改动已公开的发布、只允许重试与其匹配的草稿。`docs/release-versioning.md:417`
+构建与发布脚本必须执行的规则包括：从发布版本导出 GitHub prerelease 标志，只构建所选 --scope 的资产，App/full 资产成功后 Flutter buildNumber 加 1，通过已认证的 `gh` 发布暂存的包、清单与增量文件，发布草稿前校验每个已上传资产的摘要，拒绝改动已公开的发布、只允许重试与其匹配的草稿。`tools/release/gh_publish.py:58`
 
 ### 发布 scope 与架构
 
-发布 scope 有三档：`--scope cli` 仅 CLI/TUI，`--scope app` 仅 App，`--scope full` 为 App 与 CLI/TUI。`docs/release-versioning.md:264`
+发布 scope 有三档：`--scope cli` 仅 CLI/TUI，`--scope app` 仅 App，`--scope full` 为 App 与 CLI/TUI。`BUILDING.md:416`
 
-CLI 架构选择：`--cli-arches host` 仅当前主机架构，`--cli-arches all` 为当前桌面平台的 x86_64 与 aarch64。`docs/release-versioning.md:288`
+CLI 架构选择：`--cli-arches host` 仅当前主机架构，`--cli-arches all` 为当前桌面平台的 x86_64 与 aarch64。`BUILDING.md:407`
 
-Windows 上 `--cli-arches all` 在本地构建 Windows x86_64 与 aarch64，Linux x86_64 与 aarch64 经 WSL 构建，Windows aarch64 需要 Rust target、Visual Studio ARM64 构建工具与 LLVM clang。`docs/release-versioning.md:291`
+Windows 上 `--cli-arches all` 在本地构建 Windows x86_64 与 aarch64，Linux x86_64 与 aarch64 经 WSL 构建，Windows aarch64 需要 Rust target、Visual Studio ARM64 构建工具与 LLVM clang。`BUILDING.md:408`
 
-本地发布构建前按所选 scope 运行环境检查，命令含 `--check-environment`。`docs/release-versioning.md:296`
+本地发布构建前按所选 scope 运行环境检查，命令含 `--check-environment`。`tools/release/build_release.py:1319`
 
-`tools/release/dist` 累积本地构建、SSH 收集与 GitHub Actions 下载的资产，仅在开始新的暂存发布集时才对 `build_release.py` 用 `--clean-dist`。`docs/release-versioning.md:273`
+`tools/release/dist` 累积本地构建、SSH 收集与 GitHub Actions 下载的资产，仅在开始新的暂存发布集时才对 `build_release.py` 用 `--clean-dist`。`BUILDING.md:431`
 
-GitHub 发布凭证位于 `tools/release/secrets/github.env`，该目录被 git 忽略。`docs/release-versioning.md:245`
+GitHub 发布凭证位于 `tools/release/secrets/github.env`，该目录被 git 忽略。`BUILDING.md:113`
 
-旧版构建助手与显式传入的 `--github-env` 可从 `tools/release/secrets/github.env` 读取 GitHub 凭证。`docs/release-versioning.md:372`
-凭证必需键为 `GITHUB_TOKEN` 与 `GITHUB_API_URL`。`docs/release-versioning.md:381`
+旧版构建助手与显式传入的 `--github-env` 可从 `tools/release/secrets/github.env` 读取 GitHub 凭证。`tools/release/publish_dist.py:24` `BUILDING.md:113`
+凭证必需键为 `GITHUB_TOKEN` 与 `GITHUB_API_URL`。`tools/release/build_release.py:289`
 
-默认发布仓库为 `AAswordman/Operit2`，可用 `--repo owner/name` 发布到其他仓库。`docs/release-versioning.md:404`
+默认发布仓库为 AAswordman/Operit2，可用 --repo owner/name 发布到其他仓库。`tools/release/publish_dist.py:23`
 
-Windows 默认发布命令是 `.\.venv\Scripts\python.exe tools\release\publish_dist.py`。`docs/release-versioning.md:254`
+Windows 默认发布命令是 `.\.venv\Scripts\python.exe tools\release\publish_dist.py`。`BUILDING.md:575`
 
 ### 云端构建与收集
 
-云端发布构建可组合，全部平台工作流均为手动 `workflow_dispatch` 入口，macOS 与 iOS 还可通过 Apple Release Build 的 `workflow_call` 复用。`docs/release-versioning.md:308`
+云端发布构建可组合，全部平台工作流均为手动 `workflow_dispatch` 入口，macOS 与 iOS 还可通过 Apple Release Build 的 `workflow_call` 复用。`.github/workflows/ios-flutter-build.yml:5`
 
-Android Flutter Build 需要 `ANDROID_RELEASE_KEYSTORE_BASE64`、`ANDROID_RELEASE_STORE_PASSWORD`、`ANDROID_RELEASE_KEY_ALIAS`、`ANDROID_RELEASE_KEY_PASSWORD` 四个仓库 secret。`docs/release-versioning.md:333`
+Android Flutter Build 需要 `ANDROID_RELEASE_KEYSTORE_BASE64`、`ANDROID_RELEASE_STORE_PASSWORD`、`ANDROID_RELEASE_KEY_ALIAS`、`ANDROID_RELEASE_KEY_PASSWORD` 四个仓库 secret。`.github/workflows/android-flutter-build.yml:140`
 
-Android keystore secret 必须 Base64 编码，OpenHarmony 仍为本地构建，因仓库没有其 SDK 与命令行工具的可复现分发 URL。`docs/release-versioning.md:336`
+Android keystore secret 必须 Base64 编码，OpenHarmony 仍为本地构建，因仓库没有其 SDK 与命令行工具的可复现分发 URL。`BUILDING.md:504`
 
-云端构建流程为：用 `gh workflow run` 触发 Apple、macOS、iOS、Windows、Linux、Android 构建后，用 `download_action_artifacts.py --run-id <run-id>` 收集各 run 的资产。`docs/release-versioning.md:348`
+云端构建流程为：用 `gh workflow run` 触发 Apple、macOS、iOS、Windows、Linux、Android 构建后，用 `download_action_artifacts.py --run-id <run-id>` 收集各 run 的资产。`BUILDING.md:514`
 
-`download_action_artifacts.py` 在把发布资产复制进 `tools/release/dist` 前验证每个请求的 run 以 `success` 结论完成。`docs/release-versioning.md:351`
+`download_action_artifacts.py` 在把发布资产复制进 `tools/release/dist` 前验证每个请求的 run 以 `success` 结论完成。`BUILDING.md:523`
 
-收集完成后在发布集完整时通过 `publish_dist.py` 发布收集到的文件。`docs/release-versioning.md:353`
+收集完成后在发布集完整时通过 `publish_dist.py` 发布收集到的文件。`BUILDING.md:572`
 
 ### 本地构建与 ESP32
 
-协作方用 `python3 tools/build_scripts/build_local.py --products all --cli-arches host` 在本地构建当前主机，`--products app` 可加 `--include-ios`，`--products esp32` 构建 ESP32。`docs/release-versioning.md:361`
+协作方用 `python3 tools/build_scripts/build_local.py --products all --cli-arches host` 在本地构建当前主机，`--products app` 可加 `--include-ios`，--products esp32 构建 ESP32。`BUILDING.md:535`
 
-ESP32 本地构建需要 ESP-IDF Rust 工具链、`espflash`、`ldproxy` 与 `EMSDK` 环境变量。`docs/release-versioning.md:366`
+ESP32 本地构建需要 ESP-IDF Rust 工具链、`espflash`、`ldproxy` 与 `EMSDK` 环境变量。`tools/build_scripts/check_build_environment.py:230`
 
-ESP32 固件包写入 `tools/release/dist/operit2-firmware-esp32-2432s028-<release-version>.zip`，包含完整 4 MiB 初始刷机镜像、拆分刷机镜像、`partitions.csv` 与带已验证偏移量和 SHA-256 摘要的 manifest。`docs/release-versioning.md:368`
+ESP32 固件包写入 `tools/release/dist/operit2-firmware-esp32-2432s028-<release-version>.zip`，包含完整 4 MiB 初始刷机镜像、拆分刷机镜像、`partitions.csv` 与带已验证偏移量和 SHA-256 摘要的 manifest。`tools/build_scripts/build_esp32.py:18`
 
 ### 更新测试
 
-更新测试命令 `cargo run --manifest-path apps/cli/Cargo.toml -- cli update target` 显示当前桌面 CLI 的更新目标。`docs/release-versioning.md:451`
+更新测试命令 `cargo run --manifest-path apps/cli/Cargo.toml --bin operit2 -- cli update target` 显示当前桌面 CLI 的更新目标。`BUILDING.md:385`
 
-更新测试命令 `cargo run --manifest-path apps/cli/Cargo.toml -- cli update check 0.0.0-preview.0` 检查是否有发布可用而不下载。`docs/release-versioning.md:457`
+更新测试命令 `cargo run --manifest-path apps/cli/Cargo.toml --bin operit2 -- cli update check 0.0.0-preview.0` 检查是否有发布可用而不下载。`BUILDING.md:386`
 
-更新测试命令 `cargo run --manifest-path apps/cli/Cargo.toml -- cli update download 0.0.0-preview.0` 下载匹配资产并显示进度而不安装。`docs/release-versioning.md:463`
+更新测试命令 cargo run --manifest-path apps/cli/Cargo.toml -- cli update download 0.0.0-preview.0 下载匹配资产并显示进度而不安装。`apps/cli/src/cli/mod.rs:332`
 
-更新测试命令 `cargo run --manifest-path apps/cli/Cargo.toml -- cli update run 0.0.0-preview.0` 走完整 CLI 更新路径，当前目标匹配时含安装覆盖。`docs/release-versioning.md:469`
+更新测试命令 cargo run --manifest-path apps/cli/Cargo.toml -- cli update run 0.0.0-preview.0 走完整 CLI 更新路径，当前目标匹配时含安装覆盖。`apps/cli/src/cli/mod.rs:321`
 
-测试命令 `cargo run --manifest-path apps/cli/Cargo.toml -- tui --update-current-version 0.0.0-preview.0` 用测试当前版本强制触发 TUI 启动更新提示。`docs/release-versioning.md:475`
+测试命令 `cargo run --manifest-path apps/cli/Cargo.toml --bin operit2 -- tui --update-current-version 0.0.0-preview.0` 用测试当前版本强制触发 TUI 启动更新提示。`BUILDING.md:387`
 
-用 `0.0.0-preview.0` 这类 prerelease 当前版本测试预览发布，`0.0.0` 这类稳定当前版本选择 stable channel 并忽略 GitHub prereleases。`docs/release-versioning.md:478`
+用 `0.0.0-preview.0` 这类 prerelease 当前版本测试预览发布，`0.0.0` 这类稳定当前版本选择 stable channel 并忽略 GitHub prereleases。`BUILDING.md:386`
 
 ## 关键符号
 
@@ -424,11 +424,11 @@ download_action_artifacts.py 的 `main()` 逐个处理每个 --run-id，并打�
 7. main() 在未传 --no-wsl 且产品不为 “none” 时调用 `build_wsl_linux`。`tools/release/build_release.py:1348`
 8. main() 在 App 在所选产品内时调用 `increment_flutter_platform_build_number` 递增平台版本的 build number。`tools/release/build_release.py:1358`
 
-云端收集链路按以下顺序执行。`docs/release-versioning.md:348`
+云端收集链路按以下顺序执行。`BUILDING.md:514`
 
-1. 用 `gh workflow run` 触发 Apple、macOS、iOS、Windows、Linux、Android 构建。`docs/release-versioning.md:348`
-2. `download_action_artifacts.py` 验证每个请求的 run 以 `success` 结论完成，再把发布资产复制进 `tools/release/dist`。`docs/release-versioning.md:351`
-3. 收集完成后在发布集完整时通过 `publish_dist.py` 发布收集到的文件。`docs/release-versioning.md:353`
+1. 用 `gh workflow run` 触发 Apple、macOS、iOS、Windows、Linux、Android 构建。`BUILDING.md:514`
+2. `download_action_artifacts.py` 验证每个请求的 run 以 `success` 结论完成，再把发布资产复制进 `tools/release/dist`。`BUILDING.md:523`
+3. 收集完成后在发布集完整时通过 `publish_dist.py` 发布收集到的文件。`BUILDING.md:572`
 
 发布链路按以下顺序执行。`tools/release/publish_dist.py:79`
 
@@ -446,11 +446,11 @@ download_action_artifacts.py 的 `main()` 逐个处理每个 --run-id，并打�
 
 ## 来源
 
-- `tools/release/RELEASE_SPEC.md`（9 行）：版本、tag、通道与包资产规则的定义指向与 `build_release.py` 的遵循要求。`tools/release/RELEASE_SPEC.md:3`
-- `docs/release-versioning.md`（484 行）：版本格式、通道、包资产、版本来源、构建与发布规则、云端构建、更新测试。`docs/release-versioning.md:3`
+- `tools/release/RELEASE_SPEC.md`（25 行）：分支与发布规范、候选版顺序与发布身份规则。`tools/release/RELEASE_SPEC.md:24`
+- `BUILDING.md`（1000 行）：发布 scope、云端 workflow 分工、收集与发布命令。`BUILDING.md:482`
 - `tools/release/build_release.py`（1377 行）：构建发布资产的主脚本，分段读完。`tools/release/build_release.py:1308`
 - `tools/release/publish_dist.py`（88 行）：上传已暂存资产的发布脚本。`tools/release/publish_dist.py:59`
 - `tools/release/release_interactive.py`（122 行）：交互式发布入口。`tools/release/release_interactive.py:95`
-- `tools/release/download_action_artifacts.py`（103 行）：大纲第三问点名、与本页流程直接相关的同目录文件，已全读；它不在大纲 seed_files 列表中。`tools/release/download_action_artifacts.py:35`
+- `tools/release/download_action_artifacts.py`（103 行）：从成功的 run 收集发布资产。`tools/release/download_action_artifacts.py:35`
 
-本页关于 `tools/build_scripts/release_artifacts.py` 与 `core/crates/foundation/util/src/GithubReleaseUtil.rs` 的断言来自 `docs/release-versioning.md` 的陈述，未逐项核验其实现。`docs/release-versioning.md:91`
+本页关于 `tools/build_scripts/release_artifacts.py`（141 行）与 `core/crates/foundation/util/src/GithubReleaseUtil.rs`（1867 行）的断言已按其实现核对。`tools/build_scripts/release_artifacts.py:45`

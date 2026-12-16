@@ -21,13 +21,13 @@ Skill 是独立的扩展类型，不是 ToolPkg 插件的同义词（`core/crate
 - 核心符号：`SkillManager` — 扫描、安装、删除 Skill 并生成激活提示的管理器（`core/crates/tool/services/src/tools/skill/SkillManager.rs:18`）。
 - 核心符号：`SkillRepository` — 对外暴露 Skill 管理操作的仓库门面（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:14`）。
 - 核心符号：`refreshAvailableSkills` — 按 space 先行、属主记录定胜负的顺序扫描 device 与 space 两个位置并返回有效 Skill 与错误（`core/crates/tool/services/src/tools/skill/SkillManager.rs:67`）。
-- 核心符号：`getSkillSystemPrompt` — 生成 Skill 激活时用的系统提示片段（`core/crates/tool/services/src/tools/skill/SkillManager.rs:448`）。
+- 核心符号：`getSkillSystemPrompt` — 生成 Skill 激活时用的系统提示片段（`core/crates/tool/services/src/tools/skill/SkillManager.rs:451`）。
 - 核心符号：`importBundledExternalSkill` — 安装或原地更新一个随包外部 Skill（`core/crates/tool/services/src/tools/skill/SkillManager.rs:302`）。
 - 核心符号：`importSkillFromGitHubRepo` — 从 GitHub 仓库下载 zip 导入 Skill（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:178`）。
 - 核心符号：`importSkillFromDirectInput` — 用文本内容直接创建一个 Skill（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:218`）。
 - 核心符号：`getAiVisibleSkillPackages` — 只返回对 AI 包激活可见的 Skill（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:105`）。
 - 主入口函数：`SkillRepository` 的 `getInstance`（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:32`）。
-- 数据流向一句话：Skill 目录经扫描成为 SkillPackage，激活时 `SKILL.md` 全文拼进系统提示片段交给 Agent 运行时（`core/crates/tool/services/src/tools/skill/SkillManager.rs:476`）。
+- 数据流向一句话：Skill 目录经扫描成为 SkillPackage，激活时 `SKILL.md` 全文拼进系统提示片段交给 Agent 运行时（`core/crates/tool/services/src/tools/skill/SkillManager.rs:479`）。
 
 ## 核心机制
 
@@ -38,14 +38,14 @@ Skill 目录的入口文件也可以是小写 `skill.md`（`core/crates/tool/ser
 `SkillPackage` 的 `description` 字段保存 Skill 描述（`core/crates/tool/services/src/tools/skill/SkillPackage.rs:8`）。
 SkillPackage 的 `directory` 字段保存 Skill 所在的目录路径（`core/crates/tool/services/src/tools/skill/SkillPackage.rs:13`）。
 SkillPackage 的 `skillFile` 字段保存 SKILL.md 文件路径（`core/crates/tool/services/src/tools/skill/SkillPackage.rs:18`）。
-内容首行是 `---` 时按行调用 `parseMetadataLine` 解析 frontmatter（`core/crates/tool/services/src/tools/skill/SkillManager.rs:727`）。
-frontmatter 缺 `name` 或 `description` 时回退扫描前 40 行（`core/crates/tool/services/src/tools/skill/SkillManager.rs:733`）。
-`parseMetadataLine` 解析一行元数据并写入 `name` 或 `description`（`core/crates/tool/services/src/tools/skill/SkillManager.rs:742`）。
+内容首行是 `---` 时按行调用 `parseMetadataLine` 解析 frontmatter（`core/crates/tool/services/src/tools/skill/SkillManager.rs:750`）。
+frontmatter 缺 `name` 或 `description` 时回退扫描前 40 行（`core/crates/tool/services/src/tools/skill/SkillManager.rs:756`）。
+`parseMetadataLine` 解析一行元数据并写入 `name` 或 `description`（`core/crates/tool/services/src/tools/skill/SkillManager.rs:765`）。
 
 ### 扫描与安装位置
 
 SkillManager 的 `getSkillsDirectoryPath` 返回用户已安装 Skill 的存放目录（`core/crates/tool/services/src/tools/skill/SkillManager.rs:60`）。
-SkillManager 的 `getSkillsRootDir` 返回 RuntimeStorePaths 的 `skills_dir`（`core/crates/tool/services/src/tools/skill/SkillManager.rs:697`）。
+SkillManager 的 `getSkillsRootDir` 返回 RuntimeStorePaths 的 `skills_dir`（`core/crates/tool/services/src/tools/skill/SkillManager.rs:700`）。
 SkillManager 的 `refreshAvailableSkills` 扫描 device 与 space 两个位置（`core/crates/tool/services/src/tools/skill/SkillManager.rs:67`）。
 各 scope 的扫描按 `sourceFilter` 过滤，未登记或被遮蔽的来源被跳过（`core/crates/tool/services/src/tools/skill/SkillManager.rs:83`）。
 扫描只处理 `isDirectory` 为真的子项（`core/crates/tool/services/src/tools/skill/SkillManager.rs:89`）。
@@ -68,23 +68,23 @@ getBundledExternalSkillCandidates 不再列出内置 Skill（`core/crates/tool/s
 importBundledExternalSkill 在同名 Skill 已安装时原地更新，保留其位置与设置（`core/crates/tool/services/src/tools/skill/SkillManager.rs:325`）。
 importBundledExternalSkill 先把随包资产写入暂存的 prepared 目录，再把旧版移入 previous、把新版移入原位（`core/crates/tool/services/src/tools/skill/SkillManager.rs:335`）。
 importBundledExternalSkill 用 `writeFileBytes` 把随包资产写入暂存的 prepared 目录（`core/crates/tool/services/src/tools/skill/SkillManager.rs:342`）。
-`normalizeAssetRelativePath` 拒绝含非普通路径段的随包资产路径（`core/crates/tool/services/src/tools/skill/SkillManager.rs:771`）。
-importBundledExternalSkill 校验随包 SKILL.md 的 name 与请求的 Skill 名一致，不一致则报错 `Bundled skill identity mismatch`（`core/crates/tool/services/src/tools/skill/SkillManager.rs:349`）。
+`normalizeAssetRelativePath` 拒绝含非普通路径段的随包资产路径（`core/crates/tool/services/src/tools/skill/SkillManager.rs:794`）。
+importBundledExternalSkill 校验随包 SKILL.md 的 name 与请求的 Skill 名一致，不一致则报错 `Bundled skill identity mismatch`（`core/crates/tool/services/src/tools/skill/SkillManager.rs:352`）。
 `ensureBuiltinSkills` 安装缺失的内置 Skill，安装后对 AI 隐藏，保留已有安装与开关（`core/crates/tool/services/src/tools/skill/SkillManager.rs:208`）。
 `bundledSkillNeedsUpdate` 逐文件比对随包资产与已安装 Skill，无随包更新源时返回 None（`core/crates/tool/services/src/tools/skill/SkillManager.rs:276`）。
-`importSkillArchiveBytes` 把 zip 字节解到临时目录（`core/crates/tool/services/src/tools/skill/SkillManager.rs:496`）。
+`importSkillArchiveBytes` 把 zip 字节解到临时目录（`core/crates/tool/services/src/tools/skill/SkillManager.rs:499`）。
 临时目录名以 `.import_tmp_` 开头（`core/crates/persistence/store/src/ExtensionStore.rs:34`）。
-`importSkillArchiveBytes` 在导入完成后删除临时目录（`core/crates/tool/services/src/tools/skill/SkillManager.rs:528`）。
-importSkillArchiveBytesInner 调用 `unzipBytesToDirectory` 解压 zip（`core/crates/tool/services/src/tools/skill/SkillManager.rs:541`）。
-zip 解压用 `enclosed_name` 校验条目，指向目标目录外的条目被拒绝（`core/crates/tool/services/src/tools/skill/SkillManager.rs:838`）。
-zip 只有唯一子目录时 `singleChildDirectory` 返回该子目录作为解压根目录（`core/crates/tool/services/src/tools/skill/SkillManager.rs:863`）。
-导入时调用 `findSkillFiles` 在包内递归查找全部 SKILL.md，不限数量（`core/crates/tool/services/src/tools/skill/SkillManager.rs:567`）。
-zip 导入会导入包内找到的全部 Skill，单个失败不阻塞其他，汇总返回 Imported N skills; failed: M（`core/crates/tool/services/src/tools/skill/SkillManager.rs:605`）。
-zip 内找不到 `SKILL.md` 时导入返回 `No SKILL.md found in the imported zip`（`core/crates/tool/services/src/tools/skill/SkillManager.rs:572`）。
-importSkillDirectory 调用 `parseSkillMetadata` 解析导入 Skill 的元数据（`core/crates/tool/services/src/tools/skill/SkillManager.rs:626`）。
-导入的 Skill 名优先取 SKILL.md 元数据的 name（`core/crates/tool/services/src/tools/skill/SkillManager.rs:629`）。
-元数据无 name 且解压根目录就是临时目录时导入的 Skill 名取 zip 文件名主干（`core/crates/tool/services/src/tools/skill/SkillManager.rs:631`）。
-同名 Skill 已安装时 zip 导入返回 `Skill already exists in an installation location`（`core/crates/tool/services/src/tools/skill/SkillManager.rs:655`）。
+`importSkillArchiveBytes` 在导入完成后删除临时目录（`core/crates/tool/services/src/tools/skill/SkillManager.rs:531`）。
+importSkillArchiveBytesInner 调用 `unzipBytesToDirectory` 解压 zip（`core/crates/tool/services/src/tools/skill/SkillManager.rs:544`）。
+zip 解压用 `enclosed_name` 校验条目，指向目标目录外的条目被拒绝（`core/crates/tool/services/src/tools/skill/SkillManager.rs:861`）。
+zip 只有唯一子目录时 `singleChildDirectory` 返回该子目录作为解压根目录（`core/crates/tool/services/src/tools/skill/SkillManager.rs:886`）。
+导入时调用 `findSkillFiles` 在包内递归查找全部 SKILL.md，不限数量（`core/crates/tool/services/src/tools/skill/SkillManager.rs:570`）。
+zip 导入会导入包内找到的全部 Skill，单个失败不阻塞其他，汇总返回 Imported N skills; failed: M（`core/crates/tool/services/src/tools/skill/SkillManager.rs:608`）。
+zip 内找不到 `SKILL.md` 时导入返回 `No SKILL.md found in the imported zip`（`core/crates/tool/services/src/tools/skill/SkillManager.rs:575`）。
+importSkillDirectory 调用 `parseSkillMetadata` 解析导入 Skill 的元数据（`core/crates/tool/services/src/tools/skill/SkillManager.rs:629`）。
+导入的 Skill 名优先取 SKILL.md 元数据的 name（`core/crates/tool/services/src/tools/skill/SkillManager.rs:632`）。
+元数据无 name 且解压根目录就是临时目录时导入的 Skill 名取 zip 文件名主干（`core/crates/tool/services/src/tools/skill/SkillManager.rs:634`）。
+同名 Skill 已安装时 zip 导入返回 `Skill already exists in an installation location`（`core/crates/tool/services/src/tools/skill/SkillManager.rs:658`）。
 zip 导入对非 `.zip` 文件返回 `Only .zip files are supported`（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:171`）。
 `importSkillFromGitHubRepo` 从 GitHub 仓库下载 zip 导入 Skill（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:178`）。
 GitHub 导入未指定分支时调用 `getGithubDefaultBranch` 查询默认分支（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:185`）。
@@ -96,24 +96,24 @@ importSkillFromDirectInput 要求 Skill id 非空（`core/crates/tool/services/s
 importSkillFromDirectInput 通过 `buildDirectSkillMarkdown` 生成带 name 与 description frontmatter 的 SKILL.md（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:301`）。
 importSkillFromDirectInput 把附件复制到 Skill 目录下的 `assets` 子目录（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:307`）。
 importSkillFromDirectInput 写入失败时删除已创建的 Skill 目录（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:274`）。
-SkillManager 的 `deleteSkill` 调用 `ExtensionStore` 的 `delete` 注销 Skill 并返回布尔结果（`core/crates/tool/services/src/tools/skill/SkillManager.rs:489`、`core/crates/tool/services/src/tools/skill/SkillManager.rs:32`）。
+SkillManager 的 `deleteSkill` 调用 `ExtensionStore` 的 `delete` 注销 Skill 并返回布尔结果（`core/crates/tool/services/src/tools/skill/SkillManager.rs:492`、`core/crates/tool/services/src/tools/skill/SkillManager.rs:32`）。
 
 ### PackageBuilder 随包 Skill
 
 `PackageBuilder` 是随包 Skill 的名称（`core/crates/tool/services/src/tools/skill/SkillManager.rs:14`）。
-`ensureQuickPluginCreatorBundledSkill` 在 `QUICK_PLUGIN_CREATOR_SKILL_NAME` 已安装时直接返回已安装的 Skill（`core/crates/tool/services/src/tools/skill/SkillManager.rs:428`）。
-该 Skill 未安装时调用 `importBundledExternalSkill` 导入（`core/crates/tool/services/src/tools/skill/SkillManager.rs:431`）。
+`ensureQuickPluginCreatorBundledSkill` 在 `QUICK_PLUGIN_CREATOR_SKILL_NAME` 已安装时直接返回已安装的 Skill（`core/crates/tool/services/src/tools/skill/SkillManager.rs:431`）。
+该 Skill 未安装时调用 `importBundledExternalSkill` 导入（`core/crates/tool/services/src/tools/skill/SkillManager.rs:434`）。
 `ensureQuickPluginCreatorSkillVisible` 在安装快速插件创建 Skill 后调用 `setSkillVisibleToAi` 将其设为可见（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:139`）。
 
 ### 与 Agent 运行时的交互
 
-SkillManager 的 `readSkillContent` 读取一个已安装 Skill 的 SKILL.md 内容（`core/crates/tool/services/src/tools/skill/SkillManager.rs:438`）。
-SkillManager 的 `getSkillSystemPrompt` 生成 Skill 激活时用的系统提示片段（`core/crates/tool/services/src/tools/skill/SkillManager.rs:448`）。
-提示以 `Using package (Skill):` 加 Skill 名开头（`core/crates/tool/services/src/tools/skill/SkillManager.rs:456`）。
-执行策略要求优先使用 Skill 提供的指令与随包脚本并用终端相关工具完成任务（`core/crates/tool/services/src/tools/skill/SkillManager.rs:459`）。
-getSkillSystemPrompt 的提示包含 `SKILL.md` 路径（`core/crates/tool/services/src/tools/skill/SkillManager.rs:464`）。
-提示包含 Skill 目录结构文本（`core/crates/tool/services/src/tools/skill/SkillManager.rs:471`）。
-getSkillSystemPrompt 的提示末尾附上 `SKILL.md` 全文（`core/crates/tool/services/src/tools/skill/SkillManager.rs:476`）。
+SkillManager 的 `readSkillContent` 读取一个已安装 Skill 的 SKILL.md 内容（`core/crates/tool/services/src/tools/skill/SkillManager.rs:441`）。
+SkillManager 的 `getSkillSystemPrompt` 生成 Skill 激活时用的系统提示片段（`core/crates/tool/services/src/tools/skill/SkillManager.rs:451`）。
+提示以 `Using package (Skill):` 加 Skill 名开头（`core/crates/tool/services/src/tools/skill/SkillManager.rs:459`）。
+执行策略要求优先使用 Skill 提供的指令与随包脚本并用终端相关工具完成任务（`core/crates/tool/services/src/tools/skill/SkillManager.rs:462`）。
+getSkillSystemPrompt 的提示包含 `SKILL.md` 路径（`core/crates/tool/services/src/tools/skill/SkillManager.rs:467`）。
+提示包含 Skill 目录结构文本（`core/crates/tool/services/src/tools/skill/SkillManager.rs:474`）。
+getSkillSystemPrompt 的提示末尾附上 `SKILL.md` 全文（`core/crates/tool/services/src/tools/skill/SkillManager.rs:479`）。
 SkillRepository 的 `getAiVisibleSkillPackages` 只返回对 AI 包激活可见的 Skill（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:105`）。
 SkillRepository 的 `isSkillVisibleToAi` 查询一个 Skill 是否对 AI 包激活可见（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:127`）。
 SkillRepository 的 `setSkillVisibleToAi` 设置一个 Skill 对 AI 包激活的可见性（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:133`）。
@@ -131,10 +131,10 @@ SkillRepository 的 `setSkillVisibleToAi` 设置一个 Skill 对 AI 包激活的
 - `bundledSkillNeedsUpdate` — 比对随包资产与已安装 Skill（`core/crates/tool/services/src/tools/skill/SkillManager.rs:276`）。
 - `readSkillDisplayName` — 读 SKILL.md 的 display_name（`core/crates/tool/services/src/tools/skill/SkillManager.rs:170`）。
 - SkillManager 的 `getAvailableSkills` — 返回当前已安装的全部有效 Skill 包（`core/crates/tool/services/src/tools/skill/SkillManager.rs:188`）。
-- SkillManager 的 `getSkillSystemPrompt` — 生成 Skill 激活时用的系统提示片段（`core/crates/tool/services/src/tools/skill/SkillManager.rs:448`）。
+- SkillManager 的 `getSkillSystemPrompt` — 生成 Skill 激活时用的系统提示片段（`core/crates/tool/services/src/tools/skill/SkillManager.rs:451`）。
 - SkillManager 的 `importBundledExternalSkill` — 安装或原地更新一个随包外部 Skill（`core/crates/tool/services/src/tools/skill/SkillManager.rs:302`）。
-- SkillManager 的 `importSkillArchiveBytes` — 从 zip 字节导入包内全部 Skill（`core/crates/tool/services/src/tools/skill/SkillManager.rs:496`）。
-- SkillManager 的 `ensureQuickPluginCreatorBundledSkill` — 安装随包的 PackageBuilder Skill（`core/crates/tool/services/src/tools/skill/SkillManager.rs:423`）。
+- SkillManager 的 `importSkillArchiveBytes` — 从 zip 字节导入包内全部 Skill（`core/crates/tool/services/src/tools/skill/SkillManager.rs:499`）。
+- SkillManager 的 `ensureQuickPluginCreatorBundledSkill` — 安装随包的 PackageBuilder Skill（`core/crates/tool/services/src/tools/skill/SkillManager.rs:426`）。
 - SkillRepository 的 `getAiVisibleSkillPackages` — 只返回对 AI 包激活可见的 Skill（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:105`）。
 - SkillRepository 的 `importSkillFromGitHubRepo` — 从 GitHub 仓库下载 zip 导入 Skill（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:178`）。
 - SkillRepository 的 `importSkillFromDirectInput` — 用文本内容直接创建一个 Skill（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:218`）。
@@ -147,9 +147,9 @@ SkillRepository 的 `setSkillVisibleToAi` 设置一个 Skill 对 AI 包激活的
 3. `readSkillDirectory` 在每个 Skill 目录里找 `SKILL.md` 并解析元数据（`core/crates/tool/services/src/tools/skill/SkillManager.rs:140`）。
 4. 解析出的 `name` 与 `description` 连同目录与 SKILL.md 路径装进 `SkillPackage`（`core/crates/tool/services/src/tools/skill/SkillPackage.rs:6`）。
 5. 随包安装时 `importBundledExternalSkill` 把资产写入暂存目录，确认身份后把新版移入原位（`core/crates/tool/services/src/tools/skill/SkillManager.rs:302`）。
-6. zip 导入时调用 `findSkillFiles` 在包内递归查找全部 SKILL.md，不限数量，逐个导入并汇总成功与失败数（`core/crates/tool/services/src/tools/skill/SkillManager.rs:567`）。
+6. zip 导入时调用 `findSkillFiles` 在包内递归查找全部 SKILL.md，不限数量，逐个导入并汇总成功与失败数（`core/crates/tool/services/src/tools/skill/SkillManager.rs:570`）。
 7. GitHub 导入时 importSkillFromGitHubRepo 从 `codeload.github.com` 下载仓库 zip 再走 zip 导入（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:197`）。
-8. 激活时 getSkillSystemPrompt 把 `SKILL.md` 全文、目录结构与执行策略拼进系统提示片段（`core/crates/tool/services/src/tools/skill/SkillManager.rs:476`）。
+8. 激活时 getSkillSystemPrompt 把 `SKILL.md` 全文、目录结构与执行策略拼进系统提示片段（`core/crates/tool/services/src/tools/skill/SkillManager.rs:479`）。
 9. `getAiVisibleSkillPackages` 按 `isSkillVisibleToAi` 过滤出对 AI 包激活可见的 Skill（`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:105`、`core/crates/tool/services/src/tools/skill_runtime/SkillRepository.rs:127`）。
 
 ## 来源

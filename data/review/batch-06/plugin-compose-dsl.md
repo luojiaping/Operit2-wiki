@@ -20,13 +20,13 @@ Web 使用相同的 Host 注册与 Compose 格式（`core/crates/plugin/sdk/src/
 - `ComposeDslContext` 的 `UI` — 核心、Material 3 与宿主注册组件工厂的交集（`plugins/types/v201/compose-dsl.d.ts:4985`）
 - `ComposeNode` — 由 `type` 字段标识组件工厂的节点（`plugins/types/v201/compose-dsl.d.ts:4350`）
 - `ComposeNodeFactory` — 把组件属性与子节点编码为 `ComposeNode` 的工厂（`plugins/types/v201/compose-dsl.d.ts:4369`）
-- `compileComposeModule` — 在页面创建前提前编译可移植 JavaScript 的编译入口（`plugins/tools/compile_compose_module.mjs:10`）
+- `compileComposeModule` — 在页面创建前提前编译可移植 JavaScript 的编译入口（`plugins/tools/compile_compose_module.mjs:11`）
 - `useEffect` — 运行组合拥有的工作，并在依赖变化或处置时执行清理（`plugins/types/v201/compose-dsl.d.ts:5009`）
 - `useState` — 按键保留跨渲染的值，并返回调度更新的 setter（`plugins/types/v201/compose-dsl.d.ts:4993`）
 - `useMemo` — 按键复用计算值，直至依赖列表变化（`plugins/types/v201/compose-dsl.d.ts:5005`）
 - `lazyItems` — 用稳定条目键与固定主轴尺寸构建指定范围（`plugins/types/v201/compose-dsl.d.ts:4989`）
 - `ComposeTheme` — 读取与观察当前插件 UI 宿主已解析主题的服务（`plugins/types/v201/compose-dsl.d.ts:4955`）
-- 主入口：`compiler.artifact(source, identity)` 是 `compileComposeModule` 返回的编译结果（`plugins/tools/compile_compose_module.mjs:11`）（`plugins/tools/compile_compose_module.mjs:24`）。
+- 主入口：`compiler.artifact(source, identity)` 是 `compileComposeModule` 返回的编译结果（`plugins/tools/compile_compose_module.mjs:24`）。
 - 数据流向：插件源码编译为布局程序，常规提交发出事务（`core/crates/plugin/sdk/src/toolpkg/compose/README.md:21`）。
 
 ## 核心机制
@@ -99,10 +99,10 @@ Flutter 对每个布局程序只安装与校验一次（`core/crates/plugin/sdk/
 
 ## 关键符号
 
-- `compileComposeModule` — 在页面创建前提前编译可移植 JavaScript，不执行插件代码（`plugins/tools/compile_compose_module.mjs:10`）
+- `compileComposeModule` — 在页面创建前提前编译可移植 JavaScript，不执行插件代码（`plugins/tools/compile_compose_module.mjs:11`）
 - `compileComposeModule` 的 `TypeError` — `source` 必须为字符串、`identity` 必须为非空字符串的要求，违反时抛出（`plugins/tools/compile_compose_module.mjs:12`）
 - `OperitComposeCompiler` — 首次使用时在 vm 上下文中装入解析器、制品与编译器源后缓存的编译器（`plugins/tools/compile_compose_module.mjs:22`）
-- `compiler.artifact(source, identity)` — `compileComposeModule` 返回的编译结果（`plugins/tools/compile_compose_module.mjs:11`）（`plugins/tools/compile_compose_module.mjs:24`）
+- `compiler.artifact(source, identity)` — `compileComposeModule` 返回的编译结果（`plugins/tools/compile_compose_module.mjs:24`）
 - `readComposeDslParserSource` — 返回与 facade 同一份构建清单中的受信任的仅源解析器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgComposeDslBridge.rs:3`）
 - `buildComposeDslParserDefinition` — 把同步源提供方注入解析器 facade（`core/crates/plugin/sdk/src/toolpkg/ToolPkgComposeDslBridge.rs:7`）
 - `buildComposeDslCompilerDefinition` — 组装独立宿主执行器与离线测试用的唯一源编译器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgComposeDslBridge.rs:13`）
@@ -133,7 +133,7 @@ Flutter 对每个布局程序只安装与校验一次（`core/crates/plugin/sdk/
 
 ## 调用链
 
-1. 插件调用 `compileComposeModule(source, identity)`，该函数在页面创建前提前编译可移植 JavaScript，不执行插件代码（`plugins/tools/compile_compose_module.mjs:10`）。
+1. 插件调用 `compileComposeModule(source, identity)`，该函数在页面创建前提前编译可移植 JavaScript，不执行插件代码（`plugins/tools/compile_compose_module.mjs:11`）。
 2. 编译器在 vm 上下文中装入解析器、制品与编译器源，并返回 `compiler.artifact(source, identity)`（`plugins/tools/compile_compose_module.mjs:24`）。
 3. Rust 侧用 `buildComposeDslCompilerDefinition` 组装独立宿主执行器与离线测试用的唯一源编译器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgComposeDslBridge.rs:13`）。
 4. Rust 侧用 `buildComposeDslContextBridgeDefinition` 安装页面执行模块，不含解析器或源降级代码（`core/crates/plugin/sdk/src/toolpkg/ToolPkgComposeDslBridge.rs:21`）。
@@ -155,8 +155,8 @@ Flutter 对每个布局程序只安装与校验一次（`core/crates/plugin/sdk/
 
 ## 来源
 
-- `core/crates/plugin/sdk/src/toolpkg/compose/README.md`
-- `core/crates/plugin/sdk/src/toolpkg/ToolPkgComposeDslBridge.rs`
-- `core/crates/plugin/sdk/src/toolpkg/ToolPkgComposeDslRuntimeScript.rs`
-- `plugins/types/v201/compose-dsl.d.ts`（生成文件，只引用、不展开；旧扁平路径 `plugins/types/compose-dsl.d.ts` 改名承接至此，`2.0.0` 快照保留在 `plugins/types/v200/compose-dsl.d.ts`）
-- `plugins/tools/compile_compose_module.mjs`
+- `core/crates/plugin/sdk/src/toolpkg/compose/README.md`（111 行）
+- `core/crates/plugin/sdk/src/toolpkg/ToolPkgComposeDslBridge.rs`（28 行）
+- `core/crates/plugin/sdk/src/toolpkg/ToolPkgComposeDslRuntimeScript.rs`（8 行）
+- `plugins/types/v201/compose-dsl.d.ts`（5156 行，生成文件，只引用、不展开；旧扁平路径 `plugins/types/compose-dsl.d.ts` 改名承接至此，`2.0.0` 快照保留在 `plugins/types/v200/compose-dsl.d.ts`）
+- `plugins/tools/compile_compose_module.mjs`（25 行）

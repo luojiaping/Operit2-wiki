@@ -529,7 +529,7 @@
   },
   {
     "fact": "启动描述返回体中标注布局 `operit.files.v1`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:118"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:119"
   },
   {
     "fact": "NativeRescueHost 的 `layout` 返回 `operit.files.v1`",
@@ -733,19 +733,19 @@
   },
   {
     "fact": "数据救援入口独立运行，不依赖 Core、SQLite、插件加载、常规启动解析或用户偏好",
-    "ref": "docs/data-rescue.md:3"
+    "ref": "apps/cli/src/rescue.rs:1"
   },
   {
     "fact": "CLI 入口为 `operit2 rescue describe`、`export`、`inspect`、`import` 或 `resume`",
-    "ref": "docs/data-rescue.md:14"
+    "ref": "apps/cli/src/rescue.rs:85"
   },
   {
-    "fact": "原生归档用 `operit.files.v1` 布局，浏览器存储用独立的 `operit.browser.v1` 布局",
-    "ref": "docs/data-rescue.md:20"
+    "fact": "原生归档用 `operit.files.v1` 布局，浏览器存储用独立的 operit.browser.v1 布局",
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:119"
   },
   {
-    "fact": "原生与浏览器归档在本版本中故意不互通",
-    "ref": "docs/data-rescue.md:44"
+    "fact": "原生与浏览器归档使用不同布局，浏览器物理存储与原生目录发布相互独立",
+    "ref": "hosts/web/src/data_rescue.rs:60"
   },
   {
     "fact": "CLI rescue 入口不启动 Core、不打开 SQLite",

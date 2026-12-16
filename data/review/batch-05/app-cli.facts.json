@@ -1,6 +1,6 @@
 [
   {
-    "fact": "operit-cli 的版本是 2.0.0-preview.53",
+    "fact": "operit-cli 的版本是 2.0.0-preview.54",
     "ref": "apps/cli/Cargo.toml:3"
   },
   {
@@ -193,67 +193,67 @@
   },
   {
     "fact": "run_link_command 分发 link 的子命令",
-    "ref": "apps/cli/src/cli/link.rs:118"
+    "ref": "apps/cli/src/cli/link.rs:70"
   },
   {
     "fact": "run_link_command 把 session 交给 run_link_session",
-    "ref": "apps/cli/src/cli/link.rs:141"
+    "ref": "apps/cli/src/cli/link.rs:79"
   },
   {
     "fact": "link 包含 stream-probe 与 edge-call 子命令",
-    "ref": "apps/cli/src/cli/link.rs:146"
+    "ref": "apps/cli/src/cli/link.rs:42"
   },
   {
     "fact": "link pair 配对时在接收设备上读六位确认码",
-    "ref": "apps/cli/src/cli/link.rs:269"
+    "ref": "apps/cli/src/cli/link/terminal.rs:123"
   },
   {
     "fact": "连接二维码有效期为 5 分钟",
-    "ref": "apps/cli/src/cli/link.rs:389"
+    "ref": "apps/cli/src/cli/link/terminal.rs:295"
   },
   {
     "fact": "link listen 接受 http、ws、tcp、serial、bluetooth 五种传输",
-    "ref": "apps/cli/src/cli/link.rs:449"
+    "ref": "core/crates/command/core/src/link/listener.rs:104"
   },
   {
     "fact": "link discover 默认超时 2000 毫秒",
-    "ref": "apps/cli/src/cli/link.rs:823"
+    "ref": "core/crates/command/core/src/link/pairing.rs:157"
   },
   {
     "fact": "link discover 通过 discoverPeers 发现对端",
-    "ref": "apps/cli/src/cli/link.rs:843"
+    "ref": "core/crates/command/core/src/link/pairing.rs:163"
   },
   {
     "fact": "link doctor 默认只读，--repair 才隔离损坏的日记行",
-    "ref": "apps/cli/src/cli/link.rs:742"
+    "ref": "core/crates/command/core/src/link/doctor.rs:10"
   },
   {
-    "fact": "run_link_space_command 处理设备空间的查看与成员管理",
-    "ref": "apps/cli/src/cli/link.rs:854"
+    "fact": "`space::run`（原 run_link_space_command）处理设备空间的查看与成员管理",
+    "ref": "core/crates/command/core/src/link.rs:84"
   },
   {
-    "fact": "run_link_control_command 处理空间网络控制策略命令",
-    "ref": "apps/cli/src/cli/link.rs:1038"
+    "fact": "`control::run`（原 run_link_control_command）处理空间网络控制策略命令",
+    "ref": "core/crates/command/core/src/link.rs:85"
   },
   {
-    "fact": "run_link_stream_probe_command 用路由探测验证 StateFlow 与嵌入流",
-    "ref": "apps/cli/src/cli/link.rs:1265"
+    "fact": "`execute_link_stream_probe_command`（原 run_link_stream_probe_command）用路由探测验证 StateFlow 与嵌入流",
+    "ref": "apps/cli/src/cli/link/diagnostics.rs:80"
   },
   {
-    "fact": "run_link_edge_call_command 向指定设备发起 edge 调用",
-    "ref": "apps/cli/src/cli/link.rs:671"
+    "fact": "`execute_link_edge_call_command`（原 run_link_edge_call_command）向指定设备发起 edge 调用",
+    "ref": "apps/cli/src/cli/link/diagnostics.rs:19"
   },
   {
     "fact": "print_link_usage 列出 link 的全部子命令用法",
-    "ref": "apps/cli/src/cli/link.rs:1453"
+    "ref": "apps/cli/src/cli/link.rs:233"
   },
   {
     "fact": "network_capabilities 把 all、audit、relay、storage、execute、view 等短名映射为协议能力",
-    "ref": "apps/cli/src/cli/network_control_ui.rs:155"
+    "ref": "core/crates/command/core/src/link/network_control_ui.rs:153"
   },
   {
     "fact": "network_device_label 用设备名、用户名、平台、型号拼接设备标签",
-    "ref": "apps/cli/src/cli/network_control_ui.rs:10"
+    "ref": "core/crates/command/core/src/link/network_control_ui.rs:10"
   },
   {
     "fact": "gateway 子命令包含 run、start、restart、status、stop",
@@ -441,7 +441,7 @@
   },
   {
     "fact": "除 listen、session、qr、pair 外，link 子命令在 owner 运行时先经控制通道复用 owner 的 Core",
-    "ref": "apps/cli/src/cli/link.rs:125"
+    "ref": "apps/cli/src/cli/link.rs:82"
   },
   {
     "fact": "控制通道新增 link 操作，在 owner 的 Core 上执行 link 管理命令",
@@ -449,6 +449,6 @@
   },
   {
     "fact": "listen、session、qr 由 run_link_owner 统一持有身份并绑定控制服务器",
-    "ref": "apps/cli/src/cli/link.rs:338"
+    "ref": "apps/cli/src/cli/link.rs:119"
   }
 ]

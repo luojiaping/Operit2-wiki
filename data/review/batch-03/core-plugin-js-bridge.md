@@ -291,12 +291,12 @@ ToolPkg 的包模型与执行入口见 [[core-plugin-sdk|插件——Plugin SDK]
 
 ## 来源
 
-- `core/crates/plugin/javascript-bridge/src/lib.rs`
-- `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs`
-- `core/crates/plugin/javascript-bridge/src/javascript/JsExecutionProvider.rs`
-- `core/crates/plugin/javascript-bridge/src/javascript/JsHostOperations.rs`
-- `core/crates/plugin/javascript-bridge/src/javascript/mod.rs`
-- `core/crates/plugin/javascript-bridge/src/javascript/JsAsyncCompiler.rs`
-- `core/crates/plugin/javascript-bridge/src/javascript/JsAsyncHelpers.script.js`
-- `core/crates/plugin/javascript-bridge/src/javascript/JsLibraries.rs`
-- `core/crates/plugin/javascript-bridge/src/javascript/RuntimeContext.script.js`
+- `core/crates/plugin/javascript-bridge/src/lib.rs`（3 行）
+- `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs`（3868 行）
+- `core/crates/plugin/javascript-bridge/src/javascript/JsExecutionProvider.rs`（154 行）
+- `core/crates/plugin/javascript-bridge/src/javascript/JsHostOperations.rs`（523 行）
+- `core/crates/plugin/javascript-bridge/src/javascript/mod.rs`（58 行）
+- `core/crates/plugin/javascript-bridge/src/javascript/JsAsyncCompiler.rs`（312 行）
+- `core/crates/plugin/javascript-bridge/src/javascript/JsAsyncHelpers.script.js`（34 行）
+- `core/crates/plugin/javascript-bridge/src/javascript/JsLibraries.rs`（1001 行）
+- `core/crates/plugin/javascript-bridge/src/javascript/RuntimeContext.script.js`（187 行）

@@ -36,8 +36,8 @@
     "ref": "README.md:40"
   },
   {
-    "fact": "CLI 提供配对、发现、连接、会话、传输方式与 Space 成员管理入口，包括 operit2 cli link serve、discover、connect、space join、space show",
-    "ref": "README.md:48"
+    "fact": "CLI 提供配对、发现、连接、会话、传输方式与 Space 成员管理入口；link 命令面含 discover、code、inspect、pair-start、pair-code、pair-finish、pair-cancel、connect、endpoint-set、host、listen、space、control、doctor",
+    "ref": "core/crates/command/core/src/link.rs:100"
   },
   {
     "fact": "不要用默认开发 token 对公网监听，也不要把 token、私钥或真实业务数据放进公开日志或截图",
@@ -77,11 +77,11 @@
   },
   {
     "fact": "能力模型外层两层是 App Runtime Sandbox 与 Host Authorization",
-    "ref": "README.md:116"
+    "ref": "README.md:113"
   },
   {
     "fact": "能力模型内层两层是 AI Capability Limit（Disabled、ReadOnly、WorkspaceWrite、Full 四档）与 User Tool Approval",
-    "ref": "README.md:119"
+    "ref": "core/crates/tool/services/src/tools/ToolPermissionSystem.rs:15"
   },
   {
     "fact": "Space 成员资格不授予其他节点读取本机文件、使用本机终端或获得管理员/root 能力",
@@ -93,7 +93,7 @@
   },
   {
     "fact": "ModelConfigManager 的 preferenceStore 经 PreferencesDataStore::newWithStorage 打开 Space 偏好存储",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:168"
   },
   {
     "fact": "writeProvider 把完整 ProviderProfile 作为同步偏好值写入 provider_<id> 键",
@@ -101,7 +101,7 @@
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
-    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:837"
+    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:846"
   },
   {
     "fact": "Space 偏好存储构造时创建同步描述符 PreferencesSyncDescriptor",
@@ -117,7 +117,7 @@
   },
   {
     "fact": "偏好（preferences）属于 Space 持久化同步的载荷类别",
-    "ref": "docs/core-node-space-binding-architecture.md:210"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1827"
   },
   {
     "fact": "Full 只表示放宽 AI 能力限制，不提升 Host 特权，也不创造操作系统没有的能力",
@@ -125,79 +125,79 @@
   },
   {
     "fact": "标记为 target、plan 或 direction of evolution 的架构文档不表示各平台已实现；当前实际行为以源码、命令帮助输出、构建结果与目标平台运行时结果为准",
-    "ref": "README.md:250"
+    "ref": "README.md:245"
   },
   {
-    "fact": "执行模型只包含 CoreNode 与 Binding 两个概念",
-    "ref": "docs/core-node-space-binding-architecture.md:24"
+    "fact": "执行归属由 CoreNode（能在哪里执行）与 Binding（谁推进下一步）回答，Space 只定义成员和协作范围",
+    "ref": "docs/core-node-space-binding-architecture.md:10"
   },
   {
     "fact": "Space 是节点成员、路由与持久化同步的范围，不是执行容器，不拥有 Agent、聊天或运行时",
-    "ref": "docs/core-node-space-binding-architecture.md:28"
+    "ref": "docs/core-node-space-binding-architecture.md:9"
   },
   {
-    "fact": "架构中不引入 Chat Core、Agent Core、Env、Placement、Lease、Circuit、Capability 或远程数据放置 Ownership 模型",
-    "ref": "docs/core-node-space-binding-architecture.md:34"
+    "fact": "架构把协作范围、执行位置与下一步执行者拆为 Space、CoreNode、Binding 三个问题，不另设远程数据放置模型",
+    "ref": "docs/core-node-space-binding-architecture.md:10"
   },
   {
-    "fact": "CoreNode 由 nodeId、OperitApplication、LocalCoreProxy、HostManager 组成",
-    "ref": "docs/core-node-space-binding-architecture.md:44"
+    "fact": "一棵 Core 树由 CoreApplication 持有：LocalCoreProxy（内含 OperitApplication 与 HostManager）、CoreNodeRouter 与访问服务",
+    "ref": "core/crates/application/core/src/lib.rs:70"
   },
   {
-    "fact": "每个 CoreNode 只有一个 OperitApplication 和一个 HostManager",
-    "ref": "docs/core-node-space-binding-architecture.md:494"
+    "fact": "CoreApplication::start 只创建一个 OperitApplication 并装入 LocalCoreProxy，HostManager 由配置传入该应用",
+    "ref": "core/crates/application/core/src/lib.rs:84"
   },
   {
     "fact": "CoreNode 之间地位对等，服务监听方、连接发起方与请求执行方只是一次连接或调用中的角色",
-    "ref": "docs/core-node-space-binding-architecture.md:57"
+    "ref": "README.md:21"
   },
   {
-    "fact": "Space 由 spaceId 与 members（Set<nodeId>）组成",
-    "ref": "docs/core-node-space-binding-architecture.md:64"
+    "fact": "CoreSpace 由 spaceId、spaceName、spaceRevision 与 members（nodeId 字符串集合）组成",
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:24"
   },
   {
-    "fact": "Space 只负责三件事：确定协作范围、确定哪些已认证连接可承载 Space 流量、确定持久化数据在哪些 CoreNode 间持续同步",
-    "ref": "docs/core-node-space-binding-architecture.md:69"
+    "fact": "Space 定义成员和协作范围；获准提供存储的成员复制业务数据，加入空间不自动获得存储或系统权限",
+    "ref": "docs/core-node-space-binding-architecture.md:13"
   },
   {
     "fact": "Space 不表达执行位置，也不表达数据归属",
-    "ref": "docs/core-node-space-binding-architecture.md:77"
+    "ref": "docs/core-node-space-binding-architecture.md:11"
   },
   {
     "fact": "配对完成后不会自动加入设备空间",
-    "ref": "docs/core-node-space-binding-architecture.md:93"
+    "ref": "core/crates/node/runtime/README.md:19"
   },
   {
     "fact": "Binding 由 key、nodeId、generation 组成，只表达 key 对应的下一次路由执行由哪个 CoreNode 完成",
-    "ref": "docs/core-node-space-binding-architecture.md:146"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:82"
   },
   {
     "fact": "聊天路由直接使用现有 chatId 作为 key；Binding 不表示业务数据位于目标节点",
-    "ref": "docs/core-node-space-binding-architecture.md:151"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:886"
   },
   {
-    "fact": "每次比较写入成功后 generation 单调递增，同时标识目标节点即将执行的 continuation",
-    "ref": "docs/core-node-space-binding-architecture.md:176"
+    "fact": "compareAndSet 比较写入成功后 generation 递增一；旧执行者观察到代次变化就不能再发起下一轮",
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:185"
   },
   {
-    "fact": "list_core_nodes 只读取本机已经同步的 Space 成员视图",
-    "ref": "docs/core-node-space-binding-architecture.md:164"
+    "fact": "list_core_nodes 读取本机 Space 成员视图，并结合活跃 Peer 路由计划计算每个成员的可达性",
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1693"
   },
   {
     "fact": "switch_core 在调用时按同一份路由视图校验目标，目标不是 Space 成员或当前不可达时工具直接返回失败",
-    "ref": "docs/core-node-space-binding-architecture.md:169"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1498"
   },
   {
-    "fact": "内置 admin、user、relay 角色均具有 storage.provide；业务副本同步只在双方具备 storage.provide 且实际提供 Core 存储服务时运行",
-    "ref": "docs/core-node-space-binding-architecture.md:190"
+    "fact": "内置 admin 角色为通配能力，user 与 relay 显式含 storage.provide；业务副本同步只在双方均获 storage.provide 且实际提供 Core 存储服务时运行",
+    "ref": "core/crates/persistence/store/src/NetworkControlStore.rs:1231"
   },
   {
-    "fact": "SpacePersistenceSyncService 是 CoreNode 启动后长期运行的服务，经认证路由与可达成员持续交换本地操作日志和向量时钟",
-    "ref": "docs/core-node-space-binding-architecture.md:207"
+    "fact": "SpacePersistenceSyncService 是 CoreNode 启动后变更触发的持久化同步服务，经认证路由与可达成员交换操作日志与同步时钟",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237"
   },
   {
-    "fact": "具备存储复制授权、处于正常变更门控状态的可达成员在每个同步周期使用 syncClockDigest 探针判断是否需要完整交换",
-    "ref": "docs/core-node-space-binding-architecture.md:223"
+    "fact": "每个同步周期由 peerPassRequired 决定是否完整交换；正常存储复制门控分支用时钟摘要探针判断对端是否变化",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:761"
   },
   {
     "fact": "同步门控先处理退避、待处理工作与失败重试，退避未到期时本轮跳过",
@@ -205,114 +205,114 @@
   },
   {
     "fact": "未获存储复制授权的成员走 authority_only 分支，不调用 probeRemoteClockSummary，直接继续控制交换",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:798"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:801"
   },
   {
     "fact": "probeRemoteClockSummary 经 PeerSyncMethod::SyncClockDigest 读取对端时钟摘要",
     "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:829"
   },
   {
-    "fact": "同步页单侧一页最多 DEFAULT_SYNC_PAGE_BYTES（4 MiB）",
-    "ref": "docs/core-node-space-binding-architecture.md:238"
+    "fact": "同步页单侧一页最多 DEFAULT_SYNC_PAGE_BYTES（8 MiB）",
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:41"
   },
   {
     "fact": "CoreNode 身份私钥、两两配对密钥和 session、HostManager 平台状态、本机监听地址、本机平台能力与临时交互句柄保持节点本地，不进入 Space 持久化同步",
-    "ref": "docs/core-node-space-binding-architecture.md:263"
+    "ref": "README.md:129"
   },
   {
-    "fact": "实时传输承载 Core call、Core watch、Core push、stream event、Agent turn continuation、Host interaction response、Space 路由控制消息",
-    "ref": "docs/core-node-space-binding-architecture.md:279"
+    "fact": "实时传输的线协议只有 Call、Watch、Push 三族，承载 Core 调用、订阅事件、流式输入、Agent continuation 与 Space 路由控制消息",
+    "ref": "core/crates/foundation/link/README.md:8"
   },
   {
-    "fact": "实时传输不负责复制持久化业务数据；实时 continuation 要求的同步时钟只是交接屏障，不表示数据迁移",
-    "ref": "docs/core-node-space-binding-architecture.md:285"
+    "fact": "实时 Link 承载结果流，离线后可恢复的事实由持久化同步保证；收到交接消息本身不能推进同步时钟",
+    "ref": "docs/core-node-space-binding-architecture.md:20"
   },
   {
-    "fact": "RoutedLink 由 spaceId、targetNodeId、ttl、payload 组成；外层不携带 chatId、Binding、envId、文件路径或 Host 配置",
-    "ref": "docs/core-node-space-binding-architecture.md:299"
+    "fact": "RoutedCoreRequest 由 spaceId、originNodeId、targetNodeId、ttl、routeKind、payload 组成；外层不携带 chatId、envId、文件路径或 Host 配置",
+    "ref": "core/crates/foundation/link/src/protocol.rs:1030"
   },
   {
     "fact": "每个 CoreNode 保存 Space 拓扑，第一跳必须是当前活跃且获准承载该 Space 流量的直接 Peer Link",
-    "ref": "docs/core-node-space-binding-architecture.md:317"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:756"
   },
   {
     "fact": "ttl 每转发一次减一；无有效路径、TTL 用尽或目标不属于 Space 时属于路由失败",
-    "ref": "docs/core-node-space-binding-architecture.md:326"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:748"
   },
   {
-    "fact": "本地 App 始终首先进入本机 CoreNodeRouter",
-    "ref": "docs/core-node-space-binding-architecture.md:353"
+    "fact": "本地 App 经 LocalCoreProxy 进入本机 Core，跨节点请求再经本机 CoreNodeRouter 路由",
+    "ref": "core/crates/application/core/src/lib.rs:218"
   },
   {
-    "fact": "只有模型执行、工具循环、取消当前执行与实时执行状态进入 Binding 路由；聊天历史读取、配置编辑等持久化数据操作在本地 Core 执行",
-    "ref": "docs/core-node-space-binding-architecture.md:367"
+    "fact": "带 Binding 注解的方法（聊天发送、恢复、取消、本地推理、ToolPkg 路由等）进入 Binding 路由；未注解的方法留在本地 Core 执行",
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:886"
   },
   {
     "fact": "请求类型由真实 Core 方法上的 #[operit_core_route(...)] 声明，经 typed Core codegen 生成；未标注的方法始终留在本地 Core",
-    "ref": "docs/core-node-space-binding-architecture.md:376"
+    "ref": "core/crates/node/route-macros/src/lib.rs:101"
   },
   {
     "fact": "切换 CoreNode 的边界是工具调用已完成、工具结果已持久化、下一轮模型请求尚未发起",
-    "ref": "docs/core-node-space-binding-architecture.md:390"
+    "ref": "docs/core-node-space-binding-architecture.md:17"
   },
   {
-    "fact": "requiredClock 是持久化同步屏障；execution generation 来自 Binding 比较写入",
-    "ref": "docs/core-node-space-binding-architecture.md:412"
+    "fact": "交接前先同步路由元数据，再以当前 owner 为期望比较写入 Binding，generation 来自该比较写入",
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193"
   },
   {
-    "fact": "每轮模型请求开始前，CoreNode 必须确认 Binding(chatId) 指向自己；只有当前执行节点能够提交 Agent 发起的切换",
-    "ref": "docs/core-node-space-binding-architecture.md:431"
+    "fact": "Binding 路由段以 nodeId 与 generation 双重确认仍为当前段；Agent 发起的切换以当前 owner 为期望提交，离线接管是另一条路径",
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1673"
   },
   {
-    "fact": "每一跳只接受已配对 Peer 的签名流量；收到 RoutedLink 后验证当前节点属于 spaceId、上一跳属于 spaceId、targetNodeId 属于 spaceId、payload 类型允许转发",
-    "ref": "docs/core-node-space-binding-architecture.md:478"
+    "fact": "收到路由信封后验证 spaceId 与本机 Space 一致，且上一跳、原始发起者与目标均为该 Space 成员",
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:803"
   },
   {
-    "fact": "Space 把多个已配对 CoreNode 组成同一个持续同步网络；Binding 决定一个聊天的下一步在哪个 CoreNode 执行；实时转发层把现有 Link 调用和 Agent continuation 送到该节点",
-    "ref": "docs/core-node-space-binding-architecture.md:508"
+    "fact": "Space 定义协作范围；Binding 把业务对象绑定到节点和执行代次，切换执行者只改变后续执行权，不搬迁副本",
+    "ref": "docs/core-node-space-binding-architecture.md:11"
   },
   {
     "fact": "operit-store 负责操作日志、收据、Binding 与各存储 owner 的提交，以及拓扑记录与确定性路由计算",
-    "ref": "docs/core-node-space-binding-architecture.md:457"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:82"
   },
   {
-    "fact": "operit-link 负责 Call、Watch、Push、事件、错误和流的协议契约",
-    "ref": "docs/core-node-space-binding-architecture.md:458"
+    "fact": "operit-link 的线协议只有 Call、Watch、Push 三族，含事件、错误和流的协议契约",
+    "ref": "core/crates/foundation/link/README.md:8"
   },
   {
-    "fact": "架构文档 §8 表格中的 node/peer-link 负责认证连接承载、心跳、请求关联和连接生命周期",
-    "ref": "docs/core-node-space-binding-architecture.md:459"
+    "fact": "node/peer-link 是 transport-only 契约，只承载标准 Link 操作，不做配对、授权、路由或持久化",
+    "ref": "core/crates/node/peer-link/src/lib.rs:2"
   },
   {
-    "fact": "架构文档 §8 表格中的 node/runtime 负责配对与成员策略、CoreNodeRouter、逐跳转发、共享 Watch 与同步调度",
-    "ref": "docs/core-node-space-binding-architecture.md:460"
+    "fact": "node/runtime 拥有路由、配对、认证会话、Space 成员资格与 Peer 连接生命周期，并调度持久化同步",
+    "ref": "core/crates/node/runtime/README.md:3"
   },
   {
     "fact": "operit-proxy-local 负责本机类型化代理与业务分发",
-    "ref": "docs/core-node-space-binding-architecture.md:461"
+    "ref": "core/CRATE_BOUNDARIES.md:45"
   },
   {
-    "fact": "架构文档 §8 表格中的 runtime/application 负责单节点业务运行时、模型工具循环与 handoff",
-    "ref": "docs/core-node-space-binding-architecture.md:462"
+    "fact": "runtime/application 的 OperitApplication 拥有 HostManager 与聊天运行时，是单节点业务运行时本体",
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:108"
   },
   {
-    "fact": "架构文档 §8 表格中的 application/core 负责组装 Core、Proxy、Node 与 Host 的应用树",
-    "ref": "docs/core-node-space-binding-architecture.md:463"
+    "fact": "application/core 的 CoreApplication 组装 Core、Proxy、Node 与 Host 的应用树",
+    "ref": "core/crates/application/core/src/lib.rs:70"
   },
   {
-    "fact": "架构文档 §8 的 node/peer-link 对应当前 crate operit-peer-link",
+    "fact": "node/peer-link 目录对应当前 crate operit-peer-link",
     "ref": "core/crates/node/peer-link/Cargo.toml:2"
   },
   {
-    "fact": "架构文档 §8 的 node/runtime 对应当前 crate operit-node-runtime",
+    "fact": "node/runtime 目录对应当前 crate operit-node-runtime",
     "ref": "core/crates/node/runtime/Cargo.toml:2"
   },
   {
-    "fact": "架构文档 §8 的 runtime/application 对应当前 crate operit-runtime",
+    "fact": "runtime/application 目录对应当前 crate operit-runtime",
     "ref": "core/crates/runtime/application/Cargo.toml:2"
   },
   {
-    "fact": "架构文档 §8 的 application/core 对应当前 crate operit-core-application",
+    "fact": "application/core 目录对应当前 crate operit-core-application",
     "ref": "core/crates/application/core/Cargo.toml:2"
   },
   {
@@ -337,7 +337,7 @@
   },
   {
     "fact": "operit-plugin-theme 只含运行时无关的 theme v1 schema；只依赖公共生态 crate；不做 I/O、Host 调用、运行时启动、插件执行、持久化或主题应用",
-    "ref": "core/CRATE_BOUNDARIES.md:20"
+    "ref": "core/CRATE_BOUNDARIES.md:21"
   },
   {
     "fact": "operit-tools 是工具系统，含内置工具、ToolPkg、MCP、skill 包、权限感知工具注册、包生命周期管理、工具执行元数据与工具侧运行时支持 trait",
@@ -361,7 +361,7 @@
   },
   {
     "fact": "operit-proxy-local 是构建时代理生成与本地分发，扫描选定公共面并生成 Rust 与 Dart 代理代码",
-    "ref": "core/CRATE_BOUNDARIES.md:44"
+    "ref": "core/CRATE_BOUNDARIES.md:45"
   },
   {
     "fact": "operit-link 提供传输协议与 client/server 原语",
@@ -385,7 +385,7 @@
   },
   {
     "fact": "runtime 可依赖全部子 crate；子 crate 不得依赖 operit-runtime",
-    "ref": "core/CRATE_BOUNDARIES.md:66"
+    "ref": "core/CRATE_BOUNDARIES.md:65"
   },
   {
     "fact": "operit-plugin-sdk 只依赖公共生态 crate",
@@ -429,7 +429,7 @@
   },
   {
     "fact": "operit-proxy-edge 是 Edge Service 的类型化投影；operit-edge-contract 只含稳定 Edge 地址，远端载体无需导入本地 Edge Node 即可使用同一契约",
-    "ref": "core/CRATE_BOUNDARIES.md:184"
+    "ref": "core/CRATE_BOUNDARIES.md:183"
   },
   {
     "fact": "两个 proxy crate 都不拥有运行时行为、host 实现、provider 逻辑、工具逻辑或存储",

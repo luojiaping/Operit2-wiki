@@ -97,95 +97,95 @@
   },
   {
     "fact": "ensureQuickPluginCreatorBundledSkill 在 PackageBuilder 技能不存在时导入它，已存在则直接返回。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:423"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:426"
   },
   {
     "fact": "readSkillContent 读取已安装技能的 SKILL.md 文件内容。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:438"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:441"
   },
   {
     "fact": "getSkillSystemPrompt 生成的提示词以 Using package (Skill): {技能名} 与 Use Time 开头，并写明执行策略与描述。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:456"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:459"
   },
   {
     "fact": "提示词包含 SKILL.md 路径与技能目录。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:464"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:467"
   },
   {
     "fact": "提示词包含技能目录的目录树与 SKILL.md 全文。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:472"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:475"
   },
   {
     "fact": "`deleteSkill` 接收 `sqlite` 运行时 SQLite Host，通过 `extensionStore()` 删除 `skill` 记录，返回删除是否成功。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:484"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:487"
   },
   {
     "fact": "导入技能压缩包时先解压到技能根目录父目录下的 .import_tmp_{uuid} 暂存目录。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:512"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:515"
   },
   {
     "fact": "导入完成后删除临时目录。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:528"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:531"
   },
   {
     "fact": "导入时压缩包内只有一个子目录，则以它为搜索根。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:550"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:553"
   },
   {
     "fact": "导入时可指定压缩包内的子目录作为搜索起点。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:555"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:558"
   },
   {
     "fact": "safeChildPath 只接受 Normal 路径组件，其他组件报错 Invalid import path。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:922"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:945"
   },
   {
     "fact": "导入时先找搜索根下的直接 SKILL.md，找不到则递归查找整个子树。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:892"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:915"
   },
   {
     "fact": "递归查找不到 SKILL.md 时，导入报错 No SKILL.md found in the imported zip。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:572"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:575"
   },
   {
     "fact": "导入的技能名优先取 SKILL.md 元数据的 name。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:629"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:632"
   },
   {
     "fact": "导入命名都为空时用 skill 作为目录名。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:648"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:651"
   },
   {
     "fact": "导入目标已存在同名技能时报错 Skill already exists in an installation location。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:655"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:658"
   },
   {
     "fact": "解析技能元数据时先读开头的 --- frontmatter 块。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:724"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:747"
   },
   {
     "fact": "frontmatter 中 name 或 description 缺失时，扫描文件前 40 行补齐。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:733"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:756"
   },
   {
     "fact": "导入打包技能资产时，相对路径只接受 Normal 组件，否则报错 Invalid plugin type asset path。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:776"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:799"
   },
   {
     "fact": "写入打包技能前，先把旧技能目录移入 previous 备份，再把准备好的新目录移入原位。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:360"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:363"
   },
   {
     "fact": "目录树文本按文件在前、目录在后排序，同类按名称不区分大小写排序。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:807"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:830"
   },
   {
     "fact": "解压 zip 时拒绝 enclosed_name 为空的条目，报错 Zip entry is outside target dir。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:839"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:862"
   },
   {
     "fact": "技能根目录取自 paths.skills_dir()。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:698"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:701"
   },
   {
     "fact": "`MCPManager` 状态按运行时存储属主隔离，`INSTANCES` 为 `OnceLock` 注册表。",
@@ -481,7 +481,7 @@
   },
   {
     "fact": "指定子目录导入时找不到 SKILL.md，报错 No SKILL.md found in the selected import path。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:570"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:573"
   },
   {
     "fact": "MCPManager 使用 mcp_runtime::plugins 的 MCPBridgeClient 与 MCP 服务器通信。",
@@ -497,7 +497,7 @@
   },
   {
     "fact": "命中技能时，激活返回 `getSkillSystemPrompt` 生成的指令提示词。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:448"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:451"
   },
   {
     "fact": "激活经 `usePackage` 执行。",

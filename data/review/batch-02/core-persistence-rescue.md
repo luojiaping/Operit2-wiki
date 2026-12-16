@@ -2,7 +2,7 @@
 title: 持久化——数据救援
 module: core
 platforms: [all]
-sources: [core/crates/persistence/rescue/src/lib.rs, core/crates/persistence/rescue/src/archive.rs, core/crates/persistence/rescue/src/secrets.rs, docs/data-rescue.md]
+sources: [core/crates/persistence/rescue/src/lib.rs, core/crates/persistence/rescue/src/archive.rs, core/crates/persistence/rescue/src/secrets.rs, hosts/common/operit-host-data-rescue/src/lib.rs, hosts/web/src/data_rescue.rs, core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs]
 date: 2026-11-11
 ---
 
@@ -16,7 +16,7 @@ date: 2026-11-11
 - 恢复前对每个 payload 逐条调用 `read_payload` 验证（core/crates/persistence/rescue/src/archive.rs:212）
 - 恢复先暂存全部文件，再由 `commit_restore` 一次发布（core/crates/persistence/rescue/src/lib.rs:224）
 - 本 crate 不区分平台：布局由 Host 的 `layout` 提供（core/crates/persistence/rescue/src/lib.rs:72）
-- 上游文档称原生布局为 `operit.files.v1`、浏览器布局为 `operit.browser.v1`（docs/data-rescue.md:20）
+- 原生 Host 布局为 `operit.files.v1`（hosts/common/operit-host-data-rescue/src/lib.rs:673），浏览器布局为 `operit.browser.v1`（hosts/web/src/data_rescue.rs:60）
 - 导出与检查逻辑已抽到与常规快照共享的 `archive` 模块，便携密钥由 `secrets` 模块处理（core/crates/persistence/rescue/src/archive.rs:15）（core/crates/persistence/rescue/src/secrets.rs:15）
 
 ## AI 速览
@@ -127,8 +127,8 @@ date: 2026-11-11
 
 ### 共享模块
 
-- 导出与检查的 ZIP 读写、清单校验与 payload 校验由 `archive` 模块提供，与常规快照共享（core/crates/persistence/rescue/src/archive.rs:15）（docs/data-rescue.md:22）
-- 常规快照用 `operit.runtime.v1` 布局，范围仍是运行时目录加 `system/host-secrets.json`（docs/data-rescue.md:22）
+- 导出与检查的 ZIP 读写、清单校验与 payload 校验由 `archive` 模块提供，与常规快照共享（core/crates/persistence/rescue/src/archive.rs:15）（core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs:64）
+- 常规快照用 `operit.runtime.v1` 布局（core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs:14），范围仍是运行时目录（core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs:58）加 `system/host-secrets.json`（core/crates/persistence/rescue/src/secrets.rs:7）
 - 便携密钥只有两个注册键：`operit.preferences.encryption_key.v1` 与 `market.github-oauth-pending`（core/crates/persistence/rescue/src/secrets.rs:8）
 - 导出只读已注册密钥，导入先验密钥再精确替换（core/crates/persistence/rescue/src/secrets.rs:15）（core/crates/persistence/rescue/src/secrets.rs:70）
 
@@ -193,4 +193,5 @@ date: 2026-11-11
 ## 来源
 
 - `core/crates/persistence/rescue/src/lib.rs` — seed，381 行，已全读；`archive.rs`（345 行）与 `secrets.rs`（162 行）为同 crate 新模块，事实引用均出自这三个文件。
-- `docs/data-rescue.md` — 交叉引用：上游文档描述各平台入口与布局；本页事实以 lib.rs 为准，文档中的布局名与入口不在本 crate 内定义。
+- `hosts/common/operit-host-data-rescue/src/lib.rs`（1185 行）与 `hosts/web/src/data_rescue.rs`（106 行）— 交叉引用：仅引用原生与浏览器布局定义行。
+- `core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs`（758 行）— 交叉引用：仅引用常规快照布局、范围与共享 `archive` 调用行。

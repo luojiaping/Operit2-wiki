@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15 22:42 UTC",
+  "updated": "2026-12-16 11:52 UTC",
   "entries": [
     {
       "id": "batch-00/outline",
@@ -1328,7 +1328,9 @@
       "md": "review/batch-07/sync-vfs.md",
       "facts": "review/batch-07/sync-vfs.facts.json",
       "lint": "review/batch-07/sync-vfs.lint.md",
-      "seed_files": [],
+      "seed_files": [
+        "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt"
+      ],
       "facts_count": 159,
       "refs_valid": "",
       "critic": "",
@@ -1494,7 +1496,7 @@
       "facts_count": 79,
       "refs_valid": "",
       "critic": "",
-      "summary": "Edge 统一验收与 V1 收尾记录：统一验收入口、SDK 全功能测试与 8 种组合依赖审计、固件容量阻塞修复及不代表真机通过的验收边界；README 引用按上游 0f08fd43 核验（:53→:57），其余内容仍按基线 d0ddc24。",
+      "summary": "Edge 统一验收与 V1 收尾记录：统一验收入口、SDK 全功能测试与 8 种组合依赖审计、固件容量阻塞修复及不代表真机通过的验收边界；README 引用按上游 0f08fd43 核验（:53→:57），其余内容仍按基线 7fbfa2b。",
       "updated": "2026-12-16"
     },
     {
@@ -2066,7 +2068,11 @@
       "md": "review/batch-11/troubleshoot-mobile.md",
       "facts": "review/batch-11/troubleshoot-mobile.facts.json",
       "lint": "review/batch-11/troubleshoot-mobile.lint.md",
-      "seed_files": [],
+      "seed_files": [
+        "apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt",
+        "apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootShell.kt",
+        "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPrivilegeAuthorization.kt"
+      ],
       "facts_count": 88,
       "refs_valid": "",
       "critic": "",

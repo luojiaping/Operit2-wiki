@@ -521,11 +521,11 @@
  },
  {
   "fact": "Host 参数含循环引用时抛 `TypeError`",
-  "ref": "hosts/web/src/javascript_promises.js:37"
+  "ref": "hosts/web/src/javascript_promises.js:36"
  },
  {
   "fact": "`ByteArray` 参数经 `transferValue` 转移底层的 buffer",
-  "ref": "hosts/web/src/javascript_promises.js:85"
+  "ref": "hosts/web/src/javascript_promises.js:84"
  },
  {
   "fact": "异步绑定要求作用域为字符串",
@@ -537,11 +537,11 @@
  },
  {
   "fact": "`settle` 在调用完成处理前先从待处理表删除请求",
-  "ref": "hosts/web/src/javascript_promises.js:135"
+  "ref": "hosts/web/src/javascript_promises.js:133"
  },
  {
   "fact": "`cancel` 以 JavaScript execution was cancelled 拒绝该作用域的待处理 Promise",
-  "ref": "hosts/web/src/javascript_promises.js:145"
+  "ref": "hosts/web/src/javascript_promises.js:143"
  },
  {
   "fact": "`__operitHostPromiseRegistry` 冻结后提供 `binding`、`scopedBinding`、`syncBinding`、`snapshotResult`、`settle`、`cancel`",

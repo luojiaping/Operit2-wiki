@@ -2,19 +2,19 @@
 title: 事务模型与同步契约
 module: sync
 platforms: [all]
-sources: [3]
+sources: [6]
 date: 2026-11-11
 ---
 
 ## 概述
 
-- 业务修改以事务为单位原子提交，由后来修改生效，最终同步后两个文件一致。`docs/transaction-sync-contract.md:6`
+- 业务修改以事务为单位原子提交，由后来修改生效，最终同步后两个文件一致。`docs/transaction-sync-contract.md:5`
 - 文档将 f 定义为 DataStore、SQL 与 File 三类载体的带类型标记并集。`docs/transaction-model.md:6`
 - 代码的 `Backend` 只有 `DataStore` 与 `Sql` 两项，未含 File。`core/crates/persistence/store/src/Transaction.rs:118`
 - `Transaction` 的字段为 `id`、`revision`、`target` 与 `edits`。`core/crates/persistence/store/src/Transaction.rs:359`
 - `Transaction` 的 `backend` 恒返回 `Sql`，事务自身始终是 SQL 数据。`core/crates/persistence/store/src/Transaction.rs:368`
-- `merge` 将两端事务按统一顺序和规则计算为一致的业务状态。`docs/transaction-sync-contract.md:20`
-- 同步总览与参与节点见 [[sync-overview|同步总览：Space 持久化同步]]。`docs/transaction-model.md:189`
+- `merge` 将两端事务按统一顺序和规则计算为一致的业务状态。`docs/transaction-sync-contract.md:19`
+- 同步总览与参与节点见 [[sync-overview|同步总览：Space 持久化同步]]。`docs/sync-architecture.md:1`
 
 ## AI 速览
 
@@ -53,12 +53,12 @@ date: 2026-11-11
 - 文档定义 `X[k]=(x,r)` 表示位置 k 的值为 x、业务修订为 r，`†` 表示保留删除事实。`docs/transaction-model.md:24`
 - 文档定义 `α` 是记录 ID 到规范 ID 的持久映射，`\nu_X` 是 X 的快照版本，`↝` 表示经处理后到达的状态。`docs/transaction-model.md:25`
 - 文档将完整状态写为 `A=(O,V,\rho,D,\alpha,\sigma,\Delta)`，检查点另保存精确的历史覆盖集合 K。`docs/transaction-model.md:29`
-- 文档将 `Transaction.rs` 列为事务模型的实现入口。`docs/transaction-model.md:189`
-- 契约定义数据接口 f 为 DataStore 和 SQL 共有的逻辑访问与变换接口，暴露路径、归属、字段和值以及设置、删除、增量操作语义。`docs/transaction-sync-contract.md:14`
-- 契约定义事务为以 SQL 记录承载的一组原子修改，含固定身份、顺序、目标和操作。`docs/transaction-sync-contract.md:15`
-- 契约定义修改顺序为因果上后发生的修改排在后面，并发修改按统一逻辑时间和稳定身份排序。`docs/transaction-sync-contract.md:16`
-- 契约定义 `merge rule` 为数据所属模块声明的合并策略，包括冲突、删除、内容判同和引用处理。`docs/transaction-sync-contract.md:22`
-- 契约定义事务合并为用等价的较新事务或完整基线替代已覆盖历史，持久保存覆盖身份后删除旧 payload。`docs/transaction-sync-contract.md:21`
+- Transaction 模块由 store 入口以 `pub mod Transaction` 公开声明，路径指向 Transaction.rs。`core/crates/persistence/store/src/lib.rs:23`
+- 契约定义数据接口 f 为 DataStore、SQL 和普通文件共有的逻辑访问与变换接口，暴露路径、归属、字段和值以及设置、删除、增量操作语义。`docs/transaction-sync-contract.md:13`
+- 契约定义事务为以 SQL 记录承载的一组原子修改，含固定身份、顺序、目标和操作。`docs/transaction-sync-contract.md:14`
+- 契约定义修改顺序为因果上后发生的修改排在后面，并发修改按统一逻辑时间和稳定身份排序。`docs/transaction-sync-contract.md:15`
+- 契约定义 `merge rule` 为数据所属模块声明的合并策略，包括冲突、删除、内容判同和引用处理。`docs/transaction-sync-contract.md:21`
+- 契约定义事务合并为用等价的较新事务或完整基线替代已覆盖历史，持久保存覆盖身份后删除旧 payload。`docs/transaction-sync-contract.md:20`
 - `newer` 在同一来源设备内比较 `sequence`，否则按 `Revision` 的全序比较。`core/crates/persistence/store/src/Transaction.rs:47`
 - `verify_original` 在同身份原文不一致时返回 `Conflicting immutable transaction` 错误。`core/crates/persistence/store/src/Transaction.rs:55`
 - `ordered` 按身份去重并按业务顺序排序，返回统一顺序的事务序列。`core/crates/persistence/store/src/Transaction.rs:71`
@@ -75,15 +75,15 @@ date: 2026-11-11
 - Data 的 apply_edit 对 ReplaceRecords 按整组命名空间保存范围版本。`core/crates/persistence/store/src/Transaction.rs:597`
 - 已有更新的祖先范围版本时，较旧的写入被跳过。`core/crates/persistence/store/src/Transaction.rs:633`
 - Increment 要求整数且不溢出，否则返回错误。`core/crates/persistence/store/src/Transaction.rs:257`
-- 契约要求乱序、重复到达或离线修改按统一顺序合并，每个事务效果计入一次。`docs/transaction-sync-contract.md:32`
-- 契约要求同一字段先赋值 A 再赋值 AB 时保留 AB 的原身份和顺序，删除被覆盖的 A。`docs/transaction-sync-contract.md:34`
-- 契约要求旧事务同时修改 x、y 而新事务仅覆盖 x 时，y 仍有效，旧事务整体保留。`docs/transaction-sync-contract.md:35`
+- 契约要求乱序、重复到达或离线修改按统一顺序合并，每个事务效果计入一次。`docs/transaction-sync-contract.md:31`
+- 契约要求同一字段先赋值 A 再赋值 AB 时保留 AB 的原身份和顺序，删除被覆盖的 A。`docs/transaction-sync-contract.md:33`
+- 契约要求旧事务同时修改 x、y 而新事务仅覆盖 x 时，y 仍有效，旧事务整体保留。`docs/transaction-sync-contract.md:34`
 - Data 含 `revision`，记录文件最后业务修改的顺序。`core/crates/persistence/store/src/Transaction.rs:387`
 - Data 含 `deleted` 与 `aliases`，`deleted` 记录删除事实，`aliases` 记录身份映射。`core/crates/persistence/store/src/Transaction.rs:391`
 - Data 含 `versions` 与 `additions`，`versions` 记录各修改范围的优先级，`additions` 记录尚需保留的增量贡献。`core/crates/persistence/store/src/Transaction.rs:394`
-- 契约定义 preference 迁移为格式迁移，转换同一数据集内部的字段、类型和编码，例如 `name → displayName`。`docs/transaction-sync-contract.md:17`
-- 契约定义 layout 迁移为归属迁移，移动路径、转交模块或明确退休旧来源，本机持有执行进度。`docs/transaction-sync-contract.md:18`
-- 契约定义 SQL 迁移为格式迁移，转换表结构及行的表示，数据库结构版本与业务修改版本分别记录。`docs/transaction-sync-contract.md:19`
+- 契约定义 preference 迁移为格式迁移，转换同一数据集内部的字段、类型和编码，例如 `name → displayName`。`docs/transaction-sync-contract.md:16`
+- 契约定义 layout 迁移为归属迁移，移动路径、转交模块或明确退休旧来源，本机持有执行进度。`docs/transaction-sync-contract.md:17`
+- 契约定义 SQL 迁移为格式迁移，转换表结构及行的表示，数据库结构版本与业务修改版本分别记录。`docs/transaction-sync-contract.md:18`
 - `rename_field` 在目标字段已存在时返回 `Field destination exists` 错误。`core/crates/persistence/store/src/Transaction.rs:760`
 - `Migrations` 的 `resolve_path` 沿 layout 路由链解析当前路径，成环时返回 `Layout migration cycle` 错误。`core/crates/persistence/store/src/Transaction.rs:1087`
 - Migrations 的 `migrate_data` 按步骤应用格式规则并迁移数据。`core/crates/persistence/store/src/Transaction.rs:1099`
@@ -93,9 +93,9 @@ date: 2026-11-11
 - 来源版本高于当前版本时返回 `Pending future layout/format` 错误。`core/crates/persistence/store/src/Transaction.rs:1129`
 - 格式迁移规则按来源 `format` 到当前 `format` 逐版本选取。`core/crates/persistence/store/src/Transaction.rs:1133`
 - Data 的 `relocate` 按新路径改写 `aliases` 中的身份映射并替换 `owner.path`。`core/crates/persistence/store/src/Transaction.rs:443`
-- 契约要求收到未来格式时原文进入待处理，升级就绪后应用。`docs/transaction-sync-contract.md:41`
-- 契约要求旧路径事务晚到时按 layout 映射交给当前归属。`docs/transaction-sync-contract.md:42`
-- 契约要求同一规则通过 f 作用于 DataStore、业务 SQL 及 SQL 事务视图。`docs/transaction-sync-contract.md:67`
+- 契约要求收到未来格式时原文进入待处理，升级就绪后应用。`docs/transaction-sync-contract.md:40`
+- 契约要求旧路径事务晚到时按 layout 映射交给当前归属。`docs/transaction-sync-contract.md:41`
+- 同一规则经共同 f 表示 `Form` 作用于完整数据与 SQL 事务效果，Data 与 Transaction 均实现该接口。`core/crates/persistence/store/src/Transaction.rs:1936`
 - `Form` 要求实现 `migrate` 与 `apply_rule`。`core/crates/persistence/store/src/Transaction.rs:1936`
 - `Data` 实现 `Form`。`core/crates/persistence/store/src/Transaction.rs:1940`
 - `Transaction` 实现 `Form`。`core/crates/persistence/store/src/Transaction.rs:1948`
@@ -131,7 +131,7 @@ date: 2026-11-11
 - 提交快照时以 `token` 做 CAS，当前 `token` 与期望不符时返回 `false`。`core/crates/persistence/store/src/Transaction.rs:1872`
 - `covered_by_initialization` 按初始化覆盖表判断操作是否已被封存。`core/crates/persistence/store/src/Transaction.rs:1927`
 - `operation_digest` 对事务引用返回其内容哈希，否则对事务操作做摘要。`core/crates/persistence/store/src/Transaction.rs:63`
-- 契约要求同版本、本轮增量已交换且比较未过期、内容仍不同时判为同步错误，选权威快照覆盖并再次比较。`docs/transaction-sync-contract.md:54`
+- 契约要求同版本、本轮增量已交换且比较未过期、内容仍不同时判为同步错误，选权威快照覆盖并再次比较。`docs/transaction-sync-contract.md:53`
 - Transaction.rs 声明 `transaction/Compaction.rs` 为 `compaction` 模块。`core/crates/persistence/store/src/Transaction.rs:41`
 
 ## 关键符号
@@ -208,7 +208,10 @@ date: 2026-11-11
 
 ## 来源
 
-- `docs/transaction-model.md`
-- `docs/transaction-sync-contract.md`
-- `core/crates/persistence/store/src/Transaction.rs`
-- 否定性结论核验方法（2026-11-16，基线 AAswordman/Operit2 @ 59de537f6）：对 `Transaction.rs` 全文 grep `File`，命中 1385、1388、1584、1585 四行代码——1385–1388 行为新增的 `transaction/FileIndex.rs` 模块声明与 `FileSource` 重导出（`full` 特性门控，232 行，以 `sync_file_sources` 表为内容哈希建 live 文件索引，仅作 blob 引用来源）；1584–1585 行为 `RuntimeFileSyncStore::requiredBlob`／`readSqlInitialization`（为 SQL 初始化 blob 的文件同步仓储暂存引用）。`Backend` 枚举仍只有 `DataStore` 与 `Sql` 两项，无文件载体分支；全文 grep `merge` 与 `equivalence`（不区分大小写）均为 0 命中，文档的 M 合并、迁移等价式逐步校验、J 检查点合并、`resume_m`、`readOptional`、内容判同在本文件内无对应函数，合并相关逻辑在 transaction/Compaction.rs（如 superseded :211），不在本文件内；全文 grep `export` 仅命中 1250 行注释，导出范围 `e_X`／`ê_X`（docs/transaction-model.md:27）在本文件内无对应实现；全文 grep `retire` 仅命中 1576、1577、1614、1658 行快照提交的 retire 回调，layout 退休映射为空效果 m_L(T)=ε（docs/transaction-model.md:71；docs/transaction-sync-contract.md:43、:65）在本文件内无对应实现。
+- docs/transaction-model.md（187 行）
+- docs/transaction-sync-contract.md（56 行）
+- docs/sync-architecture.md（23 行）
+- core/crates/persistence/store/src/Transaction.rs（1971 行）
+- core/crates/persistence/store/src/lib.rs（93 行）
+- core/crates/persistence/store/src/transaction/SqlState.rs（695 行）
+- 否定性结论核验方法（第57轮对新基线 7fbfa2b 实测）：对 Transaction.rs 全文 grep File，命中 1474、1477、1815、1816 四行——1474–1477 行为 transaction/FileIndex.rs 模块声明与 FileSource 重导出（full 特性门控，267 行，以 sync_file_sources 表为内容哈希建 live 文件索引，仅作 blob 引用来源）；1815–1816 行为 RuntimeFileSyncStore 的 requiredBlob／readSqlInitialization 调用（为 SQL 初始化 blob 的文件同步仓储暂存引用）。Backend 枚举仍只有 DataStore 与 Sql 两项，无文件载体分支；全文 grep merge 为 0 命中，equivalence 仅命中 1536、1554 两行注释，文档的 M 合并、迁移等价式逐步校验、J 检查点合并、resume_m、readOptional、内容判同在本文件内无对应函数，合并相关逻辑在 transaction/Compaction.rs（如 superseded 在 212 行），不在本文件内；全文 grep export 仅命中注释，导出范围记号在本文件内无对应实现；全文 grep retire 仅命中快照提交的 retire 回调，layout 退休映射为空效果在本文件内无对应实现。原契约文档的细节节与事务模型文档的实现入口行已在新基线删除，相关事实已改锚源码。

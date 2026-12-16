@@ -184,452 +184,452 @@
     "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:439"
   },
   {
-    "fact": "文档写明：`space_join::refresh` 校验审批结果并导入成员、身份和拓扑，发布 `Joined`。",
-    "ref": "docs/device-space-large-sync-progress.md:5"
+    "fact": "加入刷新校验审批结果并导入成员、身份和拓扑，发布 `Joined` 状态，之后调用加入后钩子。",
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1332"
   },
   {
-    "fact": "文档写明：修复前，Full Core 的 `RuntimeRemoteLinkService::afterJoined` 直接等待 `synchronizeReachablePeer`，失败只写日志。",
-    "ref": "docs/device-space-large-sync-progress.md:6"
+    "fact": "修复前，Full Core 的 afterJoined 直接等待 `synchronizeReachablePeer`，失败只写日志；现在只调度后台同步。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:514"
   },
   {
-    "fact": "文档写明：常驻同步服务由持久化变更、连接变化、每两秒的文件扫描唤醒。",
-    "ref": "docs/device-space-large-sync-progress.md:6"
+    "fact": "常驻同步服务由持久化变更、连接变化和工作区文件扫描唤醒；扫描活跃间隔由 `WORKSPACE_SCAN_ACTIVE_INTERVAL_MS` 定为 2 秒，空闲时退避至 5 秒。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:53"
   },
   {
-    "fact": "文档写明：常驻服务 `synchronizeOnce` 先交换空间投影，再通过 change gate 对可达成员执行权限交换、设备偏好交换、版本检查和业务同步。",
-    "ref": "docs/device-space-large-sync-progress.md:7"
+    "fact": "常驻服务 `synchronizeOnce` 先交换空间投影，再通过 change gate 对可达成员执行权限交换、设备偏好交换、版本检查和业务同步。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:404"
   },
   {
-    "fact": "文档写明：业务同步要求两端都有存储权限。",
-    "ref": "docs/device-space-large-sync-progress.md:7"
+    "fact": "业务同步要求两端都是获授权的存储提供者，由 `storageReplicationAllowed` 检查。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:712"
   },
   {
-    "fact": "文档写明：`synchronizeDomains` 比较 receipt，合并双向差异，按操作数和传输字节分页；先补齐引用文件，再向两端提交操作。",
-    "ref": "docs/device-space-large-sync-progress.md:8"
+    "fact": "`synchronizeDomains` 比较两端 receipt，合并双向差异，按操作数和传输字节分页；先补齐引用文件，再向两端提交操作。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:932"
   },
   {
-    "fact": "文档写明：文件按 64 KiB 分块，关闭传输后再次检查文件是否落盘。",
-    "ref": "docs/device-space-large-sync-progress.md:8"
+    "fact": "文件 blob 按 `SYNC_BLOB_CHUNK_BYTES` 分块（当前 1 MiB），最多 8 路并发传输；传输后再次检查两端是否落盘。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:34"
   },
   {
-    "fact": "文档写明：每轮最多 64 页。",
-    "ref": "docs/device-space-large-sync-progress.md:9"
+    "fact": "每轮分页上限为 `MAX_SYNC_PAGES_PER_PASS`，当前 64 页。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:45"
   },
   {
-    "fact": "文档写明：接收成功不等于业务应用成功；receipt 中的 pending、errors 和缺失文件留给后续轮次。",
-    "ref": "docs/device-space-large-sync-progress.md:9"
+    "fact": "接收成功不等于业务应用成功；receipt 中的 `pending`、`errors` 和缺失文件留给后续轮次。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:904"
   },
   {
-    "fact": "文档写明：UI 的 `deviceSpaceSnapshotFlow` 只有成员和拓扑，没有同步执行信息。",
-    "ref": "docs/device-space-large-sync-progress.md:10"
+    "fact": "UI 的 `deviceSpaceSnapshotFlow` 只有成员和拓扑，没有同步执行信息。",
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:430"
   },
   {
-    "fact": "文档写明：修复前，独立创建的 facade 会创建独立的同步状态，首次同步与常驻同步没有共用 gate。",
-    "ref": "docs/device-space-large-sync-progress.md:10"
+    "fact": "修复前，独立创建的 facade 会创建独立的同步状态，首次同步与常驻同步没有共用 gate；现在同一节点复用共享状态。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:190"
   },
   {
-    "fact": "文档写明：此链路同时覆盖首次加入、离线后积累的大批增量、路由切换和失败恢复；展示条件不依赖是否首次加入。",
-    "ref": "docs/device-space-large-sync-progress.md:14"
+    "fact": "同一条同步链路覆盖首次加入、离线后积累的大批增量、路由切换和失败恢复，唤醒原因合并进同一 worker（`scheduleSynchronization`）；展示条件不依赖是否首次加入。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1380"
   },
   {
-    "fact": "文档写明：离线成员继续通过原有可达性检查跳过，失败遵循原有指数退避。",
-    "ref": "docs/device-space-large-sync-progress.md:14"
+    "fact": "离线成员继续通过可达性检查跳过，失败遵循指数退避（`peerFullSyncBackoffMs`，2 秒起、上限 60 秒）。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:111"
   },
   {
-    "fact": "文档写明：一个 CoreNode 共享一个同步服务状态；后台同步、加入后的唤醒及路由切换前的同步使用相同 gate，同一对端串行执行。",
-    "ref": "docs/device-space-large-sync-progress.md:15"
+    "fact": "一个 `CoreNode` 共享一个同步服务状态；后台同步、加入后的唤醒及路由切换前的同步使用相同 gate，同一对端串行执行。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:190"
   },
   {
-    "fact": "文档写明：加入完成只唤醒原有后台调度，不等待业务数据全部同步后才向界面返回。",
-    "ref": "docs/device-space-large-sync-progress.md:16"
+    "fact": "加入完成只唤醒后台调度（`scheduleSynchronization`），不等待业务数据全部同步后才向界面返回。",
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1575"
   },
   {
-    "fact": "文档写明：同步过程直接产生状态：检查差异、交换记录、传输文件、等待重试、完成。",
-    "ref": "docs/device-space-large-sync-progress.md:17"
+    "fact": "同步状态为 `Syncing` / `Waiting` / `Completed`，阶段为检查差异、交换记录、传输文件。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:8"
   },
   {
-    "fact": "文档写明：状态流独立于拓扑流，避免进度更新触发拓扑和权限重新加载。",
-    "ref": "docs/device-space-large-sync-progress.md:17"
+    "fact": "同步进度流 `spaceSyncProgressFlow` 独立于拓扑流，避免进度更新触发拓扑和权限重新加载。",
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:378"
   },
   {
-    "fact": "文档写明：隐藏任务只保留本地计数；等待同步结果的同时竞争一个延时，快任务完成即取消延时，不为每次小同步留下独立定时任务。",
-    "ref": "docs/device-space-large-sync-progress.md:17"
+    "fact": "隐藏任务只保留本地计数；等待同步结果的同时竞争一个揭示延时（`revealDelayMs`），快任务完成即取消延时，不为每次小同步留下独立定时任务。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:551"
   },
   {
-    "fact": "文档写明：一次任务跨多个分页轮次及失败重试；到达页数上限、重复页、业务 pending 或错误均不能标记完成。",
-    "ref": "docs/device-space-large-sync-progress.md:18"
+    "fact": "一次任务跨多个分页轮次及失败重试；到达页数上限、重复页、业务 pending 或错误均不能标记完成，结束时仍有 `pendingRecords` 则置为等待。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:361"
   },
   {
-    "fact": "文档写明：双向文件传输共用一段分块循环，保留逐块权限检查和落盘校验。",
-    "ref": "docs/device-space-large-sync-progress.md:19"
+    "fact": "双向文件传输共用 `transferBlobs` 分批循环，逐批检查存储权限，传输后校验落盘。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1265"
   },
   {
-    "fact": "文档写明：统计已确认交换的记录与实际发送的文件字节；当前文件有真实大小才能显示比例，没有总量时不构造总体百分比。",
-    "ref": "docs/device-space-large-sync-progress.md:19"
+    "fact": "统计已确认交换的记录（`exchangedRecords`）与实际发送的文件字节（`transferredBytes`）；当前文件有真实大小才能显示比例，没有总量时不构造总体百分比。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:21"
   },
   {
-    "fact": "文档写明：字节统计表示传输量，重传也计入。",
-    "ref": "docs/device-space-large-sync-progress.md:19"
+    "fact": "字节统计 `transferredBytes` 表示传输量，重传也计入。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:23"
   },
   {
-    "fact": "文档写明：服务仅在任务持续 3 秒，且达到 256 条交换记录、1 MiB 实际传输量或当前文件大小后发布可见进度。",
-    "ref": "docs/device-space-large-sync-progress.md:21"
+    "fact": "服务仅在任务持续 3 秒（`LARGE_SYNC_DELAY_MS`），且达到 256 条交换记录、1 MiB 实际传输量或当前文件大小后发布可见进度。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:55"
   },
   {
-    "fact": "文档写明：小同步的开始、批次和完成均不产生界面事件，也不额外统计全部待同步数据。",
-    "ref": "docs/device-space-large-sync-progress.md:21"
+    "fact": "小同步的开始、批次和完成均不产生界面事件（`flow` 只发布可见会话），也不额外统计全部待同步数据。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:97"
   },
   {
-    "fact": "文档写明：进度显示后跨轮次保留，完成后保留 3 秒；界面由根部 `RuntimeActivityOverlay` 统一订阅，页面切换不影响任务展示；仅完成收起使用定时器。",
-    "ref": "docs/device-space-large-sync-progress.md:21"
+    "fact": "进度显示后跨轮次保留，完成后保留约 3 秒；界面由 DeviceSpaceState 订阅同步进度流（`spaceSyncProgressFlow`），页面 attach/detach 管理订阅。",
+    "ref": "apps/flutter/app/lib/ui/common/device/DeviceSpaceState.dart:148"
   },
   {
-    "fact": "文档写明：权限撤销、成员退出或空间切换时清除不再适用的进度。",
-    "ref": "docs/device-space-large-sync-progress.md:22"
+    "fact": "权限撤销、成员退出或空间切换时，`retain` 清除不再属于当前空间与成员的进度。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:137"
   },
   {
-    "fact": "文档写明：验证范围要求 Rust 检查共享服务、任务跨轮次与重试、真实批次和文件统计、分页退出的 pending 语义。",
-    "ref": "docs/device-space-large-sync-progress.md:26"
+    "fact": "2026-10-25 验证范围要求 Rust 检查共享服务、任务跨轮次与重试、真实批次和文件统计、分页退出的 pending 语义。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:392"
   },
   {
-    "fact": "文档写明：Flutter 检查小同步静默、慢同步显示、文件进度、完成收起、重试、空间切换及与包加载共用的展开/折叠界面；客户端契约通过真实代理生成工具更新。",
-    "ref": "docs/device-space-large-sync-progress.md:26"
+    "fact": "2026-10-25 验证范围要求 Flutter 检查小同步静默、慢同步显示、文件进度、完成收起、重试、空间切换及与包加载共用的展开/折叠界面；客户端契约通过真实代理生成工具更新。",
+    "ref": "apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:16"
   },
   {
-    "fact": "2026-10-25 验证记录写明：`cargo check -p operit-proxy-local` 通过，使用原有生成器生成代理契约。",
-    "ref": "docs/device-space-large-sync-progress.md:30"
+    "fact": "2026-10-25 验证记录写明：cargo check -p operit-proxy-local 通过，使用原有生成器生成代理契约。",
+    "ref": "core/crates/proxy/local/Cargo.toml:2"
   },
   {
     "fact": "2026-10-25 验证记录写明：先前设置页方案通过 50 项 Flutter 测试；当前已替换为全局任务浮层，下方记录最终全局方案的验证结果。",
-    "ref": "docs/device-space-large-sync-progress.md:31"
+    "ref": "apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:16"
   },
   {
     "fact": "2026-10-25 验证记录写明：Rust 进度状态 4 项、原同步服务 8 项测试全部通过；连续 20 次小同步只收到初始空快照，没有进度事件。",
-    "ref": "docs/device-space-large-sync-progress.md:32"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:392"
   },
   {
     "fact": "2026-10-25 验证记录写明：设备空间行为回归 97 项中 95 项通过、2 项失败；最终全局方案已改为即使超过三秒仍保持静默，重建 facade 复用同一个 gate。",
-    "ref": "docs/device-space-large-sync-progress.md:33"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:190"
   },
   {
-    "fact": "2026-10-25 验证记录写明：两项失败为 `doctor_detects_quarantines_and_selfchecks_damaged_lines` 和 `target_space_change_does_not_block_withdrawal_of_an_old_request`。",
-    "ref": "docs/device-space-large-sync-progress.md:34"
+    "fact": "2026-10-25 验证记录写明：两项失败为 `doctor_detects_quarantines_and_selfchecks_damaged_lines` 和 target_space_change_does_not_block_withdrawal_of_an_old_request。",
+    "ref": "core/crates/node/runtime/tests/device_space/doctor.rs:42"
   },
   {
-    "fact": "2026-10-25 验证记录写明：在隔离的 `6c1fa579` 源码副本上复用相同依赖、单独编译并运行，两项失败均在原断言失败，确认不由本次同步修改引入。",
-    "ref": "docs/device-space-large-sync-progress.md:34"
+    "fact": "2026-10-25 验证记录写明：在隔离的 6c1fa579 源码副本上复用相同依赖、单独编译并运行，两项失败均在原断言失败，确认不由本次同步修改引入。",
+    "ref": "core/crates/node/runtime/tests/device_space/doctor.rs:42"
   },
   {
-    "fact": "2026-10-25 验证记录写明：当前 macOS 测试链接需要显式补充本地模型依赖的 Accelerate，命令为 `cargo rustc -p operit-node-runtime --lib --profile test -- -l framework=Accelerate`，随后运行生成的测试程序；没有修改项目链接配置。",
-    "ref": "docs/device-space-large-sync-progress.md:35"
+    "fact": "2026-10-25 验证记录写明：当时 macOS 测试链接需要显式补充本地模型依赖的 Accelerate（cargo rustc 追加 -l framework=Accelerate），随后运行生成的测试程序；没有修改项目链接配置。",
+    "ref": "hosts/common/operit-host-local-inference/build.rs:192"
   },
   {
-    "fact": "2026-10-25 验证记录写明：原有 `check_structure.py` 因 `coverage.json` 与测试清单不一致而失败；本次未新增或重命名该目录的测试用例，也未修改原有清单。",
-    "ref": "docs/device-space-large-sync-progress.md:36"
+    "fact": "2026-10-25 验证记录写明：原有 check_structure.py 因 `coverage.json` 与测试清单不一致而失败；本次未新增或重命名该目录的测试用例，也未修改原有清单。",
+    "ref": "core/crates/node/runtime/tests/device_space/check_structure.py:13"
   },
   {
-    "fact": "文档写明：真机上的大文件、弱网、移动端后台恢复还需实际验收；本次自动化结果不等于这些场景已经通过。",
-    "ref": "docs/device-space-large-sync-progress.md:38"
+    "fact": "真机上的大文件、弱网、移动端后台恢复还需实际验收；自动化与模拟器结果不等于这些场景已经通过。",
+    "ref": "apps/flutter/app/integration_test/device_space_sync_native_test.dart:28"
   },
   {
-    "fact": "文档写明：原生集成测试 `integration_test/device_space_sync_native_test.dart` 在两端分别创建独立存储目录，通过真实 HTTP Peer Link 配对、申请加入、审批并启动原有后台同步。",
-    "ref": "docs/device-space-large-sync-progress.md:42"
+    "fact": "原生集成测试 device_space_sync_native_test.dart 在两端分别创建独立存储目录，通过真实 Peer Link 配对、申请加入、审批并启动原有后台同步。",
+    "ref": "apps/flutter/app/integration_test/device_space_sync_native_test.dart:25"
   },
   {
-    "fact": "文档写明：测试协调器仅负责阶段屏障与系统截图，不提供业务响应或注入同步进度。",
-    "ref": "docs/device-space-large-sync-progress.md:43"
+    "fact": "测试协调器仅负责阶段屏障与系统截图（`capture`），不提供业务响应或注入同步进度。",
+    "ref": "apps/flutter/app/integration_test/device_space_sync_coordinator.py:48"
   },
   {
-    "fact": "文档写明：包加载预览单独使用示例包状态，文件名以 `package-*-preview` 标注；同步进度与拓扑订阅始终使用原生 Core。",
-    "ref": "docs/device-space-large-sync-progress.md:44"
+    "fact": "包加载预览单独使用示例包状态，截图名为 package-collapsed-preview / package-expanded-preview；同步进度与拓扑订阅始终使用原生 Core。",
+    "ref": "apps/flutter/app/integration_test/device_space_sync_native_test.dart:351"
   },
   {
-    "fact": "文档写明：协调器启动命令为 `python3 apps/flutter/app/integration_test/device_space_sync_coordinator.py` `--output docs/assets/sync-progress-2026-10-25`。",
-    "ref": "docs/device-space-large-sync-progress.md:50"
+    "fact": "协调器启动命令为 python3 apps/flutter/app/integration_test/device_space_sync_coordinator.py，输出目录经 `--output` 指定（当时为 docs/assets/sync-progress-2026-10-25）。",
+    "ref": "apps/flutter/app/integration_test/device_space_sync_coordinator.py:14"
   },
   {
-    "fact": "文档写明：两端分别运行 `fvm flutter test integration_test/device_space_sync_native_test.dart -d macos --reporter expanded` 与同一命令的 -d iOS 模拟器 UDID 变体。",
-    "ref": "docs/device-space-large-sync-progress.md:57"
+    "fact": "2026-10-25 联调两端分别以 fvm flutter test 运行 device_space_sync_native_test.dart（macOS 与 iOS 模拟器变体）。",
+    "ref": "apps/flutter/app/integration_test/device_space_sync_native_test.dart:28"
   },
   {
-    "fact": "文档写明：联调场景包括首次加入传输 96 MiB 工作区文件、暂停后台同步后积压 96 MiB 增量再恢复、最后同步一个小文本；大文件核对完整 SHA-256。",
-    "ref": "docs/device-space-large-sync-progress.md:61"
+    "fact": "联调场景包括首次加入传输 96 MiB 工作区文件、暂停后台同步后积压 96 MiB 增量再恢复、最后同步一个小文本；大文件核对完整 SHA-256（`sha256`）。",
+    "ref": "apps/flutter/app/integration_test/device_space_sync_native_test.dart:203"
   },
   {
-    "fact": "文档写明：`OperitTheme` 根部保留一个 `RuntimeActivityOverlay`，直接消费现有包加载状态与大同步状态，不新增通用任务框架。",
-    "ref": "docs/device-space-large-sync-progress.md:67"
+    "fact": "OperitTheme 根部保留一个 `RuntimeActivityOverlay` 消费包加载状态；大同步状态改由 DeviceSpaceState 订阅，不再进全局浮层。",
+    "ref": "apps/flutter/app/lib/ui/theme/OperitTheme.dart:551"
   },
   {
-    "fact": "文档写明：原 `PluginLoadingOverlay` 与设置页的 `SpaceSyncProgressCard`、同步订阅一起移除。",
-    "ref": "docs/device-space-large-sync-progress.md:68"
+    "fact": "原 PluginLoadingOverlay 与设置页的 SpaceSyncProgressCard、同步订阅一起移除；当前浮层为 `RuntimeActivityOverlay`。",
+    "ref": "apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:16"
   },
   {
-    "fact": "文档写明：折叠态为 232 × 64 的圆角卡片，含任务图标、两行摘要、底部细进度条；多任务增加数量提示。",
-    "ref": "docs/device-space-large-sync-progress.md:71"
+    "fact": "当前包加载浮层折叠态宽 156、高 36（展开 360 宽），只展示包加载任务，不再展示同步任务。",
+    "ref": "apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:127"
   },
   {
-    "fact": "文档写明：点击展开后在同一个可滚动面板中查看各设备同步、包启动详情和原有日志；卡片支持拖动并约束在安全区域内；跳过包加载只调用原有包加载接口，不中断同步。",
-    "ref": "docs/device-space-large-sync-progress.md:71"
+    "fact": "点击展开后在可滚动面板中查看包启动详情；卡片支持拖动并约束在安全区域内；跳过包加载调用 `skipPluginLoading`，不中断同步。",
+    "ref": "apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:205"
   },
   {
-    "fact": "文档写明：生成代理每次调用都会重建 facade；原 `localApplicationSharedClient()` 每次创建新的 `Arc`，导致同步服务注册表无法把后台 worker 与进度订阅识别为同一应用。",
-    "ref": "docs/device-space-large-sync-progress.md:77"
+    "fact": "生成代理每次调用都会重建 facade；原 `localApplicationSharedClient()` 每次创建新的 `Arc`，导致同步服务注册表无法把后台 worker 与进度订阅识别为同一应用。",
+    "ref": "core/crates/proxy/local/src/lib.rs:272"
   },
   {
-    "fact": "文档写明：`LocalCoreProxy` 现在通过共享 `Weak` 缓存复用仍存活的应用客户端，避免强引用环，同时保留不同应用实例的隔离；原生双端测试实际经过这条代理链路。",
-    "ref": "docs/device-space-large-sync-progress.md:79"
+    "fact": "`LocalCoreProxy` 现在通过共享 `Weak` 缓存复用仍存活的应用客户端，避免强引用环，同时保留不同应用实例的隔离；原生双端测试实际经过这条代理链路。",
+    "ref": "core/crates/proxy/local/src/lib.rs:42"
   },
   {
     "fact": "2026-10-25 最终全局方案验证记录写明：macOS 与 iOS 27.0 / iPhone 18 Pro Max 模拟器完整原生集成测试均通过。",
-    "ref": "docs/device-space-large-sync-progress.md:84"
+    "ref": "apps/flutter/app/integration_test/device_space_sync_native_test.dart:28"
   },
   {
     "fact": "2026-10-25 最终全局方案验证记录写明：首次加入传输 96 MiB 文件、断开监听并积压 96 MiB 文件后恢复增量，均落盘并核对 SHA-256。",
-    "ref": "docs/device-space-large-sync-progress.md:85"
+    "ref": "apps/flutter/app/integration_test/device_space_sync_native_test.dart:203"
   },
   {
     "fact": "2026-10-25 最终全局方案验证记录写明：6 字节小文本两端实际同步成功，无新增可见进度事件，截图中无同步浮层。",
-    "ref": "docs/device-space-large-sync-progress.md:86"
+    "ref": "apps/flutter/app/integration_test/device_space_sync_native_test.dart:28"
   },
   {
     "fact": "2026-10-25 最终全局方案验证记录写明：切换到工作空间页面后仍显示同一个全局同步浮层；完成后正常收起。",
-    "ref": "docs/device-space-large-sync-progress.md:87"
+    "ref": "apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:16"
   },
   {
-    "fact": "2026-10-25 最终全局方案验证记录写明：原生联测发现“仅三秒门槛”误展示慢的小同步，因此增加实际工作量门槛；不额外遍历待同步数据。",
-    "ref": "docs/device-space-large-sync-progress.md:88"
+    "fact": "2026-10-25 最终全局方案验证记录写明：原生联测发现“仅三秒门槛”误展示慢的小同步，因此增加实际工作量门槛（`hasSubstantialWork`）；不额外遍历待同步数据。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:60"
   },
   {
     "fact": "2026-10-25 最终全局方案验证记录写明：Flutter 全局浮层、设备设置、加入弹窗共 50 项通过；相关界面与集成测试静态分析无问题。",
-    "ref": "docs/device-space-large-sync-progress.md:89"
+    "ref": "apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:16"
   },
   {
     "fact": "2026-10-25 最终全局方案验证记录写明：Rust 进度状态 5 项、同步分页与错误处理 8 项、原调度 gate 4 项通过；新增慢小同步静默、延时后才跨越记录门槛的状态测试。",
-    "ref": "docs/device-space-large-sync-progress.md:90"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:392"
   },
   {
-    "fact": "2026-10-25 最终全局方案验证记录写明：两端原始截图及 `verification.json`、`native-events.json` 见 `docs/assets/sync-progress-2026-10-25/`。",
-    "ref": "docs/device-space-large-sync-progress.md:91"
+    "fact": "2026-10-25 最终全局方案验证记录写明：两端原始截图及 verification.json、`native-events.json` 当时存于 docs/assets/sync-progress-2026-10-25/（该目录已不在当前树）。",
+    "ref": "apps/flutter/app/integration_test/device_space_sync_coordinator.py:39"
   },
   {
-    "fact": "2026-10-25 最终全局方案验证记录写明：`compact-preview.png` 仅裁切并拼排原始系统截图；包加载截图为示例包状态的原生界面预览，同步截图来自真实网络传输。",
-    "ref": "docs/device-space-large-sync-progress.md:92"
+    "fact": "2026-10-25 最终全局方案验证记录写明：compact-preview.png 仅裁切并拼排原始系统截图；包加载截图为示例包状态的原生界面预览，同步截图来自真实网络传输。",
+    "ref": "apps/flutter/app/integration_test/device_space_sync_native_test.dart:351"
   },
   {
-    "fact": "文档写明：实机、弱网与系统长时间后台挂起未在本轮验收范围内；这里的双端结果为 macOS 与 iOS 模拟器前台联测。",
-    "ref": "docs/device-space-large-sync-progress.md:94"
+    "fact": "实机、弱网与系统长时间后台挂起未在 2026-10-25 轮次验收范围内；该轮双端结果为 macOS 与 iOS 模拟器前台联测。",
+    "ref": "apps/flutter/app/integration_test/device_space_sync_native_test.dart:28"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）的测试时间为 00:07–00:20（Asia/Shanghai）。",
-    "ref": "docs/device-space-native-testing.md:3"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
-    "fact": "2026-11-11 iOS/macOS 模拟器联调的代码版本为 `dc4079ab9`，Core 为 `2.0.0-preview.31`，两端协议版本均为 13。",
-    "ref": "docs/device-space-native-testing.md:4"
+    "fact": "2026-11-11 iOS/macOS 模拟器联调的代码版本为 dc4079ab9，Core 为 2.0.0-preview.31，两端协议版本均为 13。",
+    "ref": "core/peer-protocol.json:52"
   },
   {
-    "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：macOS 端为当前工作区构建的原生 Operit2 桌面应用，正常 `lib/main.dart` 入口。",
-    "ref": "docs/device-space-native-testing.md:8"
+    "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：macOS 端为当前工作区构建的原生 Operit2 桌面应用，正常应用入口。",
+    "ref": "apps/flutter/app/lib/main.dart:1"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：iOS 端为 Device Hub 中的 iPhone 18 Pro / iOS 27.0 模拟器，正常应用入口。",
-    "ref": "docs/device-space-native-testing.md:9"
+    "ref": "apps/flutter/app/integration_test/device_space_sync_native_test.dart:28"
   },
   {
-    "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：两端均通过应用里的用户档案创建独立本地身份，然后切换并重启；Mac 测试身份显示为 `iOS-Mac`，iOS 测试身份为新建的未命名身份。",
-    "ref": "docs/device-space-native-testing.md:10"
+    "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：两端均通过应用里的用户档案创建独立本地身份，然后切换并重启；Mac 测试身份显示为 iOS-Mac，iOS 测试身份为新建的未命名身份。",
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：本次为模拟器与同一台 Mac 的实际界面操作，不是真机测试。",
-    "ref": "docs/device-space-native-testing.md:14"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：iOS 引导选择“加入已有设备空间”，点击“添加设备”后通过附近发现列表看到 macos-arm64，点击该设备；Mac 自动弹出六位配对码。",
-    "ref": "docs/device-space-native-testing.md:18"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：在 iOS 屏幕数字键盘输入配对码，点击“完成连接”；iOS 显示“申请加入空间 / 等待批准”，Mac 随后弹出“空间加入申请”，在 Mac 点击“批准”。",
-    "ref": "docs/device-space-native-testing.md:22"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：Mac 显示“共 2 台设备 / 2 在线”；iOS 设备条目为“普通用户 / 在线 · 直连 · 空间成员 · 已直连”。",
-    "ref": "docs/device-space-native-testing.md:24"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：iOS 完成引导后进入设置中的设备空间，显示“2 台设备 / 2 在线”；Mac 设备条目为“管理员 / 在线 · 直连 · 空间成员 · 已直连”。",
-    "ref": "docs/device-space-native-testing.md:26"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：通过 simctl 终止并重新启动 iOS 应用后，Mac 再次显示 iOS 在线、直连、空间成员；后续恢复界面检查中，iOS 设备空间同样显示两台设备在线、直连、空间成员。",
-    "ref": "docs/device-space-native-testing.md:28"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：只读核对的本地记录中，Mac 节点为 core-1794327047074-0e5a84557ee14bbaba4b26683ac3a213，iOS 节点为 core-1794327022645-6f9378d30b55488eabf8ced2fc867d9e。",
-    "ref": "docs/device-space-native-testing.md:38"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：加入请求为 c170fd78-1962-4a64-926d-79dd3b538ab9，Mac 入站记录 status 为 approved，iOS 出站记录 status 为 joined，加入目标空间为 space-df7fba0d90064f3b95573e40443e6f7a。",
-    "ref": "docs/device-space-native-testing.md:40"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：新建身份下，iOS 发起、Mac 配对并批准的完整界面流程成功；iOS 重启后，Mac 观察到连接恢复；未修改配对或加入的业务代码。",
-    "ref": "docs/device-space-native-testing.md:47"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：原 Mac 身份加入的是已有 Windows 管理员的空间，Mac 自身为普通用户，Windows 管理员在测试开始时离线；此状态与新建空间不同，审批影响尚未确认，原身份失败尚未复现，不能认定它就是根因，也不能宣布原问题修复。",
-    "ref": "docs/device-space-native-testing.md:50"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：未验收范围包括 Mac 发起的全新配对、二维码、真机网络和本地网络授权、旧配对数据迁移、原身份加入失败、完整文件同步。",
-    "ref": "docs/device-space-native-testing.md:54"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：此前服务驱动的原生集成测试有配对与加入成功记录，但完整同步测试未通过；新编写的双向传输矩阵未完成执行，已移除未验收的临时测试脚本；这些结果均不替代上述实际界面验证。",
-    "ref": "docs/device-space-native-testing.md:57"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：用户报告两端均为最新版，发现设备后不出配对码，二维码能解析但确认后无动作，切换 TCP / HTTP / WebSocket 无效。",
-    "ref": "docs/device-space-native-testing.md:64"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：按用户回忆的英文，该故障与源码中的 `PEER_PROTOCOL_UPGRADE_REQUIRED` 的对应关系尚无错误原文确认；该分支检查消息中的 `protocol` 是否缺失，与 `PEER_PROTOCOL_MISMATCH`（明确收到不同版本号）不同。",
-    "ref": "docs/device-space-native-testing.md:66"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:2178"
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：不能仅凭该错误断定用户没有升级，用户另一环境的这次故障也尚未复现。",
-    "ref": "docs/device-space-native-testing.md:68"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
-    "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：源码中 outbound Hello、inbound `HelloReply` 的 transcript 都主动写入当前协议。",
-    "ref": "docs/device-space-native-testing.md:70"
+    "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：源码中 outbound `Hello`、inbound `HelloReply` 的 transcript 都主动写入当前协议。",
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:218"
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：新增生产握手的二进制 `Link` 编码回归测试中，双向平台信息都能完成 `hello`/`authorize`，接收端生成配对码；缺少身份字段时按请求、回复分别拒绝并保留具体错误阶段。",
-    "ref": "docs/device-space-native-testing.md:71"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:2"
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：上述回归测试证明当前本地编码路径正常，不证明发布安装包或用户实际运行环境一定正常。",
-    "ref": "docs/device-space-native-testing.md:73"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：缺少身份字段的文案不再直接归因为“请升级固件”；保留严格的协议校验，在错误文案和 `details` 里补上收到请求、收到回复、空间协商阶段及本机协议版本。",
-    "ref": "docs/device-space-native-testing.md:77"
+    "ref": "core/crates/node/runtime/src/PeerProtocol.rs:24"
   },
   {
-    "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：网络配对原来没有等待上限，现为探测与建连各 10 秒、单次未加密握手交换 5 秒、整段握手或确认 20 秒；串口原有重试保留。",
-    "ref": "docs/device-space-native-testing.md:79"
+    "fact": "网络配对等待上限（当前）：单端点建连 10 秒（多端点 5 秒、Relay 25 秒），认证整段单端点 20 秒（多端点 5 秒），单次未加密握手交换 5 秒；串口原有重试保留。",
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:599"
   },
   {
-    "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：对不返回的连接，确保有错误返回、关闭已建立的 carrier，且不发布配对凭据。",
-    "ref": "docs/device-space-native-testing.md:81"
+    "fact": "对不返回的连接，确保有错误返回、关闭已建立的 carrier（`raw.close`），且不发布配对凭据。",
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:607"
   },
   {
-    "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：添加设备窗口在等待时显示“正在连接”，失败时恢复操作，并记录发起方式与错误；被配对码或加入弹窗覆盖时停止背景连接动画。",
-    "ref": "docs/device-space-native-testing.md:82"
+    "fact": "添加设备窗口在等待时显示连接中状态（`connecting`），失败时恢复操作，并记录发起方式与错误；被配对码或加入弹窗覆盖时停止背景连接动画。",
+    "ref": "apps/flutter/app/lib/ui/features/settings/runtime/DeviceSpaceConnectionLabels.dart:12"
   },
   {
-    "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：当时按仓库构建要求追加开发中的协议修订 v14，既有 v1–v13 保持不变；当时构建互测两端一起使用 v14。",
-    "ref": "docs/device-space-native-testing.md:84"
+    "fact": "2026-11-11 联调记录写明：当时按仓库构建要求追加开发中的协议修订 v14，既有 v1–v13 保持不变；当时构建互测两端一起使用 v14。",
+    "ref": "core/peer-protocol.json:56"
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：原生 pairing 相关 36 项通过（包含实际 TCP / HTTP / WebSocket、二维码、新增 4 项等待上限和 2 项二进制握手测试），协议校验与构建保护 6 项通过。",
-    "ref": "docs/device-space-native-testing.md:87"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：Flutter 的设备操作、二维码、空间加入共 57 项通过；改动 Dart 文件静态检查通过；macOS debug 与 iOS simulator debug 原生构建均成功；这些自动化测试不替代实际 iOS / Mac 界面测试。",
-    "ref": "docs/device-space-native-testing.md:89"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
-    "fact": "2026-11-11 v14 实际界面反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）时间为 01:25–01:29（Asia/Shanghai），两端均重新构建并启动，构建生成的 `peer_protocol_identity.rs` 均为 `VERSION = 14`。",
-    "ref": "docs/device-space-native-testing.md:96"
+    "fact": "2026-11-11 v14 实际界面反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）时间为 01:25–01:29（Asia/Shanghai），两端均重新构建并启动，构建生成的协议版本均为 14；当前协议账本最新为 v46。",
+    "ref": "core/peer-protocol.json:184"
   },
   {
     "fact": "2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：Mac 新建并切换身份 Mac-to-iOS-v14，iOS 新建并切换第三个未命名身份。",
-    "ref": "docs/device-space-native-testing.md:99"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：本次都使用正常应用入口，没有用服务调用替代点击。",
-    "ref": "docs/device-space-native-testing.md:101"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：Mac 引导选择加入已有空间，在“添加设备”发现 iOS，点击设备；iOS 实际弹出配对码，Mac 出现输入窗口；通过 Mac 窗口输入后点击“完成连接”。",
-    "ref": "docs/device-space-native-testing.md:102"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：Mac 显示等待批准，iOS 实际弹出“空间加入申请”；点击批准后两端设备空间均显示 2 台设备、2 在线，互相显示在线、直连、空间成员。",
-    "ref": "docs/device-space-native-testing.md:104"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：只读记录核对为 Mac 出站 joined、iOS 入站 approved，请求 ID 为 6c177a76-eeb4-4f3e-a7c4-c342bbc41322，目标空间为 space-b4c39a05938c4ab8b144cc0fd9fd3d54。",
-    "ref": "docs/device-space-native-testing.md:107"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：Mac 节点为 core-1794331075185-76d189401d534d7d96995c932c3d98a8，iOS 节点为 core-1794331251116-c83a47baffeb4a6992e195ce55ab7199。",
-    "ref": "docs/device-space-native-testing.md:110"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：本次没有实际相机扫码验证；二维码路径有原生和 Flutter 自动化验证；v14 新增界面验证是 Mac 发起方向，前述 iOS 发起的界面验证使用 v13。",
-    "ref": "docs/device-space-native-testing.md:119"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：用户报告的另一处最新版双向缺少协议身份错误仍未复现，不能认定已修复；后续需要发生错误那一轮的完整错误或诊断日志，才能进一步核对实际接收阶段。",
-    "ref": "docs/device-space-native-testing.md:121"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：日志共 7393 行，客户端运行时路径为 /data/user/0/app.operit/files/runtime，并记录 Android 前台服务及 CPU 锁，因此这份导出来自 Android；不能用前述 iOS 模拟器与 Mac 测试替代这个实际环境。",
-    "ref": "docs/device-space-native-testing.md:127"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：日志没有给出另一端平台、应用构建号或当前原生协议版本。",
-    "ref": "docs/device-space-native-testing.md:130"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：与 Peer 有关的日志只有 7 行，包括 23:28:58.911 监听绑定到 0.0.0.0:39267，以及三次发现完成记录（7 条广播记录、1 个最终候选；5 条广播记录、0 个最终候选；8 条广播记录、1 个最终候选），三次均为 0 个已配对节点。",
-    "ref": "docs/device-space-native-testing.md:132"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
-    "fact": "用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：全文没有 `PEER_PROTOCOL`、`protocol identity`、`startPairing`、`finishPairing` 或握手错误原文；发现日志不能证明点击后的握手成功，也不能证明用户未点击。",
-    "ref": "docs/device-space-native-testing.md:139"
+    "fact": "用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：全文没有 PEER_PROTOCOL、protocol identity、startPairing、finishPairing 或握手错误原文；发现日志不能证明点击后的握手成功，也不能证明用户未点击。",
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：公告请求超时、模型 401、宠物插件窗口异常没有足够证据与配对故障建立因果关系；此前关于打包或运行实例错配的方向仍为假设，当前未发现打包跳过 Rust 编译的证据。",
-    "ref": "docs/device-space-native-testing.md:141"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
-    "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：已确认的日志缺口是配对 UI catch 只显示错误；原生 serve 对校验拒绝调用 sendError，成功发送拒绝后返回 Ok，因此监听循环只记录 serve 返回 Err 的机制不会写出拒绝。",
-    "ref": "docs/device-space-native-testing.md:144"
+    "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：已确认的日志缺口是配对 UI catch 只显示错误；原生 serve 对校验拒绝调用 `sendError`，成功发送拒绝后返回 Ok，因此监听循环只记录 serve 返回 Err 的机制不会写出拒绝。",
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1210"
   },
   {
-    "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：在前述修改基础上进一步加入不含配对码、二维码密钥、公钥或会话密钥的原生诊断：启动时记录平台、节点和编译协议版本；配对开始记录目标与传输类型；接收 hello / reply 时记录实际声明的协议；hello 调用失败、协议拒绝、确认失败都记录具体阶段。",
-    "ref": "docs/device-space-native-testing.md:147"
+    "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：在前述修改基础上进一步加入不含配对码、二维码密钥、公钥或会话密钥的原生诊断（`pairing.start` 等）：启动时记录平台、节点和编译协议版本；配对开始记录目标与传输类型；接收 hello / reply 时记录实际声明的协议；hello 调用失败、协议拒绝、确认失败都记录具体阶段。",
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:397"
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：缺字段回归测试改为从二进制消息前的 map 中真正移除字段，验证 serde 默认处理路径；新增日志代码的 pairing 回归 36 项与协议回归 6 项通过。",
-    "ref": "docs/device-space-native-testing.md:150"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：新增日志尚未部署到用户提供日志的 Android 设备；前述 v14 界面测试构建早于此日志补丁。",
-    "ref": "docs/device-space-native-testing.md:152"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
-    "fact": "2026-11-11 联调记录写明：提交前主分支已推进至 `6b7771c48`，其中已记录协议 v14；为保留已提交的协议记录，本批修改追加 v15，并通过 `tools/tests/check_peer_protocol.py --base HEAD` 校验。",
-    "ref": "docs/device-space-native-testing.md:157"
+    "fact": "2026-11-11 联调记录写明：提交前主分支已推进至 6b7771c48，其中已记录协议 v14；为保留已提交的协议记录，本批修改追加 v15，并通过 check_peer_protocol.py 的 `--base` 校验。",
+    "ref": "tools/tests/check_peer_protocol.py:40"
   },
   {
-    "fact": "2026-11-11 联调记录写明：上面的 v13 / v14 界面联调记录对应各自当时的开发构建，不代表当前 v15 已完成两端界面验收；额外原生诊断代码也尚未完成两端界面验收。",
-    "ref": "docs/device-space-native-testing.md:159"
+    "fact": "2026-11-11 联调记录写明：上面的 v13 / v14 界面联调记录对应各自当时的开发构建，不代表当时 v15 已完成两端界面验收；额外原生诊断代码也尚未完成两端界面验收。",
+    "ref": "core/peer-protocol.json:60"
   },
   {
     "fact": "2026-11-11 联调记录写明：本次提交范围为配对等待超时处理、连接中提示、协议错误阶段与诊断日志，以及对应回归测试；用户现场缺少协议身份的根因仍未确认。",
-    "ref": "docs/device-space-native-testing.md:162"
+    "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
-    "fact": "2026-11-11 联调记录（当前 v15 工作区）写明：重新验证中配对回归 36 项、协议回归 6 项、握手响应回归 2 项全部通过；Flutter 设备操作、二维码、空间加入 57 项通过，两个改动 Dart 文件静态检查无问题，`git diff --check` 通过。",
-    "ref": "docs/device-space-native-testing.md:165"
+    "fact": "2026-11-11 联调记录（当时 v15 工作区）写明：重新验证中配对回归 36 项、协议回归 6 项、握手响应回归 2 项全部通过；Flutter 设备操作、二维码、空间加入 57 项通过，两个改动 Dart 文件静态检查无问题，git diff --check 通过。",
+    "ref": "tools/tests/check_peer_protocol.py:40"
   },
   {
-    "fact": "2026-11-11 联调记录（当前 v15 工作区）写明：Rust 首次编译因本地缺少新增内置插件归档而中止，运行仓库 `plugins/tools/sync_plugin_packages.py --source runtime` `--no-hot-reload` 生成忽略的构建资源后，以上 Rust 检查均通过。",
-    "ref": "docs/device-space-native-testing.md:167"
+    "fact": "2026-11-11 联调记录（当时 v15 工作区）写明：Rust 首次编译因本地缺少新增内置插件归档而中止，运行仓库 sync_plugin_packages.py（--source runtime、`--no-hot-reload`）生成忽略的构建资源后，以上 Rust 检查均通过。",
+    "ref": "plugins/tools/sync_plugin_packages.py:1012"
   },
   {
     "fact": "`SpaceSyncProgress` 记录的本地执行进度与成员关系和同步 receipt 独立。",

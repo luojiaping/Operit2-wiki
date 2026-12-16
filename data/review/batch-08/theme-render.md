@@ -2,17 +2,17 @@
 title: 主题渲染与媒体校验
 module: theme
 platforms: [all]
-sources: 6
+sources: 13
 date: 2026-11-11
 ---
 
 ## 概述
 
-- 主题渲染与媒体校验指主题模板在交给 Flutter 渲染前经历的 L4 图片、SVG、字体与九宫格像素检查。`docs/theme-studio-protocol-v1.md:10`
-- L4 检查在同源 Rust/WASM Worker 中独立执行，校验通过后才允许调用 Flutter 图片解码与 `FontLoader`。`docs/theme-studio-protocol-v1.md:10`
-- 主题作者只提供声明式 JSON、PNG/JPEG、受限静态 SVG 与静态 TrueType 字节，不含可执行脚本。`docs/theme-studio-protocol-v1.md:7`
+- 主题渲染与媒体校验指主题模板在交给 Flutter 渲染前经历的 L4 图片、SVG、字体与九宫格像素检查。`tools/apps/external/theme-studio/preview/README.md:9`
+- L4 检查在同源 Rust/WASM Worker 中独立执行，校验通过后才允许调用 Flutter 图片解码与 FontLoader。`apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:134`
+- 主题作者只提供声明式 JSON、PNG/JPEG、受限静态 SVG 与静态 TrueType 字节，不含可执行脚本。`tools/apps/external/theme-studio/studio/README.md:8`
 - theme crate 不做 I/O、Host 调用、运行时启动或主题应用。`core/crates/plugin/theme/src/lib.rs:3`
-- 父页声称的 `themeSha256` 或素材 SHA-256 只用于一致性比对，不授予媒体解析权限。`docs/theme-studio-protocol-v1.md:9`
+- 父页声称的 `themeSha256` 或素材 SHA-256 只用于一致性比对，不授予媒体解析权限。`tools/apps/external/theme-studio/studio_message_port.ts:26`
 
 ## AI 速览
 
@@ -80,7 +80,7 @@ date: 2026-11-11
 - 字体表上限 `MAX_FONT_TABLES` 为 64，字形上限 `MAX_FONT_GLYPHS` 为 65,535。`core/crates/plugin/theme/src/lib.rs:60`
 - `MAX_VALIDATOR_MEMORY_BYTES` 声明为 512 MiB，基线中无执行消费者，未接入校验器内存执行约束。`core/crates/plugin/theme/src/lib.rs:62`
 - `MAX_VALIDATOR_TASK_MILLIS` 声明为 15,000，Rust 侧无执行消费者。`core/crates/plugin/theme/src/lib.rs:63`
-- Worker 契约任务由 `MAX_TASK_MILLIS` 计时，超时关闭通道。`tools/apps/external/theme-studio/preview/web/theme_contract_client.js:72`
+- Worker 契约任务由 `MAX_TASK_MILLIS` 计时，超时关闭通道。`tools/apps/external/theme-studio/preview/web/theme_contract_client.js:3`
 
 ### 图片校验
 
@@ -121,7 +121,7 @@ date: 2026-11-11
 - SVG 固有宽高各自至多 4096。`core/crates/plugin/theme/src/media.rs:313`
 - SVG 路径数据为空或超过 65,536 字符时拒绝。`core/crates/plugin/theme/src/media.rs:565`
 - SVG 路径 token 数上限为 16,384。`core/crates/plugin/theme/src/media.rs:605`
-- 协议文档规定 SVG 最大 1 MiB、512 个元素、32 层深、4096×4096 且至多 16,777,216 像素，拒绝 DTD/实体、脚本、事件属性、CSS/style、外链、foreignObject、滤镜、动画、嵌入式文档与未知属性。`docs/theme-studio-protocol-v1.md:11`
+- 媒体校验规定 SVG 最大 1 MiB、512 个元素、32 层深、4096×4096 且至多 16,777,216 像素，拒绝 DTD/实体、脚本、事件属性、CSS/style、外链、foreignObject、滤镜、动画、嵌入式文档与未知属性。`core/crates/plugin/theme/src/media.rs:233`
 
 ### 字体校验
 
@@ -142,10 +142,10 @@ date: 2026-11-11
 - `validate_bubble_pixels` 检查 chat/user、chat/ai、input 三处图片。`core/crates/plugin/theme/src/media.rs:903`
 - 气泡裁剪后每轴至少保留 3 个源像素。`core/crates/plugin/theme/src/media.rs:918`
 - 九宫格切片要求 slice_start 至少为 1、slice_end 大于 slice_start 且小于裁剪后长度。`core/crates/plugin/theme/src/media.rs:924`
-- 校验通过后才允许调用 Flutter 图片解码与 `FontLoader`。`docs/theme-studio-protocol-v1.md:10`
-- 单次 Worker 契约操作超时为 15 秒，首次 Flutter Web 场景帧等待上限为 60 秒。`docs/theme-studio-protocol-v1.md:29`
-- 预览核调用 Flutter `RepaintBoundary` 的 `toImage`（pixelRatio: 1）截取真实渲染帧并返回 `pngBytes` 与 `pngSha256`。`docs/theme-studio-protocol-v1.md:66`
-- Studio 导出时若处于暗色、非 1280×800 视口、空白会话或有未重新渲染的草稿改动，会自动切换至亮色、1280×800 桌面视口、正常对话场景完成渲染与捕获后再导出。`docs/theme-studio-protocol-v1.md:67`
+- 校验通过后才允许调用 Flutter 图片解码与 FontLoader。`apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:134`
+- 单次 Worker 契约操作超时为 15 秒，首次 Flutter Web 场景帧等待上限为 60 秒。`tools/apps/external/theme-studio/preview/web/theme_contract_client.js:3`
+- 预览核调用 Flutter `RepaintBoundary` 的 `toImage`（pixelRatio: 1）截取真实渲染帧并返回 pngBytes 与 pngSha256。`tools/apps/external/theme-studio/preview/lib/main.dart:352`
+- Studio 导出时若处于暗色、非 1280×800 视口、空白会话或有未重新渲染的草稿改动，会自动切换至亮色、1280×800 桌面视口、正常对话场景完成渲染与捕获后再导出。`tools/apps/external/theme-studio/studio/src/main.ts:1586`
 
 ### 导出为二进制
 
@@ -163,7 +163,7 @@ date: 2026-11-11
 - 导出 manifest 仅在协议文本非空时把 license 记为 licenses/agreement.txt。`core/crates/plugin/theme/src/export.rs:205`
 - 导出传输把元数据 JSON 与二进制媒体分开传输，不把整个字体序列化为 JSON 整数数组。`core/crates/plugin/theme/src/export.rs:227`
 - `export_toolpkg_from_theme_transfer` 要求预览图非空且至多 4 MiB。`core/crates/plugin/theme/src/export.rs:228`
-- 协议文档列出的 Rust/WASM 绑定包括 `normalizeThemeDraft`、`validateThemePreviewDraft`、`exportToolPkgFromTheme`、`validateAuthoredToolPkg`。`docs/theme-studio-protocol-v1.md:74`
+- Rust/WASM 绑定包括 `normalizeThemeDraft`、`validateThemePreviewDraft`、`exportToolPkgFromTheme`、`validateAuthoredToolPkg`。`tools/apps/external/theme-studio/preview/web/theme_contract_worker.js:7`
 
 ## 关键符号
 
@@ -214,13 +214,17 @@ date: 2026-11-11
 
 ## 来源
 
-- docs/theme-studio-protocol-v1.md（93 行）
-- core/crates/plugin/theme/src/media.rs（950 行）
-- core/crates/plugin/theme/src/lib.rs（564 行）
-- core/crates/plugin/theme/src/export.rs（288 行）
-- core/crates/plugin/theme/src/json.rs（74 行）
-- tools/apps/external/theme-studio/preview/web/theme_contract_client.js（133 行）
-- 以上 6 份 seed 共 2102 行，2026-11-12 对基线 AAswordman/Operit2 @ 364d1d594 全文读完；tools/apps/external/theme-studio/preview/web/theme_contract_client.js 于 2026-11-13 按评审意见补读 133 行；阅读记录见 tracking/read-batch-08/theme-render.txt。
-- 协议文档中的主张（Rust/WASM 绑定名、握手与超时、帧捕获、导出前自动切换场景）在正文中表述为协议文档规定，未当作代码实现引用；对应代码文件 src/wasm.rs 与 src/preview.rs 不在本页 seed 清单内，未读未引。
-- frontmatter platforms [all] 的依据：2026-11-12 对基线 364d1d594 的 5 份 seed 执行 grep -rn "cfg(target_os|cfg(target_family|cfg(windows|cfg(unix"，零命中。
-- 主题快照字段数：本页不写具体数字；5 份 seed 全文读完未见以字段数为口径的快照定义，不沿用未经核实的数字。
+- `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart`（138 行）
+- `core/crates/plugin/theme/src/export.rs`（288 行）
+- `core/crates/plugin/theme/src/json.rs`（74 行）
+- `core/crates/plugin/theme/src/lib.rs`（564 行）
+- `core/crates/plugin/theme/src/media.rs`（950 行）
+- `core/crates/plugin/theme/src/preview.rs`（162 行）
+- `tools/apps/external/theme-studio/preview/README.md`（30 行）
+- `tools/apps/external/theme-studio/preview/lib/main.dart`（941 行）
+- `tools/apps/external/theme-studio/preview/web/theme_contract_client.js`（133 行）
+- `tools/apps/external/theme-studio/preview/web/theme_contract_worker.js`（81 行）
+- `tools/apps/external/theme-studio/studio/README.md`（60 行）
+- `tools/apps/external/theme-studio/studio/src/main.ts`（2454 行）
+- `tools/apps/external/theme-studio/studio_message_port.ts`（449 行）
+- 第57轮基线同步：原锚定的主题契约/协议与插件存储文档已被上游删除，锚点已迁到上列源码与存活文档。

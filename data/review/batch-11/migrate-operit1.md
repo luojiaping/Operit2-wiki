@@ -81,22 +81,22 @@ date: 2026-11-11
 
 ### 数据救援流程
 
-- 数据救援入口按平台区分：Android 长按启动器图标选 数据救援；iOS 用 Data Rescue 主屏幕快捷方式且须在 App 完全关闭时使用；OpenHarmony 启动 DataRescueAbility。`docs/data-rescue.md:8`
-- 数据救援入口按平台区分：Windows 从开始菜单选 Operit2 Data Rescue 或用 --data-rescue 启动；macOS 用原生菜单命令或 --data-rescue；Linux 用桌面项或 --data-rescue。`docs/data-rescue.md:11`
-- Web 数据救援打开 data-rescue.html 或用 ?mode=data-rescue。`docs/data-rescue.md:13`
-- CLI 数据救援用 operit2 rescue describe、export、inspect、import、resume。`docs/data-rescue.md:14`
+- 数据救援入口按平台区分：Android 长按启动器图标选 数据救援；iOS 用 Data Rescue 主屏幕快捷方式且须在 App 完全关闭时使用；OpenHarmony 启动 DataRescueAbility。`apps/flutter/app/android/app/src/main/res/xml/shortcuts.xml:6` apps/flutter/app/ios/Runner/SceneDelegate.swift:47 `apps/flutter/app/ohos/entry/src/main/ets/entryability/DataRescueAbility.ets:21`
+- 数据救援入口按平台区分：Windows 从开始菜单选 Operit2 Data Rescue 或用 --data-rescue 启动；macOS 用原生菜单命令或 --data-rescue；Linux 用桌面项或 --data-rescue。`apps/flutter/app/windows/runner/main.cpp:115` `apps/flutter/app/macos/Runner/AppDelegate.swift:16` `apps/flutter/app/linux/runner/my_application.cc:114`
+- Web 数据救援打开 data-rescue.html 或用 ?mode=data-rescue。`apps/flutter/app/web/runtime/src/operit_data_rescue.ts:15`
+- CLI 数据救援用 operit2 rescue describe、export、inspect、import、resume。`apps/cli/src/rescue.rs:85`
 - rescue CLI 入口不启动 Core、不打开 SQLite。`apps/cli/src/rescue.rs:1`
 - rescue 帮助列出 describe、export、inspect、import、resume 五条命令，import 与 resume 带 --confirm。`apps/cli/src/rescue.rs:85`
 - rescue 的 export、inspect、import、resume 接受公共的 `--runtime-root` 与 `--workspace-root` 选项。`apps/cli/src/rescue.rs:22`
 - `--confirm` 仅对 import 与 resume 有效，export 或 inspect 传 `--confirm` 报错。`apps/cli/src/rescue.rs:35`
 - 顶层帮助把 `operit2 rescue <command>` 列为导出、检查、导入或恢复数据救援的入口。`apps/cli/src/cli/mod.rs:1582`
-- Flutter 维护界面是独立路由，不构造 `CoreApplicationService`、`RuntimeBootstrapManager`、常规日志路径与常规业务 UI。`docs/data-rescue.md:16`
-- 原生平台用 `operit.files.v1` 归档布局，浏览器用 `operit.browser.v1` 归档布局；归档是普通 ZIP 文件，不需要密码；每次恢复前按声明大小与 SHA-256 校验每个 payload。`docs/data-rescue.md:20`
-- 恢复先暂存校验再发布，原目录保留在生成的 `.operit-retained-*` 路径（原生平台）与 `data-rescue/retained-*`（浏览器）。`docs/data-rescue.md:36`
-- 正常进程持有租约时维护界面报告具体锁错误，Android 提供停止正常进程的命令，iOS 须冷启动。`docs/data-rescue.md:38`
-- 导入保留被置换的原生根与应用自有条目，持久的中断发布阻塞正常启动，仅由显式 `resume` 推进。`docs/data-rescue.md:42`
-- 原生与浏览器归档在本版本中故意不互通。`docs/data-rescue.md:44`
-- 恢复入口标签为 从备份恢复，导出、源读取、清单检查、完整性校验、暂存恢复、恢复文件验证、发布、中断导入完成、目标保存均报告实测阶段计数。`docs/data-rescue.md:50`
+- Flutter 维护界面是独立路由，`DataRescueApp` 不构造应用服务与插件 UI，不走 CoreApplicationService、RuntimeBootstrapManager 的常规启动。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:31`
+- 原生平台用 `operit.files.v1` 归档布局，浏览器用 `operit.browser.v1` 归档布局；归档是普通 ZIP 文件，不需要密码；每次恢复前按声明大小与 SHA-256 校验每个 payload。`hosts/common/operit-host-data-rescue/src/lib.rs:119` `hosts/web/src/data_rescue.rs:60` `core/crates/persistence/rescue/src/archive.rs:247`
+- 恢复先暂存校验再发布，原目录保留在生成的 `.operit-retained-` 前缀路径（原生平台）与 `data-rescue/retained-` 前缀路径（浏览器）。`core/crates/persistence/rescue/src/lib.rs:208` `hosts/common/operit-host-data-rescue/src/lib.rs:482` `apps/flutter/app/web/runtime/src/operit_data_rescue_worker.ts:846`
+- 正常进程持有租约时维护界面报告具体锁错误，Android 提供停止正常进程的命令，iOS 须冷启动。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:239` apps/flutter/app/ios/Runner/SceneDelegate.swift:47
+- 导入保留被置换的原生根与应用自有条目，持久的中断发布阻塞正常启动，仅由显式 `resume` 推进。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:490` `hosts/common/operit-host-data-rescue/src/lib.rs:40`
+- 原生与浏览器归档布局不同，清单 `layout` 不符时拒绝恢复。`core/crates/persistence/rescue/src/archive.rs:190`
+- 恢复入口标签为 从备份恢复，导出、源读取、清单检查、完整性校验、暂存恢复、恢复文件验证、发布、中断导入完成、目标保存均报告实测阶段计数。apps/flutter/app/lib/l10n/app_zh.arb:4803 `core/crates/persistence/rescue/src/lib.rs:21`
 
 ## 关键符号
 
@@ -125,11 +125,11 @@ date: 2026-11-11
 
 ## 来源
 
-- seed 文件：README.md，全文已读；docs/data-rescue.md，全文已读。`README.md:1`
+- seed 文件：README.md（265 行），全文已读；原 docs/data-rescue.md 已删除，数据救援事实改锚源码（见下）。`README.md:1`
 - 直接相关的 Operit2 文件：apps/cli/src/cli/transfer.rs、apps/cli/src/cli/mod.rs、apps/cli/src/rescue.rs、core/crates/runtime/application/src/services/SnapshotImportManager.rs、core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1SnapshotArchive.rs、core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1ChatMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1DataStorePreferences.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1CharacterCards.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1ModelMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1MemoryStorage.rs、core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs，以上均已按引用行核验。`README.md:1`
-- docs/data-rescue.md 在 ff5373fb6 新增两段：常规运行时快照与数据救援共享 `operit-data-rescue::archive` 与 `operit-data-rescue::secrets` 模块，旧 raw 快照读取器已移除；属常规快照内容，不在本页四问范围内，未立事实。`docs/data-rescue.md:22`
+- 数据救援源码锚：apps/flutter/app/lib/ui/rescue/DataRescueApp.dart（642 行）、core/crates/persistence/rescue/src/archive.rs（345 行）、core/crates/persistence/rescue/src/lib.rs（381 行）、hosts/common/operit-host-data-rescue/src/lib.rs（1185 行）、hosts/web/src/data_rescue.rs（106 行）与各平台入口文件，均已按引用行核验。`core/crates/persistence/rescue/src/archive.rs:190`
 - 直接相关的一代文件（来源仓库：一代，AAswordman/Operit @ dbf71916）：app/src/main/java/com/ai/assistance/operit/data/backup/RawSnapshotBackupManager.kt、app/src/main/java/com/ai/assistance/operit/ui/features/settings/screens/ChatBackupSettingsScreen.kt，均已按引用行核验。`README.md:1`
 - 详细的 Operit1→Operit2 FAQ 在 Operit-wiki 附录草稿里，本页不重写。wiki-drafts/appendix-operit1-to-operit2-faq.md:2
-- 源码基线：AAswordman/Operit2 @ ff5373fb6；一代 AAswordman/Operit @ dbf71916。`README.md:1`
+- 源码基线：AAswordman/Operit2 @ 7fbfa2b；一代 AAswordman/Operit @ dbf71916。`README.md:1`
 - 否定性核验方法（2026-11-12 对基线 364d1d594；2026-11-15 在 ff5373fb6 上重核，结论不变）：在 Operit2 仓库内对 docs/*.md 与 README.md 执行 grep -i faq，零命中，Operit2 仓库内无迁移 FAQ 正文；对 core/crates/runtime/application/src/data/backup/operit1/ 执行 ls 与 grep -i thinking，思考过程无独立迁移文件，全局思考开关见 Operit1PreferenceMigration.rs:245-247 的不采纳注释。`core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs:245`
 - 草稿勘误：wiki-drafts 附录草稿所写的聊天桥接目标为 SQLite V27、含独立思考过程迁移文件，两处在基线 364d1d594 上已过时，ff5373fb6 上重核仍成立：桥接目标为 V30，思考过程无独立迁移文件，全局思考开关不迁移。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:41`
