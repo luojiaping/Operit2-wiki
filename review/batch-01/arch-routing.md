@@ -268,7 +268,7 @@ HTTP、WebSocket、TCP 监听共用同一 `networkServers` 注册表。（core/c
 
 ## 来源
 
-- `docs/core-node-space-binding-architecture.md`（30 行）
+- `docs/core-node-space-binding-architecture.md`（40 行）
 - `docs/device-net-routing-distribution.md`（40 行）
 - `docs/link-access-architecture.md`（26 行）
 - `core/crates/node/runtime/src/CoreNodeRouter.rs`（6157 行）

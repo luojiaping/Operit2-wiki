@@ -50,7 +50,7 @@ date: 2026-11-11
 - 模板及视觉定义不包含平台列表、协议字段、主题 API 版本或最低／最高应用版本；包的 `api_version` 和 `version` 沿用 ToolPkg 本身的含义，主题模块不增加版本格式要求。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:766`
 - 新建外观配置时，模板来源每次打开新建对话框时通过 packageManager 的 `getToolPkgContainerRuntimes` 动态读取。`apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:53`
 - 安装、卸载、更新和 device / space 归属由普通插件管理系统负责。`core/crates/plugin/theme/README.md:5`
-- 插件用 `getSpaceDataDir` 取同步文件夹，或用本地数据目录存设备自有偏好；Space 不能注入设备自有偏好操作。`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3858`
+- 插件用 `getSpaceDataDir` 取同步文件夹，或用本地数据目录存设备自有偏好；Space 不能注入设备自有偏好操作。`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3880`
 - JSON 偏好文件排除在整文件同步之外；SQLite/对象开启器拒绝偏好文件。`core/crates/persistence/store/src/PluginStorage.rs:877`
 
 ### 从模板创建外观配置
@@ -114,7 +114,7 @@ date: 2026-11-11
 - 4 分支同时把已存配置快照里的 `chatStyle` 拆分为 `userChatStyle` 与 `aiChatStyle`，已显式设置的值不被覆盖。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:128`
 - 插件 schema（当前 v1）与用户偏好文件 format 0–5 是两套体系；不存在未发布的插件 v2 格式，也不存在 v1 到 v2 的迁移。`core/crates/persistence/store/src/PluginPreferenceSchema.rs:36`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:42`
 - 偏好文件侧是 format 0–5：`store` 打开 `USER_PREFERENCES_PATH` 时以 `withMigration(5, Self::migration)` 注册迁移，目标格式版本为 5。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:42`
-- 原先只搜 `withSchema` 会漏检：`withSchema(3` 的两处生产代码命中分别是同步偏好布局与包管理器偏好，均非主题偏好迁移；真正的主题偏好迁移走 `withMigration`。`core/crates/runtime/application/src/data/preferences/PreferenceSpaceMerge.rs:200` `core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:473` `core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:42`
+- 原先只搜 `withSchema` 会漏检：`withSchema(3` 的两处生产代码命中分别是同步偏好布局与包管理器偏好，均非主题偏好迁移；真正的主题偏好迁移走 `withMigration`。`core/crates/runtime/application/src/data/preferences/PreferenceSpaceMerge.rs:200` `core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:478` `core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:42`
 - data 返回不可变快照；get 把已存的 null 与缺失键（undefined）区分开；edit 接受同步或异步回调，通过原生偏好事务发布变更；回调抛异常时不发布任何偏好变更。`plugins/types/v200/storage.d.ts:292`
 - 原生快照校验拒绝并发编辑且不重跑回调；回调结束后可变视图不可再用。`plugins/types/v200/storage.d.ts:296`
 
@@ -156,7 +156,7 @@ date: 2026-11-11
 - `rename_key` — 迁移规则：重命名键。`core/crates/persistence/store/src/PluginPreferenceSchema.rs:152`
 - `decode_json` — 迁移规则：解码 JSON 字符串。`core/crates/persistence/store/tests/plugin_preferences.rs:642`
 - `Transaction::migration::Context` — 原生引擎执行迁移规则的上下文。`core/crates/persistence/store/src/PreferencesDataStore.rs:2401`
-- `getSpaceDataDir` — 取插件的同步文件夹。`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3858`
+- `getSpaceDataDir` — 取插件的同步文件夹。`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3880`
 - `PreferenceMergeStore` — 绑定共享合并声明与其所属偏好 store。`core/crates/persistence/store/src/PreferenceMerge.rs:31`
 - `isMergeMetadata` — 判定操作是否为合并元数据。`core/crates/persistence/store/src/PreferenceMerge.rs:23`
 - `PLUGIN_MERGE_DECLARATION_KEY` — 合并声明在操作 payload 中的键。`core/crates/persistence/store/src/PreferenceMerge.rs:23`
@@ -218,7 +218,7 @@ date: 2026-11-11
 - `core/crates/persistence/store/src/transaction/Migration.rs`（333 行）
 - `core/crates/persistence/store/tests/plugin_preferences.rs`（914 行）
 - `core/crates/plugin/sdk/src/js_sdk/storage_facade.rs`（286 行）
-- `core/crates/plugin/sdk/src/js_sdk/toolpkg.rs`（3986 行）
+- `core/crates/plugin/sdk/src/js_sdk/toolpkg.rs`（4008 行）
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs`（80 行）
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs`（3728 行）
 - `core/crates/plugin/theme/README.md`（19 行）
@@ -231,7 +231,7 @@ date: 2026-11-11
 - `core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs`（506 行）
 - `core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs`（964 行）
 - `core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs`（195 行）
-- `core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs`（6329 行）
+- `core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs`（6322 行）
 - `plugins/types/v200/storage.d.ts`（347 行）
 - `tools/tests/daily_life_plugin.test.mjs`（519 行）
 - `tools/tests/plugin_storage_types.ts`（40 行）

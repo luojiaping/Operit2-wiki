@@ -357,7 +357,7 @@ assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目�
 
 ## 来源
 
-- docs/core-node-space-binding-architecture.md（30 行）
+- docs/core-node-space-binding-architecture.md（40 行）
 - docs/link-access-architecture.md（26 行）
 - README.md（265 行）
 - core/CRATE_BOUNDARIES.md（188 行）

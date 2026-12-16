@@ -168,11 +168,11 @@ date: 2026-11-11
 - 两种 summaryPolicy 都抑制回复前与回复中的自动摘要（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1369）。
 - submit 与 continue 共用一次准入与既有 `startUserMessage` 管线（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1373）。
 - 被接受的发送不依赖插件代码事后调用单独的 finish 方法（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:963）。
-- send_message 工具接受 hide_user_message: true（解析为 `hideUserMessage`），Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原 parts 仍保留在持久化历史与模型上下文中，仅改变转录呈现（core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2049）。
+- send_message 工具接受 hide_user_message: true（解析为 `hideUserMessage`），Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原 parts 仍保留在持久化历史与模型上下文中，仅改变转录呈现（core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2063）。
 - Flutter 端「引导当前会话」走内部 `steerMessage(chatId, messageText)` Core 路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:1060）。
 - Flutter 端「打断并发送」是唯一把 `cancelMessage` 与一次新普通发送组合起来的 composer 动作（apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2583）。
-- 引导不是第二次普通发送，不再拿执行租约；活动回合共享一个 FIFO 收件箱（core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1876）。
-- 最终收件箱为空时原子关闭，之后的引导请求会报错而不是挂住（core/crates/provider/services/src/chat/EnhancedAIService.rs:321）。
+- 引导不是第二次普通发送，不再拿执行租约；活动回合共享一个 FIFO 收件箱（core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1886）。
+- 最终收件箱为空时原子关闭，之后的引导请求会报错而不是挂住（core/crates/provider/services/src/chat/EnhancedAIService.rs:326）。
 - `part` 事件是该消息完整有序 part 列表的原子替换，不是文本增量（plugins/types/v201/chat.d.ts:241）。
 - 每次发送的快照内容与元数据计费上限为 8 MiB，超限显式拒绝观察（core/crates/runtime/application/src/services/core/ChatSendStream.rs:14）。
 - JavaScript 迭代器上同时只能有一个待处理的 `next()`（core/crates/plugin/sdk/src/chat_runtime.js:76）。
@@ -184,8 +184,8 @@ date: 2026-11-11
 - 续发完成不重复递增原始用户提交计数（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1258）。
 - 对话级上下文刷新取各绑定参与者估计值中的最大值作为存储窗口（core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:277）。
 - 配置执行结果要求完整的 `historyPolicy` 对象，含 `isolateParticipants` 与 `labelUserMessages`；普通模型对话两者都为 false（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:476）。
-- 其他参与者的有序 Markdown 发言以前缀 [From role: name] 作为用户参考上下文（core/crates/runtime/application/src/core/chat/AIMessageManager.rs:739）。
-- 群组用户输入加前缀 `[From user]`（core/crates/runtime/application/src/core/chat/AIMessageManager.rs:747）。
+- 其他参与者的有序 Markdown 发言以前缀 [From role: name] 作为用户参考上下文（core/crates/runtime/application/src/core/chat/AIMessageManager.rs:742）。
+- 群组用户输入加前缀 `[From user]`（core/crates/runtime/application/src/core/chat/AIMessageManager.rs:750）。
 - 发送契约的可重复校验入口包括 chat-send-contracts.test.mjs 的 node 测试（core/crates/plugin/javascript-bridge/tests/chat-send-contracts.test.mjs:103）。
 
 ## 关键符号

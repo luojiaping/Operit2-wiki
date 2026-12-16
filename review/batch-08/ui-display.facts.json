@@ -1,7 +1,7 @@
 [
   {
     "fact": "工具的展示信息由工具所有者声明，Core 在消息展示投影中传递，Flutter 负责渲染。",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:258"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:259"
   },
   {
     "fact": "工具名称、参数名称、运行平台和结果的自然语言文案都不用于推断展示语义。",
@@ -293,7 +293,7 @@
   },
   {
     "fact": "OHOS 控制器用 `NativeWebViewZoom` 只发页面缩放，因为平台视图已复合应用绘制缩放，再乘应用缩放会翻倍。",
-    "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1124"
+    "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1126"
   },
   {
     "fact": "Windows 上引擎所有的 composition visual 直接赋给浏览器控制器，原生浏览器显示不经 Flutter Texture 或连续截屏。",

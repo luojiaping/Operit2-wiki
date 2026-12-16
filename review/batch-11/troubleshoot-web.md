@@ -91,7 +91,7 @@ date: 2026-11-11
 - iOS / WKWebView 后端使用 Flutter/UIKit 合成，页面缩放用 WKWebView pageZoom，输入映射沿用已有 UIKit 平台视图映射。 `apps/flutter/thirdparty/webview_flutter_wkwebview/lib/src/webkit_webview_controller.dart:803`
 - Android / WebView 后端使用 Flutter 平台视图合成，页面缩放用已有 WebView zoom API，输入映射沿用已有平台视图输入映射。 `apps/flutter/thirdparty/webview_flutter_android/lib/src/android_webview_controller.dart:743`
 - Windows / WebView2 后端使用 Flutter/原生合成，页面缩放用 WebView2 zoom factor，指针转发使用 Flutter 本地坐标。 `apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_controller.dart:1219`
-- OHOS / ArkWeb 后端使用 Flutter/OHOS 平台视图合成，页面缩放经每引擎桥接用主帧 CSS zoom，输入映射沿用已有平台视图输入映射。 `apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1125`
+- OHOS / ArkWeb 后端默认使用原生显示合成（`displayWithHybridComposition` 默认 true），ArkWeb 留在 ArkUI 显示与输入树中直接接收触摸、鼠标与滚轮输入，页面缩放仍经每引擎桥接用主帧 CSS zoom。 `apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1608`
 - Web / iframe 后端使用 Flutter/DOM 合成，页面缩放用裁剪、反向定尺寸并缩放的 iframe，浏览器 DOM 变换映射指针输入，含跨域帧。 `apps/flutter/thirdparty/webview_all_web/lib/src/web_webview_controller.dart:171`
 - 原生覆盖后端在视口周围抵消应用绘制缩放，按显示尺寸布局视口，并把 `applicationZoom * pageZoom` 发给原生页面 API。 `apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:30`
 - `NativeWebViewZoom` 保留应用缩放与页面缩放两个因子，校验输入并序列化原生更新，同一 widget 结构在所有缩放下保持不变，避免重建平台视图。 `apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/native_webview_zoom.dart:6`

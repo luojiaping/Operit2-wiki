@@ -401,7 +401,7 @@
   },
   {
     "fact": "send_message 工具接受 hide_user_message: true（解析为 `hideUserMessage`），Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原 parts 仍保留在持久化历史与模型上下文中",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2049"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2063"
   },
   {
     "fact": "Flutter「引导当前会话」走内部 steerMessage(chatId, messageText) Core 路由",
@@ -413,11 +413,11 @@
   },
   {
     "fact": "引导不是第二次普通发送，不再拿执行租约；活动回合共享一个 FIFO 收件箱",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1876"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1886"
   },
   {
     "fact": "最终收件箱为空时原子关闭，之后的引导请求会报错而不是挂住",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:321"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:326"
   },
   {
     "fact": "part 事件是该消息完整有序 part 列表的原子替换，不是文本增量",
@@ -465,11 +465,11 @@
   },
   {
     "fact": "其他参与者的有序 Markdown 发言以前缀 [From role: name] 作为用户参考上下文",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:739"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:742"
   },
   {
     "fact": "群组用户输入加前缀 [From user]",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:747"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:750"
   },
   {
     "fact": "发送契约的可重复校验入口包括 chat-send-contracts.test.mjs 的 node 测试",

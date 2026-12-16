@@ -210,7 +210,7 @@ upsert 操作的 `payload` 中 `binding.key` 必须与 `entityId` 一致。`core
 
 ## 来源
 
-- `docs/core-node-space-binding-architecture.md`（30 行，100% 已读）
+- `docs/core-node-space-binding-architecture.md`（40 行，100% 已读）
 - `docs/link-access-architecture.md`（26 行，100% 已读）
 - `core/crates/persistence/store/src/CoreNodeBindingStore.rs`（495 行，100% 已读）
 - `core/crates/persistence/store/src/SyncOperationStore.rs`（2340 行；`SyncOperationOrder` :342-346 已读）

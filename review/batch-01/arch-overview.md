@@ -268,7 +268,7 @@ application/core 目录对应当前 crate `operit-core-application`（`core/crat
 ## 来源
 
 - README.md（265 行）
-- docs/core-node-space-binding-architecture.md（30 行）
+- docs/core-node-space-binding-architecture.md（40 行）
 - core/CRATE_BOUNDARIES.md（188 行）
 - core/crates/application/core/src/lib.rs（280 行，CoreApplication 组合与入口）
 - core/crates/node/runtime/src/CoreNodeRouter.rs（6157 行，Binding/Space 路由与转发）

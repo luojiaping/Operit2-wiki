@@ -114,7 +114,7 @@ TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`，不完整�
 operit2 cli link qr（`run_link_qr`）在没有属主运行时按给定传输启动监听器并保持到 Ctrl-C，已有 Core 运行时只显示其实时连接码（`apps/cli/src/cli/link/terminal.rs:211`）。
 link qr 的 --json（`cli_json_mode`）以结构化 JSON 输出连接码与设备信息，不输出终端二维码（`apps/cli/src/cli/link/terminal.rs:277`）。
 交互式 link session 中 `qr` 显示同一连接码，pair 加连接码完成 QR 配对（`apps/cli/src/cli/link/terminal.rs:412`）。
-Flutter 扫码后点确认加入直接连接并提交加入请求，无需输入配对码（`apps/flutter/app/lib/l10n/app_zh.arb:2958`）。
+Flutter 扫码后点确认加入直接连接并提交加入请求，无需输入配对码（`apps/flutter/app/lib/l10n/app_zh.arb:2959`）。
 
 ### Web Access
 
@@ -191,7 +191,7 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 11. 刷新申请：link space refresh 对发出的申请调用 `refreshDeviceSpaceJoin` 并打印更新后的回执（`core/crates/command/core/src/link/space.rs:81`）。
 12. 成功判据：已批准的加入申请经 `adoptApprovedMembership` 落为 `Joined`（`core/crates/node/runtime/src/peer/space_join.rs:1343`、`core/crates/node/runtime/src/NodeSpaceService.rs:313`）。
 13. 核对成员：用 operit2 cli link space show 核对 Space 名称与成员数量（`core/crates/command/core/src/link/space.rs:151`）。
-14. Flutter 扫码：扫码后点确认加入直接连接并提交加入请求，无需输入配对码（`apps/flutter/app/lib/l10n/app_zh.arb:2958`）。
+14. Flutter 扫码：扫码后点确认加入直接连接并提交加入请求，无需输入配对码（`apps/flutter/app/lib/l10n/app_zh.arb:2959`）。
 15. 用浏览器访问：`operit2 cli web open` 打开 https://web.operit.app/（`apps/cli/src/cli/web.rs:6`）；打开页面不会自动让浏览器成为 `Space` 中的独立节点（`README.md:73`）。
 16. 备份：`operit2 cli export snapshot <path>` 导出快照（`apps/cli/src/cli/transfer.rs:53`），恢复用 `operit2 cli backup restore <path>`（`apps/cli/src/cli/transfer.rs:122`），检查用 `operit2 cli backup inspect <snapshot-zip-path>`（`apps/cli/src/cli/transfer.rs:123`）。
 
@@ -224,4 +224,4 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart（755 行）
 - apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart（1134 行）
 - apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart（688 行）
-- apps/flutter/app/lib/l10n/app_zh.arb（4946 行）
+- apps/flutter/app/lib/l10n/app_zh.arb（4947 行）

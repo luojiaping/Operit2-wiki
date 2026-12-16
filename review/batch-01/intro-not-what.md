@@ -140,7 +140,7 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 
 - README.md（265 行）
 - README-zh.md（265 行）
-- docs/core-node-space-binding-architecture.md（30 行）
+- docs/core-node-space-binding-architecture.md（40 行）
 - docs/link-access-architecture.md（26 行）
 - apps/cli/src/cli/link.rs（340 行）
 - core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4196 行）

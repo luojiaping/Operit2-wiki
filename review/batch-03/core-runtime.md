@@ -15,7 +15,7 @@ README 要求 Runtime 只向节点运行时暴露窄的本地能力，不自行�
 同一份 README 把 contracts、chat、preferences、workspace、host、transfer、plugin-host、events 与 application 共 9 个 crate 列为目标布局（`core/crates/runtime/README.md:13`）。
 application crate 包含 OperitApplication、聊天服务、工作区服务、Provider 与工具运行时支持、插件运行时支持、运行时事件服务（`core/crates/runtime/README.md:11`）。
 OperitApplication 是拥有进程级运行时初始化并暴露面向 Host 的应用操作的结构体（`core/crates/runtime/application/src/core/application/OperitApplication.rs:108`）。
-AIMessageManager 是无字段的单元 struct，负责聊天消息的发送、摘要与取消（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:43`）。
+AIMessageManager 是无字段的单元 struct，负责聊天消息的发送、摘要与取消（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:44`）。
 CORE_VERSION 是编译进 runtime crate 的 Cargo 包版本，供 CoreNode 兼容检查使用（`core/crates/runtime/application/src/lib.rs:10`）。
 
 ## AI 速览
@@ -108,80 +108,80 @@ skillRepository 用本运行时 Host 与工具支持创建 SkillRepository（`co
 
 ### 聊天发送：AIMessageManager::sendMessage
 
-AIMessageManager::initialize 初始化运行时的 ChatManagerState（聊天操作注册表与最近活跃聊天键，按 handler 分运行时保存）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:231`）。
-无 chatId 的发送使用默认聊天键 __DEFAULT_CHAT__（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:37`）。
-sendMessage 把本次发送登记进 ChatOperationRegistry 并分配递增的操作 id；无 chatId 时聊天键取默认值（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:354`）。
-ChatOperationRegistry::register 用 checked_add 递增操作 id，溢出时 expect 报错（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:131`）。
-ChatOperationRegistry 的 get_mut 与 remove 只在 operationId 匹配时操作，避免旧清理删掉新发送（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:141`）。
-sendMessage 在 promptHistoryOverride 给定时直接用它，否则从聊天记录经 getMemoryFromMessages 生成记忆（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:380`）。
-sendMessage 把历史中的图片与媒体链接上限均取 i32::MAX，不再按 ApiPreferences 的每用户回合数截断（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:393`）。
-sendMessage 先问 ToolPkgMessageProcessingBridge 是否有匹配的消息处理插件（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:399`）。
-插件匹配时 sendMessage 直接返回插件执行流并结束本次操作，不调用 Provider（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:423`）。
-sendMessage 的流式开关取自 ApiPreferences 的 disableStreamOutput，缺省为 false 即开启流式（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:428`）。
-预发送钩子等待期间操作被取消时，sendMessage 返回 RequestCancelled（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:486`）。
-resume 为 true 时 sendMessage 调用 EnhancedAIService::resume，否则调用 sendMessageWithConfiguration（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:490`）。
-Provider 返回流后先登记到操作记录，未登记成功时关闭流并返回 RequestCancelled（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:520`）。
-响应清理以 ai-message-manager-response-cleanup 为名提交给 Host 任务调度器，收完流后结束操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:528`）。
-清理任务提交失败时取消本次操作并返回 RequestFailed（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:538`）。
+AIMessageManager::initialize 初始化运行时的 ChatManagerState（聊天操作注册表与最近活跃聊天键，按 handler 分运行时保存）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:232`）。
+无 chatId 的发送使用默认聊天键 __DEFAULT_CHAT__（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:38`）。
+sendMessage 把本次发送登记进 ChatOperationRegistry 并分配递增的操作 id；无 chatId 时聊天键取默认值（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:355`）。
+ChatOperationRegistry::register 用 checked_add 递增操作 id，溢出时 expect 报错（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:132`）。
+ChatOperationRegistry 的 get_mut 与 remove 只在 operationId 匹配时操作，避免旧清理删掉新发送（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:142`）。
+sendMessage 在 promptHistoryOverride 给定时直接用它，否则从聊天记录经 getMemoryFromMessages 生成记忆（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:381`）。
+sendMessage 把历史中的图片与媒体链接上限均取 i32::MAX，不再按 ApiPreferences 的每用户回合数截断（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:394`）。
+sendMessage 先问 ToolPkgMessageProcessingBridge 是否有匹配的消息处理插件（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:400`）。
+插件匹配时 sendMessage 直接返回插件执行流并结束本次操作，不调用 Provider（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:424`）。
+sendMessage 的流式开关取自 ApiPreferences 的 disableStreamOutput，缺省为 false 即开启流式（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:429`）。
+预发送钩子等待期间操作被取消时，sendMessage 返回 RequestCancelled（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:487`）。
+resume 为 true 时 sendMessage 调用 EnhancedAIService::resume，否则调用 sendMessageWithConfiguration（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:491`）。
+Provider 返回流后先登记到操作记录，未登记成功时关闭流并返回 RequestCancelled（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:521`）。
+响应清理以 ai-message-manager-response-cleanup 为名提交给 Host 任务调度器，收完流后结束操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:529`）。
+清理任务提交失败时取消本次操作并返回 RequestFailed（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:539`）。
 test_model_connection 使用 providerRuntimeContext 测试一个模型连接（`core/crates/runtime/application/src/core/application/OperitApplication.rs:840`）。
 
 ### 用户消息内容：buildUserMessageContent
 
-buildUserMessageContent 先经 InputProcessor::process_user_input 处理用户输入（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:242`）。
-buildUserMessageContent 在 proxySenderName 非空且正文不含 proxy_sender 标记时追加 proxy_sender 标签（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:269`）。
-buildUserMessageContent 在 workspacePath 非空且正文不含 workspace_attachment 标记时追加 workspace_attachment 标签（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:288`）。
-buildUserMessageContent 经 buildReplyTag 为回复消息生成 reply 标签（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:276`）。
-buildReplyTag 把回复内容截断到 100 字符并加省略号（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:782`）。
-buildUserMessageContent 过滤掉空白部分后用空格连接成最终内容（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:316`）。
-buildRecordedUserMessageContent 只序列化原始用户输入，不选参与者、不调模型、不改写已提交文本（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:324`）。
+buildUserMessageContent 先经 InputProcessor::process_user_input 处理用户输入（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:243`）。
+buildUserMessageContent 在 proxySenderName 非空且正文不含 proxy_sender 标记时追加 proxy_sender 标签（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:270`）。
+buildUserMessageContent 在 workspacePath 非空且正文不含 workspace_attachment 标记时追加 workspace_attachment 标签（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:289`）。
+buildUserMessageContent 经 buildReplyTag 为回复消息生成 reply 标签（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:277`）。
+buildReplyTag 把回复内容截断到 100 字符并加省略号（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:790`）。
+buildUserMessageContent 过滤掉空白部分后用空格连接成最终内容（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:317`）。
+buildRecordedUserMessageContent 只序列化原始用户输入，不选参与者、不调模型、不改写已提交文本（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:325`）。
 
 ### 附件标记：buildAttachmentTag
 
-buildAttachmentTag 对同步附件用 nodeId 拼 `VfsPath::nodePath` 地址，经 `localFilePath` 解析本机副本路径（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:831`）。
-非本节点附件直接返回普通 attachment 标签，不读文件 Host（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:836`）。
-直接图片附件失败时记错误日志并回退为普通附件，不中止整次发送（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:859`）。
-直接音频附件经 buildDirectMediaAttachmentTag 生成媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:872`）。
-直接视频附件经 buildDirectMediaAttachmentTag 生成媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:880`）。
-直接图片附件注册要求 VFS，读不到字节或文件为空时报错；经 fileResource 与 FileSource::readBytes 读取（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:916`）。
-图片池返回 imageId 为 error 时直接图片附件注册失败（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:925`）。
-附件属性含 id、filename、type，nodeId 非空时加 node_id（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:993`）。
-工具路径以 /app/、/operitapp/、/mnt/、/virtual/ 开头时附件属性加 path，fileSize 大于 0 时加 size（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1005`）。
+buildAttachmentTag 对同步附件用 nodeId 拼 `VfsPath::nodePath` 地址，经 `localFilePath` 解析本机副本路径（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:839`）。
+非本节点附件直接返回普通 attachment 标签，不读文件 Host（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:844`）。
+直接图片附件失败时记错误日志并回退为普通附件，不中止整次发送（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:867`）。
+直接音频附件经 buildDirectMediaAttachmentTag 生成媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:880`）。
+直接视频附件经 buildDirectMediaAttachmentTag 生成媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:888`）。
+直接图片附件注册要求 VFS，读不到字节或文件为空时报错；经 fileResource 与 FileSource::readBytes 读取（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:924`）。
+图片池返回 imageId 为 error 时直接图片附件注册失败（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:933`）。
+附件属性含 id、filename、type，nodeId 非空时加 node_id（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1001`）。
+工具路径以 /app/、/operitapp/、/mnt/、/virtual/ 开头时附件属性加 path，fileSize 大于 0 时加 size（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1013`）。
 
 ### 历史投影与摘要
 
-getMemoryFromMessages 从最后一条 summary 消息起取相关消息，无 summary 时取全部消息（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:710`）。
-getMemoryFromMessages 把 sender 为 summary 的消息转为 SUMMARY 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:751`）。
-labelUserMessages 开启时，getMemoryFromMessages 给用户消息加 [From user] 前缀（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:747`）。
-isolateParticipants 开启时，getMemoryFromMessages 按持久化参与者 id 区分己方与他人消息，他人发言转为 [From role: 名字] 的用户回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:725`）。
-isolateParticipants 开启时，AI 消息缺持久化作者或缺展示身份时 getMemoryFromMessages 返回错误（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:723`）。
-applyConfigurationIdentity 给 sender 为 ai 的消息写入 host.chat.identity（配置档案名与头像 URI），其余 sender 移除该键（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:215`）。
-applyConfigurationIdentity 在 extensionOwner 键下写入 participantId（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:226`）。
-assistantPromptTurnsFromParts 把消息的规范 parts 原样装入单个 ASSISTANT 回合，不再转成文本协议（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:777`）。
-ToolCall 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_CALL 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:777`）。
-ToolResult 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_RESULT 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:777`）。
-shouldGenerateSummary 要求开启摘要、maxTokens 大于 0 且当前 token 占比达到 tokenUsageThreshold（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:704`）。
-summarizeMemory 只汇总上一次 summary 之后的用户与 AI 消息（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:562`）。
-待汇总消息为空时 summarizeMemory 返回 Ok(None)（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:599`）。
-summarizeMemory 在 autoContinue 为 true 时在摘要后追加中文继续句（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:632`）。
-摘要消息的输入/输出 token 取自生成摘要返回的 usage（input/output/cached_input）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:648`）。
-summarizeMemory 返回 sender 为 summary 的 ChatMessage（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:640`）。
-对话回顾条目上限为 100 条，其中头部保留 30 条（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:40`）。
-appendConversationReview 把对话回顾上限控制在 100 条：超限时保留前 30 条与后 70 条，中间省略并注明条数（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1150`）。
-cleanSummarySourceMessage 对 AI 消息经 condenseAssistantMessageForReview 取回顾文本（空结果返回空串），对其他消息去掉 memory 标签块与媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1186`）。
-condenseAssistantMessageForReview 丢弃 Thinking 部分（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1222`）。
-condenseAssistantMessageForReview 超过 25 段时只保留前 12 段与后 10 段并注明省略段数（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1222`）。
-calculateStableContextWindow 委托 calculateStableContextWindowWithBreakdown 估算窗口，该方法经 getMemoryFromMessages 生成记忆后调用 estimateRequestWindowFromMemoryWithBreakdown（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:660`）。
+getMemoryFromMessages 从最后一条 summary 消息起取相关消息，无 summary 时取全部消息（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:713`）。
+getMemoryFromMessages 把 sender 为 summary 的消息转为 SUMMARY 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:755`）。
+labelUserMessages 开启时，getMemoryFromMessages 给用户消息加 [From user] 前缀（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:750`）。
+isolateParticipants 开启时，getMemoryFromMessages 按持久化参与者 id 区分己方与他人消息，他人发言转为 [From role: 名字] 的用户回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:728`）。
+isolateParticipants 开启时，AI 消息缺持久化作者或缺展示身份时 getMemoryFromMessages 返回错误（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:726`）。
+applyConfigurationIdentity 给 sender 为 ai 的消息写入 host.chat.identity（配置档案名与头像 URI），其余 sender 移除该键（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:216`）。
+applyConfigurationIdentity 在 extensionOwner 键下写入 participantId（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:227`）。
+assistantPromptTurnsFromParts 把消息的规范 parts 原样装入单个 ASSISTANT 回合，不再转成文本协议（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785`）。
+ToolCall 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_CALL 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785`）。
+ToolResult 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_RESULT 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785`）。
+shouldGenerateSummary 要求开启摘要、maxTokens 大于 0 且当前 token 占比达到 tokenUsageThreshold（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:707`）。
+summarizeMemory 的待汇总集只取上一次 summary 之后的用户与 AI 消息（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:563`）。
+待汇总消息为空时 summarizeMemory 返回 Ok(None)（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:600`）。
+summarizeMemory 在 autoContinue 为 true 时在摘要后追加中文继续句（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:635`）。
+摘要消息的输入/输出 token 取自生成摘要返回的 usage（input/output/cached_input）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:651`）。
+summarizeMemory 返回 sender 为 summary 的 ChatMessage（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:643`）。
+对话回顾条目上限为 100 条，其中头部保留 30 条（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:41`）。
+appendConversationReview 把对话回顾上限控制在 100 条：超限时保留前 30 条与后 70 条，中间省略并注明条数（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1158`）。
+cleanSummarySourceMessage 对 AI 消息经 condenseAssistantMessageForReview 取回顾文本（空结果返回空串），对其他消息去掉 memory 标签块与媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1194`）。
+condenseAssistantMessageForReview 丢弃 Thinking 部分（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1230`）。
+condenseAssistantMessageForReview 超过 25 段时只保留前 12 段与后 10 段并注明省略段数（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1230`）。
+calculateStableContextWindow 委托 calculateStableContextWindowWithBreakdown 估算窗口，该方法经 getMemoryFromMessages 生成记忆后调用 estimateRequestWindowFromMemoryWithBreakdown（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:663`）。
 
 ### 取消
 
-cancelCurrentOperation 取消最近活跃聊天的操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1063`）。
-cancelOperation 把空 chatId 当作默认聊天键（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1072`）。
-cancelOperationForId 先从注册表取走操作，无操作时直接返回 Ok（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1077`）。
-取消时立即调用 cancellationToken.cancel()（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1090`）。
-取消时关闭 operation.responseStream（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1104`）。
-取消最后调用 enhancedAiService.cancelConversation 并返回其结果（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1106`）。
-cancelAllOperations 快照当前全部操作并逐个按 id 取消（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1122`）。
-cancelAllOperations 把各聊天的取消错误用分号连接后返回（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1127`）。
+cancelCurrentOperation 取消最近活跃聊天的操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1071`）。
+cancelOperation 把空 chatId 当作默认聊天键（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1080`）。
+cancelOperationForId 先从注册表取走操作，无操作时直接返回 Ok（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1085`）。
+取消时立即调用 cancellationToken.cancel()（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1098`）。
+取消时关闭 operation.responseStream（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1112`）。
+取消最后调用 enhancedAiService.cancelConversation 并返回其结果（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1114`）。
+cancelAllOperations 快照当前全部操作并逐个按 id 取消（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1130`）。
+cancelAllOperations 把各聊天的取消错误用分号连接后返回（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1135`）。
 
 ### 同步入口
 
@@ -252,8 +252,8 @@ logFilePath 与 packageLogFilePath 返回两个日志文件路径（`core/crates
 operitRootPath 返回用户可见的 Operit 根目录路径并确保目录存在（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1028`）。
 exportsPath 返回导出用户产物的目录路径并确保目录存在（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1036`）。
 cleanOnExitPath 返回退出时清理维护所用文件的目录路径并确保目录存在（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1044`）。
-messageTimingNow 记录当前毫秒时间戳（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:191`）。
-logMessageTiming 按“阶段 耗时=Nms”记录阶段耗时（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:204`）。
+messageTimingNow 记录当前毫秒时间戳（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:192`）。
+logMessageTiming 按“阶段 耗时=Nms”记录阶段耗时（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:205`）。
 
 ## 关键符号
 
@@ -262,10 +262,10 @@ logMessageTiming 按“阶段 耗时=Nms”记录阶段耗时（`core/crates/run
 - onCreate() — 启动入口：初始化存储、工具、插件与运行时事件（`core/crates/runtime/application/src/core/application/OperitApplication.rs:321`）。
 - CORE_VERSION — 编译进 runtime crate 的 Cargo 包版本（`core/crates/runtime/application/src/lib.rs:11`）。
 - coreVersion() — 返回 CORE_VERSION（`core/crates/runtime/application/src/core/application/OperitApplication.rs:992`）。
-- AIMessageManager — 聊天消息发送、摘要与取消的无状态入口（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:43`）。
-- ChatOperationRegistry — 按聊天键登记进行中的发送操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:117`）。
-- ActiveChatOperation — 同一次发送的取消句柄与响应流（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:110`）。
-- SendMessageRequest — 发送请求结构（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:70`）。
+- AIMessageManager — 聊天消息发送、摘要与取消的无状态入口（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:44`）。
+- ChatOperationRegistry — 按聊天键登记进行中的发送操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:118`）。
+- ActiveChatOperation — 同一次发送的取消句柄与响应流（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:111`）。
+- SendMessageRequest — 发送请求结构（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:71`）。
 - ToolRuntimeDependencies — 工具运行时依赖（含 JS 执行提供方）（`core/crates/runtime/application/src/core/application/OperitApplication.rs:113`）。
 - ToolPkgBridgeRuntime — ToolPkg 桥运行时（`core/crates/runtime/application/src/core/application/OperitApplication.rs:115`）。
 - ProviderRuntimeContext — Provider 运行时上下文（`core/crates/runtime/application/src/core/application/OperitApplication.rs:116`）。
@@ -287,13 +287,13 @@ logMessageTiming 按“阶段 耗时=Nms”记录阶段耗时（`core/crates/run
 9. onCreate 启动 ModelCatalogService 的持续保鲜并把 initialized 置为 true（`core/crates/runtime/application/src/core/application/OperitApplication.rs:424`）。
 
 聊天发送链：
-1. AIMessageManager::sendMessage 把本次发送登记进 ChatOperationRegistry 并分配递增的操作 id（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:323`）。
-2. sendMessage 从聊天记录经 getMemoryFromMessages 生成记忆，或直接使用 promptHistoryOverride（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:358`）。
-3. sendMessage 把历史中的图片与媒体链接上限均取 i32::MAX，不再按 ApiPreferences 的每用户回合数截断（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:393`）。
-4. sendMessage 先问 ToolPkgMessageProcessingBridge 是否有匹配的消息处理插件，匹配时直接返回插件执行流（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:425`）。
-5. sendMessage 按 resume 标志调用 EnhancedAIService::resume 或 sendMessageWithConfiguration（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:457`）。
-6. Provider 返回流后先登记到操作记录，未登记成功时关闭流并返回 RequestCancelled（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:520`）。
-7. 响应清理以 ai-message-manager-response-cleanup 为名提交给 Host 任务调度器，收完流后结束操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:528`）。
+1. AIMessageManager::sendMessage 把本次发送登记进 ChatOperationRegistry 并分配递增的操作 id（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:324`）。
+2. sendMessage 从聊天记录经 getMemoryFromMessages 生成记忆，或直接使用 promptHistoryOverride（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:359`）。
+3. sendMessage 把历史中的图片与媒体链接上限均取 i32::MAX，不再按 ApiPreferences 的每用户回合数截断（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:394`）。
+4. sendMessage 先问 ToolPkgMessageProcessingBridge 是否有匹配的消息处理插件，匹配时直接返回插件执行流（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:426`）。
+5. sendMessage 按 resume 标志调用 EnhancedAIService::resume 或 sendMessageWithConfiguration（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:458`）。
+6. Provider 返回流后先登记到操作记录，未登记成功时关闭流并返回 RequestCancelled（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:521`）。
+7. 响应清理以 ai-message-manager-response-cleanup 为名提交给 Host 任务调度器，收完流后结束操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:529`）。
 
 ## 来源
 

@@ -8,7 +8,7 @@
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {
-  "fact": "历史崩溃对应 SDK 为 3.41.10-ohos-0.0.2-beta.operit.4，维护仓库为 AAswordman/flutter-ohos；当前 .fvmrc 已钉 3.41.10-ohos-0.0.2-beta.operit.18",
+  "fact": "历史崩溃对应 SDK 为 3.41.10-ohos-0.0.2-beta.operit.4，维护仓库为 AAswordman/flutter-ohos；当前 .fvmrc 已钉 3.41.10-ohos-0.0.2-beta.operit.19",
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {
@@ -57,7 +57,7 @@
  },
  {
   "fact": "Metal 的现有调用方在 RenderToTarget 返回 false 时停止本次提交，后续帧可重新申请资源。",
-  "ref": "apps/flutter/app/.fvmrc:2"
+  "ref": "apps/flutter/app/.fvmrc:4"
  },
  {
   "fact": "最终拷贝和 mipmap 生成检查命令缓冲区、pass 创建及编码结果，失败的编码不在上下文析构时重试。",
@@ -105,7 +105,7 @@
  },
  {
   "fact": "定制引擎原有 iOS 平台配置缺少 is_qnx = false，在构建层补齐，Metal 格式转换对该分支新增且未支持的 kB10G10R10A2UNorm 显式返回 Invalid，图片解码器中已无调用的 kShouldUseMallocDeviceBuffer 常量被删除。",
-  "ref": "apps/flutter/app/.fvmrc:2"
+  "ref": "apps/flutter/app/.fvmrc:4"
  },
  {
   "fact": "上述三处属于原有源码构建缺口，不改变应用业务逻辑。",
@@ -124,7 +124,7 @@
   "ref": "BUILDING.md:189"
  },
  {
-  "fact": "历史记录时 .operit.4 仍使用原 iOS 引擎；当前 pin 已前进到 .operit.18，新树无证据确认该 Impeller 修复是否已随之接入，不能宣称 App 已修复",
+  "fact": "历史记录时 .operit.4 仍使用原 iOS 引擎；当前 pin 已前进到 .operit.19，新树无证据确认该 Impeller 修复是否已随之接入，不能宣称 App 已修复",
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {
@@ -132,7 +132,7 @@
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {
-  "fact": "历史记录时该修复尚未接入正式构建，也未发布 TestFlight 构建；当前 SDK pin 为 .operit.18，接入状态无新树证据",
+  "fact": "历史记录时该修复尚未接入正式构建，也未发布 TestFlight 构建；当前 SDK pin 为 .operit.19，接入状态无新树证据",
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {
@@ -172,8 +172,8 @@
   "ref": "apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_controller.dart:1219"
  },
  {
-  "fact": "OHOS / ArkWeb 使用 Flutter/OHOS platform-view 合成，页面缩放走经由 per-engine bridge 的主 frame CSS zoom，使用已有的 platform-view 输入映射。",
-  "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1125"
+  "fact": "OHOS / ArkWeb 默认使用原生显示合成（displayWithHybridComposition 默认 true），ArkWeb 留在 ArkUI 显示与输入树中直接接收触摸、鼠标与滚轮输入，页面缩放仍走经由 per-engine bridge 的主 frame CSS zoom。",
+  "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1608"
  },
  {
   "fact": "Web / iframe 使用 Flutter/DOM 合成，页面缩放走裁剪、反向定尺寸并缩放的 iframe，浏览器 DOM 变换映射指针输入，含跨源 frame。",
@@ -201,7 +201,7 @@
  },
  {
   "fact": "OHOS 桥接把页面缩放脚本作为 document-start 脚本与用户脚本分开保留，对当前文档应用缩放，重置时恢复预先存在的内联根缩放，应用缩放本身不需要页面 JavaScript",
-  "ref": "apps/flutter/thirdparty/webview_all_ohos/ohos/src/main/ets/com.abandoft.webview_all_ohos/WebViewPlatformView.ets:407"
+  "ref": "apps/flutter/thirdparty/webview_all_ohos/ohos/src/main/ets/com.abandoft.webview_all_ohos/WebViewPlatformView.ets:405"
  },
  {
   "fact": "Windows 上 WebView2 直接向 Windows 引擎提供合成视觉，Flutter platform-view 层决定放置、变换、裁剪与绘制顺序。",

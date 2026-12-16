@@ -170,7 +170,7 @@ Space 持久化同步只交换 `SYNC_DOMAINS` 六个域；下列数据不在其�
 
 ## 来源
 
-- `docs/core-node-space-binding-architecture.md`（30 行，100% 已读）
+- `docs/core-node-space-binding-architecture.md`（40 行，100% 已读）
 - `docs/sync-architecture.md`（23 行，100% 已读）
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3102 行，成员投影、拓扑、退出与路由计划区段已读）
 - `core/crates/persistence/store/src/NetworkControlStore.rs`（1874 行，内置角色与 AdmitSpace 区段已读）

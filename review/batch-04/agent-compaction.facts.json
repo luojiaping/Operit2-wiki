@@ -149,11 +149,11 @@
   },
   {
     "fact": "执行中 `usageRatio` 达到 `tokenUsageThreshold` 时记 `chat.token_limit` 日志",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2649"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2680"
   },
   {
     "fact": "超限后调用 `onTokenLimitExceeded` 回调",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2674"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2705"
   },
   {
     "fact": "handleTokenLimitExceeded 有进行中摘要任务时只等 `summaryTaskForChat` 返回的任务完成，跳过无任务分支的 `isCurrentChatTurn` 回合归属校验",
@@ -205,43 +205,43 @@
   },
   {
     "fact": "ChatHistoryDelegate 的 `addSummaryMessage` 把摘要消息持久化到相邻消息时间戳之间",
-    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2420"
+    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2430"
   },
   {
     "fact": "ChatHistoryDelegate 的 `addSummaryMessage` 接受 `expectedHistory` 源快照校验，返回 `Result<Option<ChatMessage>, String>`",
-    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2422"
+    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2432"
   },
   {
-    "fact": "summarizeMemory 只总结 `lastSummaryIndex` 之后的用户与 AI 消息，无上一次摘要时总结全部用户与 AI 消息",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:572"
+    "fact": "summarizeMemory 的待总结集只取 `lastSummaryIndex` 之后的用户与 AI 消息，无上一次摘要时取全部用户与 AI 消息",
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:573"
   },
   {
     "fact": "summarizeMemory 取上一次 `sender` 为 `summary` 的消息正文作 `previousSummary`",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:575"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:576"
   },
   {
     "fact": "summarizeMemory 在 `autoContinue` 为真时在摘要末尾追加如果任务尚未完成请基于以上摘要继续",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:628"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:631"
   },
   {
     "fact": "summarizeMemory 生成的摘要消息 `sender` 为 `summary`，`roleName` 为 `system`",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:642"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:645"
   },
   {
     "fact": "总结消息的 token 数取自摘要生成的真实用量：输入 token 为 `usage.input`、输出 token 为 `usage.output`，另记缓存输入 token `usage.cached_input`，不再按正文长度估算",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:647"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:650"
   },
   {
     "fact": "AIMessageManager 的 `getMemoryFromMessages` 只取上一次摘要消息起的后续消息作提示记忆",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:708"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:711"
   },
   {
     "fact": "AIMessageManager 的 `shouldGenerateSummary` 的文档注明自动摘要只取决于配置的上下文 token 阈值",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:694"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:697"
   },
   {
     "fact": "AIMessageManager 的 `shouldGenerateSummary` 在启用、`maxTokens` 大于 0 且当前 token 数占比达到 `tokenUsageThreshold` 时返回真",
-    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:697"
+    "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:700"
   },
   {
     "fact": "FunctionalPrompts 的 `summaryContinuationInstruction` 生成摘要指令：先写仅总结本条消息之前对话的压缩说明，再附摘要指令；上一次摘要不再拼进系统提示，改为随历史中的摘要回合原样进入待总结历史",
