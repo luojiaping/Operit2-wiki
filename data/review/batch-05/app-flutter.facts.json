@@ -229,31 +229,31 @@
   },
   {
     "fact": "应用入口是 lib/main.dart 的 main 函数",
-    "ref": "apps/flutter/app/lib/main.dart:32"
+    "ref": "apps/flutter/app/lib/main.dart:34"
   },
   {
     "fact": "main 在 runZonedGuarded 内执行启动序列",
-    "ref": "apps/flutter/app/lib/main.dart:35"
+    "ref": "apps/flutter/app/lib/main.dart:37"
   },
   {
-    "fact": "启动时先向 platformCoreProxy.dataRescue 查询 launchMode",
-    "ref": "apps/flutter/app/lib/main.dart:42"
+    "fact": "启动时在 WidgetsFlutterBinding.ensureInitialized 后先 await HostInteraction.initialize()，再向 platformCoreProxy.dataRescue 查询 launchMode",
+    "ref": "apps/flutter/app/lib/main.dart:43"
   },
   {
     "fact": "启动流程调用 RuntimeBootstrapManager.instance.initialize",
-    "ref": "apps/flutter/app/lib/main.dart:105"
+    "ref": "apps/flutter/app/lib/main.dart:111"
   },
   {
     "fact": "主窗口启动 CoreApplicationService.instance.initialize，ownsRuntime 取 clientOnly 的反值",
-    "ref": "apps/flutter/app/lib/main.dart:166"
+    "ref": "apps/flutter/app/lib/main.dart:168"
   },
   {
     "fact": "主窗口根组件是 OperitDesignCaptureScope 包裹的 OperitApp",
-    "ref": "apps/flutter/app/lib/main.dart:240"
+    "ref": "apps/flutter/app/lib/main.dart:242"
   },
   {
     "fact": "启动流程调用 prepareLiquidGlass 初始化液态玻璃",
-    "ref": "apps/flutter/app/lib/main.dart:117"
+    "ref": "apps/flutter/app/lib/main.dart:119"
   },
   {
     "fact": "main.dart 从 operit_ui 导入 prepareLiquidGlass 与 OperitDesignCaptureScope",
@@ -261,7 +261,7 @@
   },
   {
     "fact": "main.dart 从 core/bridge 导入 PlatformCoreProxy",
-    "ref": "apps/flutter/app/lib/main.dart:14"
+    "ref": "apps/flutter/app/lib/main.dart:15"
   },
   {
     "fact": "main.dart 从 core/application 导入 CoreApplicationService",
@@ -269,15 +269,15 @@
   },
   {
     "fact": "main.dart 从 core/runtime 导入 RuntimeBootstrapManager",
-    "ref": "apps/flutter/app/lib/main.dart:20"
-  },
-  {
-    "fact": "main.dart 从 ui/main 导入 OperitApp",
     "ref": "apps/flutter/app/lib/main.dart:22"
   },
   {
+    "fact": "main.dart 从 ui/main 导入 OperitApp",
+    "ref": "apps/flutter/app/lib/main.dart:24"
+  },
+  {
     "fact": "main.dart 从 ui/rescue 导入 DataRescueApp",
-    "ref": "apps/flutter/app/lib/main.dart:15"
+    "ref": "apps/flutter/app/lib/main.dart:16"
   },
   {
     "fact": "OperitApp 是 StatefulWidget，位于 lib/ui/main/OperitApp.dart",

@@ -28,9 +28,9 @@ Operit2 处于 Preview 阶段，底层结构、数据格式、插件契约与跨
 - `Binding` — 记录下一个继续任务的节点（`README.md:19`）
 - `PeerLink` — 承载 Space 请求与同步流量的传输层（`README.md:44`）
 - `discoveryEnabled` — 发现广播的开关，默认开启（`core/crates/node/runtime/src/PeerStateStore.rs:174`）
-- `nodeId` — 发现广播与连接码中的节点标识（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1675`）
+- `nodeId` — 发现广播与连接码中的节点标识（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1681`）
 - `ServiceDiscovery` — 记录解析到的服务、地址与端口的日志来源（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:201`）
-- 发现过滤日志 — 记录本地、已配对、无效与候选四类总数（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1703`）
+- 发现过滤日志 — 记录本地、已配对、无效与候选四类总数（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1709`）
 - `ProviderProfile` — 模型 Provider 配置，含 apiKey 与 apiKeyPool（`core/crates/foundation/model/src/ModelConfigData.rs:837`）
 - ModelConfigManager 的 `preferenceStore` — 模型配置管理器入口，用 newWithStorage 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164`）
 - PreferencesDataStore 的 `newWithStorage` — 创建 Space 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2299`）
@@ -93,11 +93,11 @@ README 的命令示例有两处与代码不符，以代码为准：
 
 默认监听配置绑定 `0.0.0.0:0`、传输方式为 HTTP 与 WebSocket、`discoveryEnabled` 开启；广播只在发现开启且有网络传输时进行（`core/crates/node/runtime/src/PeerStateStore.rs:174`）。
 
-TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`，不完整的广播会被拒绝并给出诊断（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1675`）。
+TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`，不完整的广播会被拒绝并给出诊断（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1681`）。
 
 添加设备面板手动扫描的发现超时是 5000 毫秒，之后每 5 秒后台刷新（`apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:258`）。
 
-本地设备与已配对设备从添加设备候选中排除（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1658`）。
+本地设备与已配对设备从添加设备候选中排除（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1664`）。
 
 重连端点先用已发现地址排序，已保存地址作为后备追加（`core/crates/node/runtime/src/peer/discovery.rs:310`）。
 
@@ -165,9 +165,9 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - `Binding` — 记录下一个继续任务的节点（`README.md:19`）
 - `PeerLink` — 承载 Space 请求与同步流量的传输层（`README.md:44`）
 - `discoveryEnabled` — 发现广播的开关，默认开启（`core/crates/node/runtime/src/PeerStateStore.rs:174`）
-- `nodeId` — 发现广播与连接码中的节点标识（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1675`）
+- `nodeId` — 发现广播与连接码中的节点标识（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1681`）
 - `ServiceDiscovery` — 记录解析到的服务、地址与端口的日志来源（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:201`）
-- 发现过滤日志 — 记录本地、已配对、无效与候选四类总数（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1703`）
+- 发现过滤日志 — 记录本地、已配对、无效与候选四类总数（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1709`）
 - `ProviderProfile` — 模型 Provider 配置，含 apiKey 与 apiKeyPool（`core/crates/foundation/model/src/ModelConfigData.rs:837`）
 - ModelConfigManager 的 `preferenceStore` — 模型配置管理器入口，用 newWithStorage 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164`）
 - PreferencesDataStore 的 `newWithStorage` — 创建 Space 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2299`）
@@ -215,7 +215,7 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - core/crates/node/runtime/src/NodeSpaceService.rs（914 行）
 - core/crates/node/runtime/src/PeerStateStore.rs（2065 行）
 - core/crates/node/runtime/src/PeerConnectionCode.rs（242 行）
-- core/crates/node/runtime/src/HostRuntimePeerService.rs（2498 行）
+- core/crates/node/runtime/src/HostRuntimePeerService.rs（2504 行）
 - core/crates/node/runtime/src/peer/discovery.rs（339 行）
 - core/crates/node/runtime/src/peer/space_join.rs（1565 行）
 - hosts/common/operit-host-native-common/src/ServiceDiscovery.rs（633 行）
@@ -224,4 +224,4 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart（755 行）
 - apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart（1134 行）
 - apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart（688 行）
-- apps/flutter/app/lib/l10n/app_zh.arb（4943 行）
+- apps/flutter/app/lib/l10n/app_zh.arb（4946 行）

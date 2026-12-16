@@ -9,7 +9,7 @@ date: 2026-11-11
 ## 概述
 
 - 同一 Space 内具备 `storage.provide` 且提供 Core 存储服务的节点交换持久化操作与 Blob。`core/crates/node/runtime/src/peer/sync_dispatch.rs:129`
-- 配对、成员资格、路由可达性和存储授权分别校验，配对见 [[sync-discovery-join|局域网发现、配对与加入 Space]]。`core/crates/node/runtime/src/CoreNodeRouter.rs:1949`
+- 配对、成员资格、路由可达性和存储授权分别校验，配对见 [[sync-discovery-join|局域网发现、配对与加入 Space]]。`core/crates/node/runtime/src/CoreNodeRouter.rs:1914`
 - `SpacePersistenceSyncService` 通过 Router 与可达的 Space 成员同步持久化数据，不拥有配对、发现或传输。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`
 - 本地业务变更经数据集原子提交、持久 outbox 进入操作日志。`docs/sync-architecture.md:7`
 - 操作日志经 `Router` / `PeerSync` 到达对端。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1517`
@@ -47,7 +47,7 @@ date: 2026-11-11
 
 ## 核心机制
 
-- 配对、成员资格、路由可达性和存储授权分别校验。`core/crates/node/runtime/src/CoreNodeRouter.rs:1949`
+- 配对、成员资格、路由可达性和存储授权分别校验。`core/crates/node/runtime/src/CoreNodeRouter.rs:1914`
 - 同一对已授权存储节点仅由 CoreNode ID 字典序较小的一端协调完整双向交换。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:606`
 - 另一端通过已鉴权的 `synchronizeRequestedPeer` 唤醒并等待协调端，排队请求取得设备对互斥锁后重新检查变更，显式请求仍可强制执行。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:855`
 - 等待端仅在长同步期间查询并镜像协调端的真实进度，结束响应携带最终进度。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:629`

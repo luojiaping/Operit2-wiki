@@ -75,7 +75,7 @@ date: 2026-11-11
 - 目录数据来自执行 Host 返回的数据，不扫描 Flutter 所在设备。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:391`
 - 声明为文件差异视图的工具还可以使用显式 `<file-diff>` 协议。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:417`
 - 实时工具调用的展示声明附加在 Markdown XML 事件的 `display` 属性中。`core/crates/tool/services/src/tools/AIToolHandler.rs:723`
-- `proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:888`
+- `proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:898`
 - `proxy` / `package_proxy` 的目标尚未完整到达时使用通用展示；`package_proxy` 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。`apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:421` `apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:449`
 - 展示声明和结果载荷分别保存在消息部件属性的 `display`、`result_data` 中。`core/crates/tool/services/src/ConversationMarkupManager.rs:45`
 - 通用文本视图不额外附加重复的结构化结果。`core/crates/tool/services/src/ConversationMarkupManager.rs:44`
@@ -162,7 +162,7 @@ date: 2026-11-11
 - apps/flutter/app/.fvmrc（5 行）
 - apps/flutter/app/README.md（27 行）
 - apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart（634 行）
-- apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart（1056 行）
+- apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart（1066 行）
 - apps/flutter/app/test/application_zoom_webview_test.dart（279 行）
 - apps/flutter/app/test/stream_markdown_merge_reuse_test.dart（263 行）
 - apps/flutter/app/test/windows_native_composition_test.dart（72 行）
@@ -195,4 +195,4 @@ date: 2026-11-11
 - core/crates/tool/services/src/tools/AIToolHandler.rs（4756 行）
 - tools/tests/webview_zoom.test.mjs（109 行）
 - 本页不涉及主题快照字段数，未写任何快照字段数字；大纲问的三个问题（展示信息由谁声明、内置声明与 tool_display_labels.json 如何配合、应用缩放与页面缩放为何独立）均在正文回答。
-- 原 seed 文档 docs/tool-display-semantics.md 与 docs/webview-rendering.md 已在新基线 7fbfa2b 删除，本轮锚点全部迁到上列存活源码与 OPERIT_CHANGES 说明；Windows 后端存储与 DirectComposition 图层追加两条的引擎侧实现不在本树内，无源码证据，保留原表述并锚到最接近的 Windows 原生 composition 代码。
+- 原 seed 文档 docs/tool-display-semantics.md 与 docs/webview-rendering.md 已在基线 7fbfa2b 删除，本轮锚点全部迁到上列存活源码与 OPERIT_CHANGES 说明；Windows 后端存储与 DirectComposition 图层追加两条的引擎侧实现不在本树内，无源码证据，保留原表述并锚到最接近的 Windows 原生 composition 代码。

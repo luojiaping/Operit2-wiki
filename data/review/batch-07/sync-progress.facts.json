@@ -493,7 +493,7 @@
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：按用户回忆的英文，该故障与源码中的 `PEER_PROTOCOL_UPGRADE_REQUIRED` 的对应关系尚无错误原文确认；该分支检查消息中的 `protocol` 是否缺失，与 `PEER_PROTOCOL_MISMATCH`（明确收到不同版本号）不同。",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:2178"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:2184"
   },
   {
     "fact": "2026-11-11 联调记录（代码版本 dc4079ab9）写明：不能仅凭该错误断定用户没有升级，用户另一环境的这次故障也尚未复现。",
@@ -540,8 +540,8 @@
     "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
-    "fact": "2026-11-11 v14 实际界面反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）时间为 01:25–01:29（Asia/Shanghai），两端均重新构建并启动，构建生成的协议版本均为 14；当前协议账本最新为 v46。",
-    "ref": "core/peer-protocol.json:184"
+    "fact": "2026-11-11 v14 实际界面反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）时间为 01:25–01:29（Asia/Shanghai），两端均重新构建并启动，构建生成的协议版本均为 14；当前协议账本最新为 v47。",
+    "ref": "core/peer-protocol.json:188"
   },
   {
     "fact": "2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：Mac 新建并切换身份 Mac-to-iOS-v14，iOS 新建并切换第三个未命名身份。",

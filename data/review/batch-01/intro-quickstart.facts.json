@@ -157,7 +157,7 @@
 },
 {
 "fact": "TXT 元数据必须包含 nodeId、displayName 与 transports，不完整的广播会被拒绝并给出诊断",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1675"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1681"
 },
 {
 "fact": "添加设备面板手动扫描的发现超时是 5000 毫秒，之后每 5 秒后台刷新",
@@ -165,7 +165,7 @@
 },
 {
 "fact": "本地设备与已配对设备从添加设备候选中排除",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1658"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1664"
 },
 {
 "fact": "重连端点先用已发现地址排序，已保存地址作为后备追加",
@@ -257,7 +257,7 @@
 },
 {
 "fact": "发现过滤日志记录本地、已配对、无效与候选四类总数",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1703"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1709"
 },
 {
 "fact": "ModelConfigManager 的模型配置 store 由 preferenceStore 创建",

@@ -23,17 +23,17 @@ README 要求执行 fvm flutter precache --web --ohos（`apps/flutter/app/README
 
 ## AI 速览
 
-- `main` — 应用入口，执行启动序列（`apps/flutter/app/lib/main.dart:32`）
+- `main` — 应用入口，执行启动序列（`apps/flutter/app/lib/main.dart:34`）
 - `platformCoreProxy` — Dart 侧 Core 代理，原生走 FFI、Web 走 WASM（`apps/flutter/app/lib/core/bridge/PlatformCoreProxyNative.dart:6`、`apps/flutter/app/lib/core/bridge/PlatformCoreProxyWeb.dart:6`）
 - `FfiCoreTransport` — 原生 FFI 传输，实现 `CoreByteTransport`（`apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:43`）
 - `WebWasmCoreProxy` — Web 平台的 Core 代理（`apps/flutter/app/lib/core/bridge/PlatformCoreProxyWeb.dart:6`）
 - `OperitApp` — 主窗口根组件（`apps/flutter/app/lib/ui/main/OperitApp.dart:21`）
-- `RuntimeBootstrapManager` — 启动时初始化 runtime 引导状态（`apps/flutter/app/lib/main.dart:105`）
-- `CoreApplicationService` — 主窗口启动 Core 应用服务（`apps/flutter/app/lib/main.dart:166`）
+- `RuntimeBootstrapManager` — 启动时初始化 runtime 引导状态（`apps/flutter/app/lib/main.dart:111`）
+- `CoreApplicationService` — 主窗口启动 Core 应用服务（`apps/flutter/app/lib/main.dart:168`）
 - `operit_flutter_bridge_create` — 在非 Android、非 OpenHarmony 平台上创建 runtime 的 C 导出（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:46`）
 - `operit_flutter_bridge_ffi_connect` — FFI 连接入口（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:400`）
 - `prepareLiquidGlass` — 预载液态玻璃光学着色器（`apps/flutter/packages/operit_ui/README.md:21`）
-- 主入口函数是 `main`（`apps/flutter/app/lib/main.dart:32`）。
+- 主入口函数是 `main`（`apps/flutter/app/lib/main.dart:34`）。
 - 数据流向一句话：Dart 侧经 platformCoreProxy 发请求，原生平台走 FFI 会话进 Rust bridge，Web 平台走 JS interop 与 Rust WASM（`apps/flutter/native/operit-flutter-bridge/FFI.md:197`、`apps/flutter/app/lib/core/bridge/PlatformCoreProxy.dart:3`、`apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:86`）。
 
 ## 核心机制
@@ -104,11 +104,11 @@ OpenHarmony 用独立的 operit_flutter_bridge_create_ohos 入口，参数含 ru
 
 ### lib/core 与 lib/ui 的分工
 
-main.dart 从 core/bridge 导入 PlatformCoreProxy（`apps/flutter/app/lib/main.dart:14`）。
+main.dart 从 core/bridge 导入 PlatformCoreProxy（`apps/flutter/app/lib/main.dart:15`）。
 main.dart 从 core/application 导入 CoreApplicationService（`apps/flutter/app/lib/main.dart:13`）。
-main.dart 从 core/runtime 导入 RuntimeBootstrapManager（`apps/flutter/app/lib/main.dart:20`）。
-main.dart 从 ui/main 导入 OperitApp（`apps/flutter/app/lib/main.dart:22`）。
-main.dart 从 ui/rescue 导入 DataRescueApp（`apps/flutter/app/lib/main.dart:15`）。
+main.dart 从 core/runtime 导入 RuntimeBootstrapManager（`apps/flutter/app/lib/main.dart:22`）。
+main.dart 从 ui/main 导入 OperitApp（`apps/flutter/app/lib/main.dart:24`）。
+main.dart 从 ui/rescue 导入 DataRescueApp（`apps/flutter/app/lib/main.dart:16`）。
 Flutter 应用依赖本地路径包 operit_ui（`apps/flutter/app/pubspec.yaml:31`）。
 operit_ui 包名为 operit_ui，版本 0.1.0（`apps/flutter/packages/operit_ui/pubspec.yaml:1`）。
 operit_ui 的描述是共享 Operit Flutter UI 组件、外观模型与渲染资源（`apps/flutter/packages/operit_ui/pubspec.yaml:2`）。
@@ -120,17 +120,17 @@ operit_ui 要求在应用或预览启动时调用 prepareLiquidGlass 预载光�
 
 ## 关键符号
 
-- `main` — 应用入口，执行启动序列（`apps/flutter/app/lib/main.dart:32`）
+- `main` — 应用入口，执行启动序列（`apps/flutter/app/lib/main.dart:34`）
 - `platformCoreProxy` — Dart 侧 Core 代理（`apps/flutter/app/lib/core/bridge/PlatformCoreProxyNative.dart:6`、`apps/flutter/app/lib/core/bridge/PlatformCoreProxyWeb.dart:6`）
 - `BackgroundCoreProxy` — 原生平台的 Core 代理实现（`apps/flutter/app/lib/core/bridge/PlatformCoreProxyNative.dart:6`）
 - `WebWasmCoreProxy` — Web 平台的 Core 代理实现（`apps/flutter/app/lib/core/bridge/PlatformCoreProxyWeb.dart:6`）
 - `FfiCoreTransport` — 原生 FFI 传输（`apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:43`）
 - `PlatformRuntimeHost` — 声明 `dataRescue` 的接口，CoreProxy 实现该接口（`apps/flutter/app/lib/core/bridge/CoreProxy.dart:8`）
-- `RuntimeBootstrapManager` — runtime 引导管理（`apps/flutter/app/lib/main.dart:105`）
-- `CoreApplicationService` — Core 应用服务（`apps/flutter/app/lib/main.dart:166`）
+- `RuntimeBootstrapManager` — runtime 引导管理（`apps/flutter/app/lib/main.dart:111`）
+- `CoreApplicationService` — Core 应用服务（`apps/flutter/app/lib/main.dart:168`）
 - `OperitApp` — 主窗口根组件（`apps/flutter/app/lib/ui/main/OperitApp.dart:21`）
-- `DataRescueApp` — 数据救援应用（`apps/flutter/app/lib/main.dart:15`）
-- `prepareLiquidGlass` — 预载液态玻璃光学着色器（`apps/flutter/app/lib/main.dart:117`）
+- `DataRescueApp` — 数据救援应用（`apps/flutter/app/lib/main.dart:16`）
+- `prepareLiquidGlass` — 预载液态玻璃光学着色器（`apps/flutter/app/lib/main.dart:119`）
 - `operit_flutter_bridge_create` — 在非 Android、非 OpenHarmony 平台上创建引用计数的 runtime（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:46`）
 - `operit_flutter_bridge_create_ohos` — OpenHarmony 的 bridge 创建入口（`apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:115`）
 - `operit_flutter_bridge_ffi_connect` — FFI 连接入口（`apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:400`）
@@ -139,12 +139,12 @@ operit_ui 要求在应用或预览启动时调用 prepareLiquidGlass 预载光�
 
 ## 调用链
 
-1. `main` 在 `runZonedGuarded` 内执行启动序列（`apps/flutter/app/lib/main.dart:35`）。
-2. 启动时先向 `platformCoreProxy.dataRescue` 查询 launchMode（`apps/flutter/app/lib/main.dart:42`）。
-3. 启动流程调用 `RuntimeBootstrapManager.instance.initialize`（`apps/flutter/app/lib/main.dart:105`）。
-4. 启动流程调用 `prepareLiquidGlass` 初始化液态玻璃（`apps/flutter/app/lib/main.dart:117`）。
-5. 主窗口启动 `CoreApplicationService.instance.initialize`，ownsRuntime 取 clientOnly 的反值（`apps/flutter/app/lib/main.dart:166`）。
-6. 主窗口根组件是 `OperitDesignCaptureScope` 包裹的 `OperitApp`（`apps/flutter/app/lib/main.dart:240`）。
+1. `main` 在 `runZonedGuarded` 内执行启动序列（`apps/flutter/app/lib/main.dart:37`）。
+2. 启动时在 `WidgetsFlutterBinding.ensureInitialized` 后先 `await HostInteraction.initialize()`，再向 `platformCoreProxy.dataRescue` 查询 launchMode（`apps/flutter/app/lib/main.dart:43`）。
+3. 启动流程调用 `RuntimeBootstrapManager.instance.initialize`（`apps/flutter/app/lib/main.dart:111`）。
+4. 启动流程调用 `prepareLiquidGlass` 初始化液态玻璃（`apps/flutter/app/lib/main.dart:119`）。
+5. 主窗口启动 `CoreApplicationService.instance.initialize`，ownsRuntime 取 clientOnly 的反值（`apps/flutter/app/lib/main.dart:168`）。
+6. 主窗口根组件是 `OperitDesignCaptureScope` 包裹的 `OperitApp`（`apps/flutter/app/lib/main.dart:242`）。
 7. 原生平台上 FfiCoreTransport 在 MethodChannel operit/runtime 上调用 `connectCoreFfi` 取 FFI 描述符（`apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:86`）。
 8. FfiCoreTransport 校验描述符 version 等于 6 且 NativeApi.majorVersion 等于 2，否则抛错（`apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:136`）。
 9. Web 平台上 platformCoreProxy 是 `WebWasmCoreProxy`，走 JS interop 与 Rust WASM（`apps/flutter/native/operit-flutter-bridge/FFI.md:197`）。

@@ -69,7 +69,7 @@
   },
   {
     "fact": "配对完成后不会自动加入设备空间。",
-    "ref": "core/crates/node/runtime/src/RuntimePeerService.rs:125"
+    "ref": "core/crates/node/runtime/src/RuntimePeerService.rs:128"
   },
   {
     "fact": "加入走 node.space 的 requestJoin 等普通 service call，退出是本机 leaveDeviceSpace；没有 space/join-request 一类协议路径。",
@@ -129,7 +129,7 @@
   },
   {
     "fact": "list_core_nodes 只读取本机 Space 成员视图与当前路由可达性。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1693"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1658"
   },
   {
     "fact": "switch_core 在调用时按同一份路由视图校验目标：目标不是 Space 成员或当前不可达时，工具直接返回失败。",
@@ -153,7 +153,7 @@
   },
   {
     "fact": "BindingRouteStatus 表示对话的执行节点，不表示模型推理位置或请求是否需要联网。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:41"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:43"
   },
   {
     "fact": "Binding 的冲突顺序由同步操作的确定性顺序决定；同步元数据不是 Binding 的业务字段。",
@@ -241,15 +241,15 @@
   },
   {
     "fact": "经过 Peer Link 时只增加一个外层 RoutedCoreRequest<T> { spaceId, originNodeId, targetNodeId, ttl, routeKind, payload }（旧文档称 RoutedLink）。",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1030"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1032"
   },
   {
     "fact": "转发外层（payload）是现有 Link 消息或 Space 控制消息；外层不携带 chatId、Binding、envId、文件路径或 Host 配置。",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1030"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1032"
   },
   {
     "fact": "每个 CoreNode 保存 Space 拓扑，第一跳必须是当前活跃且获准承载该 Space 流量的直接 Peer Link。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:756"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:760"
   },
   {
     "fact": "只公告当前活跃、已准入且未断开的直连对端；链路失效后本机拓扑记录随之修剪，远端公告不能证明本机第一跳在线。",
@@ -261,27 +261,27 @@
   },
   {
     "fact": "ttl 每转发一次减一；无有效路径、TTL 用尽或目标不属于 Space 时属于路由失败。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:748"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:752"
   },
   {
     "fact": "转发先解析路由与下一跳，再等待网络响应；等待期间不持有路由解析的互斥锁。",
-    "ref": "core/crates/node/runtime/src/route_forwarding.rs:114"
+    "ref": "core/crates/node/runtime/src/route_forwarding.rs:123"
   },
   {
     "fact": "每一跳向 nextNodeId 发起一个下游 call 并等待结果；目标节点解开 RoutedCoreRequest，把原始 CoreCallRequest 交给本机 Core 执行。",
-    "ref": "core/crates/node/runtime/src/route_forwarding.rs:132"
+    "ref": "core/crates/node/runtime/src/route_forwarding.rs:141"
   },
   {
-    "fact": "每一跳在 nextNodeId 上打开同一个逻辑订阅，并把下游 CoreEvent 按顺序写给上游；上游关闭、下游完成或 Peer Link 断开时，该跳释放对应订阅。",
-    "ref": "core/crates/node/runtime/src/route_forwarding.rs:150"
+    "fact": "每一跳经 forwardWatch 把订阅交给本跳 WatchDistribution 分发器：可共享的状态型 watch 只由首位观察者向 nextNodeId 打开物理下游订阅，后续同键观察者加入共享组，不可共享的仍独立打开；下游 CoreEvent 按顺序写给上游，上游关闭、下游完成或 Peer Link 断开时该跳释放对应订阅。",
+    "ref": "core/crates/node/runtime/src/route_forwarding.rs:159"
   },
   {
     "fact": "Binding 不参与普通 watch 转发；持久化聊天界面优先观察本地同步数据，明确观察某个 CoreNode 实时状态的 watch 才发送到该节点。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:2462"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:2431"
   },
   {
     "fact": "每一跳的 push 路由在打开时固定，并保持同一 pushId 内的 sequence 顺序；关闭上游 push 时该跳关闭下游 push，路由中断返回流错误，不把同一个 push 静默改送另一节点。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:51"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:53"
   },
   {
     "fact": "本地 App 始终首先进入本机 CoreNodeRouter。",
@@ -309,7 +309,7 @@
   },
   {
     "fact": "请求按注解声明的 binding 参数从 args 解析 Binding key；未标注的方法生成 Local 路由，始终留在本地 Core。",
-    "ref": "core/crates/node/runtime/build.rs:426"
+    "ref": "core/crates/node/runtime/build.rs:431"
   },
   {
     "fact": "切换 CoreNode 直接携带当前运行上下文续接，不触发会话总结或上下文压缩，也不以压缩成功作为切换前提；切换前的生命周期只检查执行所有权。",
@@ -377,15 +377,15 @@
   },
   {
     "fact": "发生切换时，当前执行节点把 handoff 结果返回给 origin router，origin router 根据新的 Binding 打开下一段 continuation，并把事件继续写入同一个上游 stream；多次切换不会形成 A -> B -> C 的永久转发链。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1410"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1375"
   },
   {
     "fact": "收到 RoutedCoreRequest 后必须验证：当前节点属于 spaceId、上一跳属于 spaceId、targetNodeId 属于 spaceId、payload 类型允许在该 Peer Link 上转发。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:802"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:806"
   },
   {
     "fact": "中间节点保留真实上一跳 session 作为审计来源；目标 CoreNode 获得 origin nodeId 和经过的相邻 session 审计记录，不能把所有多跳请求折叠成最后一个中继节点的控制者身份。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1917"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1882"
   },
   {
     "fact": "设备身份、配对 secret 和 Host 授权保持节点本地；Space 成员资格不授予其他节点直接读取本机文件或终端的能力，只有在该 CoreNode 上执行的 Agent 工具通过本机 HostManager 访问这些能力。",
@@ -417,11 +417,11 @@
   },
   {
     "fact": "路由解析完成后释放互斥锁，再等待网络响应。",
-    "ref": "core/crates/node/runtime/src/route_forwarding.rs:114"
+    "ref": "core/crates/node/runtime/src/route_forwarding.rs:123"
   },
   {
     "fact": "Binding owner 不可达时，有效路由选本机执行但不改持久化归属；显式指定不可达设备仍返回明确错误。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:452"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:456"
   },
   {
     "fact": "operit-store 负责持久化层、DAO/repository、偏好存储与同步存储，包括 Binding 与各存储 owner 的提交。",
@@ -509,15 +509,15 @@
   },
   {
     "fact": "CoreNodeRouter 通过 CoreNode Binding 与 Space 路由状态路由入站 Core Link 流量。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:65"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:68"
   },
   {
     "fact": "CoreNodeLocalRuntime 把本地 Core 能力带入服务端 Space 路由器。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:77"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:80"
   },
   {
     "fact": "BindingRouteStatus 记录执行节点的 ownerNodeId、ownerPlatform、ownerIsLocal、ownerReachable、activeNodeId、activeIsLocal、generation。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:41"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:43"
   },
   {
     "fact": "LocalCoreProxy 持有 application、applicationServices、chatRuntimeHolder。",
@@ -553,14 +553,14 @@
   },
   {
     "fact": "普通请求（ordinary request）留在本机 Core 执行。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:432"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:436"
   },
   {
     "fact": "标注了 Binding 的请求（annotated Binding request）经 Binding key 路由到目标 CoreNode。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:434"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:438"
   },
   {
     "fact": "传输定向的 CoreNode 请求（transport-directed CoreNode request）直接发往目标 CoreNode。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:824"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:828"
   }
 ]
