@@ -67,7 +67,7 @@ CLI 代理已随曝光模式删除，代理入口只剩 `PACKAGE_PROXY_TOOL_NAME
 代理不能以另一个代理为目标。`core/crates/tool/services/src/ToolExecutionManager.rs:104`
 `PACKAGE_PROXY_TOOL_NAME` 的目标必须写成 `packageName:toolName` 格式，且方法名内不能再含冒号。`core/crates/tool/services/src/ToolExecutionManager.rs:105`
 代理的 `params` 必须是 JSON 对象或其旧版文本编码，否则报错。`core/crates/tool/services/src/ToolExecutionManager.rs:113`
-曝光模式已删除：工具列表不再按 FULL/CLI 两档分流，统一调 `registerDefaultTools` 注册默认工具后按宿主环境取 `SystemToolPrompts` 全量分类；提示词侧由 `SystemPromptOptions` 的 `permission_mode`（非 `Disabled`）与 `tool_visibility` 控制包系统段是否写入。`core/crates/provider/services/src/chat/EnhancedAIService.rs:1409` `core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:218`
+曝光模式已删除：工具列表不再按 FULL/CLI 两档分流，统一调 `registerDefaultTools` 注册默认工具后按宿主环境取 `SystemToolPrompts` 全量分类；提示词侧由 `SystemPromptOptions` 的 `permission_mode`（非 `Disabled`）与 `tool_visibility` 控制包系统段是否写入。`core/crates/provider/services/src/chat/EnhancedAIService.rs:1405` `core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:218`
 调用未注册的工具时返回失败结果：`getToolExecutorOrActivate` 找不到执行器即报 `Tool not found`。`core/crates/tool/services/src/tools/AIToolHandler.rs:1156`
 CLI 公开工具的概念已随曝光模式删除，旧 CLI 工具名不再注册，调用时返回 `Tool not found` 失败结果。`core/crates/tool/services/src/tools/AIToolHandler.rs:1159`
 CLI 公开工具的概念已随曝光模式删除，代理入口只剩 `PACKAGE_PROXY_TOOL_NAME`。`core/crates/tool/services/src/ToolExecutionManager.rs:95`
@@ -242,10 +242,10 @@ PACKAGE_CALLER_OWNER_PARAM 不再由批处理注入；调用方所有者仍由 `
 
 ## 来源
 
-- `core/crates/tool/README.md`（13 行，100% 已读）
-- `core/crates/tool/services/src/lib.rs`（13 行，100% 已读）
-- `core/crates/tool/services/src/ToolExecutionManager.rs`（930 行，100% 已读）
-- `core/crates/tool/services/src/tools/AIToolHandler.rs`（4320 行，100% 已读）
-- `core/crates/tool/services/src/tools/ToolRegistration.rs`（1822 行，100% 已读）
-- `core/crates/tool/services/src/tools/ToolPermissionSystem.rs`（259 行，100% 已读）
-- `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs`（3816 行，`bindCallerContext` 相关段落已读）
+- `core/crates/tool/README.md`（13 行）
+- `core/crates/tool/services/src/lib.rs`（13 行）
+- `core/crates/tool/services/src/ToolExecutionManager.rs`（750 行）
+- `core/crates/tool/services/src/tools/AIToolHandler.rs`（4756 行）
+- `core/crates/tool/services/src/tools/ToolRegistration.rs`（1724 行）
+- `core/crates/tool/services/src/tools/ToolPermissionSystem.rs`（294 行）
+- `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs`（3868 行，`bindCallerContext` 相关段落已读）

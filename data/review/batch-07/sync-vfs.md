@@ -111,7 +111,7 @@ date: 2026-11-11
 - 读取或存储失败会终止选择请求并清理本次产生的文件。`apps/flutter/app/lib/core/host/ComposeDslFilePickerService.dart:42`
 - `maxContentBytes` 只控制可选的内联 Base64 内容，未请求内联内容时同样返回可读取的 VFS 文件。`apps/flutter/app/lib/core/host/ComposeDslFilePickerService.dart:256`
 - 选中的目录保留平台适配器提供的授权后端，通过挂载目录注册为 /virtual/{namespace}/{kind}/{id}。`apps/flutter/app/lib/core/host/ComposeDslFilePickerStorage.dart:53`
-- Rust host 出口把选中的目录注册为挂载并返回其 VFS 挂载根，注册时校验命名空间与后端根。`core/crates/runtime/application/src/services/FileSelectionService.rs:106`
+- Rust host 出口把选中的目录注册为挂载并返回其 VFS 挂载根，注册时校验命名空间与后端根。`core/crates/runtime/application/src/services/FileSelectionService.rs:102`
 - 聊天工作区中使用「选择本机文件夹」时，Android 打开系统 SAF 文档树选择器（Android）。`apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:408`
 - Android 文档树挂载形如 /virtual/android/documents/{mount-id}/，其下文件如 /virtual/android/documents/{mount-id}/src/main.py（Android）。`core/crates/foundation/vfs/src/MountRegistry.rs:277`
 - 不把 `content://` URI 强行转换为物理路径，也不依赖提供者的 authority 或文档 ID 格式（Android）。`apps/flutter/app/android/app/src/androidTest/kotlin/app/operit/OperitOpenFileProviderTest.kt:153`
@@ -210,7 +210,7 @@ date: 2026-11-11
 - `core/crates/tool/services/build_support/native_filesystem.rs`（322 行）
 - `core/crates/tool/services/build.rs`（20 行）
 - `tools/tests/vfs_dependency_boundary.test.mjs`（85 行）
-- `core/crates/runtime/application/src/services/FileSelectionService.rs`（173 行）
+- `core/crates/runtime/application/src/services/FileSelectionService.rs`（175 行）
 - `core/crates/command/core/src/commands/storage.rs`（248 行）
 - `apps/flutter/app/lib/core/host/ComposeDslFilePickerService.dart`（364 行）
 - `apps/flutter/app/lib/core/host/ComposeDslFilePickerStorage.dart`（62 行）

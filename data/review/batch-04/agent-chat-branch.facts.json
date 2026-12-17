@@ -405,11 +405,11 @@
   },
   {
     "fact": "Flutter「引导当前会话」走内部 steerMessage(chatId, messageText) Core 路由",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1060"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1055"
   },
   {
     "fact": "「打断并发送」是唯一把 cancelMessage 与一次新普通发送组合起来的 composer 动作",
-    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2583"
+    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2584"
   },
   {
     "fact": "引导不是第二次普通发送，不再拿执行租约；活动回合共享一个 FIFO 收件箱",
@@ -417,7 +417,7 @@
   },
   {
     "fact": "最终收件箱为空时原子关闭，之后的引导请求会报错而不是挂住",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:326"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:325"
   },
   {
     "fact": "part 事件是该消息完整有序 part 列表的原子替换，不是文本增量",

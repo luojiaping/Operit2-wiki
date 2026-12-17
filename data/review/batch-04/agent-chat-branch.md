@@ -33,7 +33,7 @@ date: 2026-11-11
 - Tools.Chat.`sendMessage` — 插件发送消息的入口（plugins/types/v201/chat.d.ts:378）。
 - Tools.Chat.`sendMessageStreaming` — 流式发送消息的入口（plugins/types/v201/chat.d.ts:382）。
 - Tools.Chat.`cancel` — 取消发送的入口（plugins/types/v201/chat.d.ts:307）。
-- `steerMessage` — Flutter 端引导当前会话的内部 Core 路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:1060）。
+- `steerMessage` — Flutter 端引导当前会话的内部 Core 路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:1055）。
 - 主入口（持久化）：`getInstanceWithStorage`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:324）。
 - 主入口（发送）：`sendMessage`（core/crates/plugin/sdk/src/js_sdk/chat.rs:485）。
 - 数据流向（发送）：提交经一次准入进入 `startUserMessage` 管线，原生执行持有租约并负责持久化收据（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1373）。
@@ -169,10 +169,10 @@ date: 2026-11-11
 - submit 与 continue 共用一次准入与既有 `startUserMessage` 管线（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1373）。
 - 被接受的发送不依赖插件代码事后调用单独的 finish 方法（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:963）。
 - send_message 工具接受 hide_user_message: true（解析为 `hideUserMessage`），Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原 parts 仍保留在持久化历史与模型上下文中，仅改变转录呈现（core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2063）。
-- Flutter 端「引导当前会话」走内部 `steerMessage(chatId, messageText)` Core 路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:1060）。
-- Flutter 端「打断并发送」是唯一把 `cancelMessage` 与一次新普通发送组合起来的 composer 动作（apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2583）。
+- Flutter 端「引导当前会话」走内部 `steerMessage(chatId, messageText)` Core 路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:1055）。
+- Flutter 端「打断并发送」是唯一把 `cancelMessage` 与一次新普通发送组合起来的 composer 动作（apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2584）。
 - 引导不是第二次普通发送，不再拿执行租约；活动回合共享一个 FIFO 收件箱（core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1886）。
-- 最终收件箱为空时原子关闭，之后的引导请求会报错而不是挂住（core/crates/provider/services/src/chat/EnhancedAIService.rs:326）。
+- 最终收件箱为空时原子关闭，之后的引导请求会报错而不是挂住（core/crates/provider/services/src/chat/EnhancedAIService.rs:325）。
 - `part` 事件是该消息完整有序 part 列表的原子替换，不是文本增量（plugins/types/v201/chat.d.ts:241）。
 - 每次发送的快照内容与元数据计费上限为 8 MiB，超限显式拒绝观察（core/crates/runtime/application/src/services/core/ChatSendStream.rs:14）。
 - JavaScript 迭代器上同时只能有一个待处理的 `next()`（core/crates/plugin/sdk/src/chat_runtime.js:76）。
@@ -219,7 +219,7 @@ date: 2026-11-11
 - Tools.Chat.`sendMessage` — 插件发送消息的入口（plugins/types/v201/chat.d.ts:378）。
 - Tools.Chat.`sendMessageStreaming` — 流式发送消息的入口（plugins/types/v201/chat.d.ts:382）。
 - Tools.Chat.`cancel` — 取消发送的入口（plugins/types/v201/chat.d.ts:307）。
-- `steerMessage` — Flutter 端引导当前会话的内部 Core 路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:1060）。
+- `steerMessage` — Flutter 端引导当前会话的内部 Core 路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:1055）。
 - `NativeGroupTurnTransport` — 群组回合传输，只用 sendMessage 与 cancel（plugins/packages/buildin/character_cards/src/group-execution/native-transport.ts:29）。
 
 ## 调用链

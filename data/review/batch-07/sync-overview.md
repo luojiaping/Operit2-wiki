@@ -13,7 +13,7 @@ date: 2026-11-11
 - `SpacePersistenceSyncService` 通过 Router 与可达的 Space 成员同步持久化数据，不拥有配对、发现或传输。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`
 - 本地业务变更经数据集原子提交、持久 outbox 进入操作日志。`docs/sync-architecture.md:7`
 - 操作日志经 `Router` / `PeerSync` 到达对端。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1517`
-- 对端按原始操作与接收凭据经数据集解码与重放计划、原子提交后通知。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1206`
+- 对端按原始操作与接收凭据经数据集解码与重放计划、原子提交后通知。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1207`
 - `SpacePersistenceSyncService` 管授权、交换、分页、Blob 与调度。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`
 - `SyncOperationStore` 管原始操作、身份指纹、接收凭据与日志查询。`core/crates/persistence/store/src/SyncOperationStore.rs:502`
 - `PreferenceMerge` 管偏好 owner 声明与物化协调。`core/crates/persistence/store/src/PreferenceMerge.rs:31`
@@ -43,7 +43,7 @@ date: 2026-11-11
 - `blobPresence` — 每端一次分发批量查询存在性，逐项保留错误。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1302`
 - 主入口函数：SpacePersistenceSyncService 的 `start`，先调用 `nodeServices` 与 spaceStore 的 `initialize`。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`
 - 数据流向一句话：本地业务变更经数据集原子提交、持久 outbox 进入操作日志。`docs/sync-architecture.md:7`
-- 数据流向一句话（对端）：对端按原始操作与接收凭据经数据集解码与重放计划、原子提交后通知。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1206`
+- 数据流向一句话（对端）：对端按原始操作与接收凭据经数据集解码与重放计划、原子提交后通知。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1207`
 
 ## 核心机制
 
@@ -70,7 +70,7 @@ date: 2026-11-11
 - `pairedPeers` 列出的配对对端中，只有活跃且未被连接策略断开的节点才交换配对 Space 投影。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:444`
 - 本地业务变更经数据集原子提交、持久 outbox 进入操作日志。`docs/sync-architecture.md:7`
 - 操作日志经 `Router` / `PeerSync` 到达对端。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1517`
-- 对端按原始操作与接收凭据经数据集解码与重放计划、原子提交后通知。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1206`
+- 对端按原始操作与接收凭据经数据集解码与重放计划、原子提交后通知。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1207`
 - 偏好业务值与未完成的 `__operit_transaction_commit` 提交意图一起编码并原子写入。`core/crates/persistence/store/src/PreferencesDataStore.rs:2875`
 - `FileCommit` 保存 `originals`、`retired`、`completed`、`covered` 等提交凭据，对外业务序列化只输出业务值。`core/crates/persistence/store/src/transaction/Kernel.rs:19`
 - 业务提交后归档原始操作，归档可靠完成后清除 outbox。`core/crates/persistence/store/src/transaction/PreferenceOwner.rs:201`
@@ -107,8 +107,8 @@ date: 2026-11-11
 - 整段会话删除使用保留的 SQL 事务操作，历史行删除、删除事实与接收凭据在同一事务提交。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:372`
 - 删除操作载荷保留在 sync_sql_deletions，持久化生命周期查询使用随 SQL 快照传输的 `sync_sql_versions` 中的 `delete:chats`，不依赖 Space 成员或 Binding。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:365`
 - 对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段，迟到写入仍保留原始操作并推进接收凭据，但不重建会话或子记录。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1339`
-- 同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1308`
-- 数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行。`core/crates/persistence/store/src/db/AppDatabase.rs:1413`
+- 同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1320`
+- 数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行。`core/crates/persistence/store/src/db/AppDatabase.rs:1446`
 - 启动恢复当前会话时，持久化选中的会话仍存在才打开它；不存在则无条件清空持久化选择。`core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:1169`
 - 生产日志位于 `transactions.sqlite`，聊天和插件 SQL 通过同一 source 接口导出各自的业务日志。`core/crates/persistence/store/src/transaction/Journal.rs:21`
 - SQL 元数据索引先规划页面，再读取选中的载荷，旧 JSONL 与接收文件仅由兼容导入器读取。`core/crates/persistence/store/src/SyncOperationStore.rs:2263`
@@ -343,4 +343,4 @@ date: 2026-11-11
 - `core/crates/persistence/store/src/Transaction.rs`（1971 行）
 - `core/crates/persistence/store/src/transaction/Kernel.rs`（455 行）
 - `core/crates/persistence/store/src/transaction/Journal.rs`（506 行）
-- `core/crates/runtime/application/src/core/application/OperitApplication.rs`（1577 行）
+- `core/crates/runtime/application/src/core/application/OperitApplication.rs`（1589 行）

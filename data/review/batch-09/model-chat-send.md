@@ -53,7 +53,7 @@ date: 2026-11-11
 - 两种 summaryPolicy 都使 continuation 置 `deferSummary`，抑制回复前与回复中的自动摘要。`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1369`
 - after_reply 只在成功持久化的助手回复与原生发送清理后才经 `summaryParticipantAfter` 检查已完成的会话。`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1271`
 - 已取消、被阻止、被消费与非持久化结果不触发 after_reply 检查，`summaryParticipantAfter` 只认已提交完成且有助手回复的结果。`core/crates/runtime/application/src/services/core/ChatTurnTransport.rs:69`
-- 摘要失败经 `checkSummaryAfterReply` 只上报而不改变已完成发送的结果，已提交的消息保留；摘要后没有自动 continuation。`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:916`
+- 摘要失败经 `checkSummaryAfterReply` 只上报而不改变已完成发送的结果，已提交的消息保留；摘要后没有自动 continuation。`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:917`
 - 显式提供的 `participantId` 由注册的配置 owner 在解析执行配置时校验。`plugins/packages/buildin/character_cards/src/domain.ts:423`
 - 群组执行先记录输入再规划，然后在 continuation 上提供每个实际规划的 participant。`plugins/packages/buildin/character_cards/src/group-execution/executor.ts:236`
 - Core 核验 continue 的来源是真实用户行且未被另一用户行取代。`core/crates/runtime/application/src/services/core/ChatTurnTransport.rs:93`
@@ -126,18 +126,18 @@ date: 2026-11-11
 
 ### Flutter 引导（Flutter 专属）
 
-- Flutter 引导目前仅支持文本，附件或回复目标会被拒绝且不清空草稿。`apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2518`
-- Flutter 的 Guide current conversation 调用内部 `steerMessage`（`chatId`、`messageText`）Core 路由。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1060`
-- Flutter 的 Interrupt and send 是唯一有意组合 `cancelMessage` 与新普通发送的 composer 动作。`apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2584`
+- Flutter 引导目前仅支持文本，附件或回复目标会被拒绝且不清空草稿。`apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2519`
+- Flutter 的 Guide current conversation 调用内部 `steerMessage`（`chatId`、`messageText`）Core 路由。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1055`
+- Flutter 的 Interrupt and send 是唯一有意组合 `cancelMessage` 与新普通发送的 composer 动作。`apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2585`
 - 引导不是第二次普通发送，也不获取另一个执行租约，只把文本入队到活动轮次。`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1888`
-- 活动聊天轮次拥有共享 FIFO 收件箱，provider 在已完成的工具结果之后、开始下一个模型请求之前查看该收件箱。`core/crates/provider/services/src/chat/EnhancedAIService.rs:2615`
-- 引导不取消在途的 provider 请求或工具调用，也不自己消费收件箱，provider 只查看待处理条目。`core/crates/provider/services/src/chat/EnhancedAIService.rs:273`
+- 活动聊天轮次拥有共享 FIFO 收件箱，provider 在已完成的工具结果之后、开始下一个模型请求之前查看该收件箱。`core/crates/provider/services/src/chat/EnhancedAIService.rs:2607`
+- 引导不取消在途的 provider 请求或工具调用，也不自己消费收件箱，provider 只查看待处理条目。`core/crates/provider/services/src/chat/EnhancedAIService.rs:272`
 - 在已完成物理响应边界，外层聊天轮次提交当前助手段，再逐条抽干并持久化每条引导条目为各自可见的用户消息。`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1590`
-- 多条引导条目按 FIFO 顺序恰好消费一次，截止后到达的条目留给下一段。`core/crates/provider/services/src/chat/EnhancedAIService.rs:326`
+- 多条引导条目按 FIFO 顺序恰好消费一次，截止后到达的条目留给下一段。`core/crates/provider/services/src/chat/EnhancedAIService.rs:325`
 - 最终回执仍标识原始用户提交，同时返回最终助手修订。`core/crates/runtime/application/src/services/core/ChatTurnTransport.rs:168`
-- 空的最终收件箱会原子关闭，之后的引导请求收到错误而不是被滞留在已完成的轮次中。`core/crates/provider/services/src/chat/EnhancedAIService.rs:326`
-- 取消关闭收件箱且只丢弃尚未提交的条目。`core/crates/provider/services/src/chat/EnhancedAIService.rs:346`
-- 该 Flutter/Core 控制路由不是新的插件 SDK 方法。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1060`
+- 空的最终收件箱会原子关闭，之后的引导请求收到错误而不是被滞留在已完成的轮次中。`core/crates/provider/services/src/chat/EnhancedAIService.rs:325`
+- 取消关闭收件箱且只丢弃尚未提交的条目。`core/crates/provider/services/src/chat/EnhancedAIService.rs:345`
+- 该 Flutter/Core 控制路由不是新的插件 SDK 方法。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1055`
 
 ### 群组适配
 
@@ -158,7 +158,7 @@ date: 2026-11-11
 - 会话级上下文刷新读取当前绑定并为每个当前绑定 participant 估算请求窗口，存储的会话窗口取其中最大值。`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:277`
 - 带显式 participant 的刷新只估算该 participant，历史助手作者不选择会话的当前配置。`core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:195`
 - 重新生成助手修订需要该修订的持久化 participant 身份，缺失身份、目录初始化错误与扩展读取错误以原始失败停止重新生成而不是选替代 participant。`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:161` [[model-catalog|模型目录与模型识别]]
-- 手动摘要插入以不带显式执行 participant 的选项解析配置并调用摘要模型，用户消息处也可插入。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1708`
+- 手动摘要插入以不带显式执行 participant 的选项解析配置并调用摘要模型，用户消息处也可插入。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1703`
 - 共享 JavaScript 运行时为每个待处理 Promise 反应经 `retainCallReference` 保留一次调用引用，主钩子完成可返回 Consume 而这些反应让会话保持分离。`core/crates/plugin/javascript-bridge/src/javascript/JsInitRuntime.script.js:284`
 - 插件不需要为观察到的后台工作设置固定时长的 keepalive 定时器，待处理反应本身保留调用引用。`core/crates/plugin/javascript-bridge/src/javascript/JsInitRuntime.script.js:284`
 - 配置执行结果要求完整的 `historyPolicy` 对象含 `isolateParticipants` 与 `labelUserMessages`，普通模型会话两者都为 false。`core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:355`
@@ -166,7 +166,7 @@ date: 2026-11-11
 - 隔离的助手消息按其持久化 participant ID 在已认证配置 owner 下归属，其他 participant 的有序 Markdown 发言成为前缀为 [From role: name] 的用户参考上下文。`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:742`
 - 其他 participant 的 thinking、status 与工具协议被排除，群组用户输入前缀为 [From user]。`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:749`
 - 投影从最新摘要开始，不从改名卡片、重复显示名或当前群组成员推断历史作者，缺失必需作者或显示身份是错误。`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:721`
-- 最终回复后 Core 检查已配置的摘要阈值：单参与者用持久化聊天窗口（同发送前检查），多参与者才刷新会话窗口并检查每个已配置模型的阈值，超阈值调度规范摘要任务且 `autoContinue` 为 false。`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:963`
+- 最终回复后 Core 检查已配置的摘要阈值：单参与者用实时聊天窗口（`contextWindowSize`：实时估算大于 0 时取实时值、否则取持久化窗口，与发送前检查同口径），多参与者才刷新会话窗口并检查每个已配置模型的阈值，超阈值调度规范摘要任务且 `autoContinue` 为 false。`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:965`、`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:946`
 - 该 API 的配置与历史策略类型只声明通用 participant 策略，不含角色卡群组概念。`core/crates/provider/services/src/runtime_support.rs:215`
 
 ### 原生存储宿主
@@ -223,10 +223,10 @@ date: 2026-11-11
 - `core/crates/runtime/application/src/services/core/ChatTurnTransport.rs`：原生序列租约、回执与摘要策略判定，全文 266 行。
 - `core/crates/runtime/application/src/services/core/ChatSendStream.rs`：有界最新状态流式观察，全文 213 行。
 - `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs`：引导提交、隐藏用户消息与序列终结，全文 3891 行。
-- `core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs`：上下文窗口、重生成身份与摘要检查，全文 1524 行。
-- `core/crates/runtime/application/src/services/ChatServiceCore.rs`：startUserMessage、steerMessage 与手动摘要插入，全文 4669 行。
+- `core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs`：上下文窗口、重生成身份与摘要检查，全文 1539 行。
+- `core/crates/runtime/application/src/services/ChatServiceCore.rs`：startUserMessage、steerMessage 与手动摘要插入，全文 4668 行。
 - `core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs`：配置解析与上下文 participant 估算，全文 1149 行。
-- `core/crates/provider/services/src/chat/EnhancedAIService.rs`：引导收件箱与 provider 查看边界，全文 4832 行。
+- `core/crates/provider/services/src/chat/EnhancedAIService.rs`：引导收件箱与 provider 查看边界，全文 4823 行。
 - `core/crates/runtime/application/src/core/chat/AIMessageManager.rs`：历史投影与 participant 隔离，全文 2055 行。
 - `core/crates/provider/services/src/runtime_support.rs`：通用历史策略与配置结果类型，全文 702 行。
 - `core/crates/tool/services/src/runtime_support.rs`：原生句柄与终结记录类型，全文 877 行。
@@ -238,7 +238,7 @@ date: 2026-11-11
 - `plugins/packages/buildin/character_cards/src/group-execution/hooks.ts`：group-input-submit 钩子，全文 166 行。
 - `plugins/packages/buildin/character_cards/src/group-execution/native-transport.ts`：群组原生传输，全文 127 行。
 - `plugins/packages/buildin/character_cards/src/group-execution/contracts.ts`：群组 transport 接口，全文 164 行。
-- `apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart`：Flutter 引导与 Interrupt and send，全文 3596 行。
+- `apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart`：Flutter 引导与 Interrupt and send，全文 3597 行。
 - `apps/flutter/app/lib/ui/features/chat/components/style/common/HiddenUserMessagePlaceholder.dart`：隐藏用户行占位符，全文 54 行。
 - `apps/flutter/app/lib/ui/features/chat/components/MessageContextMenu.dart`：隐藏行菜单与多消息复制排除，全文 796 行。
 - `hosts/common/operit-host-native-storage/src/lib.rs`：原生存储宿主文件锁与租约回收，全文 1863 行。

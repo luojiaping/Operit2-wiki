@@ -1293,7 +1293,7 @@
   },
   {
     "fact": "`OperitApplication` 持有一个 `HostManager` 字段",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:110"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:111"
   },
   {
     "fact": "文件系统、终端、浏览器、HTTP 和平台交互槽位都挂在该节点的 `HostManager` 上",

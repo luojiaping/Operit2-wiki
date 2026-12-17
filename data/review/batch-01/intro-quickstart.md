@@ -224,4 +224,4 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart（755 行）
 - apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart（1134 行）
 - apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart（688 行）
-- apps/flutter/app/lib/l10n/app_zh.arb（4947 行）
+- apps/flutter/app/lib/l10n/app_zh.arb（4965 行）

@@ -305,7 +305,7 @@
  },
  {
   "fact": "历史记录：installMarketArtifact 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题",
-  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:737"
+  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:738"
  },
  {
   "fact": "历史记录：电量信息注入已修复插件空实现，接入真实设备信息，iOS/macOS 电量来源与未知电量处理已修改，Linux/Windows/Web 未知值统一为 unavailable",

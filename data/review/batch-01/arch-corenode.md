@@ -25,7 +25,7 @@ CoreNode 由 nodeId、`OperitApplication`、`LocalCoreProxy`、`hostManager` 四
 ## AI 速览
 
 - `CoreNode` — 一个运行 Operit Core 的应用实例（`docs/core-node-space-binding-architecture.md:10`）
-- `OperitApplication` — 单节点业务运行时（`core/crates/runtime/application/src/core/application/OperitApplication.rs:108`）
+- `OperitApplication` — 单节点业务运行时（`core/crates/runtime/application/src/core/application/OperitApplication.rs:109`）
 - `LocalCoreProxy` — 本机类型化代理，包起 OperitApplication（`core/crates/proxy/local/src/lib.rs:37`）
 - `HostManager` — 本节点宿主能力集（`core/crates/foundation/host-api/src/HostManager.rs:151`）
 - `CoreApplication` — 组装根，拥有一棵运行中的 Core 树（`core/crates/application/core/src/lib.rs:70`）
@@ -216,9 +216,9 @@ Binding 不参与普通 watch 转发；持久化聊天界面优先观察本地�
 
 传输定向的 `CoreNode` 请求直接发往目标 `CoreNode`（`core/crates/node/runtime/src/CoreNodeRouter.rs:828`）。
 
-聊天历史读取、配置编辑和其他持久化数据操作在本地 Core 执行，由持续同步传播；只有模型执行、工具循环、取消当前执行和实时执行状态进入 Binding 路由（`core/crates/runtime/application/src/services/ChatServiceCore.rs:886`）。
+聊天历史读取、配置编辑和其他持久化数据操作在本地 Core 执行，由持续同步传播；只有模型执行、工具循环、取消当前执行、实时执行状态和每会话上下文修订流进入 Binding 路由（`core/crates/runtime/application/src/services/ChatServiceCore.rs:881` `core/crates/runtime/application/src/services/ChatServiceCore.rs:3303`）。
 
-整段会话删除属于本地持久化操作，不要求存在 Binding，也不要求执行节点在线（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1465`）。
+整段会话删除属于本地持久化操作，不要求存在 Binding，也不要求执行节点在线（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1460`）。
 
 会话 ID 的删除是终态，由 SQL owner 在同一事务内删除历史并记录删除事实；迟到的消息、快照或 Binding 不能重建该 ID，新建或恢复会话必须使用新 ID（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:372`）。
 
@@ -230,7 +230,7 @@ Flutter、CLI 和其他客户端仍调用普通 Core 方法，不创建 Binding 
 
 ### 切换边界与单一执行者
 
-切换 CoreNode 直接携带当前运行上下文续接，不触发会话总结或上下文压缩，也不以压缩成功作为切换前提；切换前的生命周期只检查执行所有权（`core/crates/runtime/application/src/services/ChatServiceCore.rs:995`）。
+切换 CoreNode 直接携带当前运行上下文续接，不触发会话总结或上下文压缩，也不以压缩成功作为切换前提；切换前的生命周期只检查执行所有权（`core/crates/runtime/application/src/services/ChatServiceCore.rs:990`）。
 
 CoreNode 切换的边界是：工具调用已经完成、工具结果已经持久化、下一轮模型请求尚未发起（`docs/core-node-space-binding-architecture.md:17`）。
 
@@ -313,7 +313,7 @@ assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目�
 | 符号 | 职责 | 引用 |
 | --- | --- | --- |
 | `CoreNode` | 一个运行 Operit Core 的应用实例（架构概念，代码中无同名 struct） | `docs/core-node-space-binding-architecture.md:10` |
-| `OperitApplication` | 单节点业务运行时 | `core/crates/runtime/application/src/core/application/OperitApplication.rs:108` |
+| `OperitApplication` | 单节点业务运行时 | `core/crates/runtime/application/src/core/application/OperitApplication.rs:109` |
 | `LocalCoreProxy` | 本机类型化代理，包起 OperitApplication | `core/crates/proxy/local/src/lib.rs:37` |
 | `HostManager` | 本节点宿主能力集 | `core/crates/foundation/host-api/src/HostManager.rs:151` |
 | `CoreApplication` | 组装根，拥有一棵运行中的 Core 树 | `core/crates/application/core/src/lib.rs:70` |
@@ -352,7 +352,7 @@ assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目�
 6. Router 把提交的 `Binding` `operation` 安装到目标节点 node-D（`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1213`）。
 7. node-D 应用 `Binding` operation 时不提前推进持久化同步时钟（`core/crates/persistence/store/src/CoreNodeBindingStore.rs:273`）。
 8. node-D 等待本地副本覆盖交接要求的写入后再恢复执行（`docs/core-node-space-binding-architecture.md:20`）。
-9. node-D 经 `afterChangeRoute` 加载已同步 assistant 消息并使用 switch_core 的工具结果发起下一轮模型请求（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1016`）。
+9. node-D 经 `afterChangeRoute` 加载已同步 assistant 消息并使用 switch_core 的工具结果发起下一轮模型请求（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1011`）。
 10. node-D 的输出事件继续写入原来的逻辑响应流（`docs/core-node-space-binding-architecture.md:30`）。
 
 ## 来源
@@ -368,7 +368,7 @@ assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目�
 - core/crates/node/runtime/src/SpacePersistenceSyncService.rs（1983 行，同步门控核实）
 - core/crates/proxy/local/src/lib.rs（615 行）
 - core/crates/foundation/host-api/src/HostManager.rs（711 行）
-- core/crates/runtime/application/src/core/application/OperitApplication.rs（1577 行）
+- core/crates/runtime/application/src/core/application/OperitApplication.rs（1589 行）
 - core/crates/tool/services/src/tools/ToolRegistration.rs（1724 行，list_core_nodes 工具实现核实）
 - core/crates/persistence/store/src/CoreNodeBindingStore.rs（495 行，Binding 记录核实）
 - core/crates/foundation/link/src/protocol.rs（1252 行，RoutedCoreRequest 核实）

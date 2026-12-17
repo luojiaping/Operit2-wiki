@@ -25,11 +25,11 @@ date: 2026-11-11
 核心符号：
 
 - `SqliteStore` — 共享 SQLite 连接包装器，连接由注册的 runtime host 提供。`core/crates/persistence/store/src/SqliteStore.rs:54`
-- `SqliteTransaction` — 事务句柄，在事务内执行语句。`core/crates/persistence/store/src/SqliteStore.rs:257`
+- `SqliteTransaction` — 事务句柄，在事务内执行语句。`core/crates/persistence/store/src/SqliteStore.rs:268`
 - `TransactionRollback` — 事务回滚也失败时同时携带 action 错误与 rollback 错误。`core/crates/persistence/store/src/SqliteStore.rs:23`
-- `FromSqliteValue` — 把 host 的 SqliteValue 转成 Rust 强类型值。`core/crates/persistence/store/src/SqliteStore.rs:345`
-- `ToSqliteValue` — 把 Rust 值转成 host 的 SqliteValue。`core/crates/persistence/store/src/SqliteStore.rs:398`
-- sqliteParams! — 把值转成 SqliteValue 参数向量。`core/crates/persistence/store/src/SqliteStore.rs:468`
+- `FromSqliteValue` — 把 host 的 SqliteValue 转成 Rust 强类型值。`core/crates/persistence/store/src/SqliteStore.rs:356`
+- `ToSqliteValue` — 把 Rust 值转成 host 的 SqliteValue。`core/crates/persistence/store/src/SqliteStore.rs:409`
+- sqliteParams! — 把值转成 SqliteValue 参数向量。`core/crates/persistence/store/src/SqliteStore.rs:479`
 - `CoreNodeIdentity` — 只有一个字段 nodeId。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:17`
 - `CoreNodeIdentityStore` — 节点身份存储，身份存在 RUNTIME_LINK_ACCESS_IDENTITY_PATH 的 CoreNodeStateStore，schema 版本为 2。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:44`
 - `CoreNodeBindingRecord` — Binding 的持久化记录：key、nodeId、generation 三个字段。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:83`
@@ -83,40 +83,40 @@ lib.rs 的 `repository`、`dao`、`db`、`sync` 四个模块只在 feature full 
 
 `SqliteStore` 的 `openWithHost` 打开连接后执行 `PRAGMA foreign_keys = ON` 与 `PRAGMA recursive_triggers = ON`。`core/crates/persistence/store/src/SqliteStore.rs:100`
 
-`SqliteStore` 的 `executeBatch` 执行一段 SQL 批处理。`core/crates/persistence/store/src/SqliteStore.rs:137`
+`SqliteStore` 的 `executeBatch` 执行一段 SQL 批处理。`core/crates/persistence/store/src/SqliteStore.rs:148`
 
-`SqliteStore` 的 `execute` 执行一条 SQL 语句并返回受影响行数。`core/crates/persistence/store/src/SqliteStore.rs:142`
+`SqliteStore` 的 `execute` 执行一条 SQL 语句并返回受影响行数。`core/crates/persistence/store/src/SqliteStore.rs:153`
 
-`SqliteStore` 的 `queryRows` 运行查询并返回全部行。`core/crates/persistence/store/src/SqliteStore.rs:151`
+`SqliteStore` 的 `queryRows` 运行查询并返回全部行。`core/crates/persistence/store/src/SqliteStore.rs:162`
 
-`SqliteStore` 的 `queryOne` 运行查询并返回首行的 `Option`，不存在时为空。`core/crates/persistence/store/src/SqliteStore.rs:162`
+`SqliteStore` 的 `queryOne` 运行查询并返回首行的 `Option`，不存在时为空。`core/crates/persistence/store/src/SqliteStore.rs:173`
 
-`SqliteStore` 的 `queryScalar` 取首行首列并转换类型，无行时报错 sqlite query returned no rows。`core/crates/persistence/store/src/SqliteStore.rs:169`
+`SqliteStore` 的 `queryScalar` 取首行首列并转换类型，无行时报错 sqlite query returned no rows。`core/crates/persistence/store/src/SqliteStore.rs:180`
 
-`SqliteStore` 的 `getUserVersion` 读 `PRAGMA user_version`。`core/crates/persistence/store/src/SqliteStore.rs:182`
+`SqliteStore` 的 `getUserVersion` 读 `PRAGMA user_version`。`core/crates/persistence/store/src/SqliteStore.rs:193`
 
-`SqliteStore` 的 `setUserVersion` 写 `PRAGMA user_version`。`core/crates/persistence/store/src/SqliteStore.rs:188`
+`SqliteStore` 的 `setUserVersion` 写 `PRAGMA user_version`。`core/crates/persistence/store/src/SqliteStore.rs:199`
 
-`SqliteStore` 的 `tableExists` 查 `sqlite_master` 判断指定表是否存在。`core/crates/persistence/store/src/SqliteStore.rs:195`
+`SqliteStore` 的 `tableExists` 查 `sqlite_master` 判断指定表是否存在。`core/crates/persistence/store/src/SqliteStore.rs:206`
 
-`SqliteStore` 的 `addInvalidationObserver` 注册失效回调。`core/crates/persistence/store/src/SqliteStore.rs:204`
-SqliteStore 的 `addInvalidationObserver` 把实时 store 传给失效回调，回调不必持有自己的 store。`core/crates/persistence/store/src/SqliteStore.rs:204`
+`SqliteStore` 的 `addInvalidationObserver` 注册失效回调。`core/crates/persistence/store/src/SqliteStore.rs:215`
+SqliteStore 的 `addInvalidationObserver` 把实时 store 传给失效回调，回调不必持有自己的 store。`core/crates/persistence/store/src/SqliteStore.rs:215`
 
-`SqliteStore` 的 `notifyInvalidated` 依次调用全部已注册失效回调。`core/crates/persistence/store/src/SqliteStore.rs:218`
+`SqliteStore` 的 `notifyInvalidated` 依次调用全部已注册失效回调。`core/crates/persistence/store/src/SqliteStore.rs:229`
 
-`SqliteStore` 的 `transaction` 在 action 成功时提交，失败时显式回滚；回滚也失败时返回同时携带 action 错误与 rollback 错误的 `TransactionRollback`。`core/crates/persistence/store/src/SqliteStore.rs:245`
+`SqliteStore` 的 `transaction` 在 action 成功时提交，失败时显式回滚；回滚也失败时返回同时携带 action 错误与 rollback 错误的 `TransactionRollback`。`core/crates/persistence/store/src/SqliteStore.rs:256`
 
-测试 `failed_action_rolls_back_explicitly_without_destructor_cleanup` 要求失败的 action 恰好显式回滚一次，不依赖析构清理。`core/crates/persistence/store/src/SqliteStore.rs:628`
+测试 `failed_action_rolls_back_explicitly_without_destructor_cleanup` 要求失败的 action 恰好显式回滚一次，不依赖析构清理。`core/crates/persistence/store/src/SqliteStore.rs:639`
 
-`SqliteTransaction` 的 `execute` 在事务内执行语句。`core/crates/persistence/store/src/SqliteStore.rs:263`
+`SqliteTransaction` 的 `execute` 在事务内执行语句。`core/crates/persistence/store/src/SqliteStore.rs:274`
 
-SqliteTransaction::lastInsertRowId 返回事务内最后插入行的 id。`core/crates/persistence/store/src/SqliteStore.rs:296`
+SqliteTransaction::lastInsertRowId 返回事务内最后插入行的 id。`core/crates/persistence/store/src/SqliteStore.rs:307`
 
-`FromSqliteValue` 把 host 的 `SqliteValue` 转成 Rust 强类型值。`core/crates/persistence/store/src/SqliteStore.rs:345`
+`FromSqliteValue` 把 host 的 `SqliteValue` 转成 Rust 强类型值。`core/crates/persistence/store/src/SqliteStore.rs:356`
 
-`ToSqliteValue` 把 Rust 值转成 host 的 `SqliteValue`。`core/crates/persistence/store/src/SqliteStore.rs:398`
+`ToSqliteValue` 把 Rust 值转成 host 的 `SqliteValue`。`core/crates/persistence/store/src/SqliteStore.rs:409`
 
-sqliteParams! 宏把值转成 `SqliteValue` 参数向量。`core/crates/persistence/store/src/SqliteStore.rs:468`
+sqliteParams! 宏把值转成 `SqliteValue` 参数向量。`core/crates/persistence/store/src/SqliteStore.rs:479`
 
 ### 节点身份
 
@@ -446,15 +446,15 @@ PreferencesSyncedEntry::requireSchemaVersion 在远端 schema 版本高于本地
 
 `SqliteStore` — 共享 SQLite 连接包装器。`core/crates/persistence/store/src/SqliteStore.rs:54`
 
-`SqliteTransaction` — 事务内执行语句。`core/crates/persistence/store/src/SqliteStore.rs:257`
+`SqliteTransaction` — 事务内执行语句。`core/crates/persistence/store/src/SqliteStore.rs:268`
 
-`SqliteStoreError` — 含 `TransactionRollback`，回滚失败时同时保留 action 错误与 rollback 错误。`core/crates/persistence/store/src/SqliteStore.rs:245`
+`SqliteStoreError` — 含 `TransactionRollback`，回滚失败时同时保留 action 错误与 rollback 错误。`core/crates/persistence/store/src/SqliteStore.rs:256`
 
-`FromSqliteValue` — host 值转 Rust 强类型。`core/crates/persistence/store/src/SqliteStore.rs:345`
+`FromSqliteValue` — host 值转 Rust 强类型。`core/crates/persistence/store/src/SqliteStore.rs:356`
 
-`ToSqliteValue` — Rust 值转 host 值。`core/crates/persistence/store/src/SqliteStore.rs:398`
+`ToSqliteValue` — Rust 值转 host 值。`core/crates/persistence/store/src/SqliteStore.rs:409`
 
-sqliteParams! — 值转 `SqliteValue` 参数向量。`core/crates/persistence/store/src/SqliteStore.rs:468`
+sqliteParams! — 值转 `SqliteValue` 参数向量。`core/crates/persistence/store/src/SqliteStore.rs:479`
 
 `CoreNodeIdentity` — 只有一个字段 `nodeId`。`core/crates/persistence/store/src/CoreNodeIdentityStore.rs:17`
 
@@ -536,7 +536,7 @@ merge 经 `mergedProjection` 合并本地与对端成员，新 revision 取两�
 
 - `core/crates/persistence/README.md`（13 行，100% 已读）
 - `core/crates/persistence/store/src/lib.rs`（93 行，100% 已读）
-- `core/crates/persistence/store/src/SqliteStore.rs`（675 行，100% 已读）
+- `core/crates/persistence/store/src/SqliteStore.rs`（686 行，100% 已读）
 - `core/crates/persistence/store/src/CoreNodeIdentityStore.rs`（155 行，100% 已读）
 - `core/crates/persistence/store/src/CoreNodeBindingStore.rs`（495 行，100% 已读）
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3102 行，100% 已读）

@@ -173,7 +173,7 @@
   },
   {
     "fact": "聊天路由直接使用现有 chatId 作为 key；Binding 不表示业务数据位于目标节点",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:886"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:881"
   },
   {
     "fact": "compareAndSet 比较写入成功后 generation 递增一；旧执行者观察到代次变化就不能再发起下一轮",
@@ -245,7 +245,7 @@
   },
   {
     "fact": "带 Binding 注解的方法（聊天发送、恢复、取消、本地推理、ToolPkg 路由等）进入 Binding 路由；未注解的方法留在本地 Core 执行",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:886"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:881"
   },
   {
     "fact": "请求类型由真实 Core 方法上的 #[operit_core_route(...)] 声明，经 typed Core codegen 生成；未标注的方法始终留在本地 Core",
@@ -293,7 +293,7 @@
   },
   {
     "fact": "runtime/application 的 OperitApplication 拥有 HostManager 与聊天运行时，是单节点业务运行时本体",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:108"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:109"
   },
   {
     "fact": "application/core 的 CoreApplication 组装 Core、Proxy、Node 与 Host 的应用树",

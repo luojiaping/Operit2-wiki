@@ -96,7 +96,7 @@ date: 2026-11-11
 - 正常进程持有租约时维护界面报告具体锁错误，Android 提供停止正常进程的命令，iOS 须冷启动。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:239` apps/flutter/app/ios/Runner/SceneDelegate.swift:47
 - 导入保留被置换的原生根与应用自有条目，持久的中断发布阻塞正常启动，仅由显式 `resume` 推进。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:490` `hosts/common/operit-host-data-rescue/src/lib.rs:40`
 - 原生与浏览器归档布局不同，清单 `layout` 不符时拒绝恢复。`core/crates/persistence/rescue/src/archive.rs:190`
-- 恢复入口标签为 从备份恢复，导出、源读取、清单检查、完整性校验、暂存恢复、恢复文件验证、发布、中断导入完成、目标保存均报告实测阶段计数。apps/flutter/app/lib/l10n/app_zh.arb:4803 `core/crates/persistence/rescue/src/lib.rs:21`
+- 恢复入口标签为 从备份恢复，导出、源读取、清单检查、完整性校验、暂存恢复、恢复文件验证、发布、中断导入完成、目标保存均报告实测阶段计数。apps/flutter/app/lib/l10n/app_zh.arb:4822 `core/crates/persistence/rescue/src/lib.rs:21`
 
 ## 关键符号
 
@@ -127,7 +127,7 @@ date: 2026-11-11
 
 - seed 文件：README.md（265 行），全文已读；原 docs/data-rescue.md 已删除，数据救援事实改锚源码（见下）。`README.md:1`
 - 直接相关的 Operit2 文件：apps/cli/src/cli/transfer.rs、apps/cli/src/cli/mod.rs、apps/cli/src/rescue.rs、core/crates/runtime/application/src/services/SnapshotImportManager.rs、core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1SnapshotArchive.rs、core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1ChatMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1DataStorePreferences.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1CharacterCards.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1ModelMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1MemoryStorage.rs、core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs，以上均已按引用行核验。`README.md:1`
-- 数据救援源码锚：apps/flutter/app/lib/ui/rescue/DataRescueApp.dart（642 行）、core/crates/persistence/rescue/src/archive.rs（345 行）、core/crates/persistence/rescue/src/lib.rs（381 行）、hosts/common/operit-host-data-rescue/src/lib.rs（1185 行）、hosts/web/src/data_rescue.rs（106 行）与各平台入口文件，均已按引用行核验。`core/crates/persistence/rescue/src/archive.rs:190`
+- 数据救援源码锚：apps/flutter/app/lib/ui/rescue/DataRescueApp.dart（644 行）、core/crates/persistence/rescue/src/archive.rs（345 行）、core/crates/persistence/rescue/src/lib.rs（381 行）、hosts/common/operit-host-data-rescue/src/lib.rs（1185 行）、hosts/web/src/data_rescue.rs（106 行）与各平台入口文件，均已按引用行核验。`core/crates/persistence/rescue/src/archive.rs:190`
 - 直接相关的一代文件（来源仓库：一代，AAswordman/Operit @ dbf71916）：app/src/main/java/com/ai/assistance/operit/data/backup/RawSnapshotBackupManager.kt、app/src/main/java/com/ai/assistance/operit/ui/features/settings/screens/ChatBackupSettingsScreen.kt，均已按引用行核验。`README.md:1`
 - 详细的 Operit1→Operit2 FAQ 在 Operit-wiki 附录草稿里，本页不重写。wiki-drafts/appendix-operit1-to-operit2-faq.md:2
 - 源码基线：AAswordman/Operit2 @ 7fbfa2b；一代 AAswordman/Operit @ dbf71916。`README.md:1`

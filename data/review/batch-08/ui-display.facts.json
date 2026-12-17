@@ -73,7 +73,7 @@
   },
   {
     "fact": "没有声明文本时显示原始工具名。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:472"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:477"
   },
   {
     "fact": "`resultRenderer` 缺省或未知值时，Flutter 侧回退为通用文本视图 `ToolResultRenderer.text`。",
@@ -109,7 +109,7 @@
   },
   {
     "fact": "没有 `display` 的工具使用通用展示。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:472"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:477"
   },
   {
     "fact": "非法的 `display` 声明使元数据加载返回错误，不会静默丢弃对应工具。",
@@ -137,11 +137,11 @@
   },
   {
     "fact": "`proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:898"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:909"
   },
   {
     "fact": "proxy / package_proxy 的目标尚未完整到达时使用通用展示；package_proxy 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:449"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:472"
   },
   {
     "fact": "展示声明和结果载荷分别保存在消息部件属性的 `display`、`result_data` 中。",

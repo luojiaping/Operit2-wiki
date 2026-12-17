@@ -288,12 +288,12 @@
     "ref": "core/crates/application/core/src/lib.rs:227"
   },
   {
-    "fact": "聊天历史读取、配置编辑和其他持久化数据操作在本地 Core 执行，由持续同步传播；只有模型执行、工具循环、取消当前执行和实时执行状态进入 Binding 路由。",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:886"
+    "fact": "聊天历史读取、配置编辑和其他持久化数据操作在本地 Core 执行，由持续同步传播；只有模型执行、工具循环、取消当前执行、实时执行状态和每会话上下文修订流进入 Binding 路由。",
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:881"
   },
   {
     "fact": "整段会话删除属于本地持久化操作，不要求存在 Binding，也不要求执行节点在线。",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1465"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1460"
   },
   {
     "fact": "会话 ID 的删除是终态，由 SQL owner 在同一事务内删除历史并记录删除事实；迟到的消息、快照或 Binding 不能重建该 ID，新建或恢复会话必须使用新 ID。",
@@ -313,7 +313,7 @@
   },
   {
     "fact": "切换 CoreNode 直接携带当前运行上下文续接，不触发会话总结或上下文压缩，也不以压缩成功作为切换前提；切换前的生命周期只检查执行所有权。",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:995"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:990"
   },
   {
     "fact": "CoreNode 切换的边界是：工具调用已经完成、工具结果已经持久化、下一轮模型请求尚未发起。",
@@ -545,11 +545,11 @@
   },
   {
     "fact": "OperitApplication 是应用实例的结构。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:108"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:109"
   },
   {
     "fact": "newWithContext(hostManager) 从 HostManager 创建应用实例。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:136"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:137"
   },
   {
     "fact": "普通请求（ordinary request）留在本机 Core 执行。",

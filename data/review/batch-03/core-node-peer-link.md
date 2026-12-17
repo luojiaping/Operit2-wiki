@@ -156,7 +156,7 @@ date: 2026-11-11
 
 - peer-protocol.json 只剩 `revisions` 一项，sources 与 schemaRoots 已删除（`core/peer-protocol.json:2`）。
 - `revisions` 数组从 version 1 起编号（`core/peer-protocol.json:2`）。
-- 截至基线 4a0a1cd，最新修订为 version 47，hash 前缀 228b654e（`core/peer-protocol.json:188`）。
+- 截至基线 166161d，最新修订为 version 48，hash 前缀 95bca676（`core/peer-protocol.json:192`）。
 - 清单的消费方式不在本页 seed 范围内：本页 seed 不含读取该清单的构建脚本，不对清单的用途做断言（`core/peer-protocol.json:2`）。
 
 ## 关键符号
