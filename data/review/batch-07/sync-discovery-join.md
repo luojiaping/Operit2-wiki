@@ -71,7 +71,7 @@ date: 2026-11-11
 - 纯以太网 Android 硬件没有 Wi-Fi 组播过滤器可获取。`hosts/android/src/service_discovery.rs:28`
 - iOS 与 macOS 使用系统 Bonjour DNS-SD 守护进程，不使用应用自有的 UDP 组播套接字。`hosts/apple/src/service_discovery.rs:1`
 - 发现提供方可限制到嵌入方选定的接口地址，IPv4 与 IPv6 地址均可作为该接口。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:290`
-- Flutter 应用在 iOS 与 macOS 上声明 `_operit-link._tcp` 与本地网络权限说明。`apps/flutter/app/ios/Runner/Info.plist:99`
+- Flutter 应用在 iOS 与 macOS 上声明 `_operit-link._tcp` 与本地网络权限说明。`apps/flutter/app/ios/Runner/Info.plist:100`
 - `ServiceDiscovery` 日志记录所选的原生浏览接口、已解析地址与端口、守护进程错误、广播与扫描总数。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:198`
 - Apple 权限拒绝被明确报告，不会变成一次空的成功扫描。`hosts/apple/src/service_discovery.rs:766`
 - 运行时记录本地、已配对、无效、可添加四类发现过滤总数。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1708`
@@ -106,7 +106,7 @@ date: 2026-11-11
 - 旧版本配对收到 `PAIRING_PROTOCOL_UPGRADE_REQUIRED`，需要先升级，而不是静默退回旧确认方式。`core/crates/node/runtime/src/HostRuntimePeerService.rs:41`
 - finish 阶段把六位配对码作为 SPAKE2（Ed25519 group）口令，不再发送可用 root 离线校验的 HMAC。`core/crates/node/runtime/src/HostRuntimePeerService.rs:622`
 - 确认次数受跨会话令牌桶限制（全局与单来源），新建配对的 start 也受创建速率限制。`core/crates/node/runtime/src/peer/pairing_throttle.rs:18`
-- routeKind 取值为 Target、SpaceRoute、SpaceBinding、BindingWatch { generation } 四种。`core/crates/foundation/link/src/protocol.rs:1017`
+- routeKind 取值为 Target、SpaceRoute、SpaceBinding、BindingWatch { generation } 四种。`core/crates/foundation/link/src/protocol.rs:1054`
 - peer/dispatch.rs 在 Call、Watch、Push Open 的标准请求 args 中编码完整的 `RoutedCoreRequest`。`core/crates/node/runtime/src/peer/dispatch.rs:38`
 - HTTP、WebSocket、TCP、Serial、Bluetooth 五种 transport 共用 `FramedPeerConnection` 消息层。`core/crates/node/peer-link/src/transport/stream.rs:32`
 - MessagePack 是产品 Link 的统一编码。`core/crates/foundation/link/src/codec.rs:199`

@@ -177,11 +177,11 @@
   },
   {
     "fact": "`CoreLinkWatchRequest` 的变体含 `Snapshot`、`Open` 与 `Close`",
-    "ref": "core/crates/foundation/link/src/protocol.rs:962"
+    "ref": "core/crates/foundation/link/src/protocol.rs:999"
   },
   {
     "fact": "`CoreEventKind` 的变体含 `Snapshot`、`Changed`、`Delta` 与 `Completed`",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1076"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1113"
   },
   {
     "fact": "共享数据时每个订阅者的身份与顺序仍独立保留",
@@ -201,7 +201,7 @@
   },
   {
     "fact": "Watch 生命周期在 Link 协议层区分为快照、打开与关闭三种请求",
-    "ref": "core/crates/foundation/link/src/protocol.rs:961"
+    "ref": "core/crates/foundation/link/src/protocol.rs:998"
   },
   {
     "fact": "测试验证加权路由偏好低延迟两跳路径而非慢速直连",

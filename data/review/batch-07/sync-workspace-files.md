@@ -49,8 +49,8 @@ date: 2026-11-11
 - FileSyncPolicy 的默认 `exclude` 含 `dist/`、`.dart_tool/`、`.gradle/` 与 `__pycache__/`。`core/crates/persistence/store/src/FileSyncPolicy.rs:34`
 - FileSyncPolicy 的默认 `maxFileBytes` 为 `DEFAULT_AUTO_SYNC_FILE_BYTES`。`core/crates/persistence/store/src/FileSyncPolicy.rs:42`
 - FileSyncPolicy 的默认 `maxTotalBytes` 为 `DEFAULT_AUTO_SYNC_TOTAL_BYTES`。`core/crates/persistence/store/src/FileSyncPolicy.rs:43`
-- 默认策略的 `maxFileBytes` 为 16777216，`maxTotalBytes` 为 268435456。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:363` `core/crates/persistence/store/src/FileSyncPolicy.rs:42`
-- 默认单文件 16 MiB，每个受管理目录自动同步总量 256 MiB。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:363`
+- 默认策略的 `maxFileBytes` 为 16777216，`maxTotalBytes` 为 268435456。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:367` `core/crates/persistence/store/src/FileSyncPolicy.rs:42`
+- 默认单文件 16 MiB，每个受管理目录自动同步总量 256 MiB。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:367`
 - `maxFileBytes` 与 `maxTotalBytes` 只控制自动复制，不限制本地原件大小，也不是设备总磁盘配额。`core/crates/persistence/store/src/FileSyncPolicy.rs:42`
 - `.operit/sync.json` 本身始终参与同步。`core/crates/persistence/store/src/FileSyncPolicy.rs:124` `core/crates/persistence/store/src/FileSyncPolicy.rs:11`
 - FileSyncPolicy 的 `ensure` 只在策略文件不存在时写入默认策略，已有配置保留。`core/crates/persistence/store/src/FileSyncPolicy.rs:71`
@@ -71,7 +71,7 @@ date: 2026-11-11
 - 整体排除 .operit/ 也不能排除 .operit 目录本身与 .operit/sync.json；二者是控制路径。`core/crates/persistence/store/src/FileSyncPolicy.rs:229`
 - 外部挂载目录 /virtual/... 与 /data/... 不会被扫描。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:214`
 - WorkspaceFileSyncStore 的 `scan` 只扫描受管根，不查挂载的 VFS 目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:215`
-- 软链接、链接目录、失效链接、在 Windows 上的 junction/reparse point 以及非普通文件跳过，不跟随目标。`hosts/common/operit-host-native-storage/src/lib.rs:815`
+- 软链接、链接目录、失效链接与 Windows junction/reparse point 在任何目录列表中都跳过、不跟随目标；非普通文件在受管工作区跳过。`hosts/common/operit-host-native-storage/src/lib.rs:817`
 - 接收端也不通过已有链接读写文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:947`
 - 所有平台共用文件名兼容规则：任一目录名或文件名含禁用字符、设备保留名、末尾空格/句点或超过 255 UTF-8 字节时，整个路径直接排除，不上传、下载或落盘；旧同步记录和待写入状态也忽略，不改名、不迁移引用、不生成删除通知。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:343`
 - 目标路径上某组件已存在但不在目录列表中时，接收端报错 `Workspace synchronization will not follow a link`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:958`
@@ -110,12 +110,12 @@ date: 2026-11-11
 - 关闭 Core 后不后台运行，重新启动时补扫。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`
 - 停止 Space 同步服务时停止定时扫描。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:305`
 - 本地清单保存在 runtime/sync/`workspace_inventory.json`，记录已观察到的文件修改时间和大小，不同步给其他设备。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:299`
-- 目录随文件创建。`hosts/common/operit-host-native-storage/src/lib.rs:597`
+- 目录随文件创建。`hosts/common/operit-host-native-storage/src/lib.rs:598`
 - 删除后清理空的子目录，保留工作区根目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:930`
 - 独立空目录、文件权限和执行位不作为同步对象。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:588`
 - 同一文件的一组待处理状态只落盘最终胜者。`core/crates/runtime/application/src/core/application/SyncConsistency.rs:155`
 - 每个接收批次只扫一次工作区，应用整批操作后才推进同步时钟。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:644`
-- 产出目录绑定保存在 `runtime/data/chat_output_bindings/<chatId>.json`，随 Space 同步。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:621`
+- 产出目录绑定保存在 `runtime/data/chat_output_bindings/<chatId>.json`，随 Space 同步。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:631`
 - 产出目录名采用首次父对话创建时间格式化为 `%Y-%m-%d_%H-%M-%S-%3f`（YYYY-MM-DD_HH-mm-ss-SSS），绑定保存后不按当天重算。`core/crates/persistence/store/src/ChatOutputStore.rs:70`
 - 子孙对话和消息分支继承已保存的产出目录绑定。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:595`
 - 提升子对话、删除父对话、切换工作区不会改变已有产出目录。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:914`

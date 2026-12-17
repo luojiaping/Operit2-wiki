@@ -116,7 +116,7 @@ TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语
 - 三种 TTS 驱动之外的 driver 返回 UnsupportedDriver（hosts/common/operit-host-local-inference/src/speech.rs:434）。
 - `validateSpeakerId` 要求 speakerId 在 [0, speakerCount) 范围内，越界返回 InvalidRequest（hosts/common/operit-host-local-inference/src/speech.rs:442）。
 - TTS 临时输出路径由 LocalProviderService 生成，形如 /operitapp/data/temp/clean_on_exit/local-tts-{uuid}.wav（core/crates/runtime/application/src/services/LocalProviderService.rs:134）。
-- 合成后经 `filesystem` 读回 WAV 字节并删除临时文件，宿主返回的 outputFormat 固定为 wav（core/crates/runtime/application/src/services/LocalProviderService.rs:157）（hosts/common/operit-host-local-inference/src/speech.rs:115）。
+- 合成后经 `filesystem` 读回 WAV 字节并删除临时文件，宿主返回的 outputFormat 固定为 wav（core/crates/runtime/application/src/services/LocalProviderService.rs:158）（hosts/common/operit-host-local-inference/src/speech.rs:115）。
 - `LocalTtsResponse` 的 audioBytes 是字节数组，outputFormat 记录输出格式（core/crates/provider/local-model/src/LocalInference.rs:57）。
 - `LocalTextToSpeechSession` 定义 synthesize 与 release（core/crates/provider/local-model/src/LocalInference.rs:95）。
 
@@ -185,7 +185,7 @@ TTS 推理入口是宿主 crate 的 `synthesizeLocalSpeech`，未绑定平台语
 4. voice 解析为整数 speakerId（hosts/common/operit-host-local-inference/src/speech.rs:82）。
 5. 生成临时 WAV 路径，取请求携带的 speed，拼装引擎参数（core/crates/runtime/application/src/services/LocalProviderService.rs:134）（hosts/common/operit-host-local-inference/src/speech.rs:101）。
 6. `runEngineCommand` 接收引擎可执行文件与参数并启动进程（hosts/common/operit-host-local-inference/src/speech.rs:209）。
-7. 经 filesystem 读回 WAV 字节并删除临时文件，返回 outputFormat 为 wav 的 `LocalTtsResponse`（core/crates/runtime/application/src/services/LocalProviderService.rs:161）。
+7. 经 filesystem 读回 WAV 字节并删除临时文件，返回 outputFormat 为 wav 的 `LocalTtsResponse`（core/crates/runtime/application/src/services/LocalProviderService.rs:162）。
 
 ## 来源
 

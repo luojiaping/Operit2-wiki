@@ -192,12 +192,12 @@
     "ref": "core/crates/rslink/runtime/src/lib.rs:399"
   },
   {
-    "fact": "send_core_watch_value_with_attachments 在编码 watch 更新时用 withCoreStreamCaptureSync 捕获流附件。",
+    "fact": "send_core_watch_value_with_attachments 在编码 Flow watch 更新时用 withCoreStreamCaptureSync 捕获流附件。",
     "ref": "core/crates/rslink/runtime/src/lib.rs:413"
   },
   {
-    "fact": "watch 值编码用 CoreValue::incrementalEvent 对照上一值生成事件。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:422"
+    "fact": "StateFlow watch 值编码用 CoreValue::watchEvent 对照保留的上一值树生成事件，Flow watch 仍用 CoreValue::incrementalEvent。",
+    "ref": "core/crates/rslink/runtime/src/lib.rs:485"
   },
   {
     "fact": "core_flow_event_stream 把 Flow 转为 Link Core 事件流。",
@@ -213,67 +213,67 @@
   },
   {
     "fact": "core_route_state_flow_event_stream 把本地路由 StateFlow 转为事件流。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:499"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:501"
   },
   {
     "fact": "core_state_flow_from_stream 从远程 Link Core 事件流重建本地 StateFlow。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:510"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:512"
   },
   {
     "fact": "从流重建 StateFlow 时，流提前结束返回 WATCH_STREAM_EMPTY 错误。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:533"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:535"
   },
   {
     "fact": "从流重建 StateFlow 时，首个事件已完成返回 WATCH_STREAM_COMPLETED 错误。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:573"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:575"
   },
   {
     "fact": "从流重建 StateFlow 时，首个事件为增量返回 WATCH_STREAM_DELTA_FIRST 错误。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:580"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:582"
   },
   {
     "fact": "StateFlow 重建任务以 core-rslinkrs-state-flow 为名调度到宿主运行时任务调度器。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:603"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:605"
   },
   {
     "fact": "adopt_routed_watch_value 在编码路由 watch 值时捕获流附件并交给 adopter 注册。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:661"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:663"
   },
   {
     "fact": "路由代理 watch 要求上游首个事件为 Snapshot，否则返回 WATCH_SNAPSHOT_REQUIRED 错误。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:693"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:695"
   },
   {
     "fact": "路由代理 watch 在 snapshot 参数为 true 时只转发首个快照即返回。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:701"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:703"
   },
   {
     "fact": "core_route_state_flow 经 CoreRouteRuntime::watch 打开注解生成的 StateFlow watch。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:743"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:745"
   },
   {
     "fact": "core_route_state_flow_with_local_source 接受本地 StateFlow 作为路由 watch 的本地源。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:802"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:804"
   },
   {
     "fact": "带本地源的路由 watch 经 runtime.watchWithLocalSource 打开。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:837"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:839"
   },
   {
     "fact": "core_route_state_flow_value_decoder 为路由 StateFlow 值创建带流源注册表的解码器。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:842"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:844"
   },
   {
     "fact": "adopt_core_stream_attachments 把捕获的流源按 streamId 登记进路由流源注册表。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:887"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:889"
   },
   {
     "fact": "路由内嵌流描述符只解析 target 为 CORE_STREAM_TARGET 且 propertyName 为 openCoreStream 的描述符。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:930"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:932"
   },
   {
     "fact": "core_route_embedded_stream_source 创建一个经路由 watch 打开内嵌流的本地 CoreStreamSource。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:975"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:977"
   },
   {
     "fact": "内嵌流打开参数写入源方法、源模式与源参数三项。",
@@ -285,66 +285,66 @@
   },
   {
     "fact": "core_value_shape 把 CoreValue 归纳为 null、bool、signed、unsigned、float、string、snapshot、bytes、list、map 十种粗粒度形状。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1103"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1105"
   },
   {
     "fact": "core_value_trace_field 把单个 Core 值格式化为紧凑追踪字段字符串。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1219"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1221"
   },
   {
     "fact": "core_stream_id_argument 从 Link 参数 map 中读取 streamId 字符串。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1235"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1237"
   },
   {
     "fact": "forward_core_event_stream 经宿主运行时调度器把 Core 事件流转发到无界发送端。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1246"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1248"
   },
   {
     "fact": "字符串流的每个值转为 CoreEventKind::Changed 事件。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1288"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1290"
   },
   {
     "fact": "字符串事件流结束时发送 CoreEventKind::Completed 事件。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1302"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1304"
   },
   {
     "fact": "事件流条目经 to_core_value 编码。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1328"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1330"
   },
   {
     "fact": "编码后的条目以 CoreEventKind::Changed 发出。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1340"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1342"
   },
   {
     "fact": "事件流结束时发送 CoreEventKind::Completed 事件。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1352"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1354"
   },
   {
     "fact": "设置 OPERIT_PROFILE_COMPOSE_STAGES 环境变量时，每个事件写一条 stderr 性能行。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1329"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1331"
   },
   {
     "fact": "core_reverse_stream_channel 创建一对类型化反向流通道。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1365"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1367"
   },
   {
     "fact": "本文件包含 #[cfg(test)] 测试模块。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1375"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1377"
   },
   {
     "fact": "runtime 文件包含 #[cfg(test)] 测试模块。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1375"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1377"
   },
   {
     "fact": "测试验证 watch 首次发送快照、变化后发送增量，且增量可还原为新值。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1476"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1478"
   },
   {
     "fact": "routed_state_flow_embedded_stream_opens_through_route_runtime 测试验证路由 StateFlow 值在重序列化时保留内嵌流源。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1685"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1687"
   },
   {
     "fact": "stream_pool_keeps_one_source_for_duplicate_logical_stream_id 测试验证同一逻辑 streamId 的重复附件只保留第一个源。",
-    "ref": "core/crates/rslink/runtime/src/lib.rs:1732"
+    "ref": "core/crates/rslink/runtime/src/lib.rs:1734"
   }
 ]

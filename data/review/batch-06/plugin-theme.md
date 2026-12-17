@@ -24,7 +24,7 @@ date: 2026-11-11
 - `ValidatedThemeTemplate` — 对应模板的渲染校验结果。(core/crates/plugin/theme/src/lib.rs:157)
 - `ThemeValidationReceipt` — 对应模板的渲染校验收据，trust 为 Untrusted。(core/crates/plugin/theme/README.md:10)
 - packageManager 的 `getToolPkgContainerRuntimes` — 新建对话框每次打开时动态读取模板来源。(apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:53)
-- `previewToolPkgTheme` — 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。(core/crates/runtime/application/src/core/application/OperitApplication.rs:1390)
+- `previewToolPkgTheme` — 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。(core/crates/runtime/application/src/core/application/OperitApplication.rs:1396)
 - `ThemeTemplateService` — 把模板图片和字体复制到 runtime/data/user_assets/theme 资源池并替换引用。(apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42) (core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:130)
 - ThemeConfigManager 的 `create` 与 `apply` — 创建并选中独立配置的原有入口。(apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491)
 - `themePaletteJson` — 保存完整明暗配色的可选外观字段。(apps/flutter/app/lib/ui/theme/OperitTheme.dart:1133)
@@ -34,7 +34,7 @@ date: 2026-11-11
 - `validateAuthoredToolPkg` — 导出已有 ToolPkg 时对合并后归档的所有模板执行校验。(core/crates/plugin/theme/src/wasm.rs:50)
 - `operit.theme.preview.load.v1` — Studio 向预览核加载规范化主题草稿的消息。(tools/apps/external/theme-studio/studio_message_port.ts:205)
 - `operit.theme.preview.rendered.v1` — 真实 Flutter 帧绘制完成后发出的回执。(tools/apps/external/theme-studio/studio_message_port.ts:27)
-- 主入口是 `previewToolPkgTheme` 与 `ThemeTemplateService`，另一主入口是 Studio 的 `exportToolPkgFromTheme`。(core/crates/runtime/application/src/core/application/OperitApplication.rs:1390) (apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42) (core/crates/plugin/theme/src/wasm.rs:20)
+- 主入口是 `previewToolPkgTheme` 与 `ThemeTemplateService`，另一主入口是 Studio 的 `exportToolPkgFromTheme`。(core/crates/runtime/application/src/core/application/OperitApplication.rs:1396) (apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42) (core/crates/plugin/theme/src/wasm.rs:20)
 - 数据流向：manifest 声明模板 → 包管理安装 → 新建时读取模板 → 预览校验 → 复制资源并烘焙成独立 ThemeConfig → 配置随 Space 同步 → 渲染只读配置与资源。(core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:128)
 
 ## 核心机制
@@ -81,10 +81,10 @@ date: 2026-11-11
 - 客户端沿用原有外观设置和命名配置管理，外观编辑分区为主题、背景、排版、交互四类。(apps/flutter/app/lib/ui/features/settings/appearance/AppearanceSettingsPanel.dart:51)
 - 新建配置时可选择默认外观、当前外观、继承已有配置，或者使用已安装 ToolPkg 声明的模板。(apps/flutter/app/lib/ui/features/settings/appearance/ThemeCreationDialog.dart:527)
 - 模板来源每次打开新建对话框时通过 packageManager 的 `getToolPkgContainerRuntimes` 动态读取。(apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:53)
-- 选择模板后，`previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。(core/crates/runtime/application/src/core/application/OperitApplication.rs:1390)
+- 选择模板后，`previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。(core/crates/runtime/application/src/core/application/OperitApplication.rs:1396)
 - `ThemeTemplateService` 将模板图片和字体复制到既有 runtime/data/user_assets/theme 资源池，把包内相对引用替换为外观资源引用。(apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42) (core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:130)
 - 模板应用通过原有 ThemeConfigManager 的 `create` 和 `apply` 创建并选中独立配置，模板只是创建源，不是运行时主题本身。(apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491)
-- 从模板创建配置不会修改继承来源或此前选中的命名配置。(core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:67)
+- 从模板创建配置不会修改继承来源或此前选中的命名配置。(core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:126)
 - 新配置的颜色、背景、字体、输入样式和气泡都可以继续编辑。(apps/flutter/app/lib/ui/features/settings/appearance/AppearanceSettingsPanel.dart:51)
 - 完整明暗配色作为可选的 `themePaletteJson` 外观字段保存，用户重新选择配色时清除完整配色，使用原有种子配色逻辑。(apps/flutter/app/lib/ui/theme/OperitTheme.dart:1133)
 
@@ -161,7 +161,7 @@ date: 2026-11-11
 - `validate_toolpkg_theme_templates` — 检查 Studio 生成的根目录 manifest 输出的函数。(core/crates/plugin/theme/src/toolpkg.rs:245)
 - `ValidatedThemeTemplate` — 对应模板的渲染校验结果。(core/crates/plugin/theme/src/lib.rs:157)
 - `ThemeValidationReceipt` — 对应模板的渲染校验收据。(core/crates/plugin/theme/src/lib.rs:171)
-- `previewToolPkgTheme` — 读取注册包并验证模板与媒体的函数。(core/crates/runtime/application/src/core/application/OperitApplication.rs:1390)
+- `previewToolPkgTheme` — 读取注册包并验证模板与媒体的函数。(core/crates/runtime/application/src/core/application/OperitApplication.rs:1396)
 - `ThemeTemplateService` — 复制模板资源并替换引用的服务。(apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42)
 - ThemeConfigManager 的 `create` — 创建独立命名配置的原有入口。(apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491)
 - ThemeConfigManager 的 apply — 选中独立配置的原有入口。(apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491)
@@ -176,7 +176,7 @@ date: 2026-11-11
 
 1. 包管理安装 `.toolpkg`：主题模板的安装、作用域、同步、更新和卸载全部由现有包管理系统负责。(tools/apps/external/theme-studio/studio/README.md:3)
 2. 用户打开外观新建对话框：模板来源通过 packageManager 的 `getToolPkgContainerRuntimes` 动态读取。(apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:53)
-3. 用户选择模板：`previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。(core/crates/runtime/application/src/core/application/OperitApplication.rs:1390)
+3. 用户选择模板：`previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。(core/crates/runtime/application/src/core/application/OperitApplication.rs:1396)
 4. 烘焙：`ThemeTemplateService` 将模板图片和字体复制到 `runtime/data/user_assets/theme` 资源池，把包内相对引用替换为外观资源引用。(apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42) (core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:130)
 5. 建配置：原有 ThemeConfigManager 的 `create` 和 `apply` 创建并选中独立配置，模板只是创建源。(apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491)
 6. 同步与渲染：配置和复制后的资源沿用原有 Space 同步，后续渲染读取配置与外观资源，不再依赖来源插件是否安装。(core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:128)
@@ -194,7 +194,7 @@ date: 2026-11-11
 - `apps/flutter/packages/operit_ui/lib/src/assets/theme_asset_resolver.dart`（585 行）
 - `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart`（138 行）
 - `apps/flutter/packages/operit_ui/lib/src/render/bubble_surface.dart`（1051 行）
-- `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（780 行）
+- `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（790 行）
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs`（80 行）
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs`（3728 行）
 - `core/crates/plugin/theme/README.md`（19 行）
@@ -206,9 +206,9 @@ date: 2026-11-11
 - `core/crates/plugin/theme/src/media.rs`（950 行）
 - `core/crates/plugin/theme/src/toolpkg.rs`（284 行）
 - `core/crates/plugin/theme/src/wasm.rs`（60 行）
-- `core/crates/runtime/application/src/core/application/OperitApplication.rs`（1589 行）
+- `core/crates/runtime/application/src/core/application/OperitApplication.rs`（1595 行）
 - `core/crates/runtime/application/src/data/preferences/PreferenceSpaceMerge.rs`（1274 行）
-- `core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs`（506 行）
+- `core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs`（582 行）
 - `core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs`（964 行）
 - `plugins/packages/external/moss_atelier/manifest.json`（66 行）
 - `tools/apps/external/theme-studio/README.md`（45 行）

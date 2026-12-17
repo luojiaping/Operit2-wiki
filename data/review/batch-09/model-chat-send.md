@@ -8,48 +8,48 @@ date: 2026-11-11
 
 ## 概述
 
-- SDK 对外暴露的发送与取消方法恰好是 `sendMessage`、`sendMessageStreaming` 与 `cancel` 三个。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:226`
+- SDK 对外暴露的发送与取消方法恰好是 `sendMessage`、`sendMessageStreaming` 与 `cancel` 三个。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:228`
 - Rust 权威实现在 core/crates/plugin/sdk/src/js_sdk/chat.rs，TypeScript 导出在 plugins/types/v201/chat.d.ts，由 Rust 声明生成。`plugins/types/v201/chat.d.ts:1`
 - TypeScript 导出位于 plugins/types/v201/chat.d.ts 的 `Chat` 命名空间内。`plugins/types/v201/chat.d.ts:9`
-- startTurn、waitTurn、cancelTurn、finishSequence、回调式聊天流与执行句柄不在当前作者契约内。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:226`
-- 会话创建、列表、扩展访问与功能性 `call`、`callStreaming` 是独立的已有会话与模型能力。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:100`
+- startTurn、waitTurn、cancelTurn、finishSequence、回调式聊天流与执行句柄不在当前作者契约内。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:228`
+- 会话创建、列表、扩展访问、扩展观察 `watchExtensions`、消息修订读取 `getMessageRevision` 与功能性 `call`、`callStreaming` 是独立的已有会话与模型能力。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:102`
 - `ChatTurnHandle` 等原生句柄与终结记录是内部运行时支持类型，不是插件 SDK 结果。`core/crates/tool/services/src/runtime_support.rs:98`
-- `ChatHost` trait 定义聊天服务与执行参与者管理接口。`core/crates/plugin/sdk/src/js_sdk/chat.rs:406`
+- `ChatHost` trait 定义聊天服务与执行参与者管理接口。`core/crates/plugin/sdk/src/js_sdk/chat.rs:440`
 
 ## AI 速览
 
-- `sendMessage` — 单次发送，接收 `ChatSendRequest`，返回 `JsFuture<ChatSendMessageResultData>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:485`
-- `sendMessageStreaming` — 流式发送，接收 `ChatSendRequest`，返回 `JsAsyncIterable<ChatSendEvent>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:487`
-- `cancel` — 取消，接收 `chatId`，返回 `JsFuture<ChatCancelResultData>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:489`
-- `call` — 功能模型调用，使用 `ChatCallOptions`，不向聊天历史加一轮。`core/crates/plugin/sdk/src/js_sdk/chat.rs:511`
-- `ChatSendRequest` — 以 `kind` 为标签区分请求形态。`core/crates/plugin/sdk/src/js_sdk/chat.rs:230`
-- `ChatTurnInput` — 含 `text`、`attachments` 与 `replyToMessageTimestamp` 三个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:199`
-- `ChatInitialTurn` — 只有 `record_only` 与 `execute` 两种形态。`core/crates/plugin/sdk/src/js_sdk/chat.rs:207`
-- `ChatSummaryPolicy` — 摘要策略枚举，含 `defer` 取值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:217`
-- `after_reply` — 在该回复实际完成后才检查已配置的摘要阈值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:223`
-- `ChatMessagePart` — 含 `partId`、`sequence`、`kind`、`content`、`toolCallId`、`toolName`、`attributes`、`arguments`、`providerData` 与 `incomplete` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:286` `core/crates/plugin/sdk/src/js_sdk/chat.rs:295`
-- `ChatMessagePartKind` — part 种类枚举，含 `markdown` 与 `thinking`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:307`
-- `ChatSendEvent` — 有 `part` 与 `completed` 两种事件。`core/crates/plugin/sdk/src/js_sdk/chat.rs:324`
-- `ChatCancelResult` — 含 `chatId` 与 `cancelRequested` 两个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:334`
-- `ChatRuntime` — 只有 `main` 与 `floating` 两种取值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:519`
+- `sendMessage` — 单次发送，接收 `ChatSendRequest`，返回 `JsFuture<ChatSendMessageResultData>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:519`
+- `sendMessageStreaming` — 流式发送，接收 `ChatSendRequest`，返回 `JsAsyncIterable<ChatSendEvent>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:525`
+- `cancel` — 取消，接收 `chatId`，返回 `JsFuture<ChatCancelResultData>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:527`
+- `call` — 功能模型调用，使用 `ChatCallOptions`，不向聊天历史加一轮。`core/crates/plugin/sdk/src/js_sdk/chat.rs:549`
+- `ChatSendRequest` — 以 `kind` 为标签区分请求形态。`core/crates/plugin/sdk/src/js_sdk/chat.rs:245`
+- `ChatTurnInput` — 含 `text`、`attachments` 与 `replyToMessageTimestamp` 三个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:214`
+- `ChatInitialTurn` — 只有 `record_only` 与 `execute` 两种形态。`core/crates/plugin/sdk/src/js_sdk/chat.rs:222`
+- `ChatSummaryPolicy` — 摘要策略枚举，含 `defer` 取值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:232`
+- `after_reply` — 在该回复实际完成后才检查已配置的摘要阈值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:238`
+- `ChatMessagePart` — 含 `partId`、`sequence`、`kind`、`content`、`toolCallId`、`toolName`、`attributes`、`arguments`、`providerData` 与 `incomplete` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:301` `core/crates/plugin/sdk/src/js_sdk/chat.rs:310`
+- `ChatMessagePartKind` — part 种类枚举，含 `markdown` 与 `thinking`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:341`
+- `ChatSendEvent` — 有 `part` 与 `completed` 两种事件。`core/crates/plugin/sdk/src/js_sdk/chat.rs:358`
+- `ChatCancelResult` — 含 `chatId` 与 `cancelRequested` 两个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:368`
+- `ChatRuntime` — 只有 `main` 与 `floating` 两种取值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:557`
 - `hide_user_message` — 接受该选项时 Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原始 parts 保留在持久化历史与模型上下文中。`core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs:946` `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2061`
-- 主入口函数为 `sendMessage`（单次发送）与 `sendMessageStreaming`（流式发送），取消入口为 `cancel`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:487`
-- 数据流向一句话：`ChatSendRequest` 经 `sendMessageStreaming` 以 `ChatSendEvent` 输出 part 快照与终端回执。`core/crates/plugin/sdk/src/js_sdk/chat.rs:487`
+- 主入口函数为 `sendMessage`（单次发送）与 `sendMessageStreaming`（流式发送），取消入口为 `cancel`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:525`
+- 数据流向一句话：`ChatSendRequest` 经 `sendMessageStreaming` 以 `ChatSendEvent` 输出 part 快照与终端回执。`core/crates/plugin/sdk/src/js_sdk/chat.rs:525`
 
 ## 核心机制
 
 ### 两种请求形态
 
-- `submit` 保留原始文本、完整附件与显式可空回复目标，其 `turn` 选择执行或真实仅用户持久化。`plugins/types/v201/chat.d.ts:213`
-- `ChatSendRequest` 的 `Submit` 变体含 `chatId`、`runtime`、`input`、`turn` 与 `notifyReply` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:235`
-- `ChatTurnInput` 含 `text`、`attachments` 与 `replyToMessageTimestamp` 三个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:199`
-- `ChatInitialTurn` 只有 `record_only` 与 `execute` 两种形态。`core/crates/plugin/sdk/src/js_sdk/chat.rs:207`
-- `ChatInitialTurn` 的 `Execute` 变体可带可选的 `participantId` 与 `hideUserMessage`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:211`
-- `continue` 标识已提交的用户时间戳与显式 participant，不能重提文本、附件或回复目标。`plugins/types/v201/chat.d.ts:213`
-- `Continue` 变体含 `userMessageTimestamp`、`participantId`、`notifyReply` 与 `summaryPolicy` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:244`
-- 每次 continuation 都要求显式 `summaryPolicy`，取值为 `defer` 或 `after_reply`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:627`
-- `ChatSummaryPolicy` 的 `defer` 推迟普通历史摘要，但工具循环的上下文限制仍触发压缩。`core/crates/plugin/sdk/src/js_sdk/chat.rs:220`
-- `after_reply` 在该回复实际完成后才检查已配置的摘要阈值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:223`
+- `submit` 保留原始文本、完整附件与显式可空回复目标，其 `turn` 选择执行或真实仅用户持久化。`plugins/types/v201/chat.d.ts:229`
+- `ChatSendRequest` 的 `Submit` 变体含 `chatId`、`runtime`、`input`、`turn` 与 `notifyReply` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:250`
+- `ChatTurnInput` 含 `text`、`attachments` 与 `replyToMessageTimestamp` 三个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:214`
+- `ChatInitialTurn` 只有 `record_only` 与 `execute` 两种形态。`core/crates/plugin/sdk/src/js_sdk/chat.rs:222`
+- `ChatInitialTurn` 的 `Execute` 变体可带可选的 `participantId` 与 `hideUserMessage`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:226`
+- `continue` 标识已提交的用户时间戳与显式 participant，不能重提文本、附件或回复目标。`plugins/types/v201/chat.d.ts:229`
+- `Continue` 变体含 `userMessageTimestamp`、`participantId`、`notifyReply` 与 `summaryPolicy` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:259`
+- 每次 continuation 都要求显式 `summaryPolicy`，取值为 `defer` 或 `after_reply`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:665`
+- `ChatSummaryPolicy` 的 `defer` 推迟普通历史摘要，但工具循环的上下文限制仍触发压缩。`core/crates/plugin/sdk/src/js_sdk/chat.rs:235`
+- `after_reply` 在该回复实际完成后才检查已配置的摘要阈值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:238`
 - 两种 summaryPolicy 都使 continuation 置 `deferSummary`，抑制回复前与回复中的自动摘要。`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1391`
 - after_reply 只在成功持久化的助手回复与原生发送清理后才经 `summaryParticipantAfter` 检查已完成的会话。`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1293`
 - 已取消、被阻止、被消费与非持久化结果不触发 after_reply 检查，`summaryParticipantAfter` 只认已提交完成且有助手回复的结果。`core/crates/runtime/application/src/services/core/ChatTurnTransport.rs:69`
@@ -57,28 +57,28 @@ date: 2026-11-11
 - 显式提供的 `participantId` 由注册的配置 owner 在解析执行配置时校验。`plugins/packages/buildin/character_cards/src/domain.ts:423`
 - 群组执行先记录输入再规划，然后在 continuation 上提供每个实际规划的 participant。`plugins/packages/buildin/character_cards/src/group-execution/executor.ts:236`
 - Core 核验 continue 的来源是真实用户行且未被另一用户行取代。`core/crates/runtime/application/src/services/core/ChatTurnTransport.rs:93`
-- TypeScript 的 `SendRequest` 类型含 `submit` 与 `continue` 两种形态。`plugins/types/v201/chat.d.ts:213`
-- TypeScript 的 `SummaryPolicy` 为 `defer` 或 `after_reply`。`plugins/types/v201/chat.d.ts:208`
-- TypeScript 的 `InitialTurn` 为 `record_only` 或 `execute`，`execute` 可带 `participantId` 与 `hideUserMessage`。`plugins/types/v201/chat.d.ts:203`
+- TypeScript 的 `SendRequest` 类型含 `submit` 与 `continue` 两种形态。`plugins/types/v201/chat.d.ts:229`
+- TypeScript 的 `SummaryPolicy` 为 `defer` 或 `after_reply`。`plugins/types/v201/chat.d.ts:224`
+- TypeScript 的 `InitialTurn` 为 `record_only` 或 `execute`，`execute` 可带 `participantId` 与 `hideUserMessage`。`plugins/types/v201/chat.d.ts:219`
 
 ### 请求校验
 
-- `ChatSendRequest` 的 `validate` 在 `chatId` 为空或全空白时拒绝请求。`core/crates/plugin/sdk/src/js_sdk/chat.rs:254`
-- `Submit` 要求文本或附件至少其一，二者都空时 `validate` 拒绝请求。`core/crates/plugin/sdk/src/js_sdk/chat.rs:257`
-- `Submit` 的 `replyToMessageTimestamp` 为非正值时请求被拒绝。`core/crates/plugin/sdk/src/js_sdk/chat.rs:260`
-- 提交附件的 `fileName` 或 `mimeType` 为空、`fileSize` 为负或 `nodeId` 为空字符串时请求被拒绝。`core/crates/plugin/sdk/src/js_sdk/chat.rs:264`
-- `ChatInitialTurn` 的 `Execute` 变体所带的 `participantId` 为空字符串时请求被拒绝。`core/crates/plugin/sdk/src/js_sdk/chat.rs:269`
-- `Continue` 要求 `userMessageTimestamp` 为正且 `participantId` 非空，否则请求被拒绝。`core/crates/plugin/sdk/src/js_sdk/chat.rs:274`
-- 契约测试断言不带 `summaryPolicy` 的基础请求无法解析为 `ChatSendRequest`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:626`
-- 契约测试只接受 `summaryPolicy` 为 `defer` 或 `after_reply` 的值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:627`
-- 契约测试断言 `summaryPolicy` 为 `automatic` 的请求反序列化失败。`core/crates/plugin/sdk/src/js_sdk/chat.rs:635`
+- `ChatSendRequest` 的 `validate` 在 `chatId` 为空或全空白时拒绝请求。`core/crates/plugin/sdk/src/js_sdk/chat.rs:269`
+- `Submit` 要求文本或附件至少其一，二者都空时 `validate` 拒绝请求。`core/crates/plugin/sdk/src/js_sdk/chat.rs:272`
+- `Submit` 的 `replyToMessageTimestamp` 为非正值时请求被拒绝。`core/crates/plugin/sdk/src/js_sdk/chat.rs:275`
+- 提交附件的 `fileName` 或 `mimeType` 为空、`fileSize` 为负或 `nodeId` 为空字符串时请求被拒绝。`core/crates/plugin/sdk/src/js_sdk/chat.rs:279`
+- `ChatInitialTurn` 的 `Execute` 变体所带的 `participantId` 为空字符串时请求被拒绝。`core/crates/plugin/sdk/src/js_sdk/chat.rs:284`
+- `Continue` 要求 `userMessageTimestamp` 为正且 `participantId` 非空，否则请求被拒绝。`core/crates/plugin/sdk/src/js_sdk/chat.rs:289`
+- 契约测试断言不带 `summaryPolicy` 的基础请求无法解析为 `ChatSendRequest`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:664`
+- 契约测试只接受 `summaryPolicy` 为 `defer` 或 `after_reply` 的值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:665`
+- 契约测试断言 `summaryPolicy` 为 `automatic` 的请求反序列化失败。`core/crates/plugin/sdk/src/js_sdk/chat.rs:673`
 
 ### 执行控制划分
 
 - 两种模式共用一次准入与已有的 `startUserMessage` 管线。`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1395`
 - 原生执行拥有规范租约、输入钩子分发、持久化回执、完成发布与租约释放。`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1264`
 - 被接受的发送不依赖插件代码最终调用另一个 finish 方法，原生任务拥有其终结与清理。`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:975`
-- `sendMessage` 只在真实回执与原生清理完成后才 resolve。`core/crates/plugin/sdk/src/js_sdk/chat.rs:484`
+- `sendMessage` 只在真实回执与原生清理完成后才 resolve。`core/crates/plugin/sdk/src/js_sdk/chat.rs:518`
 
 ### 隐藏自动用户消息
 
@@ -87,41 +87,41 @@ date: 2026-11-11
 
 ### 流式观察
 
-- `sendMessageStreaming` 接收 `ChatSendRequest`，返回 `JsAsyncIterable<ChatSendEvent>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:487`
-- `sendMessageStreaming` 经一个异步迭代器流式输出权威解析 part 快照与真实终端回执。`core/crates/plugin/sdk/src/js_sdk/chat.rs:486`
-- `ChatSendEvent` 有 `part` 与 `completed` 两种事件。`core/crates/plugin/sdk/src/js_sdk/chat.rs:324`
-- `ChatSendEvent` 的 `Part` 变体含 `chatId`、`messageTimestamp`、`revision` 与 `parts` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:326`
-- `ChatSendEvent` 的 `Completed` 变体携带 `MessageSendResultData` 作为 `result`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:328`
-- part 事件替换整条有序 part 列表，包括被移除或修订的块。`core/crates/plugin/sdk/src/js_sdk/chat.rs:320`
-- part 标识 markdown、thinking、工具调用、工具结果与 status，工具身份与属性已结构化。`core/crates/plugin/sdk/src/js_sdk/chat.rs:311`
-- 被移除的 part 在下一次替换中消失，消费者必须替换消息状态而不是追加每次快照。`core/crates/plugin/sdk/src/js_sdk/chat.rs:320`
+- `sendMessageStreaming` 接收 `ChatSendRequest`，返回 `JsAsyncIterable<ChatSendEvent>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:525`
+- `sendMessageStreaming` 经一个异步迭代器流式输出权威解析 part 快照与真实终端回执。`core/crates/plugin/sdk/src/js_sdk/chat.rs:520`
+- `ChatSendEvent` 有 `part` 与 `completed` 两种事件。`core/crates/plugin/sdk/src/js_sdk/chat.rs:358`
+- `ChatSendEvent` 的 `Part` 变体含 `chatId`、`messageTimestamp`、`revision` 与 `parts` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:360`
+- `ChatSendEvent` 的 `Completed` 变体携带 `MessageSendResultData` 作为 `result`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:362`
+- part 事件替换整条有序 part 列表，包括被移除或修订的块。`core/crates/plugin/sdk/src/js_sdk/chat.rs:354`
+- part 标识 markdown、thinking、工具调用、工具结果与 status，工具身份与属性已结构化。`core/crates/plugin/sdk/src/js_sdk/chat.rs:345`
+- 被移除的 part 在下一次替换中消失，消费者必须替换消息状态而不是追加每次快照。`core/crates/plugin/sdk/src/js_sdk/chat.rs:354`
 - 多个物理助手消息保留以各自实际消息时间戳标识的独立快照。`core/crates/runtime/application/src/services/core/ChatSendStream.rs:20`
 - 每次发送的快照内容与元数据记账上限为 8 MiB，溢出会显式拒绝观察。`core/crates/runtime/application/src/services/core/ChatSendStream.rs:14`
-- 慢消费会把未消费的修订合并为最新权威状态，不产生仅追加的分块队列。`core/crates/plugin/sdk/src/js_sdk/chat.rs:321`
+- 慢消费会把未消费的修订合并为最新权威状态，不产生仅追加的分块队列。`core/crates/plugin/sdk/src/js_sdk/chat.rs:355`
 - JavaScript 迭代器上同时只能有一个待处理的 `next` 调用。`core/crates/plugin/sdk/src/chat_runtime.js:76`
 - 流式提交在第一次拉取时开始，请求在迭代器创建时被捕获，调用方变更不能改变随后的原生准入。`core/crates/plugin/sdk/src/chat_runtime.js:11`
 - 从未启动的迭代器返回不会发送请求。`core/crates/plugin/sdk/src/chat_runtime.js:32`
 - completed 事件携带实际的最终回执，其 `MessageSendOutcome` 区分已提交的完成或取消、非持久化输出、被阻止的输入与被插件消费的输入。`core/crates/plugin/sdk/src/js_sdk/results.rs:1469`
 - 被消费的请求不能证明消费插件自己后续的工作已完成。`core/crates/plugin/sdk/src/js_sdk/results.rs:1494`
-- 原生失败会拒绝迭代，而不是制造一个完成事件。`core/crates/runtime/application/src/services/core/ChatSendStream.rs:121`
-- `ChatMessagePart` 含 `partId`、`sequence`、`kind`、`content`、`toolCallId`、`toolName`、`attributes`、`arguments`、`providerData` 与 `incomplete` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:286` `core/crates/plugin/sdk/src/js_sdk/chat.rs:295`
-- `ChatMessagePartKind` 包括 `markdown` 与 `thinking` 两种 part。`core/crates/plugin/sdk/src/js_sdk/chat.rs:307`
-- 消息 part 还包括 `tool_call`、`tool_result` 与 `status` 三种。`core/crates/plugin/sdk/src/js_sdk/chat.rs:311`
-- TypeScript 的 `SendEvent` 含 `part` 与 `completed` 两种事件。`plugins/types/v201/chat.d.ts:241`
-- TypeScript 的 `MessagePartKind` 有 `markdown`、`thinking`、`tool_call`、`tool_result` 与 `status` 五种。`plugins/types/v201/chat.d.ts:234`
+- 原生失败会拒绝迭代，而不是制造一个完成事件。`core/crates/runtime/application/src/services/core/ChatSendStream.rs:109`
+- `ChatMessagePart` 含 `partId`、`sequence`、`kind`、`content`、`toolCallId`、`toolName`、`attributes`、`arguments`、`providerData` 与 `incomplete` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:301` `core/crates/plugin/sdk/src/js_sdk/chat.rs:310`
+- `ChatMessagePartKind` 包括 `markdown` 与 `thinking` 两种 part。`core/crates/plugin/sdk/src/js_sdk/chat.rs:341`
+- 消息 part 还包括 `tool_call`、`tool_result` 与 `status` 三种。`core/crates/plugin/sdk/src/js_sdk/chat.rs:345`
+- TypeScript 的 `SendEvent` 含 `part` 与 `completed` 两种事件。`plugins/types/v201/chat.d.ts:257`
+- TypeScript 的 `MessagePartKind` 有 `markdown`、`thinking`、`tool_call`、`tool_result` 与 `status` 五种。`plugins/types/v201/chat.d.ts:250`
 
 ### 取消与释放
 
-- `cancel` 只接收 `chatId`，返回 `JsFuture<ChatCancelResultData>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:489`
-- `cancel` 只取消调用插件在指定会话中已捕获的执行。`core/crates/plugin/sdk/src/js_sdk/chat.rs:488`
-- `ChatCancelResult` 含 `chatId` 与 `cancelRequested` 两个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:334`
-- TypeScript 的 `CancelResult` 含 `chatId` 与 `cancelRequested` 字段。`plugins/types/v201/chat.d.ts:246`
-- TypeScript 导出 `cancel(chatId: string)`，返回 `Promise<ChatCancelResultData>`。`plugins/types/v201/chat.d.ts:313`
+- `cancel` 只接收 `chatId`，返回 `JsFuture<ChatCancelResultData>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:527`
+- `cancel` 只取消调用插件在指定会话中已捕获的执行。`core/crates/plugin/sdk/src/js_sdk/chat.rs:526`
+- `ChatCancelResult` 含 `chatId` 与 `cancelRequested` 两个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:368`
+- TypeScript 的 `CancelResult` 含 `chatId` 与 `cancelRequested` 字段。`plugins/types/v201/chat.d.ts:262`
+- TypeScript 导出 `cancel(chatId: string)`，返回 `Promise<ChatCancelResultData>`。`plugins/types/v201/chat.d.ts:329`
 - 中断循环、调用迭代器的 return() 或消费者抛错都会释放观察，显式释放会唤醒待处理的原生拉取。`core/crates/plugin/sdk/src/chat_runtime.js:81`
-- 这些释放操作都不取消模型生成，原生发送终结仍会运行。`core/crates/runtime/application/src/services/core/ChatSendStream.rs:140`
+- 这些释放操作都不取消模型生成，原生发送终结仍会运行。`core/crates/runtime/application/src/services/core/ChatSendStream.rs:128`
 - `cancel` 在异步访问模型之前捕获调用引擎的已启用已认证包及其在该聊天的确切活动执行。`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1018`
 - 已排队的请求不能取消另一个包或更新的执行。`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1017`
-- 取消确认含 `chatId` 与 `cancelRequested`，终端回执报告原始发送的实际结果。`core/crates/plugin/sdk/src/js_sdk/chat.rs:334`
+- 取消确认含 `chatId` 与 `cancelRequested`，终端回执报告原始发送的实际结果。`core/crates/plugin/sdk/src/js_sdk/chat.rs:368`
 - 没有活动的自有执行时产生 `cancelRequested: false` 的真实确认。`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1030`
 
 ### Flutter 引导（Flutter 专属）
@@ -176,52 +176,52 @@ date: 2026-11-11
 
 ### 验证范围
 
-- node --test core/crates/plugin/javascript-bridge/tests/chat-send-contracts.test.mjs 是无需 Rust/Flutter 编译的可重复检查。`core/crates/plugin/javascript-bridge/tests/chat-send-contracts.test.mjs:181`
-- 源码断言与受控原生 ABI 执行不是 Rust 类型检查、实时 AI 请求或跨平台运行时验收。`core/crates/plugin/javascript-bridge/tests/chat-send-contracts.test.mjs:181`
+- node --test core/crates/plugin/javascript-bridge/tests/chat-send-contracts.test.mjs 是无需 Rust/Flutter 编译的可重复检查。`core/crates/plugin/javascript-bridge/tests/chat-send-contracts.test.mjs:182`
+- 源码断言与受控原生 ABI 执行不是 Rust 类型检查、实时 AI 请求或跨平台运行时验收。`core/crates/plugin/javascript-bridge/tests/chat-send-contracts.test.mjs:182`
 
 ## 关键符号
 
-- `ChatHost` — 聊天服务与执行参与者管理接口。`core/crates/plugin/sdk/src/js_sdk/chat.rs:406`
-- `sendMessage` — 单次发送，接收 `ChatSendRequest`，返回 `JsFuture<ChatSendMessageResultData>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:485`
-- `sendMessageStreaming` — 流式发送，接收 `ChatSendRequest`，返回 `JsAsyncIterable<ChatSendEvent>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:487`
-- `cancel` — 取消，接收 `chatId`，返回 `JsFuture<ChatCancelResultData>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:489`
-- `call` — 功能模型调用，使用 `ChatCallOptions`，不向聊天历史加一轮。`core/crates/plugin/sdk/src/js_sdk/chat.rs:511`
-- `ChatSendRequest` — 以 `kind` 为标签区分请求形态。`core/crates/plugin/sdk/src/js_sdk/chat.rs:230`
-- `ChatTurnInput` — 含 `text`、`attachments` 与 `replyToMessageTimestamp` 三个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:199`
-- `ChatInitialTurn` — 只有 `record_only` 与 `execute` 两种形态。`core/crates/plugin/sdk/src/js_sdk/chat.rs:207`
-- `ChatSendAttachment` — 含 `vfsPath`、`filePath` 与 `nodeId` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:553`
-- 附件的 `fileName`、`mimeType`、`fileSize` 与 `content` 分别记录原始文件名、MIME 类型、字节数与原始内联载荷。`core/crates/plugin/sdk/src/js_sdk/chat.rs:560`
-- `ChatSendContinuation` — 只含 `userMessageTimestamp` 一个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:571`
-- `ChatSendMessageOptions` — 含 `runtime`、`persist_turn` 与 `notify_reply` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:583`
-- 发送选项还含 `hide_user_message`、`disable_warning` 与 `timeout_ms` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:593`
-- 发送选项的 `continuation` 指向已提交的用户消息，附件、回复与替换文本被禁止。`core/crates/plugin/sdk/src/js_sdk/chat.rs:602`
-- `ChatRuntime` — 只有 `main` 与 `floating` 两种取值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:519`
+- `ChatHost` — 聊天服务与执行参与者管理接口。`core/crates/plugin/sdk/src/js_sdk/chat.rs:440`
+- `sendMessage` — 单次发送，接收 `ChatSendRequest`，返回 `JsFuture<ChatSendMessageResultData>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:519`
+- `sendMessageStreaming` — 流式发送，接收 `ChatSendRequest`，返回 `JsAsyncIterable<ChatSendEvent>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:525`
+- `cancel` — 取消，接收 `chatId`，返回 `JsFuture<ChatCancelResultData>`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:527`
+- `call` — 功能模型调用，使用 `ChatCallOptions`，不向聊天历史加一轮。`core/crates/plugin/sdk/src/js_sdk/chat.rs:549`
+- `ChatSendRequest` — 以 `kind` 为标签区分请求形态。`core/crates/plugin/sdk/src/js_sdk/chat.rs:245`
+- `ChatTurnInput` — 含 `text`、`attachments` 与 `replyToMessageTimestamp` 三个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:214`
+- `ChatInitialTurn` — 只有 `record_only` 与 `execute` 两种形态。`core/crates/plugin/sdk/src/js_sdk/chat.rs:222`
+- `ChatSendAttachment` — 含 `vfsPath`、`filePath` 与 `nodeId` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:591`
+- 附件的 `fileName`、`mimeType`、`fileSize` 与 `content` 分别记录原始文件名、MIME 类型、字节数与原始内联载荷。`core/crates/plugin/sdk/src/js_sdk/chat.rs:598`
+- `ChatSendContinuation` — 只含 `userMessageTimestamp` 一个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:609`
+- `ChatSendMessageOptions` — 含 `runtime`、`persist_turn` 与 `notify_reply` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:621`
+- 发送选项还含 `hide_user_message`、`disable_warning` 与 `timeout_ms` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:631`
+- 发送选项的 `continuation` 指向已提交的用户消息，附件、回复与替换文本被禁止。`core/crates/plugin/sdk/src/js_sdk/chat.rs:640`
+- `ChatRuntime` — 只有 `main` 与 `floating` 两种取值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:557`
 - `hide_user_message` — 接受该选项时 Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原始 parts 保留在持久化历史与模型上下文中。`core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs:946` `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2061`
-- TypeScript 导出 `sendMessage(request: SendRequest)`，返回 `Promise<ChatSendMessageResultData>`。`plugins/types/v201/chat.d.ts:384`
-- TypeScript 导出 `sendMessageStreaming(request: SendRequest)`，返回 `AsyncIterable<SendEvent>`。`plugins/types/v201/chat.d.ts:388`
-- TypeScript 导出的 `call` 调用配置的功能模型且不向聊天历史加一轮。`plugins/types/v201/chat.d.ts:303`
+- TypeScript 导出 `sendMessage(request: SendRequest)`，返回 `Promise<ChatSendMessageResultData>`。`plugins/types/v201/chat.d.ts:404`
+- TypeScript 导出 `sendMessageStreaming(request: SendRequest)`，返回 `AsyncIterable<SendEvent>`。`plugins/types/v201/chat.d.ts:408`
+- TypeScript 导出的 `call` 调用配置的功能模型且不向聊天历史加一轮。`plugins/types/v201/chat.d.ts:319`
 
 ## 调用链
 
-1. 插件构造 `Submit` 请求：`chatId`、`runtime`、`input`、`turn` 与 `notifyReply`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:235`
-2. `Continue` 变体含 `userMessageTimestamp`、`participantId`、`notifyReply` 与 `summaryPolicy` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:244`
-3. 校验先行：`ChatSendRequest` 的 `validate` 在 `chatId` 为空或全空白时拒绝请求。`core/crates/plugin/sdk/src/js_sdk/chat.rs:254`
+1. 插件构造 `Submit` 请求：`chatId`、`runtime`、`input`、`turn` 与 `notifyReply`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:250`
+2. `Continue` 变体含 `userMessageTimestamp`、`participantId`、`notifyReply` 与 `summaryPolicy` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:259`
+3. 校验先行：`ChatSendRequest` 的 `validate` 在 `chatId` 为空或全空白时拒绝请求。`core/crates/plugin/sdk/src/js_sdk/chat.rs:269`
 4. 两种模式共用一次准入与已有的 `startUserMessage` 管线。`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1395`
-5. `sendMessage` 只在真实回执与原生清理完成后才 resolve。`core/crates/plugin/sdk/src/js_sdk/chat.rs:484`
-6. `sendMessageStreaming` 经一个异步迭代器流式输出权威解析 part 快照与真实终端回执。`core/crates/plugin/sdk/src/js_sdk/chat.rs:486`
-7. `Completed` 事件携带 `MessageSendResultData` 作为 `result`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:328`
-8. `cancel` 只取消调用插件在指定会话中已捕获的执行。`core/crates/plugin/sdk/src/js_sdk/chat.rs:488`
+5. `sendMessage` 只在真实回执与原生清理完成后才 resolve。`core/crates/plugin/sdk/src/js_sdk/chat.rs:518`
+6. `sendMessageStreaming` 经一个异步迭代器流式输出权威解析 part 快照与真实终端回执。`core/crates/plugin/sdk/src/js_sdk/chat.rs:520`
+7. `Completed` 事件携带 `MessageSendResultData` 作为 `result`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:362`
+8. `cancel` 只取消调用插件在指定会话中已捕获的执行。`core/crates/plugin/sdk/src/js_sdk/chat.rs:526`
 9. 中断循环、调用迭代器的 return() 或消费者抛错只释放观察，都不取消模型生成。`core/crates/plugin/sdk/src/chat_runtime.js:81`
 
 ## 来源
 
-- `core/crates/plugin/sdk/src/js_sdk/chat.rs`：Rust 权威实现，全文 751 行。
-- `plugins/types/v201/chat.d.ts`：由 Rust 声明生成的 TypeScript 导出，全文 696 行。
-- `core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs`：Chat 命名空间方法绑定，全文 294 行。
-- `core/crates/plugin/sdk/src/js_sdk/results.rs`：发送结果与 outcome 类型，全文 3393 行。
+- `core/crates/plugin/sdk/src/js_sdk/chat.rs`：Rust 权威实现，全文 789 行。
+- `plugins/types/v201/chat.d.ts`：由 Rust 声明生成的 TypeScript 导出，全文 720 行。
+- `core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs`：Chat 命名空间方法绑定，全文 298 行。
+- `core/crates/plugin/sdk/src/js_sdk/results.rs`：发送结果与 outcome 类型，全文 3399 行。
 - `core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs`：原生准入、终结与取消捕获，全文 1525 行。
 - `core/crates/runtime/application/src/services/core/ChatTurnTransport.rs`：原生序列租约、回执与摘要策略判定，全文 266 行。
-- `core/crates/runtime/application/src/services/core/ChatSendStream.rs`：有界最新状态流式观察，全文 213 行。
+- `core/crates/runtime/application/src/services/core/ChatSendStream.rs`：有界最新状态流式观察，全文 202 行。
 - `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs`：引导提交、隐藏用户消息与序列终结，全文 3891 行。
 - `core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs`：上下文窗口、重生成身份与摘要检查，全文 1539 行。
 - `core/crates/runtime/application/src/services/ChatServiceCore.rs`：startUserMessage、steerMessage 与手动摘要插入，全文 4668 行。
@@ -232,7 +232,7 @@ date: 2026-11-11
 - `core/crates/tool/services/src/runtime_support.rs`：原生句柄与终结记录类型，全文 879 行。
 - `core/crates/plugin/sdk/src/chat_runtime.js`：JavaScript 流式迭代器，全文 86 行。
 - `core/crates/plugin/javascript-bridge/src/javascript/JsInitRuntime.script.js`：Promise 反应调用引用保留，全文 451 行。
-- `core/crates/plugin/javascript-bridge/tests/chat-send-contracts.test.mjs`：受控原生 ABI 契约测试，全文 181 行。
+- `core/crates/plugin/javascript-bridge/tests/chat-send-contracts.test.mjs`：受控原生 ABI 契约测试，全文 207 行。
 - `plugins/packages/buildin/character_cards/src/domain.ts`：配置 owner 的 participant 校验与历史策略，全文 439 行。
 - `plugins/packages/buildin/character_cards/src/group-execution/executor.ts`：群组记录、规划与 continuation，全文 290 行。
 - `plugins/packages/buildin/character_cards/src/group-execution/hooks.ts`：group-input-submit 钩子，全文 166 行。
@@ -241,7 +241,7 @@ date: 2026-11-11
 - `apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart`：Flutter 引导与 Interrupt and send，全文 3626 行。
 - `apps/flutter/app/lib/ui/features/chat/components/style/common/HiddenUserMessagePlaceholder.dart`：隐藏用户行占位符，全文 54 行。
 - `apps/flutter/app/lib/ui/features/chat/components/MessageContextMenu.dart`：隐藏行菜单与多消息复制排除，全文 796 行。
-- `hosts/common/operit-host-native-storage/src/lib.rs`：原生存储宿主文件锁与租约回收，全文 1863 行。
+- `hosts/common/operit-host-native-storage/src/lib.rs`：原生存储宿主文件锁与租约回收，全文 1864 行。
 - `core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs`：hide_user_message 工具参数，全文 2605 行。
 - 复核（2026-11-19，新基线 f9b7555）：chat.rs 新增预备/排程消息类型与 ChatHost 方法（deliverPrepared、scheduleMessage、cancelScheduledMessage、listScheduledMessages），发送/取消/调用与附件、选项、契约测试引用行号顺延；chat.d.ts 新增 PreparedMessageRequest/ScheduledMessageRequest 及四个方法导出，相关引用行号顺延；chat.rs 全文 606→696 行，chat.d.ts 471→517 行；事实条数不变（128 条），未为预备/排程消息新增事实。
 - 复核（2026-11-20，新基线 35cffab）：chat.rs 新增 ChatScheduledGeneration 与 ChatScheduledMessageRequest.generation（生成式排程回复），相关引用行号顺延；chat.d.ts 新增 ScheduledGeneration 接口与 ScheduledMessageRequest.generation，相关引用行号顺延；results.rs 的 ChatScheduledMessage 新增 text 字段与 preparing/invalidated 状态（未立新事实）；chat.rs 全文 696→729 行，chat.d.ts 517→531 行；事实条数不变（128 条），未为生成式排程回复新增事实。
@@ -253,6 +253,7 @@ date: 2026-11-11
 - 复核（2026-12-16，新基线 7fbfa2b）：上游删除原 docs 发送契约文档，本页全部锚点迁至新树源码、类型定义与契约测试，自动锚逐条审计并更换误锚；摘要失败、原生存储文件锁与群组历史策略三处按源码订正表述；chat.rs 全文 747 行、chat.d.ts 全文 690 行不变；事实条数不变（128 条），未立新事实。
 - 复核（2026-12-17，新基线 834b89f）：上游新增聊天环境切换（switch 行持久化与投影、`SendMessageCallbacks.onSystemPrompt`）与 `ChatTimelineMarker` 共享标记，隐藏占位符改经 `ChatTimelineMarker` 渲染（既有事实已改写、锚点迁至类定义行）；MessageProcessingDelegate 全文 3873→3891 行、EnhancedAIService 4750→4832 行、AIMessageManager 1957→2055 行、HiddenUserMessagePlaceholder 83→54 行；事实条数不变（128 条），未为环境切换新增事实。
 - 复核（2026-12-18，新基线 8d8e9a7）：ChatHost 与 TypeScript Chat 命名空间新增功能模型流式调用 callStreaming（ToolPkg API 2.0.1，未立新事实，既有独立能力枚举已补入）；results.rs 删除 AutomationExecutionResultData 等自动化结果类型、ChatObservationResultData 新增 call 变体；SystemToolPromptsInternal 删除 run_ui_subagent 内部工具声明；chat.rs 全文 747→751 行、chat.d.ts 690→696 行；事实条数不变（128 条）。
+- 复核（2026-12-18，新基线 faa3d99）：ChatHost 与 TypeScript Chat 命名空间新增扩展观察 watchExtensions 与消息修订读取 getMessageRevision（JS_TOOL_API_VARIANTS 记 since 2.0.0，v200 与 v201 的 chat.d.ts/results.d.ts 声明同步刷新，v201 仍为现行导出，未立新事实，既有独立能力枚举已补入）；results.rs 的 ChatObservationResultData 新增 extensions 变体、ChatMessageInfo 新增可选 parts（仅精确修订读取时带）；ChatMessagePart 投影抽为 From impl 供实时发送与已提交修订共用，ChatSendStream 改调该投影、行为不变；JS_TOOL_BINDINGS 166→168 条；chat.rs 全文 751→789 行、chat.d.ts 696→720 行、chat-send-contracts.test.mjs 181→207 行；事实条数不变（128 条）。
 
 否定性核验方法：2026-12-16 对新基线 7fbfa2b 本地树执行 grep，startTurn、waitTurn、cancelTurn、finishSequence 在 chat.rs、v201 chat.d.ts 与 runtime_bindings.rs 中均为 0 命中；Chat 命名空间绑定清单只含既有发送、取消与会话方法。
 

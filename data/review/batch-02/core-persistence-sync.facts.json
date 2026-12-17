@@ -305,63 +305,63 @@
   },
   {
     "fact": "recordDeletion 只追加 payload 为 null 的 delete 操作，不动本地文件。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:229"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:235"
   },
   {
     "fact": "writeBlob 先校验引用再写 blob。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:466"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:472"
   },
   {
     "fact": "readBlob 读完 blob 后校验哈希与大小。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:520"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:526"
   },
   {
     "fact": "storeBlob 计算内容的 SHA-256 并写入 blobs/{hash}，返回引用。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:479"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:485"
   },
   {
     "fact": "blobPath 校验哈希后返回 {syncRoot}/blobs/{hash}。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:591"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:597"
   },
   {
     "fact": "hasBlob 校验引用后查 blob 是否存在，不存在时再查 live 文件源是否能提供，不读内容也不哈希。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:453"
-  },
-  {
-    "fact": "readBlobChunk 在 offset 或 length 为负时报错。",
     "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:459"
   },
   {
+    "fact": "readBlobChunk 在 offset 或 length 为负时报错。",
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:465"
+  },
+  {
     "fact": "requiredBlob 对任意操作先取 transaction_reference，无引用时非 runtime_file 域或非 Space 所有权返回 None，upsert 从 payload 解析引用，delete 返回 None。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:392"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:398"
   },
   {
     "fact": "非 file 的 entityType 在取 blob 引用时报错。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:404"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:410"
   },
   {
     "fact": "prepareTransactionForTransport 对无 transaction_reference 且序列化后大于 32 KiB 的操作，把载荷换成 transactionBlob 信封。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:409"
-  },
-  {
-    "fact": "操作大小超过 32 KiB 时 payload 换成只含 transactionBlob 引用的小信封。",
     "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:415"
   },
   {
+    "fact": "操作大小超过 32 KiB 时 payload 换成只含 transactionBlob 引用的小信封。",
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:421"
+  },
+  {
     "fact": "hydrateTransaction 对无 transaction_reference 的操作原样返回，initialize/initialization 且 isSqlOwned 的操作不读 blob，其余带引用的操作从 blob 还原并校验头部。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:422"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:428"
   },
   {
     "fact": "requireSpaceFile 拒绝未注册为 Space 同步的文件进入运行时文件同步。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:604"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:610"
   },
   {
     "fact": "upsert 操作读 blob 写文件、恢复 modifiedAt 并 flush 文件。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:373"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:379"
   },
   {
     "fact": "delete 操作只在文件存在时删除，其他操作报错。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:382"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:388"
   },
   {
     "fact": "writeSnapshot 在 initial 且已有快照时直接返回，不重复写。",
@@ -377,11 +377,11 @@
   },
   {
     "fact": "trackChanges 在变更前后各抓一次文件快照。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:248"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:254"
   },
   {
     "fact": "变化的文件记录新快照，消失的文件记录删除。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:257"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:263"
   },
   {
     "fact": "resetTransactions 重新发布当前字节与删除 tombstone。",

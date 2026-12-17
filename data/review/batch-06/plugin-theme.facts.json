@@ -157,7 +157,7 @@
  },
  {
   "fact": "选择模板后，`previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源",
-  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1390"
+  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1396"
  },
  {
   "fact": "`ThemeTemplateService` 将模板图片和字体复制到既有 runtime/data/user_assets/theme 资源池，把包内相对引用替换为外观资源引用",
@@ -165,11 +165,11 @@
  },
  {
   "fact": "模板应用通过原有 ThemeConfigManager 的 `create` 和 apply 创建并选中独立配置，模板只是创建源，不是运行时主题本身",
-  "ref": "core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:68"
+  "ref": "core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:127"
  },
  {
   "fact": "从模板创建配置不会修改继承来源或此前选中的命名配置",
-  "ref": "core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:67"
+  "ref": "core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:126"
  },
  {
   "fact": "新配置的颜色、背景、字体、输入样式和气泡都可以继续编辑",

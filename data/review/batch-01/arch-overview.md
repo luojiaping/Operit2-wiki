@@ -32,7 +32,7 @@ Space 组织节点间的协作与持久化同步，Binding 记录哪个节点继
 - `HostManager` — 拥有活跃 host 能力集与生命周期侧 host 句柄（`core/CRATE_BOUNDARIES.md:140`）
 - `CoreNodeRouter` — 本机请求路由入口，处理 Binding 与 Space 路由（`core/crates/node/runtime/src/CoreNodeRouter.rs:68`）
 - `SpacePersistenceSyncService` — CoreNode 启动后变更触发的持久化同步服务（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`）
-- `RoutedCoreRequest<T>` — Peer Link 转发的路由信封（旧架构文档称 RoutedLink）（`core/crates/foundation/link/src/protocol.rs:1032`）
+- `RoutedCoreRequest<T>` — Peer Link 转发的路由信封（旧架构文档称 RoutedLink）（`core/crates/foundation/link/src/protocol.rs:1069`）
 - `operit-runtime` — 父编排 crate，拥有应用启动与服务装配（`core/CRATE_BOUNDARIES.md:41`）
 - `operit-host-api` — host 能力 trait 与 HostManager 的边界（`core/CRATE_BOUNDARIES.md:9`）
 
@@ -40,7 +40,7 @@ Space 组织节点间的协作与持久化同步，Binding 记录哪个节点继
 
 CLI 提供配对、发现、连接、会话、传输方式与 Space 成员管理入口（`README.md:44`），link 命令面含 code、inspect、pair-start、pair-code、pair-finish、pair-cancel、connect、endpoint-set 与 host（`core/crates/command/core/src/link.rs:100`）。
 
-数据流向一句话：持久化业务数据经 `SpacePersistenceSyncService` 在获准成员间持续同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`），实时调用经 `RoutedCoreRequest<T>` 转发到 Binding 指定的 CoreNode（`core/crates/foundation/link/src/protocol.rs:1032`）。
+数据流向一句话：持久化业务数据经 `SpacePersistenceSyncService` 在获准成员间持续同步（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`），实时调用经 `RoutedCoreRequest<T>` 转发到 Binding 指定的 CoreNode（`core/crates/foundation/link/src/protocol.rs:1069`）。
 
 ## 核心机制
 
@@ -104,9 +104,9 @@ Space 内节点地位对等，监听连接、发起调用、保存数据和执�
 
 ### 路由与转发
 
-`RoutedCoreRequest<T>` 由 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload` 组成（`core/crates/foundation/link/src/protocol.rs:1035`）。
+`RoutedCoreRequest<T>` 由 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload` 组成（`core/crates/foundation/link/src/protocol.rs:1072`）。
 
-外层字段只有上述六项，不携带 chatId、envId、文件路径或 Host 配置；`SpaceBinding` 变体表示在相邻 Space 路由器解析 `Binding`，`BindingWatch`（带 `generation`）变体标识已解析的 Binding watch 段并跨全部跳保留 Binding 代次（`core/crates/foundation/link/src/protocol.rs:1035` `core/crates/foundation/link/src/protocol.rs:1025` `core/crates/foundation/link/src/protocol.rs:1027`）。
+外层字段只有上述六项，不携带 chatId、envId、文件路径或 Host 配置；`SpaceBinding` 变体表示在相邻 Space 路由器解析 `Binding`，`BindingWatch`（带 `generation`）变体标识已解析的 Binding watch 段并跨全部跳保留 Binding 代次（`core/crates/foundation/link/src/protocol.rs:1072` `core/crates/foundation/link/src/protocol.rs:1062` `core/crates/foundation/link/src/protocol.rs:1064`）。
 
 每个 CoreNode 保存 Space 拓扑记录，转发时第一跳取活跃且获准承载该 Space 流量的直接 Peer（`core/crates/persistence/store/src/CoreSpaceStore.rs:117` `core/crates/node/runtime/src/CoreNodeRouter.rs:760`）。
 

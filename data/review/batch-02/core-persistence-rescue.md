@@ -127,8 +127,8 @@ date: 2026-11-11
 
 ### 共享模块
 
-- 导出与检查的 ZIP 读写、清单校验与 payload 校验由 `archive` 模块提供，与常规快照共享（core/crates/persistence/rescue/src/archive.rs:15）（core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs:64）
-- 常规快照用 `operit.runtime.v1` 布局（core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs:14），范围仍是运行时目录（core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs:58）加 `system/host-secrets.json`（core/crates/persistence/rescue/src/secrets.rs:7）
+- 导出与检查的 ZIP 读写、清单校验与 payload 校验由 `archive` 模块提供，与常规快照共享（core/crates/persistence/rescue/src/archive.rs:15）（core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs:66）
+- 常规快照用 `operit.runtime.v1` 布局（core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs:14），范围仍是运行时目录（core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs:60）加 `system/host-secrets.json`（core/crates/persistence/rescue/src/secrets.rs:7）
 - 便携密钥只有两个注册键：`operit.preferences.encryption_key.v1` 与 `market.github-oauth-pending`（core/crates/persistence/rescue/src/secrets.rs:8）
 - 导出只读已注册密钥，导入先验密钥再精确替换（core/crates/persistence/rescue/src/secrets.rs:15）（core/crates/persistence/rescue/src/secrets.rs:70）
 

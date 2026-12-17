@@ -59,7 +59,7 @@ date: 2026-11-11
 
 - 偏好业务值和内部 `__operit_preferences_replication` 字段经 Host 原子写入一起提交（`core/crates/persistence/store/src/PreferencesDataStore.rs:92`）。
 - 业务提交后归档原始操作，归档可靠完成后清除 outbox；归档失败保留同一操作供后续发布，业务提交失败不能产生可导出的操作（`core/crates/persistence/store/src/SyncOperationStore.rs:762`）。
-- 数据集锁覆盖历史收集、归档与 outbox 合并、解码、重放和提交（`core/crates/persistence/store/src/transaction/PreferenceOwner.rs:600`）。
+- 数据集锁覆盖历史收集、归档与 outbox 合并、解码、重放和提交（`core/crates/persistence/store/src/transaction/PreferenceOwner.rs:614`）。
 
 ### 会话删除是终态
 

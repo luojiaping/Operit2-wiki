@@ -25,7 +25,7 @@ date: 2026-11-11
 - notify_waiters — iOS 工具链中出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 原生运行样本中的广播通知。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
 - PipelineOwner.flushLayout — 流式阶段 Dart 样本占比 28.40% 的布局入口。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
 - ChatArea — 流式高度变化、逐帧底部跟随的界面组件，_beginBottomFollowCompletion → _tickBottomFollow → jumpTo 路径允许回复完成后继续逐帧追赶底部。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:883`
-- `installMarketArtifact` — 市场认证安装链路的入口，文件入口及字节入口均走该链路。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:738`
+- `installMarketArtifact` — 市场认证安装链路的入口，文件入口及字节入口均走该链路。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:724`
 - `themePrivateFontMaxBytes` — 私有字体上限，256 MiB，同时用于本地导入和保存后重新加载。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream — 至多 1 MiB 二进制块的分块写入入口。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
 - 主入口：Android 特权命令走 execute_privileged_command。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
@@ -125,7 +125,7 @@ date: 2026-11-11
 - 大字体缺陷已修复，本地字体由 32 MiB 扩至 256 MiB。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - `themePrivateFontMaxBytes` 为 256 MiB，同时用于本地导入和保存后重新加载。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream 接收至多 1 MiB 的二进制块，readBase64Chunk 每次读取至多 1 MiB，分块传输避开桌面本地传输的 64 MiB 单帧限制。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
-- `installMarketArtifact` 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:738`
+- `installMarketArtifact` 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:724`
 - 电量信息注入已修复插件空实现，接入真实设备信息，iOS/macOS 电量来源与未知电量处理已修改，Linux/Windows/Web 未知值统一为 unavailable。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardSystemOperationTools.rs:955`
 
 ### TestFlight 反馈：未关闭的典型问题
@@ -167,7 +167,7 @@ date: 2026-11-11
 - RenderChatMessageSliverList.performLayout — 流式阶段 Dart 样本占比 24.46% 的消息列表布局。 `apps/flutter/app/lib/ui/features/chat/components/ChatMessageExtent.dart:230`
 - `ChatArea` — 流式高度变化、逐帧底部跟随的界面组件。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:40`
 - FfiCoreTransport.dart — 消息桥接接收，当前采样占比低于布局链。 `apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:43`
-- `installMarketArtifact` — 市场认证安装链路的入口。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:738`
+- `installMarketArtifact` — 市场认证安装链路的入口。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:724`
 - `themePrivateFontMaxBytes` — 私有字体上限 256 MiB。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream — 至多 1 MiB 二进制块的分块写入入口。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
 - ThemeFontRegistry.registerBytes — 私有字体读取成功后曾被 32 MiB 公共主题包预算拒绝的注册点。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:103`

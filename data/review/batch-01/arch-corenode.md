@@ -34,7 +34,7 @@ CoreNode 由 nodeId、`OperitApplication`、`LocalCoreProxy`、`hostManager` 四
 - `CoreNodeLocalRuntime` — 本地 Core 能力容器，供服务端 Space 路由器使用（`core/crates/node/runtime/src/CoreNodeRouter.rs:80`）
 - `BindingRouteStatus` — 对话执行节点的状态提示（`core/crates/node/runtime/src/CoreNodeRouter.rs:43`）
 - `SpacePersistenceSyncService` — CoreNode 启动后长期运行的持久化同步服务（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`）
-- `RoutedCoreRequest<T>` — 经过 Peer Link 时附加的外层（旧文档称 RoutedLink）（`core/crates/foundation/link/src/protocol.rs:1032`）
+- `RoutedCoreRequest<T>` — 经过 Peer Link 时附加的外层（旧文档称 RoutedLink）（`core/crates/foundation/link/src/protocol.rs:1069`）
 
 主入口（组装）：`CoreApplication` 的 `start`（`core/crates/application/core/src/lib.rs:84`）。
 
@@ -184,9 +184,9 @@ list_core_nodes 只读取本机 Space 成员视图与当前路由可达性（`co
 
 ### 转发层
 
-经过 Peer Link 时只增加一个外层 `RoutedCoreRequest<T>`（旧文档称 RoutedLink）（`core/crates/foundation/link/src/protocol.rs:1032`）。
+经过 Peer Link 时只增加一个外层 `RoutedCoreRequest<T>`（旧文档称 RoutedLink）（`core/crates/foundation/link/src/protocol.rs:1069`）。
 
-转发外层（`payload`）是现有 Link 消息或 Space 控制消息；外层不携带 chatId、Binding、envId、文件路径或 Host 配置（`core/crates/foundation/link/src/protocol.rs:1040`）。
+转发外层（`payload`）是现有 Link 消息或 Space 控制消息；外层不携带 chatId、Binding、envId、文件路径或 Host 配置（`core/crates/foundation/link/src/protocol.rs:1077`）。
 
 每个 CoreNode 保存 Space 拓扑，第一跳必须是当前活跃且获准承载该 Space 流量的直接 Peer Link（`core/crates/node/runtime/src/CoreNodeRouter.rs:760`）。
 
@@ -323,7 +323,7 @@ assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目�
 | `BindingRouteStatus` | 对话执行节点的状态提示 | `core/crates/node/runtime/src/CoreNodeRouter.rs:43` |
 | `Binding` | 只决定一个业务 key 的下一次路由执行由哪个 CoreNode 完成 | `docs/core-node-space-binding-architecture.md:11` |
 | `SpacePersistenceSyncService` | CoreNode 启动后长期运行的持久化同步服务 | `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184` |
-| `RoutedCoreRequest<T>` | 经过 Peer Link 时附加的外层（旧文档称 RoutedLink） | `core/crates/foundation/link/src/protocol.rs:1032` |
+| `RoutedCoreRequest<T>` | 经过 Peer Link 时附加的外层（旧文档称 RoutedLink） | `core/crates/foundation/link/src/protocol.rs:1069` |
 | `RuntimeRemoteLinkService` | 加入与退出 Space 的普通 service call 所在服务 | `core/crates/application/core/src/lib.rs:243` |
 
 ## 调用链

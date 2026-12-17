@@ -67,8 +67,8 @@ date: 2026-11-11
 - 慢消费者耗尽自己的队列时结束该订阅并报告原因，不拖慢其他消费者。`docs/device-net-routing-distribution.md:30`
 - 概念模型把队列占用计入边代价，但当前发布的 `congestionPermille` 固定为 0。`core/crates/node/runtime/src/peer/mesh/topology.rs:108`
 - 共享上游构成以源为根的分发：A 到 B 只传一次，B 再分发给 C 与 D。`docs/device-net-routing-distribution.md:21`
-- `CoreLinkWatchRequest` 的变体含 `Snapshot`、`Open` 与 `Close`。`core/crates/foundation/link/src/protocol.rs:962`
-- `CoreEventKind` 的变体含 `Snapshot`、`Changed`、`Delta` 与 `Completed`。`core/crates/foundation/link/src/protocol.rs:1076`
+- `CoreLinkWatchRequest` 的变体含 `Snapshot`、`Open` 与 `Close`。`core/crates/foundation/link/src/protocol.rs:999`
+- `CoreEventKind` 的变体含 `Snapshot`、`Changed`、`Delta` 与 `Completed`。`core/crates/foundation/link/src/protocol.rs:1113`
 - 共享数据时每个订阅者的身份与顺序仍独立保留。`docs/device-net-routing-distribution.md:30`
 - 测试验证加权路由偏好低延迟两跳路径而非慢速直连。`core/crates/persistence/store/src/CoreSpaceStore.rs:2358`
 - 过期广告与非成员目标在选路时被跳过，不产生合格边。`core/crates/persistence/store/src/CoreSpaceStore.rs:1190`
@@ -81,7 +81,7 @@ date: 2026-11-11
 - 心跳探针与平滑往返时间测量在 peer 心跳模块，拓扑发布在 mesh 拓扑模块。`core/crates/node/runtime/src/peer/heartbeat.rs:19`
 - `reachableNextHopThroughPeers` 用 Dijkstra 在未过期有向测量上解析活跃第一跳。`core/crates/persistence/store/src/CoreSpaceStore.rs:1079`
 - `nextActiveHopAvoiding` 排除上一跳与已失败相邻设备后解析下一跳。`core/crates/node/runtime/src/CoreNodeRouter.rs:760`
-- Watch 生命周期在 Link 协议层区分为快照、打开与关闭三种请求。`core/crates/foundation/link/src/protocol.rs:961`
+- Watch 生命周期在 Link 协议层区分为快照、打开与关闭三种请求。`core/crates/foundation/link/src/protocol.rs:998`
 - PeerSync.rs 实现类型化的对端同步协议，本地管理目标永不暴露。`core/crates/node/runtime/src/PeerSync.rs:1`
 - PeerSyncMethod 枚举包含 `SyncReadSnapshot`、`SyncReadCoverage`、`SyncRepairSnapshot`、`SyncOperationsSince`、`SyncApplyOperations`、`SyncBlobExists`、`SyncReadBlobChunk`、`SyncSendBlobs`、`SyncApplyImmediateBindingOperation`、`SyncPrepareChatFiles`、`SyncChatFileBoundary`。`core/crates/node/runtime/src/PeerSync.rs:31` `core/crates/node/runtime/src/PeerSync.rs:38`
 - 设备空间检查与即时执行绑定是控制面调用，不是复制持久业务数据的邀请。`core/crates/node/runtime/src/PeerSync.rs:45`
@@ -100,8 +100,8 @@ date: 2026-11-11
 - `linkCost` — 计算一条有向链路的整数代价。`core/crates/persistence/store/src/CoreSpaceStore.rs:1767`
 - `routeTtl` — 以 Space 成员数作为初始跳数预算。`core/crates/node/runtime/src/CoreNodeRouter.rs:1821`
 - `CORE_NODE_UNREACHABLE` — 无合格路径时的错误码。`core/crates/node/runtime/src/CoreNodeRouter.rs:790`
-- `CoreLinkWatchRequest` — Watch 生命周期请求，含 `Snapshot`、`Open`、`Close`。`core/crates/foundation/link/src/protocol.rs:962`
-- `CoreEventKind` — 事件种类，含 `Snapshot`、`Changed`、`Delta`、`Completed`。`core/crates/foundation/link/src/protocol.rs:1076`
+- `CoreLinkWatchRequest` — Watch 生命周期请求，含 `Snapshot`、`Open`、`Close`。`core/crates/foundation/link/src/protocol.rs:999`
+- `CoreEventKind` — 事件种类，含 `Snapshot`、`Changed`、`Delta`、`Completed`。`core/crates/foundation/link/src/protocol.rs:1113`
 - `NODE_SYNC_TARGET` — 对端同步调用的目标，值为 `$node.sync`。`core/crates/node/runtime/src/PeerSync.rs:5`
 - `PeerSyncMethod` — 对端同步的完整远程调用面枚举。`core/crates/node/runtime/src/PeerSync.rs:21`
 - `PeerSyncMethod` 的 `requiresStorageProvider` — 判断一个同步方法是否需要存储提供者。`core/crates/node/runtime/src/PeerSync.rs:47`

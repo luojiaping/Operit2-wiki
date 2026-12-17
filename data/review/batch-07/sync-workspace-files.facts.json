@@ -61,11 +61,11 @@
  },
  {
   "fact": "默认策略的 maxFileBytes 为 16777216，maxTotalBytes 为 268435456",
-  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:363"
+  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:367"
  },
  {
   "fact": "默认单文件 16 MiB，每个受管理目录自动同步总量 256 MiB",
-  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:363"
+  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:367"
  },
  {
   "fact": "maxFileBytes 与 maxTotalBytes 只控制自动复制，不限制本地原件大小，也不是设备总磁盘配额",
@@ -132,8 +132,8 @@
   "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:214"
  },
  {
-  "fact": "软链接、链接目录、失效链接、Windows junction/reparse point 以及非普通文件跳过，不跟随目标",
-  "ref": "hosts/common/operit-host-native-storage/src/lib.rs:815"
+  "fact": "软链接、链接目录、失效链接与 Windows junction/reparse point 在任何目录列表中都跳过、不跟随目标；非普通文件在受管工作区跳过",
+  "ref": "hosts/common/operit-host-native-storage/src/lib.rs:817"
  },
  {
   "fact": "接收端也不通过已有链接读写文件",
@@ -297,11 +297,11 @@
  },
  {
   "fact": "目录随文件创建",
-  "ref": "hosts/common/operit-host-native-storage/src/lib.rs:597"
+  "ref": "hosts/common/operit-host-native-storage/src/lib.rs:598"
  },
  {
   "fact": "产出目录绑定保存在 `runtime/data/chat_output_bindings/<chatId>.json`，随 Space 同步",
-  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:621"
+  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:631"
  },
  {
   "fact": "产出目录名采用首次父对话创建时间格式化为 `%Y-%m-%d_%H-%M-%S-%3f`（YYYY-MM-DD_HH-mm-ss-SSS），绑定保存后不按当天重算",
