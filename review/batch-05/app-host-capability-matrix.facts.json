@@ -305,7 +305,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `ArchiveStagingHost`",
-    "ref": "hosts/windows/src/lib.rs:67"
+    "ref": "hosts/windows/src/lib.rs:69"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `AudioPlaybackHost`",
@@ -333,7 +333,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `AudioPlaybackHost`",
-    "ref": "hosts/windows/src/lib.rs:69"
+    "ref": "hosts/windows/src/lib.rs:71"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `BluetoothHost`",
@@ -361,7 +361,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `BluetoothHost`",
-    "ref": "hosts/windows/src/lib.rs:70"
+    "ref": "hosts/windows/src/lib.rs:72"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `BrowserAutomationHost`",
@@ -529,7 +529,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `FileSystemHost`",
-    "ref": "hosts/windows/src/lib.rs:27"
+    "ref": "hosts/windows/src/lib.rs:29"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `FloatingWindowHost`",
@@ -585,7 +585,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `HostJavaScriptRuntimeHost`",
-    "ref": "hosts/windows/src/lib.rs:76"
+    "ref": "hosts/windows/src/lib.rs:78"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `HostRuntimeEventHost`",
@@ -613,7 +613,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `HostRuntimeEventHost`",
-    "ref": "hosts/windows/src/lib.rs:73"
+    "ref": "hosts/windows/src/lib.rs:75"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HostRuntimeEventSchedulerHost`",
@@ -641,7 +641,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `HostRuntimeEventSchedulerHost`",
-    "ref": "hosts/windows/src/lib.rs:74"
+    "ref": "hosts/windows/src/lib.rs:76"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HostRuntimeTaskSchedulerHost`",
@@ -669,7 +669,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `HostRuntimeTaskSchedulerHost`",
-    "ref": "hosts/windows/src/lib.rs:78"
+    "ref": "hosts/windows/src/lib.rs:80"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HostSecretStore`",
@@ -697,7 +697,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `HostSecretStore`",
-    "ref": "hosts/windows/src/lib.rs:62"
+    "ref": "hosts/windows/src/lib.rs:64"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HttpHost`",
@@ -725,7 +725,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `HttpHost`",
-    "ref": "hosts/windows/src/lib.rs:28"
+    "ref": "hosts/windows/src/lib.rs:30"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `HttpServerHost`",
@@ -753,7 +753,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `HttpServerHost`",
-    "ref": "hosts/windows/src/lib.rs:64"
+    "ref": "hosts/windows/src/lib.rs:66"
   },
   {
     "fact": "Android 的 `LocalInferenceHost` 为部分支持：仅标准版注册，特权版无此注册",
@@ -781,7 +781,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `LocalInferenceHost`",
-    "ref": "hosts/windows/src/lib.rs:57"
+    "ref": "hosts/windows/src/lib.rs:59"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `ManagedRuntimeHost`",
@@ -809,7 +809,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `ManagedRuntimeHost`",
-    "ref": "hosts/windows/src/lib.rs:29"
+    "ref": "hosts/windows/src/lib.rs:31"
   },
   {
     "fact": "Android 的 `PluginSdkIpcHost` 为部分支持：仅标准版注册，特权版无此注册",
@@ -837,7 +837,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `PluginSdkIpcHost`",
-    "ref": "hosts/windows/src/lib.rs:75"
+    "ref": "hosts/windows/src/lib.rs:77"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `RobotFaceHost`",
@@ -893,7 +893,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `runtimeSqliteHost` 槽位",
-    "ref": "hosts/windows/src/lib.rs:55"
+    "ref": "hosts/windows/src/lib.rs:57"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `RuntimeStorageHost`",
@@ -921,7 +921,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `RuntimeStorageHost`",
-    "ref": "hosts/windows/src/lib.rs:30"
+    "ref": "hosts/windows/src/lib.rs:32"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `RuntimeStorageWriteHost`",
@@ -949,7 +949,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `RuntimeStorageWriteHost`",
-    "ref": "hosts/windows/src/lib.rs:68"
+    "ref": "hosts/windows/src/lib.rs:70"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `SerialPortHost`",
@@ -977,7 +977,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `SerialPortHost`",
-    "ref": "hosts/windows/src/lib.rs:66"
+    "ref": "hosts/windows/src/lib.rs:68"
   },
   {
     "fact": "Android 的 `ServiceDiscoveryHost` 为部分支持：仅标准版注册，特权版无此注册",
@@ -1005,7 +1005,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `ServiceDiscoveryHost`",
-    "ref": "hosts/windows/src/lib.rs:77"
+    "ref": "hosts/windows/src/lib.rs:79"
   },
   {
     "fact": "Android 的 `SystemOperationHost` 为部分支持：调用方提供",
@@ -1033,7 +1033,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `SystemOperationHost`",
-    "ref": "hosts/windows/src/lib.rs:31"
+    "ref": "hosts/windows/src/lib.rs:33"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `TcpHost`",
@@ -1061,7 +1061,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `TcpHost`",
-    "ref": "hosts/windows/src/lib.rs:65"
+    "ref": "hosts/windows/src/lib.rs:67"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `TerminalHost`",
@@ -1145,7 +1145,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `TtsPlaybackHost`",
-    "ref": "hosts/windows/src/lib.rs:72"
+    "ref": "hosts/windows/src/lib.rs:74"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `TtsSynthesisHost`",
@@ -1173,7 +1173,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `TtsSynthesisHost`",
-    "ref": "hosts/windows/src/lib.rs:71"
+    "ref": "hosts/windows/src/lib.rs:73"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `UiAutomationHost`",
@@ -1201,7 +1201,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `UiAutomationHost`",
-    "ref": "hosts/windows/src/lib.rs:58"
+    "ref": "hosts/windows/src/lib.rs:60"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册 `WebSocketHost`",
@@ -1229,7 +1229,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `WebSocketHost`",
-    "ref": "hosts/windows/src/lib.rs:63"
+    "ref": "hosts/windows/src/lib.rs:65"
   },
   {
     "fact": "Android 的 `WebVisitHost` 为部分支持：调用方提供",
@@ -1257,7 +1257,7 @@
   },
   {
     "fact": "Windows 的 `WebVisitHost` 为部分支持：调用方提供",
-    "ref": "hosts/windows/src/lib.rs:39"
+    "ref": "hosts/windows/src/lib.rs:41"
   },
   {
     "fact": "`HttpHost` 继承 `HttpStreamHost`",

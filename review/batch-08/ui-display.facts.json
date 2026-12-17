@@ -13,10 +13,10 @@
   },
   {
     "fact": "`list_files` 的声明为 `action = \"list\"`、`icon = \"folder\"`、`target = \"path\"`、`result = \"directory\"`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_types.rs:19"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_types.rs:20"
   },
   {
-    "fact": "`ToolResultMap` 新增九个 UI 工具字段：`list_windows`、`focus_window`、`get_page_info`、`tap`、`long_press`、`click_element`、`set_input_text`、`press_key`、`swipe`，均未标注展示声明。",
+    "fact": "`ToolResultMap` 新增十个 UI 工具字段：`list_windows`、`capture_ui_frame`、`focus_window`、`get_page_info`、`tap`、`long_press`、`click_element`、`set_input_text`、`press_key`、`swipe`，均未标注展示声明。",
     "ref": "core/crates/plugin/sdk/src/js_sdk/tool_types.rs:12"
   },
   {
@@ -117,7 +117,7 @@
   },
   {
     "fact": "Core 从当前运行时的有效插件声明读取展示信息，不向其他身份、节点或 Host 查询展示信息。",
-    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:671"
+    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:670"
   },
   {
     "fact": "Core 保留原生 `ToolResultData`，仅当声明的 `result_renderer` 非 `Text` 时附加结构化结果载荷；Flutter 按声明选择结果视图并校验数据结构。",
@@ -133,7 +133,7 @@
   },
   {
     "fact": "实时工具调用的展示声明附加在 Markdown XML 事件的 `display` 属性中。",
-    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:723"
+    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:722"
   },
   {
     "fact": "`proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。",

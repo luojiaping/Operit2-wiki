@@ -396,7 +396,7 @@
     "ref": "core/peer-protocol.json:2"
   },
   {
-    "fact": "截至基线 166161d，最新修订为 version 48，hash 前缀 95bca676。",
+    "fact": "截至基线 8d8e9a7，最新修订为 version 48，hash 前缀 95bca676。",
     "ref": "core/peer-protocol.json:192"
   },
   {

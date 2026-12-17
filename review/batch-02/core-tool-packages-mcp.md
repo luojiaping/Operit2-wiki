@@ -46,7 +46,7 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 - 包工具的 `accessSpec` 声明 `effect` 为 `WRITE`、`boundary` 为 `None`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:68）
 - 每次调用都新建一个 `PackageManagerJsRuntime`，并经 Host 的 `js_execution_provider` 创建包执行器（core/crates/tool/services/src/tools/PackageToolExecutor.rs:81）
 - `packageToolCallRequest` 把 `AITool` 转成 `JsPackageToolCallRequest`，参数变为 `name` 到 `value` 的映射（core/crates/tool/services/src/tools/PackageToolExecutor.rs:97）
-- `packageToolResult` 把 `JsPackageToolCallResult` 转成 `ToolResult`，成功的结果按 JSON 解析为 `JsonResultData`，失败的结果经 `stringResultData` 包装（core/crates/tool/services/src/tools/PackageToolExecutor.rs:110）（core/crates/plugin/sdk/src/js_sdk/results.rs:139）
+- `packageToolResult` 把 `JsPackageToolCallResult` 转成 `ToolResult`，成功的结果按 JSON 解析为 `JsonResultData`，失败的结果经 `stringResultData` 包装（core/crates/tool/services/src/tools/PackageToolExecutor.rs:107）（core/crates/plugin/sdk/src/js_sdk/results.rs:139）
 - 包工具校验只核对通用命名空间边界，不从过期包元数据中选取工具（core/crates/tool/services/src/tools/PackageToolExecutor.rs:33）
 
 ### 技能加载与管理

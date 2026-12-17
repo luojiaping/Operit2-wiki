@@ -185,7 +185,7 @@
   },
   {
     "fact": "switch_core 在调用时按同一份路由视图校验目标，目标不是 Space 成员或当前不可达时工具直接返回失败",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1498"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1501"
   },
   {
     "fact": "内置 admin 角色为通配能力，user 与 relay 显式含 storage.provide；业务副本同步只在双方均获 storage.provide 且实际提供 Core 存储服务时运行",

@@ -28,8 +28,8 @@ ChatServiceCore 是 Runtime 域的聊天服务核心（见 [[core-runtime|Runtim
 - `shouldGenerateSummary` — 只看配置的上下文 token 阈值（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:700`）
 - `insertSummary` — 只在用户或 AI 消息处插入总结（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1667`）
 - `compactChat` — 手动压缩为检查点，不论阈值（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1809`）
-- switch_core — 内置工具，预检目标节点（`core/crates/tool/services/src/tools/ToolRegistration.rs:211`）
-- `resolveSwitchCoreTarget` — 解析目标节点引用（`core/crates/tool/services/src/tools/ToolRegistration.rs:1500`）
+- switch_core — 内置工具，预检目标节点（`core/crates/tool/services/src/tools/ToolRegistration.rs:214`）
+- `resolveSwitchCoreTarget` — 解析目标节点引用（`core/crates/tool/services/src/tools/ToolRegistration.rs:1503`）
 - `beforeChangeRoute` — Binding 移动前检查执行归属（`core/crates/runtime/application/src/services/ChatServiceCore.rs:993`）
 - `afterChangeRoute` — 路由变更到达目标 Core 后恢复目标会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1012`）
 - `resumeFromRouteContext` — 用路由上下文恢复轮次（`core/crates/runtime/application/src/services/ChatServiceCore.rs:930`）
@@ -84,14 +84,14 @@ cancelOperationForId 先取消本次操作的取消令牌（`cancellationToken`�
 
 ### 切换 CoreNode 的边界
 
-switch_core 工具以 `BuiltinToolName::SwitchCore` 注册为内置工具（`core/crates/tool/services/src/tools/ToolRegistration.rs:211`）。
-switch_core 工具要求 `node_id` 参数，缺失时校验失败（`core/crates/tool/services/src/tools/ToolRegistration.rs:218`）。
-switch_core 目标必须能承载 Core 执行（`canExecute`），否则工具调用直接失败（`core/crates/tool/services/src/tools/ToolRegistration.rs:1509`）。
-switch_core 目标必须当前可达（`reachable`），否则工具调用直接失败（`core/crates/tool/services/src/tools/ToolRegistration.rs:1515`）。
-switch_core 目标不是当前设备空间成员时工具调用直接失败（`CoreNodeReferenceMatch::Unknown`）（`core/crates/tool/services/src/tools/ToolRegistration.rs:1523`）。
-switch_core 目标有歧义时工具调用直接失败，并列出候选（`CoreNodeReferenceMatch::Ambiguous`）（`core/crates/tool/services/src/tools/ToolRegistration.rs:1524`）。
-switch_core 的实际 Binding 移动发生在当前模型轮次结束后，工具调用时只做预检（`core/crates/tool/services/src/tools/ToolRegistration.rs:238`）。
-switch_core 调用成功时返回规范节点 id（`stringResultData`、`targetNodeId`）（`core/crates/tool/services/src/tools/ToolRegistration.rs:258`）。
+switch_core 工具以 `BuiltinToolName::SwitchCore` 注册为内置工具（`core/crates/tool/services/src/tools/ToolRegistration.rs:214`）。
+switch_core 工具要求 `node_id` 参数，缺失时校验失败（`core/crates/tool/services/src/tools/ToolRegistration.rs:221`）。
+switch_core 目标必须能承载 Core 执行（`canExecute`），否则工具调用直接失败（`core/crates/tool/services/src/tools/ToolRegistration.rs:1512`）。
+switch_core 目标必须当前可达（`reachable`），否则工具调用直接失败（`core/crates/tool/services/src/tools/ToolRegistration.rs:1518`）。
+switch_core 目标不是当前设备空间成员时工具调用直接失败（`CoreNodeReferenceMatch::Unknown`）（`core/crates/tool/services/src/tools/ToolRegistration.rs:1526`）。
+switch_core 目标有歧义时工具调用直接失败，并列出候选（`CoreNodeReferenceMatch::Ambiguous`）（`core/crates/tool/services/src/tools/ToolRegistration.rs:1527`）。
+switch_core 的实际 Binding 移动发生在当前模型轮次结束后，工具调用时只做预检（`core/crates/tool/services/src/tools/ToolRegistration.rs:241`）。
+switch_core 调用成功时返回规范节点 id（`stringResultData`、`targetNodeId`）（`core/crates/tool/services/src/tools/ToolRegistration.rs:261`）。
 `beforeChangeRoute` 在 Binding 移动前检查执行归属，保留当前上下文（`core/crates/runtime/application/src/services/ChatServiceCore.rs:993`）。
 beforeChangeRoute 先申请执行租约（`beginChatExecution`）再释放它（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1001`）。
 路由变更测试断言：执行中的会话拒绝切换，`beforeChangeRoute` 返回含 Conversation is executing 的错误（`core/crates/runtime/application/src/services/ChatServiceCore.rs:4130`）。
@@ -160,10 +160,10 @@ compactChat 压缩完成后释放执行租约（`executionLease`）（`core/crat
 - `SystemPromptOptions` — 提示词选项：`permission_mode`（非 `Disabled`）与 `tool_visibility` 决定包系统段是否写入提示词（`core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:218`）
 - `CoreRouteResumeContext` — 随路由变更带来的恢复上下文（`core/crates/runtime/application/src/services/ChatServiceCore.rs:933`）
 - `ChatConfigurationPurpose::Execution` — 路由恢复解析配置的目的（`core/crates/runtime/application/src/services/ChatServiceCore.rs:966`）
-- `BuiltinToolName::SwitchCore` — switch_core 的内置工具注册名（`core/crates/tool/services/src/tools/ToolRegistration.rs:211`）
-- `resolveSwitchCoreTarget` — 解析目标节点引用（`core/crates/tool/services/src/tools/ToolRegistration.rs:1500`）
-- `CoreNodeReferenceMatch::Unknown` — 目标不是设备空间成员的匹配结果（`core/crates/tool/services/src/tools/ToolRegistration.rs:1523`）
-- `CoreNodeReferenceMatch::Ambiguous` — 目标有歧义的匹配结果（`core/crates/tool/services/src/tools/ToolRegistration.rs:1524`）
+- `BuiltinToolName::SwitchCore` — switch_core 的内置工具注册名（`core/crates/tool/services/src/tools/ToolRegistration.rs:214`）
+- `resolveSwitchCoreTarget` — 解析目标节点引用（`core/crates/tool/services/src/tools/ToolRegistration.rs:1503`）
+- `CoreNodeReferenceMatch::Unknown` — 目标不是设备空间成员的匹配结果（`core/crates/tool/services/src/tools/ToolRegistration.rs:1526`）
+- `CoreNodeReferenceMatch::Ambiguous` — 目标有歧义的匹配结果（`core/crates/tool/services/src/tools/ToolRegistration.rs:1527`）
 - `assistantPromptTurnsFromParts` — 助手消息 parts 原样进入单个助手轮次（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785`）
 - `PromptTurn::from_parts` — 以结构化 parts 构造轮次（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:786`）
 - `PromptTurnKind::SUMMARY` — 总结轮次（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:755`）
@@ -189,7 +189,7 @@ compactChat 压缩完成后释放执行租约（`executionLease`）（`core/crat
 
 切换节点链：
 
-1. switch_core 只做预检，实际 Binding 移动发生在当前模型轮次结束后（`core/crates/tool/services/src/tools/ToolRegistration.rs:238`）。
+1. switch_core 只做预检，实际 Binding 移动发生在当前模型轮次结束后（`core/crates/tool/services/src/tools/ToolRegistration.rs:241`）。
 2. 轮次结束后走 `beforeChangeRoute` 检查执行归属（`core/crates/runtime/application/src/services/ChatServiceCore.rs:993`）。
 3. 到达目标 Core 后 `afterChangeRoute` 恢复目标会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1012`）。
 4. 恢复时 resumeFromRouteContext 先申请执行租约（`core/crates/runtime/application/src/services/ChatServiceCore.rs:959`）。
@@ -198,7 +198,7 @@ compactChat 压缩完成后释放执行租约（`executionLease`）（`core/crat
 ## 来源
 
 - `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4668 行）
-- `core/crates/runtime/application/src/core/chat/AIMessageManager.rs`（2055 行）
+- `core/crates/runtime/application/src/core/chat/AIMessageManager.rs`（2059 行）
 - `core/crates/provider/services/src/chat/enhance/ConversationService.rs`（1200 行）
 - `core/crates/tool/services/src/tools/ToolRegistration.rs`（补充：switch_core 工具注册与 `resolveSwitchCoreTarget` 相关区段）
 - `core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs`（补充：`sendRoutedContinuation` 与总结检查相关区段）

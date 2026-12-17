@@ -103,7 +103,7 @@ TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`，不完整�
 
 认证成功后才把地址与传输方式提交到出站配对记录，未认证的发现地址不落盘（`core/crates/node/runtime/src/peer/discovery.rs:320`）。并发的解除配对或凭证替换不会被进行中的连接撤销，配对已变化时认证端点提交被拒绝（`core/crates/node/runtime/src/peer/discovery.rs:324`）。
 
-平台差异：Windows、Linux、Android 与 OHOS 使用共享原生 mDNS 提供方（`hosts/windows/src/lib.rs:82`）；iOS 与 macOS 使用系统 Bonjour 守护进程做服务发现，macOS 安装同样的 Apple 发现 Host（`hosts/apple/src/service_discovery.rs:1`）。
+平台差异：Windows、Linux、Android 与 OHOS 使用共享原生 mDNS 提供方（`hosts/windows/src/lib.rs:84`）；iOS 与 macOS 使用系统 Bonjour 守护进程做服务发现，macOS 安装同样的 Apple 发现 Host（`hosts/apple/src/service_discovery.rs:1`）。
 
 共享原生 mDNS 提供方共用一个 mDNS 守护进程与一个可主动刷新的浏览器（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:1`）。
 
@@ -220,7 +220,7 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - core/crates/node/runtime/src/peer/space_join.rs（1565 行）
 - hosts/common/operit-host-native-common/src/ServiceDiscovery.rs（633 行）
 - hosts/apple/src/service_discovery.rs（880 行）
-- hosts/windows/src/lib.rs（88 行）
+- hosts/windows/src/lib.rs（90 行）
 - apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart（755 行）
 - apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart（1134 行）
 - apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart（688 行）

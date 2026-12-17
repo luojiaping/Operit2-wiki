@@ -8,11 +8,11 @@
     "ref": "hosts/windows/Cargo.toml:6"
   },
   {
-    "fact": "daemon 特性引入 operit-host-native-common 的 daemon 能力与 `tokio` 的 macros、rt、signal、sync、time 子特性及 windows-sys 的 `Win32_Security_Authorization`；tokio 改为非可选依赖，Win32_System_Console 已移入 windows-sys 主依赖特性",
+    "fact": "daemon 特性引入 operit-host-native-common 的 daemon 能力与 `tokio` 的 macros、rt、signal、sync、time 子特性及 windows-sys 的 `Win32_Security_Authorization`；tokio 为非可选依赖，主依赖特性含 io-util、net 与 sync，Win32_System_Console 已移入 windows-sys 主依赖特性",
     "ref": "hosts/windows/Cargo.toml:10"
   },
   {
-    "fact": "Windows Host 依赖 `operit-host-native-common`，启用 tcp、serial、fs、http、scheduler、storage 与 app-install 特性",
+    "fact": "Windows Host 依赖 `operit-host-native-common`，启用 tcp、serial、fs、http、scheduler、storage、app-install 与 tls-profiles 特性",
     "ref": "hosts/windows/Cargo.toml:21"
   },
   {
@@ -29,51 +29,51 @@
   },
   {
     "fact": "`createRuntimeHostManager` 组装 Windows 自有的运行时 `HostManager`",
-    "ref": "hosts/windows/src/lib.rs:36"
+    "ref": "hosts/windows/src/lib.rs:38"
   },
   {
     "fact": "运行时存储 Host 由 `WindowsRuntimeStorageHost` 创建",
-    "ref": "hosts/windows/src/lib.rs:44"
+    "ref": "hosts/windows/src/lib.rs:46"
   },
   {
     "fact": "运行时存储 Host 经 `withHostSecretStore` 注册为 Host 密钥库",
-    "ref": "hosts/windows/src/lib.rs:62"
+    "ref": "hosts/windows/src/lib.rs:64"
   },
   {
     "fact": "运行时组合注册 `WindowsFileSystemHost`、`WindowsHttpHost`、`WindowsSystemOperationHost` 与 `WindowsManagedRuntimeHost`",
-    "ref": "hosts/windows/src/lib.rs:55"
-  },
-  {
-    "fact": "`WindowsHttpHost` 同时注册为 WebSocket Host",
-    "ref": "hosts/windows/src/lib.rs:63"
-  },
-  {
-    "fact": "运行时组合注册 `NativeHttpServerHost`、`NativeTcpHost` 与 `NativeSerialPortHost`",
-    "ref": "hosts/windows/src/lib.rs:68"
-  },
-  {
-    "fact": "运行时组合注册 `WindowsAudioPlaybackHost`、`WindowsBluetoothHost`、`WindowsTtsSynthesisHost` 与 `WindowsTtsPlaybackHost`",
-    "ref": "hosts/windows/src/lib.rs:74"
-  },
-  {
-    "fact": "运行时组合注册 `WindowsPluginSdkIpcHost`",
-    "ref": "hosts/windows/src/lib.rs:75"
-  },
-  {
-    "fact": "运行时组合注册 `ServiceDiscoveryProvider` 作服务发现 Host",
-    "ref": "hosts/windows/src/lib.rs:77"
-  },
-  {
-    "fact": "运行时组合注册 `WindowsHostRuntimeEventHost`",
-    "ref": "hosts/windows/src/lib.rs:73"
-  },
-  {
-    "fact": "运行时组合注册 `NativeLocalInferenceHost` 作本地推理 Host",
     "ref": "hosts/windows/src/lib.rs:57"
   },
   {
+    "fact": "`WindowsHttpHost` 同时注册为 WebSocket Host",
+    "ref": "hosts/windows/src/lib.rs:65"
+  },
+  {
+    "fact": "运行时组合注册 `NativeHttpServerHost`、`NativeTcpHost` 与 `NativeSerialPortHost`",
+    "ref": "hosts/windows/src/lib.rs:70"
+  },
+  {
+    "fact": "运行时组合注册 `WindowsAudioPlaybackHost`、`WindowsBluetoothHost`、`WindowsTtsSynthesisHost` 与 `WindowsTtsPlaybackHost`",
+    "ref": "hosts/windows/src/lib.rs:76"
+  },
+  {
+    "fact": "运行时组合注册 `WindowsPluginSdkIpcHost`",
+    "ref": "hosts/windows/src/lib.rs:77"
+  },
+  {
+    "fact": "运行时组合注册 `ServiceDiscoveryProvider` 作服务发现 Host",
+    "ref": "hosts/windows/src/lib.rs:79"
+  },
+  {
+    "fact": "运行时组合注册 `WindowsHostRuntimeEventHost`",
+    "ref": "hosts/windows/src/lib.rs:75"
+  },
+  {
+    "fact": "运行时组合注册 `NativeLocalInferenceHost` 作本地推理 Host",
+    "ref": "hosts/windows/src/lib.rs:59"
+  },
+  {
     "fact": "运行时组合注册 `ScriptUiAutomationHost` 作 UI 自动化 Host，内嵌的 ui_automation.ps1 按哈希写入 runtimeRoot 下 native/ui-automation 后由 powershell.exe 以 -File 执行",
-    "ref": "hosts/windows/src/lib.rs:58"
+    "ref": "hosts/windows/src/lib.rs:60"
   },
   {
     "fact": "`control_endpoint` 把身份控制端点解析为命名管道路径，不使用文件系统 socket 探测",

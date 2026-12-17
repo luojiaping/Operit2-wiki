@@ -39,7 +39,7 @@ Office 文档（`com.operit.office`）— 离线打开、编辑及保存 DOCX、
 消息翻译（`com.operit.message_translation`）— 长按任意聊天消息就能翻译，原文和译文对照显示；默认启用（`plugins/packages/buildin/message_translation/manifest.json:3`）（`plugins/packages/buildin/message_translation/manifest.json:16`）。
 计划模式（`com.operit.plan_mode_bundle`）— 开启后 AI 先和你商量好计划、不改动文件，你确认后一键开始实施；默认启用（`plugins/packages/buildin/plan_mode/manifest.json:3`）（`plugins/packages/buildin/plan_mode/manifest.json:16`）。
 工作流（`com.operit.workflow`）— 用可视化节点搭建自动化流程：条件分支、调用工具、定时运行，每次执行都有记录；默认禁用（`plugins/packages/buildin/workflow/manifest.json:3`）（`plugins/packages/buildin/workflow/manifest.json:17`）。
-自动化基础工具（Automatic_ui_base）— 操作设备系统界面和其他应用的基础 UI 自动化工具。默认关闭；需要平台提供整机自动化权限（`plugins/packages/buildin/automatic_ui_base/src/tools.ts:10`）；包默认禁用（`plugins/packages/buildin/automatic_ui_base/manifest.json:13`）。
+自动化基础工具（Automatic_ui_base）— 操作设备系统界面和其他应用的基础 UI 自动化工具。默认关闭；需要平台提供整机自动化权限（`plugins/packages/buildin/automatic_ui_base/src/tools.ts:10`）；包默认禁用（`plugins/packages/buildin/automatic_ui_base/manifest.json:14`）。
 AI 相互对话（ai_chat）— 调用AI模型API实现AI之间智能对话互动（`plugins/packages/buildin/ai_chat.ts:4`）（`plugins/packages/buildin/ai_chat.ts:11`）。
 Browser 自动化操作（browser）— 严格对齐 Playwright MCP 默认 browser 工具面的浏览器自动化工具集；默认启用（`plugins/packages/buildin/browser.ts:13`）（`plugins/packages/buildin/browser.ts:4`）。
 Crossref 学术文献查询（crossref）— Crossref 学术文献查询工具，提供 DOI 查询、关键词搜索、作者搜索等功能，帮助用户查找和获取学术文章元数据；默认启用（`plugins/packages/buildin/crossref.ts:14`）（`plugins/packages/buildin/crossref.ts:4`）。

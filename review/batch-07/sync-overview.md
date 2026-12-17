@@ -104,9 +104,9 @@ date: 2026-11-11
 - 各 owner 复用现有初始化流程从当前业务数据重建基线。`core/crates/persistence/store/src/SyncOperationStore.rs:1846`
 - 导入保留作者序号下界，避免复用其他节点已持有的事务身份。`core/crates/persistence/store/src/transaction/Journal.rs:298`
 - 重启不再导入该旧账本，重置本身无法提交时仍返回错误。`core/crates/persistence/store/src/SyncOperationStore.rs:1844`
-- 整段会话删除使用保留的 SQL 事务操作，历史行删除、删除事实与接收凭据在同一事务提交。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:372`
-- 删除操作载荷保留在 sync_sql_deletions，持久化生命周期查询使用随 SQL 快照传输的 `sync_sql_versions` 中的 `delete:chats`，不依赖 Space 成员或 Binding。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:365`
-- 对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段，迟到写入仍保留原始操作并推进接收凭据，但不重建会话或子记录。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1339`
+- 整段会话删除使用保留的 SQL 事务操作，历史行删除、删除事实与接收凭据在同一事务提交。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:379`
+- 删除操作载荷保留在 sync_sql_deletions，持久化生命周期查询使用随 SQL 快照传输的 `sync_sql_versions` 中的 `delete:chats`，不依赖 Space 成员或 Binding。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:372`
+- 对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段，迟到写入仍保留原始操作并推进接收凭据，但不重建会话或子记录。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1346`
 - 同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1320`
 - 数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行。`core/crates/persistence/store/src/db/AppDatabase.rs:1446`
 - 启动恢复当前会话时，持久化选中的会话仍存在才打开它；不存在则无条件清空持久化选择。`core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:1169`
@@ -186,7 +186,7 @@ date: 2026-11-11
 - Preference 同步先按身份并集、定位并迁移到共同表示，再用公共事务压缩的 `superseded` 选择有效事务，最后重放。`core/crates/persistence/store/src/PreferenceMerge.rs:596`
 - 合并结果中的删除 ID 随文件提交意图持久化，SQL 提交只执行这份清单，保留身份指纹和收据。`core/crates/persistence/store/src/transaction/PreferenceOwner.rs:208`
 - 本地编辑复用相同合并函数，只查询当前格式的普通历史，不读取初始化载荷。`core/crates/persistence/store/src/transaction/PreferenceOwner.rs:137`
-- 聊天和插件 SQL 继续在同库提交内维护范围索引。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:151`
+- 聊天和插件 SQL 继续在同库提交内维护范围索引。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:152`
 - 普通合并要求独立赋值及上下文无关的迁移，原子事务仍有部分效果有效时整笔保留，声明、增量、层级范围和业务 merge rule 保留原文。`core/crates/persistence/store/src/transaction/Compaction.rs:127`
 - 强制矫正时两端保存同一条完整初始化事务，删除该 owner 已封存的旧日志。`docs/transaction-model.md:164`
 - 初始化保留业务修订、范围版本、删除事实、别名和精确覆盖身份，接替旧独立基线。`docs/transaction-model.md:164`

@@ -73,7 +73,7 @@ TXT 元数据必须包含 `nodeId`、`displayName` 和 `transports`；不完整�
 
 本地设备和已配对设备有意排除在添加设备结果之外，包括当前离线的已配对设备；已解析的端点仍可供连接层使用。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1663` `core/crates/node/runtime/src/peer/discovery.rs:279`
 
-发现的宿主实现按平台划分：Windows、Linux、Android 和 OHOS 的 Host 均安装共享原生 mDNS 提供方，守护进程及其浏览器工作线程归 Host 所有；Android 在守护进程打开套接字前获取 Wi-Fi 组播锁，关闭后释放。`hosts/windows/src/lib.rs:82` `hosts/linux/src/lib.rs:94` `hosts/android/src/lib.rs:110` `hosts/ohos/src/lib.rs:105` `hosts/android/src/service_discovery.rs:13` `hosts/android/src/service_discovery.rs:53`
+发现的宿主实现按平台划分：Windows、Linux、Android 和 OHOS 的 Host 均安装共享原生 mDNS 提供方，守护进程及其浏览器工作线程归 Host 所有；Android 在守护进程打开套接字前获取 Wi-Fi 组播锁，关闭后释放。`hosts/windows/src/lib.rs:84` `hosts/linux/src/lib.rs:94` `hosts/android/src/lib.rs:110` `hosts/ohos/src/lib.rs:105` `hosts/android/src/service_discovery.rs:13` `hosts/android/src/service_discovery.rs:53`
 
 iOS 和 macOS 使用系统 Bonjour DNS-SD 守护进程，不使用应用自有的 UDP 组播套接字；浏览、SRV/TXT 解析、地址监听、注册与取消都留在 Apple Host 内。`hosts/apple/src/service_discovery.rs:1` `hosts/apple/src/service_discovery/ffi.rs:1`
 
@@ -194,7 +194,7 @@ Space 持久化同步只交换 `SYNC_DOMAINS` 六个域；下列数据不在其�
 - `hosts/apple/src/service_discovery.rs`（880 行，Bonjour 区段已读）
 - `hosts/apple/src/service_discovery/ffi.rs`（132 行，100% 已读）
 - `hosts/android/src/service_discovery.rs`（68 行，100% 已读）
-- `hosts/windows/src/lib.rs`（88 行，发现 Host 安装区段已读）
+- `hosts/windows/src/lib.rs`（90 行，发现 Host 安装区段已读）
 - `hosts/linux/src/lib.rs`（97 行，发现 Host 安装区段已读）
 - `hosts/android/src/lib.rs`（179 行，发现 Host 安装区段已读）
 - `hosts/ohos/src/lib.rs`（108 行，发现 Host 安装区段已读）

@@ -74,7 +74,7 @@ Space 内节点地位对等，监听连接、发起调用、保存数据和执�
 
 `list_core_nodes` 读取本机 Space 成员视图，并结合活跃 Peer 路由计划计算每个成员的可达性（`core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:815` `core/crates/node/runtime/src/CoreNodeRouter.rs:1658`）。
 
-`switch_core` 在调用时按同一份路由视图校验目标，目标不是可达的 Space 成员或不能承载 Core 执行时工具直接返回失败（`core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:820` `core/crates/tool/services/src/tools/ToolRegistration.rs:1498`）。
+`switch_core` 在调用时按同一份路由视图校验目标，目标不是可达的 Space 成员或不能承载 Core 执行时工具直接返回失败（`core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:820` `core/crates/tool/services/src/tools/ToolRegistration.rs:1501`）。
 
 ### 两条独立的数据路径
 
@@ -292,7 +292,7 @@ application/core 目录对应当前 crate `operit-core-application`（`core/crat
 - core/crates/foundation/model/src/ModelConfigData.rs（1064 行，ProviderProfile 含 apiKey、apiKeyPool）
 - core/crates/proxy/local/src/lib.rs（615 行，LocalCoreProxy）
 - core/crates/tool/services/src/tools/ToolPermissionSystem.rs（294 行，AI 能力四档）
-- core/crates/tool/services/src/tools/ToolRegistration.rs（1724 行，switch_core 目标校验）
+- core/crates/tool/services/src/tools/ToolRegistration.rs（1727 行，switch_core 目标校验）
 - core/crates/provider/services/src/chat/config/SystemToolPrompts.rs（914 行，list_core_nodes/switch_core 工具说明）
 - core/crates/node/route-macros/src/lib.rs（796 行，operit_core_route 注解）
 - core/crates/command/core/src/link.rs（112 行，link 命令面）

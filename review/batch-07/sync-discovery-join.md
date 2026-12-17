@@ -66,7 +66,7 @@ date: 2026-11-11
 - 认证失败时已保存的端点保持不变。`core/crates/node/runtime/src/HostRuntimePeerService.rs:903`
 - 并发的解除配对或凭据替换不会被进行中的连接撤销。`core/crates/node/runtime/src/peer/discovery.rs:323`
 - 已建立的通道复用到失败为止，发现不会为在线对端再开一条通道。`core/crates/node/runtime/src/HostRuntimePeerService.rs:845`
-- Windows、Linux、Android 与 OHOS 使用共享的原生 mDNS 提供方。`hosts/windows/src/lib.rs:82`
+- Windows、Linux、Android 与 OHOS 使用共享的原生 mDNS 提供方。`hosts/windows/src/lib.rs:84`
 - Android 在守护进程打开套接字前获取 Wi-Fi 组播锁，在关闭后释放。`hosts/android/src/service_discovery.rs:13`
 - 纯以太网 Android 硬件没有 Wi-Fi 组播过滤器可获取。`hosts/android/src/service_discovery.rs:28`
 - iOS 与 macOS 使用系统 Bonjour DNS-SD 守护进程，不使用应用自有的 UDP 组播套接字。`hosts/apple/src/service_discovery.rs:1`
