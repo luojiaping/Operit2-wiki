@@ -629,7 +629,7 @@
   },
   {
     "fact": "2026-11-11 联调记录（当时 v15 工作区）写明：Rust 首次编译因本地缺少新增内置插件归档而中止，运行仓库 sync_plugin_packages.py（--source runtime、`--no-hot-reload`）生成忽略的构建资源后，以上 Rust 检查均通过。",
-    "ref": "plugins/tools/sync_plugin_packages.py:1012"
+    "ref": "plugins/tools/sync_plugin_packages.py:1084"
   },
   {
     "fact": "`SpaceSyncProgress` 记录的本地执行进度与成员关系和同步 receipt 独立。",

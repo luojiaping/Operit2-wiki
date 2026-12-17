@@ -10,7 +10,7 @@ date: 2026-11-11
 
 Windows Host crate 名为 `operit-host-windows-native`（`hosts/windows/Cargo.toml:2`）。
 `operit-host-windows-native` 声明 `publish` 为 false，不对外发布（`hosts/windows/Cargo.toml:6`）。
-`createRuntimeHostManager` 组装 Windows 自有的运行时 `HostManager`（`hosts/windows/src/lib.rs:36`）。
+`createRuntimeHostManager` 组装 Windows 自有的运行时 `HostManager`（`hosts/windows/src/lib.rs:38`）。
 Windows Host 的终端默认 PowerShell（`hosts/windows/src/tools/terminal/mod.rs:34`）。
 Windows Bash 只解析随包提供的 bash/usr/bin/bash.exe（`hosts/windows/src/tools/terminal/mod.rs:1108`）。
 Windows Host 的 daemon 控制端点是命名管道，不使用文件系统 socket 探测（`hosts/windows/src/daemon.rs:29`）。
@@ -19,42 +19,43 @@ Windows Host 的 Plugin SDK IPC 走命名管道，管道路径由 `pipeName` 映
 
 ## AI 速览
 
-- `WindowsTerminalHost` — Windows PTY 终端 Host（`hosts/windows/src/lib.rs:32`）
-- `WindowsFileSystemHost` — Windows 文件系统 Host（`hosts/windows/src/lib.rs:27`）
-- `WindowsSystemOperationHost` — Windows 系统操作 Host（`hosts/windows/src/lib.rs:31`）
-- `WindowsManagedRuntimeHost` — Windows 托管运行时 Host（`hosts/windows/src/lib.rs:29`）
-- `WindowsRuntimeStorageHost` — Windows 运行时存储 Host（`hosts/windows/src/lib.rs:30`）
-- `WindowsHttpHost` — Windows HTTP Host（`hosts/windows/src/lib.rs:28`）
-- `WindowsAudioPlaybackHost` — Windows 音频播放 Host（`hosts/windows/src/lib.rs:24`）
-- `WindowsBluetoothHost` — Windows 蓝牙 Host（`hosts/windows/src/lib.rs:25`）
-- `WindowsTtsSynthesisHost` — Windows TTS 合成 Host（`hosts/windows/src/lib.rs:33`）
-- `WindowsTtsPlaybackHost` — Windows TTS 播放 Host（`hosts/windows/src/lib.rs:33`）
-- `WindowsPluginSdkIpcHost` — Windows Plugin SDK IPC Host（`hosts/windows/src/lib.rs:23`）
-- `WindowsWebVisitHost` — Windows 网页访问 Host（`hosts/windows/src/lib.rs:26`）
-- `WindowsBrowserAutomationHost` — Windows 浏览器自动化 Host（`hosts/windows/src/lib.rs:26`）
-- `WindowsHostRuntimeEventHost` — Windows 运行时事件 Host（`hosts/windows/src/lib.rs:19`）
-- `NativeLocalInferenceHost` — Windows 本地推理 Host（`hosts/windows/src/lib.rs:57`）
-- `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:58`）
-- `NativeLocalInferenceHost` — Windows 本地推理 Host（`hosts/windows/src/lib.rs:57`）
-- `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:58`）
-- 主入口是 `createRuntimeHostManager`，组装 Windows 自有的运行时 `HostManager`（`hosts/windows/src/lib.rs:36`）
-- 数据流向：运行时组合把 Windows 各 Host 注册进 `HostManager`（`hosts/windows/src/lib.rs:48`）
+- `WindowsTerminalHost` — Windows PTY 终端 Host（`hosts/windows/src/lib.rs:34`）
+- `WindowsFileSystemHost` — Windows 文件系统 Host（`hosts/windows/src/lib.rs:29`）
+- `WindowsSystemOperationHost` — Windows 系统操作 Host（`hosts/windows/src/lib.rs:33`）
+- `WindowsManagedRuntimeHost` — Windows 托管运行时 Host（`hosts/windows/src/lib.rs:31`）
+- `WindowsRuntimeStorageHost` — Windows 运行时存储 Host（`hosts/windows/src/lib.rs:32`）
+- `WindowsHttpHost` — Windows HTTP Host（`hosts/windows/src/lib.rs:30`）
+- `WindowsAudioPlaybackHost` — Windows 音频播放 Host（`hosts/windows/src/lib.rs:26`）
+- `WindowsBluetoothHost` — Windows 蓝牙 Host（`hosts/windows/src/lib.rs:27`）
+- `WindowsTtsSynthesisHost` — Windows TTS 合成 Host（`hosts/windows/src/lib.rs:35`）
+- `WindowsTtsPlaybackHost` — Windows TTS 播放 Host（`hosts/windows/src/lib.rs:35`）
+- `WindowsPluginSdkIpcHost` — Windows Plugin SDK IPC Host（`hosts/windows/src/lib.rs:25`）
+- `WindowsWebVisitHost` — Windows 网页访问 Host（`hosts/windows/src/lib.rs:28`）
+- `WindowsBrowserAutomationHost` — Windows 浏览器自动化 Host（`hosts/windows/src/lib.rs:28`）
+- `WindowsHostRuntimeEventHost` — Windows 运行时事件 Host（`hosts/windows/src/lib.rs:21`）
+- `NativeLocalInferenceHost` — Windows 本地推理 Host（`hosts/windows/src/lib.rs:59`）
+- `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:60`）
+- `NativeLocalInferenceHost` — Windows 本地推理 Host（`hosts/windows/src/lib.rs:59`）
+- `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:60`）
+- 主入口是 `createRuntimeHostManager`，组装 Windows 自有的运行时 `HostManager`（`hosts/windows/src/lib.rs:38`）
+- 数据流向：运行时组合把 Windows 各 Host 注册进 `HostManager`（`hosts/windows/src/lib.rs:50`）
 
 ## 核心机制
 
 ### 组装
 
-运行时组合注册 `WindowsFileSystemHost`、`WindowsHttpHost`、`WindowsSystemOperationHost` 与 `WindowsManagedRuntimeHost`（`hosts/windows/src/lib.rs:55`）。
-运行时组合注册 `NativeLocalInferenceHost` 作本地推理 Host（`hosts/windows/src/lib.rs:57`）。
-运行时组合注册 `ScriptUiAutomationHost` 作 UI 自动化 Host，内嵌的 ui_automation.ps1 按哈希写入 runtimeRoot 下 native/ui-automation 后由 powershell.exe 以 -File 执行（`hosts/windows/src/lib.rs:58`）。
-`WindowsHttpHost` 同时注册为 WebSocket Host（`hosts/windows/src/lib.rs:63`）。
-运行时组合注册 `NativeHttpServerHost`、`NativeTcpHost` 与 `NativeSerialPortHost`（`hosts/windows/src/lib.rs:68`）。
-运行时组合注册 `WindowsAudioPlaybackHost`、`WindowsBluetoothHost`、`WindowsTtsSynthesisHost` 与 `WindowsTtsPlaybackHost`（`hosts/windows/src/lib.rs:74`）。
-运行时组合注册 `WindowsPluginSdkIpcHost`（`hosts/windows/src/lib.rs:75`）。
-运行时组合注册 `ServiceDiscoveryProvider` 作服务发现 Host（`hosts/windows/src/lib.rs:77`）。
-运行时存储 Host 由 `WindowsRuntimeStorageHost` 创建（`hosts/windows/src/lib.rs:44`）。
-运行时存储 Host 经 `withHostSecretStore` 注册为 Host 密钥库（`hosts/windows/src/lib.rs:62`）。
-Windows Host 依赖 `operit-host-native-common`，启用 tcp、serial、fs、http、scheduler、storage 与 app-install 特性（`hosts/windows/Cargo.toml:21`）。
+运行时组合注册 `WindowsFileSystemHost`、`WindowsHttpHost`、`WindowsSystemOperationHost` 与 `WindowsManagedRuntimeHost`（`hosts/windows/src/lib.rs:57`）。
+运行时组合注册 `NativeLocalInferenceHost` 作本地推理 Host（`hosts/windows/src/lib.rs:59`）。
+运行时组合注册 `ScriptUiAutomationHost` 作 UI 自动化 Host，内嵌的 ui_automation.ps1 按哈希写入 runtimeRoot 下 native/ui-automation 后由 powershell.exe 以 -File 执行（`hosts/windows/src/lib.rs:60`）。
+`WindowsHttpHost` 同时注册为 WebSocket Host（`hosts/windows/src/lib.rs:65`）。
+运行时组合注册 `NativeHttpServerHost`、`NativeTcpHost` 与 `NativeSerialPortHost`（`hosts/windows/src/lib.rs:70`）。
+运行时组合注册 `WindowsAudioPlaybackHost`、`WindowsBluetoothHost`、`WindowsTtsSynthesisHost` 与 `WindowsTtsPlaybackHost`（`hosts/windows/src/lib.rs:76`）。
+运行时组合注册 `WindowsPluginSdkIpcHost`（`hosts/windows/src/lib.rs:77`）。
+运行时组合注册 `ServiceDiscoveryProvider` 作服务发现 Host（`hosts/windows/src/lib.rs:79`）。
+运行时存储 Host 由 `WindowsRuntimeStorageHost` 创建（`hosts/windows/src/lib.rs:46`）。
+运行时存储 Host 经 `withHostSecretStore` 注册为 Host 密钥库（`hosts/windows/src/lib.rs:64`）。
+Windows Host 依赖 `operit-host-native-common`，启用 tcp、serial、fs、http、scheduler、storage、app-install 与 tls-profiles 特性（`hosts/windows/Cargo.toml:21`）。
+daemon 特性引入 operit-host-native-common 的 daemon 能力与 `tokio` 的 macros、rt、signal、sync、time 子特性及 windows-sys 的 `Win32_Security_Authorization`；tokio 为非可选依赖，主依赖特性含 io-util、net 与 sync，Win32_System_Console 已移入 windows-sys 主依赖特性（`hosts/windows/Cargo.toml:10`）。
 daemon 模块只在 `daemon` 特性启用时编译（`hosts/windows/src/lib.rs:4`）。
 
 ### 终端：PowerShell 默认，随包 Bash
@@ -310,25 +311,25 @@ Plugin SDK 会话 ID 格式为 `plugin-sdk-windows-` 加序号（`hosts/windows/
 
 ## 关键符号
 
-- `createRuntimeHostManager` — 组装 Windows 自有的运行时 `HostManager`（`hosts/windows/src/lib.rs:36`）
-- `WindowsTerminalHost` — Windows PTY 终端 Host（`hosts/windows/src/lib.rs:32`）
-- `WindowsFileSystemHost` — Windows 文件系统 Host（`hosts/windows/src/lib.rs:27`）
-- `WindowsSystemOperationHost` — Windows 系统操作 Host（`hosts/windows/src/lib.rs:31`）
-- `WindowsManagedRuntimeHost` — Windows 托管运行时 Host（`hosts/windows/src/lib.rs:29`）
-- `WindowsRuntimeStorageHost` — Windows 运行时存储 Host（`hosts/windows/src/lib.rs:30`）
-- `WindowsHttpHost` — Windows HTTP Host（`hosts/windows/src/lib.rs:28`）
-- `WindowsAudioPlaybackHost` — Windows 音频播放 Host（`hosts/windows/src/lib.rs:24`）
-- `WindowsBluetoothHost` — Windows 蓝牙 Host（`hosts/windows/src/lib.rs:25`）
-- `WindowsTtsSynthesisHost` — Windows TTS 合成 Host（`hosts/windows/src/lib.rs:33`）
-- `WindowsTtsPlaybackHost` — Windows TTS 播放 Host（`hosts/windows/src/lib.rs:33`）
-- `WindowsPluginSdkIpcHost` — Windows Plugin SDK IPC Host（`hosts/windows/src/lib.rs:23`）
-- `WindowsWebVisitHost` — Windows 网页访问 Host（`hosts/windows/src/lib.rs:26`）
-- `WindowsBrowserAutomationHost` — Windows 浏览器自动化 Host（`hosts/windows/src/lib.rs:26`）
-- `WindowsHostRuntimeEventHost` — Windows 运行时事件 Host（`hosts/windows/src/lib.rs:19`）
-- `NativeLocalInferenceHost` — Windows 本地推理 Host（`hosts/windows/src/lib.rs:57`）
-- `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:58`）
-- `NativeLocalInferenceHost` — Windows 本地推理 Host（`hosts/windows/src/lib.rs:57`）
-- `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:58`）
+- `createRuntimeHostManager` — 组装 Windows 自有的运行时 `HostManager`（`hosts/windows/src/lib.rs:38`）
+- `WindowsTerminalHost` — Windows PTY 终端 Host（`hosts/windows/src/lib.rs:34`）
+- `WindowsFileSystemHost` — Windows 文件系统 Host（`hosts/windows/src/lib.rs:29`）
+- `WindowsSystemOperationHost` — Windows 系统操作 Host（`hosts/windows/src/lib.rs:33`）
+- `WindowsManagedRuntimeHost` — Windows 托管运行时 Host（`hosts/windows/src/lib.rs:31`）
+- `WindowsRuntimeStorageHost` — Windows 运行时存储 Host（`hosts/windows/src/lib.rs:32`）
+- `WindowsHttpHost` — Windows HTTP Host（`hosts/windows/src/lib.rs:30`）
+- `WindowsAudioPlaybackHost` — Windows 音频播放 Host（`hosts/windows/src/lib.rs:26`）
+- `WindowsBluetoothHost` — Windows 蓝牙 Host（`hosts/windows/src/lib.rs:27`）
+- `WindowsTtsSynthesisHost` — Windows TTS 合成 Host（`hosts/windows/src/lib.rs:35`）
+- `WindowsTtsPlaybackHost` — Windows TTS 播放 Host（`hosts/windows/src/lib.rs:35`）
+- `WindowsPluginSdkIpcHost` — Windows Plugin SDK IPC Host（`hosts/windows/src/lib.rs:25`）
+- `WindowsWebVisitHost` — Windows 网页访问 Host（`hosts/windows/src/lib.rs:28`）
+- `WindowsBrowserAutomationHost` — Windows 浏览器自动化 Host（`hosts/windows/src/lib.rs:28`）
+- `WindowsHostRuntimeEventHost` — Windows 运行时事件 Host（`hosts/windows/src/lib.rs:21`）
+- `NativeLocalInferenceHost` — Windows 本地推理 Host（`hosts/windows/src/lib.rs:59`）
+- `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:60`）
+- `NativeLocalInferenceHost` — Windows 本地推理 Host（`hosts/windows/src/lib.rs:59`）
+- `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:60`）
 - `control_endpoint` — 把身份控制端点解析为命名管道路径（`hosts/windows/src/daemon.rs:29`）
 - `ControlListener` — 拥有待接受管道实例的 daemon 控制监听器（`hosts/windows/src/daemon.rs:136`）
 - `spawn_detached` — 以脱离标志启动 daemon（`hosts/windows/src/daemon.rs:180`）

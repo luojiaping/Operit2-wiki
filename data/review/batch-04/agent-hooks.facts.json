@@ -216,44 +216,44 @@
     "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgCommonPluginConstants.rs:41"
   },
   {
-    "fact": "ToolPkgPreHookTimeout 的 `fromPreferences` 从持久化偏好读 before-hook 超时秒数。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:12"
+    "fact": "ToolPkgPreHookTimeout 的 `fromPreferences` 从持久化偏好读每插件 before-hook 预算秒数，同一分发内每个插件各有一份。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:16"
   },
   {
-    "fact": "`fromSeconds` 把秒数钳制在 1 到 60 秒之间再换算为毫秒截止时间。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:20"
+    "fact": "`fromSeconds` 把秒数钳制在 1 到 60 秒之间再换算为每插件毫秒上限，不再生成全分发共享的截止时间。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:24"
   },
   {
-    "fact": "`forStage` 对 before_process、before_prepare_history、before_finalize_prompt、before_send_to_model、before_prepare_summary_prompt 等 before 阶段创建截止时间。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:46"
+    "fact": "`forStage` 对 before_process、before_prepare_history、before_finalize_prompt、before_send_to_model、before_prepare_summary_prompt 等 before 阶段创建按插件隔离的预算。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:50"
   },
   {
     "fact": "还覆盖 `before_compose_system_prompt`、`compose_system_prompt_sections`、`build_tool_prompt`、`before_compose_tool_prompt`、`filter_tool_prompt_items` 与 `filter_tool_call_tools`。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:36"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:40"
   },
   {
-    "fact": "不在名单内的阶段返回 None，不创建截止时间。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:46"
+    "fact": "不在名单内的阶段返回 None，不创建预算。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:50"
   },
   {
-    "fact": "有预算时先取 `remainingTimeoutMillis` 的剩余时间（原 remainingForHook 已删除，由它承接），再调用 `runToolPkgMainHookWithTimeoutMillis`。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:69"
+    "fact": "有预算时先以 `remainingMillis` 按包名取该插件的剩余时间（原 remainingTimeoutMillis 已删除，由它改名承接），再调用 `runToolPkgMainHookWithTimeoutMillis`。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:73"
   },
   {
     "fact": "无预算时调用不限时的 `runToolPkgMainHook`。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:93"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:99"
   },
   {
-    "fact": "有预算的 hook 跑完后若共享截止时间已过，返回 `reportToolPkgHookTimeout` 的超时错误。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:87"
+    "fact": "有预算的 hook 跑完后按本次实际耗时扣减该插件的剩余预算，扣完不为正时返回 `reportToolPkgHookTimeout` 的超时错误。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:92"
   },
   {
-    "fact": "剩余时间耗尽时 `remainingTimeoutMillis` 返回 None，runHook 以 `reportToolPkgHookTimeout` 的超时错误返回，链路不再启动下一个 hook（原 remainingForHook 已删除）。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:69"
+    "fact": "该插件剩余预算耗尽时 `remainingMillis` 返回 None，runHook 以 `reportToolPkgHookTimeout` 的超时错误返回，不再启动该插件的下一个 hook，其他插件的预算不受影响（原 remainingTimeoutMillis 已删除）。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:73"
   },
   {
-    "fact": "`remainingTimeoutMillis` 用截止时间减当前毫秒时间，剩余不为正时返回 None，判断其分发范围内共享的截止时间是否已过（原 hasExpired 已删除，由它承接）。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:112"
+    "fact": "`remainingMillis` 按包名查该插件的剩余预算，首次取上限 `limitMillis`，扣减本次调用耗时后写回，剩余为正才返回 Some；等待其他插件的时间不计入（原 remainingTimeoutMillis 已删除，由它改名承接）。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:117"
   },
   {
     "fact": "`runToolPkgMainHook` 是不限时的主 hook 入口。",
@@ -364,8 +364,8 @@
     "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:319"
   },
   {
-    "fact": "同文件的测试把 after_generate_summary 列为不创建截止时间的阶段。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:132"
+    "fact": "同文件的测试把 after_generate_summary 列为不创建预算的阶段。",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:140"
   },
   {
     "fact": "`ToolPkgSummaryHookObjectResult` 是 JS 侧的摘要 hook 对象结果，含 `chatHistory`、`preparedHistory` 与 `systemPrompt`。",

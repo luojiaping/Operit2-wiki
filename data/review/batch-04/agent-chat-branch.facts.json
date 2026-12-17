@@ -389,15 +389,15 @@
   },
   {
     "fact": "两种 summaryPolicy 都抑制回复前与回复中的自动摘要",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1369"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1391"
   },
   {
     "fact": "submit 与 continue 共用一次准入与既有 startUserMessage 管线",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1373"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1395"
   },
   {
     "fact": "被接受的发送不依赖插件代码事后调用单独的 finish 方法",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:963"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:974"
   },
   {
     "fact": "send_message 工具接受 hide_user_message: true（解析为 `hideUserMessage`），Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原 parts 仍保留在持久化历史与模型上下文中",
@@ -409,7 +409,7 @@
   },
   {
     "fact": "「打断并发送」是唯一把 cancelMessage 与一次新普通发送组合起来的 composer 动作",
-    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2584"
+    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2593"
   },
   {
     "fact": "引导不是第二次普通发送，不再拿执行租约；活动回合共享一个 FIFO 收件箱",
@@ -433,7 +433,7 @@
   },
   {
     "fact": "cancel(chatId) 先捕获调用引擎的已启用已认证包及其在该会话的精确活动执行",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1007"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1018"
   },
   {
     "fact": "排队的请求不能取消其他包或更新的执行",
@@ -453,7 +453,7 @@
   },
   {
     "fact": "续发完成不重复递增原始用户提交计数",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1258"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1280"
   },
   {
     "fact": "对话级上下文刷新取各绑定参与者估计值中的最大值作为存储窗口",

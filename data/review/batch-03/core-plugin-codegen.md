@@ -92,7 +92,7 @@ date: 2026-11-11
 - is_flattened_intersection 在全部字段带 serde flatten，或字段名为 member_1、member_2 依次编号时成立（core/crates/plugin/codegen/src/declarations.rs:1667）。
 - infer_declaration 优先使用显式 scope/name/kind，ToolPkgBroadcastTopicKey 直接跳过不生成声明（core/crates/plugin/codegen/src/declarations.rs:1688）。
 - infer_declaration 把 FilesHost、NetHost、SystemHost 等 Host trait 按命名空间映射（core/crates/plugin/codegen/src/declarations.rs:1709）。
-- infer_declaration 把 UIAgentHost 与 UIHost 一同映射到 UI 命名空间（core/crates/plugin/codegen/src/declarations.rs:1727）。
+- infer_declaration 把 UIHost 映射到 UI 命名空间；原 UIAgentHost 已随高层自动化子代理 API 删除，不再映射（core/crates/plugin/codegen/src/declarations.rs:1727）。
 - infer_declaration 把 ChatHost、StorageHost、StorageFacadeHost 映射到 Chat 与 Storage 命名空间（core/crates/plugin/codegen/src/declarations.rs:1728）。
 - infer_declaration 按输出文件经 `prefixed_path` 加命名空间前缀：仅当 Rust 名以该前缀开头时进入命名空间，否则输出到根：files.d.ts 映射为 Files、network.d.ts 映射为 Net、system.d.ts 映射为 System、models.d.ts 映射为 Models、tts.d.ts 映射为 Tts、stt.d.ts 映射为 Stt、theme.d.ts 映射为 Theme、catalog.d.ts 映射为 Catalog、media.d.ts 映射为 Media（core/crates/plugin/codegen/src/declarations.rs:1745）。
 - infer_declaration 把 software_settings.d.ts、ui.d.ts、storage.d.ts 的声明分别归入 SoftwareSettings、UI、Storage 命名空间；仅当 Rust 名以该前缀开头时进入命名空间，否则输出到根；ui.d.ts 中以 `UINode` 开头的声明直接输出原名（core/crates/plugin/codegen/src/declarations.rs:1752）。
@@ -121,27 +121,27 @@ date: 2026-11-11
 - generate_js_tools_runtime 先校验 Host trait 声明的方法集合与绑定表完全一致，缺失或多余时返回 Rust Tools bindings differ from active host traits 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:299）。
 - generate_js_tools_runtime 生成的 JavaScript 先输出 __operitToolParameterRules，再定义 Tools 命名空间（core/crates/plugin/codegen/src/runtime_bindings.rs:313）。
 - 生成的 JavaScript 内嵌 chat_runtime.js、terminal_runtime.js 与 storage_runtime.js 三个手写运行时（core/crates/plugin/codegen/src/runtime_bindings.rs:401）。
-- Chat 命名空间的方法挂在 __operitToolPkgApi.namespace("Tools.Chat") 下（core/crates/plugin/codegen/src/runtime_bindings.rs:473）。
-- 生成输出末尾追加 compat/v1 的 9 个手写适配器、compat/compose_webview.js 与 DeviceTools.script.js（core/crates/plugin/codegen/src/runtime_bindings.rs:502）。
-- 生成输出在写入前用 tree-sitter 校验 JavaScript 语法（core/crates/plugin/codegen/src/runtime_bindings.rs:516）。
-- 生成输出以 __operitCanonicalTools 保存 Tools 命名空间的深拷贝（core/crates/plugin/codegen/src/runtime_bindings.rs:497）。
-- AsyncIterator facade 经 __operitCreateToolStream 建流，并要求恰好一个请求参数（core/crates/plugin/codegen/src/runtime_bindings.rs:444）。
-- TerminalCallback 走 __operitExecTerminalStreaming，TerminalRun 走 __operitRunTerminal，TerminalWait 走 __operitWaitTerminal（core/crates/plugin/codegen/src/runtime_bindings.rs:447）。
-- Promise 与 Storage facade 走生成的 JS 函数（core/crates/plugin/codegen/src/runtime_bindings.rs:448）。
-- 未知 facade 返回 Unknown result facade 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:454）。
-- 带 API 版本变体的方法经 __operitToolPkgApi.method().since() 或 .between() 生成版本门控函数（core/crates/plugin/codegen/src/runtime_bindings.rs:463）。
-- 非 Chat 的版本变体方法再调 .build("Tools.<命名空间>.<方法>")（core/crates/plugin/codegen/src/runtime_bindings.rs:480）。
+- Chat 命名空间的方法挂在 __operitToolPkgApi.namespace("Tools.Chat") 下（core/crates/plugin/codegen/src/runtime_bindings.rs:480）。
+- 生成输出末尾追加 compat/v1 的 9 个手写适配器、compat/compose_webview.js 与 DeviceTools.script.js（core/crates/plugin/codegen/src/runtime_bindings.rs:509）。
+- 生成输出在写入前用 tree-sitter 校验 JavaScript 语法（core/crates/plugin/codegen/src/runtime_bindings.rs:523）。
+- 生成输出以 __operitCanonicalTools 保存 Tools 命名空间的深拷贝（core/crates/plugin/codegen/src/runtime_bindings.rs:504）。
+- AsyncIterator facade 经 __operitCreateToolStream 建流并要求恰好一个请求参数；绑定带固定参数时只接受单个 op 固定开流操作并作为第三参传入，其余固定参数返回 Stream bindings accept only a fixed opening operation 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:443）。
+- TerminalCallback 走 __operitExecTerminalStreaming，TerminalRun 走 __operitRunTerminal，TerminalWait 走 __operitWaitTerminal（core/crates/plugin/codegen/src/runtime_bindings.rs:454）。
+- Promise 与 Storage facade 走生成的 JS 函数（core/crates/plugin/codegen/src/runtime_bindings.rs:455）。
+- 未知 facade 返回 Unknown result facade 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:461）。
+- 带 API 版本变体的方法经 __operitToolPkgApi.method().since() 或 .between() 生成版本门控函数（core/crates/plugin/codegen/src/runtime_bindings.rs:470）。
+- 非 Chat 的版本变体方法再调 .build("Tools.<命名空间>.<方法>")（core/crates/plugin/codegen/src/runtime_bindings.rs:487）。
 - __operitInvokeToolsBinding 先构造参数，带设备上下文时调用 __operitDeviceToolCall，否则调用 toolCall（core/crates/plugin/codegen/src/runtime_bindings.rs:390）。
 - __operitToolsSelectOverload 在唯一重载时直接选它，首参为对象且存在扁平化重载时选扁平化重载，否则选参数最多的重载（core/crates/plugin/codegen/src/runtime_bindings.rs:349）。
 - __operitToolsBuildParameters 按选定重载映射参数：扁平化参数展开对象字段，标量联合后缀参数映射为标量字段，最后追加固定参数（core/crates/plugin/codegen/src/runtime_bindings.rs:362）。
-- 除 preserve_object_namespaces（Net、Media）内的命名空间外，扁平化参数展开对象字段时经 __operitToolsSnakeCase 转 snake_case；Net 与 Media 保留原字段名（core/crates/plugin/codegen/src/runtime_bindings.rs:372）。
-- generate_parameter_rules 读取 JS_TOOL_PARAMETER_RULES 常量，要求恰好 4 个字段：flatten_arguments、scalar_union_suffixes、preserve_object_namespaces、argument_names（core/crates/plugin/codegen/src/runtime_bindings.rs:563）。
-- generate_parameter_rules 要求每个参数别名是四元组且引用已声明的方法与参数，重复别名报错（core/crates/plugin/codegen/src/runtime_bindings.rs:589）。
-- argument_checks 为 strict_arguments 的方法生成参数校验：String 参数要求非空且首尾无空白，其他路径类型用 __operitSnapshotJsonObject 快照，不支持的类型报错（core/crates/plugin/codegen/src/runtime_bindings.rs:540）。
-- `read_host_method_arguments` 从 HOST_TRAITS 的 trait 中读取每个重载的有序参数名（core/crates/plugin/codegen/src/runtime_bindings.rs:643）。
-- `validate_javascript_syntax` 用 tree-sitter 解析生成的 JavaScript，含错误节点时返回 generated JavaScript Tools runtime contains a syntax error 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:683）。
-- `runtime_method_name` 去掉方法名前的 r# 前缀与 _overload_ 后缀（core/crates/plugin/codegen/src/runtime_bindings.rs:729）。
-- `pascal_case_to_snake_case` 把 PascalCase 变体名还原为 snake_case（core/crates/plugin/codegen/src/runtime_bindings.rs:736）。
+- 除 preserve_object_namespaces（Net、Media、UI）内的命名空间外，扁平化参数展开对象字段时经 __operitToolsSnakeCase 转 snake_case；Net、Media 与 UI 保留原字段名（core/crates/plugin/codegen/src/runtime_bindings.rs:372）。
+- generate_parameter_rules 读取 JS_TOOL_PARAMETER_RULES 常量，要求恰好 4 个字段：flatten_arguments、scalar_union_suffixes、preserve_object_namespaces、argument_names（core/crates/plugin/codegen/src/runtime_bindings.rs:570）。
+- generate_parameter_rules 要求每个参数别名是四元组且引用已声明的方法与参数，重复别名报错（core/crates/plugin/codegen/src/runtime_bindings.rs:596）。
+- argument_checks 为 strict_arguments 的方法生成参数校验：String 参数要求非空且首尾无空白，其他路径类型用 __operitSnapshotJsonObject 快照，不支持的类型报错（core/crates/plugin/codegen/src/runtime_bindings.rs:547）。
+- `read_host_method_arguments` 从 HOST_TRAITS 的 trait 中读取每个重载的有序参数名（core/crates/plugin/codegen/src/runtime_bindings.rs:650）。
+- `validate_javascript_syntax` 用 tree-sitter 解析生成的 JavaScript，含错误节点时返回 generated JavaScript Tools runtime contains a syntax error 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:690）。
+- `runtime_method_name` 去掉方法名前的 r# 前缀与 _overload_ 后缀（core/crates/plugin/codegen/src/runtime_bindings.rs:736）。
+- `pascal_case_to_snake_case` 把 PascalCase 变体名还原为 snake_case（core/crates/plugin/codegen/src/runtime_bindings.rs:743）。
 
 ### 内置工具名与注册契约
 
@@ -370,7 +370,7 @@ date: 2026-11-11
 
 ## 来源
 
-seed 文件（7 个，共 3921 行）：
+seed 文件（7 个，共 3966 行）：
 
 - core/crates/plugin/codegen/src/lib.rs
 - core/crates/plugin/codegen/src/declarations.rs

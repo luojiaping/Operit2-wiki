@@ -199,7 +199,7 @@ date: 2026-11-11
 - 2026-11-11 联调记录写明：上面的 v13 / v14 界面联调记录对应各自当时的开发构建，不代表当前 v15 已完成两端界面验收；额外原生诊断代码也尚未完成两端界面验收。`core/crates/node/runtime/src/HostRuntimePeerService.rs:397`
 - 2026-11-11 联调记录写明：本次提交范围为配对等待超时处理、连接中提示、协议错误阶段与诊断日志，以及对应回归测试；用户现场缺少协议身份的根因仍未确认。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 联调记录（当时 v15 工作区）写明：重新验证中配对回归 36 项、协议回归 6 项、握手响应回归 2 项全部通过；Flutter 设备操作、二维码、空间加入 57 项通过，两个改动 Dart 文件静态检查无问题，git diff --check 通过。`tools/tests/check_peer_protocol.py:40`
-- 2026-11-11 联调记录（当时 v15 工作区）写明：Rust 首次编译因本地缺少新增内置插件归档而中止，运行仓库 sync_plugin_packages.py（--source runtime、`--no-hot-reload`）生成忽略的构建资源后，以上 Rust 检查均通过。`plugins/tools/sync_plugin_packages.py:1012`
+- 2026-11-11 联调记录（当时 v15 工作区）写明：Rust 首次编译因本地缺少新增内置插件归档而中止，运行仓库 sync_plugin_packages.py（--source runtime、`--no-hot-reload`）生成忽略的构建资源后，以上 Rust 检查均通过。`plugins/tools/sync_plugin_packages.py:1084`
 
 ### 范围边界：未验收项
 
@@ -293,6 +293,6 @@ date: 2026-11-11
 - `core/crates/node/runtime/tests/device_space/doctor.rs`（111 行）
 - `core/crates/node/runtime/tests/device_space/check_structure.py`（53 行）
 - `tools/tests/check_peer_protocol.py`（54 行）
-- `plugins/tools/sync_plugin_packages.py`（1081 行）
+- `plugins/tools/sync_plugin_packages.py`（1165 行）
 - 历史说明：2026-10-25 验证与 2026-11-11 联调的原始记录文档已不在当前树，本页保留其结论转述并锚到最接近的存活源码；具体数值（测试项数、节点/请求 ID、日志行数等）无法在当前树复核。
 - 范围说明：2026-11-11 联调针对代码版本 dc4079ab9、Core 2.0.0-preview.31、协议 v13/v14/v15，与当前基线不是同一版本；当前协议账本最新为 v48。`core/peer-protocol.json:192`

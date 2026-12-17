@@ -173,15 +173,15 @@
   },
   {
     "fact": "整段会话删除使用保留的 SQL 事务操作，历史行删除、删除事实与接收凭据在同一事务提交。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:372"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:379"
   },
   {
     "fact": "删除操作载荷保留在 sync_sql_deletions，持久化生命周期查询使用随 SQL 快照传输的 `sync_sql_versions` 中的 `delete:chats`，不依赖 Space 成员或 Binding。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:365"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:372"
   },
   {
     "fact": "对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段，迟到写入仍保留原始操作并推进接收凭据，但不重建会话或子记录。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1339"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1346"
   },
   {
     "fact": "同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。",
@@ -389,7 +389,7 @@
   },
   {
     "fact": "聊天和插件 SQL 继续在同库提交内维护范围索引。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:151"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:152"
   },
   {
     "fact": "普通合并要求独立赋值及上下文无关的迁移，原子事务仍有部分效果有效时整笔保留，声明、增量、层级范围和业务 merge rule 保留原文。",
