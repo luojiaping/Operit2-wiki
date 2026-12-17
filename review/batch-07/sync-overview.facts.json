@@ -17,7 +17,7 @@
   },
   {
     "fact": "对端按原始操作与接收凭据经数据集解码与重放计划、原子提交后通知。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1207"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1213"
   },
   {
     "fact": "`SpacePersistenceSyncService` 管授权、交换、分页、Blob 与调度。",
@@ -153,7 +153,7 @@
   },
   {
     "fact": "业务提交后归档原始操作，归档可靠完成后清除 outbox。",
-    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:201"
+    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:215"
   },
   {
     "fact": "归档失败保留同一操作供后续发布，业务提交失败不能产生可导出的操作。",
@@ -165,7 +165,7 @@
   },
   {
     "fact": "数据集锁覆盖历史收集、归档与 outbox 合并、解码、重放和提交。",
-    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:600"
+    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:614"
   },
   {
     "fact": "SQL 数据集使用其现有事务，具体同步应用记录与业务状态必须遵守该 owner 的提交边界。",
@@ -185,7 +185,7 @@
   },
   {
     "fact": "同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1320"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1326"
   },
   {
     "fact": "数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行。",
@@ -381,11 +381,11 @@
   },
   {
     "fact": "合并结果中的删除 ID 随文件提交意图持久化，SQL 提交只执行这份清单，保留身份指纹和收据。",
-    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:208"
+    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:222"
   },
   {
     "fact": "本地编辑复用相同合并函数，只查询当前格式的普通历史，不读取初始化载荷。",
-    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:137"
+    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:151"
   },
   {
     "fact": "聊天和插件 SQL 继续在同库提交内维护范围索引。",

@@ -8,7 +8,7 @@
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {
-  "fact": "历史崩溃对应 SDK 为 3.41.10-ohos-0.0.2-beta.operit.4，维护仓库为 AAswordman/flutter-ohos；当前 .fvmrc 已钉 3.41.10-ohos-0.0.2-beta.operit.20.1",
+  "fact": "历史崩溃对应 SDK 为 3.41.10-ohos-0.0.2-beta.operit.4，维护仓库为 AAswordman/flutter-ohos；当前 .fvmrc 已钉 3.41.10-ohos-0.0.2-beta.operit.21",
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {
@@ -124,7 +124,7 @@
   "ref": "BUILDING.md:189"
  },
  {
-  "fact": "历史记录时 .operit.4 仍使用原 iOS 引擎；当前 pin 已前进到 .operit.20.1，新树无证据确认该 Impeller 修复是否已随之接入，不能宣称 App 已修复",
+  "fact": "历史记录时 .operit.4 仍使用原 iOS 引擎；当前 pin 已前进到 .operit.21，新树无证据确认该 Impeller 修复是否已随之接入，不能宣称 App 已修复",
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {
@@ -132,7 +132,7 @@
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {
-  "fact": "历史记录时该修复尚未接入正式构建，也未发布 TestFlight 构建；当前 SDK pin 为 .operit.20.1，接入状态无新树证据",
+  "fact": "历史记录时该修复尚未接入正式构建，也未发布 TestFlight 构建；当前 SDK pin 为 .operit.21，接入状态无新树证据",
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {

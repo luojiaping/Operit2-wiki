@@ -221,7 +221,7 @@
   },
   {
     "fact": "RuntimeFileSyncStore 只处理已经声明为 Space 的文件，不维护业务路径清单。",
-    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:246"
+    "ref": "core/crates/persistence/store/src/RuntimeFileSyncStore.rs:252"
   },
   {
     "fact": "下列数据保持节点本地，不进入 Space 持久化同步：CoreNode 身份私钥、两两配对密钥和 session、HostManager 平台状态、本机监听地址、应用界面缩放、本机平台能力和临时交互句柄。",
@@ -241,11 +241,11 @@
   },
   {
     "fact": "经过 Peer Link 时只增加一个外层 RoutedCoreRequest<T> { spaceId, originNodeId, targetNodeId, ttl, routeKind, payload }（旧文档称 RoutedLink）。",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1032"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1069"
   },
   {
     "fact": "转发外层（payload）是现有 Link 消息或 Space 控制消息；外层不携带 chatId、Binding、envId、文件路径或 Host 配置。",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1032"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1069"
   },
   {
     "fact": "每个 CoreNode 保存 Space 拓扑，第一跳必须是当前活跃且获准承载该 Space 流量的直接 Peer Link。",
@@ -549,7 +549,7 @@
   },
   {
     "fact": "newWithContext(hostManager) 从 HostManager 创建应用实例。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:137"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:138"
   },
   {
     "fact": "普通请求（ordinary request）留在本机 Core 执行。",

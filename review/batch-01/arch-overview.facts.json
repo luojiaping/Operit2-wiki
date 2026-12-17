@@ -229,7 +229,7 @@
   },
   {
     "fact": "RoutedCoreRequest 由 spaceId、originNodeId、targetNodeId、ttl、routeKind、payload 组成；外层不携带 chatId、envId、文件路径或 Host 配置",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1032"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1069"
   },
   {
     "fact": "每个 CoreNode 保存 Space 拓扑，第一跳必须是当前活跃且获准承载该 Space 流量的直接 Peer Link",

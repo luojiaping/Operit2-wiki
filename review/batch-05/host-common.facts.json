@@ -356,8 +356,8 @@
     "ref": "hosts/common/operit-host-native-storage/src/lib.rs:547"
   },
   {
-    "fact": "`managedRoot` 把 `workspaces` 与三条 `runtime/data` 聊天目录划为托管根",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:556"
+    "fact": "`managedRoot` 把 `workspaces`、三条 `runtime/data` 聊天目录与临时文件缓存目录 `RUNTIME_CLEAN_ON_EXIT_DIR_PATH`（runtime/temp/clean_on_exit）划为托管根",
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:555"
   },
   {
     "fact": "NativeRuntimeStorageWriteSession 的 `commitInternal` 关闭文件后原子重命名发布",
@@ -401,19 +401,19 @@
   },
   {
     "fact": "NativeRuntimeStorageHost 的 `openSqliteDatabase` 在存储根下打开 SQLite 数据库",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1085"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1086"
   },
   {
     "fact": "SQLite 事务用 `Immediate` 行为先占写锁再读",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1161"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1162"
   },
   {
     "fact": "Windows 原子发布用 `MoveFileExW` 加 `MOVEFILE_REPLACE_EXISTING` 与 `MOVEFILE_WRITE_THROUGH`",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:958"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:959"
   },
   {
     "fact": "`publishStagedFile` 先原子替换、同步时再同步父目录",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:919"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:920"
   },
   {
     "fact": "`NativeFileSecretStore` 由 storage crate 从 `secrets` 子模块重导出",

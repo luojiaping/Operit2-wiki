@@ -17,7 +17,7 @@
   },
   {
     "fact": "README 说明工具子包的默认启用声明在 tools.ts 的 METADATA，容器本身仍默认关闭",
-    "ref": "plugins/packages/external/subagents/README.md:66"
+    "ref": "plugins/packages/external/subagents/README.md:68"
   },
   {
     "fact": "`PACKAGE_ID` 常量是 `com.operit.subagents`",
@@ -85,15 +85,15 @@
   },
   {
     "fact": "`reserveStart` 在占用数达到当前并发上限（默认 8，可设 1–8）时抛错，拒绝创建",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:220"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:244"
   },
   {
     "fact": "创建子代理前调用 `reserveStart` 占位",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:183"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:207"
   },
   {
     "fact": "发新轮次前同样调用 `reserveStart` 占位",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:360"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:362"
   },
   {
     "fact": "新建、后续轮次和嵌套子代理共享同一个并发上限（默认 8，可设 1–8）",
@@ -105,31 +105,31 @@
   },
   {
     "fact": "`wait` 要求 `agent_ids` 为 1 到 16 个不重复 ID",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:426"
-  },
-  {
-    "fact": "`wait` 要求 `timeoutMs` 为 1 到 30000 的整数",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:427"
-  },
-  {
-    "fact": "等待任一目标轮次不活跃时立即返回，`timed_out` 为 false",
     "ref": "plugins/packages/external/subagents/src/manager.ts:433"
   },
   {
+    "fact": "`wait` 要求 `timeoutMs` 为 1 到 30000 的整数",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:434"
+  },
+  {
+    "fact": "等待任一目标轮次不活跃时立即返回，`timed_out` 为 false",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:440"
+  },
+  {
     "fact": "超时回调调用 `finishWait`，以超时标记结束本次等待",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:446"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:453"
   },
   {
     "fact": "`finishWait` 用观察到的轮次快照结束等待，`timed_out` 只属于本次等待",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:446"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:453"
   },
   {
     "fact": "`publish` 按 `runNumber` 匹配等待目标，不匹配的轮次不结束等待",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:453"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:460"
   },
   {
     "fact": "`publish` 只在目标轮次结算为非活跃状态时结束等待",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:453"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:460"
   },
   {
     "fact": "`wait_agent` 观察的是调用时的轮次，打断启动新轮次后旧 wait 返回旧轮次的取消回执",
@@ -141,35 +141,35 @@
   },
   {
     "fact": "原生发送请求的 `notifyReply` 是 false",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:251"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:275"
   },
   {
     "fact": "插件不会在结果完成后自动恢复主模型生成，主聊天用 `wait_agent` 获取结果并继续自己的轮次",
-    "ref": "plugins/packages/external/subagents/README.md:52"
+    "ref": "plugins/packages/external/subagents/README.md:54"
   },
   {
     "fact": "`initialize` 加载已保存记录时，把仍活跃的记录改成 `interrupted`",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:83"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:86"
   },
   {
     "fact": "重启标记的错误文本写明观察已丢失，原生执行仍在运行",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:86"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:89"
   },
   {
     "fact": "重启后改写的记录会重新保存",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:90"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:93"
   },
   {
     "fact": "重启加载时非活跃记录保持原状态",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:86"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:89"
   },
   {
     "fact": "`isActive` 把 starting、running、closing 视为活跃",
-    "ref": "plugins/packages/external/subagents/src/model.ts:120"
+    "ref": "plugins/packages/external/subagents/src/model.ts:108"
   },
   {
     "fact": "SDK 当前没有重新附着到已有执行流或直接向生成中模型注入指令的接口",
-    "ref": "plugins/packages/external/subagents/README.md:50"
+    "ref": "plugins/packages/external/subagents/README.md:52"
   },
   {
     "fact": "`AgentStatus` 有 8 个状态：starting、running、completed、cancelled、failed、closing、closed、interrupted",
@@ -177,43 +177,43 @@
   },
   {
     "fact": "AgentSummary 含 `runNumber`、`lastInput`、`error` 与 `result` 字段",
+    "ref": "plugins/packages/external/subagents/src/model.ts:52"
+  },
+  {
+    "fact": "`Agent` 是 `AgentSummary` 的类型别名，聊天历史与实时 parts 只留在原生会话",
     "ref": "plugins/packages/external/subagents/src/model.ts:59"
   },
   {
-    "fact": "`Agent` 在摘要之外多一个 messages 快照数组",
-    "ref": "plugins/packages/external/subagents/src/model.ts:66"
-  },
-  {
-    "fact": "`summary` 去掉 messages 后返回摘要",
-    "ref": "plugins/packages/external/subagents/src/model.ts:105"
+    "fact": "`diagnostics` 只从已提交修订的 parts 派生诊断，不看助手散文",
+    "ref": "plugins/packages/external/subagents/src/model.ts:96"
   },
   {
     "fact": "`parseAgent` 拒绝 schemaVersion 不是 1 的记录",
-    "ref": "plugins/packages/external/subagents/src/model.ts:125"
+    "ref": "plugins/packages/external/subagents/src/model.ts:113"
   },
   {
     "fact": "`WaitResult` 只有 `timed_out` 与 agents 两个字段",
-    "ref": "plugins/packages/external/subagents/src/model.ts:77"
+    "ref": "plugins/packages/external/subagents/src/model.ts:68"
   },
   {
     "fact": "父会话本身是子代理且正在关闭或已有控制操作时，`spawn` 拒绝创建",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:179"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:203"
   },
   {
-    "fact": "新建子代理状态为 `starting`，`runNumber` 为 1，`lastInput` 是任务文本",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:202"
+    "fact": "新建子代理状态为 `running`，`runNumber` 为 1，`lastInput` 是任务文本",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:226"
   },
   {
     "fact": "原生创建返回已用过的会话身份时抛错",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:197"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:221"
   },
   {
-    "fact": "保存记录后调用 `launch` 在后台启动执行，立即返回摘要",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:206"
+    "fact": "保存记录后调用 `launch` 在后台启动执行，立即返回该记录",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:230"
   },
   {
     "fact": "把 `execute` 挂到后台执行，不等它完成",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:240"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:264"
   },
   {
     "fact": "`spawn_agent` 用宿主提供的调用者参与者 ID 创建子代理",
@@ -225,123 +225,123 @@
   },
   {
     "fact": "同一子代理同一时间只允许一个控制操作，已有控制操作进行中时 `command` 抛错",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:225"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:249"
   },
   {
     "fact": "运行中且 `interrupt` 为 false 时明确抛错",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:357"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:359"
   },
   {
     "fact": "interrupt 为 true 时先 `cancelExecution` 等真实结束再发新指令",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:358"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:360"
   },
   {
     "fact": "`cancelExecution` 循环请求取消直到收到确认，再等执行真正结束",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:339"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:341"
   },
   {
     "fact": "发新轮次前先查 `isProcessing`，原生仍在执行就抛错",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:362"
-  },
-  {
-    "fact": "新轮次把 `runNumber` 加 1，状态回到 `starting`，清空消息与结果",
     "ref": "plugins/packages/external/subagents/src/manager.ts:364"
   },
   {
-    "fact": "关闭已是 closed 的子代理直接返回 `summary`，不重复执行",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:403"
+    "fact": "新轮次把 `runNumber` 加 1，状态回到 `running`，清空 `result` 与 `error` 并删除 `diagnostics`",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:366"
+  },
+  {
+    "fact": "关闭已是 `closed` 的子代理直接返回该记录，不重复执行",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:410"
   },
   {
     "fact": "关闭先递归调用 `close` 关闭未关闭的子任务",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:401"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:408"
   },
   {
     "fact": "关闭运行中的执行时先把状态存为 `closing` 再取消",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:409"
-  },
-  {
-    "fact": "关闭时原生仍在执行就请求取消并每 100 毫秒轮询直到空闲",
     "ref": "plugins/packages/external/subagents/src/manager.ts:416"
   },
   {
+    "fact": "关闭时原生仍在执行就请求取消并每 100 毫秒轮询直到空闲",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:423"
+  },
+  {
     "fact": "关闭完成把状态存为 `closed` 并发布",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:418"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:425"
   },
   {
     "fact": "`close_agent` 的描述写明关闭保留会话与执行记录",
     "ref": "plugins/packages/external/subagents/src/tools.ts:44"
   },
   {
-    "fact": "`part` 事件按 messageTimestamp 整体替换消息快照",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:275"
+    "fact": "执行只等待原生发送的最终 `receipt`，不再消费 part 事件快照",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:281"
   },
   {
-    "fact": "修订号不前进的快照被拒绝",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:318"
+    "fact": "终态 committed 且有 assistant 时，按消息时间戳与 `variantIndex` 读已提交修订派生 `diagnostics`",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:300"
   },
   {
-    "fact": "观察流结束而没有终态回执时记为失败",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:269"
+    "fact": "原生发送抛错或回执 `chatId` 与子会话不符时记为失败",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:283"
   },
   {
     "fact": "终态按原生 outcome 映射：committed 与 not_persisted 取 outcome 的状态，blocked 与 consumed 记为 failed",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:289"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:288"
   },
   {
     "fact": "终态时若状态是 closing 则记为 closed",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:295"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:306"
   },
   {
     "fact": "观察失败时 `finishFailure` 把状态记为 failed 并发布",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:330"
+    "ref": "plugins/packages/external/subagents/src/manager.ts:332"
   },
   {
-    "fact": "`list` 返回指定父会话的全部子代理摘要，包括已结束的",
-    "ref": "plugins/packages/external/subagents/src/manager.ts:174"
+    "fact": "`list` 返回指定父会话的全部子代理记录，包括已结束的",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:198"
   },
   {
-    "fact": "记录存在 `subagents.sqlite`，路径在包数据目录下",
-    "ref": "plugins/packages/external/subagents/src/storage.ts:19"
+    "fact": "旧 subagents.sqlite 已退役：任务元数据存子会话专属扩展，偏好存包数据目录的 `subagents.preferences.json`",
+    "ref": "plugins/packages/external/subagents/src/storage.ts:20"
   },
   {
-    "fact": "按每页 200 条读全部记录，身份不匹配或重复时抛错",
-    "ref": "plugins/packages/external/subagents/src/storage.ts:57"
+    "fact": "`load` 取 `watchExtensions` 的首帧，只保留有父会话的原生子会话",
+    "ref": "plugins/packages/external/subagents/src/storage.ts:53"
   },
   {
-    "fact": "把详细记录与父会话列表放在同一次宿主事务 `commit` 里提交",
-    "ref": "plugins/packages/external/subagents/src/storage.ts:78"
+    "fact": "`save` 只把任务元数据经 `writeExtension` 写回子会话，`result` 只留 outcome 且 response 置 null",
+    "ref": "plugins/packages/external/subagents/src/storage.ts:59"
   },
   {
-    "fact": "用一条 promise 链串行化写操作",
-    "ref": "plugins/packages/external/subagents/src/storage.ts:70"
+    "fact": "设置写入经 `settingsWrites` promise 链串行化",
+    "ref": "plugins/packages/external/subagents/src/manager.ts:119"
   },
   {
-    "fact": "`watchParent` 用 exact-key watch 订阅父会话快照",
-    "ref": "plugins/packages/external/subagents/src/storage.ts:90"
+    "fact": "`watchParent` 经 `watchExtensions` 按 `parentChatId` 订阅父会话的子任务",
+    "ref": "plugins/packages/external/subagents/src/storage.ts:67"
   },
   {
-    "fact": "`watchAgent` 订阅单个代理的快照，记录不存在时抛错",
-    "ref": "plugins/packages/external/subagents/src/storage.ts:108"
+    "fact": "`watchAgent` 在父会话快照中找不到该 agent 时抛错",
+    "ref": "plugins/packages/external/subagents/src/storage.ts:88"
   },
   {
     "fact": "`registerService` 把 `receive` 挂到 `CHANNEL` 通道",
-    "ref": "plugins/packages/external/subagents/src/service.ts:91"
+    "ref": "plugins/packages/external/subagents/src/service.ts:99"
   },
   {
     "fact": "`receive` 先 `decodeRequest` 校验再交给 manager",
-    "ref": "plugins/packages/external/subagents/src/service.ts:75"
+    "ref": "plugins/packages/external/subagents/src/service.ts:83"
   },
   {
     "fact": "manager 由 `owner()` 懒加载创建",
-    "ref": "plugins/packages/external/subagents/src/service.ts:42"
+    "ref": "plugins/packages/external/subagents/src/service.ts:50"
   },
   {
     "fact": "`registerService` 只注册 IPC 处理器，不创建 manager",
-    "ref": "plugins/packages/external/subagents/src/service.ts:91"
+    "ref": "plugins/packages/external/subagents/src/service.ts:99"
   },
   {
     "fact": "`decodeRequest` 校验 parentChatId 为非空文本",
-    "ref": "plugins/packages/external/subagents/src/service.ts:48"
+    "ref": "plugins/packages/external/subagents/src/service.ts:56"
   },
   {
     "fact": "创建子会话用 `Tools.Chat.createNew`，不设为当前聊天，源会话配置继承自 `sourceChatId`",
@@ -349,7 +349,7 @@
   },
   {
     "fact": "`isProcessing` 用 `Tools.Chat.agentStatus` 并校验返回的 chatId 与 isProcessing 类型",
-    "ref": "plugins/packages/external/subagents/src/service.ts:22"
+    "ref": "plugins/packages/external/subagents/src/service.ts:30"
   },
   {
     "fact": "`Agents` 的调用都经 `ToolPkg.ipc.call` 发到 targetRuntime main",
@@ -380,8 +380,8 @@
     "ref": "plugins/packages/external/subagents/src/main.ts:25"
   },
   {
-    "fact": "`test_tool_call` 用 `listChats` 取 1 条聊天做只读检查",
-    "ref": "plugins/packages/external/subagents/src/main.ts:31"
+    "fact": "`test_tool_call` 用 `watchExtensions` 取首帧做只读检查，不启动模型生成",
+    "ref": "plugins/packages/external/subagents/src/main.ts:30"
   },
   {
     "fact": "子代理只由 AI 经 `spawn_agent` 创建，面板不提供手动创建入口",

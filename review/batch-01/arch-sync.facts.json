@@ -24,7 +24,7 @@
   {"fact": "跨文件迁移不宣称具有跨文件原子性，失败时布局版本不推进，同步保留原待处理操作", "ref": "docs/sync-architecture.md:7"},
   {"fact": "偏好业务值和内部 __operit_preferences_replication 字段经 Host 原子写入一起提交", "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:92"},
   {"fact": "业务提交后归档原始操作，归档可靠完成后清除 outbox；归档失败保留同一操作供后续发布，业务提交失败不能产生可导出的操作", "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:762"},
-  {"fact": "数据集锁覆盖历史收集、归档与 outbox 合并、解码、重放和提交", "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:600"},
+  {"fact": "数据集锁覆盖历史收集、归档与 outbox 合并、解码、重放和提交", "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:614"},
   {"fact": "整段会话删除使用保留的 SQL 事务操作，历史行删除、删除事实与接收凭据在同一事务提交", "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:379"},
   {"fact": "删除操作载荷保留在 sync_sql_deletions，持久化生命周期查询使用随 SQL 快照传输的 sync_sql_versions 中的 delete:chats，不依赖 Space 成员或 Binding；对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段", "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:371"},
   {"fact": "数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行", "ref": "core/crates/persistence/store/src/db/AppDatabase.rs:1446"},

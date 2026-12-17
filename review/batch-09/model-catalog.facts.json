@@ -165,7 +165,7 @@
   },
   {
     "fact": "目录保存在设备本地 runtime/cache/models_dev，不参与 Space 同步（已由代码验证）",
-    "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:383"
+    "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:387"
   },
   {
     "fact": "启动时在后台检查，运行期间每小时检查一次，已下载目录超过 24 小时会更新（已由代码验证）",

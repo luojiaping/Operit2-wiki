@@ -361,7 +361,7 @@
   },
   {
     "fact": "插件 SDK 的发送与取消入口只有 sendMessage、sendMessageStreaming、cancel 三个方法",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:487"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:525"
   },
   {
     "fact": "startTurn、waitTurn、cancelTurn、finishSequence 与回调式流不在当前作者契约内",
@@ -369,23 +369,23 @@
   },
   {
     "fact": "发送契约的 Rust 权威实现在 core/crates/plugin/sdk/src/js_sdk/chat.rs，TypeScript 导出在 plugins/types/v201/chat.d.ts",
-    "ref": "plugins/types/v201/chat.d.ts:213"
+    "ref": "plugins/types/v201/chat.d.ts:229"
   },
   {
     "fact": "kind: \"submit\" 保留原文、全部附件与显式可空的回复目标",
-    "ref": "plugins/types/v201/chat.d.ts:194"
+    "ref": "plugins/types/v201/chat.d.ts:210"
   },
   {
     "fact": "submit 的 turn 在执行与仅做真实用户持久化之间二选一",
-    "ref": "plugins/types/v201/chat.d.ts:203"
+    "ref": "plugins/types/v201/chat.d.ts:219"
   },
   {
     "fact": "kind: \"continue\" 指向已提交的用户时间戳与显式参与者，不能重发文本、附件或回复目标",
-    "ref": "plugins/types/v201/chat.d.ts:213"
+    "ref": "plugins/types/v201/chat.d.ts:229"
   },
   {
     "fact": "每次 continue 必须带 summaryPolicy，取值为 \"defer\" 或 \"after_reply\"",
-    "ref": "plugins/types/v201/chat.d.ts:213"
+    "ref": "plugins/types/v201/chat.d.ts:229"
   },
   {
     "fact": "两种 summaryPolicy 都抑制回复前与回复中的自动摘要",
@@ -421,7 +421,7 @@
   },
   {
     "fact": "part 事件是该消息完整有序 part 列表的原子替换，不是文本增量",
-    "ref": "plugins/types/v201/chat.d.ts:241"
+    "ref": "plugins/types/v201/chat.d.ts:257"
   },
   {
     "fact": "每次发送的快照内容与元数据计费上限为 8 MiB，超限显式拒绝观察",

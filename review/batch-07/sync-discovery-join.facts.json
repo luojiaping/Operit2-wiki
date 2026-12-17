@@ -101,7 +101,7 @@
   },
   {
     "fact": "Flutter 应用在 iOS 与 macOS 上声明 `_operit-link._tcp` 与本地网络权限说明",
-    "ref": "apps/flutter/app/ios/Runner/Info.plist:99"
+    "ref": "apps/flutter/app/ios/Runner/Info.plist:100"
   },
   {
     "fact": "`ServiceDiscovery` 日志记录所选的原生浏览接口、已解析地址与端口、守护进程错误、广播与扫描总数",
@@ -257,7 +257,7 @@
   },
   {
     "fact": "routeKind 取值为 Target、SpaceRoute、SpaceBinding、BindingWatch { generation } 四种",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1017"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1054"
   },
   {
     "fact": "peer/dispatch.rs 在 Call、Watch、Push Open 的标准请求 args 中编码完整的 `RoutedCoreRequest`",

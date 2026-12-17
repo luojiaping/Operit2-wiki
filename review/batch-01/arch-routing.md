@@ -69,14 +69,14 @@ Binding key 从请求 args 的声明字段读取：`bindingKey` 缺失、为空�
 ### 转发外层：RoutedCoreRequest
 
 现有 CoreCallRequest、CoreWatchRequest、CorePushRequest、CoreEvent 和 CorePushItem 保持不变，转发只在 args 中嵌入路由外层。（core/crates/node/runtime/src/peer/dispatch.rs:1）
-实际序列化契约是六字段的 `RoutedCoreRequest<T>`，含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。（core/crates/foundation/link/src/protocol.rs:1036）
+实际序列化契约是六字段的 `RoutedCoreRequest<T>`，含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。（core/crates/foundation/link/src/protocol.rs:1073）
 peer/dispatch.rs 的 `encodeRouted` 用完整的 `RoutedCoreRequest<T>` 编码请求。（core/crates/node/runtime/src/peer/dispatch.rs:20）
-`payload` 是原 Link 请求，外层不另带聊天 id、绑定键、环境 id、文件路径或 Host 配置。（core/crates/foundation/link/src/protocol.rs:1040）
+`payload` 是原 Link 请求，外层不另带聊天 id、绑定键、环境 id、文件路径或 Host 配置。（core/crates/foundation/link/src/protocol.rs:1077）
 
 请求路径是 origin → 下一跳 → … → 目标 CoreNode，每跳由 `forwardCall`、`forwardWatch` 或 `forwardPush` 向下一跳提交。（core/crates/node/runtime/src/route_forwarding.rs:134、core/crates/node/runtime/src/route_forwarding.rs:159、core/crates/node/runtime/src/route_forwarding.rs:170）
 响应沿正在等待的逐跳调用链返回，Watch 生命周期消息用 `CoreRequestId`，Push 用 `pushId` 和有序 `sequence`，不建立第二套流身份。（core/crates/foundation/link/README.md:61）
 
-routeKind 有四种：`Target` 使用目标节点的本地对象地址，`SpaceRoute` 使用注解生成的 Space 地址，`SpaceBinding` 由接入 Router 解析 Binding 后按 SpaceRoute 继续执行，`BindingWatch`（带 `generation`）标识已解析的 Binding watch 段并跨全部跳保留 Binding 代次。（core/crates/foundation/link/src/protocol.rs:1020、core/crates/foundation/link/src/protocol.rs:1022、core/crates/foundation/link/src/protocol.rs:1025、core/crates/foundation/link/src/protocol.rs:1027）
+routeKind 有四种：`Target` 使用目标节点的本地对象地址，`SpaceRoute` 使用注解生成的 Space 地址，`SpaceBinding` 由接入 Router 解析 Binding 后按 SpaceRoute 继续执行，`BindingWatch`（带 `generation`）标识已解析的 Binding watch 段并跨全部跳保留 Binding 代次。（core/crates/foundation/link/src/protocol.rs:1057、core/crates/foundation/link/src/protocol.rs:1059、core/crates/foundation/link/src/protocol.rs:1062、core/crates/foundation/link/src/protocol.rs:1064）
 逐跳只递减 `ttl`，originNodeId、最终 targetNodeId 和 routeKind 保留，并处理成员资格与撤销校验。（core/crates/node/runtime/src/CoreNodeRouter.rs:752）
 路由元数据只在创建操作时提交；已打开的流保持所属会话和路由。（core/crates/foundation/link/README.md:58）
 
@@ -121,7 +121,7 @@ device-net-routing-distribution.md 只讲设备网络的路由与分发，不定
 Call：每一跳向下一跳发起一个下游 call 并等待结果，目标节点校验入站路由后把原始 `CoreCallRequest` 交给本地执行，响应沿原调用栈逐跳返回。（core/crates/node/runtime/src/route_forwarding.rs:134）
 
 Watch：每一跳经 `forwardWatch` 把订阅交给本跳 `WatchDistribution` 分发器，下游 `CoreEvent` 流返回给上游；未到达目标节点时继续 `forwardWatch`。（core/crates/node/runtime/src/route_forwarding.rs:159、core/crates/node/runtime/src/watch_distribution.rs:26）
-普通 routed watch 按目标节点逐跳转发，不经 Binding；Binding watch 走 `watchBindingFlow`，按当前 owner 分段打开物理订阅，已解析段的 routeKind 为 `BindingWatch`（带 `generation`）。（core/crates/node/runtime/src/CoreNodeRouter.rs:1339、core/crates/foundation/link/src/protocol.rs:1027）
+普通 routed watch 按目标节点逐跳转发，不经 Binding；Binding watch 走 `watchBindingFlow`，按当前 owner 分段打开物理订阅，已解析段的 routeKind 为 `BindingWatch`（带 `generation`）。（core/crates/node/runtime/src/CoreNodeRouter.rs:1339、core/crates/foundation/link/src/protocol.rs:1064）
 
 Push：路由在打开时固定目标 session（`CoreNodePushTarget`），同一 `pushId` 内 `nextSequence` 必须连续递增，关闭时关闭下游 session。（core/crates/node/runtime/src/CoreNodeRouter.rs:60）
 
@@ -210,7 +210,7 @@ HTTP、WebSocket、TCP 监听共用同一 `networkServers` 注册表。（core/c
 
 ## 关键符号
 
-- `RoutedCoreRequest<T>` — 实际序列化类型，六字段：spaceId、originNodeId、targetNodeId、ttl、routeKind、payload（core/crates/foundation/link/src/protocol.rs:1036）
+- `RoutedCoreRequest<T>` — 实际序列化类型，六字段：spaceId、originNodeId、targetNodeId、ttl、routeKind、payload（core/crates/foundation/link/src/protocol.rs:1073）
 - `CoreNodeRouter` — 本地请求入口与逐跳转发器（core/crates/node/runtime/src/CoreNodeRouter.rs:68）
 - `WatchDistribution` — 已选路径上的共享 Watch 分发器，`forwardWatch` 的下游打开入口（core/crates/node/runtime/src/watch_distribution.rs:26、core/crates/node/runtime/src/route_forwarding.rs:159）
 - `CoreSpaceTopologyRecord` — 每节点发布的邻接与链路质量记录（core/crates/persistence/store/src/CoreSpaceStore.rs:117）
@@ -237,7 +237,7 @@ HTTP、WebSocket、TCP 监听共用同一 `networkServers` 注册表。（core/c
 1. 本地 App 把请求交给本机 `CoreNodeRouter`。（core/crates/application/core/README.md:21）
 2. 生成路由表按注解声明判断请求类型：未命中为 `GeneratedCoreRoute::Local`，标注 Binding 的请求读取 key 得到目标 CoreNode。（core/crates/node/runtime/build.rs:428）
 3. CoreNodeRouter 用 Dijkstra 加权路由选出第一跳。（core/crates/persistence/store/src/CoreSpaceStore.rs:1077）
-4. CoreNodeRouter 把请求包进 `RoutedCoreRequest<T>` 外层发往第一跳。（core/crates/foundation/link/src/protocol.rs:1032）
+4. CoreNodeRouter 把请求包进 `RoutedCoreRequest<T>` 外层发往第一跳。（core/crates/foundation/link/src/protocol.rs:1069）
 5. 每一跳校验 `spaceId` 与上一跳、origin、target 的成员资格。（core/crates/node/runtime/src/CoreNodeRouter.rs:807）
 6. 每一跳向下一跳发起下游 call 并等待结果。（core/crates/node/runtime/src/route_forwarding.rs:134）
 7. 目标节点校验入站路由后，把原始 CoreCallRequest 交给本地执行。（core/crates/node/runtime/src/CoreNodeRouter.rs:2014）

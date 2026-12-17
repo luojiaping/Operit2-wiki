@@ -62,7 +62,7 @@ Git tag 在版本号前加 `v`，例如 `v2.0.0-preview.1`、v2.0.0-rc.1、`v2.0
 
 CLI 用 Cargo 包版本作为 `cliVersion`。`apps/cli/src/cli/mod.rs:1587`
 
-App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:993`
+App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:979`
 
 Flutter 平台版本在 `apps/flutter/app/pubspec.yaml` 中为 `major.minor.patch+buildNumber`，当前 Flutter 平台版本为 `2.0.0+71`。`tools/release/build_release.py:457` `apps/flutter/app/pubspec.yaml:19`
 

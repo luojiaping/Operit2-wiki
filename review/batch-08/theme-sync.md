@@ -18,10 +18,10 @@ date: 2026-11-11
 
 - `themes` — ToolPkg manifest 声明多个主题模板。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:802`
 - `ToolPkgArchiveParser::readThemeTemplates` — 通过普通 ToolPkg manifest 解析器枚举模板并校验资源。`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:37`
-- `previewToolPkgTheme` — 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1390`
+- `previewToolPkgTheme` — 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1396`
 - `ThemeTemplateService` — 把模板图片和字体复制到外观资源池并创建独立配置。`apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42`
 - ThemeConfigManager 的 `create` — 创建独立外观配置。`apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491`
-- `apply` — 选中新创建的外观配置。`core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:211`
+- `apply` — 选中新创建的外观配置。`core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:270`
 - `themePaletteJson` — 可选的完整明暗配色外观字段。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:1133`
 - `Tools.Storage.dataStore` — 暴露 Rust PreferencesDataStore 的插件偏好入口。`tools/tests/plugin_storage_types.ts:33`
 - `withSchema` — 为每个版本声明一个可移植规则数组。`core/crates/plugin/sdk/src/js_sdk/storage_facade.rs:261`
@@ -34,7 +34,7 @@ date: 2026-11-11
 - `applyDeclaredOperations` — 重放一个数据集并提交业务状态。`core/crates/persistence/store/src/PreferenceMerge.rs:484`
 - `rewriteReferences` — 按规范身份映射重写已声明引用。`core/crates/persistence/store/src/PreferenceMerge.rs:696`
 - `resolveIdentity` — 沿别名映射传递解析身份。`core/crates/persistence/store/src/PreferenceMerge.rs:882`
-- 主入口（外观创建）：`previewToolPkgTheme` → `ThemeTemplateService` → ThemeConfigManager 的 `create` 和 `apply`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1390` `apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42` `apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491`
+- 主入口（外观创建）：`previewToolPkgTheme` → `ThemeTemplateService` → ThemeConfigManager 的 `create` 和 `apply`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1396` `apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42` `apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491`
 - 主入口（偏好合并）：`applyOperations` 接受 history 与 incoming 操作，返回引用映射或错误字符串。`core/crates/persistence/store/src/PreferenceMerge.rs:425`
 - 数据流向（外观）：模板 → 复制到外观资源池 → 独立配置 → Space 同步。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:128`
 - 数据流向（偏好）：`Tools.Storage.dataStore` 的写操作进入与 Rust 偏好管理器相同的 Space 合并执行器。`tools/tests/plugin_storage_types.ts:33`
@@ -58,10 +58,10 @@ date: 2026-11-11
 - `ToolPkgArchiveParser::readThemeTemplates` 通过普通 ToolPkg manifest 解析器枚举模板，再调用 `validate_declared_theme_templates` 校验其资源；没有 `themes` 的普通包返回空集合。`core/crates/plugin/theme/README.md:8`
 - `normalize_draft` 按视觉 schema 展开编辑态默认值；`parse_theme` 校验完整视觉状态；显式非法值、未知视觉字段、远程资源路径及非法九宫格切片会报错。`core/crates/plugin/theme/README.md:7`
 - Rust operit-plugin-theme 为每个模板检查资源存在性、实际大小、视觉关系、PNG/JPEG 解码、受限静态 SVG、九宫格像素范围及静态 TrueType 字体结构；`ValidatedThemeTemplate` 和 `ThemeValidationReceipt` 只表示对应模板的渲染校验结果，trust 为 Untrusted。`core/crates/plugin/theme/README.md:10`
-- 选择模板后，`previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1390`
+- 选择模板后，`previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1396`
 - `ThemeTemplateService` 将模板图片和字体复制到既有 runtime/data/user_assets/theme 资源池，把包内相对引用替换为外观资源引用。`apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42` `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:130`
 - 再通过原有 ThemeConfigManager 的 `create` 和 `apply` 创建并选中独立配置。`apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491`
-- 创建不会修改继承来源或此前选中的命名配置。`core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:67`
+- 创建不会修改继承来源或此前选中的命名配置。`core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:126`
 - 完整明暗配色作为可选的 `themePaletteJson` 外观字段保存；用户重新选择配色时清除完整配色，使用原有种子配色逻辑。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:1133`
 - 配置和复制后的资源沿用原有 Space 同步。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:128`
 - 后续渲染读取配置与外观资源，不再依赖来源插件是否安装，也不会随来源模板更新而改写配置。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:128`
@@ -137,7 +137,7 @@ date: 2026-11-11
 - `validate_declared_theme_templates` — 校验已声明主题模板的资源。`core/crates/plugin/theme/src/toolpkg.rs:117`
 - `export_toolpkg_from_theme_transfer` — 从主题传输导出包含模板的普通 ToolPkg。`core/crates/plugin/theme/src/export.rs:228`
 - packageManager 的 `getToolPkgContainerRuntimes` — 动态读取模板来源。`apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:53`
-- `previewToolPkgTheme` — 读取当前注册包并返回规范化视觉 JSON 与资源。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1390`
+- `previewToolPkgTheme` — 读取当前注册包并返回规范化视觉 JSON 与资源。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1396`
 - `ThemeTemplateService` — 复制模板图片和字体到外观资源池。`apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42`
 - ThemeConfigManager 的 `create` — 创建独立外观配置。`apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491`
 - `themePaletteJson` — 可选的完整明暗配色外观字段。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:1133`
@@ -184,7 +184,7 @@ date: 2026-11-11
 
 1. 用户新建外观配置，选择默认外观、当前外观、继承已有配置，或已安装 ToolPkg 声明的模板。`apps/flutter/app/lib/ui/features/settings/appearance/ThemeCreationDialog.dart:527`
 2. 模板来源每次打开新建对话框时通过 packageManager 的 `getToolPkgContainerRuntimes` 动态读取。`apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:53`
-3. `previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1390`
+3. `previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1396`
 4. `ThemeTemplateService` 把模板图片和字体复制到 runtime/data/user_assets/theme 资源池，把包内相对引用替换为外观资源引用。`apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42` `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:130`
 5. ThemeConfigManager 的 `create` 和 `apply` 创建并选中独立配置。`apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491`
 6. 配置和复制后的资源沿用原有 Space 同步；后续渲染不再依赖来源插件是否安装。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:128`
@@ -207,7 +207,7 @@ date: 2026-11-11
 - `apps/flutter/app/lib/ui/theme/OperitTheme.dart`（2142 行）
 - `apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart`（201 行）
 - `apps/flutter/packages/operit_ui/lib/src/assets/theme_asset_resolver.dart`（585 行）
-- `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（780 行）
+- `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（790 行）
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3102 行）
 - `core/crates/persistence/store/src/PluginDataStore.rs`（180 行）
 - `core/crates/persistence/store/src/PluginPreferenceSchema.rs`（172 行）
@@ -226,9 +226,9 @@ date: 2026-11-11
 - `core/crates/plugin/theme/src/export.rs`（288 行）
 - `core/crates/plugin/theme/src/lib.rs`（564 行）
 - `core/crates/plugin/theme/src/toolpkg.rs`（284 行）
-- `core/crates/runtime/application/src/core/application/OperitApplication.rs`（1589 行）
+- `core/crates/runtime/application/src/core/application/OperitApplication.rs`（1595 行）
 - `core/crates/runtime/application/src/data/preferences/PreferenceSpaceMerge.rs`（1274 行）
-- `core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs`（506 行）
+- `core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs`（582 行）
 - `core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs`（964 行）
 - `core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs`（195 行）
 - `core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs`（6322 行）
