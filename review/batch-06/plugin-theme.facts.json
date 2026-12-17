@@ -157,7 +157,7 @@
  },
  {
   "fact": "选择模板后，`previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源",
-  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1378"
+  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1390"
  },
  {
   "fact": "`ThemeTemplateService` 将模板图片和字体复制到既有 runtime/data/user_assets/theme 资源池，把包内相对引用替换为外观资源引用",

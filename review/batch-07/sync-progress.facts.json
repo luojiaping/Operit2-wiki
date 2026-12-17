@@ -540,8 +540,8 @@
     "ref": "core/crates/node/runtime/src/peer/space_join.rs:1306"
   },
   {
-    "fact": "2026-11-11 v14 实际界面反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）时间为 01:25–01:29（Asia/Shanghai），两端均重新构建并启动，构建生成的协议版本均为 14；当前协议账本最新为 v47。",
-    "ref": "core/peer-protocol.json:188"
+    "fact": "2026-11-11 v14 实际界面反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）时间为 01:25–01:29（Asia/Shanghai），两端均重新构建并启动，构建生成的协议版本均为 14；当前协议账本最新为 v48。",
+    "ref": "core/peer-protocol.json:192"
   },
   {
     "fact": "2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：Mac 新建并切换身份 Mac-to-iOS-v14，iOS 新建并切换第三个未命名身份。",

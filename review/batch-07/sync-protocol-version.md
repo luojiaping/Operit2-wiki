@@ -16,7 +16,7 @@ date: 2026-11-11
 - `core/peer-protocol.json` 是协议版本记录，构建校验当前指纹与最后一条记录一致。`core/crates/node/runtime/build_support/peer_protocol.rs:28`
 - 构建递归扫描 runtime application 源码树，仅收集带路由注解的方法契约。`core/crates/node/runtime/build.rs:68`
 - 指纹输入只有注解路由声明与签名集合，不做全文扫描。`core/crates/node/runtime/build.rs:25`
-- 最新协议版本为 `version` 47。`core/peer-protocol.json:188`
+- 最新协议版本为 `version` 48。`core/peer-protocol.json:192`
 - 协议版本不匹配返回 `PEER_PROTOCOL_MISMATCH`。`core/crates/node/runtime/src/PeerProtocol.rs:13`
 - 缺少协议声明返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`core/crates/node/runtime/src/PeerProtocol.rs:14`
 - 同步总览见 [[sync-overview|同步总览：Space 持久化同步]]。`core/crates/node/runtime/src/PeerProtocol.rs:1`
@@ -25,8 +25,8 @@ date: 2026-11-11
 
 - `core/peer-protocol.json` — 协议版本记录，构建校验当前指纹与最后一条记录一致。`core/crates/node/runtime/build_support/peer_protocol.rs:28`
 - `operit_core_route` — 构建只提取带此注解的方法签名与路由元数据。`core/crates/node/route-macros/src/lib.rs:101`
-- `revisions` — 版本与 hash 的历史记录，共 47 条。`core/peer-protocol.json:2`
-- 最新记录为 `version` 47，hash 为 `228b654ec35676fe4c3693a55b54bc03c461cbb2f16e696585e74daf66f9b31c`。`core/peer-protocol.json:188`
+- `revisions` — 版本与 hash 的历史记录，共 48 条。`core/peer-protocol.json:2`
+- 最新记录为 `version` 48，hash 为 `95bca676a1ecf57afe7937ebffc2b225d7e8ef2724fb34f9f77cb1c3a770909c`。`core/peer-protocol.json:192`
 - `operit-peer-session-fragments-v1` — 认证会话分块标识，是指纹的固定输入。`core/crates/node/runtime/build_support/peer_protocol.rs:9`
 - `maxMessageBytes` — 逻辑载荷预算，物理会话帧可以更小并走认证分块。`core/crates/node/runtime/src/RuntimePeerService.rs:56`
 - `PEER_PROTOCOL_MISMATCH` — 协议版本不匹配时返回的错误。`core/crates/node/runtime/src/PeerProtocol.rs:13`
@@ -73,7 +73,7 @@ date: 2026-11-11
 ## 关键符号
 
 - `operit_core_route` — 构建只提取带此注解的方法签名与路由元数据。`core/crates/node/route-macros/src/lib.rs:101`
-- `revisions` — 版本与 hash 的历史记录，共 47 条。`core/peer-protocol.json:2`
+- `revisions` — 版本与 hash 的历史记录，共 48 条。`core/peer-protocol.json:2`
 - `operit-peer-session-fragments-v1` — 认证会话分块标识，是指纹的固定输入。`core/crates/node/runtime/build_support/peer_protocol.rs:9`
 - `maxMessageBytes` — 逻辑载荷预算，物理帧可以更小。`core/crates/node/runtime/src/RuntimePeerService.rs:56`
 - `$peer.session` 的 `data` — 认证会话分块的发送信封。`core/crates/node/runtime/src/peer/crypto.rs:303`
@@ -107,7 +107,7 @@ date: 2026-11-11
 ## 来源
 
 - `docs/link-access-architecture.md`（26 行，概念文档：软件发布版本与通信协议版本独立、Core 与 Edge 依据独立协议版本判断兼容性）
-- `core/peer-protocol.json`（192 行，协议版本账本：47 条 revisions，最新 version 47）
+- `core/peer-protocol.json`（196 行，协议版本账本：48 条 revisions，最新 version 48）
 - `core/crates/node/runtime/build.rs`（705 行，路由扫描与签名/元数据收集、指纹输入编码）
 - `core/crates/node/runtime/build_support/peer_protocol.rs`（68 行，指纹计算、账本校验、版本常量生成）
 - `core/crates/node/runtime/src/PeerProtocol.rs`（133 行，兼容判断与错误码、指纹不嵌入消息）

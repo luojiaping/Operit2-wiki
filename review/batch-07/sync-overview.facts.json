@@ -17,7 +17,7 @@
   },
   {
     "fact": "对端按原始操作与接收凭据经数据集解码与重放计划、原子提交后通知。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1206"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1207"
   },
   {
     "fact": "`SpacePersistenceSyncService` 管授权、交换、分页、Blob 与调度。",
@@ -185,11 +185,11 @@
   },
   {
     "fact": "同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1308"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1320"
   },
   {
     "fact": "数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行。",
-    "ref": "core/crates/persistence/store/src/db/AppDatabase.rs:1413"
+    "ref": "core/crates/persistence/store/src/db/AppDatabase.rs:1446"
   },
   {
     "fact": "启动恢复当前会话时，持久化选中的会话仍存在才打开它；不存在则无条件清空持久化选择。",

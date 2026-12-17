@@ -261,7 +261,7 @@
   },
   {
     "fact": "摘要失败经 `checkSummaryAfterReply` 只上报而不改变已完成发送的结果，已提交的消息保留；摘要后没有自动 continuation",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:916"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:917"
   },
   {
     "fact": "两种模式共用一次准入与已有的 `startUserMessage` 管线",
@@ -277,15 +277,15 @@
   },
   {
     "fact": "Flutter 引导目前仅支持文本，附件或回复目标会被拒绝且不清空草稿",
-    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2518"
+    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2519"
   },
   {
     "fact": "Flutter 的 Guide current conversation 调用内部 `steerMessage`（`chatId`、`messageText`）Core 路由",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1060"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1055"
   },
   {
     "fact": "Flutter 的 Interrupt and send 是唯一有意组合 `cancelMessage` 与新普通发送的 composer 动作",
-    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2584"
+    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2585"
   },
   {
     "fact": "引导不是第二次普通发送，也不获取另一个执行租约，只把文本入队到活动轮次",
@@ -293,11 +293,11 @@
   },
   {
     "fact": "活动聊天轮次拥有共享 FIFO 收件箱，provider 在已完成的工具结果之后、开始下一个模型请求之前查看该收件箱",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2615"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2607"
   },
   {
     "fact": "引导不取消在途的 provider 请求或工具调用，也不自己消费收件箱，provider 只查看待处理条目",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:273"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:272"
   },
   {
     "fact": "在已完成物理响应边界，外层聊天轮次提交当前助手段，再逐条抽干并持久化每条引导条目为各自可见的用户消息",
@@ -305,7 +305,7 @@
   },
   {
     "fact": "多条引导条目按 FIFO 顺序恰好消费一次，截止后到达的条目留给下一段",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:326"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:325"
   },
   {
     "fact": "最终回执仍标识原始用户提交，同时返回最终助手修订",
@@ -313,15 +313,15 @@
   },
   {
     "fact": "空的最终收件箱会原子关闭，之后的引导请求收到错误而不是被滞留在已完成的轮次中",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:326"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:325"
   },
   {
     "fact": "取消关闭收件箱且只丢弃尚未提交的条目",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:346"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:345"
   },
   {
     "fact": "该 Flutter/Core 控制路由不是新的插件 SDK 方法",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1060"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1055"
   },
   {
     "fact": "part 标识 markdown、thinking、工具调用、工具结果与 status，工具身份与属性已结构化",
@@ -457,7 +457,7 @@
   },
   {
     "fact": "手动摘要插入以不带显式执行 participant 的选项解析配置并调用摘要模型，用户消息处也可插入",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1708"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1703"
   },
   {
     "fact": "共享 JavaScript 运行时为每个待处理 Promise 反应经 `retainCallReference` 保留一次调用引用，主钩子完成可返回 Consume 而这些反应让会话保持分离",
@@ -488,8 +488,8 @@
     "ref": "core/crates/runtime/application/src/core/chat/AIMessageManager.rs:721"
   },
   {
-    "fact": "最终回复后 Core 检查已配置的摘要阈值：单参与者用持久化聊天窗口（同发送前检查），多参与者才刷新会话窗口并检查每个已配置模型的阈值，超阈值调度规范摘要任务且 `autoContinue` 为 false",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:963"
+    "fact": "最终回复后 Core 检查已配置的摘要阈值：单参与者用实时聊天窗口（contextWindowSize：实时估算大于 0 时取实时值、否则取持久化窗口，与发送前检查同口径），多参与者才刷新会话窗口并检查每个已配置模型的阈值，超阈值调度规范摘要任务且 `autoContinue` 为 false",
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:965"
   },
   {
     "fact": "该 API 的配置与历史策略类型只声明通用 participant 策略，不含角色卡群组概念",

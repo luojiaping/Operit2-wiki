@@ -64,8 +64,8 @@ date: 2026-11-11
 ### 会话删除是终态
 
 - 整段会话删除使用保留的 SQL 事务操作，历史行删除、删除事实与接收凭据在同一事务提交（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:372`）。
-- 删除操作载荷保留在 `sync_sql_deletions`，持久化生命周期查询使用随 SQL 快照传输的 `sync_sql_versions` 中的 `delete:chats`，不依赖 Space 成员或 Binding；对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:367`、`core/crates/persistence/store/src/db/AppDatabase.rs:1365`）。
-- 数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行（`core/crates/persistence/store/src/db/AppDatabase.rs:1413`）。
+- 删除操作载荷保留在 `sync_sql_deletions`，持久化生命周期查询使用随 SQL 快照传输的 `sync_sql_versions` 中的 `delete:chats`，不依赖 Space 成员或 Binding；对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:367`、`core/crates/persistence/store/src/db/AppDatabase.rs:1398`）。
+- 数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行（`core/crates/persistence/store/src/db/AppDatabase.rs:1446`）。
 - 退出后删除、重新加入也遵守删除规则（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:364`）。
 
 ### 日志、待应用记录与内存边界
@@ -141,7 +141,7 @@ date: 2026-11-11
 - `Transaction.rs` — 事务模型的实现入口（`core/crates/persistence/store/src/lib.rs:23`）
 - `receive_state.json` — 已退休的待应用记录账本，旧文件与 `pending` 目录 仅供首次迁移读取，提交后清理（`core/crates/persistence/store/src/SyncOperationStore.rs:1875`、`core/crates/persistence/store/src/SyncOperationStore.rs:1882`）
 - `transactions.sqlite` — 生产日志数据库（`core/crates/persistence/store/src/transaction/Journal.rs:21`）
-- `sync_sql_deletions` — 删除操作载荷的保留表（`core/crates/persistence/store/src/db/AppDatabase.rs:1365`）
+- `sync_sql_deletions` — 删除操作载荷的保留表（`core/crates/persistence/store/src/db/AppDatabase.rs:1398`）
 - `__operit_preferences_replication` — 偏好内部复制字段，保存初始值导入标记、来源 epoch/序号、逻辑时间、已应用指纹及待归档 outbox（`core/crates/persistence/store/src/PreferencesDataStore.rs:92`）
 - `PeerProtocol::VERSION` — 连接与业务同步统一使用它判断兼容性；同步收据没有独立版本（`core/crates/node/runtime/src/NodeSpaceService.rs:533`）
 - `correctionPlans` — 生成完整校正计划，内容相同时失败清单、`pending` 或 `skipped` 原文仍触发（`core/crates/node/runtime/src/SyncConsistency.rs:135` `core/crates/node/runtime/src/SyncConsistency.rs:158`）
@@ -177,7 +177,7 @@ date: 2026-11-11
 - core/crates/persistence/store/src/transaction/Journal.rs（506 行，节选已读）
 - core/crates/persistence/store/src/transaction/PreferenceOwner.rs（680 行，节选已读）
 - core/crates/persistence/store/src/sync/SqlChatSyncStore.rs（1613 行，节选已读）
-- core/crates/persistence/store/src/db/AppDatabase.rs（1617 行，节选已读）
+- core/crates/persistence/store/src/db/AppDatabase.rs（1650 行，节选已读）
 - core/crates/persistence/store/src/repository/ChatHistoryManager.rs（2110 行，节选已读）
 - core/crates/persistence/store/src/lib.rs（93 行，全文已读）
 

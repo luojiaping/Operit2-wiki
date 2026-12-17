@@ -21,7 +21,7 @@ Operit2 当前处于 `Preview Release` 阶段（`README.md:4`）。
 - `2.0.0-preview.1` — 预览版版本号形式（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1851`）
 - `v2.0.0-preview.1` — 对应的 Git tag（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707`）
 - `cliVersion` — CLI 暴露的 Cargo package version（`apps/cli/src/cli/mod.rs:1587`）
-- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:992`）
+- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:993`）
 - build number — Flutter 平台包元数据，App/full 构建成功后加 1（`BUILDING.md:462`）
 - `OPERIT_ARM64_WASM` — 构建配置，默认 OFF（`tools/runtime/linux/arm64/build.sh:29`）
 - GithubReleaseUtil.rs — 更新器的实现文件（`core/crates/foundation/util/src/GithubReleaseUtil.rs:21`）
@@ -143,7 +143,7 @@ RELEASE_SPEC.md 没有写明版本的支持期限；它定义了分支、候选�
 - `2.0.0-preview.1` — 预览版版本号形式（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1851`）
 - `v2.0.0-preview.1` — 对应的 Git tag（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707`）
 - `cliVersion` — CLI 暴露的 Cargo package version（`apps/cli/src/cli/mod.rs:1587`）
-- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:992`）
+- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:993`）
 - `buildNumber` — Flutter 平台包元数据（`tools/release/build_release.py:457`）
 - `OPERIT_ARM64_WASM` — 构建配置，默认 OFF（`tools/runtime/linux/arm64/build.sh:29`）
 - GithubReleaseUtil.rs — 更新器的实现文件（`core/crates/foundation/util/src/GithubReleaseUtil.rs:21`）
@@ -168,6 +168,6 @@ RELEASE_SPEC.md 没有写明版本的支持期限；它定义了分支、候选�
 
 - `README.md`（265 行）
 - `tools/release/RELEASE_SPEC.md`（25 行）
-- `BUILDING.md`（1000 行）
+- `BUILDING.md`（1008 行）
 - `core/crates/foundation/util/src/GithubReleaseUtil.rs`（1867 行）
 - `apps/cli/src/cli/mod.rs`（2185 行）

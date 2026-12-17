@@ -42,7 +42,7 @@ date: 2026-11-11
 - `tool_display` 宏遇到未知的 `result` 取值时返回编译错误 `unknown result renderer`。`core/crates/plugin/sdk-macros/src/lib.rs:106`
 - 插件工具的 `display` 是 `PackageTool` 的可选字段，类型为 `Option<ToolDisplayDeclaration>`。`core/crates/plugin/sdk/src/package.rs:127`
 - 条件状态 `ToolPackageState` 的工具列表同样是 `Vec<PackageTool>`，与普通工具共用同一 `display` 声明格式。`core/crates/plugin/sdk/src/package.rs:125` `core/crates/plugin/sdk/src/package.rs:115`
-- 没有 `display` 的工具使用通用展示。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:472`
+- 没有 `display` 的工具使用通用展示。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:477`
 - 非法的 `display` 声明使元数据加载返回错误，不会静默丢弃对应工具。`core/crates/plugin/sdk/src/js_sdk/tool_display.rs:105`
 - Core 从当前运行时的有效插件声明读取展示信息，不向其他身份、节点或 Host 查询展示信息。`core/crates/tool/services/src/tools/AIToolHandler.rs:671`
 
@@ -58,7 +58,7 @@ date: 2026-11-11
 ### 标签、图标与结果视图的选择
 
 - 客户端解析 `label` 时依次选择完整语言标签、语言代码、`default`、`en`、首个声明文本。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:165`
-- 没有声明文本时显示原始工具名。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:472`
+- 没有声明文本时显示原始工具名。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:477`
 - Rust 侧 `ToolResultRenderer` 用 `#[serde(other)]` 把未知值反序列化为 `Text`。`core/crates/plugin/sdk/src/js_sdk/tool_display.rs:12`
 - `resultRenderer` 缺省或未知值时，Flutter 侧回退为通用文本视图 `ToolResultRenderer.text`。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:156`
 - Flutter 不根据工具名、返回值的 __type 或对象是否含有某些字段自动选择结果视图，只按声明的 `resultRenderer` 选择。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:330`
@@ -75,8 +75,8 @@ date: 2026-11-11
 - 目录数据来自执行 Host 返回的数据，不扫描 Flutter 所在设备。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:391`
 - 声明为文件差异视图的工具还可以使用显式 `<file-diff>` 协议。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:417`
 - 实时工具调用的展示声明附加在 Markdown XML 事件的 `display` 属性中。`core/crates/tool/services/src/tools/AIToolHandler.rs:723`
-- `proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:898`
-- `proxy` / `package_proxy` 的目标尚未完整到达时使用通用展示；`package_proxy` 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。`apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:421` `apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:449`
+- `proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:909`
+- `proxy` / `package_proxy` 的目标尚未完整到达时使用通用展示；`package_proxy` 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。`apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:444` `apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:472`
 - 展示声明和结果载荷分别保存在消息部件属性的 `display`、`result_data` 中。`core/crates/tool/services/src/ConversationMarkupManager.rs:45`
 - 通用文本视图不额外附加重复的结构化结果。`core/crates/tool/services/src/ConversationMarkupManager.rs:44`
 - 完整结构化结果仅在现有单条工具结果预算内附加，超过预算时仍保留原有的有界文本结果。`core/crates/tool/services/src/ConversationMarkupManager.rs:48`
@@ -161,8 +161,8 @@ date: 2026-11-11
 - .github/workflows/ios-flutter-build.yml（178 行）
 - apps/flutter/app/.fvmrc（5 行）
 - apps/flutter/app/README.md（27 行）
-- apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart（634 行）
-- apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart（1066 行）
+- apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart（657 行）
+- apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart（1077 行）
 - apps/flutter/app/test/application_zoom_webview_test.dart（279 行）
 - apps/flutter/app/test/stream_markdown_merge_reuse_test.dart（263 行）
 - apps/flutter/app/test/windows_native_composition_test.dart（72 行）

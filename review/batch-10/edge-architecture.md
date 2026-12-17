@@ -134,7 +134,7 @@ date: 2026-11-11
 
 ## 来源
 
-- 本页 seed 文件：edge/docs/architecture.md（141 行）。
+- 本页 seed 文件：edge/docs/architecture.md（140 行）。
 - 本页断言均来自该架构文档的说法，未逐项在代码层验证；`CoreNode`、`Binding` 和业务复制的细节由空间架构文档维护。`edge/docs/architecture.md:133`
 - 命令、角色、成员操作及配置交换由网络控制文档维护。`edge/docs/architecture.md:134`
 - `ESP32` 文本与语音职责：固件不保存模型地址、`API Key` 或本地对话上下文，完整管理留在 `Core`。`edge/docs/architecture.md:117`

@@ -57,7 +57,7 @@
 },
 {
 "fact": "Rust host 出口把选中的目录注册为挂载并返回其 VFS 挂载根，注册时校验命名空间与后端根",
-"ref": "core/crates/runtime/application/src/services/FileSelectionService.rs:106"
+"ref": "core/crates/runtime/application/src/services/FileSelectionService.rs:102"
 },
 {
 "fact": "聊天工作区中使用「选择本机文件夹」时，Android 打开系统 SAF 文档树选择器",
