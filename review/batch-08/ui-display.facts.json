@@ -13,11 +13,11 @@
   },
   {
     "fact": "`list_files` 的声明为 `action = \"list\"`、`icon = \"folder\"`、`target = \"path\"`、`result = \"directory\"`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_types.rs:20"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_types.rs:21"
   },
   {
-    "fact": "`ToolResultMap` 新增十个 UI 工具字段：`list_windows`、`capture_ui_frame`、`focus_window`、`get_page_info`、`tap`、`long_press`、`click_element`、`set_input_text`、`press_key`、`swipe`，均未标注展示声明。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_types.rs:12"
+    "fact": "其中新增十一个 UI 工具字段：`list_windows`、`capture_ui_frame`、`focus_window`、`get_page_info`、`tap`、`long_press`、`click_element`、`set_input_text`、`press_key`、`scroll`、`swipe`，均未标注展示声明。",
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_types.rs:13"
   },
   {
     "fact": "`tool_display` 是 `operit_plugin_sdk_macros` 的过程宏属性，标注在 `ToolResultMap` 上。",

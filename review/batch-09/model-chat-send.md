@@ -8,11 +8,11 @@ date: 2026-11-11
 
 ## 概述
 
-- SDK 对外暴露的发送与取消方法恰好是 `sendMessage`、`sendMessageStreaming` 与 `cancel` 三个。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:228`
+- SDK 对外暴露的发送与取消方法恰好是 `sendMessage`、`sendMessageStreaming` 与 `cancel` 三个。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:229`
 - Rust 权威实现在 core/crates/plugin/sdk/src/js_sdk/chat.rs，TypeScript 导出在 plugins/types/v201/chat.d.ts，由 Rust 声明生成。`plugins/types/v201/chat.d.ts:1`
 - TypeScript 导出位于 plugins/types/v201/chat.d.ts 的 `Chat` 命名空间内。`plugins/types/v201/chat.d.ts:9`
-- startTurn、waitTurn、cancelTurn、finishSequence、回调式聊天流与执行句柄不在当前作者契约内。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:228`
-- 会话创建、列表、扩展访问、扩展观察 `watchExtensions`、消息修订读取 `getMessageRevision` 与功能性 `call`、`callStreaming` 是独立的已有会话与模型能力。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:102`
+- startTurn、waitTurn、cancelTurn、finishSequence、回调式聊天流与执行句柄不在当前作者契约内。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:229`
+- 会话创建、列表、扩展访问、扩展观察 `watchExtensions`、消息修订读取 `getMessageRevision` 与功能性 `call`、`callStreaming` 是独立的已有会话与模型能力。`core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:103`
 - `ChatTurnHandle` 等原生句柄与终结记录是内部运行时支持类型，不是插件 SDK 结果。`core/crates/tool/services/src/runtime_support.rs:98`
 - `ChatHost` trait 定义聊天服务与执行参与者管理接口。`core/crates/plugin/sdk/src/js_sdk/chat.rs:440`
 
@@ -217,7 +217,7 @@ date: 2026-11-11
 
 - `core/crates/plugin/sdk/src/js_sdk/chat.rs`：Rust 权威实现，全文 789 行。
 - `plugins/types/v201/chat.d.ts`：由 Rust 声明生成的 TypeScript 导出，全文 720 行。
-- `core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs`：Chat 命名空间方法绑定，全文 298 行。
+- `core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs`：Chat 命名空间方法绑定，全文 299 行。
 - `core/crates/plugin/sdk/src/js_sdk/results.rs`：发送结果与 outcome 类型，全文 3399 行。
 - `core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs`：原生准入、终结与取消捕获，全文 1525 行。
 - `core/crates/runtime/application/src/services/core/ChatTurnTransport.rs`：原生序列租约、回执与摘要策略判定，全文 266 行。
@@ -242,7 +242,7 @@ date: 2026-11-11
 - `apps/flutter/app/lib/ui/features/chat/components/style/common/HiddenUserMessagePlaceholder.dart`：隐藏用户行占位符，全文 54 行。
 - `apps/flutter/app/lib/ui/features/chat/components/MessageContextMenu.dart`：隐藏行菜单与多消息复制排除，全文 796 行。
 - `hosts/common/operit-host-native-storage/src/lib.rs`：原生存储宿主文件锁与租约回收，全文 1864 行。
-- `core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs`：hide_user_message 工具参数，全文 2605 行。
+- `core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs`：hide_user_message 工具参数，全文 2629 行。
 - 复核（2026-11-19，新基线 f9b7555）：chat.rs 新增预备/排程消息类型与 ChatHost 方法（deliverPrepared、scheduleMessage、cancelScheduledMessage、listScheduledMessages），发送/取消/调用与附件、选项、契约测试引用行号顺延；chat.d.ts 新增 PreparedMessageRequest/ScheduledMessageRequest 及四个方法导出，相关引用行号顺延；chat.rs 全文 606→696 行，chat.d.ts 471→517 行；事实条数不变（128 条），未为预备/排程消息新增事实。
 - 复核（2026-11-20，新基线 35cffab）：chat.rs 新增 ChatScheduledGeneration 与 ChatScheduledMessageRequest.generation（生成式排程回复），相关引用行号顺延；chat.d.ts 新增 ScheduledGeneration 接口与 ScheduledMessageRequest.generation，相关引用行号顺延；results.rs 的 ChatScheduledMessage 新增 text 字段与 preparing/invalidated 状态（未立新事实）；chat.rs 全文 696→729 行，chat.d.ts 517→531 行；事实条数不变（128 条），未为生成式排程回复新增事实。
 - 复核（2026-11-21，新基线 6c41242）：原发送契约说明在 Flutter 引导段末新增 composer 附件刷新内容（排队消息自动发送或 Interrupt and send 后活动聊天从 Core 刷新 composer 附件；submit hook 返回 Consume 且 clearInput 为 true 时清空 Core 附件后亦刷新 composer）；chat.rs 与 chat.d.ts 0 行改动；事实条数不变（128 条），未为 composer 附件刷新新增事实。
@@ -254,6 +254,7 @@ date: 2026-11-11
 - 复核（2026-12-17，新基线 834b89f）：上游新增聊天环境切换（switch 行持久化与投影、`SendMessageCallbacks.onSystemPrompt`）与 `ChatTimelineMarker` 共享标记，隐藏占位符改经 `ChatTimelineMarker` 渲染（既有事实已改写、锚点迁至类定义行）；MessageProcessingDelegate 全文 3873→3891 行、EnhancedAIService 4750→4832 行、AIMessageManager 1957→2055 行、HiddenUserMessagePlaceholder 83→54 行；事实条数不变（128 条），未为环境切换新增事实。
 - 复核（2026-12-18，新基线 8d8e9a7）：ChatHost 与 TypeScript Chat 命名空间新增功能模型流式调用 callStreaming（ToolPkg API 2.0.1，未立新事实，既有独立能力枚举已补入）；results.rs 删除 AutomationExecutionResultData 等自动化结果类型、ChatObservationResultData 新增 call 变体；SystemToolPromptsInternal 删除 run_ui_subagent 内部工具声明；chat.rs 全文 747→751 行、chat.d.ts 690→696 行；事实条数不变（128 条）。
 - 复核（2026-12-18，新基线 faa3d99）：ChatHost 与 TypeScript Chat 命名空间新增扩展观察 watchExtensions 与消息修订读取 getMessageRevision（JS_TOOL_API_VARIANTS 记 since 2.0.0，v200 与 v201 的 chat.d.ts/results.d.ts 声明同步刷新，v201 仍为现行导出，未立新事实，既有独立能力枚举已补入）；results.rs 的 ChatObservationResultData 新增 extensions 变体、ChatMessageInfo 新增可选 parts（仅精确修订读取时带）；ChatMessagePart 投影抽为 From impl 供实时发送与已提交修订共用，ChatSendStream 改调该投影、行为不变；JS_TOOL_BINDINGS 166→168 条；chat.rs 全文 751→789 行、chat.d.ts 696→720 行、chat-send-contracts.test.mjs 181→207 行；事实条数不变（128 条）。
+- 复核（2026-12-19，新基线 47bbc9c）：JS_TOOL_BINDINGS 新增 UI 命名空间 scroll 绑定（BuiltinToolName::Scroll，未立新事实），Chat 命名空间发送/取消/会话绑定不变，相关引用行号顺延；JS_TOOL_BINDINGS 168→169 条；runtime_bindings.rs 全文 298→299 行，SystemToolPromptsInternal.rs 新增 scroll 内部工具声明（中英两份，未立新事实）、全文 2605→2629 行；事实条数不变（128 条）。
 
 否定性核验方法：2026-12-16 对新基线 7fbfa2b 本地树执行 grep，startTurn、waitTurn、cancelTurn、finishSequence 在 chat.rs、v201 chat.d.ts 与 runtime_bindings.rs 中均为 0 命中；Chat 命名空间绑定清单只含既有发送、取消与会话方法。
 

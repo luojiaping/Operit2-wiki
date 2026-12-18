@@ -105,15 +105,15 @@
   },
   {
     "fact": "有 owner 时 CLI 命令经 try_run_cli_command 走 owner 的控制通道",
-    "ref": "apps/cli/src/gateway.rs:1448"
+    "ref": "apps/cli/src/gateway.rs:1461"
   },
   {
     "fact": "route_supported 把交互与本地命令排除在 owner 路由之外",
-    "ref": "apps/cli/src/gateway.rs:1482"
+    "ref": "apps/cli/src/gateway.rs:1495"
   },
   {
     "fact": "model codex-login 不走 owner 路由",
-    "ref": "apps/cli/src/gateway.rs:1492"
+    "ref": "apps/cli/src/gateway.rs:1505"
   },
   {
     "fact": "run_cli_root 剥离 --json 后分发命令",
@@ -257,7 +257,7 @@
   },
   {
     "fact": "gateway 子命令包含 run、start、restart、status、stop",
-    "ref": "apps/cli/src/gateway.rs:1765"
+    "ref": "apps/cli/src/gateway.rs:1778"
   },
   {
     "fact": "OwnerGuard::acquire 为一个身份抢占排他 Core 所有权锁",
@@ -289,7 +289,7 @@
   },
   {
     "fact": "gateway start 用 GATEWAY_READY_TIMEOUT 限时等待就绪",
-    "ref": "apps/cli/src/gateway.rs:2109"
+    "ref": "apps/cli/src/gateway.rs:2122"
   },
   {
     "fact": "mDNS 服务类型是 _operit._tcp.local.",
@@ -369,15 +369,15 @@
   },
   {
     "fact": "gateway 启动时按显式或保存的监听配置启动入站监听",
-    "ref": "apps/cli/src/gateway.rs:2031"
+    "ref": "apps/cli/src/gateway.rs:2044"
   },
   {
     "fact": "gateway 启动时加入 --link-join 指定的已配对节点空间",
-    "ref": "apps/cli/src/gateway.rs:1998"
+    "ref": "apps/cli/src/gateway.rs:2011"
   },
   {
     "fact": "工具审批请求等待 60 秒",
-    "ref": "apps/cli/src/gateway.rs:1879"
+    "ref": "apps/cli/src/gateway.rs:1892"
   },
   {
     "fact": "TUI 包含 diff 子模块",

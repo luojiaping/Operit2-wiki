@@ -35,8 +35,8 @@ date: 2026-11-11
 ### 展示声明由谁写
 
 - 内置工具的展示声明写在 SDK 的 `ToolResultMap` 字段上。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:7`
-- `list_files` 的声明为 `action = "list"`、`icon = "folder"`、`target = "path"`、`result = "directory"`。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:20`
-- `ToolResultMap` 新增十个 UI 工具字段：`list_windows`、`capture_ui_frame`、`focus_window`、`get_page_info`、`tap`、`long_press`、`click_element`、`set_input_text`、`press_key`、`swipe`，均未标注展示声明。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:12`
+- `list_files` 的声明为 `action = "list"`、`icon = "folder"`、`target = "path"`、`result = "directory"`。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:21`
+- 其中新增十一个 UI 工具字段：`list_windows`、`capture_ui_frame`、`focus_window`、`get_page_info`、`tap`、`long_press`、`click_element`、`set_input_text`、`press_key`、`scroll`、`swipe`，均未标注展示声明。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:13`
 - `tool_display` 是 `operit_plugin_sdk_macros` 的过程宏属性，标注在 `ToolResultMap` 上。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:6`
 - 宏生成的 `BuiltinToolName` 的 `display` 方法按工具名字符串精确匹配，未声明展示的工具返回 `None`。`core/crates/plugin/sdk-macros/src/lib.rs:118`
 - `tool_display` 宏遇到未知的 `result` 取值时返回编译错误 `unknown result renderer`。`core/crates/plugin/sdk-macros/src/lib.rs:106`
@@ -188,7 +188,7 @@ date: 2026-11-11
 - core/crates/plugin/sdk-macros/src/lib.rs（124 行）
 - core/crates/plugin/sdk/src/js_sdk/tool_display.rs（136 行）
 - core/crates/plugin/sdk/src/js_sdk/tool_display_labels.json（118 行）
-- core/crates/plugin/sdk/src/js_sdk/tool_types.rs（342 行）
+- core/crates/plugin/sdk/src/js_sdk/tool_types.rs（343 行）
 - core/crates/plugin/sdk/src/package.rs（164 行）
 - core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs（3891 行）
 - core/crates/tool/services/src/ConversationMarkupManager.rs（160 行）

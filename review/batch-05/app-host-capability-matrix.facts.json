@@ -257,7 +257,7 @@
   },
   {
     "fact": "`UiAutomationHost` trait 定义含 14 个方法",
-    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:116"
+    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:131"
   },
   {
     "fact": "`UiAutomationHost` 在 HostManager 有注册槽位",
@@ -293,7 +293,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `ArchiveStagingHost`",
-    "ref": "hosts/macos/src/lib.rs:93"
+    "ref": "hosts/macos/src/lib.rs:82"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `ArchiveStagingHost`",
@@ -573,7 +573,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HostJavaScriptRuntimeHost`",
-    "ref": "hosts/macos/src/lib.rs:97"
+    "ref": "hosts/macos/src/lib.rs:86"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HostJavaScriptRuntimeHost`",
@@ -601,7 +601,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HostRuntimeEventHost`",
-    "ref": "hosts/macos/src/lib.rs:95"
+    "ref": "hosts/macos/src/lib.rs:84"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `HostRuntimeEventHost`",
@@ -629,7 +629,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HostRuntimeEventSchedulerHost`",
-    "ref": "hosts/macos/src/lib.rs:96"
+    "ref": "hosts/macos/src/lib.rs:85"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HostRuntimeEventSchedulerHost`",
@@ -657,7 +657,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HostRuntimeTaskSchedulerHost`",
-    "ref": "hosts/macos/src/lib.rs:99"
+    "ref": "hosts/macos/src/lib.rs:88"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HostRuntimeTaskSchedulerHost`",
@@ -685,7 +685,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HostSecretStore`",
-    "ref": "hosts/macos/src/lib.rs:87"
+    "ref": "hosts/macos/src/lib.rs:76"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `HostSecretStore`",
@@ -741,7 +741,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `HttpServerHost`",
-    "ref": "hosts/macos/src/lib.rs:89"
+    "ref": "hosts/macos/src/lib.rs:78"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `HttpServerHost`",
@@ -825,7 +825,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `PluginSdkIpcHost`",
-    "ref": "hosts/macos/src/lib.rs:100"
+    "ref": "hosts/macos/src/lib.rs:89"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `PluginSdkIpcHost`",
@@ -937,7 +937,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `RuntimeStorageWriteHost`",
-    "ref": "hosts/macos/src/lib.rs:94"
+    "ref": "hosts/macos/src/lib.rs:83"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `RuntimeStorageWriteHost`",
@@ -965,7 +965,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `SerialPortHost`",
-    "ref": "hosts/macos/src/lib.rs:92"
+    "ref": "hosts/macos/src/lib.rs:81"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `SerialPortHost`",
@@ -993,7 +993,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `ServiceDiscoveryHost`",
-    "ref": "hosts/macos/src/lib.rs:98"
+    "ref": "hosts/macos/src/lib.rs:87"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `ServiceDiscoveryHost`",
@@ -1049,7 +1049,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `TcpHost`",
-    "ref": "hosts/macos/src/lib.rs:90"
+    "ref": "hosts/macos/src/lib.rs:79"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册 `TcpHost`",
@@ -1061,7 +1061,7 @@
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `TcpHost`",
-    "ref": "hosts/windows/src/lib.rs:67"
+    "ref": "hosts/windows/src/lib.rs:71"
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `TerminalHost`",
@@ -1177,11 +1177,11 @@
   },
   {
     "fact": "Android 的 createRuntimeHostManager 注册中未查到 `UiAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:116"
+    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:131"
   },
   {
     "fact": "iOS 的 createRuntimeHostManager 注册中未查到 `UiAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:116"
+    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:131"
   },
   {
     "fact": "Linux 的 createRuntimeHostManager 注册 `UiAutomationHost`",
@@ -1193,11 +1193,11 @@
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 注册中未查到 `UiAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:116"
+    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:131"
   },
   {
     "fact": "Web 的 createRuntimeHostManager 注册中未查到 `UiAutomationHost`",
-    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:116"
+    "ref": "core/crates/foundation/host-contract/src/UiAutomation.rs:131"
   },
   {
     "fact": "Windows 的 createRuntimeHostManager 注册 `UiAutomationHost`",
@@ -1217,7 +1217,7 @@
   },
   {
     "fact": "macOS 的 createRuntimeHostManager 注册 `WebSocketHost`",
-    "ref": "hosts/macos/src/lib.rs:88"
+    "ref": "hosts/macos/src/lib.rs:77"
   },
   {
     "fact": "OpenHarmony 的 createRuntimeHostManager 把 `webSocketHost` 字段设为 `OhosHttpHost` 实例",
