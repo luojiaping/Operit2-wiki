@@ -44,7 +44,7 @@ Foundation crates 为其他核心领域提供共享契约与数据类型。(`cor
 - `TerminalHost` — 终端能力 (`core/crates/foundation/host-contract/src/lib.rs:1976`)
 - `RuntimeStorageHost` — 虚拟运行时存储 (`core/crates/foundation/host-contract/src/lib.rs:2184`)
 - `SystemOperationHost` — 系统操作 (`core/crates/foundation/host-contract/src/lib.rs:3648`)
-- `UiAutomationHost` — 无障碍快照与输入操作 (`core/crates/foundation/host-contract/src/UiAutomation.rs:116`)
+- `UiAutomationHost` — 无障碍快照与输入操作 (`core/crates/foundation/host-contract/src/UiAutomation.rs:131`)
 - `LINK_VERSION` — 取自包版本 (`core/crates/foundation/link/src/lib.rs:21`)
 
 ## 核心机制

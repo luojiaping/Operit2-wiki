@@ -19,7 +19,7 @@ date: 2026-11-11
 - `AndroidCommandProcessRunner` — 直接 exec 和 Shizuku 共用的 stdout/stderr 并发读取、超时、关闭 stdin、清理进程和输出流。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidCommandProcessRunner.kt:26`
 - `AndroidPrivilegeAuthorization` — 状态查询直接使用当前 su 配置验证 UID，识别 Root 管理器已授予的权限，检测结果写入授权标记，持久化 true 本身不能证明当前仍有 Root 权限。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPrivilegeAuthorization.kt:18`
 - `RootAuto` — Android 授权检查和截图默认使用的自动模式，遵循同一套设置。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:2496`
-- `hostOnboardingRequestPermission` — 对 android.root 新增两个可选字段的 MethodChannel。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:186`
+- `hostOnboardingRequestPermission` — 对 android.root 新增两个可选字段的 MethodChannel。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:185`
 - execute_privileged_command — Owner 特权命令入口，支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
 - hosts/android/src/terminal.rs — Super Admin 非 Linux/proot 终端的 Rust 路由点，按 Root → Shizuku → 普通 sh 选择身份。 `hosts/android/src/terminal_privilege.rs:21`
 - notify_waiters — iOS 工具链中出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 原生运行样本中的广播通知。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
@@ -44,9 +44,9 @@ date: 2026-11-11
 - Android 的授权检查和截图默认使用 `RootAuto`，遵循同一套设置。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:2496`
 - 自动选择优先复查最近成功的传输，首次探测遇到 KernelSU / APatch 的版本标识优先直接 exec，否则优先 libsu。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:147`
 - 失败时只在身份探测阶段尝试另一种执行方式。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:150`
-- `MethodChannel` 的 `hostOnboardingRequestPermission` 对 android.root 新增两个可选字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:186`
-- 现有 Flutter 调用不传字段时沿用已保存设置，首次默认为自动模式。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:462`
-- `rootExecutionMode` 取值 auto / libsu / exec，`suCommand` 接受自定义 su 命令。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:450`
+- `MethodChannel` 的 `hostOnboardingRequestPermission` 对 android.root 新增两个可选字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:185`
+- 现有 Flutter 调用不传字段时沿用已保存设置，首次默认为自动模式。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:461`
+- `rootExecutionMode` 取值 auto / libsu / exec，`suCommand` 接受自定义 su 命令。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:449`
 - 强制模式不会自动切换到另一种执行方式。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:151`
 - 默认 `su` 在 PATH 不可执行时还会尝试存在的常见 su 绝对路径。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:23`
 - Owner execute_privileged_command 支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
@@ -155,9 +155,9 @@ date: 2026-11-11
 - `AndroidCommandProcessRunner` — 直接 exec 和 Shizuku 共用的 stdout/stderr 并发读取、超时、关闭 stdin、清理进程和输出流。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidCommandProcessRunner.kt:26`
 - `AndroidPrivilegeAuthorization` — 状态查询直接使用当前 su 配置验证 UID，识别 Root 管理器已授予的权限，检测结果写入授权标记，持久化 true 本身不能证明当前仍有 Root 权限。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPrivilegeAuthorization.kt:18`
 - `RootAuto` — Android 授权检查和截图默认使用的自动模式。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:2496`
-- `hostOnboardingRequestPermission` — 对 android.root 新增两个可选字段的 MethodChannel。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:186`
-- `rootExecutionMode` — 取值 auto / libsu / exec 的 Root 执行模式字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:450`
-- `suCommand` — 接受自定义 su 命令的字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:451`
+- `hostOnboardingRequestPermission` — 对 android.root 新增两个可选字段的 MethodChannel。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:185`
+- `rootExecutionMode` — 取值 auto / libsu / exec 的 Root 执行模式字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:449`
+- `suCommand` — 接受自定义 su 命令的字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:450`
 - execute_privileged_command — Owner 特权命令入口，支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
 - hosts/android/src/terminal.rs — Super Admin 非 Linux/proot 终端的 Rust 路由点。 `hosts/android/src/terminal_privilege.rs:21`
 - `id -u` — 实际授权的验证命令，退出码为 0 且输出恰好为 `0` 才算授权。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:172`
@@ -180,8 +180,8 @@ date: 2026-11-11
 
 ### Android 特权命令：授权与执行
 
-1. Flutter 经 `hostOnboardingRequestPermission` 传入可选字段，不传字段时沿用已保存设置。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:186`
-2. `rootExecutionMode` 取值 auto / libsu / exec，`suCommand` 接受自定义 su 命令。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:450`
+1. Flutter 经 `hostOnboardingRequestPermission` 传入可选字段，不传字段时沿用已保存设置。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:185`
+2. `rootExecutionMode` 取值 auto / libsu / exec，`suCommand` 接受自定义 su 命令。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:449`
 3. `AndroidPrivilegeAuthorization` 状态查询直接使用当前 su 配置验证 UID 并执行 `su`，是否弹出授权确认由 Root 管理器决定。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPrivilegeAuthorization.kt:18`
 4. 实际授权验证用 `id -u`，退出码为 0 且输出恰好为 `0` 才算授权。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:172`
 5. 自动选择优先复查最近成功的传输，首次探测遇到 KernelSU / APatch 的版本标识优先直接 exec，否则优先 libsu。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:147`

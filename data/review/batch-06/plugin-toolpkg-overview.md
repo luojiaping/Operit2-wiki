@@ -102,7 +102,7 @@ Goal 和 Plan 都要求 `space` 安装，状态保存在各自的数据库中，
 示例用 `ToolPkg.getSpaceDataDir()` 拼接 `goals.sqlite` 路径打开 Space 数据目录下的数据库（`plugins/packages/buildin/goal_mode/src/shared/goal_mode_persistence.ts:9`）。
 `ToolPkg.getConfigDir()` 在模块顶层、`registerToolPkg` 内和执行期间均可用（`core/crates/plugin/javascript-bridge/src/javascript/tests/JsEngineTests.rs:3927`）。
 只有 `submit_requested` 和 pre-hooks 受 pre-hook 超时预算约束，预算按插件隔离：同一插件在一次分发内的顺序 hook 共享自身额度，等待其他插件不扣额度；默认 4 秒，可在高级工具设置中配置为 1 至 60 秒（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatInputHookBridge.rs:19`）（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:8`）（`core/crates/runtime/application/src/data/preferences/ApiPreferences.rs:28`）。
-`function write(path: string, content: string, append?: boolean)` 返回 `FileApplyResultData`，与 toolCall("write_file", ...) 相同（`plugins/types/v201/files.d.ts:196`）（`plugins/types/v201/tool-types.d.ts:26`）。
+`function write(path: string, content: string, append?: boolean)` 返回 `FileApplyResultData`，与 toolCall("write_file", ...) 相同（`plugins/types/v201/files.d.ts:196`）（`plugins/types/v201/tool-types.d.ts:27`）。
 
 ### 同 ID 更新与打包
 

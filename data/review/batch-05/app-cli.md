@@ -27,12 +27,12 @@ CLI 不是瘦客户端：无 owner 时启动进程内短命 Core；有 owner 时
 - 核心符号：`run_cli_root_inner` — 按首个参数分发 CLI 命令（`apps/cli/src/cli/mod.rs:113`）。
 - 核心符号：`run_link_command` — 分发 link 的子命令（`apps/cli/src/cli/link.rs:70`）。
 - 核心符号：`OwnerGuard` 的 `acquire` — 为一个身份抢占排他 Core 所有权锁（`apps/cli/src/gateway.rs:154`）。
-- 核心符号：`try_run_cli_command` — 有 owner 时把 CLI 命令路由给 owner（`apps/cli/src/gateway.rs:1448`）。
-- 核心符号：`owner_link_command` — 有 owner 时把 link 管理命令发给 owner 执行（`apps/cli/src/gateway.rs:1370`）。
+- 核心符号：`try_run_cli_command` — 有 owner 时把 CLI 命令路由给 owner（`apps/cli/src/gateway.rs:1461`）。
+- 核心符号：`owner_link_command` — 有 owner 时把 link 管理命令发给 owner 执行（`apps/cli/src/gateway.rs:1383`）。
 - 核心符号：`run_tui_command` — TUI 入口（`apps/cli/src/tui/mod.rs:93`）。
 - 核心符号：`discover_devices` — 浏览 mDNS 服务发现设备（`apps/cli/src/mdns.rs:51`）。
 - 主入口函数：main 按首个参数分发到 TUI、CLI、gateway、daemon、rescue、安装、ACP（`apps/cli/src/lib.rs:81`）。
-- 数据流向：用户输入 → run_cli_root_inner 分发 → 有 owner 时走控制通道复用 owner 的 Core，无 owner 时启动短命进程内 Core → 本地路径：Core 命令经 `GeneratedCoreProxy`（`apps/cli/src/core_proxy.rs:197`）发往 Core，由 `run_core_command_and_print` 执行并打印结果（`apps/cli/src/cli/mod.rs:1269`）；owner 路径：命令经 `try_run_cli_command` 走 owner 的控制通道（`apps/cli/src/gateway.rs:1448`）。
+- 数据流向：用户输入 → run_cli_root_inner 分发 → 有 owner 时走控制通道复用 owner 的 Core，无 owner 时启动短命进程内 Core → 本地路径：Core 命令经 `GeneratedCoreProxy`（`apps/cli/src/core_proxy.rs:197`）发往 Core，由 `run_core_command_and_print` 执行并打印结果（`apps/cli/src/cli/mod.rs:1269`）；owner 路径：命令经 `try_run_cli_command` 走 owner 的控制通道（`apps/cli/src/gateway.rs:1461`）。
 
 ## 核心机制
 
@@ -47,9 +47,9 @@ CLI 设备身份用 `LinkDeviceInfo` 的 `nativeCliOnHost` 构造（`apps/cli/sr
 短命 CLI Core 在 owner 运行时关闭 Space 同步（`apps/cli/src/bootstrap.rs:205`）。
 带节点服务的 CLI Core 创建入口固定关闭 Space 同步（`apps/cli/src/bootstrap.rs:218`）。
 run_cli_root_inner 在启动自有 Core 之前先调用 `try_run_cli_command`（`apps/cli/src/cli/mod.rs:157`）。
-有 owner 时 CLI 命令经 `try_run_cli_command` 走 owner 的控制通道（`apps/cli/src/gateway.rs:1448`）。
-`route_supported` 把交互与本地命令排除在 owner 路由之外（`apps/cli/src/gateway.rs:1482`）。
-model codex-login 不走 owner 路由（`apps/cli/src/gateway.rs:1492`）。
+有 owner 时 CLI 命令经 `try_run_cli_command` 走 owner 的控制通道（`apps/cli/src/gateway.rs:1461`）。
+`route_supported` 把交互与本地命令排除在 owner 路由之外（`apps/cli/src/gateway.rs:1495`）。
+model codex-login 不走 owner 路由（`apps/cli/src/gateway.rs:1505`）。
 `OPERIT_CLI_CONFIG_DIR` 环境变量覆盖 CLI 配置目录（`apps/cli/src/bootstrap.rs:665`）。
 显式 CLI 配置下插件 SDK IPC 实例按身份隔离（`apps/cli/src/bootstrap.rs:106`）。
 
@@ -99,7 +99,7 @@ link space join 在只有一个已配对设备时不需要参数（`apps/cli/tes
 
 ### gateway：无头 Core owner 与控制通道
 
-`gateway` 子命令包含 `run`、`start`、`restart`、`status`、`stop`（`apps/cli/src/gateway.rs:1765`）。
+`gateway` 子命令包含 `run`、`start`、`restart`、`status`、`stop`（`apps/cli/src/gateway.rs:1778`）。
 `OwnerGuard` 的 `acquire` 为一个身份抢占排他 Core 所有权锁（`apps/cli/src/gateway.rs:154`）。
 OwnerGuard 的 `mark_ready` 把 owner 状态发布为 `ready`（`apps/cli/src/gateway.rs:233`）。
 `ControlServer` 的 `bind` 在宿主控制端点上监听（`apps/cli/src/gateway.rs:770`）。
@@ -107,7 +107,7 @@ OwnerGuard 的 `mark_ready` 把 owner 状态发布为 `ready`（`apps/cli/src/ga
 控制通道读超时为 3600 秒（`hosts/common/operit-host-native-common/src/GatewayControlClient.rs:15`）。
 单条控制请求上限 16 MiB（`apps/cli/src/gateway.rs:46`）。
 `GATEWAY_READY_TIMEOUT` 是 60 秒（`apps/cli/src/gateway.rs:51`）。
-gateway start 用 `GATEWAY_READY_TIMEOUT` 限时等待就绪（`apps/cli/src/gateway.rs:2109`）。
+gateway start 用 `GATEWAY_READY_TIMEOUT` 限时等待就绪（`apps/cli/src/gateway.rs:2122`）。
 
 ### mdns 发现
 
@@ -138,9 +138,9 @@ shell 发送消息复用 chat send Core 命令并取回执（`apps/cli/src/chat_
 TUI 启动时先确保 gateway 已启动，再以客户端接入 gateway 的 Core（`apps/cli/src/tui/mod.rs:119`）。
 TUI 不再绑定控制服务器，改为接入 gateway 的控制通道（`apps/cli/src/tui/mod.rs:120`）。
 `tui` 启动参数包含 `--link-listen`、`--no-listen`、`--link-join`、`--chat`、`--resume`（`apps/cli/src/tui/mod.rs:235`）。
-gateway 启动时按显式或保存的监听配置启动入站监听（`apps/cli/src/gateway.rs:2031`）。
-gateway 启动时加入 --link-join 指定的已配对节点空间（`apps/cli/src/gateway.rs:1998`）。
-工具审批请求等待 60 秒（`apps/cli/src/gateway.rs:1879`）。
+gateway 启动时按显式或保存的监听配置启动入站监听（`apps/cli/src/gateway.rs:2044`）。
+gateway 启动时加入 --link-join 指定的已配对节点空间（`apps/cli/src/gateway.rs:2011`）。
+工具审批请求等待 60 秒（`apps/cli/src/gateway.rs:1892`）。
 TUI 渲染依赖 `ratatui` 0.28（`apps/cli/Cargo.toml:49`）。
 终端控制依赖 `crossterm` 0.28（`apps/cli/Cargo.toml:25`）。
 TUI 包含 `diff` 子模块（`apps/cli/src/tui/mod.rs:10`）。
@@ -176,7 +176,7 @@ mcp_http_streaming.rs 包含流式响应与超时测试 `streamed_responses_and_
 - `CLI_COMMANDS` — 固有 CLI 命令族表，33 个（`apps/cli/src/cli/mod.rs:1626`）。
 - `read_cli_plugin_commands` — 通过 plugin commands --json 读取插件命令目录（`apps/cli/src/cli/mod.rs:1678`）。
 - `run_link_command` — 分发 link 的子命令（`apps/cli/src/cli/link.rs:70`）。
-- `owner_link_command` — 有 owner 时把 link 管理命令发给 owner 执行（`apps/cli/src/gateway.rs:1370`）。
+- `owner_link_command` — 有 owner 时把 link 管理命令发给 owner 执行（`apps/cli/src/gateway.rs:1383`）。
 - `run_link_owner` — 统一持有 listen、session、qr 的身份并绑定控制服务器（`apps/cli/src/cli/link.rs:119`）。
 - `run_link_session` — 运行交互式 link 会话（`apps/cli/src/cli/link.rs:206`）。
 - `space::run`（原 run_link_space_command）— 处理设备空间的查看与成员管理（`core/crates/command/core/src/link.rs:84`）。
@@ -186,7 +186,7 @@ mcp_http_streaming.rs 包含流式响应与超时测试 `streamed_responses_and_
 - `execute_link_edge_call_command`（原 run_link_edge_call_command）— 向指定设备发起 edge 调用（`apps/cli/src/cli/link/diagnostics.rs:19`）。
 - `OwnerGuard` 的 `acquire` — 为一个身份抢占排他 Core 所有权锁（`apps/cli/src/gateway.rs:154`）。
 - `ControlServer` 的 `bind` — 在宿主控制端点上监听（`apps/cli/src/gateway.rs:770`）。
-- `try_run_cli_command` — 有 owner 时把 CLI 命令路由给 owner（`apps/cli/src/gateway.rs:1448`）。
+- `try_run_cli_command` — 有 owner 时把 CLI 命令路由给 owner（`apps/cli/src/gateway.rs:1461`）。
 - `MdnsRegistration` 的 `register` — 注册 mDNS 服务（`apps/cli/src/mdns.rs:16`）。
 - `discover_devices` — 浏览 mDNS 服务发现设备（`apps/cli/src/mdns.rs:51`）。
 - `run_tui_command` — TUI 入口（`apps/cli/src/tui/mod.rs:93`）。
@@ -198,11 +198,11 @@ mcp_http_streaming.rs 包含流式响应与超时测试 `streamed_responses_and_
 
 1. 用户执行 operit2 cli 命令，`run_cli_root` 剥离 `--json` 后分发命令（`apps/cli/src/cli/mod.rs:98`）。
 2. run_cli_root_inner 在启动自有 Core 之前先调用 `try_run_cli_command`（`apps/cli/src/cli/mod.rs:157`）。
-3. 有 owner 时 CLI 命令经 `try_run_cli_command` 走 owner 的控制通道（`apps/cli/src/gateway.rs:1448`）。
+3. 有 owner 时 CLI 命令经 `try_run_cli_command` 走 owner 的控制通道（`apps/cli/src/gateway.rs:1461`）。
 4. 无 owner 时 `local_cli_core` 创建进程内本地 CLI Core（`apps/cli/src/core_proxy.rs:192`）。
 5. `CliCore` 的 proxy 是包着 `CliCoreBackend` 的 `GeneratedCoreProxy`（本地分支包 `SharedLocalCore`），命令经它发往 Core（`apps/cli/src/core_proxy.rs:197`）。
 6. link pair 配对时在接收设备上读六位确认码（`apps/cli/src/cli/link/terminal.rs:123`），完成配对后再用 `link space join` 申请加入空间（`apps/cli/src/cli/link/terminal.rs:189`）。
-7. gateway start 拉起分离的 owner 进程（`apps/cli/src/gateway.rs:2159`），gateway start 用 `GATEWAY_READY_TIMEOUT` 限时等待就绪（`apps/cli/src/gateway.rs:2109`）。
+7. gateway start 拉起分离的 owner 进程（`apps/cli/src/gateway.rs:2172`），gateway start 用 `GATEWAY_READY_TIMEOUT` 限时等待就绪（`apps/cli/src/gateway.rs:2122`）。
 8. rescue import 替换在线数据时要求 `--confirm`，全程不启动 Core（`apps/cli/src/rescue.rs:150`）。
 
 ## 来源

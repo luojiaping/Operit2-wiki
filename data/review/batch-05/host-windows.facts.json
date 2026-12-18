@@ -29,23 +29,23 @@
   },
   {
     "fact": "`createRuntimeHostManager` 组装 Windows 自有的运行时 `HostManager`",
-    "ref": "hosts/windows/src/lib.rs:38"
+    "ref": "hosts/windows/src/lib.rs:39"
   },
   {
     "fact": "运行时存储 Host 由 `WindowsRuntimeStorageHost` 创建",
-    "ref": "hosts/windows/src/lib.rs:46"
+    "ref": "hosts/windows/src/lib.rs:51"
   },
   {
     "fact": "运行时存储 Host 经 `withHostSecretStore` 注册为 Host 密钥库",
-    "ref": "hosts/windows/src/lib.rs:64"
+    "ref": "hosts/windows/src/lib.rs:68"
   },
   {
     "fact": "运行时组合注册 `WindowsFileSystemHost`、`WindowsHttpHost`、`WindowsSystemOperationHost` 与 `WindowsManagedRuntimeHost`",
-    "ref": "hosts/windows/src/lib.rs:57"
+    "ref": "hosts/windows/src/lib.rs:56"
   },
   {
     "fact": "`WindowsHttpHost` 同时注册为 WebSocket Host",
-    "ref": "hosts/windows/src/lib.rs:65"
+    "ref": "hosts/windows/src/lib.rs:69"
   },
   {
     "fact": "运行时组合注册 `NativeHttpServerHost`、`NativeTcpHost` 与 `NativeSerialPortHost`",
@@ -57,23 +57,23 @@
   },
   {
     "fact": "运行时组合注册 `WindowsPluginSdkIpcHost`",
-    "ref": "hosts/windows/src/lib.rs:77"
+    "ref": "hosts/windows/src/lib.rs:82"
   },
   {
     "fact": "运行时组合注册 `ServiceDiscoveryProvider` 作服务发现 Host",
-    "ref": "hosts/windows/src/lib.rs:79"
+    "ref": "hosts/windows/src/lib.rs:84"
   },
   {
     "fact": "运行时组合注册 `WindowsHostRuntimeEventHost`",
-    "ref": "hosts/windows/src/lib.rs:75"
+    "ref": "hosts/windows/src/lib.rs:80"
   },
   {
     "fact": "运行时组合注册 `NativeLocalInferenceHost` 作本地推理 Host",
-    "ref": "hosts/windows/src/lib.rs:59"
+    "ref": "hosts/windows/src/lib.rs:64"
   },
   {
-    "fact": "运行时组合注册 `ScriptUiAutomationHost` 作 UI 自动化 Host，内嵌的 ui_automation.ps1 按哈希写入 runtimeRoot 下 native/ui-automation 后由 powershell.exe 以 -File 执行",
-    "ref": "hosts/windows/src/lib.rs:60"
+    "fact": "运行时组合注册 `ScriptUiAutomationHost` 作 UI 自动化 Host，构建期预编译并内嵌的 UIA worker 按哈希命名为 automation-哈希.exe 原子写入 runtimeRoot 下 native/ui-automation 后直接执行",
+    "ref": "hosts/windows/src/lib.rs:65"
   },
   {
     "fact": "`control_endpoint` 把身份控制端点解析为命名管道路径，不使用文件系统 socket 探测",

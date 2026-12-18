@@ -57,19 +57,19 @@
  },
  {
   "fact": "hostOnboardingRequestPermission 路由到 android.root 时可带 rootExecutionMode、suCommand 两个可选字段",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:450"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:449"
  },
  {
   "fact": "只传 rootExecutionMode / suCommand 其一时另一项沿用已保存设置；已保存设置缺省为自动模式、su",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:462"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:461"
  },
  {
   "fact": "rootExecutionMode 取值 auto / libsu / exec，suCommand 接受自定义 su 命令",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:459"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:458"
  },
  {
   "fact": "首次引导快照对 android.root 直接调用 isRootAuthorized 自动检测当前配置（默认 su）；未传模式/命令时点击打开 Android Host Material 配置窗口，界面只编辑 su 可执行文件路径",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidRootSetup.kt:25"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidRootSetup.kt:15"
  },
  {
   "fact": "自定义 su 按参数列表解析（suArguments），支持带空格的路径、引号、转义，不会作为 shell 表达式执行",
@@ -97,7 +97,7 @@
  },
  {
   "fact": "授权请求总预算为 30 秒（ROOT_AUTHORIZATION_TIMEOUT_MS），自动状态检测总预算为 10 秒，验证在后台线程执行",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:494"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:493"
  },
  {
   "fact": "RootAuto 单条命令的传输探测与实际执行共用调用者传入的超时预算",

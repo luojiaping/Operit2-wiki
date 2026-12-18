@@ -205,15 +205,15 @@
   },
   {
     "fact": "SDK 对外暴露的发送与取消方法恰好是 sendMessage、sendMessageStreaming 与 cancel 三个",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:228"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:229"
   },
   {
     "fact": "startTurn、waitTurn、cancelTurn、finishSequence、回调式聊天流与执行句柄不在当前作者契约内",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:228"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:229"
   },
   {
     "fact": "会话创建、列表、扩展访问、扩展观察 `watchExtensions`、消息修订读取 `getMessageRevision` 与功能性 `call`、`callStreaming` 是独立的已有会话与模型能力",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:102"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/runtime_bindings.rs:103"
   },
   {
     "fact": "Rust 权威实现在 core/crates/plugin/sdk/src/js_sdk/chat.rs，TypeScript 导出在 plugins/types/v201/chat.d.ts",

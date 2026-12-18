@@ -584,40 +584,40 @@
     "ref": "hosts/apple/src/tools/system/packages.rs:31"
   },
   {
-    "fact": "start 用 open -a 启动解析出的应用路径",
-    "ref": "hosts/apple/src/tools/system/packages.rs:92"
+    "fact": "start 用 open -g -a 在后台启动解析出的应用路径，不把目标应用带到前台",
+    "ref": "hosts/apple/src/tools/system/packages.rs:93"
   },
   {
     "fact": "stop 先查 System Events 中的运行进程，未运行则报错",
-    "ref": "hosts/apple/src/tools/system/packages.rs:99"
+    "ref": "hosts/apple/src/tools/system/packages.rs:100"
   },
   {
     "fact": "uninstall 拒绝卸载 /System 与 /Library 下的受保护系统应用",
-    "ref": "hosts/apple/src/tools/system/packages.rs:117"
+    "ref": "hosts/apple/src/tools/system/packages.rs:118"
   },
   {
     "fact": "uninstall 拒绝卸载正在运行的 Host 自身",
-    "ref": "hosts/apple/src/tools/system/packages.rs:123"
+    "ref": "hosts/apple/src/tools/system/packages.rs:124"
   },
   {
     "fact": "uninstall 通过 Finder 把应用移到废纸篓",
-    "ref": "hosts/apple/src/tools/system/packages.rs:127"
+    "ref": "hosts/apple/src/tools/system/packages.rs:128"
   },
   {
     "fact": "install 接受 .app 时用 Finder 的 duplicate 复制到 /Applications",
-    "ref": "hosts/apple/src/tools/system/packages.rs:159"
+    "ref": "hosts/apple/src/tools/system/packages.rs:160"
   },
   {
     "fact": "install 复制 .app 成功后把 installState 标记为 Completed",
-    "ref": "hosts/apple/src/tools/system/packages.rs:169"
+    "ref": "hosts/apple/src/tools/system/packages.rs:170"
   },
   {
     "fact": "install 接受 .pkg、.mpkg 或 .dmg 时打开安装器并标记 InstallerOpened",
-    "ref": "hosts/apple/src/tools/system/packages.rs:180"
+    "ref": "hosts/apple/src/tools/system/packages.rs:181"
   },
   {
     "fact": "install 拒绝其他类型并列出支持的安装器类型",
-    "ref": "hosts/apple/src/tools/system/packages.rs:173"
+    "ref": "hosts/apple/src/tools/system/packages.rs:174"
   },
   {
     "fact": "AppleLocalInferenceHost 把推理交给 AppleLocalInferenceExecutor 回调执行",
@@ -865,15 +865,15 @@
   },
   {
     "fact": "通过 withHostSecretStore 注册密钥库",
-    "ref": "hosts/macos/src/lib.rs:87"
+    "ref": "hosts/macos/src/lib.rs:76"
   },
   {
     "fact": "通过 withWebSocketHost 复用 MacosHttpHost 作 WebSocket Host",
-    "ref": "hosts/macos/src/lib.rs:88"
+    "ref": "hosts/macos/src/lib.rs:77"
   },
   {
     "fact": "注册 NativeHttpServerHost、NativeTcpHost 与 NativeSerialPortHost",
-    "ref": "hosts/macos/src/lib.rs:89"
+    "ref": "hosts/macos/src/lib.rs:78"
   },
   {
     "fact": "archiveStagingHost 由 NativeArchiveStagingHost::new(runtimeRoot) 创建",
@@ -881,27 +881,27 @@
   },
   {
     "fact": "通过 withArchiveStagingHost 注册归档暂存 Host",
-    "ref": "hosts/macos/src/lib.rs:93"
+    "ref": "hosts/macos/src/lib.rs:82"
   },
   {
     "fact": "通过 withRuntimeStorageWriteHost 注册存储写入 Host",
-    "ref": "hosts/macos/src/lib.rs:94"
+    "ref": "hosts/macos/src/lib.rs:83"
   },
   {
     "fact": "注册 MacosHostRuntimeEventHost、MacosHostRuntimeEventSchedulerHost 与 MacosHostJavaScriptRuntimeHost",
-    "ref": "hosts/macos/src/lib.rs:95"
+    "ref": "hosts/macos/src/lib.rs:84"
   },
   {
     "fact": "以 AppleServiceDiscoveryHost::default() 注册服务发现 Host",
-    "ref": "hosts/macos/src/lib.rs:98"
+    "ref": "hosts/macos/src/lib.rs:87"
   },
   {
     "fact": "通过 withHostRuntimeTaskSchedulerHost 注册任务调度器 Host",
-    "ref": "hosts/macos/src/lib.rs:99"
+    "ref": "hosts/macos/src/lib.rs:88"
   },
   {
     "fact": "通过 withPluginSdkIpcHost 注册插件 SDK IPC Host",
-    "ref": "hosts/macos/src/lib.rs:100"
+    "ref": "hosts/macos/src/lib.rs:89"
   },
   {
     "fact": "托管运行时进程实现由 hosts/common 的 managed_runtime_process 共享模块提供",
@@ -924,7 +924,7 @@
     "ref": "hosts/macos/src/lib.rs:74"
   },
   {
-    "fact": "createRuntimeHostManager 注册 ScriptUiAutomationHost 作 UI 自动化 Host",
+    "fact": "createRuntimeHostManager 通过 mac_automation_host 注册 ScriptUiAutomationHost 作 UI 自动化 Host",
     "ref": "hosts/macos/src/lib.rs:75"
   }
 ]

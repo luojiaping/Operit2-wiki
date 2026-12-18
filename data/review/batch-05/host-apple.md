@@ -144,15 +144,15 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - 应用列表扫描用户 Applications 与 `/Applications`，含系统应用时追加 `/System/Applications` 与 CoreServices 应用目录（`hosts/apple/src/tools/system/packages.rs:53`）。
 - `scan` 遍历深度超过 4 时停止（`hosts/apple/src/tools/system/packages.rs:20`）。
 - 遍历用 `plutil` 读取 `CFBundleIdentifier`，读不到时用 bundle 路径作键（`hosts/apple/src/tools/system/packages.rs:31`）。
-- `start` 用 open -a 启动解析出的应用路径（`hosts/apple/src/tools/system/packages.rs:92`）。
-- `stop` 先查 System Events 中的运行进程，未运行则报错（`hosts/apple/src/tools/system/packages.rs:99`）。
-- `uninstall` 拒绝卸载 `/System` 与 `/Library` 下的受保护系统应用（`hosts/apple/src/tools/system/packages.rs:117`）。
-- uninstall 拒绝卸载正在运行的 Host 自身（`hosts/apple/src/tools/system/packages.rs:123`）。
-- uninstall 通过 Finder 把应用移到废纸篓（`hosts/apple/src/tools/system/packages.rs:127`）。
-- install 接受 .app 时用 Finder 的 `duplicate` 复制到 /Applications（`hosts/apple/src/tools/system/packages.rs:159`）。
-- install 复制 `.app` 成功后把 `installState` 标记为 `Completed`（`hosts/apple/src/tools/system/packages.rs:169`）。
-- install 接受 .pkg、.mpkg 或 .dmg 时打开安装器并标记 `InstallerOpened`（`hosts/apple/src/tools/system/packages.rs:180`）。
-- install 拒绝其他类型并列出支持的安装器类型（`hosts/apple/src/tools/system/packages.rs:173`）。
+- `start` 用 open -g -a 在后台启动解析出的应用路径，不把目标应用带到前台（`hosts/apple/src/tools/system/packages.rs:90`）。
+- `stop` 先查 System Events 中的运行进程，未运行则报错（`hosts/apple/src/tools/system/packages.rs:100`）。
+- `uninstall` 拒绝卸载 `/System` 与 `/Library` 下的受保护系统应用（`hosts/apple/src/tools/system/packages.rs:118`）。
+- uninstall 拒绝卸载正在运行的 Host 自身（`hosts/apple/src/tools/system/packages.rs:124`）。
+- uninstall 通过 Finder 把应用移到废纸篓（`hosts/apple/src/tools/system/packages.rs:128`）。
+- install 接受 .app 时用 Finder 的 `duplicate` 复制到 /Applications（`hosts/apple/src/tools/system/packages.rs:160`）。
+- install 复制 `.app` 成功后把 `installState` 标记为 `Completed`（`hosts/apple/src/tools/system/packages.rs:170`）。
+- install 接受 .pkg、.mpkg 或 .dmg 时打开安装器并标记 `InstallerOpened`（`hosts/apple/src/tools/system/packages.rs:181`）。
+- install 拒绝其他类型并列出支持的安装器类型（`hosts/apple/src/tools/system/packages.rs:174`）。
 
 ### 托管运行时（macOS 专属）
 
@@ -269,7 +269,7 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - `AppleLocalInferenceCommand` — 本地推理命令，含方法名与请求 JSON（`hosts/apple/src/tools/local_inference/mod.rs:14`）。
 - `AppleTtsPlaybackCommand` — TTS 播放命令，含命令名、音频路径与播放请求（`hosts/apple/src/tools/tts/mod.rs:13`）。
 - `AppleServiceDiscoveryHost` — Bonjour 服务发现 Host（`hosts/apple/src/service_discovery.rs:142`）。
-- `AppleFileOpener` — 打开单个文件的回调函数类型（`hosts/apple/src/tools/fs/mod.rs:22`）。
+- `AppleFileOpener` — 打开单个文件的回调函数类型（`hosts/apple/src/tools/fs/mod.rs:20`）。
 - `createRuntimeHostManager` — macOS 的运行时 Host 管理器组装入口（`hosts/macos/src/lib.rs:52`）。
 - `processIsolation` — 进程沙盒状态判定（`hosts/apple/src/sandbox.rs:6`）。
 
@@ -282,9 +282,9 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 3. 同一个存储实例被 `clone` 为存储写入、SQLite 存储与密钥库 Host（`hosts/macos/src/lib.rs:62`）。
 4. `withFileSystemWebVisitSystemOperationAndManagedRuntimeHosts` 一次注册文件系统、网页访问、HTTP、系统操作、托管运行时、运行时存储与 SQLite 存储（`hosts/macos/src/lib.rs:65`）。
 5. 链式注册 `NativeLocalInferenceHost` 作本地推理 Host（`hosts/macos/src/lib.rs:74`）。
-6. 链式注册 `ScriptUiAutomationHost` 作 UI 自动化 Host（`hosts/macos/src/lib.rs:75`）。
-7. 链式注册密钥库、WebSocket、HTTP 服务器、TCP 与串口 Host（`hosts/macos/src/lib.rs:87`）。
-8. 链式注册归档暂存、存储写入、运行时事件、事件调度器、JS 运行时、服务发现、任务调度器与插件 SDK IPC Host（`hosts/macos/src/lib.rs:95`）。
+6. 链式注册 `mac_automation_host` 返回的 `ScriptUiAutomationHost` 作 UI 自动化 Host（`hosts/macos/src/lib.rs:75` `hosts/macos/src/lib.rs:96`）。
+7. 链式注册密钥库、WebSocket、HTTP 服务器、TCP 与串口 Host（`hosts/macos/src/lib.rs:76`）。
+8. 链式注册归档暂存、存储写入、运行时事件、事件调度器、JS 运行时、服务发现、任务调度器与插件 SDK IPC Host（`hosts/macos/src/lib.rs:84`）。
 
 ### 文件打开
 
@@ -310,9 +310,9 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 
 1. 调用方调 `installApp`，先要求 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:210`）。
 2. macOS 上转交 `packages::install`（`hosts/apple/src/tools/system/mod.rs:214`）。
-3. .app 由 Finder 的 `duplicate` 复制到 /Applications（`hosts/apple/src/tools/system/packages.rs:163`）。
-4. 复制成功后 `installState` 标记为 `Completed`（`hosts/apple/src/tools/system/packages.rs:169`）。
-5. .pkg、.mpkg 或 .dmg 打开安装器并标记 `InstallerOpened`（`hosts/apple/src/tools/system/packages.rs:180`）。
+3. .app 由 Finder 的 `duplicate` 复制到 /Applications（`hosts/apple/src/tools/system/packages.rs:164`）。
+4. 复制成功后 `installState` 标记为 `Completed`（`hosts/apple/src/tools/system/packages.rs:170`）。
+5. .pkg、.mpkg 或 .dmg 打开安装器并标记 `InstallerOpened`（`hosts/apple/src/tools/system/packages.rs:181`）。
 
 ## 来源
 
