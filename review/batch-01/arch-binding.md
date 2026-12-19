@@ -221,7 +221,7 @@ upsert 操作的 `payload` 中 `binding.key` 必须与 `entityId` 一致。`core
 - `core/crates/node/runtime/src/CoreNodeRouter.rs`（6157 行；`BindingRouteStatus` :41、`routeNodeId` :430、`effectiveBinding` :453、`coreNodeRouteState` :1693 已读）
 - `core/crates/node/route-macros/src/lib.rs`（796 行；`operit_core_route` :101 已读）
 - `core/crates/node/runtime/build.rs`（705 行；路由注解扫描 :10 已读）
-- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4668 行；`resume` 注解 :881、`resumeFromRouteContext` :930、`beforeChangeRoute` :993、`deleteChatHistory` :1461、`chatMessagesFlow` :2976 已读）
+- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4714 行；`resume` 注解 :881、`resumeFromRouteContext` :930、`beforeChangeRoute` :993、`deleteChatHistory` :1461、`chatMessagesFlow` :2976 已读）
 - `core/crates/runtime/application/src/services/ChatModelBindingService.rs`（156 行；`beginExecution` :18 已读）
 - `core/crates/tool/services/src/runtime_support.rs`（879 行；`CoreRouteResumeContext` :27、`resolveNodeReference` :209 已读）
 - `core/crates/tool/services/src/tools/ToolRegistration.rs`（1727 行；`ListCoreNodes` :170、`SwitchCore` :217、`resolveSwitchCoreTarget` :1501 已读）

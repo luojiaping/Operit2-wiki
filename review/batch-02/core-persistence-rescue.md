@@ -16,7 +16,7 @@ date: 2026-11-11
 - 恢复前对每个 payload 逐条调用 `read_payload` 验证（core/crates/persistence/rescue/src/archive.rs:212）
 - 恢复先暂存全部文件，再由 `commit_restore` 一次发布（core/crates/persistence/rescue/src/lib.rs:224）
 - 本 crate 不区分平台：布局由 Host 的 `layout` 提供（core/crates/persistence/rescue/src/lib.rs:72）
-- 原生 Host 布局为 `operit.files.v1`（hosts/common/operit-host-data-rescue/src/lib.rs:673），浏览器布局为 `operit.browser.v1`（hosts/web/src/data_rescue.rs:60）
+- 原生 Host 布局为 `operit.files.v1`（hosts/common/operit-host-data-rescue/src/lib.rs:703），浏览器布局为 `operit.browser.v1`（hosts/web/src/data_rescue.rs:60）
 - 导出与检查逻辑已抽到与常规快照共享的 `archive` 模块，便携密钥由 `secrets` 模块处理（core/crates/persistence/rescue/src/archive.rs:15）（core/crates/persistence/rescue/src/secrets.rs:15）
 
 ## AI 速览
@@ -193,5 +193,5 @@ date: 2026-11-11
 ## 来源
 
 - `core/crates/persistence/rescue/src/lib.rs` — seed，381 行，已全读；`archive.rs`（345 行）与 `secrets.rs`（162 行）为同 crate 新模块，事实引用均出自这三个文件。
-- `hosts/common/operit-host-data-rescue/src/lib.rs`（1185 行）与 `hosts/web/src/data_rescue.rs`（106 行）— 交叉引用：仅引用原生与浏览器布局定义行。
+- `hosts/common/operit-host-data-rescue/src/lib.rs`（1202 行）与 `hosts/web/src/data_rescue.rs`（106 行）— 交叉引用：仅引用原生与浏览器布局定义行。
 - `core/crates/runtime/application/src/data/backup/RawSnapshotBackupManager.rs`（758 行）— 交叉引用：仅引用常规快照布局、范围与共享 `archive` 调用行。

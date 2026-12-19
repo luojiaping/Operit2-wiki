@@ -168,13 +168,13 @@ README 声明 API 密钥、设备私钥、配对密钥、会话与本地平台�
 
 `ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`（`core/crates/foundation/model/src/ModelConfigData.rs:837` `core/crates/foundation/model/src/ModelConfigData.rs:846`）。
 
-Space 偏好存储构造时创建同步描述符 `PreferencesSyncDescriptor`（`core/crates/persistence/store/src/PreferencesDataStore.rs:2330`）。
+Space 偏好存储构造时创建同步描述符 `PreferencesSyncDescriptor`（`core/crates/persistence/store/src/PreferencesDataStore.rs:2337`）。
 
-Space 偏好存储构造时创建同步日志 `SyncOperationStore`（`core/crates/persistence/store/src/PreferencesDataStore.rs:2336`）。
+Space 偏好存储构造时创建同步日志 `SyncOperationStore`（`core/crates/persistence/store/src/PreferencesDataStore.rs:2343`）。
 
 `localStateSummary` 调用 `publishPreferenceOutboxes` 发布偏好同步 outbox（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:723`）。
 
-偏好（`preferences`）是 Space 持久化同步的操作域（`core/crates/persistence/store/src/PreferencesDataStore.rs:1827`）。
+偏好（`preferences`）是 Space 持久化同步的操作域（`core/crates/persistence/store/src/PreferencesDataStore.rs:1834`）。
 
 因此 Provider 凭证存在随配置同步的路径，不能与设备身份、配对密钥及 OS 权限统称为“不复制”。
 
@@ -285,8 +285,8 @@ application/core 目录对应当前 crate `operit-core-application`（`core/crat
 - core/crates/persistence/store/src/NetworkControlStore.rs（1874 行，内置角色）
 - core/crates/persistence/store/src/SyncOperationStore.rs（2340 行，同步页上限）
 - core/crates/persistence/store/src/CoreNodeIdentityStore.rs（155 行，节点本地身份存储）
-- core/crates/persistence/store/src/PreferencesDataStore.rs（3369 行，Space 偏好存储的同步日志与描述符）
-- core/crates/runtime/application/src/services/ChatServiceCore.rs（4668 行，Binding 注解方法与路由恢复）
+- core/crates/persistence/store/src/PreferencesDataStore.rs（3393 行，Space 偏好存储的同步日志与描述符）
+- core/crates/runtime/application/src/services/ChatServiceCore.rs（4714 行，Binding 注解方法与路由恢复）
 - core/crates/runtime/application/src/core/application/OperitApplication.rs（1589 行，应用本体）
 - core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4196 行，Provider 配置经 Space 偏好存储同步）
 - core/crates/foundation/model/src/ModelConfigData.rs（1064 行，ProviderProfile 含 apiKey、apiKeyPool）

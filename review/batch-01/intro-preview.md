@@ -168,6 +168,6 @@ RELEASE_SPEC.md 没有写明版本的支持期限；它定义了分支、候选�
 
 - `README.md`（265 行）
 - `tools/release/RELEASE_SPEC.md`（25 行）
-- `BUILDING.md`（1009 行）
+- `BUILDING.md`（1014 行）
 - `core/crates/foundation/util/src/GithubReleaseUtil.rs`（1867 行）
 - `apps/cli/src/cli/mod.rs`（2185 行）

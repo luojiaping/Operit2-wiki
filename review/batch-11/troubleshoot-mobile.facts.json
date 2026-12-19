@@ -221,7 +221,7 @@
  },
  {
   "fact": "历史记录：没有做关闭自动跟随的对照试验，因此不把全部完成后 CPU 归因于该 ticker，也不宣称发生永久空转",
-  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:824"
+  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:819"
  },
  {
   "fact": "历史记录：当前是 Apple M5 上的 iOS 模拟器、Flutter debug 模式并附加采样，没有读取到物理 iPhone 的温度、瓦数或降频记录，不能据此给出手机温度或声称真机发热已解决",

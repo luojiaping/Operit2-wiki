@@ -447,7 +447,7 @@ download_action_artifacts.py 的 `main()` 逐个处理每个 --run-id，并打�
 ## 来源
 
 - `tools/release/RELEASE_SPEC.md`（25 行）：分支与发布规范、候选版顺序与发布身份规则。`tools/release/RELEASE_SPEC.md:24`
-- `BUILDING.md`（1009 行）：发布 scope、云端 workflow 分工、收集与发布命令。`BUILDING.md:482`
+- `BUILDING.md`（1014 行）：发布 scope、云端 workflow 分工、收集与发布命令。`BUILDING.md:482`
 - `tools/release/build_release.py`（1377 行）：构建发布资产的主脚本，分段读完。`tools/release/build_release.py:1308`
 - `tools/release/publish_dist.py`（88 行）：上传已暂存资产的发布脚本。`tools/release/publish_dist.py:59`
 - `tools/release/release_interactive.py`（122 行）：交互式发布入口。`tools/release/release_interactive.py:95`

@@ -32,7 +32,7 @@ date: 2026-11-11
 - `ChatSendEvent` — 有 `part` 与 `completed` 两种事件。`core/crates/plugin/sdk/src/js_sdk/chat.rs:358`
 - `ChatCancelResult` — 含 `chatId` 与 `cancelRequested` 两个字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:368`
 - `ChatRuntime` — 只有 `main` 与 `floating` 两种取值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:557`
-- `hide_user_message` — 接受该选项时 Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原始 parts 保留在持久化历史与模型上下文中。`core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs:946` `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2061`
+- `hide_user_message` — 接受该选项时 Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原始 parts 保留在持久化历史与模型上下文中。`core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs:946` `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2076`
 - 主入口函数为 `sendMessage`（单次发送）与 `sendMessageStreaming`（流式发送），取消入口为 `cancel`。`core/crates/plugin/sdk/src/js_sdk/chat.rs:525`
 - 数据流向一句话：`ChatSendRequest` 经 `sendMessageStreaming` 以 `ChatSendEvent` 输出 part 快照与终端回执。`core/crates/plugin/sdk/src/js_sdk/chat.rs:525`
 
@@ -82,7 +82,7 @@ date: 2026-11-11
 
 ### 隐藏自动用户消息
 
-- `hide_user_message` 为 true 时 Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，同时在持久化历史与模型上下文中保留原始 parts。`core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs:946` `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2061`
+- `hide_user_message` 为 true 时 Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，同时在持久化历史与模型上下文中保留原始 parts。`core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs:946` `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2076`
 - 隐藏用户行在 Flutter 转录中只经 `ChatTimelineMarker` 显示紧凑占位符，点击打开完整原文纯文本；隐藏行省略复制、编辑重发与插件上下文菜单动作，并排除在多消息文本复制之外。`apps/flutter/app/lib/ui/features/chat/components/style/common/HiddenUserMessagePlaceholder.dart:10`
 
 ### 流式观察
@@ -126,13 +126,13 @@ date: 2026-11-11
 
 ### Flutter 引导（Flutter 专属）
 
-- Flutter 引导目前仅支持文本，附件或回复目标会被拒绝且不清空草稿。`apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2528`
+- Flutter 引导目前仅支持文本，附件或回复目标会被拒绝且不清空草稿。`apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2552`
 - Flutter 的 Guide current conversation 调用内部 `steerMessage`（`chatId`、`messageText`）Core 路由。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1055`
-- Flutter 的 Interrupt and send 是唯一有意组合 `cancelMessage` 与新普通发送的 composer 动作。`apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2594`
-- 引导不是第二次普通发送，也不获取另一个执行租约，只把文本入队到活动轮次。`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1888`
+- Flutter 的 Interrupt and send 是唯一有意组合 `cancelMessage` 与新普通发送的 composer 动作。`apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2618`
+- 引导不是第二次普通发送，也不获取另一个执行租约，只把文本入队到活动轮次。`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1903`
 - 活动聊天轮次拥有共享 FIFO 收件箱，provider 在已完成的工具结果之后、开始下一个模型请求之前查看该收件箱。`core/crates/provider/services/src/chat/EnhancedAIService.rs:2607`
 - 引导不取消在途的 provider 请求或工具调用，也不自己消费收件箱，provider 只查看待处理条目。`core/crates/provider/services/src/chat/EnhancedAIService.rs:272`
-- 在已完成物理响应边界，外层聊天轮次提交当前助手段，再逐条抽干并持久化每条引导条目为各自可见的用户消息。`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1590`
+- 在已完成物理响应边界，外层聊天轮次提交当前助手段，再逐条抽干并持久化每条引导条目为各自可见的用户消息。`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1605`
 - 多条引导条目按 FIFO 顺序恰好消费一次，截止后到达的条目留给下一段。`core/crates/provider/services/src/chat/EnhancedAIService.rs:325`
 - 最终回执仍标识原始用户提交，同时返回最终助手修订。`core/crates/runtime/application/src/services/core/ChatTurnTransport.rs:168`
 - 空的最终收件箱会原子关闭，之后的引导请求收到错误而不是被滞留在已完成的轮次中。`core/crates/provider/services/src/chat/EnhancedAIService.rs:325`
@@ -196,7 +196,7 @@ date: 2026-11-11
 - 发送选项还含 `hide_user_message`、`disable_warning` 与 `timeout_ms` 字段。`core/crates/plugin/sdk/src/js_sdk/chat.rs:631`
 - 发送选项的 `continuation` 指向已提交的用户消息，附件、回复与替换文本被禁止。`core/crates/plugin/sdk/src/js_sdk/chat.rs:640`
 - `ChatRuntime` — 只有 `main` 与 `floating` 两种取值。`core/crates/plugin/sdk/src/js_sdk/chat.rs:557`
-- `hide_user_message` — 接受该选项时 Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原始 parts 保留在持久化历史与模型上下文中。`core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs:946` `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2061`
+- `hide_user_message` — 接受该选项时 Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原始 parts 保留在持久化历史与模型上下文中。`core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs:946` `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2076`
 - TypeScript 导出 `sendMessage(request: SendRequest)`，返回 `Promise<ChatSendMessageResultData>`。`plugins/types/v201/chat.d.ts:404`
 - TypeScript 导出 `sendMessageStreaming(request: SendRequest)`，返回 `AsyncIterable<SendEvent>`。`plugins/types/v201/chat.d.ts:408`
 - TypeScript 导出的 `call` 调用配置的功能模型且不向聊天历史加一轮。`plugins/types/v201/chat.d.ts:319`
@@ -222,9 +222,9 @@ date: 2026-11-11
 - `core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs`：原生准入、终结与取消捕获，全文 1525 行。
 - `core/crates/runtime/application/src/services/core/ChatTurnTransport.rs`：原生序列租约、回执与摘要策略判定，全文 266 行。
 - `core/crates/runtime/application/src/services/core/ChatSendStream.rs`：有界最新状态流式观察，全文 202 行。
-- `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs`：引导提交、隐藏用户消息与序列终结，全文 3891 行。
+- `core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs`：引导提交、隐藏用户消息与序列终结，全文 3906 行。
 - `core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs`：上下文窗口、重生成身份与摘要检查，全文 1539 行。
-- `core/crates/runtime/application/src/services/ChatServiceCore.rs`：startUserMessage、steerMessage 与手动摘要插入，全文 4668 行。
+- `core/crates/runtime/application/src/services/ChatServiceCore.rs`：startUserMessage、steerMessage 与手动摘要插入，全文 4714 行。
 - `core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs`：配置解析与上下文 participant 估算，全文 1149 行。
 - `core/crates/provider/services/src/chat/EnhancedAIService.rs`：引导收件箱与 provider 查看边界，全文 4823 行。
 - `core/crates/runtime/application/src/core/chat/AIMessageManager.rs`：历史投影与 participant 隔离，全文 2059 行。
@@ -238,10 +238,10 @@ date: 2026-11-11
 - `plugins/packages/buildin/character_cards/src/group-execution/hooks.ts`：group-input-submit 钩子，全文 166 行。
 - `plugins/packages/buildin/character_cards/src/group-execution/native-transport.ts`：群组原生传输，全文 127 行。
 - `plugins/packages/buildin/character_cards/src/group-execution/contracts.ts`：群组 transport 接口，全文 164 行。
-- `apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart`：Flutter 引导与 Interrupt and send，全文 3626 行。
+- `apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart`：Flutter 引导与 Interrupt and send，全文 3658 行。
 - `apps/flutter/app/lib/ui/features/chat/components/style/common/HiddenUserMessagePlaceholder.dart`：隐藏用户行占位符，全文 54 行。
 - `apps/flutter/app/lib/ui/features/chat/components/MessageContextMenu.dart`：隐藏行菜单与多消息复制排除，全文 796 行。
-- `hosts/common/operit-host-native-storage/src/lib.rs`：原生存储宿主文件锁与租约回收，全文 1864 行。
+- `hosts/common/operit-host-native-storage/src/lib.rs`：原生存储宿主文件锁与租约回收，全文 1878 行。
 - `core/crates/provider/services/src/chat/config/SystemToolPromptsInternal.rs`：hide_user_message 工具参数，全文 2629 行。
 - 复核（2026-11-19，新基线 f9b7555）：chat.rs 新增预备/排程消息类型与 ChatHost 方法（deliverPrepared、scheduleMessage、cancelScheduledMessage、listScheduledMessages），发送/取消/调用与附件、选项、契约测试引用行号顺延；chat.d.ts 新增 PreparedMessageRequest/ScheduledMessageRequest 及四个方法导出，相关引用行号顺延；chat.rs 全文 606→696 行，chat.d.ts 471→517 行；事实条数不变（128 条），未为预备/排程消息新增事实。
 - 复核（2026-11-20，新基线 35cffab）：chat.rs 新增 ChatScheduledGeneration 与 ChatScheduledMessageRequest.generation（生成式排程回复），相关引用行号顺延；chat.d.ts 新增 ScheduledGeneration 接口与 ScheduledMessageRequest.generation，相关引用行号顺延；results.rs 的 ChatScheduledMessage 新增 text 字段与 preparing/invalidated 状态（未立新事实）；chat.rs 全文 696→729 行，chat.d.ts 517→531 行；事实条数不变（128 条），未为生成式排程回复新增事实。
@@ -255,6 +255,7 @@ date: 2026-11-11
 - 复核（2026-12-18，新基线 8d8e9a7）：ChatHost 与 TypeScript Chat 命名空间新增功能模型流式调用 callStreaming（ToolPkg API 2.0.1，未立新事实，既有独立能力枚举已补入）；results.rs 删除 AutomationExecutionResultData 等自动化结果类型、ChatObservationResultData 新增 call 变体；SystemToolPromptsInternal 删除 run_ui_subagent 内部工具声明；chat.rs 全文 747→751 行、chat.d.ts 690→696 行；事实条数不变（128 条）。
 - 复核（2026-12-18，新基线 faa3d99）：ChatHost 与 TypeScript Chat 命名空间新增扩展观察 watchExtensions 与消息修订读取 getMessageRevision（JS_TOOL_API_VARIANTS 记 since 2.0.0，v200 与 v201 的 chat.d.ts/results.d.ts 声明同步刷新，v201 仍为现行导出，未立新事实，既有独立能力枚举已补入）；results.rs 的 ChatObservationResultData 新增 extensions 变体、ChatMessageInfo 新增可选 parts（仅精确修订读取时带）；ChatMessagePart 投影抽为 From impl 供实时发送与已提交修订共用，ChatSendStream 改调该投影、行为不变；JS_TOOL_BINDINGS 166→168 条；chat.rs 全文 751→789 行、chat.d.ts 696→720 行、chat-send-contracts.test.mjs 181→207 行；事实条数不变（128 条）。
 - 复核（2026-12-19，新基线 47bbc9c）：JS_TOOL_BINDINGS 新增 UI 命名空间 scroll 绑定（BuiltinToolName::Scroll，未立新事实），Chat 命名空间发送/取消/会话绑定不变，相关引用行号顺延；JS_TOOL_BINDINGS 168→169 条；runtime_bindings.rs 全文 298→299 行，SystemToolPromptsInternal.rs 新增 scroll 内部工具声明（中英两份，未立新事实）、全文 2605→2629 行；事实条数不变（128 条）。
+- 复核（2026-12-20，新基线 5ef8a4e）：MessageProcessingDelegate 新增 activeDisplayStream、ChatServiceCore 的 localChatMessagesFlow 打开时为晚到观察者补挂活动显示流（未立新事实）；AIChatScreen 消息与输入处理状态改走独立 ValueNotifier 发布、_ChatContentData 不再携带 messages/inputProcessingState，引导与 Interrupt and send 行为不变；原生存储宿主新增 claimImportPath（未立新事实）；ChatServiceCore 全文 4668→4714 行、MessageProcessingDelegate 3891→3906 行、AIChatScreen 3626→3658 行、原生存储 lib.rs 1864→1878 行；事实条数不变（128 条）。
 
 否定性核验方法：2026-12-16 对新基线 7fbfa2b 本地树执行 grep，startTurn、waitTurn、cancelTurn、finishSequence 在 chat.rs、v201 chat.d.ts 与 runtime_bindings.rs 中均为 0 命中；Chat 命名空间绑定清单只含既有发送、取消与会话方法。
 

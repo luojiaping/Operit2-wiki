@@ -15,7 +15,7 @@ date: 2026-11-11
 2026-10-13 差距调查把自动 compaction 缺失列为 P0，HEAD 上的实现与该结论相反，自动压缩已存在且默认启用（`core/crates/foundation/model/src/ModelConfigData.rs:197`）。
 自动摘要只取决于配置的上下文 token 阈值（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:697`）。
 摘要 hook 在摘要生成全过程分发三阶段事件，hook 可改写提示词与结果（`core/crates/provider/services/src/chat/hooks/SummaryHookRegistry.rs:89`）。
-路由变更本身不触发摘要：路由变更测试断言切换后不产生摘要任务（`core/crates/runtime/application/src/services/ChatServiceCore.rs:4181`）。
+路由变更本身不触发摘要：路由变更测试断言切换后不产生摘要任务（`core/crates/runtime/application/src/services/ChatServiceCore.rs:4227`）。
 上下文用量显示存在：chatInputMenuSummary 返回当前窗口大小与累计 token 数（`core/crates/runtime/application/src/services/ChatServiceCore.rs:3317`）。
 摘要消息的 sender 为 summary、roleName 为 system（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:645`）。
 
@@ -92,8 +92,8 @@ date: 2026-11-11
 - launchSummary 把输入处理状态置为 `Summarizing`，消息为 `chat_compressing_history`（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1042`）。
 - 摘要插入位置取最新 AI 消息之后，由 `rposition` 内联计算（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1177`）。
 - generateAndStoreSummary 生成摘要后调用 `addSummaryMessage` 持久化，成功后以当前 configuration 调 `calculateStableWindowForHistoryFromDelegates` 重算窗口并经 `persistStableContextWindow` 落盘，重算失败只记日志、不使摘要失败（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1202`、`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1211`、`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1220`）。
-- ChatHistoryDelegate 的 `addSummaryMessage` 把摘要消息持久化到相邻消息时间戳之间（`core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2453`）。
-- ChatHistoryDelegate 的 `addSummaryMessage` 接受 `expectedHistory` 源快照校验，返回 `Result<Option<ChatMessage>, String>`（`core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2455`）。
+- ChatHistoryDelegate 的 `addSummaryMessage` 把摘要消息持久化到相邻消息时间戳之间（`core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2450`）。
+- ChatHistoryDelegate 的 `addSummaryMessage` 接受 `expectedHistory` 源快照校验，返回 `Result<Option<ChatMessage>, String>`（`core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2452`）。
 - ChatServiceCore 在注册委托时挂钩 `setBeforeDestructiveHistoryMutation`，破坏性历史变更前取消该聊天的摘要任务（`core/crates/runtime/application/src/services/ChatServiceCore.rs:569`）。
 
 ### 摘要生成：待总结集只取上一次摘要之后
@@ -143,9 +143,9 @@ date: 2026-11-11
 
 - `ChatInputMenuSummary` 含 `currentWindowSize`、`inputTokenCount`、`outputTokenCount` 与 `maxContextTokens`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:138`）。
 - chatInputMenuSummary 的 `maxContextTokens` 取自已解析模型配置的 `config.context.maxContextTokens`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:3423`）。
-- ChatServiceCore 的 `currentWindowSizeFlow` 暴露当前上下文窗口大小的状态流（`core/crates/runtime/application/src/services/ChatServiceCore.rs:3567`）。
-- ChatServiceCore 的 `inputTokenCountFlow` 暴露累计输入 token 数的状态流（`core/crates/runtime/application/src/services/ChatServiceCore.rs:3575`）。
-- ChatServiceCore 的 `outputTokenCountFlow` 暴露累计输出 token 数的状态流（`core/crates/runtime/application/src/services/ChatServiceCore.rs:3583`）。
+- ChatServiceCore 的 `currentWindowSizeFlow` 暴露当前上下文窗口大小的状态流（`core/crates/runtime/application/src/services/ChatServiceCore.rs:3582`）。
+- ChatServiceCore 的 `inputTokenCountFlow` 暴露累计输入 token 数的状态流（`core/crates/runtime/application/src/services/ChatServiceCore.rs:3590`）。
+- ChatServiceCore 的 `outputTokenCountFlow` 暴露累计输出 token 数的状态流（`core/crates/runtime/application/src/services/ChatServiceCore.rs:3598`）。
 - syncTokenStatisticsForCurrentChat 把 ChatHistory 的 `inputTokens`、`outputTokens` 同步进 `tokenStatisticsDelegate`，窗口大小与分解优先取 `windowFlow` 快照、无快照时窗口回退 ChatHistory 的 `currentWindowSize`，并经 `setTokenCountsWithBreakdown` 同步（`core/crates/runtime/application/src/services/ChatServiceCore.rs:616`）。
 - ChatServiceCore 的 `resetTokenStatistics` 清空 `UsageStatisticsStore` 的全部 token 用量记录（`core/crates/runtime/application/src/services/ChatServiceCore.rs:2302`）。
 - ChatServiceCore 的 `updateCumulativeStatistics` 为当前聊天重算累计 token 统计（`core/crates/runtime/application/src/services/ChatServiceCore.rs:2326`）。
@@ -156,7 +156,7 @@ date: 2026-11-11
 - beforeChangeRoute 在路由变更前调用 `beginChatExecution` 取执行租约并立即释放，用于校验执行归属（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1001`）。
 - afterChangeRoute 在路由到达目标 Core 后调用 `resumeFromRouteContext` 续跑（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1021`）。
 - resumeFromRouteContext 经 sendRoutedContinuation 把路由携带的 `runtimeChatHistory` 交给续跑发送（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:582`）。
-- 路由变更测试断言切换后不产生摘要任务，`summaryTaskForChat` 返回空（`core/crates/runtime/application/src/services/ChatServiceCore.rs:4181`）。
+- 路由变更测试断言切换后不产生摘要任务，`summaryTaskForChat` 返回空（`core/crates/runtime/application/src/services/ChatServiceCore.rs:4227`）。
 - 路由决策与跨节点调用写在 [[core-node-runtime|节点——节点运行时]]。
 
 ## 关键符号
@@ -205,7 +205,7 @@ date: 2026-11-11
 18. 摘要生成：三阶段 hook 分发从 `before_prepare_summary_prompt` 开始（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:306`）。
 19. 摘要生成：`before_send_to_model` 阶段 `prepared_history` 已生成（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:332`）。
 20. 摘要生成：`after_generate_summary` 阶段 `summary_result` 为已生成内容（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:414`）。
-21. 摘要生成：`addSummaryMessage` 把摘要持久化到最新 AI 消息之后（`core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2453`）。
+21. 摘要生成：`addSummaryMessage` 把摘要持久化到最新 AI 消息之后（`core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2450`）。
 22. 摘要生成：`refreshStableContextWindow` 重算稳定上下文窗口（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:948`）。
 23. 路由切换：beforeChangeRoute 取租约并立即释放，校验执行归属（`core/crates/runtime/application/src/services/ChatServiceCore.rs:997`）。
 24. 路由切换：afterChangeRoute 调用 `resumeFromRouteContext` 续跑（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1021`）。

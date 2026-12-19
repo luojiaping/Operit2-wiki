@@ -50,8 +50,8 @@ Web Host 的浏览器会话是模拟状态，不是应用内嵌的浏览器控�
 桥接方法返回 `Promise` 时返回异步 `Promise` 错误，不等待它完成（`hosts/web/src/common.rs:137`）。
 桥接值使用与 `operit-host-api` 相同的字段名，二进制数据以 `Uint8Array` 传递（`hosts/web/README.md:74`）。
 SQLite 整数以字符串形式跨 JS 传递，以保留 64 位值（`hosts/web/README.md:75`）。
-`sqlite_value_to_js` 把 `SqliteValue::Integer` 转成字符串（`hosts/web/src/common.rs:570`）。
-`js_i64` 先尝试把字符串解析为 `i64`，再接受 JS 数字（`hosts/web/src/common.rs:838`）。
+`sqlite_value_to_js` 把 `SqliteValue::Integer` 转成字符串（`hosts/web/src/common.rs:571`）。
+`js_i64` 先尝试把字符串解析为 `i64`，再接受 JS 数字（`hosts/web/src/common.rs:839`）。
 `OperitWebHost` 桥接类型列出 `fileSystem`、`webVisit`、`managedRuntime`、`managedRuntimeProcess`、`runtimeStorage`、`sqlite`、`terminal`、`systemOperation`、`localInference`（`hosts/web/README.md:60`）。
 
 ### Host 组装：`createRuntimeHostManager` 注册浏览器环境的一组 host trait
@@ -219,7 +219,7 @@ WebSocket 关闭码 1000 或 1005 视为正常关闭，其余关闭码视为错�
 `WebManagedRuntimeProcess` 持有桥接返回的标识字符串（`hosts/web/src/tools/runtime/mod.rs:54`）。
 运行命令返回 `exitCode`、`stdout`、`stderr`（`hosts/web/src/tools/runtime/mod.rs:70`）。
 `readStdoutLine` 接受 `timeoutMs` 参数（`hosts/web/src/tools/runtime/mod.rs:102`）。
-`program_to_js` 把 `ManagedRuntimeProgram` 的 Node、Python、Uv、Pnpm、Command 映射为字符串（`hosts/web/src/common.rs:527`）。
+`program_to_js` 把 `ManagedRuntimeProgram` 的 Node、Python、Uv、Pnpm、Command 映射为字符串（`hosts/web/src/common.rs:528`）。
 
 ## 关键符号
 

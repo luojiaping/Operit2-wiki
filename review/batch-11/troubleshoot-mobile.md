@@ -24,7 +24,7 @@ date: 2026-11-11
 - hosts/android/src/terminal.rs — Super Admin 非 Linux/proot 终端的 Rust 路由点，按 Root → Shizuku → 普通 sh 选择身份。 `hosts/android/src/terminal_privilege.rs:21`
 - notify_waiters — iOS 工具链中出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 原生运行样本中的广播通知。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
 - PipelineOwner.flushLayout — 流式阶段 Dart 样本占比 28.40% 的布局入口。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
-- ChatArea — 流式高度变化、逐帧底部跟随的界面组件，_beginBottomFollowCompletion → _tickBottomFollow → jumpTo 路径允许回复完成后继续逐帧追赶底部。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:883`
+- ChatArea — 流式高度变化、逐帧底部跟随的界面组件，_beginBottomFollowCompletion → _tickBottomFollow → jumpTo 路径允许回复完成后继续逐帧追赶底部。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:878`
 - `installMarketArtifact` — 市场认证安装链路的入口，文件入口及字节入口均走该链路。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:724`
 - `themePrivateFontMaxBytes` — 私有字体上限，256 MiB，同时用于本地导入和保存后重新加载。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream — 至多 1 MiB 二进制块的分块写入入口。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
@@ -103,7 +103,7 @@ date: 2026-11-11
 - RenderChatMessageSliverList.performLayout 占流式阶段 Dart 样本的 24.46%，RenderChatMessageExtentBox.performLayout 占 23.65%。 `apps/flutter/app/lib/ui/features/chat/components/ChatMessageExtent.dart:230`
 - 历史声明：Dart 样本占比的分母是 Dart 采样集合，与原生线程占比、进程 CPU 百分比不同，表中父子调用高度重叠，不能相加。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
 - 回复完成后 3 秒 Dart 样本中 flushSemantics 占 38.52%，flushLayout 占 8.15%。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
-- ChatArea 的 _beginBottomFollowCompletion → _tickBottomFollow → jumpTo 路径允许回复完成后继续逐帧追赶底部，当前实现为 240 毫秒有界窗口内按剩余时间比例推进，停止阈值是 1 像素。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:883`
+- ChatArea 的 _beginBottomFollowCompletion → _tickBottomFollow → jumpTo 路径允许回复完成后继续逐帧追赶底部，当前实现为 240 毫秒有界窗口内按剩余时间比例推进，停止阈值是 1 像素。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:878`
 - 历史声明：没有做关闭自动跟随的对照试验，因此不把全部完成后 CPU 归因于该 ticker，也不宣称发生永久空转。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
 - iOS 性能复现产物由 tools/benchmarks/ios_cpu_flamegraph.py 生成，只依赖 Python 标准库。 `tools/benchmarks/ios_cpu_flamegraph.py:5`
 
@@ -207,7 +207,7 @@ date: 2026-11-11
 
 1. SchedulerBinding.handleDrawFrame 经 PipelineOwner.flushLayout 进入消息列表布局。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
 2. RenderChatMessageSliverList.performLayout 与 RenderChatMessageExtentBox.performLayout 之后经 RenderParagraph.performLayout 到 TextPainter.layout 与 _NativeParagraph.layout。 `apps/flutter/app/lib/ui/features/chat/components/ChatMessageExtent.dart:230`
-3. 回复完成后，ChatArea 的 _beginBottomFollowCompletion → _tickBottomFollow → jumpTo 路径允许继续逐帧追赶底部。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:883`
+3. 回复完成后，ChatArea 的 _beginBottomFollowCompletion → _tickBottomFollow → jumpTo 路径允许继续逐帧追赶底部。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:878`
 4. 历史声明：没有做关闭自动跟随的对照试验，因此不把全部完成后 CPU 归因于该 ticker。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
 
 ### TestFlight 反馈：排查链

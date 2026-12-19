@@ -293,7 +293,7 @@
   },
   {
     "fact": "代码搜索以 `BinaryDetection` 的 quit 模式在 NUL 字节处停止",
-    "ref": "hosts/common/operit-host-native-filesystem/src/grep.rs:41"
+    "ref": "hosts/common/operit-host-native-filesystem/src/grep.rs:57"
   },
   {
     "fact": "压缩使用 `CompressionMethod` 的 Deflated 方法",
@@ -817,7 +817,7 @@
   },
   {
     "fact": "WindowsHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1671"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1686"
   },
   {
     "fact": "Plugin SDK 激活 URI 为 `operit2://plugin-sdk`",

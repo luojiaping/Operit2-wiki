@@ -189,7 +189,7 @@ Linux 网页访问的 `visitWeb` 调用 `visit_with_chromium`（`hosts/linux/src
 `browser_candidates` 优先取 `OPERIT_BROWSER_PATH` 环境变量（`hosts/linux/src/tools/browser/mod.rs:70`）。
 `LinuxBrowserAutomationHost` 是 `ChromiumBrowserAutomationHost` 的包装（`hosts/linux/src/tools/browser/mod.rs:39`）。
 `LinuxHttpHost` 内部持有 `NativeHttpHost`（`hosts/linux/src/tools/http/mod.rs:12`）。
-LinuxHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1671`）。
+LinuxHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1686`）。
 `downloadToFile` 的目标参数改走 `FileTarget`（`hosts/linux/src/tools/http/mod.rs:68`）。
 `openWebSocket` 由 Linux HTTP Host 的 `WebSocketHost` 实现提供（`hosts/linux/src/tools/http/mod.rs:90`）。
 

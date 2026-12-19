@@ -53,7 +53,7 @@ date: 2026-11-11
 ### 内置快照
 
 - 程序内置一份完整快照，首次安装离线也能进入模型界面并识别能力；后台下载成功后完整替换当前使用的数据（已由代码验证）。`core/crates/runtime/application/src/services/ModelCatalogService.rs:4`
-- 快照由 `tools/build_scripts/models_dev_bundle.py` 下载两份目录并校验后原子更新 `catalog.json.gz`，发布构建自动执行，快照不提交上游。`core/crates/runtime/application/build.rs:51`
+- 快照由 `tools/build_scripts/models_dev_bundle.py` 下载两份目录并校验后原子更新 `catalog.json.gz`（内容未变时跳过重写），发布构建自动执行，快照不提交上游。`core/crates/runtime/application/build.rs:51`
 - 内置目录只是初始默认数据，不作为最终权威；已完成下载的目录优先使用，下载成功后整份替换，重启也继续读取下载版本（已由代码验证）。`core/crates/runtime/application/src/services/ModelCatalogService.rs:5`
 
 ### 过期与刷新
@@ -180,9 +180,9 @@ date: 2026-11-11
 - `core/crates/command/core/src/commands/mod.rs`（185 行）
 - `apps/flutter/app/lib/ui/features/settings/model/ModelSettingsPanel.dart`（10126 行）
 - `apps/flutter/app/lib/ui/common/ThinkingLevelText.dart`（44 行）
-- `tools/build_scripts/models_dev_bundle.py`（62 行）
+- `tools/build_scripts/models_dev_bundle.py`（65 行）
 - `core/crates/runtime/application/build.rs`（554 行）
-- 以上行数按新基线 faa3d99 实测。最初三份 seed 为已删除的模型目录文档、目录服务与固定列表文件，源码基线为 `AAswordman/Operit2 @ 59de537f6`（2026-11-16，本地 worktree 已核验 `git rev-parse HEAD`）；为核实内置补充元数据行与目录初始化的关系，另读 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs` 与 `ModelSpecResolver.rs`（基线 59de537f6；非本页 seed）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:805`
+- 以上行数按新基线 5ef8a4e 实测。最初三份 seed 为已删除的模型目录文档、目录服务与固定列表文件，源码基线为 `AAswordman/Operit2 @ 59de537f6`（2026-11-16，本地 worktree 已核验 `git rev-parse HEAD`）；为核实内置补充元数据行与目录初始化的关系，另读 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs` 与 `ModelSpecResolver.rs`（基线 59de537f6；非本页 seed）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:805`
 - 第 57 轮复核（基线 7fbfa2b）：上游删除了原模型目录文档，本页全部指向该文档的引用已迁到新树源码行，事实条数保持 74 条不变。本页相关源码文件与旧基线 d0ddc24 逐字相同，行为未变；原文档说法已逐条对新树代码核对，成立的改直接陈述并注明已由代码验证，与代码不符的两处说法（ChatGPT Codex 没有模型列表接口、目录识别不了时只有 OpenRouter 提供列表自带信息）已按代码改写。
 - 否定性结论核验方法为历史记录（2026-11-16，基线 59de537f6）：当时对三份 seed 文件执行符号 grep，`getModelCatalogStatus`、`refreshModelCatalog`、`ModelProfile`、`ThinkingDialect` 与 thinking/reasoning 相关符号仅在原文档中命中，两份代码文件零命中；固定列表列定义逐字读表头注释，无思考档位相关列；补充元数据行共 20 行且无其他服务商行；本地模型不依赖目录的说法当时只来自原文档。上述符号与说法已在第 57 轮对新树源码逐条复核并改锚。`core/crates/foundation/model/collects/ModelCatalog.rs:2`
 - 档位怎么写进请求由 `core/crates/provider/services/src/chat/llmprovider/ThinkingDialect.rs` 按接口协议决定，不在本页范围，未读未引。
