@@ -1,7 +1,7 @@
 <h1 align="center">Operit2-wiki</h1>
 <p align="center">
   <a href="https://luojiaping.github.io/Operit2-wiki"><img src="https://img.shields.io/badge/📖-Operit2_Wiki-E8D5B5?style=flat-square&labelColor=3a3026&color=E8D5B5" alt="Wiki"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/MIT-license-5a6e5c?style=flat-square&labelColor=3a3026" alt="license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-red.svg" alt="license"></a>
 </p>
 
 <p align="center">Operit2 的知识库：<strong>既是正式 wiki 站，也是 AI 答疑的知识源头</strong>。</p>
@@ -29,7 +29,7 @@ git clone https://github.com/luojiaping/Operit2-wiki.git
 
 - **内容勘误 / 补充 / 意见**：直接在 [GitHub 提 Issue](https://github.com/luojiaping/Operit2-wiki/issues/new)，注明页面标题和正确内容（代码类请带源码 `file:line`）。
 - **评审中的条目**：每条目有专属 `[评审]` Issue，在网站条目页评论区留言即同步到 Issue；评论"通过"即批准（只认 luojiaping 本人）。
-- **直接改代码 / 网站**：欢迎提 PR（MIT 协议）；网站改动请先跑 `python3 scripts/build_queue.py` 验证构建。
+- **直接改代码 / 网站**：欢迎提 PR（MITNC-1.0 协议）；网站改动请先跑 `python3 scripts/build_queue.py` 验证构建。
 
 ## 目录结构
 
@@ -60,4 +60,4 @@ Operit2-wiki/
 
 ## License
 
-MIT
+MIT + NO CLAUDE License (MITNC-1.0)，见 [LICENSE](LICENSE)。
