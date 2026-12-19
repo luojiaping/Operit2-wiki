@@ -168,10 +168,10 @@ date: 2026-11-11
 - 两种 summaryPolicy 都抑制回复前与回复中的自动摘要（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1391）。
 - submit 与 continue 共用一次准入与既有 `startUserMessage` 管线（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1395）。
 - 被接受的发送不依赖插件代码事后调用单独的 finish 方法（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:974）。
-- send_message 工具接受 hide_user_message: true（解析为 `hideUserMessage`），Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原 parts 仍保留在持久化历史与模型上下文中，仅改变转录呈现（core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2063）。
+- send_message 工具接受 hide_user_message: true（解析为 `hideUserMessage`），Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原 parts 仍保留在持久化历史与模型上下文中，仅改变转录呈现（core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2078）。
 - Flutter 端「引导当前会话」走内部 `steerMessage(chatId, messageText)` Core 路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:1055）。
-- Flutter 端「打断并发送」是唯一把 `cancelMessage` 与一次新普通发送组合起来的 composer 动作（apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2593）。
-- 引导不是第二次普通发送，不再拿执行租约；活动回合共享一个 FIFO 收件箱（core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1886）。
+- Flutter 端「打断并发送」是唯一把 `cancelMessage` 与一次新普通发送组合起来的 composer 动作（apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2617）。
+- 引导不是第二次普通发送，不再拿执行租约；活动回合共享一个 FIFO 收件箱（core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1901）。
 - 最终收件箱为空时原子关闭，之后的引导请求会报错而不是挂住（core/crates/provider/services/src/chat/EnhancedAIService.rs:325）。
 - `part` 事件是该消息完整有序 part 列表的原子替换，不是文本增量（plugins/types/v201/chat.d.ts:257）。
 - 每次发送的快照内容与元数据计费上限为 8 MiB，超限显式拒绝观察（core/crates/runtime/application/src/services/core/ChatSendStream.rs:14）。

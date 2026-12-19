@@ -135,8 +135,8 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 
 - `core/peer-protocol.json` 是 Core/Edge 通信协议版本及 SHA-256 指纹的唯一记录（`core/crates/node/runtime/build_support/peer_protocol.rs:36`）
 - core/peer-protocol.json 只含 `revisions` 数组，不再有 sources 与 schemaRoots（`core/peer-protocol.json:2`）
-- core/peer-protocol.json 的 `revisions` 记录 48 个协议版本，从 version 1 到 version 48（`core/peer-protocol.json:2` `core/peer-protocol.json:192`）
-- core/peer-protocol.json 的最新版本 48 的 SHA-256 指纹是 `95bca676a1ecf57afe7937ebffc2b225d7e8ef2724fb34f9f77cb1c3a770909c`（`core/peer-protocol.json:193`）
+- core/peer-protocol.json 的 `revisions` 记录 49 个协议版本，从 version 1 到 version 49（`core/peer-protocol.json:2` `core/peer-protocol.json:196`）
+- core/peer-protocol.json 的最新版本 49 的 SHA-256 指纹是 `54f6d2e4b75218eaf5163c4ec94fec289544493c09faf9b8597eef03a984d282`（`core/peer-protocol.json:197`）
 - 构建扫描 core/crates/runtime/application/src，仅提取带 `operit_core_route` 注解的方法（`core/crates/node/runtime/build.rs:20`、`core/crates/node/runtime/build.rs:131`）
 - 版本记录只追加不替换已发布记录，版本号必须递增（`core/crates/node/runtime/build_support/peer_protocol.rs:23`）
 - 认证会话分块格式的显式修订标识 `operit-peer-session-fragments-v1` 纳入指纹；连接始终要求双方使用同一个当前协议版本（`core/crates/node/runtime/build_support/peer_protocol.rs:9`）
@@ -203,7 +203,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 - `core/CRATE_BOUNDARIES.md`（188 行）
 - `core/Cargo.toml`（104 行）
 - `core/crates/README.md`（26 行）
-- `core/peer-protocol.json`（196 行）
+- `core/peer-protocol.json`（200 行）
 - `core/crates/node/runtime/build.rs`（705 行）
 - `core/crates/node/runtime/build_support/peer_protocol.rs`（68 行）
 - `core/crates/node/runtime/src/PeerProtocol.rs`（133 行）

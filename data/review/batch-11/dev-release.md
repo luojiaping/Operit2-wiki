@@ -164,7 +164,7 @@ ARM64 运行时 LTO 构建选项 `OPERIT_ARM64_LTO` 默认开启。`hosts/common
 ## 来源
 
 - `tools/release/RELEASE_SPEC.md`（25 行）：分支与发布规范、候选版顺序与发布身份规则。`tools/release/RELEASE_SPEC.md:24`
-- `BUILDING.md`（1009 行）：发布脚本、云端 workflow 分工、收集与发布命令。`BUILDING.md:482`
+- `BUILDING.md`（1014 行）：发布脚本、云端 workflow 分工、收集与发布命令。`BUILDING.md:482`
 - `tools/build_scripts/release_artifacts.py`（141 行）：共享发布版本读取与包资产命名实现。`tools/build_scripts/release_artifacts.py:45`
 - `core/crates/foundation/util/src/GithubReleaseUtil.rs`（1867 行）：更新通道、更新发现与资产匹配实现。`core/crates/foundation/util/src/GithubReleaseUtil.rs:793`
 - `tools/release/gh_publish.py`（113 行）：不可变发布、prerelease 标志推导与草稿重试规则。`tools/release/gh_publish.py:58`

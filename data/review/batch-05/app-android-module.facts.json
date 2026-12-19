@@ -253,35 +253,35 @@
   },
   {
     "fact": "supervise 等待 sys.boot_completed 为 1 后再启动 Core",
-    "ref": "apps/android-module/package/operit-host-ctl:61"
+    "ref": "apps/android-module/package/operit-host-ctl:63"
   },
   {
     "fact": "supervise 等待 sys.user.0.ce_available 为 true 后再启动 Core",
-    "ref": "apps/android-module/package/operit-host-ctl:65"
+    "ref": "apps/android-module/package/operit-host-ctl:67"
   },
   {
     "fact": "Core 退出后 supervise 最多重试 5 次",
-    "ref": "apps/android-module/package/operit-host-ctl:74"
+    "ref": "apps/android-module/package/operit-host-ctl:76"
   },
   {
     "fact": "supervise 用 /system/bin/app_process 以 app.operit.ModuleMain 启动模块入口",
-    "ref": "apps/android-module/package/operit-host-ctl:75"
+    "ref": "apps/android-module/package/operit-host-ctl:77"
   },
   {
     "fact": "重试间隔按尝试次数递增，为 ATTEMPT * 2 秒",
-    "ref": "apps/android-module/package/operit-host-ctl:82"
+    "ref": "apps/android-module/package/operit-host-ctl:84"
   },
   {
     "fact": "open 子命令启动 app.operit.module/app.operit.MainActivity",
-    "ref": "apps/android-module/package/operit-host-ctl:87"
+    "ref": "apps/android-module/package/operit-host-ctl:89"
   },
   {
     "fact": "stop 完成后报告系统客户端挂载与用户数据均保留",
-    "ref": "apps/android-module/package/operit-host-ctl:103"
+    "ref": "apps/android-module/package/operit-host-ctl:105"
   },
   {
     "fact": "status 子命令输出 /data/adb/operit2/run/status.json",
-    "ref": "apps/android-module/package/operit-host-ctl:107"
+    "ref": "apps/android-module/package/operit-host-ctl:109"
   },
   {
     "fact": "ModuleMain.main 校验进程 UID 为 0，否则拒绝启动",

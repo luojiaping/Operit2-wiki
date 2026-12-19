@@ -272,7 +272,7 @@
     "ref": "core/crates/runtime/application/src/services/ModelCatalogService.rs:141"
   },
   {
-    "fact": "tools/build_scripts/models_dev_bundle.py 下载两份目录并校验后原子更新 catalog.json.gz，发布构建自动执行，快照不提交上游（已由代码验证）",
+    "fact": "tools/build_scripts/models_dev_bundle.py 下载两份目录并校验后原子更新 catalog.json.gz（内容未变时跳过重写），发布构建自动执行，快照不提交上游（已由代码验证）",
     "ref": "tools/build_scripts/models_dev_bundle.py:28"
   },
   {

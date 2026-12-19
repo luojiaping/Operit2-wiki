@@ -68,8 +68,8 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - `shareFile` 在 macOS 上用 open -R 在 Finder 中揭示文件（`hosts/apple/src/tools/fs/mod.rs:439`）。
 - iOS 上文件分享报错，要求由 Flutter 方 UI 发起（`hosts/apple/src/tools/fs/mod.rs:451`）。
 - 文件查找用 `GlobBuilder` 按 pattern 匹配，并用 `WalkBuilder` 按 `maxDepth` 限制遍历深度（`hosts/apple/src/tools/fs/mod.rs:267`）。
-- 代码搜索用 `RegexMatcherBuilder` 编译正则（`hosts/common/operit-host-native-filesystem/src/grep.rs:21`）。
-- 代码搜索以 `BinaryDetection::quit` 在 NUL 字节处停止，并以 `maxResults` 限制匹配数（`hosts/common/operit-host-native-filesystem/src/grep.rs:38`）。
+- 代码搜索用 `RegexMatcherBuilder` 编译正则（`hosts/common/operit-host-native-filesystem/src/grep.rs:37`）。
+- 代码搜索以 `BinaryDetection::quit` 在 NUL 字节处停止，并以 `maxResults` 限制匹配数（`hosts/common/operit-host-native-filesystem/src/grep.rs:54`）。
 - 压缩用 `CompressionMethod::Deflated`（`hosts/apple/src/tools/fs/mod.rs:357`）。
 - 解压用 `enclosed_name` 校验 zip 条目路径（`hosts/apple/src/tools/fs/mod.rs:393`）。
 - 入门要求通知项 `isRequired` 为 `true` 且初始状态 `Missing`，macOS 另加屏幕录制、辅助功能与自动化三项可选要求（`hosts/apple/src/tools/fs/mod.rs:606`）。
@@ -245,7 +245,7 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - 请求先序列化为 JSON 发给执行器，返回的 JSON 字符串再解码为响应（`hosts/apple/src/tools/local_inference/mod.rs:65`）。
 - `AppleHttpHost` 内部持有 `NativeHttpHost`（`hosts/apple/src/tools/http/mod.rs:15`）。
 - `imageDelivery` 委托给 `inner`（`hosts/apple/src/tools/http/mod.rs:62`）。
-- AppleHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1671`）。
+- AppleHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1686`）。
 - `downloadToFile` 的下载目标改为 `FileTarget` 能力（`hosts/apple/src/tools/http/mod.rs:68`）。
 - `openHttpResponseStream` 委托给 `inner`（`hosts/apple/src/tools/http/mod.rs:27`）。
 - `openWebSocket` 委托给 `inner`（`hosts/apple/src/tools/http/mod.rs:99`）。

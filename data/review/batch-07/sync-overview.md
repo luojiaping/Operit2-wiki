@@ -17,7 +17,7 @@ date: 2026-11-11
 - `SpacePersistenceSyncService` 管授权、交换、分页、Blob 与调度。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`
 - `SyncOperationStore` 管原始操作、身份指纹、接收凭据与日志查询。`core/crates/persistence/store/src/SyncOperationStore.rs:502`
 - `PreferenceMerge` 管偏好 owner 声明与物化协调。`core/crates/persistence/store/src/PreferenceMerge.rs:31`
-- `PreferencesDataStore` 管单数据集工作副本与原子提交。`core/crates/persistence/store/src/PreferencesDataStore.rs:1766`
+- `PreferencesDataStore` 管单数据集工作副本与原子提交。`core/crates/persistence/store/src/PreferencesDataStore.rs:1773`
 - 各业务 owner 管历史编码转换、业务验证与提交后运行时更新。`core/crates/persistence/store/src/transaction/Kernel.rs:78`
 - `SYNC_DOMAINS` 含 preferences、chat、binding、runtime_file、network_control、plugin_storage 六个域。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:26`
 - 同步收据不再声明独立版本，只传递业务数据；业务同步以 `requireCompatible` 判断协议兼容。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:602`
@@ -29,7 +29,7 @@ date: 2026-11-11
 - `SYNC_DOMAINS` — 六个同步域：preferences、chat、binding、runtime_file、network_control、plugin_storage。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:26`
 - `SyncOperationStore` — 原始操作、身份指纹、接收凭据与日志查询。`core/crates/persistence/store/src/SyncOperationStore.rs:502`
 - `PreferenceMerge` — 偏好 owner 声明与物化协调。`core/crates/persistence/store/src/PreferenceMerge.rs:31`
-- `PreferencesDataStore` — 单数据集工作副本与原子提交。`core/crates/persistence/store/src/PreferencesDataStore.rs:1766`
+- `PreferencesDataStore` — 单数据集工作副本与原子提交。`core/crates/persistence/store/src/PreferencesDataStore.rs:1773`
 - `PeerSyncStatus` — 含 `local`、`remote`、`pending` 与 `progress` 四个字段。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:62`
 - `storageReplicationAllowed` — 在 `requirePeerStorageProviders` 通过时返回 true，遇 `SPACE_STORAGE_PERMISSION_DENIED` 时返回 false。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:712`
 - peerPassRequired — 退避未到期时不跑整轮同步，判定点为 `backoffElapsed`。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:783`
@@ -71,7 +71,7 @@ date: 2026-11-11
 - 本地业务变更经数据集原子提交、持久 outbox 进入操作日志。`docs/sync-architecture.md:7`
 - 操作日志经 `Router` / `PeerSync` 到达对端。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1517`
 - 对端按原始操作与接收凭据经数据集解码与重放计划、原子提交后通知。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1213`
-- 偏好业务值与未完成的 `__operit_transaction_commit` 提交意图一起编码并原子写入。`core/crates/persistence/store/src/PreferencesDataStore.rs:2875`
+- 偏好业务值与未完成的 `__operit_transaction_commit` 提交意图一起编码并原子写入。`core/crates/persistence/store/src/PreferencesDataStore.rs:2882`
 - `FileCommit` 保存 `originals`、`retired`、`completed`、`covered` 等提交凭据，对外业务序列化只输出业务值。`core/crates/persistence/store/src/transaction/Kernel.rs:19`
 - 业务提交后归档原始操作，归档可靠完成后清除 outbox。`core/crates/persistence/store/src/transaction/PreferenceOwner.rs:215`
 - 归档失败保留同一操作供后续发布，业务提交失败不能产生可导出的操作。`core/crates/persistence/store/src/SyncOperationStore.rs:762`
@@ -83,9 +83,9 @@ date: 2026-11-11
 - 相同操作身份必须携带相同内容，重复投递幂等，内容冲突明确报错。`docs/sync-architecture.md:13`
 - 每个偏好文件是独立数据集，一个数据集失败不能阻止独立数据集提交。`core/crates/persistence/store/src/PreferenceMerge.rs:268`
 - 普通稳定引用不组成跨文件事务，跨文件业务操作不具备单次原子性。`docs/sync-architecture.md:7`
-- 本地存储 schema、逻辑操作契约版本和因果/来源顺序分别表达，互不替代。`core/crates/persistence/store/src/PreferencesDataStore.rs:1873`
+- 本地存储 schema、逻辑操作契约版本和因果/来源顺序分别表达，互不替代。`core/crates/persistence/store/src/PreferencesDataStore.rs:1880`
 - 本地 schema 升级只转换存储表示，不能据此丢弃历史操作或生成覆盖全部业务历史的快照。`docs/transaction-model.md:52`
-- 已发布编码由对应 owner 显式解释，普通字符串保持原类型。`core/crates/persistence/store/src/PreferencesDataStore.rs:1722`
+- 已发布编码由对应 owner 显式解释，普通字符串保持原类型。`core/crates/persistence/store/src/PreferencesDataStore.rs:1729`
 - 偏好操作包含完整赋值、完整删除、整数增量、字段修改和记录命名空间整体替换（ReplaceRecords）。`core/crates/persistence/store/src/Transaction.rs:156`
 - 完整赋值或删除重置同一根条目此前的效果。`core/crates/persistence/store/src/transaction/Compaction.rs:127`
 - 随后的字段修改和整数增量继续生效，并满足实际依赖。`core/crates/persistence/store/src/transaction/Compaction.rs:128`
@@ -109,7 +109,7 @@ date: 2026-11-11
 - 对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段，迟到写入仍保留原始操作并推进接收凭据，但不重建会话或子记录。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1346`
 - 同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1326`
 - 数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行。`core/crates/persistence/store/src/db/AppDatabase.rs:1446`
-- 启动恢复当前会话时，持久化选中的会话仍存在才打开它；不存在则无条件清空持久化选择。`core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:1169`
+- 启动恢复当前会话时，持久化选中的会话仍存在才打开它；不存在则无条件清空持久化选择。`core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:1166`
 - 生产日志位于 `transactions.sqlite`，聊天和插件 SQL 通过同一 source 接口导出各自的业务日志。`core/crates/persistence/store/src/transaction/Journal.rs:21`
 - SQL 元数据索引先规划页面，再读取选中的载荷，旧 JSONL 与接收文件仅由兼容导入器读取。`core/crates/persistence/store/src/SyncOperationStore.rs:2263`
 - 收据、domain、数据集和水位先筛选，调用者过滤先于实体状态压缩，偏好历史与事务不进行实体状态压缩。`core/crates/persistence/store/src/SyncOperationStore.rs:2281`
@@ -283,7 +283,7 @@ date: 2026-11-11
 - `WORKSPACE_SCAN_IDLE_INTERVAL_MS` — 为 5_000 毫秒。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:56`
 - `SyncOperationStore` — 原始操作、身份指纹、接收凭据与日志查询。`core/crates/persistence/store/src/SyncOperationStore.rs:502`
 - `PreferenceMerge` — 偏好 owner 声明与物化协调。`core/crates/persistence/store/src/PreferenceMerge.rs:31`
-- `PreferencesDataStore` — 单数据集工作副本与原子提交。`core/crates/persistence/store/src/PreferencesDataStore.rs:1766`
+- `PreferencesDataStore` — 单数据集工作副本与原子提交。`core/crates/persistence/store/src/PreferencesDataStore.rs:1773`
 
 ## 调用链
 

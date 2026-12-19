@@ -65,11 +65,11 @@
  },
  {
   "fact": "`sqlite_value_to_js` 把 `SqliteValue::Integer` 转成字符串",
-  "ref": "hosts/web/src/common.rs:570"
+  "ref": "hosts/web/src/common.rs:571"
  },
  {
   "fact": "`js_i64` 先尝试把字符串解析为 `i64`，再接受 JS 数字",
-  "ref": "hosts/web/src/common.rs:838"
+  "ref": "hosts/web/src/common.rs:839"
  },
  {
   "fact": "`createRuntimeHostManager` 创建浏览器侧 host bundle，不构造第二棵 Core 树",
@@ -265,7 +265,7 @@
  },
  {
   "fact": "`program_to_js` 把 `ManagedRuntimeProgram` 的 Node、Python、Uv、Pnpm、Command 映射为字符串",
-  "ref": "hosts/web/src/common.rs:527"
+  "ref": "hosts/web/src/common.rs:528"
  },
  {
   "fact": "`defaultRuntimeRoot` 返回 `runtime` 路径",

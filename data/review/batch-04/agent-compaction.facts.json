@@ -61,7 +61,7 @@
   },
   {
     "fact": "路由变更测试断言切换后不产生摘要任务，`summaryTaskForChat` 返回空",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4181"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4227"
   },
   {
     "fact": "`ChatInputMenuSummary` 含 `currentWindowSize`、`inputTokenCount`、`outputTokenCount` 与 `maxContextTokens`",
@@ -73,15 +73,15 @@
   },
   {
     "fact": "ChatServiceCore 的 `currentWindowSizeFlow` 暴露当前上下文窗口大小的状态流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3567"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3582"
   },
   {
     "fact": "ChatServiceCore 的 `inputTokenCountFlow` 暴露累计输入 token 数的状态流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3575"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3590"
   },
   {
     "fact": "ChatServiceCore 的 `outputTokenCountFlow` 暴露累计输出 token 数的状态流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3583"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3598"
   },
   {
     "fact": "syncTokenStatisticsForCurrentChat 把 ChatHistory 的 `inputTokens`、`outputTokens` 同步进 `tokenStatisticsDelegate`，窗口大小与分解优先取 `windowFlow` 快照、无快照时窗口回退 ChatHistory 的 `currentWindowSize`，并经 `setTokenCountsWithBreakdown` 同步",
@@ -205,11 +205,11 @@
   },
   {
     "fact": "ChatHistoryDelegate 的 `addSummaryMessage` 把摘要消息持久化到相邻消息时间戳之间",
-    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2453"
+    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2450"
   },
   {
     "fact": "ChatHistoryDelegate 的 `addSummaryMessage` 接受 `expectedHistory` 源快照校验，返回 `Result<Option<ChatMessage>, String>`",
-    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2455"
+    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2452"
   },
   {
     "fact": "summarizeMemory 的待总结集只取 `lastSummaryIndex` 之后的用户与 AI 消息，无上一次摘要时取全部用户与 AI 消息",

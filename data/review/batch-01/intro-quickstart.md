@@ -33,7 +33,7 @@ Operit2 处于 Preview 阶段，底层结构、数据格式、插件契约与跨
 - 发现过滤日志 — 记录本地、已配对、无效与候选四类总数（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1709`）
 - `ProviderProfile` — 模型 Provider 配置，含 apiKey 与 apiKeyPool（`core/crates/foundation/model/src/ModelConfigData.rs:837`）
 - ModelConfigManager 的 `preferenceStore` — 模型配置管理器入口，用 newWithStorage 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164`）
-- PreferencesDataStore 的 `newWithStorage` — 创建 Space 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2299`）
+- PreferencesDataStore 的 `newWithStorage` — 创建 Space 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2306`）
 - `SpaceJoinRequest` — 加入申请记录，状态字段是 SpaceJoinStatus（`core/crates/node/runtime/src/NodeSpaceService.rs:316`）
 - `SpaceJoinStatus` — Pending、Approving、Approved、Rejected、Cancelled、Expired、Joined（`core/crates/node/runtime/src/NodeSpaceService.rs:313`）
 
@@ -151,7 +151,7 @@ README 称 API 密钥、设备私钥、配对密钥、会话与本地平台权�
 Provider 配置走另一条路，与上面这句 README 原则冲突：
 ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:191`）。
 `preferenceStore` 用 PreferencesDataStore 的 `newWithStorage` 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164`）。
-`newWithStorage` 创建的是 `Space` 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2299`）。
+`newWithStorage` 创建的是 `Space` 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2306`）。
 `writeProvider` 把整个 `ProviderProfile` 以 `provider_<id>` 为键写入同步偏好（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2134`）。
 `ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`（`core/crates/foundation/model/src/ModelConfigData.rs:837`、`core/crates/foundation/model/src/ModelConfigData.rs:846`、`core/crates/foundation/model/src/ModelConfigData.rs:848`）。
 结论：Provider 凭证存在随配置同步的实现路径，加入 Space 不会自动复制不能作为当前实现的保证（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2134`）。
@@ -170,7 +170,7 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - 发现过滤日志 — 记录本地、已配对、无效与候选四类总数（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1709`）
 - `ProviderProfile` — 模型 Provider 配置，含 apiKey 与 apiKeyPool（`core/crates/foundation/model/src/ModelConfigData.rs:837`）
 - ModelConfigManager 的 `preferenceStore` — 模型配置管理器入口，用 newWithStorage 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164`）
-- PreferencesDataStore 的 `newWithStorage` — 创建 Space 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2299`）
+- PreferencesDataStore 的 `newWithStorage` — 创建 Space 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2306`）
 - `SpaceJoinRequest` — 加入申请记录，状态字段是 SpaceJoinStatus（`core/crates/node/runtime/src/NodeSpaceService.rs:316`）
 - `SpaceJoinStatus` — 加入申请状态机（`core/crates/node/runtime/src/NodeSpaceService.rs:313`）
 - `web_dev_config.yaml` — Flutter Web 开发服务器的配置，内置服务器地址 127.0.0.1:4835（`apps/flutter/app/web/README.md:20`）
@@ -211,7 +211,7 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - core/crates/command/core/src/link/space.rs（257 行）
 - core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4196 行）
 - core/crates/foundation/model/src/ModelConfigData.rs（1064 行）
-- core/crates/persistence/store/src/PreferencesDataStore.rs（3369 行）
+- core/crates/persistence/store/src/PreferencesDataStore.rs（3393 行）
 - core/crates/node/runtime/src/NodeSpaceService.rs（914 行）
 - core/crates/node/runtime/src/PeerStateStore.rs（2065 行）
 - core/crates/node/runtime/src/PeerConnectionCode.rs（242 行）
@@ -224,4 +224,4 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart（755 行）
 - apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart（1134 行）
 - apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart（688 行）
-- apps/flutter/app/lib/l10n/app_zh.arb（5093 行）
+- apps/flutter/app/lib/l10n/app_zh.arb（5095 行）

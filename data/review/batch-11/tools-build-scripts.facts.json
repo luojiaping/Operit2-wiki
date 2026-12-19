@@ -468,12 +468,12 @@
     "ref": "tools/build_scripts/models_dev_bundle.py:20"
   },
   {
-    "fact": "`refresh_bundle` 把 `api` 与 `models` 两份目录一起打包进 catalog.json.gz。",
+    "fact": "`refresh_bundle` 把 `api` 与 `models` 两份目录一起打包进 catalog.json.gz，内容未变时跳过重写。",
     "ref": "tools/build_scripts/models_dev_bundle.py:30"
   },
   {
     "fact": "`prepare_build_catalog` 在带 `--release` 的 Cargo 构建前必刷新模型目录，开发构建仅在本地尚无该文件时刷新。",
-    "ref": "tools/build_scripts/models_dev_bundle.py:53"
+    "ref": "tools/build_scripts/models_dev_bundle.py:56"
   },
   {
     "fact": "cargo_build.py 的 `main` 在执行命令前调用 `prepare_build_catalog`。",

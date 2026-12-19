@@ -51,8 +51,8 @@ tools/tests/check_peer_protocol.py 是检查 `core/peer-protocol.json` 修订记
 替换旧哈希会改变 `revisions` 前缀，传 `--base` 的检查抛 `ValueError`。`tools/tests/check_peer_protocol.py:33`
 替换旧哈希也使末条 `hash` 与构建算出的指纹不一致，构建侧校验报错。`core/crates/node/runtime/build_support/peer_protocol.rs:27`
 唯一合法的变更方式是在末尾追加更高 `version` 与新 `hash` 的 `revision`。`core/crates/node/runtime/build_support/peer_protocol.rs:28`
-清单现状：`revisions` 共 48 条，从 `version` 1 开始。`core/peer-protocol.json:2`
-清单现状：最新 revision 为 `version` 48，`hash` 为 `95bca676a1ecf57afe7937ebffc2b225d7e8ef2724fb34f9f77cb1c3a770909c`。`core/peer-protocol.json:192`
+清单现状：`revisions` 共 49 条，从 `version` 1 开始。`core/peer-protocol.json:2`
+清单现状：最新 revision 为 `version` 49，`hash` 为 `54f6d2e4b75218eaf5163c4ec94fec289544493c09faf9b8597eef03a984d282`。`core/peer-protocol.json:196`
 清单中 `version` 23 的 revision 仍在，v1–v22 的历史 hash 保持原样；当前指纹先写路由签名域分隔常量。`core/peer-protocol.json:92` `core/crates/node/runtime/build_support/peer_protocol.rs:8`
 v24 把认证会话分块格式的显式修订标识 `operit-peer-session-fragments-v1` 纳入指纹；v24 端点要求对端同为 v24，原有身份和配对凭据保留。`core/crates/node/runtime/build_support/peer_protocol.rs:9`
 
@@ -70,7 +70,7 @@ v24 把认证会话分块格式的显式修订标识 `operit-peer-session-fragme
 `requireCompatible` — 本地 `version` 与 `VERSION` 不一致时返回 `PEER_PROTOCOL_MISMATCH`。`core/crates/node/runtime/src/PeerProtocol.rs:23` `core/crates/node/runtime/src/PeerProtocol.rs:13`
 `requireAdvertised` — 协议声明缺失时返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`core/crates/node/runtime/src/PeerProtocol.rs:61` `core/crates/node/runtime/src/PeerProtocol.rs:14`
 `VERSION` — 构建生成的协议版本号常量，写进 `peer_protocol_identity.rs`。`core/crates/node/runtime/build_support/peer_protocol.rs:41`
-`revisions` — 清单中的版本记录数组，共 48 条。`core/peer-protocol.json:2`
+`revisions` — 清单中的版本记录数组，共 49 条。`core/peer-protocol.json:2`
 
 ## 调用链
 
@@ -87,7 +87,7 @@ v24 把认证会话分块格式的显式修订标识 `operit-peer-session-fragme
 ## 来源
 
 `tools/tests/check_peer_protocol.py`（54 行，全文已读）。`tools/tests/check_peer_protocol.py:2`
-`core/peer-protocol.json`（196 行，全文已读）。`core/peer-protocol.json:2`
+`core/peer-protocol.json`（200 行，全文已读）。`core/peer-protocol.json:2`
 `core/crates/node/runtime/build.rs`（全文已读，与构建时 SHA-256 校验直接相关）。`core/crates/node/runtime/build.rs:25`
 `core/crates/node/runtime/build_support/peer_protocol.rs`（全文已读，与构建时 SHA-256 校验直接相关）。`core/crates/node/runtime/build_support/peer_protocol.rs:15`
 `core/crates/node/runtime/src/PeerProtocol.rs`（全文已读，与运行时版本比较直接相关）。`core/crates/node/runtime/src/PeerProtocol.rs:5`

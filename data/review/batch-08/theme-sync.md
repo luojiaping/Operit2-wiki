@@ -103,7 +103,7 @@ date: 2026-11-11
 - withSchema 为每个版本声明一个可移植规则数组，从版本 0 开始；规则包括 `rename_key`、`rename_field`、`split_object`、`split_records`、`drop_key`、`decode_json`、`set_object_field`。`core/crates/persistence/store/tests/plugin_preferences.rs:639`
 - 新版本应追加步骤而不是重写已发布步骤；声明持久化在引擎自有元数据里，包含在导出的初始化事务中，由后台同步恢复，无需启动插件；普通编辑回调保留当前格式。`core/crates/persistence/store/src/PluginPreferenceSchema.rs:91`
 - 插件改动已发布契约时，引擎自动解析有效契约：最高版本胜出，版本相同时按字典序最大的规范 JSON 排序；引擎只选一条完整链条，不拼接步骤，不降级已存格式，不重跑已应用版本；同一解析同时规范检查点重放与同步。`core/crates/persistence/store/src/PluginPreferenceSchema.rs:31`
-- 原生引擎通过 `Transaction::migration::Context` 对完整数据与旧原子事务执行同一套规则；它保留事务身份、业务优先级、修改作用域与原子边界，并校验 `m(Apply(A,T)) = Apply(m(A),m_A(T))`。`core/crates/persistence/store/src/PreferencesDataStore.rs:2401` `core/crates/persistence/store/src/transaction/Migration.rs:272`
+- 原生引擎通过 `Transaction::migration::Context` 对完整数据与旧原子事务执行同一套规则；它保留事务身份、业务优先级、修改作用域与原子边界，并校验 `m(Apply(A,T)) = Apply(m(A),m_A(T))`。`core/crates/persistence/store/src/PreferencesDataStore.rs:2408` `core/crates/persistence/store/src/transaction/Migration.rs:272`
 - 状态迁移与声明发布共享一次持久提交并保留原始业务 revision；不支持的规则保持待处理等待引擎升级，独立 owner 继续；任意 JavaScript schema 回调会被拒绝。`core/crates/persistence/store/src/PluginPreferenceSchema.rs:91`
 - 这些声明描述的是格式迁移；跨文件所有权变更仍是布局迁移，使用共享原生布局机制：提交目标、发布其路由或退役决定、保留本地进度；带编号的格式步骤不意味着旧路径退役。`core/crates/persistence/store/src/PreferenceLayout.rs:1`
 - 第一个插件 schema 是 v1；不存在未发布的插件 v2 格式，也不存在 v1 到 v2 的迁移；已发布的备份格式各有独立版本号。`core/crates/persistence/store/src/PluginPreferenceSchema.rs:36`
@@ -155,7 +155,7 @@ date: 2026-11-11
 - `ai_chat_style` — 拆分出的 AI 聊天样式键。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:112`
 - `rename_key` — 迁移规则：重命名键。`core/crates/persistence/store/src/PluginPreferenceSchema.rs:152`
 - `decode_json` — 迁移规则：解码 JSON 字符串。`core/crates/persistence/store/tests/plugin_preferences.rs:642`
-- `Transaction::migration::Context` — 原生引擎执行迁移规则的上下文。`core/crates/persistence/store/src/PreferencesDataStore.rs:2401`
+- `Transaction::migration::Context` — 原生引擎执行迁移规则的上下文。`core/crates/persistence/store/src/PreferencesDataStore.rs:2408`
 - `getSpaceDataDir` — 取插件的同步文件夹。`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3880`
 - `PreferenceMergeStore` — 绑定共享合并声明与其所属偏好 store。`core/crates/persistence/store/src/PreferenceMerge.rs:31`
 - `isMergeMetadata` — 判定操作是否为合并元数据。`core/crates/persistence/store/src/PreferenceMerge.rs:23`
@@ -193,7 +193,7 @@ date: 2026-11-11
 
 1. 插件 edit 回调通过原生偏好事务发布变更；回调抛异常时不发布任何偏好变更。`tools/tests/v1_shared_preferences.test.mjs:76`
 2. `withSchema` 声明持久化在引擎自有元数据里，包含在导出的初始化事务中，由后台同步恢复，无需启动插件。`tools/tests/daily_life_plugin.test.mjs:144`
-3. 原生引擎通过 `Transaction::migration::Context` 对完整数据与旧原子事务执行同一套规则。`core/crates/persistence/store/src/PreferencesDataStore.rs:2401`
+3. 原生引擎通过 `Transaction::migration::Context` 对完整数据与旧原子事务执行同一套规则。`core/crates/persistence/store/src/PreferencesDataStore.rs:2408`
 4. 重放前调用 `store.migrateSyncedEntries(version, preferences, &mut entries)` 对同步条目执行迁移。`core/crates/persistence/store/src/PreferenceMerge.rs:559`
 5. `declaredAliases` 只解析已显式记录的别名决定，绝不从内容推断身份。`core/crates/persistence/store/src/PreferenceMerge.rs:453`
 6. `rewriteReferences` 按执行器的规范身份映射重写已声明的引用。`core/crates/persistence/store/src/PreferenceMerge.rs:696`

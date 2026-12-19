@@ -276,7 +276,7 @@ HTTP、WebSocket、TCP 监听共用同一 `networkServers` 注册表。（core/c
 - `core/crates/node/runtime/src/watch_distribution.rs`（422 行）
 - `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1578 行）
 - `core/crates/tool/services/src/runtime_support.rs`（879 行）
-- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4668 行）
+- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4714 行）
 - `core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs`（1539 行）
 - `core/crates/foundation/link/src/protocol.rs`（1252 行）
 - `core/crates/node/runtime/src/peer/dispatch.rs`（464 行）

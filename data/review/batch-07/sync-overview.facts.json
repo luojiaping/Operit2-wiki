@@ -33,7 +33,7 @@
   },
   {
     "fact": "`PreferencesDataStore` 管单数据集工作副本与原子提交。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1766"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1773"
   },
   {
     "fact": "各业务 owner 管历史编码转换、业务验证与提交后运行时更新。",
@@ -81,7 +81,7 @@
   },
   {
     "fact": "本地存储 schema、逻辑操作契约版本和因果/来源顺序分别表达，互不替代。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1873"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1880"
   },
   {
     "fact": "本地 schema 升级只转换存储表示，不能据此丢弃历史操作或生成覆盖全部业务历史的快照。",
@@ -89,7 +89,7 @@
   },
   {
     "fact": "已发布编码由对应 owner 显式解释，普通字符串保持原类型。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1722"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1729"
   },
   {
     "fact": "偏好操作包含完整赋值、完整删除、整数增量、字段修改和记录命名空间整体替换（ReplaceRecords）。",
@@ -145,7 +145,7 @@
   },
   {
     "fact": "偏好业务值与未完成的 `__operit_transaction_commit` 提交意图一起编码并原子写入。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2875"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2882"
   },
   {
     "fact": "`FileCommit` 保存 `originals`、`retired`、`completed`、`covered` 等提交凭据，对外业务序列化只输出业务值。",
@@ -193,7 +193,7 @@
   },
   {
     "fact": "启动恢复当前会话时，持久化选中的会话仍存在才打开它；不存在则无条件清空持久化选择。",
-    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:1169"
+    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:1166"
   },
   {
     "fact": "生产日志位于 `transactions.sqlite`，聊天和插件 SQL 通过同一 source 接口导出各自的业务日志。",

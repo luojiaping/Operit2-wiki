@@ -277,7 +277,7 @@
   },
   {
     "fact": "Flutter 引导目前仅支持文本，附件或回复目标会被拒绝且不清空草稿",
-    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2528"
+    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2552"
   },
   {
     "fact": "Flutter 的 Guide current conversation 调用内部 `steerMessage`（`chatId`、`messageText`）Core 路由",
@@ -285,11 +285,11 @@
   },
   {
     "fact": "Flutter 的 Interrupt and send 是唯一有意组合 `cancelMessage` 与新普通发送的 composer 动作",
-    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2594"
+    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2618"
   },
   {
     "fact": "引导不是第二次普通发送，也不获取另一个执行租约，只把文本入队到活动轮次",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1888"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1903"
   },
   {
     "fact": "活动聊天轮次拥有共享 FIFO 收件箱，provider 在已完成的工具结果之后、开始下一个模型请求之前查看该收件箱",
@@ -301,7 +301,7 @@
   },
   {
     "fact": "在已完成物理响应边界，外层聊天轮次提交当前助手段，再逐条抽干并持久化每条引导条目为各自可见的用户消息",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1590"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1605"
   },
   {
     "fact": "多条引导条目按 FIFO 顺序恰好消费一次，截止后到达的条目留给下一段",
@@ -505,7 +505,7 @@
   },
   {
     "fact": "`hideUserMessage` 为真时 Core 以 `HIDDEN_PLACEHOLDER` 展示模式记录用户消息，同时在持久化历史与模型上下文中保留原始 parts",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2061"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2076"
   },
   {
     "fact": "隐藏用户行在 Flutter 转录中只经 ChatTimelineMarker 显示紧凑占位符，点击打开完整原文纯文本；隐藏行省略复制、编辑重发与插件上下文菜单动作，并排除在多消息文本复制之外",

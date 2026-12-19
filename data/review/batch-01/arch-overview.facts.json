@@ -105,11 +105,11 @@
   },
   {
     "fact": "Space 偏好存储构造时创建同步描述符 PreferencesSyncDescriptor",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2330"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2337"
   },
   {
     "fact": "Space 偏好存储构造时创建同步日志 SyncOperationStore",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2336"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2343"
   },
   {
     "fact": "localStateSummary 调用 publishPreferenceOutboxes 发布偏好同步 outbox",
@@ -117,7 +117,7 @@
   },
   {
     "fact": "偏好（preferences）属于 Space 持久化同步的载荷类别",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1827"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1834"
   },
   {
     "fact": "Full 只表示放宽 AI 能力限制，不提升 Host 特权，也不创造操作系统没有的能力",

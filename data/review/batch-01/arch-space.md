@@ -149,7 +149,7 @@ Space 持久化同步只交换 `SYNC_DOMAINS` 六个域；下列数据不在其�
 - `SpacePersistenceSyncService` — 通过 Router 与可达成员同步持久化数据，含分页、Blob 与调度。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`
 - `SyncOperationStore` — 原始操作、接收凭据与日志查询。`core/crates/persistence/store/src/SyncOperationStore.rs:502`
 - `PreferenceMergeStore` — 偏好 owner 声明与物化协调（PreferenceMerge 模块）。`core/crates/persistence/store/src/PreferenceMerge.rs:31`
-- `PreferencesDataStore` — 单数据集工作副本与原子提交。`core/crates/persistence/store/src/PreferencesDataStore.rs:1766`
+- `PreferencesDataStore` — 单数据集工作副本与原子提交。`core/crates/persistence/store/src/PreferencesDataStore.rs:1773`
 - `RuntimeRemoteLinkService` — 加入和退出走的普通 service call 宿主。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:140`
 - `node.space` / `reconcileSharedSpace` — 成员表分裂收敛的共享空间对账入口。`core/crates/node/runtime/src/NodeSpaceService.rs:15` `core/crates/node/runtime/src/NodeSpaceService.rs:390`
 - `syncClockDigest` — 常量大小探针，本机写出操作的时钟摘要；只有具备存储复制授权、处于正常变更门控状态的可达成员才用它判断是否需要完整交换。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:72` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:801`
@@ -175,7 +175,7 @@ Space 持久化同步只交换 `SYNC_DOMAINS` 六个域；下列数据不在其�
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3102 行，成员投影、拓扑、退出与路由计划区段已读）
 - `core/crates/persistence/store/src/NetworkControlStore.rs`（1874 行，内置角色与 AdmitSpace 区段已读）
 - `core/crates/persistence/store/src/SyncOperationStore.rs`（2340 行，outbox 区段已读）
-- `core/crates/persistence/store/src/PreferencesDataStore.rs`（3369 行，定义区段已读）
+- `core/crates/persistence/store/src/PreferencesDataStore.rs`（3393 行，定义区段已读）
 - `core/crates/persistence/store/src/PreferenceMerge.rs`（901 行，定义区段已读）
 - `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（1983 行，门控、同步域与投影交换区段已读）
 - `core/crates/node/runtime/src/CoreNodeRouter.rs`（6157 行，Peer Link 图与多跳路由区段已读）

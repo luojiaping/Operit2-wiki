@@ -217,11 +217,11 @@
   },
   {
     "fact": "用 RegexMatcherBuilder 编译正则",
-    "ref": "hosts/common/operit-host-native-filesystem/src/grep.rs:21"
+    "ref": "hosts/common/operit-host-native-filesystem/src/grep.rs:37"
   },
   {
     "fact": "以 BinaryDetection::quit 在 NUL 字节处停止，并以 maxResults 限制匹配数",
-    "ref": "hosts/common/operit-host-native-filesystem/src/grep.rs:38"
+    "ref": "hosts/common/operit-host-native-filesystem/src/grep.rs:54"
   },
   {
     "fact": "用 CompressionMethod::Deflated 压缩",
@@ -669,7 +669,7 @@
   },
   {
     "fact": "AppleHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1671"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1686"
   },
   {
     "fact": "openHttpResponseStream 委托给 inner",

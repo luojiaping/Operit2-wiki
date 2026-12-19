@@ -19,7 +19,7 @@ date: 2026-11-11
 `SpacePersistenceSyncService` — 授权、交换、分页、Blob 与调度（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`）
 `SyncOperationStore` — 原始操作、身份指纹、接收凭据与日志查询（`core/crates/persistence/store/src/SyncOperationStore.rs:502`）
 `PreferenceMerge` — 偏好 owner 声明与物化协调（`core/crates/persistence/store/src/PreferenceMerge.rs:31`）
-`PreferencesDataStore` — 单数据集工作副本与原子提交（`core/crates/persistence/store/src/PreferencesDataStore.rs:1766`）
+`PreferencesDataStore` — 单数据集工作副本与原子提交（`core/crates/persistence/store/src/PreferencesDataStore.rs:1773`）
 `Transaction::compaction` — 公共合并函数，Preference 同步用它选择有效事务（`core/crates/persistence/store/src/PreferenceMerge.rs:596`）
 `Transaction.rs` — 事务模型的实现入口（`core/crates/persistence/store/src/lib.rs:23`）
 
@@ -45,7 +45,7 @@ date: 2026-11-11
 
 - 偏好操作包含完整赋值、完整删除、整数增量和字段修改（`core/crates/persistence/store/src/Transaction.rs:156`）。
 - 完整赋值或删除重置同一根条目此前的效果（`core/crates/persistence/store/src/transaction/Compaction.rs:127`）；随后的字段修改和整数增量继续生效，并满足实际依赖（`core/crates/persistence/store/src/transaction/Compaction.rs:210`）。
-- 原始操作身份、内容和归档记录完整保留，计算计划不改写历史（`core/crates/persistence/store/src/transaction/Compaction.rs:1`）。有效操作依赖缺失时，整个数据集工作副本不提交（`core/crates/persistence/store/src/PreferencesDataStore.rs:3315`）。
+- 原始操作身份、内容和归档记录完整保留，计算计划不改写历史（`core/crates/persistence/store/src/transaction/Compaction.rs:1`）。有效操作依赖缺失时，整个数据集工作副本不提交（`core/crates/persistence/store/src/PreferencesDataStore.rs:3322`）。
 - 实体身份合并只执行已明确记录的决定，传输分页或分块结束不能授予业务合并许可（`core/crates/persistence/store/src/PreferenceMerge.rs:453`）。
 
 ### 布局与迁移
@@ -135,7 +135,7 @@ date: 2026-11-11
 - `SpacePersistenceSyncService` — 授权、交换、分页、Blob 与调度（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`）
 - `SyncOperationStore` — 原始操作、身份指纹、接收凭据与日志查询（`core/crates/persistence/store/src/SyncOperationStore.rs:502`）
 - `PreferenceMerge` — 偏好 owner 声明与物化协调（`core/crates/persistence/store/src/PreferenceMerge.rs:31`）
-- `PreferencesDataStore` — 单数据集工作副本与原子提交（`core/crates/persistence/store/src/PreferencesDataStore.rs:1766`）
+- `PreferencesDataStore` — 单数据集工作副本与原子提交（`core/crates/persistence/store/src/PreferencesDataStore.rs:1773`）
 - `PreferenceLayout` — 节点本地的偏好布局管理，管文件的创建、设置所有权转移和旧路径退役（`core/crates/persistence/store/src/PreferenceLayout.rs:21`）
 - `Transaction::compaction` — 公共合并函数，Preference 同步用它选择有效事务（`core/crates/persistence/store/src/PreferenceMerge.rs:596`）
 - `Transaction.rs` — 事务模型的实现入口（`core/crates/persistence/store/src/lib.rs:23`）
@@ -169,7 +169,7 @@ date: 2026-11-11
 - core/crates/node/runtime/src/NodeSpaceService.rs（914 行，节选已读）
 - core/crates/persistence/store/src/SyncOperationStore.rs（2340 行，节选已读）
 - core/crates/persistence/store/src/PreferenceMerge.rs（901 行，节选已读）
-- core/crates/persistence/store/src/PreferencesDataStore.rs（3369 行，节选已读）
+- core/crates/persistence/store/src/PreferencesDataStore.rs（3393 行，节选已读）
 - core/crates/persistence/store/src/PreferenceLayout.rs（149 行，节选已读）
 - core/crates/persistence/store/src/Transaction.rs（1971 行，节选已读）
 - core/crates/persistence/store/src/transaction/Compaction.rs（676 行，节选已读）

@@ -142,7 +142,7 @@ Windows Plugin SDK IPC 走命名管道，管道路径由 `pipeName` 映射（`ho
 用 `ShellExecuteW` 以系统默认应用打开文件（`hosts/windows/src/tools/fs/mod.rs:417`）。
 在独立平台任务线程上以 `COINIT_APARTMENTTHREADED` 初始化 COM（`hosts/windows/src/tools/fs/mod.rs:402`）。
 通过 PowerShell 调用 Shell 项的 `InvokeVerb` 打开 Windows 分享面板（`hosts/windows/src/tools/fs/mod.rs:457`）。
-代码搜索以 `BinaryDetection` 的 quit 模式在 NUL 字节处停止（`hosts/common/operit-host-native-filesystem/src/grep.rs:41`）。
+代码搜索以 `BinaryDetection` 的 quit 模式在 NUL 字节处停止（`hosts/common/operit-host-native-filesystem/src/grep.rs:57`）。
 压缩使用 `CompressionMethod` 的 Deflated 方法（`hosts/windows/src/tools/fs/mod.rs:336`）。
 `zipFiles` 把文件或目录打包为 ZIP（`hosts/windows/src/tools/fs/mod.rs:324`）。
 `unzipFiles` 解压 ZIP 到目标目录（`hosts/windows/src/tools/fs/mod.rs:356`）。
@@ -284,7 +284,7 @@ WinSock 以 `WSAStartup` 0x0202 初始化一次（`hosts/windows/src/tools/bluet
 `WindowsBrowserAutomationHost` 的 `executeBrowserTool` 转发给内部 Chromium 自动化 Host（`hosts/windows/src/tools/browser/mod.rs:53`）。
 `WindowsHttpHost` 内部持有 `NativeHttpHost` 并转发请求（`hosts/windows/src/tools/http/mod.rs:60`）。
 `imageDelivery` 转发给内部原生 HTTP Host（`hosts/windows/src/tools/http/mod.rs:63`）。
-WindowsHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1671`）。
+WindowsHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1686`）。
 
 ### Plugin SDK IPC：命名管道
 

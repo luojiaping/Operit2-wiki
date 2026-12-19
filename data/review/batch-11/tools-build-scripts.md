@@ -13,7 +13,7 @@ date: 2026-11-11
 - 构建输出与临时日志位于 `tools/release/work` 与 `tools/release/dist`。`tools/build_scripts/README.md:7`
 - 私有凭证位于 `tools/release/secrets`。`tools/build_scripts/README.md:8`
 - 本页依据 11 个 seed 文件；截至基线 f350c23，`build_scripts/` 共 48 个文件，其余 37 个不在本页覆盖范围内。`tools/build_scripts/README.md:69`
-- 模型目录打包：`tools/build_scripts/models_dev_bundle.py` 从 `https://models.dev/api.json` 与 `https://models.dev/models.json` 下载模型目录（`download_catalog`，同文件 :17–25）并打包进 `core/crates/runtime/application/assets/models_dev/catalog.json.gz`（`refresh_bundle`，同文件 :28–47）；`common.py`（:45）、`cargo_build.py`（:118）与 `tools/release/build_release.py`（:148）在 Cargo 构建前调用 `prepare_build_catalog`，带 `--release` 的 Cargo 构建必刷新、开发构建仅在本地尚无该文件时刷新。
+- 模型目录打包：`tools/build_scripts/models_dev_bundle.py` 从 `https://models.dev/api.json` 与 `https://models.dev/models.json` 下载模型目录（`download_catalog`，同文件 :17–25）并打包进 `core/crates/runtime/application/assets/models_dev/catalog.json.gz`（`refresh_bundle`，同文件 :28–50，内容未变时跳过重写）；`common.py`（:45）、`cargo_build.py`（:118）与 `tools/release/build_release.py`（:148）在 Cargo 构建前调用 `prepare_build_catalog`，带 `--release` 的 Cargo 构建必刷新、开发构建仅在本地尚无该文件时刷新。
 
 ## AI 速览
 
@@ -29,7 +29,7 @@ date: 2026-11-11
 - `cargo_build_environment` — 为 Cargo 调用构造环境变量。`tools/build_scripts/cargo_build.py:57`
 - `flutter_command` — 返回 FVM 配置锁定的 Flutter SDK 中的 `flutter`。`tools/build_scripts/common.py:174`
 - `package_windows_app` — 以 cmake --install 把 Windows 载荷装进临时目录再打包。`tools/build_scripts/build_flutter_windows.py:25`
-- `prepare_build_catalog` — Cargo 构建前刷新内嵌模型目录。`tools/build_scripts/models_dev_bundle.py:50`
+- `prepare_build_catalog` — Cargo 构建前刷新内嵌模型目录。`tools/build_scripts/models_dev_bundle.py:53`
 - 主入口函数为 build_local.py 的 `main`。`tools/build_scripts/build_local.py:98`
 - 数据流向一句话：Android APK 以 `release_asset_name("app", "android", "arm64-v8a", "apk")` 命名发布到 `dist_dir`。`tools/build_scripts/build_flutter_android.py:162`
 
@@ -151,7 +151,7 @@ date: 2026-11-11
 - 映射后的标志写入 `CARGO_ENCODED_RUSTFLAGS` 并删除 `RUSTFLAGS`。`tools/build_scripts/cargo_build.py:105`
 - `cargo_build.py` 的 `main` 要求至少一个命令行参数，否则打印用法并退出。`tools/build_scripts/cargo_build.py:113`
 - `download_catalog` 从 `https://models.dev/` 下载指定名称的目录 JSON 并校验其为非空对象。`tools/build_scripts/models_dev_bundle.py:20`
-- `refresh_bundle` 把 `api` 与 `models` 两份目录一起打包进 catalog.json.gz。`tools/build_scripts/models_dev_bundle.py:30`
+- `refresh_bundle` 把 `api` 与 `models` 两份目录一起打包进 catalog.json.gz，内容未变时跳过重写。`tools/build_scripts/models_dev_bundle.py:30`
 - Cargo 构建入口在执行命令前调用 `prepare_build_catalog`；带 --release 的构建必刷新模型目录，开发构建仅在本地尚无该文件时刷新。`tools/build_scripts/cargo_build.py:118`
 
 ### 其他入口
