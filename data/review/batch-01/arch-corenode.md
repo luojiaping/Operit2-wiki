@@ -246,7 +246,7 @@ Agent 发起切换时，`Binding` 比较写入以当前 owner 为 expected；只
 
 assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目标节点不得重复执行相同或更高代次（`core/crates/foundation/model/src/ChatMessage.rs:34`）。
 
-正常完成时，业务变更与同步 payload 在同一个 SQL 事务内原子提交；执行门控按会话预留 generation（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:767`）。
+正常完成时，业务变更与同步 payload 在同一个 SQL 事务内原子提交；执行门控按会话预留 generation（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:745`）。
 
 `Binding` Store 以不透明 key 存取记录，不读取任何 Chat 类型或表（`core/crates/persistence/store/src/CoreNodeBindingStore.rs:81`）。
 

@@ -181,7 +181,7 @@
   },
   {
     "fact": "对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段，迟到写入仍保留原始操作并推进接收凭据，但不重建会话或子记录。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1346"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1324"
   },
   {
     "fact": "同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。",

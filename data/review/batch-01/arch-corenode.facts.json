@@ -365,7 +365,7 @@
   },
   {
     "fact": "正常完成时，业务变更与同步 payload 在同一个 SQL 事务内原子提交；执行门控按会话预留 generation。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:767"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:745"
   },
   {
     "fact": "Binding Store 不读取任何 Chat 类型或表。",
