@@ -8,7 +8,7 @@ date: 2026-11-11
 
 ## 概述
 
-持久化同步是同一 Space 内具备 `storage.provide` 且提供 Core 存储服务的节点之间交换持久化操作与 Blob 的机制（`core/crates/node/runtime/src/peer/sync_dispatch.rs:129`）。配对、成员资格、路由可达性和存储授权分别校验（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:600`）。
+持久化同步是同一 Space 内具备 `storage.provide` 且提供 Core 存储服务的节点之间交换持久化操作与 Blob 的机制（`core/crates/node/runtime/src/peer/sync_dispatch.rs:129`）。配对、成员资格、路由可达性和存储授权分别校验（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:593`）。
 
 业务修改以事务为单位原子提交，由后来修改生效；最终同步后，两个文件一致（`docs/transaction-sync-contract.md:5`）。
 
@@ -16,14 +16,14 @@ date: 2026-11-11
 
 ## AI 速览
 
-`SpacePersistenceSyncService` — 授权、交换、分页、Blob 与调度（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`）
+`SpacePersistenceSyncService` — 授权、交换、分页、Blob 与调度（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:177`）
 `SyncOperationStore` — 原始操作、身份指纹、接收凭据与日志查询（`core/crates/persistence/store/src/SyncOperationStore.rs:502`）
 `PreferenceMerge` — 偏好 owner 声明与物化协调（`core/crates/persistence/store/src/PreferenceMerge.rs:31`）
 `PreferencesDataStore` — 单数据集工作副本与原子提交（`core/crates/persistence/store/src/PreferencesDataStore.rs:1773`）
 `Transaction::compaction` — 公共合并函数，Preference 同步用它选择有效事务（`core/crates/persistence/store/src/PreferenceMerge.rs:596`）
 `Transaction.rs` — 事务模型的实现入口（`core/crates/persistence/store/src/lib.rs:23`）
 
-主入口：`SpacePersistenceSyncService`，负责授权、交换、分页、Blob 与调度（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`）。
+主入口：`SpacePersistenceSyncService`，负责授权、交换、分页、Blob 与调度（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:177`）。
 
 数据流向：本地业务变更 → 数据集原子提交 → 持久 outbox → 操作日志 → Router / PeerSync → 原始操作与接收凭据 → 数据集解码与重放计划 → 原子提交 → 通知（`core/crates/persistence/store/src/SyncOperationStore.rs:762`、`core/crates/persistence/store/src/transaction/Kernel.rs:198`）。
 
@@ -31,7 +31,7 @@ date: 2026-11-11
 
 ### 谁参与、什么进同步
 
-- 同一 Space 内具备 `storage.provide` 且提供 Core 存储服务的节点交换持久化操作与 Blob（`core/crates/node/runtime/src/peer/sync_dispatch.rs:129`）。配对、成员资格、路由可达性和存储授权分别校验（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:600`）。
+- 同一 Space 内具备 `storage.provide` 且提供 Core 存储服务的节点交换持久化操作与 Blob（`core/crates/node/runtime/src/peer/sync_dispatch.rs:129`）。配对、成员资格、路由可达性和存储授权分别校验（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:593`）。
 - 同步目标分三类：`DataStore`、`SQL`、`File`（`docs/transaction-model.md:6`）。
 - 每个偏好文件是独立数据集，一个数据集失败不能阻止独立数据集提交（`core/crates/persistence/store/src/PreferenceMerge.rs:268`）。跨文件业务操作不具备单次原子性（`docs/sync-architecture.md:7`）。
 - 布局状态只属于本节点，不参与 Space 同步，也不能由远端版本推进（`core/crates/persistence/store/src/PreferenceLayout.rs:33`）。当前对话选择属于本机状态，各端独立保存（`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:271`）。
@@ -84,15 +84,15 @@ date: 2026-11-11
 
 ### 设备对调度与 Blob
 
-- 同一对已授权存储节点仅由 CoreNode ID 字典序较小的一端协调完整双向交换（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:857`）。
+- 同一对已授权存储节点仅由 CoreNode ID 字典序较小的一端协调完整双向交换（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:850`）。
 - 轻量探测和完整收据使用同一个本地创作时钟、投影计数及设备偏好修订摘要（`core/crates/persistence/store/src/SyncOperationStore.rs:1056`）。
-- Blob 引用按内容哈希和大小去重，每页每端一次批量存在性调用；传输前后仍检查存储授权，落盘后仍验证完整哈希（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1215`、`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1301`）。
+- Blob 引用按内容哈希和大小去重，每页每端一次批量存在性调用；传输前后仍检查存储授权，落盘后仍验证完整哈希（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1208`、`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1294`）。
 
 ### 诊断日志
 
-- `sync_cycle.start` 记录本轮合并的唤醒来源，周期开始不表示执行了全量快照传输（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1416`）。
-- `sync_gate.required` 记录进入对端同步流程的条件（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:821`）。
-- `sync_pass.start`、`sync_pass.done`、`sync_pass.failed` 记录目标节点、调用来源、排队与执行耗时及失败后的重试时间（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:542`、`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:567`、`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:580`）。
+- `sync_cycle.start` 记录本轮合并的唤醒来源，周期开始不表示执行了全量快照传输（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1409`）。
+- `sync_gate.required` 记录进入对端同步流程的条件（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:814`）。
+- `sync_pass.start`、`sync_pass.done`、`sync_pass.failed` 记录目标节点、调用来源、排队与执行耗时及失败后的重试时间（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:535`、`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:560`、`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:573`）。
 - `sync_consistency.correct` 日志输出 `target`、`mode=full_snapshot`、`owner`、`reason`、`source`、`localDigest`、`remoteDigest`、`localContentBytes`、`remoteContentBytes`、`damaged`、`localRevision`、`remoteRevision` 字段；`reason` 取 `local-missing`、`remote-missing`、`damaged`、`restored-baseline`、`content-size`、`equal-revision-drift`、`revision-drift` 七值（`core/crates/node/runtime/src/SyncConsistency.rs:53` `core/crates/node/runtime/src/SyncConsistency.rs:62`）。
 - 同步架构文档现只讲完成条件，不再列诊断日志的 reason 取值（`docs/sync-architecture.md:1`）。
 - 实际输出的 `reason` 取 `local-missing`、`remote-missing`、`damaged`、`restored-baseline`、`content-size`、`equal-revision-drift`、`revision-drift` 七值（`core/crates/node/runtime/src/SyncConsistency.rs:51`）。
@@ -120,8 +120,8 @@ date: 2026-11-11
 - 内容相同时仍会生成完整校正计划：correctionPlans 在 `Source::Equal` 且该 owner 在失败清单中，或任一端仍有该 owner 的 `pending` 或 `skipped` 原文时，按内容字节数、业务修订与节点优先序选权威端（`core/crates/node/runtime/src/SyncConsistency.rs:159`）。
 - 确定的能力／数据失败记录日志并封存为 `skip`，在本次任务的最终检查中强制复制该 `owner` 的完整快照；内容已经相同但有失败原件时仍重建该 owner 的初始化基线，健康 owner 不因其他文件失败而重导（`core/crates/persistence/store/src/transaction/Kernel.rs:189`）。
 - 内容已经相同但仍有 `skip` 时也完成封存，矫正携带双方当次捕获的 `pending`／`skip` ID 与文件覆盖范围写入初始化事务，然后清理对应旧原文（`core/crates/node/runtime/src/SyncConsistency.rs:72`、`core/crates/node/runtime/src/SyncConsistency.rs:158`）。
-- 一致性校正由失败操作清单驱动：本轮失败操作 ID 收集进 `failed` 映射，传入 `synchronizeConsistency`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1009`）。
-- 交换中出现待处理操作或错误时，`recordPendingWork` 置对端 gate 的 `pendingWork` 为真（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:903` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:919`）；整轮同步完成时 `pendingWork` 按边界与 `pendingBodies` 重算：无边界或本轮有待传输文件体时为真（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1018`）。
+- 一致性校正由失败操作清单驱动：本轮失败操作 ID 收集进 `failed` 映射，传入 `synchronizeConsistency`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1002`）。
+- 交换中出现待处理操作或错误时，`recordPendingWork` 置对端 gate 的 `pendingWork` 为真（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:896` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:912`）；整轮同步完成时 `pendingWork` 按边界与 `pendingBodies` 重算：无边界或本轮有待传输文件体时为真（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1011`）。
 - 权威内容按内容字节数、业务修订、节点优先序依次比较选出：每个 owner 优先选完整且未损坏、同步业务内容字节数 `contentBytes` 更大的一端，大小相同时按业务修订、节点优先序决定（`core/crates/persistence/store/src/Transaction.rs:1431`）。
 - 直接复制权威方的完整同步文件，并在两端保存相同初始化事务（`docs/transaction-model.md:146`、`docs/transaction-model.md:150`）。
 - 校正后的覆盖集合取双方已处理身份的并集，校正结果以事务合并封存（`docs/transaction-model.md:153`、`docs/transaction-model.md:160`）。
@@ -132,7 +132,7 @@ date: 2026-11-11
 
 ## 关键符号
 
-- `SpacePersistenceSyncService` — 授权、交换、分页、Blob 与调度（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:184`）
+- `SpacePersistenceSyncService` — 授权、交换、分页、Blob 与调度（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:177`）
 - `SyncOperationStore` — 原始操作、身份指纹、接收凭据与日志查询（`core/crates/persistence/store/src/SyncOperationStore.rs:502`）
 - `PreferenceMerge` — 偏好 owner 声明与物化协调（`core/crates/persistence/store/src/PreferenceMerge.rs:31`）
 - `PreferencesDataStore` — 单数据集工作副本与原子提交（`core/crates/persistence/store/src/PreferencesDataStore.rs:1773`）
@@ -150,7 +150,7 @@ date: 2026-11-11
 ## 调用链
 
 1. 本地业务变更 → 数据集原子提交 → 持久 outbox → 操作日志（`core/crates/persistence/store/src/SyncOperationStore.rs:762`）
-2. 操作日志经 Router / PeerSync 到达对端（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:608`）
+2. 操作日志经 Router / PeerSync 到达对端（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:601`）
 3. 对端按原始操作与接收凭据解码并计算重放计划 → 原子提交 → 通知（`core/crates/persistence/store/src/transaction/Kernel.rs:198`）
 4. 待应用原件保存在 `transactions.sqlite`，应用完成后更新 SQL 状态；旧 `receive_state.json` 仅供首次迁移读取（`core/crates/persistence/store/src/transaction/Journal.rs:21`、`core/crates/persistence/store/src/SyncOperationStore.rs:1882`）
 5. 业务提交后归档原始操作，归档可靠完成后清除 outbox（`core/crates/persistence/store/src/SyncOperationStore.rs:762`）
@@ -164,7 +164,7 @@ date: 2026-11-11
 - docs/transaction-model.md（187 行，全文已读）
 - docs/transaction-sync-contract.md（56 行，全文已读）
 - core/crates/node/runtime/src/SyncConsistency.rs（282 行，全文已读）
-- core/crates/node/runtime/src/SpacePersistenceSyncService.rs（1983 行，节选已读）
+- core/crates/node/runtime/src/SpacePersistenceSyncService.rs（1976 行，节选已读）
 - core/crates/node/runtime/src/peer/sync_dispatch.rs（136 行，节选已读）
 - core/crates/node/runtime/src/NodeSpaceService.rs（914 行，节选已读）
 - core/crates/persistence/store/src/SyncOperationStore.rs（2340 行，节选已读）

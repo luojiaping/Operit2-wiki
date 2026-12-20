@@ -389,11 +389,11 @@
   },
   {
     "fact": "两种 summaryPolicy 都抑制回复前与回复中的自动摘要",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1391"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1392"
   },
   {
     "fact": "submit 与 continue 共用一次准入与既有 startUserMessage 管线",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1395"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1396"
   },
   {
     "fact": "被接受的发送不依赖插件代码事后调用单独的 finish 方法",
@@ -453,7 +453,7 @@
   },
   {
     "fact": "续发完成不重复递增原始用户提交计数",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1280"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1281"
   },
   {
     "fact": "对话级上下文刷新取各绑定参与者估计值中的最大值作为存储窗口",

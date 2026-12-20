@@ -112,7 +112,7 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 - `CoreApplication` 创建 `OperitApplication`、`LocalCoreProxy`、`CoreNodeLocalRuntime`、`CoreNodeRouter` 与 `RuntimeRemoteLinkService`，见 `core/crates/application/core/README.md:10`
 - `Space` — 定义成员和协作范围，见 `docs/core-node-space-binding-architecture.md:9`
 - `Binding` — 一个 key 的下一次路由执行由哪个 `CoreNode` 完成，见 `docs/core-node-space-binding-architecture.md:11`
-- `chatId` — 聊天 `Binding` 直接以 `chatId` 为 key 比较写入，见 `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193`
+- `chatId` — 聊天 `Binding` 直接以 `chatId` 为 key 比较写入，见 `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1208`
 - `generation` — 比较写入成功后 `generation` 递增，见 `core/crates/persistence/store/src/CoreNodeBindingStore.rs:214`
 - `Router` — 在当前 `Space` 中决定操作应发往哪里、是否允许转发，见 `docs/link-access-architecture.md:9`
 - 转发不能据此推断目的设备的系统能力已获授权，见 `docs/link-access-architecture.md:9`
@@ -127,7 +127,7 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 
 1. node-A 的模型产生 `switch_core` 目标标记，目标须是当前可达的设备空间成员，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:821`
 2. 运行时先为目标设备准备当前聊天的同步文件，文件不可用则中止切换并保留原设备，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:821`
-3. 以 `chatId` 为 key 比较写入 `Binding`，把执行者从当前节点换到目标节点，见 `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193`
+3. 以 `chatId` 为 key 比较写入 `Binding`，把执行者从当前节点换到目标节点，见 `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1208`
 4. 比较写入成功后执行代次递增，旧执行者观察到代次变化就不能再发起下一轮，见 `docs/core-node-space-binding-architecture.md:19`
 5. 目标取得新绑定时须等本地副本覆盖交接要求的写入，见 `docs/core-node-space-binding-architecture.md:20`
 6. 收到交接消息本身不能推进同步时钟，见 `docs/core-node-space-binding-architecture.md:20`
@@ -142,12 +142,12 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 - README-zh.md（265 行）
 - docs/core-node-space-binding-architecture.md（40 行）
 - docs/link-access-architecture.md（26 行）
-- apps/cli/src/cli/link.rs（340 行）
+- apps/cli/src/cli/link.rs（341 行）
 - core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4196 行）
 - core/crates/foundation/model/src/ModelConfigData.rs（1064 行）
 - core/crates/persistence/store/src/PreferencesDataStore.rs（3393 行）
 - core/crates/node/runtime/src/CoreNodeRouter.rs（6157 行）
-- core/crates/node/runtime/src/RuntimeRemoteLinkService.rs（1578 行）
+- core/crates/node/runtime/src/RuntimeRemoteLinkService.rs（1593 行）
 - core/crates/node/runtime/src/peer/space_join.rs（1565 行）
 - core/crates/node/runtime/src/peer/sync_dispatch.rs（136 行）
 - core/crates/persistence/store/src/CoreNodeBindingStore.rs（495 行）

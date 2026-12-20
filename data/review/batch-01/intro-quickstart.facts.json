@@ -97,7 +97,7 @@
 },
 {
 "fact": "operit2 cli link space show 显示 Space 名称与成员数量",
-"ref": "core/crates/command/core/src/link/space.rs:151"
+"ref": "core/crates/command/core/src/link/space.rs:156"
 },
 {
 "fact": "operit2 cli link space join 接受设备名或编号作为选择器",
@@ -153,11 +153,11 @@
 },
 {
 "fact": "默认监听配置绑定 0.0.0.0:0、传输方式为 HTTP 与 WebSocket、discoveryEnabled 开启，广播只在发现开启且有网络传输时进行",
-"ref": "core/crates/node/runtime/src/PeerStateStore.rs:174"
+"ref": "core/crates/node/runtime/src/PeerStateStore.rs:180"
 },
 {
 "fact": "TXT 元数据必须包含 nodeId、displayName 与 transports，不完整的广播会被拒绝并给出诊断",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1681"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1689"
 },
 {
 "fact": "添加设备面板手动扫描的发现超时是 5000 毫秒，之后每 5 秒后台刷新",
@@ -165,7 +165,7 @@
 },
 {
 "fact": "本地设备与已配对设备从添加设备候选中排除",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1664"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1672"
 },
 {
 "fact": "重连端点先用已发现地址排序，已保存地址作为后备追加",
@@ -257,7 +257,7 @@
 },
 {
 "fact": "发现过滤日志记录本地、已配对、无效与候选四类总数",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1709"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1717"
 },
 {
 "fact": "ModelConfigManager 的模型配置 store 由 preferenceStore 创建",
@@ -301,23 +301,23 @@
 },
 {
 "fact": "link space join 只提交加入申请并打印回执",
-"ref": "core/crates/command/core/src/link/space.rs:57"
+"ref": "core/crates/command/core/src/link/space.rs:62"
 },
 {
 "fact": "加入申请回执打印申请人、状态、Space 名与审批人",
-"ref": "core/crates/command/core/src/link/space.rs:251"
+"ref": "core/crates/command/core/src/link/space.rs:256"
 },
 {
 "fact": "link space requests incoming/outgoing 分别列出收到与发出的加入申请",
-"ref": "core/crates/command/core/src/link/space.rs:64"
+"ref": "core/crates/command/core/src/link/space.rs:69"
 },
 {
 "fact": "link space approve/reject 由 Space 一侧对收到的加入申请做决定",
-"ref": "core/crates/command/core/src/link/space.rs:93"
+"ref": "core/crates/command/core/src/link/space.rs:98"
 },
 {
 "fact": "link space refresh 对发出的加入申请调用 refreshDeviceSpaceJoin 并打印更新后的回执",
-"ref": "core/crates/command/core/src/link/space.rs:81"
+"ref": "core/crates/command/core/src/link/space.rs:86"
 },
 {
 "fact": "加入审批与配对、同步成员关系是分开的步骤",
@@ -349,6 +349,6 @@
 },
 {
 "fact": "Flutter 扫码确认提示 `peerQrConfirmJoinHint` 写明确认后直接连接并提交加入，无需输入配对码",
-"ref": "apps/flutter/app/lib/l10n/app_zh.arb:2986"
+"ref": "apps/flutter/app/lib/l10n/app_zh.arb:2988"
 }
 ]

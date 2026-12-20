@@ -460,8 +460,8 @@
     "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:750"
   },
   {
-    "fact": "会话标题由 `generateConversationTitle` 用标题生成功能的模型生成",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:494"
+    "fact": "会话标题由 generateConversationTitle 用标题生成功能的模型以流式请求生成（原为非流式，现 `stream: true`，用量记录同步为 true）",
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:536"
   },
   {
     "fact": "生成的会话标题经 `sanitizeConversationTitle` 清理：取首个非空行、去 Markdown 标记与控制字符、空白折叠，不再截到 40 字符",

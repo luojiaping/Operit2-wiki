@@ -228,7 +228,7 @@
     "ref": "core/crates/command/core/src/link/doctor.rs:10"
   },
   {
-    "fact": "`space::run`（原 run_link_space_command）处理设备空间的查看与成员管理",
+    "fact": "`space::run`（原 run_link_space_command）处理设备空间的查看、成员管理与本地设备改名（`link space device-name <name>`，新子命令未立新事实）",
     "ref": "core/crates/command/core/src/link.rs:84"
   },
   {

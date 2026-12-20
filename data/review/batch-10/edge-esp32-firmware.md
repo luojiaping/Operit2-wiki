@@ -9,7 +9,7 @@ date: 2026-11-11
 ## 概述
 
 - 固件是 ESP32-2432S028 的 Operit Edge 实现，分工见 [[edge-overview|Edge 总览与产品形态]]。`edge/boards/esp32/src/main.rs:63`
-- 设备信息声明平台为 `esp32`、型号为 `ESP32-2432S028`。`edge/boards/esp32/src/main.rs:177`
+- 设备信息声明平台为 `esp32`、型号为 `ESP32-2432S028`，`customName` 为 `None`。`edge/boards/esp32/src/main.rs:177`
 - README 记录 ESP32 是输入、输出与传输节点，上传用户文本与麦克风 PCM 到 Core，显示 Core 文本并播放 Core 音频。`edge/boards/esp32/README.md:3`
 - README 记录固件不含模型 HTTP 客户端、provider 密钥或本地聊天引擎。`edge/boards/esp32/README.md:6`
 - 固件拥有原生设备服务，edge.status 的 read 返回 `boardId`、`expression`、`ipv4`、`wifiSsid` 与 `wifiConnected`，不含配对码。`edge/boards/esp32/src/device_services.rs:35`
@@ -45,17 +45,17 @@ date: 2026-11-11
 - README 记录固件允许两个同时入站会话，已存对端数受 NVS 容量约束。`edge/boards/esp32/README.md:43`
 - 固件通过 mDNS 通告 `_operit-link`。`edge/boards/esp32/src/runtime_host.rs:137`
 - 注：README 称 mDNS 通告 `_operit-edge._tcp`，与代码通告的 `_operit-link` 不一致，以代码为准。`edge/boards/esp32/README.md:32` `edge/boards/esp32/src/runtime_host.rs:137`
-- mDNS 在 Wi-Fi netif 启动后才初始化，沿用同一 HostManager 注入该能力。`edge/boards/esp32/src/main.rs:244`
+- mDNS 在 Wi-Fi netif 启动后才初始化，沿用同一 HostManager 注入该能力。`edge/boards/esp32/src/main.rs:245`
 - mDNS 主机名为 operit-{nodeId}，通告 `_operit-link` 服务，属性含 nodeId、displayName 与 transports=tcp。`edge/boards/esp32/src/runtime_host.rs:140`
 - `localAddresses` 直接读取 `WIFI_STA_DEF` 与 `WIFI_AP_DEF` 两个 netif 的地址。`edge/boards/esp32/src/runtime_host.rs:155`
 - ESP32 的 `discover` 未实现，返回未实现错误。`edge/boards/esp32/src/runtime_host.rs:194`
 - ESP32 的 `subscribe` 未实现，返回未实现错误。`edge/boards/esp32/src/runtime_host.rs:197`
-- `pairingState` 以 `pairedPeers()` 非空判断已配对。`edge/boards/esp32/src/main.rs:330`
-- `pairingState` 从 `pairingPrompts()` 取提示并经 `pairingCodeSelection.select` 选出显示的配对码。`edge/boards/esp32/src/main.rs:330`
-- 配对码每 1 秒轮询刷新一次。`edge/boards/esp32/src/main.rs:542`
-- `pairingState()` 失败时清空显示的配对码并保留上次已配对状态。`edge/boards/esp32/src/main.rs:548`
-- AP 或离线启动时只丢弃未完成的配对（`discardPendingPairingsForUnsynchronizedClock`），不丢弃身份与对端。`edge/boards/esp32/src/main.rs:251`
-- edge_unpair 动作对每个已配对对端调用 `removePairedPeer`，再重置设备 Space 界面、聊天路由与配对码。`edge/boards/esp32/src/main.rs:440` `edge/boards/esp32/src/main.rs:457`
+- `pairingState` 以 `pairedPeers()` 非空判断已配对。`edge/boards/esp32/src/main.rs:331`
+- `pairingState` 从 `pairingPrompts()` 取提示并经 `pairingCodeSelection.select` 选出显示的配对码。`edge/boards/esp32/src/main.rs:331`
+- 配对码每 1 秒轮询刷新一次。`edge/boards/esp32/src/main.rs:543`
+- `pairingState()` 失败时清空显示的配对码并保留上次已配对状态。`edge/boards/esp32/src/main.rs:549`
+- AP 或离线启动时只丢弃未完成的配对（`discardPendingPairingsForUnsynchronizedClock`），不丢弃身份与对端。`edge/boards/esp32/src/main.rs:252`
+- edge_unpair 动作对每个已配对对端调用 `removePairedPeer`，再重置设备 Space 界面、聊天路由与配对码。`edge/boards/esp32/src/main.rs:441` `edge/boards/esp32/src/main.rs:458`
 - 被接纳进 Space 的设备使用持久的 `edge` 身份，不需要 `storage.provide`。`edge/boards/esp32/README.md:46`
 
 ### Wi-Fi 配置
@@ -66,11 +66,11 @@ date: 2026-11-11
 - Station 连接后等待 netif 就绪（`wait_netif_up`）。`edge/boards/esp32/src/wifi.rs:122`
 - 设置 AP 的 SSID 为 `Operit-ESP32-Setup`，认证方式为 `AuthMethod::None`，最大连接数 4。`edge/boards/esp32/src/wifi.rs:131`
 - 设置 AP 的网关为 192.168.4.1。`edge/boards/esp32/src/wifi.rs:145`
-- Station 模式下状态栏 SSID 取配置的 Wi-Fi 名，IP 取站点 IPv4，并点亮绿灯 `LED_GREEN_PIN`。`edge/boards/esp32/src/main.rs:218`
-- 设置 AP 模式下状态栏 SSID 为 `Operit-ESP32-Setup`，IP 为 192.168.4.1，并点亮红灯 `LED_RED_PIN`。`edge/boards/esp32/src/main.rs:228`
-- Wi-Fi 已连接状态要求处于 Station 模式且 `stationConnected()` 为真。`edge/boards/esp32/src/main.rs:208`
+- Station 模式下状态栏 SSID 取配置的 Wi-Fi 名，IP 取站点 IPv4，并点亮绿灯 `LED_GREEN_PIN`。`edge/boards/esp32/src/main.rs:219`
+- 设置 AP 模式下状态栏 SSID 为 `Operit-ESP32-Setup`，IP 为 192.168.4.1，并点亮红灯 `LED_RED_PIN`。`edge/boards/esp32/src/main.rs:229`
+- Wi-Fi 已连接状态要求处于 Station 模式且 `stationConnected()` 为真。`edge/boards/esp32/src/main.rs:209`
 - `stationConnected` 要求 Wi-Fi 已连接且站点 IPv4 非全零。`edge/boards/esp32/src/wifi.rs:41`
-- 时间同步 `startTimeSync()` 只在 Station 模式下启动。`edge/boards/esp32/src/main.rs:210`
+- 时间同步 `startTimeSync()` 只在 Station 模式下启动。`edge/boards/esp32/src/main.rs:211`
 - `startTimeSync()` 的时区取编译期 `OPERIT_TIMEZONE`，缺省为 `CST-8`。`edge/boards/esp32/src/wifi.rs:32`
 
 ### Core 文本/语音节点与远端聊天
@@ -86,9 +86,9 @@ date: 2026-11-11
 - README 记录同一 Space 内重连恢复订阅与当前聊天 ID。`edge/boards/esp32/README.md:67`
 - README 记录重连不重放发送或新聊天动作。`edge/boards/esp32/README.md:68`
 - README 记录聊天记录不写入 `NVS`。`edge/boards/esp32/README.md:66`
-- 初始显示保持离线，直到 Core 接纳该 Edge。`edge/boards/esp32/src/main.rs:367`
-- 路由轮询间隔 500 毫秒，Space 状态繁忙时跳过该轮。`edge/boards/esp32/src/main.rs:524`
-- 路由轮询调用 `chatRoute.poll`，随后用 `edge_chat::isConnected()` 更新 Edge 就绪状态。`edge/boards/esp32/src/main.rs:526`
+- 初始显示保持离线，直到 Core 接纳该 Edge。`edge/boards/esp32/src/main.rs:368`
+- 路由轮询间隔 500 毫秒，Space 状态繁忙时跳过该轮。`edge/boards/esp32/src/main.rs:525`
+- 路由轮询调用 `chatRoute.poll`，随后用 `edge_chat::isConnected()` 更新 Edge 就绪状态。`edge/boards/esp32/src/main.rs:527`
 - README 记录远程聊天显示用 `chatMessagesWindowFlow`，可见文本预算 640 字节、15 行硬性文本行、每窗口最多 12 条消息行。`edge/boards/esp32/README.md:64`
 - README 记录 C 文本缓冲为 1024 字节，包含发送者标签。`edge/boards/esp32/README.md:65`
 - README 记录会话目录、跨聊天选择、远端历史分页与插件诊断屏已移除。`edge/boards/esp32/README.md:60`
@@ -111,7 +111,7 @@ date: 2026-11-11
 - `set` 与 `remove` 都要求参数含 `key`，缺失时报错。`edge/boards/esp32/src/device_preferences.rs:45`
 - `set` 要求参数含 `value`，缺失时报错；`remove` 以 None 值调用同一 `store.set`。`edge/boards/esp32/src/device_preferences.rs:50`
 - 未知方法返回 `Unknown device preference method` 错误。`edge/boards/esp32/src/device_preferences.rs:58`
-- 设备 preference 同步任务每 3 秒尝试获取 `space_work::try_acquire()` 许可，拿不到就跳过该轮，拿到才调用 `synchronizePreferences()`。`edge/boards/esp32/src/main.rs:299`
+- 设备 preference 同步任务每 3 秒尝试获取 `space_work::try_acquire()` 许可，拿不到就跳过该轮，拿到才调用 `synchronizePreferences()`。`edge/boards/esp32/src/main.rs:300`
 
 ### 原生设备服务
 
@@ -124,8 +124,8 @@ date: 2026-11-11
 - UI 调试请求带 2 秒截止期，超时未确认则不重试。`edge/boards/esp32/src/device_services.rs:59`
 - UI 调试回复等待 3 秒超时。`edge/boards/esp32/src/device_services.rs:61`
 - `pumpUi` 只在回复通道未关闭且未过截止期时执行挂起的 UI 请求，否则报告过期请求未执行。`edge/boards/esp32/src/device_services.rs:67`
-- 健康快照含 `uptimeMs`、`heapFreeBytes`、`currentTaskStackHighWaterMark` 等字段。`edge/boards/esp32/src/main.rs:601`
-- 健康快照的 `currentTaskStackHighWaterMark` 是响应请求的任务的栈高水位，不总是 UI 或主任务。`edge/boards/esp32/src/main.rs:605`
+- 健康快照含 `uptimeMs`、`heapFreeBytes`、`currentTaskStackHighWaterMark` 等字段。`edge/boards/esp32/src/main.rs:602`
+- 健康快照的 `currentTaskStackHighWaterMark` 是响应请求的任务的栈高水位，不总是 UI 或主任务。`edge/boards/esp32/src/main.rs:606`
 
 ### 存储与内存
 
@@ -150,7 +150,7 @@ date: 2026-11-11
 - README 记录串口 Link 可离线使用，TCP Link 需要 Station 连接。`edge/boards/esp32/README.md:32`
 - README 记录本板使用 IPv4，其 ESP-IDF 构建禁用 IPv6。`edge/boards/esp32/README.md:34`
 - README 记录 SDK 默认仍为其他产品启用 HTTP 目录支持。`edge/boards/esp32/README.md:36`
-- HostManager 注入串口、运行时存储与调度宿主，未注入设备 HTTP 宿主。`edge/boards/esp32/src/main.rs:191`
+- HostManager 注入串口、运行时存储与调度宿主，未注入设备 HTTP 宿主。`edge/boards/esp32/src/main.rs:192`
 - README 记录浏览器使用固定 C UI，草稿设计器、AI 编辑面板及其部署 UI 已移除。`edge/boards/esp32/README.md:24`
 - README 记录源码编辑与模拟器的 HTTP/USB 检查工具仍可用于二次开发。`edge/boards/esp32/README.md:25`
 - README 记录模拟器复用板 TCP 适配器及其可失败的 512 字节读缓冲。`edge/boards/esp32/README.md:123`
@@ -209,32 +209,32 @@ date: 2026-11-11
 - `beginRecognition` — 开始识别。`edge/boards/esp32/src/device_speech.rs:204`
 - `synthesize` — 合成语音文本。`edge/boards/esp32/src/device_speech.rs:266`
 - `takeNativeUpdate` — 原生 UI 轮询语音相位与已完成文本。`edge/boards/esp32/src/device_speech.rs:290`
-- `runtimeHealthSnapshot` — 健康快照。`edge/boards/esp32/src/main.rs:589`
+- `runtimeHealthSnapshot` — 健康快照。`edge/boards/esp32/src/main.rs:590`
 - `ensureRoutedChat` — 首个会话调用的显式创建路由。`edge/boards/esp32/src/edge_chat.rs:588`
 
 ## 调用链
 
 1. 启动时挂载 EventFD VFS（`MountedEventfs::mount(8)`），供 Mio/Tokio 设备执行器唤醒使用。`edge/boards/esp32/src/main.rs:116`
 2. `connectOrSetup` 连接 Station Wi-Fi，失败或无配置时回落到设置 AP。`edge/boards/esp32/src/wifi.rs:58`
-3. 时间同步只在 Station 模式下启动。`edge/boards/esp32/src/main.rs:210`
-4. Station 模式下状态栏显示配置 SSID 与站点 IPv4，绿灯亮。`edge/boards/esp32/src/main.rs:218`
-5. mDNS 在 Wi-Fi netif 启动后初始化。`edge/boards/esp32/src/main.rs:244`
+3. 时间同步只在 Station 模式下启动。`edge/boards/esp32/src/main.rs:211`
+4. Station 模式下状态栏显示配置 SSID 与站点 IPv4，绿灯亮。`edge/boards/esp32/src/main.rs:219`
+5. mDNS 在 Wi-Fi netif 启动后初始化。`edge/boards/esp32/src/main.rs:245`
 6. 固件通告 `_operit-link`，配对使用接收设备上显示的六位码。`edge/boards/esp32/src/runtime_host.rs:137` `edge/boards/esp32/README.md:39`
 7. 配对与加入 Space 是分开的，加入 Space 须批准。`edge/boards/esp32/README.md:41`
-8. 接纳后 preference 同步任务每 3 秒尝试取 `space_work` 许可同步设备 preference。`edge/boards/esp32/src/main.rs:299`
+8. 接纳后 preference 同步任务每 3 秒尝试取 `space_work` 许可同步设备 preference。`edge/boards/esp32/src/main.rs:300`
 9. 文本聊天：固件上传用户文本到 Core 并显示 Core 文本，不含本地聊天引擎。`edge/boards/esp32/README.md:3` `edge/boards/esp32/README.md:6`
 10. 远端聊天：首个会话调用显式的 `ensureRoutedChat` 创建路由。`edge/boards/esp32/src/edge_chat.rs:588`
-11. 路由轮询间隔 500 毫秒，Space 状态繁忙时跳过该轮。`edge/boards/esp32/src/main.rs:524`
-12. 路由轮询调用 `chatRoute.poll`，随后用 `edge_chat::isConnected()` 更新 Edge 就绪状态。`edge/boards/esp32/src/main.rs:526`
+11. 路由轮询间隔 500 毫秒，Space 状态繁忙时跳过该轮。`edge/boards/esp32/src/main.rs:525`
+12. 路由轮询调用 `chatRoute.poll`，随后用 `edge_chat::isConnected()` 更新 Edge 就绪状态。`edge/boards/esp32/src/main.rs:527`
 13. 语音识别由 `beginRecognition` 以 `stt.begin` 发起。`edge/boards/esp32/src/device_speech.rs:205`
 14. 识别文本按 `stt.text` 分块到达，每块不超过 2048 字节，累计待发布文本不超过 16384 字节。`edge/boards/esp32/src/device_speech.rs:329`
 15. `stt.result` 把累计文本作为完整结果发布，清空待发布缓冲并结束当前任务。`edge/boards/esp32/src/device_speech.rs:339`
-16. 解配：edge_unpair 对每个已配对对端调用 `removePairedPeer`。`edge/boards/esp32/src/main.rs:440`
+16. 解配：edge_unpair 对每个已配对对端调用 `removePairedPeer`。`edge/boards/esp32/src/main.rs:441`
 
 ## 来源
 
 - `edge/boards/esp32/README.md`：固件说明文档，全文 313 行。
-- `edge/boards/esp32/src/main.rs`：固件入口与主循环，全文 611 行。
+- `edge/boards/esp32/src/main.rs`：固件入口与主循环，全文 612 行。
 - `edge/boards/esp32/src/runtime_host.rs`：NVS 存储后端与 mDNS 通告，全文 204 行。
 - `edge/boards/esp32/src/wifi.rs`：Station 连接与设置 AP，全文 153 行。
 - `edge/boards/esp32/src/device_services.rs`：原生设备服务分发，全文 74 行。

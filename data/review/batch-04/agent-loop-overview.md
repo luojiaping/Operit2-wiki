@@ -142,6 +142,7 @@ summarizeMemory 的待总结集只取上一次总结之后的消息（`lastSumma
 总结的 token 用量在拿到服务端上报用量时才写回 Provider 模型（`updateTokensForProviderModel`），取上报的输入、计费输出与缓存输入 token（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:444`）。
 总结请求按 `SUMMARY_GENERATION` 来源记用量统计（`recordProviderModelRequest`、`UsageRequestSource::SUMMARY_GENERATION`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:461`）。
 总结提示由 buildSummaryPreparedHistory 按系统提示、历史、总结提问三段组装（`PromptTurnKind::SYSTEM`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:750`）。
+会话标题由 `generateConversationTitle` 用标题生成功能的模型以流式请求生成（原为非流式，现 `stream: true`，用量记录同步为 true）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:494` `core/crates/provider/services/src/chat/enhance/ConversationService.rs:536`）。
 `insertSummary` 只在用户或 AI 消息处插入总结（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1667`）。
 insertSummary 用 `summarizeMemory` 生成总结（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1726`）。
 insertSummary 生成有效总结后经 `addSummaryMessage` 插入到选定位置（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1751`）。

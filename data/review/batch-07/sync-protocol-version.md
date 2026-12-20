@@ -35,7 +35,7 @@ date: 2026-11-11
 - `VERSION` — 本端协议版本常量，兼容判断只比较对端版本与它。`core/crates/node/runtime/src/PeerProtocol.rs:24`
 - 主入口函数：`synchronizeConsistency`。`core/crates/node/runtime/src/SyncConsistency.rs:35`
 - 数据流向一句话：构建扫描带路由注解的方法，提取签名与路由元数据算 SHA-256 指纹。`core/crates/node/runtime/build.rs:68`
-- 数据流向一句话：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:603`
+- 数据流向一句话：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:596`
 
 ## 核心机制
 
@@ -52,7 +52,7 @@ date: 2026-11-11
 - 认证会话分块标识 `operit-peer-session-fragments-v1` 是指纹的固定输入。`core/crates/node/runtime/build_support/peer_protocol.rs:9`
 - 连接与投影都要求对端声明统一协议版本。`core/crates/node/runtime/src/PeerProtocol.rs:61`
 - `maxMessageBytes` 是逻辑载荷预算，物理会话帧可以更小并走认证分块。`core/crates/node/runtime/src/RuntimePeerService.rs:56`
-- hello 声明本端帧上限，transcript 同时绑定 `clientMaxFrameBytes` 与 `serverMaxFrameBytes`，通道使用两者较小值。`core/crates/node/runtime/src/HostRuntimePeerService.rs:629` `core/crates/node/runtime/src/HostRuntimePeerService.rs:707`
+- hello 声明本端帧上限，transcript 同时绑定 `clientMaxFrameBytes` 与 `serverMaxFrameBytes`，通道使用两者较小值。`core/crates/node/runtime/src/HostRuntimePeerService.rs:636` `core/crates/node/runtime/src/HostRuntimePeerService.rs:714`
 - 每块有效负载最多 64 KiB，载体含 TCP、HTTP、WebSocket、串口和蓝牙。`core/crates/node/runtime/src/peer/crypto.rs:20` `core/crates/node/peer-link/src/transport/mod.rs:110`
 - 每块经 `$peer.session` 的 `data` 信封发送，明文前 16 字节依次为大端 u64 的完整消息字节数与当前块偏移，头和内容一起加密认证，nonce 逐块递增。`core/crates/node/runtime/src/peer/crypto.rs:303` `core/crates/node/runtime/src/peer/crypto.rs:354` `core/crates/node/runtime/src/peer/crypto.rs:275`
 - 接收端检查长度、偏移、认证和顺序，收齐后才交付完整的原始逻辑消息。`core/crates/node/runtime/src/peer/crypto.rs:418`
@@ -79,8 +79,8 @@ date: 2026-11-11
 - `$peer.session` 的 `data` — 认证会话分块的发送信封。`core/crates/node/runtime/src/peer/crypto.rs:303`
 - `PEER_PROTOCOL_MISMATCH` — 协议版本不匹配时返回的错误。`core/crates/node/runtime/src/PeerProtocol.rs:13`
 - `PEER_PROTOCOL_UPGRADE_REQUIRED` — 缺少协议声明时返回的错误。`core/crates/node/runtime/src/PeerProtocol.rs:14`
-- `protocolVersion` — 设备资料中的协议版本字段，拓扑状态比较它。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1483`
-- `PeerSyncMethod::Protocol` — 读取最终目标协议版本的方法，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:603`
+- `protocolVersion` — 设备资料中的协议版本字段，拓扑状态比较它。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1498`
+- `PeerSyncMethod::Protocol` — 读取最终目标协议版本的方法，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:596`
 - `VERSION` — 本端协议版本常量，兼容判断只比较对端版本与它。`core/crates/node/runtime/src/PeerProtocol.rs:24`
 - `consistencyReports` — 同时向远端发 `PeerSyncMethod::SyncConsistency` 并在本地调 syncConsistency。`core/crates/node/runtime/src/SyncConsistency.rs:23` `core/crates/node/runtime/src/SyncConsistency.rs:29`
 - `reportsAtExchange` — 要求本地与远端报告的 `boundary` 分别等于各自收据的 `digest`。`core/crates/node/runtime/src/SyncConsistency.rs:130`
@@ -94,8 +94,8 @@ date: 2026-11-11
 4. 回归验证：再次构建并执行 Core / Edge 互通回归；不同平台可以独立发布软件。`docs/link-access-architecture.md:26`
 5. 配对与重连：新配对与已有凭据重连的 transcript 都包含协议版本字段 `protocol`。`core/crates/node/runtime/src/peer/crypto.rs:248`
 6. 投影协商：空间投影协商校验对端声明的同一协议版本。`core/crates/node/runtime/src/peer/space_projection.rs:31`
-7. 业务同步：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:603`
-8. 拓扑比较：拓扑状态比较设备资料中的 `protocolVersion`，缺失时状态为未知。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1483`
+7. 业务同步：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:596`
+8. 拓扑比较：拓扑状态比较设备资料中的 `protocolVersion`，缺失时状态为未知。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1498`
 9. 版本不匹配：协议版本不匹配返回 `PEER_PROTOCOL_MISMATCH`。`core/crates/node/runtime/src/PeerProtocol.rs:13`
 10. 缺少声明：缺少协议声明返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`core/crates/node/runtime/src/PeerProtocol.rs:14`
 11. 旧资料兼容：旧设备资料缺少 `protocolVersion` 时仍能反序列化，该字段为 None。`core/crates/persistence/store/src/CoreSpaceStore.rs:2140`

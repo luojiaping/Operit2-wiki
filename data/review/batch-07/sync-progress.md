@@ -8,13 +8,13 @@ date: 2026-11-11
 
 ## 概述
 
-- 首次加入、离线后积累的大批增量、路由切换和失败恢复走同一条同步链路，唤醒原因合并进同一 worker（`scheduleSynchronization`）；展示条件不依赖是否首次加入。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1380`
-- 加入完成只唤醒后台调度（`scheduleSynchronization`），不等待业务数据全部同步后才向界面返回。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1575`
-- 接收成功不等于业务应用成功；receipt 中的 `pending`、`errors` 和缺失文件留给后续轮次。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:904`
-- 一个 `CoreNode` 共享一个同步服务状态；后台同步、加入后的唤醒及路由切换前的同步使用相同 gate，同一对端串行执行。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:190`
+- 首次加入、离线后积累的大批增量、路由切换和失败恢复走同一条同步链路，唤醒原因合并进同一 worker（`scheduleSynchronization`）；展示条件不依赖是否首次加入。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1373`
+- 加入完成只唤醒后台调度（`scheduleSynchronization`），不等待业务数据全部同步后才向界面返回。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1590`
+- 接收成功不等于业务应用成功；receipt 中的 `pending`、`errors` 和缺失文件留给后续轮次。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:897`
+- 一个 `CoreNode` 共享一个同步服务状态；后台同步、加入后的唤醒及路由切换前的同步使用相同 gate，同一对端串行执行。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:183`
 - 同步进度用 `SpaceSyncProgress` 记录本地执行进度，与成员关系和同步 receipt 独立。`core/crates/node/runtime/src/SpaceSyncProgress.rs:23`
-- 同步进度流 `spaceSyncProgressFlow` 独立于拓扑流，避免进度更新触发拓扑和权限重新加载。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:378`
-- 业务同步要求两端都是获授权的存储提供者（`storageReplicationAllowed`），完整同步机制见 [[sync-overview|同步总览：Space 持久化同步]]。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:712`
+- 同步进度流 `spaceSyncProgressFlow` 独立于拓扑流，避免进度更新触发拓扑和权限重新加载。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:392`
+- 业务同步要求两端都是获授权的存储提供者（`storageReplicationAllowed`），完整同步机制见 [[sync-overview|同步总览：Space 持久化同步]]。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:705`
 - 加入刷新校验审批结果并导入成员、身份和拓扑，发布 `Joined` 状态；配对与加入的完整机制见 [[sync-discovery-join|局域网发现、配对与加入 Space]]。`core/crates/node/runtime/src/peer/space_join.rs:1332`
 
 ## AI 速览
@@ -33,22 +33,22 @@ date: 2026-11-11
 
 ### 同一条链路：首次加入与离线增量
 
-- 此链路同时覆盖首次加入、离线后积累的大批增量、路由切换和失败恢复，唤醒原因合并进同一 worker（`scheduleSynchronization`）；展示条件不依赖是否首次加入。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1380`
-- 离线成员继续通过可达性检查跳过，失败遵循指数退避（`peerFullSyncBackoffMs`，2 秒起、上限 60 秒）。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:111`
-- 一个 `CoreNode` 共享一个同步服务状态；后台同步、加入后的唤醒及路由切换前的同步使用相同 gate，同一对端串行执行。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:190`
-- 加入完成只唤醒后台调度（`scheduleSynchronization`），不等待业务数据全部同步后才向界面返回。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1575`
-- 修复前，Full Core 的 afterJoined 直接等待 `synchronizeReachablePeer`，失败只写日志；现在只调度后台同步。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:514`
-- 常驻同步服务由持久化变更、连接变化和工作区文件扫描唤醒；扫描活跃间隔 `WORKSPACE_SCAN_ACTIVE_INTERVAL_MS` 为 2 秒，空闲退避至 5 秒。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:53`
-- 常驻服务 `synchronizeOnce` 先交换空间投影，再通过 change gate 对可达成员执行权限交换、设备偏好交换、版本检查和业务同步。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:404`
-- 业务同步要求两端都是获授权的存储提供者（`storageReplicationAllowed`）。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:712`
-- `synchronizeDomains` 比较两端 receipt，合并双向差异，按操作数和传输字节分页；先补齐引用文件，再向两端提交操作。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:932`
-- 文件 blob 按 `SYNC_BLOB_CHUNK_BYTES` 分块（当前 1 MiB），最多 8 路并发；传输后再次检查两端是否落盘。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:34`
-- 每轮分页上限 `MAX_SYNC_PAGES_PER_PASS` 当前 64 页。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:45`
-- UI 的 `deviceSpaceSnapshotFlow` 只有成员和拓扑，没有同步执行信息。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:430`
-- 修复前，独立创建的 facade 会创建独立的同步状态，首次同步与常驻同步没有共用 gate；现在同一节点复用共享状态。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:190`
+- 此链路同时覆盖首次加入、离线后积累的大批增量、路由切换和失败恢复，唤醒原因合并进同一 worker（`scheduleSynchronization`）；展示条件不依赖是否首次加入。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1373`
+- 离线成员继续通过可达性检查跳过，失败遵循指数退避（`peerFullSyncBackoffMs`，2 秒起、上限 60 秒）。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:104`
+- 一个 `CoreNode` 共享一个同步服务状态；后台同步、加入后的唤醒及路由切换前的同步使用相同 gate，同一对端串行执行。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:183`
+- 加入完成只唤醒后台调度（`scheduleSynchronization`），不等待业务数据全部同步后才向界面返回。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1590`
+- 修复前，Full Core 的 afterJoined 直接等待 `synchronizeReachablePeer`，失败只写日志；现在只调度后台同步。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:507`
+- 常驻同步服务由持久化变更、连接变化和工作区文件扫描唤醒；扫描活跃间隔 `WORKSPACE_SCAN_ACTIVE_INTERVAL_MS` 为 2 秒，空闲退避至 5 秒。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:46`
+- 常驻服务 `synchronizeOnce` 先交换空间投影，再通过 change gate 对可达成员执行权限交换、设备偏好交换、版本检查和业务同步。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:397`
+- 业务同步要求两端都是获授权的存储提供者（`storageReplicationAllowed`）。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:705`
+- `synchronizeDomains` 比较两端 receipt，合并双向差异，按操作数和传输字节分页；先补齐引用文件，再向两端提交操作。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:925`
+- 文件 blob 按 `SYNC_BLOB_CHUNK_BYTES` 分块（当前 1 MiB），最多 8 路并发；传输后再次检查两端是否落盘。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:27`
+- 每轮分页上限 `MAX_SYNC_PAGES_PER_PASS` 当前 64 页。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:38`
+- UI 的 `deviceSpaceSnapshotFlow` 只有成员和拓扑，没有同步执行信息。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:444`
+- 修复前，独立创建的 facade 会创建独立的同步状态，首次同步与常驻同步没有共用 gate；现在同一节点复用共享状态。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:183`
 - 同步状态为 `Syncing` / `Waiting` / `Completed`，阶段为检查差异、交换记录、传输文件。`core/crates/node/runtime/src/SpaceSyncProgress.rs:8`
-- 同步进度流 `spaceSyncProgressFlow` 独立于拓扑流，避免进度更新触发拓扑和权限重新加载。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:378`
-- 隐藏任务只保留本地计数；等待同步结果的同时竞争一个揭示延时（`revealDelayMs`），快任务完成即取消延时。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:551`
+- 同步进度流 `spaceSyncProgressFlow` 独立于拓扑流，避免进度更新触发拓扑和权限重新加载。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:392`
+- 隐藏任务只保留本地计数；等待同步结果的同时竞争一个揭示延时（`revealDelayMs`），快任务完成即取消延时。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:544`
 - 一次任务跨多个分页轮次及失败重试；到达页数上限、重复页、业务 pending 或错误均不能标记完成，仍有 `pendingRecords` 则置为等待。`core/crates/node/runtime/src/SpaceSyncProgress.rs:361`
 
 ### 进度何时向界面发布
@@ -77,8 +77,8 @@ date: 2026-11-11
 
 ### 接收成功为什么不等于业务应用成功
 
-- 接收成功不等于业务应用成功；receipt 中的 `pending`、`errors` 和缺失文件留给后续轮次。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:904`
-- `synchronizeDomains` 比较两端 receipt，合并双向差异，按操作数和传输字节分页；先补齐引用文件，再向两端提交操作。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:932`
+- 接收成功不等于业务应用成功；receipt 中的 `pending`、`errors` 和缺失文件留给后续轮次。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:897`
+- `synchronizeDomains` 比较两端 receipt，合并双向差异，按操作数和传输字节分页；先补齐引用文件，再向两端提交操作。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:925`
 - 一次任务跨多个分页轮次及失败重试；到达页数上限、重复页、业务 pending 或错误均不能标记完成，仍有 `pendingRecords` 则置为等待。`core/crates/node/runtime/src/SpaceSyncProgress.rs:361`
 - `report` 按端（`side`）记录未应用标识与错误。`core/crates/node/runtime/src/SpaceSyncProgress.rs:276`
 - `pendingRecords` 取各端待处理标识集合的并集大小；错误非空时会话置为可见。`core/crates/node/runtime/src/SpaceSyncProgress.rs:283`
@@ -93,7 +93,7 @@ date: 2026-11-11
 
 ### 文件传输与字节统计
 
-- 双向文件传输共用 `transferBlobs` 分批循环，逐批检查存储权限，传输后校验落盘。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1265`
+- 双向文件传输共用 `transferBlobs` 分批循环，逐批检查存储权限，传输后校验落盘。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1258`
 - 统计已确认交换的记录（`exchangedRecords`）与实际发送的文件字节（`transferredBytes`）；当前文件有真实大小才能显示比例，没有总量时不构造总体百分比。`core/crates/node/runtime/src/SpaceSyncProgress.rs:21`
 - 字节统计 `transferredBytes` 表示传输量，重传也计入。`core/crates/node/runtime/src/SpaceSyncProgress.rs:23`
 - `records` 把阶段切到 `Records`，`exchangedRecords` 累加传入条数，并把 `fileBytes` 与 `fileSize` 清零。`core/crates/node/runtime/src/SpaceSyncProgress.rs:316`
@@ -165,14 +165,14 @@ date: 2026-11-11
 - 2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：未验收范围包括 Mac 发起的全新配对、二维码、真机网络和本地网络授权、旧配对数据迁移、原身份加入失败、完整文件同步。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：此前服务驱动的原生集成测试有配对与加入成功记录，但完整同步测试未通过；新编写的双向传输矩阵未完成执行，已移除未验收的临时测试脚本；这些结果均不替代上述实际界面验证。`apps/flutter/app/integration_test/device_space_sync_native_test.dart:28`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：用户报告两端均为最新版，发现设备后不出配对码，二维码能解析但确认后无动作，切换 TCP / HTTP / WebSocket 无效。`core/crates/node/runtime/src/peer/space_join.rs:1306`
-- 2026-11-11 联调记录（代码版本 dc4079ab9）写明：按用户回忆的英文，该故障与源码中的 `PEER_PROTOCOL_UPGRADE_REQUIRED` 的对应关系尚无错误原文确认；该分支检查消息中的 `protocol` 是否缺失，与 `PEER_PROTOCOL_MISMATCH`（明确收到不同版本号）不同。`core/crates/node/runtime/src/HostRuntimePeerService.rs:2184`
+- 2026-11-11 联调记录（代码版本 dc4079ab9）写明：按用户回忆的英文，该故障与源码中的 `PEER_PROTOCOL_UPGRADE_REQUIRED` 的对应关系尚无错误原文确认；该分支检查消息中的 `protocol` 是否缺失，与 `PEER_PROTOCOL_MISMATCH`（明确收到不同版本号）不同。`core/crates/node/runtime/src/HostRuntimePeerService.rs:2234`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：不能仅凭该错误断定用户没有升级，用户另一环境的这次故障也尚未复现。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：源码中 outbound `Hello`、inbound `HelloReply` 的 transcript 都主动写入当前协议。`core/crates/node/runtime/src/HostRuntimePeerService.rs:218`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：新增生产握手的二进制 `Link` 编码回归测试中，双向平台信息都能完成 `hello`/`authorize`，接收端生成配对码；缺少身份字段时按请求、回复分别拒绝并保留具体错误阶段。`core/crates/node/runtime/src/HostRuntimePeerService.rs:2`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：上述回归测试证明当前本地编码路径正常，不证明发布安装包或用户实际运行环境一定正常。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：缺少身份字段的文案不再直接归因为“请升级固件”；保留严格的协议校验，在错误文案和 `details` 里补上收到请求、收到回复、空间协商阶段及本机协议版本。`core/crates/node/runtime/src/PeerProtocol.rs:24`
-- 网络配对等待上限（当前）：单端点建连 10 秒（多端点 5 秒、Relay 25 秒），认证整段单端点 20 秒（多端点 5 秒），单次未加密握手交换 5 秒；串口原有重试保留。`core/crates/node/runtime/src/HostRuntimePeerService.rs:599`
-- 对不返回的连接，确保有错误返回、关闭已建立的 carrier（`raw.close`），且不发布配对凭据。`core/crates/node/runtime/src/HostRuntimePeerService.rs:607`
+- 网络配对等待上限（当前）：单端点建连 10 秒（多端点 5 秒、Relay 25 秒），认证整段单端点 20 秒（多端点 5 秒），单次未加密握手交换 5 秒；串口原有重试保留。`core/crates/node/runtime/src/HostRuntimePeerService.rs:606`
+- 对不返回的连接，确保有错误返回、关闭已建立的 carrier（`raw.close`），且不发布配对凭据。`core/crates/node/runtime/src/HostRuntimePeerService.rs:614`
 - 添加设备窗口在等待时显示连接中状态（`connecting`），失败时恢复操作，并记录发起方式与错误；被配对码或加入弹窗覆盖时停止背景连接动画。`apps/flutter/app/lib/ui/features/settings/runtime/DeviceSpaceConnectionLabels.dart:12`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：当时按仓库构建要求追加开发中的协议修订 v14，既有 v1–v13 保持不变；当时构建互测两端一起使用 v14。`core/peer-protocol.json:56`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：原生 pairing 相关 36 项通过（包含实际 TCP / HTTP / WebSocket、二维码、新增 4 项等待上限和 2 项二进制握手测试），协议校验与构建保护 6 项通过。`core/crates/node/runtime/src/peer/space_join.rs:1306`
@@ -186,17 +186,17 @@ date: 2026-11-11
 - 2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：Mac 节点为 core-1794331075185-76d189401d534d7d96995c932c3d98a8，iOS 节点为 core-1794331251116-c83a47baffeb4a6992e195ce55ab7199。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：本次没有实际相机扫码验证；二维码路径有原生和 Flutter 自动化验证；v14 新增界面验证是 Mac 发起方向，前述 iOS 发起的界面验证使用 v13。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：用户报告的另一处最新版双向缺少协议身份错误仍未复现，不能认定已修复；后续需要发生错误那一轮的完整错误或诊断日志，才能进一步核对实际接收阶段。`core/crates/node/runtime/src/peer/space_join.rs:1306`
-- 用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：日志共 7393 行，客户端运行时路径为 /data/user/0/app.operit/files/runtime，并记录 Android 前台服务及 CPU 锁，因此这份导出来自 Android；不能用前述 iOS 模拟器与 Mac 测试替代这个实际环境。`core/crates/node/runtime/src/HostRuntimePeerService.rs:397`
-- 用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：日志没有给出另一端平台、应用构建号或当前原生协议版本。`core/crates/node/runtime/src/HostRuntimePeerService.rs:397`
-- 用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：与 Peer 有关的日志只有 7 行，包括 23:28:58.911 监听绑定到 0.0.0.0:39267，以及三次发现完成记录（7 条广播记录、1 个最终候选；5 条广播记录、0 个最终候选；8 条广播记录、1 个最终候选），三次均为 0 个已配对节点。`core/crates/node/runtime/src/HostRuntimePeerService.rs:397`
-- 用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：全文没有 PEER_PROTOCOL、protocol identity、startPairing、finishPairing 或握手错误原文；发现日志不能证明点击后的握手成功，也不能证明用户未点击。`core/crates/node/runtime/src/HostRuntimePeerService.rs:397`
-- 用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：公告请求超时、模型 401、宠物插件窗口异常没有足够证据与配对故障建立因果关系；此前关于打包或运行实例错配的方向仍为假设，当前未发现打包跳过 Rust 编译的证据。`core/crates/node/runtime/src/HostRuntimePeerService.rs:397`
-- 2026-11-11 联调记录（代码版本 dc4079ab9）写明：已确认的日志缺口是配对 UI catch 只显示错误；原生 serve 对校验拒绝调用 sendError，成功发送拒绝后返回 Ok，因此监听循环只记录 serve 返回 Err 的机制不会写出拒绝。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1210`
-- 2026-11-11 联调记录（代码版本 dc4079ab9）写明：在前述修改基础上进一步加入不含配对码、二维码密钥、公钥或会话密钥的原生诊断：启动时记录平台、节点和编译协议版本；配对开始记录目标与传输类型；接收 hello / reply 时记录实际声明的协议；hello 调用失败、协议拒绝、确认失败都记录具体阶段。`core/crates/node/runtime/src/HostRuntimePeerService.rs:397`
+- 用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：日志共 7393 行，客户端运行时路径为 /data/user/0/app.operit/files/runtime，并记录 Android 前台服务及 CPU 锁，因此这份导出来自 Android；不能用前述 iOS 模拟器与 Mac 测试替代这个实际环境。`core/crates/node/runtime/src/HostRuntimePeerService.rs:404`
+- 用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：日志没有给出另一端平台、应用构建号或当前原生协议版本。`core/crates/node/runtime/src/HostRuntimePeerService.rs:404`
+- 用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：与 Peer 有关的日志只有 7 行，包括 23:28:58.911 监听绑定到 0.0.0.0:39267，以及三次发现完成记录（7 条广播记录、1 个最终候选；5 条广播记录、0 个最终候选；8 条广播记录、1 个最终候选），三次均为 0 个已配对节点。`core/crates/node/runtime/src/HostRuntimePeerService.rs:404`
+- 用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：全文没有 PEER_PROTOCOL、protocol identity、startPairing、finishPairing 或握手错误原文；发现日志不能证明点击后的握手成功，也不能证明用户未点击。`core/crates/node/runtime/src/HostRuntimePeerService.rs:404`
+- 用户提供的 Android 诊断日志（导出于 2026-11-11 01:49:02）写明：公告请求超时、模型 401、宠物插件窗口异常没有足够证据与配对故障建立因果关系；此前关于打包或运行实例错配的方向仍为假设，当前未发现打包跳过 Rust 编译的证据。`core/crates/node/runtime/src/HostRuntimePeerService.rs:404`
+- 2026-11-11 联调记录（代码版本 dc4079ab9）写明：已确认的日志缺口是配对 UI catch 只显示错误；原生 serve 对校验拒绝调用 sendError，成功发送拒绝后返回 Ok，因此监听循环只记录 serve 返回 Err 的机制不会写出拒绝。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1217`
+- 2026-11-11 联调记录（代码版本 dc4079ab9）写明：在前述修改基础上进一步加入不含配对码、二维码密钥、公钥或会话密钥的原生诊断：启动时记录平台、节点和编译协议版本；配对开始记录目标与传输类型；接收 hello / reply 时记录实际声明的协议；hello 调用失败、协议拒绝、确认失败都记录具体阶段。`core/crates/node/runtime/src/HostRuntimePeerService.rs:404`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：缺字段回归测试改为从二进制消息前的 map 中真正移除字段，验证 serde 默认处理路径；新增日志代码的 pairing 回归 36 项与协议回归 6 项通过。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 联调记录（代码版本 dc4079ab9）写明：新增日志尚未部署到用户提供日志的 Android 设备；前述 v14 界面测试构建早于此日志补丁。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 联调记录写明：提交前主分支已推进至 6b7771c48，其中已记录协议 v14；为保留已提交的协议记录，本批修改追加 v15，并通过 tools/tests/check_peer_protocol.py --base HEAD 校验。`tools/tests/check_peer_protocol.py:40`
-- 2026-11-11 联调记录写明：上面的 v13 / v14 界面联调记录对应各自当时的开发构建，不代表当前 v15 已完成两端界面验收；额外原生诊断代码也尚未完成两端界面验收。`core/crates/node/runtime/src/HostRuntimePeerService.rs:397`
+- 2026-11-11 联调记录写明：上面的 v13 / v14 界面联调记录对应各自当时的开发构建，不代表当前 v15 已完成两端界面验收；额外原生诊断代码也尚未完成两端界面验收。`core/crates/node/runtime/src/HostRuntimePeerService.rs:404`
 - 2026-11-11 联调记录写明：本次提交范围为配对等待超时处理、连接中提示、协议错误阶段与诊断日志，以及对应回归测试；用户现场缺少协议身份的根因仍未确认。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 联调记录（当时 v15 工作区）写明：重新验证中配对回归 36 项、协议回归 6 项、握手响应回归 2 项全部通过；Flutter 设备操作、二维码、空间加入 57 项通过，两个改动 Dart 文件静态检查无问题，git diff --check 通过。`tools/tests/check_peer_protocol.py:40`
 - 2026-11-11 联调记录（当时 v15 工作区）写明：Rust 首次编译因本地缺少新增内置插件归档而中止，运行仓库 sync_plugin_packages.py（--source runtime、`--no-hot-reload`）生成忽略的构建资源后，以上 Rust 检查均通过。`plugins/tools/sync_plugin_packages.py:1084`
@@ -208,7 +208,7 @@ date: 2026-11-11
 - 2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：未验收范围包括 Mac 发起的全新配对、二维码、真机网络和本地网络授权、旧配对数据迁移、原身份加入失败、完整文件同步。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 - 2026-11-11 iOS/macOS 模拟器联调（dc4079ab9、Core 2.0.0-preview.31、协议 v13）写明：此前服务驱动的原生集成测试有配对与加入成功记录，但完整同步测试未通过；新编写的双向传输矩阵未完成执行，已移除未验收的临时测试脚本；这些结果均不替代上述实际界面验证。`apps/flutter/app/integration_test/device_space_sync_native_test.dart:28`
 - 2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：用户报告的另一处最新版双向缺少协议身份错误仍未复现，不能认定已修复；后续需要发生错误那一轮的完整错误或诊断日志，才能进一步核对实际接收阶段。`core/crates/node/runtime/src/peer/space_join.rs:1306`
-- 2026-11-11 联调记录写明：上面的 v13 / v14 界面联调记录对应各自当时的开发构建，不代表当前 v15 已完成两端界面验收；额外原生诊断代码也尚未完成两端界面验收。`core/crates/node/runtime/src/HostRuntimePeerService.rs:397`
+- 2026-11-11 联调记录写明：上面的 v13 / v14 界面联调记录对应各自当时的开发构建，不代表当前 v15 已完成两端界面验收；额外原生诊断代码也尚未完成两端界面验收。`core/crates/node/runtime/src/HostRuntimePeerService.rs:404`
 - 2026-11-11 联调记录写明：本次提交范围为配对等待超时处理、连接中提示、协议错误阶段与诊断日志，以及对应回归测试；用户现场缺少协议身份的根因仍未确认。`core/crates/node/runtime/src/peer/space_join.rs:1306`
 
 ## 关键符号
@@ -236,10 +236,10 @@ date: 2026-11-11
 - SyncProgressTracker 的 `fileOffset` — 节流发布文件偏移并累加传输字节。`core/crates/node/runtime/src/SpaceSyncProgress.rs:337`
 - 结束时按 `pending`、`error`、`pendingRecords` 决定 `Waiting` 或 `Completed`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:361`
 - 加入刷新 — 校验审批结果并导入成员、身份和拓扑，发布 `Joined`。`core/crates/node/runtime/src/peer/space_join.rs:1332`
-- RuntimeRemoteLinkService 的 `afterJoined` — 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1575`
-- `synchronizeOnce` — 先交换空间投影，再通过 change gate 做权限交换、设备偏好交换、版本检查和业务同步。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:404`
-- `synchronizeDomains` — 比较两端 receipt，合并双向差异，按操作数和传输字节分页。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:932`
-- `deviceSpaceSnapshotFlow` — 只有成员和拓扑，没有同步执行信息。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:430`
+- RuntimeRemoteLinkService 的 `afterJoined` — 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1590`
+- `synchronizeOnce` — 先交换空间投影，再通过 change gate 做权限交换、设备偏好交换、版本检查和业务同步。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:397`
+- `synchronizeDomains` — 比较两端 receipt，合并双向差异，按操作数和传输字节分页。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:925`
+- `deviceSpaceSnapshotFlow` — 只有成员和拓扑，没有同步执行信息。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:444`
 - `RuntimeActivityOverlay` — 根部包加载浮层；大同步状态由 DeviceSpaceState 订阅。`apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:16`
 - `OperitTheme` — 根部保留一个 `RuntimeActivityOverlay`。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:26`
 - PluginLoadingOverlay — 已移除，当前浮层为 `RuntimeActivityOverlay`。`apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:16`
@@ -250,13 +250,13 @@ date: 2026-11-11
 ## 调用链
 
 1. 加入：刷新校验审批结果并导入成员、身份和拓扑，发布 `Joined`。`core/crates/node/runtime/src/peer/space_join.rs:1332`
-2. 加入后：RuntimeRemoteLinkService 的 `afterJoined` 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务数据同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1575`
-3. 加入完成只唤醒后台调度（`scheduleSynchronization`），不等待业务数据全部同步后才向界面返回。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1575`
-4. 常驻同步由持久化变更、连接变化和工作区文件扫描唤醒（活跃 2 秒、空闲退避至 5 秒，`WORKSPACE_SCAN_ACTIVE_INTERVAL_MS`）。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:53`
-5. 常驻服务 `synchronizeOnce` 先交换空间投影，再通过 change gate 对可达成员执行权限交换、设备偏好交换、版本检查和业务同步；业务同步要求两端都有存储权限。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:404`
-6. `synchronizeDomains` 比较两端 receipt，合并双向差异，按操作数和传输字节分页；先补齐引用文件，再向两端提交操作。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:932`
-7. 文件 blob 按 `SYNC_BLOB_CHUNK_BYTES` 分块（当前 1 MiB），最多 8 路并发；传输后再次检查两端是否落盘。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:34`
-8. 每轮最多 64 页（`MAX_SYNC_PAGES_PER_PASS`）；接收成功不等于业务应用成功，receipt 中的 pending、errors 和缺失文件留给后续轮次。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:45`
+2. 加入后：RuntimeRemoteLinkService 的 `afterJoined` 只调度后台同步（`scheduleSynchronization("space_joined")`），不等待业务数据同步。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1590`
+3. 加入完成只唤醒后台调度（`scheduleSynchronization`），不等待业务数据全部同步后才向界面返回。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1590`
+4. 常驻同步由持久化变更、连接变化和工作区文件扫描唤醒（活跃 2 秒、空闲退避至 5 秒，`WORKSPACE_SCAN_ACTIVE_INTERVAL_MS`）。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:46`
+5. 常驻服务 `synchronizeOnce` 先交换空间投影，再通过 change gate 对可达成员执行权限交换、设备偏好交换、版本检查和业务同步；业务同步要求两端都有存储权限。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:397`
+6. `synchronizeDomains` 比较两端 receipt，合并双向差异，按操作数和传输字节分页；先补齐引用文件，再向两端提交操作。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:925`
+7. 文件 blob 按 `SYNC_BLOB_CHUNK_BYTES` 分块（当前 1 MiB），最多 8 路并发；传输后再次检查两端是否落盘。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:27`
+8. 每轮最多 64 页（`MAX_SYNC_PAGES_PER_PASS`）；接收成功不等于业务应用成功，receipt 中的 pending、errors 和缺失文件留给后续轮次。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:38`
 9. 进度产生：新建会话时 `visible` 为 `false`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:194`
 10. 新建会话的状态为 `Syncing`、阶段为 `Checking`，`exchangedRecords`、`completedRecords`、`pendingRecords` 归零，`totalRecords` 为 `None`。`core/crates/node/runtime/src/SpaceSyncProgress.rs:203`
 11. `records` 把阶段切到 `Records`，`exchangedRecords` 累加传入条数。`core/crates/node/runtime/src/SpaceSyncProgress.rs:316`

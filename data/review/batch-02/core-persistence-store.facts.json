@@ -352,7 +352,7 @@
     "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:654"
   },
   {
-    "fact": "CoreSpaceStore::writeLocalDeviceProfile 在展示字段不变时直接返回已有 profile，不重写。",
+    "fact": "CoreSpaceStore::writeLocalDeviceProfile 在展示字段不变时直接返回已有 profile，不重写；展示字段变化时新 profile 的 updatedAt 取当前时间与旧 updatedAt 加 1 的较大者，保证严格递增。",
     "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:698"
   },
   {

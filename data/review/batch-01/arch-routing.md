@@ -52,7 +52,7 @@ Space 定义成员和协作范围，加入空间不自动获得存储或系统�
 list_core_nodes 返回 `currentNodeId` 与 `nodes`，每项含 `reachable`、`canExecute`，多跳成员另有 `relayHops` 与 `relayPath`。（core/crates/tool/services/src/tools/ToolRegistration.rs:185、core/crates/tool/services/src/tools/ToolRegistration.rs:193、core/crates/tool/services/src/tools/ToolRegistration.rs:199）
 `switch_core` 在调用时按同一份路由视图校验目标：`resolveSwitchCoreTarget` 要求目标是 Space 成员、当前可达且能承载 Core 执行，否则工具直接返回失败，而不是让切换在回合结束后异步落空。（core/crates/tool/services/src/tools/ToolRegistration.rs:1495、core/crates/tool/services/src/tools/ToolRegistration.rs:1501）
 
-比较写入成功后，新的 `Binding` 就是新的唯一执行位置。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193）
+比较写入成功后，新的 `Binding` 就是新的唯一执行位置。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1208）
 后续同步屏障或 continuation 失败必须显式可见，不自动把 Binding 改回源节点；直接让旧端重跑会使通信故障变成重复的外部操作。（docs/core-node-space-binding-architecture.md:22）
 
 ### 请求从哪里进入路由：CoreNodeRouter
@@ -69,14 +69,14 @@ Binding key 从请求 args 的声明字段读取：`bindingKey` 缺失、为空�
 ### 转发外层：RoutedCoreRequest
 
 现有 CoreCallRequest、CoreWatchRequest、CorePushRequest、CoreEvent 和 CorePushItem 保持不变，转发只在 args 中嵌入路由外层。（core/crates/node/runtime/src/peer/dispatch.rs:1）
-实际序列化契约是六字段的 `RoutedCoreRequest<T>`，含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。（core/crates/foundation/link/src/protocol.rs:1073）
+实际序列化契约是六字段的 `RoutedCoreRequest<T>`，含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。（core/crates/foundation/link/src/protocol.rs:1082` `core/crates/foundation/link/src/protocol.rs:1076）
 peer/dispatch.rs 的 `encodeRouted` 用完整的 `RoutedCoreRequest<T>` 编码请求。（core/crates/node/runtime/src/peer/dispatch.rs:20）
-`payload` 是原 Link 请求，外层不另带聊天 id、绑定键、环境 id、文件路径或 Host 配置。（core/crates/foundation/link/src/protocol.rs:1077）
+`payload` 是原 Link 请求，外层不另带聊天 id、绑定键、环境 id、文件路径或 Host 配置。（core/crates/foundation/link/src/protocol.rs:1083）
 
 请求路径是 origin → 下一跳 → … → 目标 CoreNode，每跳由 `forwardCall`、`forwardWatch` 或 `forwardPush` 向下一跳提交。（core/crates/node/runtime/src/route_forwarding.rs:134、core/crates/node/runtime/src/route_forwarding.rs:159、core/crates/node/runtime/src/route_forwarding.rs:170）
 响应沿正在等待的逐跳调用链返回，Watch 生命周期消息用 `CoreRequestId`，Push 用 `pushId` 和有序 `sequence`，不建立第二套流身份。（core/crates/foundation/link/README.md:61）
 
-routeKind 有四种：`Target` 使用目标节点的本地对象地址，`SpaceRoute` 使用注解生成的 Space 地址，`SpaceBinding` 由接入 Router 解析 Binding 后按 SpaceRoute 继续执行，`BindingWatch`（带 `generation`）标识已解析的 Binding watch 段并跨全部跳保留 Binding 代次。（core/crates/foundation/link/src/protocol.rs:1057、core/crates/foundation/link/src/protocol.rs:1059、core/crates/foundation/link/src/protocol.rs:1062、core/crates/foundation/link/src/protocol.rs:1064）
+routeKind 有四种：`Target` 使用目标节点的本地对象地址，`SpaceRoute` 使用注解生成的 Space 地址，`SpaceBinding` 由接入 Router 解析 Binding 后按 SpaceRoute 继续执行，`BindingWatch`（带 `generation`）标识已解析的 Binding watch 段并跨全部跳保留 Binding 代次。（core/crates/foundation/link/src/protocol.rs:1063、core/crates/foundation/link/src/protocol.rs:1065、core/crates/foundation/link/src/protocol.rs:1068、core/crates/foundation/link/src/protocol.rs:1070）
 逐跳只递减 `ttl`，originNodeId、最终 targetNodeId 和 routeKind 保留，并处理成员资格与撤销校验。（core/crates/node/runtime/src/CoreNodeRouter.rs:752）
 路由元数据只在创建操作时提交；已打开的流保持所属会话和路由。（core/crates/foundation/link/README.md:58）
 
@@ -121,7 +121,7 @@ device-net-routing-distribution.md 只讲设备网络的路由与分发，不定
 Call：每一跳向下一跳发起一个下游 call 并等待结果，目标节点校验入站路由后把原始 `CoreCallRequest` 交给本地执行，响应沿原调用栈逐跳返回。（core/crates/node/runtime/src/route_forwarding.rs:134）
 
 Watch：每一跳经 `forwardWatch` 把订阅交给本跳 `WatchDistribution` 分发器，下游 `CoreEvent` 流返回给上游；未到达目标节点时继续 `forwardWatch`。（core/crates/node/runtime/src/route_forwarding.rs:159、core/crates/node/runtime/src/watch_distribution.rs:26）
-普通 routed watch 按目标节点逐跳转发，不经 Binding；Binding watch 走 `watchBindingFlow`，按当前 owner 分段打开物理订阅，已解析段的 routeKind 为 `BindingWatch`（带 `generation`）。（core/crates/node/runtime/src/CoreNodeRouter.rs:1339、core/crates/foundation/link/src/protocol.rs:1064）
+普通 routed watch 按目标节点逐跳转发，不经 Binding；Binding watch 走 `watchBindingFlow`，按当前 owner 分段打开物理订阅，已解析段的 routeKind 为 `BindingWatch`（带 `generation`）。（core/crates/node/runtime/src/CoreNodeRouter.rs:1339、core/crates/foundation/link/src/protocol.rs:1070）
 
 Push：路由在打开时固定目标 session（`CoreNodePushTarget`），同一 `pushId` 内 `nextSequence` 必须连续递增，关闭时关闭下游 session。（core/crates/node/runtime/src/CoreNodeRouter.rs:60）
 
@@ -144,10 +144,10 @@ Watch 的快照读取是单独的 `watchSnapshot` 操作，与打开订阅分开
 
 实际交接按提交调用链进行：先准备目标文件元数据并在目标订阅文件下载，再比较写入 Binding，安装 Binding operation，最后调用 AfterChangeRoute。
 
-先准备目标元数据：非离线接管时 RuntimeRemoteLinkService 在比较写入前调用 `prepareRouteMetadata` 按原归属、目标顺序同步聊天文件元数据，在目标订阅文件下载，并校验目标同步时钟已包含所需元数据边界，缺失则中止且不改变归属；文件本体下载未完成只记 `route_change.files_deferred` 日志、不阻塞接管，本体传输留给目标订阅继续完成。手动选择执行设备且原 owner 为不可达远端节点的离线接管跳过这一步。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1259、core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1281）
-比较写入 Binding：`bindingStore.compareAndSet` 比较写入，提交后校验新归属等于目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193）
-安装 Binding operation：`installRouteBindingOnTarget` 把 Binding operation 安装到目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1213）
-调用 AfterChangeRoute：`callChatCoreLifecycle` 触发目标节点的 `AfterChangeRoute` 生命周期回调，传入交接上下文。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1232）
+先准备目标元数据：非离线接管时 RuntimeRemoteLinkService 在比较写入前调用 `prepareRouteMetadata` 按原归属、目标顺序同步聊天文件元数据，在目标订阅文件下载，并校验目标同步时钟已包含所需元数据边界，缺失则中止且不改变归属；文件本体下载未完成只记 `route_change.files_deferred` 日志、不阻塞接管，本体传输留给目标订阅继续完成。手动选择执行设备且原 owner 为不可达远端节点的离线接管跳过这一步。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1274、core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1296）
+比较写入 Binding：`bindingStore.compareAndSet` 比较写入，提交后校验新归属等于目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1208）
+安装 Binding operation：`installRouteBindingOnTarget` 把 Binding operation 安装到目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1228）
+调用 AfterChangeRoute：`callChatCoreLifecycle` 触发目标节点的 `AfterChangeRoute` 生命周期回调，传入交接上下文。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1247）
 目标接收上下文：`resumeFromRouteContext` 接收 `CoreRouteResumeContext`。（core/crates/runtime/application/src/services/ChatServiceCore.rs:930）
 取得本地执行 lease：目标节点打开聊天历史，并通过 `beginChatExecution` 取得本地执行 lease。（core/crates/runtime/application/src/services/ChatModelBindingService.rs:24）
 交给续接：目标节点把执行 lease 和交接上下文交给 `sendRoutedContinuation` 续接。（core/crates/runtime/application/src/services/ChatServiceCore.rs:977）
@@ -210,7 +210,7 @@ HTTP、WebSocket、TCP 监听共用同一 `networkServers` 注册表。（core/c
 
 ## 关键符号
 
-- `RoutedCoreRequest<T>` — 实际序列化类型，六字段：spaceId、originNodeId、targetNodeId、ttl、routeKind、payload（core/crates/foundation/link/src/protocol.rs:1073）
+- `RoutedCoreRequest<T>` — 实际序列化类型，六字段：spaceId、originNodeId、targetNodeId、ttl、routeKind、payload（core/crates/foundation/link/src/protocol.rs:1082）
 - `CoreNodeRouter` — 本地请求入口与逐跳转发器（core/crates/node/runtime/src/CoreNodeRouter.rs:68）
 - `WatchDistribution` — 已选路径上的共享 Watch 分发器，`forwardWatch` 的下游打开入口（core/crates/node/runtime/src/watch_distribution.rs:26、core/crates/node/runtime/src/route_forwarding.rs:159）
 - `CoreSpaceTopologyRecord` — 每节点发布的邻接与链路质量记录（core/crates/persistence/store/src/CoreSpaceStore.rs:117）
@@ -237,7 +237,7 @@ HTTP、WebSocket、TCP 监听共用同一 `networkServers` 注册表。（core/c
 1. 本地 App 把请求交给本机 `CoreNodeRouter`。（core/crates/application/core/README.md:21）
 2. 生成路由表按注解声明判断请求类型：未命中为 `GeneratedCoreRoute::Local`，标注 Binding 的请求读取 key 得到目标 CoreNode。（core/crates/node/runtime/build.rs:428）
 3. CoreNodeRouter 用 Dijkstra 加权路由选出第一跳。（core/crates/persistence/store/src/CoreSpaceStore.rs:1077）
-4. CoreNodeRouter 把请求包进 `RoutedCoreRequest<T>` 外层发往第一跳。（core/crates/foundation/link/src/protocol.rs:1069）
+4. CoreNodeRouter 把请求包进 `RoutedCoreRequest<T>` 外层发往第一跳。（core/crates/foundation/link/src/protocol.rs:1082）
 5. 每一跳校验 `spaceId` 与上一跳、origin、target 的成员资格。（core/crates/node/runtime/src/CoreNodeRouter.rs:807）
 6. 每一跳向下一跳发起下游 call 并等待结果。（core/crates/node/runtime/src/route_forwarding.rs:134）
 7. 目标节点校验入站路由后，把原始 CoreCallRequest 交给本地执行。（core/crates/node/runtime/src/CoreNodeRouter.rs:2014）
@@ -248,10 +248,10 @@ HTTP、WebSocket、TCP 监听共用同一 `networkServers` 注册表。（core/c
 1. node-A 的模型产生 switch_core 调用，参数为目标 `node_id`。（core/crates/tool/services/src/tools/ToolRegistration.rs:244）
 2. node-A 用 `resolveSwitchCoreTarget` 验证目标是可达的 Space 成员且能承载执行。（core/crates/tool/services/src/tools/ToolRegistration.rs:1501）
 3. 切换位于工具结果持久化之后、下一轮模型请求开始之前。（docs/core-node-space-binding-architecture.md:17）
-4. Router 先调用 `prepareRouteMetadata` 同步聊天文件元数据到目标并在目标订阅文件下载，元数据边界齐备即可提交，文件本体未下载完不阻塞接管。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1259）
-5. Router 用 `bindingStore.compareAndSet` 比较写入 Binding，提交成功后得到新的 generation 和 operation。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193）
-6. Router 把 Binding operation 安装到目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1213）
-7. Router 调用 `callChatCoreLifecycle` 触发 `AfterChangeRoute`，把交接上下文交给目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1232）
+4. Router 先调用 `prepareRouteMetadata` 同步聊天文件元数据到目标并在目标订阅文件下载，元数据边界齐备即可提交，文件本体未下载完不阻塞接管。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1274）
+5. Router 用 `bindingStore.compareAndSet` 比较写入 Binding，提交成功后得到新的 generation 和 operation。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1208）
+6. Router 把 Binding operation 安装到目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1228）
+7. Router 调用 `callChatCoreLifecycle` 触发 `AfterChangeRoute`，把交接上下文交给目标节点。（core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1247）
 8. 目标节点的 `resumeFromRouteContext` 接收 `CoreRouteResumeContext`。（core/crates/runtime/application/src/services/ChatServiceCore.rs:930）
 9. 目标节点打开聊天历史，并通过 `beginChatExecution` 取得本地执行 lease。（core/crates/runtime/application/src/services/ChatModelBindingService.rs:24）
 10. 目标节点把执行 lease 和交接上下文交给 `sendRoutedContinuation` 续接。（core/crates/runtime/application/src/services/ChatServiceCore.rs:977）
@@ -274,11 +274,11 @@ HTTP、WebSocket、TCP 监听共用同一 `networkServers` 注册表。（core/c
 - `core/crates/node/runtime/src/CoreNodeRouter.rs`（6157 行）
 - `core/crates/node/runtime/src/route_forwarding.rs`（180 行）
 - `core/crates/node/runtime/src/watch_distribution.rs`（422 行）
-- `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1578 行）
+- `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1593 行）
 - `core/crates/tool/services/src/runtime_support.rs`（879 行）
 - `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4714 行）
 - `core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs`（1539 行）
-- `core/crates/foundation/link/src/protocol.rs`（1252 行）
+- `core/crates/foundation/link/src/protocol.rs`（1295 行）
 - `core/crates/node/runtime/src/peer/dispatch.rs`（464 行）
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3102 行）
 - `core/crates/foundation/link/README.md`（89 行）
@@ -296,6 +296,6 @@ HTTP、WebSocket、TCP 监听共用同一 `networkServers` 注册表。（core/c
 - `core/crates/node/runtime/README.md`（198 行）
 - `core/crates/persistence/store/README.md`（120 行）
 - `core/crates/foundation/model/src/ChatMessage.rs`（145 行）
-- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（1983 行）
+- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（1976 行）
 - `core/crates/node/peer-link/src/transport/serial.rs`（244 行）
 - `core/crates/node/peer-link/src/transport/stream.rs`（821 行）

@@ -224,7 +224,7 @@ Rust Core、平台 Host、节点连接、持久化同步和插件运行时已经
 - apps/flutter/app/web/README.md（核对 Web 开发流程）
 - apps/flutter/app/web_dev_config.yaml（核对开发服务器地址）
 - edge/boards/pb_sbc01_h3/Cargo.toml（核对板卡入口）
-- apps/cli/src/cli/link.rs（340 行，核对 link usage）
+- apps/cli/src/cli/link.rs（341 行，核对 link usage）
 
 两份白皮书 PDF（docs/Operit2-Technical-Whitepaper.pdf、docs/Operit2技术白皮书.pdf）只核存在，未读正文，本页不引用白皮书内容。
 

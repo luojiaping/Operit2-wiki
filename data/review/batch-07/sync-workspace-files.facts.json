@@ -25,7 +25,7 @@
  },
  {
   "fact": "只有配对、尚未加入同一 Space 时不共享文件",
-  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:470"
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:463"
  },
  {
   "fact": "scanUnlocked 对每个受管根下的目录条目调用 FileSyncPolicy 的 loadForScan 加载该目录的策略",
@@ -249,7 +249,7 @@
  },
  {
   "fact": "扫描失败不发布缺失文件删除",
-  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:345"
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:338"
  },
  {
   "fact": "受管根不可用且清单中仍有该根下文件时，scanUnlocked 报错拒绝批量删除",
@@ -265,15 +265,15 @@
  },
  {
   "fact": "定时扫描 2 秒起、空闲退避上限 5 秒，发现变更回到 2 秒；应用写入、终端与外部编辑器的修改由定时扫描统一发现",
-  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:353"
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:346"
  },
  {
   "fact": "关闭 Core 后不后台运行，重新启动时补扫",
-  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237"
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:230"
  },
  {
   "fact": "停止 Space 同步服务时停止定时扫描",
-  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:305"
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:298"
  },
  {
   "fact": "本地清单保存在 runtime/sync/workspace_inventory.json，记录已观察到的文件修改时间和大小，不同步给其他设备",

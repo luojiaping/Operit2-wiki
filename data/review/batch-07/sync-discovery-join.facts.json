@@ -5,19 +5,19 @@
   },
   {
     "fact": "设备仅在已配置的网络监听器运行且 `discoveryEnabled` 启用时才广播",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1485"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1492"
   },
   {
     "fact": "默认监听器为 HTTP 与 WebSocket，监听 OS 分配的端口并绑定 `0.0.0.0`",
-    "ref": "core/crates/node/runtime/src/PeerStateStore.rs:174"
+    "ref": "core/crates/node/runtime/src/PeerStateStore.rs:180"
   },
   {
     "fact": "TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1681"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1689"
   },
   {
     "fact": "不完整的广播被拒绝并给出诊断信息，不编造协议数据",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1681"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1689"
   },
   {
     "fact": "添加设备对话框执行 5 秒主动扫描",
@@ -29,7 +29,7 @@
   },
   {
     "fact": "本地设备与已配对设备被有意排除在添加设备结果之外，包括当前离线的已配对设备",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1688"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1696"
   },
   {
     "fact": "被排除设备的已解析端点仍可供连接层使用",
@@ -37,7 +37,7 @@
   },
   {
     "fact": "可用性工作线程即使在添加设备对话框关闭时也订阅同一个 Host 浏览器",
-    "ref": "core/crates/node/runtime/src/peer/availability.rs:70"
+    "ref": "core/crates/node/runtime/src/peer/availability.rs:107"
   },
   {
     "fact": "离线的已配对网络设备用排序后的已发现地址重连，已保存地址作为后备",
@@ -45,11 +45,11 @@
   },
   {
     "fact": "每个备选地址各获得一次有界的连接与认证尝试",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:597"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:604"
   },
   {
     "fact": "可用性工作线程在已允许的出站网络对端离线时最多每 15 秒主动刷新共享浏览器，用 3 秒扫描覆盖全部对端",
-    "ref": "core/crates/node/runtime/src/peer/availability.rs:185"
+    "ref": "core/crates/node/runtime/src/peer/availability.rs:222"
   },
   {
     "fact": "主动刷新可恢复错过的端口变更通告，失败的初始订阅在刷新中重试；阻塞扫描跑在 Host 任务上，不延迟关闭，健康通道不触发主动扫描",
@@ -61,7 +61,7 @@
   },
   {
     "fact": "会话握手核验期望节点并证明持有已有配对密钥后，运行时把成功的地址与 transport 持久化到出站配对记录",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:903"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:910"
   },
   {
     "fact": "端点持久化包含 OS 分配监听端口的变化，不需要新的配对码",
@@ -69,7 +69,7 @@
   },
   {
     "fact": "认证失败时已保存的端点保持不变",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:903"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:910"
   },
   {
     "fact": "并发的解除配对或凭据替换不会被进行中的连接撤销",
@@ -77,7 +77,7 @@
   },
   {
     "fact": "已建立的通道复用到失败为止，发现不会为在线对端再开一条通道",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:845"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:852"
   },
   {
     "fact": "Windows、Linux、Android 与 OHOS 使用共享的原生 mDNS 提供方",
@@ -113,7 +113,7 @@
   },
   {
     "fact": "运行时记录本地、已配对、无效、可添加四类发现过滤总数",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1708"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1716"
   },
   {
     "fact": "两端都必须放行本地组播 DNS 流量（UDP 5353 到 224.0.0.251 / ff02::fb）与到已广播监听端口的入站连接",
@@ -137,7 +137,7 @@
   },
   {
     "fact": "同意绑定到所显示的 Space 与当前配对，旧邀请不能授权加入另一 Space",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1392"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1399"
   },
   {
     "fact": "二维码地址来自活动监听套接字与 Host 当前网络接口，通配符绑定、端口 0、环回与无作用域 IPv6 链路本地地址从不发布",
@@ -245,7 +245,7 @@
   },
   {
     "fact": "finish 阶段把六位配对码作为 SPAKE2（Ed25519 group）口令，不再发送可用 root 离线校验的 HMAC",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:622"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:629"
   },
   {
     "fact": "确认次数受跨会话令牌桶限制（全局与单来源），新建配对的 start 也受创建速率限制",
@@ -257,7 +257,7 @@
   },
   {
     "fact": "routeKind 取值为 Target、SpaceRoute、SpaceBinding、BindingWatch { generation } 四种",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1054"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1060"
   },
   {
     "fact": "peer/dispatch.rs 在 Call、Watch、Push Open 的标准请求 args 中编码完整的 `RoutedCoreRequest`",
@@ -273,11 +273,11 @@
   },
   {
     "fact": "HTTP、WebSocket、TCP 使用同一个网络监听端口，每种 transport 只注册自己的处理器",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1485"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1492"
   },
   {
     "fact": "端口为 0 时只分配一次，后续 transport 使用实际端口；移除一种 transport 保留其它处理器，最后一种关闭后才释放端口",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1469"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1476"
   },
   {
     "fact": "裸 `ip:port` 用一次一次性 TCP 探测连接分类，发送 WebSocket 升级请求后按首个响应判定载体",
@@ -289,7 +289,7 @@
   },
   {
     "fact": "判定后地址按载体规范化，pending 配对记录保存规范化后的端点，后续重拨与观测地址刷新使用同一路径",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:434"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:441"
   },
   {
     "fact": "Transport 只通过 Host API 执行 I/O，不持有配对、Space 策略或业务 dispatch",
