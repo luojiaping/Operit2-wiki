@@ -95,16 +95,16 @@ date: 2026-11-11
 - Data 的 `relocate` 按新路径改写 `aliases` 中的身份映射并替换 `owner.path`。`core/crates/persistence/store/src/Transaction.rs:443`
 - 契约要求收到未来格式时原文进入待处理，升级就绪后应用。`docs/transaction-sync-contract.md:40`
 - 契约要求旧路径事务晚到时按 layout 映射交给当前归属。`docs/transaction-sync-contract.md:41`
-- 同一规则经共同 f 表示 `Form` 作用于完整数据与 SQL 事务效果，Data 与 Transaction 均实现该接口。`core/crates/persistence/store/src/Transaction.rs:1936`
-- `Form` 要求实现 `migrate` 与 `apply_rule`。`core/crates/persistence/store/src/Transaction.rs:1936`
-- `Data` 实现 `Form`。`core/crates/persistence/store/src/Transaction.rs:1940`
-- `Transaction` 实现 `Form`。`core/crates/persistence/store/src/Transaction.rs:1948`
-- `Migrations` 的 `migrate` 先在副本上迁移，成功后才替换原文。`core/crates/persistence/store/src/Transaction.rs:1957`
-- `Rule` 的 `apply` 先在副本上应用规则，成功后才替换原文。`core/crates/persistence/store/src/Transaction.rs:1965`
+- 同一规则经共同 f 表示 `Form` 作用于完整数据与 SQL 事务效果，Data 与 Transaction 均实现该接口。`core/crates/persistence/store/src/Transaction.rs:1944`
+- `Form` 要求实现 `migrate` 与 `apply_rule`。`core/crates/persistence/store/src/Transaction.rs:1944`
+- `Data` 实现 `Form`。`core/crates/persistence/store/src/Transaction.rs:1948`
+- `Transaction` 实现 `Form`。`core/crates/persistence/store/src/Transaction.rs:1956`
+- `Migrations` 的 `migrate` 先在副本上迁移，成功后才替换原文。`core/crates/persistence/store/src/Transaction.rs:1965`
+- `Rule` 的 `apply` 先在副本上应用规则，成功后才替换原文。`core/crates/persistence/store/src/Transaction.rs:1973`
 - SqlDataset 的 `domain` 在聊天数据库路径下为 `chat`，否则为 `plugin_storage`。`core/crates/persistence/store/src/Transaction.rs:1655`
 - SqlDataset 的 `coverage` 合并已提交事务身份、初始化覆盖与初始化事务操作身份。`core/crates/persistence/store/src/Transaction.rs:1665`
 - SqlDataset 的 `initialization` 返回当前已保存的初始化事务操作。`core/crates/persistence/store/src/Transaction.rs:1659`
-- 提交快照时在定义给出时经 `restore_schema` 恢复表结构声明。`core/crates/persistence/store/src/Transaction.rs:1892`
+- 提交快照时在定义给出时经 `restore_schema` 恢复表结构声明。`core/crates/persistence/store/src/Transaction.rs:1900`
 - SQL 快照的投影内容摘要由 `snapshot` 以 `projected` 为真计算，是否需要独立投影由 `needs_projection` 按 `local_columns` 的本地列与 `chat_extensions` 的聊天 `pluginExtensions` 表共同决定（承接已删除的 projected_content_summary）。`core/crates/persistence/store/src/transaction/SqlState.rs:252` `core/crates/persistence/store/src/transaction/SqlState.rs:140` `core/crates/persistence/store/src/transaction/SqlState.rs:150`
 - `project` 按 `local_columns` 剔除本地列，并把 `chats`、`messages`、`message_variants` 的 `pluginExtensions` 按 JSON 规范键序重编码后投影单行，投影摘要按行指纹去重计数（承接已删除的 project_sql_table）。`core/crates/persistence/store/src/transaction/SqlState.rs:145` `core/crates/persistence/store/src/transaction/SqlState.rs:136`
 - `Target` 分 `Data(Owner)` 与 `Transaction(String)` 两种目标。`core/crates/persistence/store/src/Transaction.rs:132`
@@ -128,8 +128,8 @@ date: 2026-11-11
 - `serialized_digest` 用 `Sha256` 对序列化形式做摘要，`digest` 返回其哈希。`core/crates/persistence/store/src/Transaction.rs:1284`
 - SqlDataset 的 `receive_initialization` 在操作身份已被覆盖时返回 `false`，不重复接收。`core/crates/persistence/store/src/Transaction.rs:1812`
 - `receive_validated_initialization` 先经 SqlDataset 的 `migrate_data` 按声明的迁移链转换历史 `owner` format，再在转换后 `owner` 或 `domain` 不符时返回 `Initialization owner differs` 错误。`core/crates/persistence/store/src/Transaction.rs:1822`
-- 提交快照时以 `token` 做 CAS，当前 `token` 与期望不符时返回 `false`。`core/crates/persistence/store/src/Transaction.rs:1872`
-- `covered_by_initialization` 按初始化覆盖表判断操作是否已被封存。`core/crates/persistence/store/src/Transaction.rs:1927`
+- 提交快照时以 `token` 做 CAS，当前 `token` 与期望不符时返回 `false`。`core/crates/persistence/store/src/Transaction.rs:1880`
+- `covered_by_initialization` 按初始化覆盖表判断操作是否已被封存。`core/crates/persistence/store/src/Transaction.rs:1935`
 - `operation_digest` 对事务引用返回其内容哈希，否则对事务操作做摘要。`core/crates/persistence/store/src/Transaction.rs:63`
 - 契约要求同版本、本轮增量已交换且比较未过期、内容仍不同时判为同步错误，选权威快照覆盖并再次比较。`docs/transaction-sync-contract.md:53`
 - Transaction.rs 声明 `transaction/Compaction.rs` 为 `compaction` 模块。`core/crates/persistence/store/src/Transaction.rs:41`
@@ -181,8 +181,8 @@ date: 2026-11-11
 - SqlDataset 的 `coverage` — 合并已提交事务身份、初始化覆盖与初始化事务操作身份。`core/crates/persistence/store/src/Transaction.rs:1665`
 - SqlDataset 的 `initialization` — 返回当前已保存的初始化事务操作。`core/crates/persistence/store/src/Transaction.rs:1659`
 - SqlDataset 的 `receive_initialization` — 在操作身份已被覆盖时返回 `false`，不重复接收。`core/crates/persistence/store/src/Transaction.rs:1812`
-- `covered_by_initialization` — 按初始化覆盖表判断操作是否已被封存。`core/crates/persistence/store/src/Transaction.rs:1927`
-- `Form` — 要求实现 `migrate` 与 `apply_rule`。`core/crates/persistence/store/src/Transaction.rs:1936`
+- `covered_by_initialization` — 按初始化覆盖表判断操作是否已被封存。`core/crates/persistence/store/src/Transaction.rs:1935`
+- `Form` — 要求实现 `migrate` 与 `apply_rule`。`core/crates/persistence/store/src/Transaction.rs:1944`
 - `serialized_digest` — 用 `Sha256` 对序列化形式做摘要。`core/crates/persistence/store/src/Transaction.rs:1284`
 - `operation_digest` — 对事务引用返回其内容哈希，否则对事务操作做摘要。`core/crates/persistence/store/src/Transaction.rs:63`
 - `project` — 按 `local_columns` 剔除本地列，并把聊天表的 `pluginExtensions` 按 JSON 规范键序重编码后投影单行（承接已删除的 project_sql_table）。`core/crates/persistence/store/src/transaction/SqlState.rs:145`
@@ -204,7 +204,7 @@ date: 2026-11-11
 13. Snapshot 的 `replace` 以 `token` 做 CAS，期望 `token` 不符时返回 `false`。`core/crates/persistence/store/src/Transaction.rs:1343`
 14. Snapshot 的 `replay` 只重放未被 `covered` 覆盖的事务。`core/crates/persistence/store/src/Transaction.rs:1363`
 15. SQL 侧由 SqlDataset 的 `receive_initialization` 接收初始化事务，已覆盖的操作身份返回 `false`。`core/crates/persistence/store/src/Transaction.rs:1812`
-16. 提交快照时以 `token` 做 CAS，当前 `token` 与期望不符时返回 `false`。`core/crates/persistence/store/src/Transaction.rs:1872`
+16. 提交快照时以 `token` 做 CAS，当前 `token` 与期望不符时返回 `false`。`core/crates/persistence/store/src/Transaction.rs:1880`
 
 ## 来源
 

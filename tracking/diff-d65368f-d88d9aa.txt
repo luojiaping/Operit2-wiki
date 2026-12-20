@@ -1,0 +1,7 @@
+core/crates/persistence/store/src/PluginStorage.rs
+core/crates/persistence/store/src/Transaction.rs
+core/crates/persistence/store/src/sync/SqlChatSyncStore.rs
+core/crates/persistence/store/src/sync/SqlChatSyncStoreTests/mod.rs
+core/crates/persistence/store/src/transaction/Compaction.rs
+core/crates/persistence/store/tests/plugin_storage.rs
+core/crates/persistence/store/tests/sync_initialization_convergence.rs

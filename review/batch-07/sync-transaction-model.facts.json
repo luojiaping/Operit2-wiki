@@ -125,7 +125,7 @@
   },
   {
     "fact": "同一规则经共同 f 表示 `Form` 作用于完整数据与 SQL 事务效果，Data 与 Transaction 均实现该接口",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1936"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1944"
   },
   {
     "fact": "Transaction.rs 的 Backend 只有 DataStore 与 Sql 两项，未含 File",
@@ -413,35 +413,35 @@
   },
   {
     "fact": "提交快照时以 token 做 CAS，当前 token 与期望不符时返回 false",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1872"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1880"
   },
   {
     "fact": "提交快照时在定义给出时经 restore_schema 恢复表结构声明",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1892"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1900"
   },
   {
     "fact": "covered_by_initialization 按初始化覆盖表判断操作是否已被封存",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1927"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1935"
   },
   {
     "fact": "Form 要求实现 migrate 与 apply_rule",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1936"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1944"
   },
   {
     "fact": "Data 实现 Form",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1940"
-  },
-  {
-    "fact": "Transaction 实现 Form",
     "ref": "core/crates/persistence/store/src/Transaction.rs:1948"
   },
   {
+    "fact": "Transaction 实现 Form",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1956"
+  },
+  {
     "fact": "Migrations 的 migrate 先在副本上迁移，成功后才替换原文",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1957"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1965"
   },
   {
     "fact": "Rule 的 apply 先在副本上应用规则，成功后才替换原文",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1965"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1973"
   },
   {
     "fact": "operation_digest 对事务引用返回其内容哈希，否则对事务操作做摘要",
