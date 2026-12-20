@@ -177,11 +177,11 @@
   },
   {
     "fact": "`CoreLinkWatchRequest` 的变体含 `Snapshot`、`Open` 与 `Close`",
-    "ref": "core/crates/foundation/link/src/protocol.rs:999"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1005"
   },
   {
     "fact": "`CoreEventKind` 的变体含 `Snapshot`、`Changed`、`Delta` 与 `Completed`",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1113"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1119"
   },
   {
     "fact": "共享数据时每个订阅者的身份与顺序仍独立保留",
@@ -201,7 +201,7 @@
   },
   {
     "fact": "Watch 生命周期在 Link 协议层区分为快照、打开与关闭三种请求",
-    "ref": "core/crates/foundation/link/src/protocol.rs:998"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1004"
   },
   {
     "fact": "测试验证加权路由偏好低延迟两跳路径而非慢速直连",
@@ -225,11 +225,11 @@
   },
   {
     "fact": "持久同步先与直连配对对端交换 Space 投影，再枚举当前 Space 成员，对可达成员做同步",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:477"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:470"
   },
   {
     "fact": "多跳成员经路由路径参与持久同步，不要求与源设备直连配对",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:481"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:474"
   },
   {
     "fact": "拓扑记录同时含直连对端集合与链路广告，移除对端时其广告一并剪除",

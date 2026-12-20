@@ -179,7 +179,7 @@ Host 拿 `localClient`() 等句柄使用（`core/crates/application/core/src/lib
 6. `startWithSharedLocalClientConfigured` 从 `localClient` 取 `coreNodeLocalRuntime`，建 `CoreNodeRouter` 并绑定 `deviceToolService`（`core/crates/application/core/src/lib.rs:134`）。
 7. 有 `hostRuntimeTaskSchedulerHost` 时绑定 `CoreDeviceToolRuntime`，否则跳过（`core/crates/application/core/src/lib.rs:139`）。
 8. 创建 `RuntimeRemoteLinkService`，初始化设备资料（失败只记日志）（`core/crates/application/core/src/lib.rs:144`）。
-9. 绑定路由变更处理函数，变更请求转发给 `requestChangeRoute`（`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1084`）。
+9. 绑定路由变更处理函数，变更请求转发给 `requestChangeRoute`（`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1099`）。
 10. `pluginSdkIpcBridge` 只在提供 `pluginSdkIpcHost` 时创建（`core/crates/application/core/src/lib.rs:170`）。
 11. `pluginSdkIpcBridge` 创建后调用 `bridge.start`（`core/crates/application/core/src/lib.rs:186`）。
 12. `installNodeServices` 把 `NodeServices` 装进 `nodeRouter`，再按 `startSpaceSync` 启动 Space 同步（`core/crates/application/core/src/lib.rs:202`）。

@@ -36,7 +36,7 @@ date: 2026-11-11
 - `steerMessage` — Flutter 端引导当前会话的内部 Core 路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:1055）。
 - 主入口（持久化）：`getInstanceWithStorage`（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:324）。
 - 主入口（发送）：`sendMessage`（core/crates/plugin/sdk/src/js_sdk/chat.rs:519）。
-- 数据流向（发送）：提交经一次准入进入 `startUserMessage` 管线，原生执行持有租约并负责持久化收据（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1395）。
+- 数据流向（发送）：提交经一次准入进入 `startUserMessage` 管线，原生执行持有租约并负责持久化收据（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1396）。
 - 数据流向（持久化）：`persistMessageLocked` 写消息与 part 行，同步层记快照（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:946）。
 
 ## 核心机制
@@ -165,8 +165,8 @@ date: 2026-11-11
 - submit 的 `turn` 在执行与仅做真实用户持久化之间二选一（plugins/types/v201/chat.d.ts:219）。
 - `kind: "continue"` 指向已提交的用户时间戳与显式参与者，不能重发文本、附件或回复目标（plugins/types/v201/chat.d.ts:229）。
 - 每次 continue 必须带 `summaryPolicy`，取值为 `"defer"` 或 `"after_reply"`（plugins/types/v201/chat.d.ts:229）。
-- 两种 summaryPolicy 都抑制回复前与回复中的自动摘要（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1391）。
-- submit 与 continue 共用一次准入与既有 `startUserMessage` 管线（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1395）。
+- 两种 summaryPolicy 都抑制回复前与回复中的自动摘要（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1392）。
+- submit 与 continue 共用一次准入与既有 `startUserMessage` 管线（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1396）。
 - 被接受的发送不依赖插件代码事后调用单独的 finish 方法（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:974）。
 - send_message 工具接受 hide_user_message: true（解析为 `hideUserMessage`），Core 以 `HIDDEN_PLACEHOLDER` 记录用户消息，原 parts 仍保留在持久化历史与模型上下文中，仅改变转录呈现（core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2078）。
 - Flutter 端「引导当前会话」走内部 `steerMessage(chatId, messageText)` Core 路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:1055）。
@@ -181,7 +181,7 @@ date: 2026-11-11
 - `NativeGroupTurnTransport` 只用 `sendMessage` 与 `cancel`（plugins/packages/buildin/character_cards/src/group-execution/native-transport.ts:29）。
 - 群组原始用户输入先以 `record_only` 持久化一次，再调用响应规划器（plugins/packages/buildin/character_cards/README.md:509）。
 - 群组中间回复用 `summaryPolicy: "defer"`，最后一条规划回复用 `"after_reply"`，只有它可触发完成通知（plugins/packages/buildin/character_cards/README.md:518）。
-- 续发完成不重复递增原始用户提交计数（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1280）。
+- 续发完成不重复递增原始用户提交计数（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1281）。
 - 对话级上下文刷新取各绑定参与者估计值中的最大值作为存储窗口（core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:277）。
 - 配置执行结果要求完整的 `historyPolicy` 对象，含 `isolateParticipants` 与 `labelUserMessages`；普通模型对话两者都为 false（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:476）。
 - 其他参与者的有序 Markdown 发言以前缀 [From role: name] 作为用户参考上下文（core/crates/runtime/application/src/core/chat/AIMessageManager.rs:742）。
@@ -225,7 +225,7 @@ date: 2026-11-11
 ## 调用链
 
 1. 插件调用 Tools.Chat.`sendMessage` 提交发送请求（plugins/types/v201/chat.d.ts:404）。
-2. submit 与 continue 共用一次准入，进入既有 `startUserMessage` 管线（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1395）。
+2. submit 与 continue 共用一次准入，进入既有 `startUserMessage` 管线（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1396）。
 3. 原生执行持有规范租约，负责输入钩子分发、持久化收据、完成发布与租约释放（core/crates/runtime/application/src/services/core/ChatTurnTransport.rs:221）。
 4. 用户消息经 `persistMessageLocked` 写入消息行与 part 行（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:946）。
 5. 新用户消息把会话的 `displayOrder` 取 -updatedAt 与全库最小值减 1 的较小者（通常为 -updatedAt），顶到列表最前（core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1012）。
@@ -243,6 +243,6 @@ date: 2026-11-11
 - core/crates/persistence/store/src/repository/ChatHistoryManager.rs（2110 行）
 - core/crates/plugin/sdk/src/js_sdk/chat.rs（789 行）
 - plugins/types/v201/chat.d.ts（720 行）
-- core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs（1525 行）
+- core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs（1526 行）
 - core/crates/runtime/application/src/services/core/ChatTurnTransport.rs（266 行）
 - plugins/packages/buildin/character_cards/README.md（581 行）

@@ -22,8 +22,8 @@ date: 2026-11-11
 - `PbSbc01H3Board` — 板级 profile，持有机器人脸部宿主。`edge/boards/pb_sbc01_h3/board/src/lib.rs:49`
 - `PbSbc01H3RobotFaceHost` — 把经校验的表情写入板级脸部状态文件。`edge/boards/pb_sbc01_h3/board/src/lib.rs:105`
 - `PbSbc01H3FaceStateFile` — 脸部状态文件格式。`edge/boards/pb_sbc01_h3/board/src/lib.rs:159`
-- `createPbSbc01H3HostManager` — 创建带板级能力接入的 Linux HostManager。`edge/boards/pb_sbc01_h3/src/app.rs:64`
-- `createBoardProxy` — 创建类型化板级代理。`edge/boards/pb_sbc01_h3/src/app.rs:74`
+- `createPbSbc01H3HostManager` — 创建带板级能力接入的 Linux HostManager。`edge/boards/pb_sbc01_h3/src/app.rs:65`
+- `createBoardProxy` — 创建类型化板级代理。`edge/boards/pb_sbc01_h3/src/app.rs:75`
 - `faceGlyph` — 为表情选控制台字形。`edge/boards/pb_sbc01_h3/src/face_console.rs:92`
 - 主入口函数为 Linux 上的 `main`，调用 `app::run`。`edge/boards/pb_sbc01_h3/src/main.rs:14`
 - 数据流向一句话：控制器经 `setExpression` 把表情写入状态文件（`edge/boards/pb_sbc01_h3/board/src/lib.rs:139`），脸部渲染器循环读文件并渲染到终端（`edge/boards/pb_sbc01_h3/src/face_console.rs:27`）。
@@ -60,10 +60,10 @@ date: 2026-11-11
 - `installIntoHostManager` 把板级能力加入 Linux `HostManager`。`edge/boards/pb_sbc01_h3/board/src/lib.rs:66`
 - `installIntoHostManager` 经 `withRobotFaceHost` 注册机器人脸部宿主。`edge/boards/pb_sbc01_h3/board/src/lib.rs:68`
 - `installIntoHostManager` 经 `withHostEnvironment` 注册 `pbSbc01H3HostEnvironment`。`edge/boards/pb_sbc01_h3/board/src/lib.rs:69`
-- `createBoardProxy` 以 `createDeviceIoService` 创建 `EdgeNode` 并挂 `withRobotFaceService`。`edge/boards/pb_sbc01_h3/src/app.rs:75`
-- `createBoardProxy` 返回 `EdgeProxy::new(node)`。`edge/boards/pb_sbc01_h3/src/app.rs:77`
-- `createPbSbc01H3HostManager` 以 `config.runtimeRoot`、`config.workspaceRoot` 与 `LinuxWebVisitHost` 调用 `createRuntimeHostManager`。`edge/boards/pb_sbc01_h3/src/app.rs:65`
-- `createPbSbc01H3HostManager` 经 `board.installIntoHostManager` 把板级能力装入 `HostManager`。`edge/boards/pb_sbc01_h3/src/app.rs:69`
+- `createBoardProxy` 以 `createDeviceIoService` 创建 `EdgeNode` 并挂 `withRobotFaceService`。`edge/boards/pb_sbc01_h3/src/app.rs:76`
+- `createBoardProxy` 返回 `EdgeProxy::new(node)`。`edge/boards/pb_sbc01_h3/src/app.rs:78`
+- `createPbSbc01H3HostManager` 以 `config.runtimeRoot`、`config.workspaceRoot` 与 `LinuxWebVisitHost` 调用 `createRuntimeHostManager`。`edge/boards/pb_sbc01_h3/src/app.rs:66`
+- `createPbSbc01H3HostManager` 经 `board.installIntoHostManager` 把板级能力装入 `HostManager`。`edge/boards/pb_sbc01_h3/src/app.rs:70`
 
 ### 机器人脸部状态文件写在哪里
 
@@ -86,7 +86,7 @@ date: 2026-11-11
 - `validateExpression` 拒绝 `SUPPORTED_EXPRESSIONS` 之外的表情。`edge/boards/pb_sbc01_h3/board/src/lib.rs:187`
 - `SUPPORTED_EXPRESSIONS` 包含 neutral、booting、online、listening、thinking。`edge/boards/pb_sbc01_h3/board/src/lib.rs:22`
 - `SUPPORTED_EXPRESSIONS` 包含 speaking、happy、sleeping、error。`edge/boards/pb_sbc01_h3/board/src/lib.rs:26`
-- 启动后打印 `board.robotFaceStatePath()` 给出的脸部状态文件路径。`edge/boards/pb_sbc01_h3/src/app.rs:56`
+- 启动后打印 `board.robotFaceStatePath()` 给出的脸部状态文件路径。`edge/boards/pb_sbc01_h3/src/app.rs:57`
 - `robotFaceStatePath` 返回供显示渲染器消费的机器人脸部状态文件路径。`edge/boards/pb_sbc01_h3/board/src/lib.rs:73`
 - 脸部渲染器以 `--state-file` 参数接收状态文件路径。`edge/boards/pb_sbc01_h3/README.md:32`
 - `parseStateFile` 解析脸部渲染器的 --state-file 参数。`edge/boards/pb_sbc01_h3/src/face_console.rs:40`
@@ -101,16 +101,16 @@ date: 2026-11-11
 - Core 启动前 `boardProxy` 的 `setExpression` 把表情设为 booting。`edge/boards/pb_sbc01_h3/src/app.rs:25`
 - run 以 `CoreApplication::start` 启动 Core。`edge/boards/pb_sbc01_h3/src/app.rs:29`
 - `LinkDeviceInfo` 的 platform 为 pb_sbc01_h3。`edge/boards/pb_sbc01_h3/src/app.rs:32`
-- `LinkDeviceInfo` 的 model 为 `PB_SBC01_H3_BOARD_ID`。`edge/boards/pb_sbc01_h3/src/app.rs:33`
-- `run` 以 `core.nodeRuntime().runtimeStorageHost()` 创建 `PeerStateStore`。`edge/boards/pb_sbc01_h3/src/app.rs:40`
-- 监听配置缺失时 `run` 返回 Node listener preferences are not initialized 错误。`edge/boards/pb_sbc01_h3/src/app.rs:41`
-- 给出 --bind 时 `listenerConfig.bindAddress` 被命令行值覆盖。`edge/boards/pb_sbc01_h3/src/app.rs:43`
-- 给出 --bind 时，解析覆盖后的 `bindAddress` 端口，端口为 0 时 `portMode` 为 Automatic，否则为 Fixed。`edge/boards/pb_sbc01_h3/src/app.rs:46`
-- 覆盖后的监听配置经 `store.saveHostConfig` 保存。`edge/boards/pb_sbc01_h3/src/app.rs:50`
-- `run` 以 `PeerTransport::Http` 调用 `core.accessServices().startListening` 启动监听。`edge/boards/pb_sbc01_h3/src/app.rs:52`
-- 监听启动后 `boardProxy` 的 `setExpression` 把表情设为 online。`edge/boards/pb_sbc01_h3/src/app.rs:54`
-- 启动后打印监听地址与 `core.deviceInfo().displayName()`。`edge/boards/pb_sbc01_h3/src/app.rs:55`
-- run 等待 Ctrl-C 后调用 `core.shutdown()`。`edge/boards/pb_sbc01_h3/src/app.rs:57`
+- `LinkDeviceInfo` 的 model 为 `PB_SBC01_H3_BOARD_ID`，`customName` 为 `None`。`edge/boards/pb_sbc01_h3/src/app.rs:33`
+- `run` 以 `core.nodeRuntime().runtimeStorageHost()` 创建 `PeerStateStore`。`edge/boards/pb_sbc01_h3/src/app.rs:41`
+- 监听配置缺失时 `run` 返回 Node listener preferences are not initialized 错误。`edge/boards/pb_sbc01_h3/src/app.rs:42`
+- 给出 --bind 时 `listenerConfig.bindAddress` 被命令行值覆盖。`edge/boards/pb_sbc01_h3/src/app.rs:44`
+- 给出 --bind 时，解析覆盖后的 `bindAddress` 端口，端口为 0 时 `portMode` 为 Automatic，否则为 Fixed。`edge/boards/pb_sbc01_h3/src/app.rs:47`
+- 覆盖后的监听配置经 `store.saveHostConfig` 保存。`edge/boards/pb_sbc01_h3/src/app.rs:51`
+- `run` 以 `PeerTransport::Http` 调用 `core.accessServices().startListening` 启动监听。`edge/boards/pb_sbc01_h3/src/app.rs:53`
+- 监听启动后 `boardProxy` 的 `setExpression` 把表情设为 online。`edge/boards/pb_sbc01_h3/src/app.rs:55`
+- 启动后打印监听地址与 `core.deviceInfo().displayName()`。`edge/boards/pb_sbc01_h3/src/app.rs:56`
+- run 等待 Ctrl-C 后调用 `core.shutdown()`。`edge/boards/pb_sbc01_h3/src/app.rs:58`
 - `PbSbc01H3Config` 携带 `bindAddress`、`runtimeRoot`、`workspaceRoot`、`stateRoot` 四个字段。`edge/boards/pb_sbc01_h3/src/config.rs:10`
 - `PbSbc01H3Config` 的 `parse` 从命令行参数解析控制器设置。`edge/boards/pb_sbc01_h3/src/config.rs:18`
 - `--bind` 设置 `bindAddress`。`edge/boards/pb_sbc01_h3/src/config.rs:31`
@@ -149,8 +149,8 @@ date: 2026-11-11
 - `PbSbc01H3Config` — 控制器命令行配置。`edge/boards/pb_sbc01_h3/src/config.rs:9`
 - `CoreApplication` — 以 `CoreApplication::start` 启动完整 Core。`edge/boards/pb_sbc01_h3/src/app.rs:29`
 - `LinkDeviceInfo` — 设备信息，platform 为 pb_sbc01_h3。`edge/boards/pb_sbc01_h3/src/app.rs:31`
-- `PeerStateStore` — 监听配置存储。`edge/boards/pb_sbc01_h3/src/app.rs:40`
-- `EdgeProxy<EdgeNode>` — 类型化板级代理。`edge/boards/pb_sbc01_h3/src/app.rs:74`
+- `PeerStateStore` — 监听配置存储。`edge/boards/pb_sbc01_h3/src/app.rs:41`
+- `EdgeProxy<EdgeNode>` — 类型化板级代理。`edge/boards/pb_sbc01_h3/src/app.rs:75`
 - `pbSbc01H3HostEnvironment` — 板级 Linux 环境描述符。`edge/boards/pb_sbc01_h3/board/src/lib.rs:79`
 - `RobotFaceHost` — 板级实现的 Host API 表面。`edge/boards/pb_sbc01_h3/board/src/lib.rs:132`
 
@@ -164,14 +164,14 @@ date: 2026-11-11
 6. `createBoardProxy` 创建类型化板级代理。`edge/boards/pb_sbc01_h3/src/app.rs:22`
 7. `boardProxy` 的 `setExpression` 把表情设为 booting。`edge/boards/pb_sbc01_h3/src/app.rs:25`
 8. `CoreApplication::start` 启动完整 Core。`edge/boards/pb_sbc01_h3/src/app.rs:29`
-9. `run` 以 `core.nodeRuntime().runtimeStorageHost()` 创建 `PeerStateStore`。`edge/boards/pb_sbc01_h3/src/app.rs:40`
-10. 给出 --bind 时监听地址被覆盖，同一 --bind 值的端口为 0 时 `portMode` 为 Automatic。`edge/boards/pb_sbc01_h3/src/app.rs:43`
-11. 覆盖后的监听配置经 `store.saveHostConfig` 保存。`edge/boards/pb_sbc01_h3/src/app.rs:50`
-12. `core.accessServices().startListening` 以 `PeerTransport::Http` 启动监听。`edge/boards/pb_sbc01_h3/src/app.rs:52`
-13. `boardProxy` 的 `setExpression` 把表情设为 online。`edge/boards/pb_sbc01_h3/src/app.rs:54`
-14. 控制器打印监听地址与设备显示名。`edge/boards/pb_sbc01_h3/src/app.rs:55`
-15. 控制器打印脸部状态文件路径。`edge/boards/pb_sbc01_h3/src/app.rs:56`
-16. run 等待 Ctrl-C 后调用 `core.shutdown()`。`edge/boards/pb_sbc01_h3/src/app.rs:57`
+9. `run` 以 `core.nodeRuntime().runtimeStorageHost()` 创建 `PeerStateStore`。`edge/boards/pb_sbc01_h3/src/app.rs:41`
+10. 给出 --bind 时监听地址被覆盖，同一 --bind 值的端口为 0 时 `portMode` 为 Automatic。`edge/boards/pb_sbc01_h3/src/app.rs:44`
+11. 覆盖后的监听配置经 `store.saveHostConfig` 保存。`edge/boards/pb_sbc01_h3/src/app.rs:51`
+12. `core.accessServices().startListening` 以 `PeerTransport::Http` 启动监听。`edge/boards/pb_sbc01_h3/src/app.rs:53`
+13. `boardProxy` 的 `setExpression` 把表情设为 online。`edge/boards/pb_sbc01_h3/src/app.rs:55`
+14. 控制器打印监听地址与设备显示名。`edge/boards/pb_sbc01_h3/src/app.rs:56`
+15. 控制器打印脸部状态文件路径。`edge/boards/pb_sbc01_h3/src/app.rs:57`
+16. run 等待 Ctrl-C 后调用 `core.shutdown()`。`edge/boards/pb_sbc01_h3/src/app.rs:58`
 17. 脸部渲染器循环读状态文件并渲染到终端。`edge/boards/pb_sbc01_h3/src/face_console.rs:27`
 
 ## 来源
@@ -179,12 +179,12 @@ date: 2026-11-11
 - `edge/boards/pb_sbc01_h3/README.md`：产品说明、二进制与边界分工，全文 41 行。
 - `edge/boards/pb_sbc01_h3/board/README.md`：板级 crate 说明，全文 10 行。
 - `edge/boards/pb_sbc01_h3/src/main.rs`：控制器入口，Linux 与非 Linux 分支，全文 29 行。
-- `edge/boards/pb_sbc01_h3/src/app.rs`：控制器主流程、HostManager 与板级代理创建，全文 78 行。
+- `edge/boards/pb_sbc01_h3/src/app.rs`：控制器主流程、HostManager 与板级代理创建，全文 79 行。
 - `edge/boards/pb_sbc01_h3/src/config.rs`：控制器命令行配置，全文 83 行。
 - `edge/boards/pb_sbc01_h3/src/face_console.rs`：脸部控制台渲染器，全文 123 行。
 - `edge/boards/pb_sbc01_h3/board/src/lib.rs`：板级 profile、机器人脸部宿主与状态文件格式，全文 246 行。
 
-否定性核验方法：2026-11-12 对基线 AAswordman/Operit2 @ 364d1d594 的本地 checkout 执行 `grep -rn "setExpression" edge/boards/pb_sbc01_h3/README.md edge/boards/pb_sbc01_h3/board/README.md edge/boards/pb_sbc01_h3/src/main.rs edge/boards/pb_sbc01_h3/src/app.rs edge/boards/pb_sbc01_h3/src/config.rs edge/boards/pb_sbc01_h3/src/face_console.rs edge/boards/pb_sbc01_h3/board/src/lib.rs`，命中 5 处：`edge/boards/pb_sbc01_h3/src/app.rs:25`（booting）、`edge/boards/pb_sbc01_h3/src/app.rs:54`（online）、`edge/boards/pb_sbc01_h3/board/src/lib.rs:134`（定义）、`edge/boards/pb_sbc01_h3/board/src/lib.rs:216` 与 `edge/boards/pb_sbc01_h3/board/src/lib.rs:237`（测试）；因此本页只写控制器在启动前设 booting、监听启动后设 online，不写其他表情切换点。
+否定性核验方法：2026-11-12 对基线 AAswordman/Operit2 @ 364d1d594 的本地 checkout 执行 `grep -rn "setExpression" edge/boards/pb_sbc01_h3/README.md edge/boards/pb_sbc01_h3/board/README.md edge/boards/pb_sbc01_h3/src/main.rs edge/boards/pb_sbc01_h3/src/app.rs edge/boards/pb_sbc01_h3/src/config.rs edge/boards/pb_sbc01_h3/src/face_console.rs edge/boards/pb_sbc01_h3/board/src/lib.rs`，命中 5 处：`edge/boards/pb_sbc01_h3/src/app.rs:25`（booting）、`edge/boards/pb_sbc01_h3/src/app.rs:55`（online）、`edge/boards/pb_sbc01_h3/board/src/lib.rs:134`（定义）、`edge/boards/pb_sbc01_h3/board/src/lib.rs:216` 与 `edge/boards/pb_sbc01_h3/board/src/lib.rs:237`（测试）；因此本页只写控制器在启动前设 booting、监听启动后设 online，不写其他表情切换点。
 
 否定性核验方法（续）：同日同基线执行 `grep -rn "withRobotFaceHost\|withHostEnvironment" edge/boards/pb_sbc01_h3/board/src/lib.rs`，唯一命中为 `edge/boards/pb_sbc01_h3/board/src/lib.rs:68` 与 `edge/boards/pb_sbc01_h3/board/src/lib.rs:69`；`installIntoHostManager` 除机器人脸部宿主外只注册环境描述符，不注册第二个板级能力。
 

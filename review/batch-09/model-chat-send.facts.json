@@ -28,8 +28,8 @@
     "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:526"
   },
   {
-    "fact": "call 调用配置的功能模型且不向聊天历史加一轮",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:549"
+    "fact": "`call` 调用配置的功能模型且不向聊天历史加一轮；原生 callChatModel 对供应商恒以流式请求发送（原按有无 snapshots 决定 `stream`，现恒为 true），snapshots 只控制是否向调用方投递增量文本",
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1138"
   },
   {
     "fact": "ChatSendRequest 以 kind 为标签区分请求形态",
@@ -249,11 +249,11 @@
   },
   {
     "fact": "两种 summaryPolicy 都使 continuation 置 `deferSummary`，抑制回复前与回复中的自动摘要",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1391"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1392"
   },
   {
     "fact": "after_reply 只在成功持久化的助手回复与原生发送清理后才经 `summaryParticipantAfter` 检查已完成的会话",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1293"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1294"
   },
   {
     "fact": "已取消、被阻止、被消费与非持久化结果不触发 after_reply 检查，`summaryParticipantAfter` 只认已提交完成且有助手回复的结果",
@@ -265,11 +265,11 @@
   },
   {
     "fact": "两种模式共用一次准入与已有的 `startUserMessage` 管线",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1395"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1396"
   },
   {
     "fact": "原生执行拥有规范租约、输入钩子分发、持久化回执、完成发布与租约释放",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1264"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1265"
   },
   {
     "fact": "被接受的发送不依赖插件代码最终调用另一个 finish 方法，原生任务拥有其终结与清理",
@@ -417,7 +417,7 @@
   },
   {
     "fact": "continuation 终结不会再次增加原始用户提交计数",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1280"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1281"
   },
   {
     "fact": "包在生产聊天输入钩子中注册 `group-input-submit`",

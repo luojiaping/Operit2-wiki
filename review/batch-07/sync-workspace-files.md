@@ -9,7 +9,7 @@ date: 2026-11-11
 ## 概述
 
 - 同一 Space 内，应用管理的工作区、无工作区时的对话产出目录与兼容旧版的附件目录先交换文件状态元数据，启用文件同步后按各自的 `.operit/sync.json` 自动双向更新，实际落盘后的副本可离线使用。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:156` `core/crates/persistence/store/src/FileSyncPolicy.rs:11`
-- 只有配对、尚未加入同一 Space 时不共享文件。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:470`
+- 只有配对、尚未加入同一 Space 时不共享文件。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:463`
 - 同步复用 `runtime_file` 域、SHA-256 Blob、原有向量时钟、成员校验与传输，不增加第二套同步协议。`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:15`
 - 同步复制文件字节，不是 Git 或文本协同编辑。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:912`
 - 同时修改同一文件时按现有同步操作的确定性顺序（时间、设备 ID、序号）决定最终版本，不做逐行合并。`core/crates/persistence/store/src/SyncOperationStore.rs:340`
@@ -101,14 +101,14 @@ date: 2026-11-11
 - 扫描时先为被替换路径记 `tombstone` 再发布 `upsert`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:452`
 - 收到文件后更新清单，不把远端内容当成新本地修改再次广播。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:611`
 - 接收前先持久化待应用内容，异常退出后重放待应用写入。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:676`
-- 扫描失败不发布缺失文件删除。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:345`
+- 扫描失败不发布缺失文件删除。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:338`
 - 受管根不可用且清单中仍有该根下文件时，scanUnlocked 报错拒绝批量删除。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:358`
 - `scanRead` 经 `FileScan::read` 对 NotFound 与 PermissionDenied 跳过该路径并保留先前清单。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:546`
 - 首次加入 Space 后重新登记设备已有的本体文件，避免旧操作日志不再导出而使本地文件无法分享。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:234`
 - `trackPaths` 在写入前登记重扫意图，不直接扫描；应用写入由定时扫描发现。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:255`
-- 定时扫描 2 秒起、空闲退避上限 5 秒，发现变更回到 2 秒；应用写入、终端与外部编辑器的修改由定时扫描统一发现。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:353`
-- 关闭 Core 后不后台运行，重新启动时补扫。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`
-- 停止 Space 同步服务时停止定时扫描。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:305`
+- 定时扫描 2 秒起、空闲退避上限 5 秒，发现变更回到 2 秒；应用写入、终端与外部编辑器的修改由定时扫描统一发现。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:346`
+- 关闭 Core 后不后台运行，重新启动时补扫。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:230`
+- 停止 Space 同步服务时停止定时扫描。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:298`
 - 本地清单保存在 runtime/sync/`workspace_inventory.json`，记录已观察到的文件修改时间和大小，不同步给其他设备。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:299`
 - 目录随文件创建。`hosts/common/operit-host-native-storage/src/lib.rs:612`
 - 删除后清理空的子目录，保留工作区根目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:930`
@@ -176,7 +176,7 @@ date: 2026-11-11
 ## 调用链
 
 1. 应用内写入：WorkspaceFileSyncStore 的 `trackPaths` 在写入前登记重扫意图，不直接扫描；应用写入由定时扫描发现。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:255`
-2. 定时扫描：Core 定时扫描统一发现应用写入、终端和外部编辑器的修改，2 秒起、空闲退避上限 5 秒，发现变更回到 2 秒。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:353`
+2. 定时扫描：Core 定时扫描统一发现应用写入、终端和外部编辑器的修改，2 秒起、空闲退避上限 5 秒，发现变更回到 2 秒。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:346`
 3. 扫描执行：WorkspaceFileSyncStore 的 `scanUnlocked` 执行一次完整扫描并返回变化数，开始时先剔除非便携路径的清单记录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:333`
 4. 策略加载：scanUnlocked 对每个受管根下的目录条目调用 FileSyncPolicy 的 `loadForScan` 加载该目录的策略。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:366`
 5. 收集文件：WorkspaceFileSyncStore 的 `collect` 遍历每个受管子目录并按策略收集文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:588`

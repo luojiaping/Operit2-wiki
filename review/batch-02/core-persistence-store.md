@@ -223,7 +223,7 @@ CoreSpaceStore::admitRemoteMember 先写设备 profile 再把成员加入投影�
 
 CoreSpaceStore::writeLocalProtocol 只刷新协议身份，不把软件版本当作兼容性变化。`core/crates/persistence/store/src/CoreSpaceStore.rs:654`
 
-CoreSpaceStore::writeLocalDeviceProfile 在展示字段不变时直接返回已有 profile，不重写。`core/crates/persistence/store/src/CoreSpaceStore.rs:698`
+CoreSpaceStore::writeLocalDeviceProfile 在展示字段不变时直接返回已有 profile，不重写；展示字段变化时新 profile 的 updatedAt 取当前时间与旧 updatedAt 加 1 的较大者，保证严格递增。`core/crates/persistence/store/src/CoreSpaceStore.rs:698` `core/crates/persistence/store/src/CoreSpaceStore.rs:711`
 
 CoreSpaceStore::writeLocalDeviceProfile 写本地设备档案时，若 Space 仍是 revision 1 的初始单成员 Space 且名仍为默认名，则把 Space 重命名为设备显示名。`core/crates/persistence/store/src/CoreSpaceStore.rs:681`
 

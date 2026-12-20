@@ -113,7 +113,7 @@
   },
   {
     "fact": "localStateSummary 调用 publishPreferenceOutboxes 发布偏好同步 outbox",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:723"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:716"
   },
   {
     "fact": "偏好（preferences）属于 Space 持久化同步的载荷类别",
@@ -193,23 +193,23 @@
   },
   {
     "fact": "SpacePersistenceSyncService 是 CoreNode 启动后变更触发的持久化同步服务，经认证路由与可达成员交换操作日志与同步时钟",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:230"
   },
   {
     "fact": "每个同步周期由 peerPassRequired 决定是否完整交换；正常存储复制门控分支用时钟摘要探针判断对端是否变化",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:761"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:754"
   },
   {
     "fact": "同步门控先处理退避、待处理工作与失败重试，退避未到期时本轮跳过",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:783"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:776"
   },
   {
     "fact": "未获存储复制授权的成员走 authority_only 分支，不调用 probeRemoteClockSummary，直接继续控制交换",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:801"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:794"
   },
   {
     "fact": "probeRemoteClockSummary 经 PeerSyncMethod::SyncClockDigest 读取对端时钟摘要",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:829"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:822"
   },
   {
     "fact": "同步页单侧一页最多 DEFAULT_SYNC_PAGE_BYTES（8 MiB）",
@@ -229,7 +229,7 @@
   },
   {
     "fact": "RoutedCoreRequest 由 spaceId、originNodeId、targetNodeId、ttl、routeKind、payload 组成；外层不携带 chatId、envId、文件路径或 Host 配置",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1069"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1075"
   },
   {
     "fact": "每个 CoreNode 保存 Space 拓扑，第一跳必须是当前活跃且获准承载该 Space 流量的直接 Peer Link",
@@ -257,7 +257,7 @@
   },
   {
     "fact": "交接前先同步路由元数据，再以当前 owner 为期望比较写入 Binding，generation 来自该比较写入",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1208"
   },
   {
     "fact": "Binding 路由段以 nodeId 与 generation 双重确认仍为当前段；Agent 发起的切换以当前 owner 为期望提交，离线接管是另一条路径",

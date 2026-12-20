@@ -89,7 +89,7 @@ link listen 接受 `http`、`ws`、`tcp`、`serial`、`bluetooth` 五种传输�
 link discover 默认超时 2000 毫秒（`core/crates/command/core/src/link/pairing.rs:157`）。
 link discover 通过 `discoverPeers` 发现对端（`core/crates/command/core/src/link/pairing.rs:163`）。
 `link doctor` 默认只读，`--repair` 才隔离损坏的日记行（`core/crates/command/core/src/link/doctor.rs:12`）。
-`space::run`（原 run_link_space_command）处理设备空间的查看与成员管理（`core/crates/command/core/src/link.rs:84`）。
+`space::run`（原 run_link_space_command）处理设备空间的查看、成员管理与本地设备改名（`link space device-name <name>`，新子命令未立新事实）（`core/crates/command/core/src/link.rs:84`）。
 link space join 在只有一个已配对设备时不需要参数（`apps/cli/tests/network_control_session.py:152`）。
 `control::run`（原 run_link_control_command）处理空间网络控制策略命令（`core/crates/command/core/src/link.rs:85`）。
 `network_capabilities` 把 `all`、`audit`、`relay`、`storage`、`execute`、`view` 等短名映射为协议能力（`core/crates/command/core/src/link/network_control_ui.rs:153`）。
@@ -179,7 +179,7 @@ mcp_http_streaming.rs 包含流式响应与超时测试 `streamed_responses_and_
 - `owner_link_command` — 有 owner 时把 link 管理命令发给 owner 执行（`apps/cli/src/gateway.rs:1383`）。
 - `run_link_owner` — 统一持有 listen、session、qr 的身份并绑定控制服务器（`apps/cli/src/cli/link.rs:119`）。
 - `run_link_session` — 运行交互式 link 会话（`apps/cli/src/cli/link.rs:206`）。
-- `space::run`（原 run_link_space_command）— 处理设备空间的查看与成员管理（`core/crates/command/core/src/link.rs:84`）。
+- `space::run`（原 run_link_space_command）— 处理设备空间的查看、成员管理与本地设备改名（`link space device-name <name>`）（`core/crates/command/core/src/link.rs:84`）。
 - `control::run`（原 run_link_control_command）— 处理空间网络控制策略命令（`core/crates/command/core/src/link.rs:85`）。
 - `doctor::run`（原 run_link_doctor_command）— 运行共享空间诊断，默认只读（`core/crates/command/core/src/link.rs:86`）。
 - `execute_link_stream_probe_command`（原 run_link_stream_probe_command）— 用路由探测验证 StateFlow 与嵌入流（`apps/cli/src/cli/link/diagnostics.rs:80`）。

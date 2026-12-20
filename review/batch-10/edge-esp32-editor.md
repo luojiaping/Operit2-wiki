@@ -125,6 +125,6 @@ date: 2026-11-11
 ## 来源
 
 - 本页 seed 文件：`edge/boards/esp32/editor/README.md`（302 行）、`edge/boards/esp32/editor/FRONTEND.md`（79 行）、`edge/boards/esp32/editor/AGENT_API.md`（82 行），2026-11-11 全文读完，其后随基线同步更新。
-- 另核对了模拟器源码 `edge/boards/esp32/editor/simulator/src/main.rs`（819 行）与 C 实现 `mini_pages.c`、`mini_render.c`、`operit_mini_ui.c`，确认模拟器直接编译固件模块、屏幕为 320×240 RGB565。
+- 另核对了模拟器源码 `edge/boards/esp32/editor/simulator/src/main.rs`（820 行）与 C 实现 `mini_pages.c`、`mini_render.c`、`operit_mini_ui.c`，确认模拟器直接编译固件模块、屏幕为 320×240 RGB565。
 - 本页断言均来自上述文档与源码的说法；未逐项在真机上验证。
 - 本页无全仓零命中类断言，无需写核验方法。

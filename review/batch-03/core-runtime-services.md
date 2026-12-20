@@ -141,7 +141,7 @@ speakSpeech 经 TtsPlaybackService 的 `speakConfigured` 异步播放，播放�
 `openPluginChatMessage` 准入恰好一次已认证发送并拥有其生成、最终收据与清理（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:978）。
 `requestPluginChatCancellation` 同步捕获归属以便排队取消不指向后续执行（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1021）。
 `sendChatMessage` 在 Holder 之外调用权威提交钩子，只等待发起回合的实际提交收据（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1052）。
-`callChatModel` 直接调用配置的功能模型，不记入聊天历史；`request.snapshots` 为 Some 时开启流式并发布合并后的可见 Markdown 文本快照（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1115）（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1137）。
+`callChatModel` 直接调用配置的功能模型，不记入聊天历史；对 provider 恒开启流式，`request.snapshots` 为 Some 时才向调用方发布合并后的可见 Markdown 文本快照，快照只控制交付、不控制 provider 流式（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1115）（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1173）。
 RuntimeTerminalService 的 `getInstance` 要求 `TerminalHost` 已配置，否则 panic（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:256）。
 `startTerminalPty` 返回 Future，在宿主阻塞池上启动 PTY 终端会话并挂接输出流，启动期间不持有 Core proxy 锁（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:564）。
 startTerminalPty 在 `enterTerminalDirectory` 失败时关闭已建会话并返回错误（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:653）。

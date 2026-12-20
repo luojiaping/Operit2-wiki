@@ -65,7 +65,7 @@
   },
   {
     "fact": "Space 不表达执行位置，也不表达数据归属；业务副本由具备 storage.provide 且实际提供 Core 存储服务的成员保存和同步。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:711"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:704"
   },
   {
     "fact": "配对完成后不会自动加入设备空间。",
@@ -85,7 +85,7 @@
   },
   {
     "fact": "退出设备空间只重写本机成员记录，保留完整业务数据和直接配对记录，并创建新的单设备空间。",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:896"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:910"
   },
   {
     "fact": "每个身份首次启动时都会创建一个单设备空间，初始名称使用该设备的显示名称。",
@@ -165,39 +165,39 @@
   },
   {
     "fact": "业务副本同步只在双方都具备 storage.provide 且实际提供 Core 存储服务时运行；后台任务和接收端均检查当前授权。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:711"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:704"
   },
   {
     "fact": "授权变更通过独立的同空间控制交换传播，不依赖业务存储授权，也不推进业务同步时钟。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:638"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:631"
   },
   {
     "fact": "SpacePersistenceSyncService 是 CoreNode 启动后长期运行的服务，经认证路由与可达成员持续交换本地操作日志和向量时钟。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:236"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:229"
   },
   {
     "fact": "节点断开后保留自己的操作日志；重新连接时从双方时钟差异继续同步；同步不是由用户触发的一次事务，也不依赖当前 Binding。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:403"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:396"
   },
   {
     "fact": "全量交换由变更门控调度，空闲设备不重复搬运未变化的状态。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:74"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:67"
   },
   {
     "fact": "具备存储复制授权、处于正常变更门控状态的可达成员使用 syncClockDigest 判断是否需要完整交换。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:74"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:67"
   },
   {
     "fact": "同步门控先检查 backoffElapsed：退避未到期时本周期不做完整交换；pendingWork 或 consecutiveFailures 大于 0 时直接安排完整交换。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:783"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:776"
   },
   {
     "fact": "未获存储复制授权的成员走 authority_only 分支，直接继续控制交换，不发摘要探针。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:798"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:791"
   },
   {
     "fact": "失败按对端指数退避（2 秒起、60 秒封顶），成功后复位。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:49"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:42"
   },
   {
     "fact": "同步页按字节与条数双重上限导出：单侧一页最多 DEFAULT_SYNC_PAGE_BYTES（8 MiB），条数上限 MAX_SYNC_PAGE_OPERATIONS（4096）。",
@@ -205,11 +205,11 @@
   },
   {
     "fact": "一个同步回合持续换页直到某次交换为空；单回合最多 MAX_SYNC_PAGES_PER_PASS（64）页。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:45"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:38"
   },
   {
     "fact": "单条操作自身超过上限时，本端直接以 SYNC_OPERATION_TOO_LARGE 报错；链路层超限以 MESSAGE_TOO_LARGE_ERROR（peer message exceeds limit）与鉴权失败分开报告。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1697"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1690"
   },
   {
     "fact": "Runtime 文件的归属由 RuntimeStorageLayout 中的路径定义直接声明。",
@@ -241,11 +241,11 @@
   },
   {
     "fact": "经过 Peer Link 时只增加一个外层 RoutedCoreRequest<T> { spaceId, originNodeId, targetNodeId, ttl, routeKind, payload }（旧文档称 RoutedLink）。",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1069"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1075"
   },
   {
     "fact": "转发外层（payload）是现有 Link 消息或 Space 控制消息；外层不携带 chatId、Binding、envId、文件路径或 Host 配置。",
-    "ref": "core/crates/foundation/link/src/protocol.rs:1069"
+    "ref": "core/crates/foundation/link/src/protocol.rs:1075"
   },
   {
     "fact": "每个 CoreNode 保存 Space 拓扑，第一跳必须是当前活跃且获准承载该 Space 流量的直接 Peer Link。",
@@ -321,7 +321,7 @@
   },
   {
     "fact": "切换流程：模型产生 switch_core 标记目标，回合结束后 Router 比较写入 Binding(chatId) 得到新的 generation 和 operation。",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1208"
   },
   {
     "fact": "切换意图来自成功的 switch_core 工具结果；Binding 提交发生在本回合工具结果持久化之后。",
@@ -329,7 +329,7 @@
   },
   {
     "fact": "切换流程：Router 把提交的 Binding operation 安装到目标节点，再调用目标的恢复生命周期。",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1213"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1228"
   },
   {
     "fact": "切换流程：目标节点应用 Binding operation 时不推进持久化同步时钟；恢复执行前须等本地副本覆盖交接要求的写入。",
@@ -341,15 +341,15 @@
   },
   {
     "fact": "Router 在比较写入前验证目标属于 Space 且 Link 路由可达。",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1134"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1149"
   },
   {
     "fact": "Binding 的比较写入成功后，它就是新的唯一执行位置；后续持久化同步屏障或 continuation 失败必须返回明确错误，不自动把 Binding 改回源节点。",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1213"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1228"
   },
   {
     "fact": "Agent 发起切换时，Binding 比较写入以当前 owner 为 expected；只有当前执行节点能够提交该切换。",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1193"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1208"
   },
   {
     "fact": "旧节点观察到 Binding 已改变后不得继续下一轮模型请求。",
