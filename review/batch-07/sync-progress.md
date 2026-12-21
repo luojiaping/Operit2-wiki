@@ -105,7 +105,7 @@ date: 2026-11-11
 
 ### 全局任务浮层与代理复用
 
-- OperitTheme 根部保留一个 `RuntimeActivityOverlay` 消费包加载状态；大同步状态改由 DeviceSpaceState 订阅，不再进全局浮层。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:551`
+- OperitTheme 根部保留一个 `RuntimeActivityOverlay` 消费包加载状态；大同步状态改由 DeviceSpaceState 订阅，不再进全局浮层。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:553`
 - 原 PluginLoadingOverlay 与设置页的 SpaceSyncProgressCard、同步订阅一起移除；当前浮层为 `RuntimeActivityOverlay`。`apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:16`
 - 当前包加载浮层折叠态宽 156、高 36（展开 360 宽），只展示包加载任务，不再展示同步任务。`apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:127`
 - 点击展开后在可滚动面板中查看包启动详情；卡片支持拖动并约束在安全区域内；跳过包加载调用 `skipPluginLoading`，不中断同步。`apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart:205`
@@ -278,15 +278,15 @@ date: 2026-11-11
 ## 来源
 
 - `core/crates/node/runtime/src/SpaceSyncProgress.rs`（638 行）
-- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（1983 行）
-- `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1578 行）
+- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（1976 行）
+- `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1593 行）
 - `core/crates/node/runtime/src/peer/space_join.rs`（1565 行）
-- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2504 行）
+- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2554 行）
 - `core/crates/node/runtime/src/PeerProtocol.rs`（133 行）
 - `core/peer-protocol.json`（200 行）
 - `apps/flutter/app/lib/ui/features/startup/RuntimeActivityOverlay.dart`（526 行）
 - `apps/flutter/app/lib/ui/common/device/DeviceSpaceState.dart`（196 行）
-- `apps/flutter/app/lib/ui/theme/OperitTheme.dart`（2142 行）
+- `apps/flutter/app/lib/ui/theme/OperitTheme.dart`（2164 行）
 - `core/crates/proxy/local/src/lib.rs`（615 行）
 - `apps/flutter/app/integration_test/device_space_sync_native_test.dart`（433 行）
 - `apps/flutter/app/integration_test/device_space_sync_coordinator.py`（91 行）

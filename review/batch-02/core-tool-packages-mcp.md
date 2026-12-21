@@ -12,11 +12,11 @@ date: 2026-11-11
 
 包格式与加载器不在本页，在 [[core-plugin-sdk|插件——Plugin SDK]]；JS 桥的完整机制在 [[core-plugin-js-bridge|插件——JS 桥]]；工具注册与执行器选择见 [[core-tool-execution|工具系统——执行与注册]]。
 
-包工具和 MCP 工具以冒号分隔命名空间：包工具是 `packageName:toolName`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:35），MCP 工具是 `server_name:tool_name`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:363）。
+包工具和 MCP 工具以冒号分隔命名空间：包工具是 `packageName:toolName`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:35），MCP 工具是 `server_name:tool_name`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:369）。
 
 技能不走冒号命名：调用方用 use_package 工具传 `package_name` 参数激活（core/crates/tool/services/src/tools/ToolRegistration.rs:84）。
 
-命中技能时，激活返回 `getSkillSystemPrompt` 生成的指令提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:451）。
+命中技能时，激活返回 `getSkillSystemPrompt` 生成的指令提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:467）。
 
 JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_execution_provider()` 创建（core/crates/tool/services/src/tools/PackageToolExecutor.rs:81），具体 JS 引擎随 Host 而异；Core 侧的适配与调度逻辑本身是平台无关的 Rust 代码。
 
@@ -24,10 +24,10 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 
 - `PackageToolExecutor` — 绑定一个包名，执行单个 SDK 包的工具调用（core/crates/tool/services/src/tools/PackageToolExecutor.rs:15）
 - `PackageManagerJsRuntime` — 把 `RuntimePackageManager` 适配为 SDK 的 `JsPackageRuntime` 契约（core/crates/tool/services/src/tools/ToolJsRuntime.rs:35）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:52）
-- `SkillPackage` — 一个技能的记录：名、描述、目录、SKILL.md 路径（core/crates/tool/services/src/tools/skill/SkillPackage.rs:6）
+- `SkillPackage` — 一个技能的记录：名、描述、显示名、目录、SKILL.md 路径（core/crates/tool/services/src/tools/skill/SkillPackage.rs:6）
 - `SkillManager` — 扫描、安装、删除技能，生成技能激活提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:18）
 - `MCPManager` — 按运行时存储属主隔离状态，注册 MCP 服务器并缓存桥接客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:21）
-- `MCPToolExecutor` — 按 `server_name:tool_name` 把调用发往 MCP 服务器并转换结果（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:69）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:363）
+- `MCPToolExecutor` — 按 `server_name:tool_name` 把调用发往 MCP 服务器并转换结果（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:69）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:369）
 - `MCPBridgeClient` — `mcp_runtime::plugins` 的桥接客户端，承载与 MCP 服务器的通信（core/crates/tool/services/src/tools/mcp/MCPManager.rs:5）
 - `materializeToolPkgResource` — 把 ToolPkg 资源物化为文件并返回 VFS 路径（core/crates/tool/services/src/tools/ToolJsRuntime.rs:110）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:178）
 - `invokeToolPkgIpc` — 调用 ToolPkg IPC 目标，带分阶段计时（core/crates/tool/services/src/tools/ToolJsRuntime.rs:243）
@@ -51,7 +51,7 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 
 ### 技能加载与管理
 
-- `SkillPackage` 由 `name`、`description`、`directory` 与 `skillFile` 四个字段组成，`directory` 与 `skillFile` 均为 `PathBuf`（core/crates/tool/services/src/tools/skill/SkillPackage.rs:6）（core/crates/tool/services/src/tools/skill/SkillPackage.rs:13）
+- `SkillPackage` 由 `name`、`description`、`display_name`、`directory` 与 `skillFile` 五个字段组成，`display_name` 为扫描得到的本地化显示名且序列化时跳过，`directory` 与 `skillFile` 均为 `PathBuf`（core/crates/tool/services/src/tools/skill/SkillPackage.rs:6）（core/crates/tool/services/src/tools/skill/SkillPackage.rs:11）（core/crates/tool/services/src/tools/skill/SkillPackage.rs:16）
 - SkillManager 在 device 与 space 两个位置扫描技能（core/crates/tool/services/src/tools/skill/SkillManager.rs:79）
 - 同一技能名在另一 scope 已有属主记录时，该 scope 的扫描结果被跳过（core/crates/tool/services/src/tools/skill/SkillManager.rs:97）
 - device 位置的技能会登记到 ExtensionStore，元数据 `visible` 为 `true`（core/crates/tool/services/src/tools/skill/SkillManager.rs:108）
@@ -59,44 +59,44 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 - 扫描某位置时，属主记录的 `scope` 与该位置不一致的技能会被跳过（core/crates/tool/services/src/tools/skill/SkillManager.rs:97）
 - space 位置磁盘上有目录但不在记录中的技能会被跳过（core/crates/tool/services/src/tools/skill/SkillManager.rs:83）
 - 技能文件优先取 `SKILL.md`，不存在时改用 `skill.md`（core/crates/tool/services/src/tools/skill/SkillManager.rs:141）
-- 两个文件都不存在时报错 Missing SKILL.md in {目录}（core/crates/tool/services/src/tools/skill/SkillManager.rs:148）
-- `SKILL.md` 前置元数据中 `name` 为空时，用目录名作为技能名（core/crates/tool/services/src/tools/skill/SkillManager.rs:151）
+- 两个文件都不存在时报错 Missing SKILL.md in {目录}（core/crates/tool/services/src/tools/skill/SkillManager.rs:147）
+- `SKILL.md` 前置元数据中 `name` 为空时，用目录名作为技能名（core/crates/tool/services/src/tools/skill/SkillManager.rs:141）（core/crates/tool/services/src/tools/skill/SkillManager.rs:153）
 - 同名技能重复扫描时报错 `Duplicate scanned skill name`（core/crates/tool/services/src/tools/skill/SkillManager.rs:113）
-- `getAvailableSkills` 返回 `refreshAvailableSkills` 扫描到的有效技能包集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:188）
-- `getSkillLoadErrors` 返回扫描过程的错误集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:202）
-- `getBundledExternalSkillCandidates` 列出已打包但尚未安装的外部技能（core/crates/tool/services/src/tools/skill/SkillManager.rs:226）
-- `importBundledExternalSkill` 导入已安装的技能时就地更新：新版先写入暂存目录，旧版移入 previous 备份后再替换，并保留原有设置（core/crates/tool/services/src/tools/skill/SkillManager.rs:302）
+- `getAvailableSkills` 返回 `refreshAvailableSkills` 扫描到的有效技能包集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:195）
+- `getSkillLoadErrors` 返回扫描过程的错误集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:209）
+- `getBundledExternalSkillCandidates` 列出已打包但尚未安装的外部技能（core/crates/tool/services/src/tools/skill/SkillManager.rs:242）
+- `importBundledExternalSkill` 导入已安装的技能时就地更新：新版先写入暂存目录，旧版移入 previous 备份后再替换，并保留原有设置（core/crates/tool/services/src/tools/skill/SkillManager.rs:318）
 - 快速插件创建所用的内置技能名为 `PackageBuilder`（core/crates/tool/services/src/tools/skill/SkillManager.rs:15）
-- `ensureQuickPluginCreatorBundledSkill` 在 `PackageBuilder` 技能不存在时导入它，已存在则直接返回（core/crates/tool/services/src/tools/skill/SkillManager.rs:426）（core/crates/tool/services/src/tools/skill/SkillManager.rs:15）
-- `readSkillContent` 读取已安装技能的 `SKILL.md` 文件内容（core/crates/tool/services/src/tools/skill/SkillManager.rs:441）
-- `getSkillSystemPrompt` 生成的提示词以 `Using package (Skill):` 技能名与 `Use Time` 开头，并写明执行策略与描述（core/crates/tool/services/src/tools/skill/SkillManager.rs:451）（core/crates/tool/services/src/tools/skill/SkillManager.rs:459）
-- 提示词包含 `SKILL.md` 路径与技能目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:467）
-- 提示词包含技能目录的目录树与 `SKILL.md` 全文（core/crates/tool/services/src/tools/skill/SkillManager.rs:464）
-- `deleteSkill` 接收 `sqlite` 运行时 SQLite Host，通过 `extensionStore()` 删除 `skill` 记录，返回删除是否成功（core/crates/tool/services/src/tools/skill/SkillManager.rs:487）
-- 技能根目录取自 `paths.skills_dir()`（core/crates/tool/services/src/tools/skill/SkillManager.rs:701）
+- `ensureQuickPluginCreatorBundledSkill` 在 `PackageBuilder` 技能不存在时导入它，已存在则直接返回（core/crates/tool/services/src/tools/skill/SkillManager.rs:442）（core/crates/tool/services/src/tools/skill/SkillManager.rs:15）
+- `readSkillContent` 读取已安装技能的 `SKILL.md` 文件内容（core/crates/tool/services/src/tools/skill/SkillManager.rs:457）
+- `getSkillSystemPrompt` 生成的提示词以 `Using package (Skill):` 技能名与 `Use Time` 开头，并写明执行策略与描述（core/crates/tool/services/src/tools/skill/SkillManager.rs:467）（core/crates/tool/services/src/tools/skill/SkillManager.rs:475）
+- 提示词包含 `SKILL.md` 路径与技能目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:483）
+- 提示词包含技能目录的目录树与 `SKILL.md` 全文（core/crates/tool/services/src/tools/skill/SkillManager.rs:480）
+- `deleteSkill` 接收 `sqlite` 运行时 SQLite Host，通过 `extensionStore()` 删除 `skill` 记录，返回删除是否成功（core/crates/tool/services/src/tools/skill/SkillManager.rs:503）
+- 技能根目录取自 `paths.skills_dir()`（core/crates/tool/services/src/tools/skill/SkillManager.rs:717）
 
 ### 技能压缩包导入
 
-- 导入技能压缩包时先解压到技能根目录父目录下的 .import_tmp_{uuid} 暂存目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:515）
-- 导入完成后删除临时目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:531）
-- 导入时压缩包内只有一个子目录，则以它为搜索根（core/crates/tool/services/src/tools/skill/SkillManager.rs:553）
-- 导入时可指定压缩包内的子目录作为搜索起点（core/crates/tool/services/src/tools/skill/SkillManager.rs:558）
-- `safeChildPath` 只接受 `Normal` 路径组件，其他组件报错 `Invalid import path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:945）
-- 导入时先找搜索根下的直接 `SKILL.md`，找不到则递归查找整个子树（core/crates/tool/services/src/tools/skill/SkillManager.rs:897）（core/crates/tool/services/src/tools/skill/SkillManager.rs:915）
-- 递归查找不到 `SKILL.md` 时，导入报错 `No SKILL.md found in the imported zip`（core/crates/tool/services/src/tools/skill/SkillManager.rs:575）
-- 指定子目录导入时找不到 `SKILL.md`，报错 `No SKILL.md found in the selected import path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:573）
-- 导入的技能名优先取 `SKILL.md` 元数据的 `name`（core/crates/tool/services/src/tools/skill/SkillManager.rs:629）（core/crates/tool/services/src/tools/skill/SkillManager.rs:150）
-- 导入命名都为空时用 `skill` 作为目录名（core/crates/tool/services/src/tools/skill/SkillManager.rs:651）
-- 导入目标已存在同名技能时报错 `Skill already exists in an installation location`（core/crates/tool/services/src/tools/skill/SkillManager.rs:658）
+- 导入技能压缩包时先解压到技能根目录父目录下的 .import_tmp_{uuid} 暂存目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:531）
+- 导入完成后删除临时目录（core/crates/tool/services/src/tools/skill/SkillManager.rs:547）
+- 导入时压缩包内只有一个子目录，则以它为搜索根（core/crates/tool/services/src/tools/skill/SkillManager.rs:569）
+- 导入时可指定压缩包内的子目录作为搜索起点（core/crates/tool/services/src/tools/skill/SkillManager.rs:574）
+- `safeChildPath` 只接受 `Normal` 路径组件，其他组件报错 `Invalid import path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:961）
+- 导入时先找搜索根下的直接 `SKILL.md`，找不到则递归查找整个子树（core/crates/tool/services/src/tools/skill/SkillManager.rs:913）（core/crates/tool/services/src/tools/skill/SkillManager.rs:931）
+- 递归查找不到 `SKILL.md` 时，导入报错 `No SKILL.md found in the imported zip`（core/crates/tool/services/src/tools/skill/SkillManager.rs:591）
+- 指定子目录导入时找不到 `SKILL.md`，报错 `No SKILL.md found in the selected import path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:589）
+- 导入的技能名优先取 `SKILL.md` 元数据名（core/crates/tool/services/src/tools/skill/SkillManager.rs:645）（core/crates/tool/services/src/tools/skill/SkillManager.rs:648）
+- 导入命名都为空时用 `skill` 作为目录名（core/crates/tool/services/src/tools/skill/SkillManager.rs:667）
+- 导入目标已存在同名技能时报错 `Skill already exists in an installation location`（core/crates/tool/services/src/tools/skill/SkillManager.rs:674）
 
 ### 技能元数据解析
 
-- 解析技能元数据时先读开头的 `---` frontmatter 块（core/crates/tool/services/src/tools/skill/SkillManager.rs:747）
-- frontmatter 中 `name` 或 `description` 缺失时，扫描文件前 40 行补齐（core/crates/tool/services/src/tools/skill/SkillManager.rs:756）
-- 导入打包技能资产时，相对路径只接受 `Normal` 组件，否则报错 `Invalid plugin type asset path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:799）
-- 写入打包技能前，先把旧技能目录移入 previous 备份，再把准备好的新目录移入原位（core/crates/tool/services/src/tools/skill/SkillManager.rs:363）
-- 目录树文本按文件在前、目录在后排序，同类按名称不区分大小写排序（core/crates/tool/services/src/tools/skill/SkillManager.rs:830）
-- 解压 zip 时拒绝 `enclosed_name` 为空的条目，报错 `Zip entry is outside target dir`（core/crates/tool/services/src/tools/skill/SkillManager.rs:862）
+- 解析技能元数据时先读开头的 `---` frontmatter 块（core/crates/tool/services/src/tools/skill/SkillManager.rs:763）
+- frontmatter 中 `name` 或 `description` 缺失时，扫描文件前 40 行补齐（core/crates/tool/services/src/tools/skill/SkillManager.rs:772）
+- 导入打包技能资产时，相对路径只接受 `Normal` 组件，否则报错 `Invalid plugin type asset path`（core/crates/tool/services/src/tools/skill/SkillManager.rs:815）
+- 写入打包技能前，先把旧技能目录移入 previous 备份，再把准备好的新目录移入原位（core/crates/tool/services/src/tools/skill/SkillManager.rs:378）
+- 目录树文本按文件在前、目录在后排序，同类按名称不区分大小写排序（core/crates/tool/services/src/tools/skill/SkillManager.rs:846）
+- 解压 zip 时拒绝 `enclosed_name` 为空的条目，报错 `Zip entry is outside target dir`（core/crates/tool/services/src/tools/skill/SkillManager.rs:878）
 
 ### MCP 服务器注册与连接
 
@@ -117,10 +117,10 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 
 ### MCP 工具调用
 
-- MCP 工具名须为 `server_name:tool_name`，少于两段报错（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:363）
-- 实际工具名取冒号后全部段落拼接（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:368）
-- 取不到客户端时报错 `Cannot connect to MCP server`，后跟服务器名与失败原因（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:373）
-- 客户端未激活时报错，提示先用 `use_package` 工具激活该包（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:388）
+- MCP 工具名须为 `server_name:tool_name`，少于两段报错（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:369）
+- 实际工具名取冒号后全部段落拼接（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:374）
+- 取不到客户端时报错 `Cannot connect to MCP server`，后跟服务器名与失败原因（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:379）
+- 客户端未激活时报错，提示先用 `use_package` 工具激活该包（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:394）
 - 调用前从工具定义的 `inputSchema` 的 `properties` 取参数声明（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:300）
 - 未在 `properties` 中声明的顶层参数会被过滤掉（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:307）
 - 保留的参数按声明的 `type` 经 `MCPToolParameter::smartConvert` 转换（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:314）
@@ -140,11 +140,11 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 - 图片保存文件名格式为 mcp-{毫秒时间戳}-{uuid}.{扩展名}（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:61）
 - 图片保存目标需要 `turn` 快照、运行时存储 Host 与文件目录，任一缺失则不持久化（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:47）
 - `getToolInfo` 经 `getClientForMetadata` 取工具列表，按名查找工具定义（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:287）
-- 参数值含 `U+FFFD` 替换字符时视为参数完整性违规（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:479）
-- 含 `U+FFFD` 的参数调用在到达 MCP 服务器前被阻止并报错（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:475）
-- MCP 工具的 `accessSpec` 声明 `effect` 为 `WRITE`、`boundary` 为 `None`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:495）
-- `invokeAndStreamAsync` 在调用前解析图片保存目标（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:502）
-- 包工具与 MCP 工具均声明 `effect` 为 `WRITE`、`boundary` 为 `None`，两者权限边界声明一致（core/crates/tool/services/src/tools/PackageToolExecutor.rs:68）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:495）
+- 参数值含 `U+FFFD` 替换字符时视为参数完整性违规（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:485）
+- 含 `U+FFFD` 的参数调用在到达 MCP 服务器前被阻止并报错（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:481）
+- MCP 工具的 `accessSpec` 声明 `effect` 为 `WRITE`、`boundary` 为 `None`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:501）
+- `invokeAndStreamAsync` 在调用前解析图片保存目标，并从运行时支持取 `mcpInputHandler` 传给 `invokeWithInputs`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:507）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:511）
+- 包工具与 MCP 工具均声明 `effect` 为 `WRITE`、`boundary` 为 `None`，两者权限边界声明一致（core/crates/tool/services/src/tools/PackageToolExecutor.rs:68）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:501）
 
 ### JS 运行时与 ToolPkg IPC
 
@@ -186,7 +186,7 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 
 - `PackageToolExecutor` — 单个 SDK 包的工具执行器（core/crates/tool/services/src/tools/PackageToolExecutor.rs:15）
 - `PackageManagerJsRuntime` — 包管理器到 SDK JS 运行时契约的适配器（core/crates/tool/services/src/tools/ToolJsRuntime.rs:35）
-- `SkillPackage` — 技能记录：名、描述、目录、SKILL.md 路径（core/crates/tool/services/src/tools/skill/SkillPackage.rs:6）
+- `SkillPackage` — 技能记录：名、描述、显示名、目录、SKILL.md 路径（core/crates/tool/services/src/tools/skill/SkillPackage.rs:6）
 - `SkillManager` — 技能扫描、安装、删除与提示词生成（core/crates/tool/services/src/tools/skill/SkillManager.rs:18）
 - `MCPManager` — MCP 服务器注册表与客户端缓存（core/crates/tool/services/src/tools/mcp/MCPManager.rs:9）
 - `MCPToolExecutor` — MCP 工具调用执行器（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:69）
@@ -212,16 +212,16 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 2. 扫描按 `SKILL.md` 优先、`skill.md` 兜底解析元数据，冲突与缺失记入错误集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:141）
 3. 模型调用 use_package 工具，`package_name` 参数指定技能名（core/crates/tool/services/src/tools/ToolRegistration.rs:84）
 4. `executeUsePackageTool` 调 `usePackage` 执行激活（core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1144）（core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1091）
-5. 命中技能时返回 `getSkillSystemPrompt` 生成的提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:451）
-6. `getSkillSystemPrompt` 生成含目录树与 `SKILL.md` 全文的激活提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:451）（core/crates/tool/services/src/tools/skill/SkillManager.rs:479）
+5. 命中技能时返回 `getSkillSystemPrompt` 生成的提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:467）
+6. `getSkillSystemPrompt` 生成含目录树与 `SKILL.md` 全文的激活提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:467）（core/crates/tool/services/src/tools/skill/SkillManager.rs:495）
 
 ### MCP 工具调用
 
-1. 模型发 `server_name:tool_name` 调用，MCPToolExecutor 的 `invoke` 按冒号切分服务器名与工具名（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:355）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:363）
+1. 模型发 `server_name:tool_name` 调用，MCPToolExecutor 的 `invoke` 以无输入处理者委托 `invokeWithInputs`，后者按冒号切分服务器名与工具名（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:355）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:362）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:369）
 2. MCPManager 的 `getOrCreateClient` 取缓存客户端或建连（core/crates/tool/services/src/tools/mcp/MCPManager.rs:83）
-3. 客户端未激活时报错，提示先用 `use_package` 工具激活该包（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:388）
+3. 客户端未激活时报错，提示先用 `use_package` 工具激活该包（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:394）
 4. 参数按 `inputSchema` 的 `properties` 过滤并按声明类型转换（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:300）
-5. `callToolWithArguments` 发起调用，响应按 `content` 项提取为文本（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:404）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:122）
+5. `callToolWithInputs` 发起调用并传入当前调用的输入处理者（承接原 callToolWithArguments 调用点），响应按 `content` 项提取为文本（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:410）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:122）
 6. 超长结果完整落盘到 clean_on_exit 目录，返回预览与 `read_file` 分页指引（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:83、core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:106）
 
 ### ToolPkg IPC 调用

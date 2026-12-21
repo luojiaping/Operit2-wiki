@@ -149,12 +149,12 @@ README 的 Web Access 开发步骤已改为与 web README 一致的单终端方�
 README 称 API 密钥、设备私钥、配对密钥、会话与本地平台权限默认归属本地节点，加入 `Space` 不会自动复制（`README.md:129`）。`Full` 只表示放宽 AI 能力限制，不提升 `Host` 权限，也不创造操作系统没有的能力（`README.md:130`）。
 
 Provider 配置走另一条路，与上面这句 README 原则冲突：
-ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:191`）。
+ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:211`）。
 `preferenceStore` 用 PreferencesDataStore 的 `newWithStorage` 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164`）。
 `newWithStorage` 创建的是 `Space` 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2306`）。
-`writeProvider` 把整个 `ProviderProfile` 以 `provider_<id>` 为键写入同步偏好（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2134`）。
+`writeProvider` 把整个 `ProviderProfile` 以 `provider_<id>` 为键写入同步偏好（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2154`）。
 `ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`（`core/crates/foundation/model/src/ModelConfigData.rs:837`、`core/crates/foundation/model/src/ModelConfigData.rs:846`、`core/crates/foundation/model/src/ModelConfigData.rs:848`）。
-结论：Provider 凭证存在随配置同步的实现路径，加入 Space 不会自动复制不能作为当前实现的保证（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2134`）。
+结论：Provider 凭证存在随配置同步的实现路径，加入 Space 不会自动复制不能作为当前实现的保证（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2154`）。
 范围说明：以上只核实了代码里的同步偏好写入路径，没有做真实双设备同步实验，不保证另一台设备实际收到凭证。
 
 ## 关键符号
@@ -209,7 +209,7 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - core/crates/command/core/src/commands/storage.rs（248 行）
 - core/crates/command/core/src/link/pairing.rs（172 行）
 - core/crates/command/core/src/link/space.rs（262 行）
-- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4196 行）
+- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4216 行）
 - core/crates/foundation/model/src/ModelConfigData.rs（1064 行）
 - core/crates/persistence/store/src/PreferencesDataStore.rs（3393 行）
 - core/crates/node/runtime/src/NodeSpaceService.rs（914 行）
@@ -224,4 +224,4 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart（755 行）
 - apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart（1134 行）
 - apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart（688 行）
-- apps/flutter/app/lib/l10n/app_zh.arb（5097 行）
+- apps/flutter/app/lib/l10n/app_zh.arb（5116 行）

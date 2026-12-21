@@ -9,8 +9,8 @@ date: 2026-11-11
 ## 概述
 
 内置插件是 plugins/packages/buildin/ 下的 ToolPkg 源码，会被打包进 Operit2 内置插件资产（`plugins/packages/buildin/README.md:3`）。
-磁盘清点：buildin 共 21 项，18 个插件加 README.md、tsconfig.json 与 resources/ 目录（仅含 character-memory.html，未见代码引用）。
-18 个插件分两类：7 个单文件 .ts 包与 11 个目录包（磁盘清点，方法见 tracking/read-batch-06/plugin-catalog-buildin.txt）。
+磁盘清点：buildin 共 22 项，19 个插件加 README.md、tsconfig.json 与 resources/ 目录（仅含 character-memory.html，未见代码引用）。
+19 个插件分两类：7 个单文件 .ts 包与 12 个目录包（磁盘清点，方法见 tracking/read-batch-06/plugin-catalog-buildin.txt）。
 
 ## AI 速览
 
@@ -51,7 +51,7 @@ Operit 平台编辑器（operit_editor）— 通过真实的 core command 执行
 
 ### 默认启用
 
-合计（磁盘清点）：13 个声明默认启用，4 个声明默认禁用，1 个未声明。
+合计（磁盘清点）：14 个声明默认启用，4 个声明默认禁用，1 个未声明。
 AI 相互对话的 METADATA 未声明 enabledByDefault 字段（`plugins/packages/buildin/ai_chat.ts:14`）。
 AI 相互对话声明了 env：`AI_API_BASE_URL`、`AI_API_KEY`、`AI_MODEL_NAME`（`plugins/packages/buildin/ai_chat.ts:14`）。
 解析单文件包 METADATA 时 `enabled_by_default` 取 `enabledByDefault` 与 `enabled_by_default` 两个字段的或（`core/crates/plugin/sdk/src/JsPackageLoader.rs:109`）。

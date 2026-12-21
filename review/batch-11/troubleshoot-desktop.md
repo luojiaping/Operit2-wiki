@@ -36,7 +36,7 @@ date: 2026-11-11
 
 ### Impeller 渲染目标失败（历史记录，引擎源码不在本仓库）
 
-- 历史崩溃对应 SDK 为 3.41.10-ohos-0.0.2-beta.operit.4，维护仓库为 AAswordman/flutter-ohos；当前 .fvmrc 已钉 3.41.10-ohos-0.0.2-beta.operit.24。 `apps/flutter/app/.fvmrc:2`
+- 历史崩溃对应 SDK 为 3.41.10-ohos-0.0.2-beta.operit.4，维护仓库为 AAswordman/flutter-ohos；当前 .fvmrc 已钉 3.41.10-ohos-0.0.2-beta.operit.25.2。 `apps/flutter/app/.fvmrc:2`
 - 两份崩溃报告的时间为 2026-10-25 09:19:46 和 10:18:21（北京时间）。 `apps/flutter/app/.fvmrc:2`
 - 框架源码基线为 71107f9b0c7303f49107294f1bc1025d42a28ac0，引擎 ABI pin 为 42d3d75a56efe1a2e9902f52dc8006099c45d937。 `apps/flutter/app/.fvmrc:2`
 - 原实现对活动通道和颜色纹理执行 FML_CHECK，目标创建在纹理分配失败后返回空目标，调用者直接将其压入活动通道栈，后续覆盖范围查询触发进程级终止。 `apps/flutter/app/.fvmrc:2`
@@ -65,9 +65,9 @@ date: 2026-11-11
 - 本地引擎源码位于 tools/release/work/impeller-engine-sdk 的 codex/impeller-render-target-failure 分支，修复提交为 9212bcc3d21（本地提交，尚未推送）。 `apps/flutter/app/.fvmrc:2`
 - 修改 C++ 源码或热重载不会改变 App 内的 Flutter 引擎。 `apps/flutter/app/.fvmrc:2`
 - 必须使用同一基线重新构建 iOS 引擎，验证模拟器与真机发布产物，再接入 SDK 的固定版本缓存来源。 `apps/flutter/app/.fvmrc:2`
-- 历史记录时 .operit.4 仍使用原 iOS 引擎；当前 pin 已前进到 .operit.24，新树无证据确认该渲染目标失败修复是否已随之接入，不能宣称 App 已修复。 `apps/flutter/app/.fvmrc:2`
+- 历史记录时 .operit.4 仍使用原 iOS 引擎；当前 pin 已前进到 .operit.25.2，新树无证据确认该渲染目标失败修复是否已随之接入，不能宣称 App 已修复。 `apps/flutter/app/.fvmrc:2`
 - 本地验证仅将新模拟器引擎放入隔离 SDK 缓存，工程 .fvmrc 和正式 SDK 的制品来源没有切换。 `apps/flutter/app/.fvmrc:2`
-- 历史记录时该修复尚未接入正式构建，也未发布 TestFlight 构建；当前 SDK pin 为 .operit.24，该渲染目标失败修复的接入状态无新树证据。 `apps/flutter/app/.fvmrc:2`
+- 历史记录时该修复尚未接入正式构建，也未发布 TestFlight 构建；当前 SDK pin 为 .operit.25.2，该渲染目标失败修复的接入状态无新树证据。 `apps/flutter/app/.fvmrc:2`
 - Flutter 应用支持 Android、iOS、macOS、Windows、Linux、OHOS 和 Web。 `apps/flutter/app/.fvmrc:3`
 - 应用缩放与各浏览器的页面缩放相互独立，视觉上内容按两者乘积缩放，应用缩放回到 1x 时不得重置浏览器已选的页面缩放。 `apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/native_webview_zoom.dart:37`
 - `WebViewScaleScope` 提供应用缩放而不改变宿主 DPR。 `apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:24`
@@ -130,7 +130,7 @@ date: 2026-11-11
 
 ## 来源
 
-- `apps/flutter/app/.fvmrc`（4 行）— 当前 Flutter SDK pin（.operit.24），历史 Impeller 崩溃（.operit.4）锚到此。`apps/flutter/app/.fvmrc:2`
+- `apps/flutter/app/.fvmrc`（4 行）— 当前 Flutter SDK pin（.operit.25.2），历史 Impeller 崩溃（.operit.4）锚到此。`apps/flutter/app/.fvmrc:2`
 - `apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md`（37 行）— macOS 原生覆盖缩放与 pageZoom 合成。`apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:30`
 - `apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/native_webview_zoom.dart`（49 行）— 应用缩放与页面缩放双因子合成。`apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/native_webview_zoom.dart:6`
 - `apps/flutter/app/tool/windows_native_composition_probe.dart`（150 行）— Windows 原生合成验收夹具。`apps/flutter/app/tool/windows_native_composition_probe.dart:8`

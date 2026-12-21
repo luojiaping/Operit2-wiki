@@ -22,12 +22,12 @@ date: 2026-11-11
 - `ThemeTemplateService` — 把模板图片和字体复制到外观资源池并创建独立配置。`apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42`
 - ThemeConfigManager 的 `create` — 创建独立外观配置。`apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491`
 - `apply` — 选中新创建的外观配置。`core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:270`
-- `themePaletteJson` — 可选的完整明暗配色外观字段。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:1133`
+- `themePaletteJson` — 可选的完整明暗配色外观字段。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:1147`
 - `Tools.Storage.dataStore` — 暴露 Rust PreferencesDataStore 的插件偏好入口。`tools/tests/plugin_storage_types.ts:33`
 - `withSchema` — 为每个版本声明一个可移植规则数组。`core/crates/plugin/sdk/src/js_sdk/storage_facade.rs:261`
 - `withMigration` — 注册用户偏好文件的格式迁移，目标格式版本为 5。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:42`
-- `migrateLegacyThemePreferences` — 解码旧主题偏好。`core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:675`
-- `migrateLegacyThemeSnapshot` — 迁移历史主题快照并去掉当前 schema 不再拥有的字段。`core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:700`
+- `migrateLegacyThemePreferences` — 解码旧主题偏好。`core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:690`
+- `migrateLegacyThemeSnapshot` — 迁移历史主题快照并去掉当前 schema 不再拥有的字段。`core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:715`
 - `PreferenceMergeStore` — 绑定共享合并声明与其所属偏好 store。`core/crates/persistence/store/src/PreferenceMerge.rs:31`
 - PreferenceMergeSchema 的 `owner` — 按路径解析偏好 owner。`core/crates/persistence/store/src/PreferenceMerge.rs:76`
 - `declarePlugin` — 登记插件偏好合并声明。`core/crates/persistence/store/src/PreferenceMerge.rs:92`
@@ -50,7 +50,7 @@ date: 2026-11-11
 - 模板及视觉定义不包含平台列表、协议字段、主题 API 版本或最低／最高应用版本；包的 `api_version` 和 `version` 沿用 ToolPkg 本身的含义，主题模块不增加版本格式要求。`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:766`
 - 新建外观配置时，模板来源每次打开新建对话框时通过 packageManager 的 `getToolPkgContainerRuntimes` 动态读取。`apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:53`
 - 安装、卸载、更新和 device / space 归属由普通插件管理系统负责。`core/crates/plugin/theme/README.md:5`
-- 插件用 `getSpaceDataDir` 取同步文件夹，或用本地数据目录存设备自有偏好；Space 不能注入设备自有偏好操作。`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3880`
+- 插件用 `getSpaceDataDir` 取同步文件夹，或用本地数据目录存设备自有偏好；Space 不能注入设备自有偏好操作。`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3887`
 - JSON 偏好文件排除在整文件同步之外；SQLite/对象开启器拒绝偏好文件。`core/crates/persistence/store/src/PluginStorage.rs:877`
 
 ### 从模板创建外观配置
@@ -62,12 +62,12 @@ date: 2026-11-11
 - `ThemeTemplateService` 将模板图片和字体复制到既有 runtime/data/user_assets/theme 资源池，把包内相对引用替换为外观资源引用。`apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42` `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:130`
 - 再通过原有 ThemeConfigManager 的 `create` 和 `apply` 创建并选中独立配置。`apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491`
 - 创建不会修改继承来源或此前选中的命名配置。`core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:126`
-- 完整明暗配色作为可选的 `themePaletteJson` 外观字段保存；用户重新选择配色时清除完整配色，使用原有种子配色逻辑。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:1133`
+- 完整明暗配色作为可选的 `themePaletteJson` 外观字段保存；用户重新选择配色时清除完整配色，使用原有种子配色逻辑。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:1147`
 - 配置和复制后的资源沿用原有 Space 同步。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:128`
 - 后续渲染读取配置与外观资源，不再依赖来源插件是否安装，也不会随来源模板更新而改写配置。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:128`
 - 没有独立主题库、共享模板选择、只读锁定、主题专用卸载约束或模板恢复页面。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:128`
 - 运行时单张背景、气泡图片或背景视频加载失败时，只降级对应资源：同类资源切换期间保留上一张成功图片或媒体；没有可用旧资源时显示默认背景或可读的气泡颜色。其它主题设置、文字、输入草稿和当前配置不被清空。客户端显示资源提示并提供“重试”；重试重新读取失败资源的原路径，不写入外观偏好，也不重新选择配置。`apps/flutter/packages/operit_ui/lib/src/assets/theme_asset_resolver.dart:463`
-- 配色、字体或外观偏好无法准备时，仍展示明确错误及“重试”“重置外观”操作；重试读取原有值；重置只由用户点击触发，保留头像与已保存配置，并显式选中自定义外观。`apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:790`
+- 配色、字体或外观偏好无法准备时，仍展示明确错误及“重试”“重置外观”操作；重试读取原有值；重置只由用户点击触发，保留头像与已保存配置，并显式选中自定义外观。`apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:819`
 - 应用旧版配置时清除其没有声明的新增外观字段，避免沿用此前模板的输入框样式。`core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:484`
 - Studio 通过 `export_toolpkg_from_theme_transfer` 创建包含模板的普通 ToolPkg；编辑既有包时保留其他 manifest 能力、其他模板及原有资源；导出只更新所选模板及用户修改的包元数据。`core/crates/plugin/theme/src/export.rs:228`
 
@@ -108,7 +108,7 @@ date: 2026-11-11
 - 这些声明描述的是格式迁移；跨文件所有权变更仍是布局迁移，使用共享原生布局机制：提交目标、发布其路由或退役决定、保留本地进度；带编号的格式步骤不意味着旧路径退役。`core/crates/persistence/store/src/PreferenceLayout.rs:1`
 - 第一个插件 schema 是 v1；不存在未发布的插件 v2 格式，也不存在 v1 到 v2 的迁移；已发布的备份格式各有独立版本号。`core/crates/persistence/store/src/PluginPreferenceSchema.rs:36`
 - Rust 侧执行点：`store` 打开 `USER_PREFERENCES_PATH` 时以 `withMigration(5, Self::migration)` 注册迁移，目标格式版本为 5。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:42`
-- `migratePreferences` 的 3 分支先以 `skipUnsupported` 为假调用 `migrateLegacyThemePreferences` 解码旧主题偏好（按 `snapshotFields` 并额外含 `use_system_theme` 逐字段解码，失败报错），再逐条处理 `THEME_CONFIG_PREFIX` 开头的配置。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:66` `core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:96` `core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:679`
+- `migratePreferences` 的 3 分支先以 `skipUnsupported` 为假调用 `migrateLegacyThemePreferences` 解码旧主题偏好（按 `snapshotFields` 并额外含 `use_system_theme` 逐字段解码，失败报错），再逐条处理 `THEME_CONFIG_PREFIX` 开头的配置。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:66` `core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:96` `core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:694`
 - 逐条配置反序列化为 `ThemeConfig` 后调用 `migrateLegacyThemeSnapshot` 迁移快照，再经 `validateConfig` 校验后写回。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:103`
 - 4 分支把 `chat_style` 拆分为 `user_chat_style` 与 `ai_chat_style`，只在新键缺失时继承旧值。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:112`
 - 4 分支同时把已存配置快照里的 `chatStyle` 拆分为 `userChatStyle` 与 `aiChatStyle`，已显式设置的值不被覆盖。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:128`
@@ -140,7 +140,7 @@ date: 2026-11-11
 - `previewToolPkgTheme` — 读取当前注册包并返回规范化视觉 JSON 与资源。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1396`
 - `ThemeTemplateService` — 复制模板图片和字体到外观资源池。`apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42`
 - ThemeConfigManager 的 `create` — 创建独立外观配置。`apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491`
-- `themePaletteJson` — 可选的完整明暗配色外观字段。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:1133`
+- `themePaletteJson` — 可选的完整明暗配色外观字段。`apps/flutter/app/lib/ui/theme/OperitTheme.dart:1147`
 - `Tools.Storage.dataStore` — 暴露 Rust PreferencesDataStore 的插件偏好入口。`tools/tests/plugin_storage_types.ts:33`
 - PreferencesDataStore — Rust 偏好存储，类型化 JSON 存 .preferences.json 文件。`core/crates/persistence/store/src/PluginDataStore.rs:52`
 - `withSchema` — 声明各版本的可移植迁移规则。`core/crates/plugin/sdk/src/js_sdk/storage_facade.rs:261`
@@ -148,15 +148,15 @@ date: 2026-11-11
 - `withMigration` — 注册用户偏好文件的格式迁移。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:42`
 - `USER_PREFERENCES_PATH` — 用户偏好文件的存储路径。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:42`
 - `migratePreferences` — 按版本号执行用户偏好迁移。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:66`
-- `migrateLegacyThemePreferences` — 解码旧主题偏好。`core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:675`
-- `migrateLegacyThemeSnapshot` — 迁移历史主题快照并去掉当前 schema 不再拥有的字段。`core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:700`
+- `migrateLegacyThemePreferences` — 解码旧主题偏好。`core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:690`
+- `migrateLegacyThemeSnapshot` — 迁移历史主题快照并去掉当前 schema 不再拥有的字段。`core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:715`
 - `chat_style` — 旧版聊天样式键，4 分支拆分为用户与 AI 两键。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:112`
 - `user_chat_style` — 拆分出的用户聊天样式键。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:112`
 - `ai_chat_style` — 拆分出的 AI 聊天样式键。`core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs:112`
 - `rename_key` — 迁移规则：重命名键。`core/crates/persistence/store/src/PluginPreferenceSchema.rs:152`
 - `decode_json` — 迁移规则：解码 JSON 字符串。`core/crates/persistence/store/tests/plugin_preferences.rs:642`
 - `Transaction::migration::Context` — 原生引擎执行迁移规则的上下文。`core/crates/persistence/store/src/PreferencesDataStore.rs:2408`
-- `getSpaceDataDir` — 取插件的同步文件夹。`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3880`
+- `getSpaceDataDir` — 取插件的同步文件夹。`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3887`
 - `PreferenceMergeStore` — 绑定共享合并声明与其所属偏好 store。`core/crates/persistence/store/src/PreferenceMerge.rs:31`
 - `isMergeMetadata` — 判定操作是否为合并元数据。`core/crates/persistence/store/src/PreferenceMerge.rs:23`
 - `PLUGIN_MERGE_DECLARATION_KEY` — 合并声明在操作 payload 中的键。`core/crates/persistence/store/src/PreferenceMerge.rs:23`
@@ -201,10 +201,10 @@ date: 2026-11-11
 
 ## 来源
 
-- `apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart`（830 行）
+- `apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart`（859 行）
 - `apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart`（638 行）
 - `apps/flutter/app/lib/ui/features/settings/appearance/ThemeCreationDialog.dart`（737 行）
-- `apps/flutter/app/lib/ui/theme/OperitTheme.dart`（2142 行）
+- `apps/flutter/app/lib/ui/theme/OperitTheme.dart`（2164 行）
 - `apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart`（201 行）
 - `apps/flutter/packages/operit_ui/lib/src/assets/theme_asset_resolver.dart`（585 行）
 - `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（790 行）
@@ -227,9 +227,9 @@ date: 2026-11-11
 - `core/crates/plugin/theme/src/lib.rs`（564 行）
 - `core/crates/plugin/theme/src/toolpkg.rs`（284 行）
 - `core/crates/runtime/application/src/core/application/OperitApplication.rs`（1595 行）
-- `core/crates/runtime/application/src/data/preferences/PreferenceSpaceMerge.rs`（1274 行）
+- `core/crates/runtime/application/src/data/preferences/PreferenceSpaceMerge.rs`（1313 行）
 - `core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs`（582 行）
-- `core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs`（964 行）
+- `core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs`（982 行）
 - `core/crates/runtime/application/src/data/preferences/UserPreferencesManager.rs`（195 行）
 - `core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs`（6322 行）
 - `plugins/types/v200/storage.d.ts`（347 行）

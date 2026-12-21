@@ -72,8 +72,8 @@ date: 2026-11-11
 - Android 系统终端的身份由 hosts/android/src/terminal_privilege.rs 的 select 按 Root → Shizuku → 普通 sh 选择。 `hosts/android/src/terminal_privilege.rs:21`
 - Root 身份在已有成功检测的授权标记后重新用 `id -u` 验证直接 su argv，再通过该 argv 启动持久 PTY。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:172`
 - Shizuku 身份在 Root 当前不可用且已有 Shizuku 授权时，通过 IShizukuService.newProcess 直接启动终端进程。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:112`
-- 普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`。 `hosts/android/src/terminal.rs:1768`
-- Shizuku 的默认工作目录从应用私有目录调整为 `/sdcard`，不携带应用私有动态库路径。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:215`
+- 普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`。 `hosts/android/src/terminal.rs:1739`
+- Shizuku 的默认工作目录从应用私有目录调整为 `/sdcard`，不携带应用私有动态库路径。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:221`
 - 没有 Kotlin 编译器时 Python 测试显式报告 skipped，不将其视为行为验证通过。 `tools/tests/test_android_root_commands.py:21`
 - Magisk / KernelSU / APatch 真机验证仍需进行，JVM 测试不能替代设备级兼容性验证。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:147`
 
@@ -193,7 +193,7 @@ date: 2026-11-11
 - Android 系统终端的身份由 hosts/android/src/terminal_privilege.rs 的 select 按 Root → Shizuku → 普通 sh 选择。 `hosts/android/src/terminal_privilege.rs:21`
 2. 已有成功检测的授权标记时重新用 `id -u` 验证直接 su argv，再通过该 argv 启动持久 PTY，走 Root 身份。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:172`
 3. Root 当前不可用且已有 Shizuku 授权时通过 IShizukuService.newProcess 直接启动终端进程，走 Shizuku 身份。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:112`
-4. 两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`，走普通 sh 身份。 `hosts/android/src/terminal.rs:1768`
+4. 两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`，走普通 sh 身份。 `hosts/android/src/terminal.rs:1739`
 5. 身份在会话创建时确定，后续命令不重新路由，授权变化后需新建会话。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPrivilegeAuthorization.kt:42`
 
 ### iOS 工具调用：调度广播链

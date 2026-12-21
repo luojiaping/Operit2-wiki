@@ -114,9 +114,9 @@ App/CLI 发布版本不控制 Core 或 Edge 的配对、路由与同步（`core/
 
 ### 当前发布身份
 
-仓库已删除 docs/release-notes/ 下的 release notes 文件，当前发布版本为 `2.0.0-preview.54`（`apps/cli/Cargo.toml:3`）。
+仓库已删除 docs/release-notes/ 下的 release notes 文件，当前发布版本为 `2.0.0-rc.2`（`apps/cli/Cargo.toml:3`）。
 
-当前 CLI 与 runtime 发布版本均为 `2.0.0-preview.54`。`apps/cli/Cargo.toml:3`
+当前 CLI 与 runtime 发布版本均为 `2.0.0-rc.2`。`apps/cli/Cargo.toml:3`
 
 Preview、RC 和 dev 用户共用预览更新渠道，也能收到正式版（`tools/release/RELEASE_SPEC.md:19`）。
 

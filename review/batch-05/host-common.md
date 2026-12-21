@@ -26,9 +26,9 @@ hosts/tests/daemon.rs 只有 Unix daemon 传输的测试脚手架，没有独立
 
 - operit-host-native-common — 聚合共享 crate 的 feature 门控入口（`hosts/common/operit-host-native-common/src/lib.rs:41`）
 - `PosixFileSystemHost` — 共享 POSIX 文件系统实现（`hosts/common/operit-host-native-filesystem/src/lib.rs:103`）
-- `NativeHttpHost` — 共享原生 HTTP、WebSocket 与下载实现（`hosts/common/operit-host-native-http/src/lib.rs:39`）
+- `NativeHttpHost` — 共享原生 HTTP、WebSocket 与下载实现（`hosts/common/operit-host-native-http/src/lib.rs:41`）
 - `NativeRuntimeStorageHost` — 共享运行时存储实现（`hosts/common/operit-host-native-storage/src/lib.rs:22`）
-- `NativeArchiveStagingHost` — 共享归档暂存实现（`hosts/common/operit-host-native-storage/src/lib.rs:387`）
+- `NativeArchiveStagingHost` — 共享归档暂存实现（`hosts/common/operit-host-native-storage/src/lib.rs:391`）
 - `NativePtyTerminalHost` — `PtyHost<Posix>` 类型别名，共享 POSIX PTY 终端实现（`hosts/common/operit-host-native-terminal/src/lib.rs:52`）
 - `NativeHostRuntimeTaskSchedulerHost` — 共享原生任务调度器实现（`hosts/common/operit-host-native-scheduler/src/lib.rs:20`）
 - `MemoryPluginSdkIpcHost` — 共享插件 SDK 内存 IPC 实现（`hosts/common/operit-host-native-plugin-sdk-ipc/src/lib.rs:9`）
@@ -80,44 +80,44 @@ PosixFileSystemHost 的 `fileInfo` 对不存在的路径返回 `exists` 为 fals
 
 ### HTTP、WebSocket 与下载
 
-`NativeHttpHost` 持有字节流、WebSocket 与 HTTP 客户端三张注册表（`hosts/common/operit-host-native-http/src/lib.rs:39`）。
-`HttpClientPolicy` 由连接超时、读取超时、重定向、忽略证书与代理标识一个连接池（`hosts/common/operit-host-native-http/src/lib.rs:76`）。
-WebSocket 发送队列容量为 64（`hosts/common/operit-host-native-http/src/lib.rs:110`）。
-NativeHttpHost 的 `openWebSocket` 打开原生 WebSocket 并转发打开、消息与关闭回调（`hosts/common/operit-host-native-http/src/lib.rs:160`）。
-NativeHttpHost 的 `closeWebSocket` 移除注册并置位取消信号（`hosts/common/operit-host-native-http/src/lib.rs:196`）。
-NativeHttpHost 的 `imageDelivery` 返回 `HttpImageDelivery::Bytes`（`hosts/common/operit-host-native-http/src/lib.rs:479`）。
+`NativeHttpHost` 持有字节流、WebSocket 与 HTTP 客户端三张注册表（`hosts/common/operit-host-native-http/src/lib.rs:41`）。
+`HttpClientPolicy` 由连接超时、读取超时、重定向、忽略证书与代理标识一个连接池（`hosts/common/operit-host-native-http/src/lib.rs:78`）。
+WebSocket 发送队列容量为 64（`hosts/common/operit-host-native-http/src/lib.rs:112`）。
+NativeHttpHost 的 `openWebSocket` 打开原生 WebSocket 并转发打开、消息与关闭回调（`hosts/common/operit-host-native-http/src/lib.rs:162`）。
+NativeHttpHost 的 `closeWebSocket` 移除注册并置位取消信号（`hosts/common/operit-host-native-http/src/lib.rs:198`）。
+NativeHttpHost 的 `imageDelivery` 返回 `HttpImageDelivery::Bytes`（`hosts/common/operit-host-native-http/src/lib.rs:481`）。
 NativeHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1686`）。
-NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件（`hosts/common/operit-host-native-http/src/lib.rs:484`）。
-downloadToFileAsync 写完临时文件后重命名发布到目标路径（`hosts/common/operit-host-native-http/src/lib.rs:541`）。
-downloadToFileAsync 失败时删除临时文件（`hosts/common/operit-host-native-http/src/lib.rs:550`）。
-NativeHttpHost 的 `downloadFiles` 批量下载多个文件并上报进度（`hosts/common/operit-host-native-http/src/lib.rs:496`）。
-批量下载的并发任务数（并行上限）取 `maxConcurrency` 与文件总数中较小者（`hosts/common/operit-host-native-http/src/lib.rs:704`）。
-断点续传时下载请求带 `RANGE` 头从已保留字节处继续（`hosts/common/operit-host-native-http/src/lib.rs:944`）。
-`validateContentRange` 校验续传响应的起始位置与总量（`hosts/common/operit-host-native-http/src/lib.rs:1114`）。
-`buildHttpStreamClient` 构建 Host 的流式 HTTP 客户端（`hosts/common/operit-host-native-http/src/lib.rs:835`）。
-流式 HTTP 客户端把 `ignoreSsl` 传给 `danger_accept_invalid_certs`（`hosts/common/operit-host-native-http/src/lib.rs:845`）。
-`NativeHttpServerHost` 由 `server` 子模块提供并在 http crate 入口重导出（`hosts/common/operit-host-native-http/src/lib.rs:13`）。
+NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件（`hosts/common/operit-host-native-http/src/lib.rs:486`）。
+downloadToFileAsync 写完临时文件后重命名发布到目标路径（`hosts/common/operit-host-native-http/src/lib.rs:543`）。
+downloadToFileAsync 失败时删除临时文件（`hosts/common/operit-host-native-http/src/lib.rs:552`）。
+NativeHttpHost 的 `downloadFiles` 批量下载多个文件并上报进度（`hosts/common/operit-host-native-http/src/lib.rs:498`）。
+批量下载的并发任务数（并行上限）取 `maxConcurrency` 与文件总数中较小者（`hosts/common/operit-host-native-http/src/lib.rs:706`）。
+断点续传时下载请求带 `RANGE` 头从已保留字节处继续（`hosts/common/operit-host-native-http/src/lib.rs:952`）。
+`validateContentRange` 校验续传响应的起始位置与总量（`hosts/common/operit-host-native-http/src/lib.rs:1122`）。
+`buildHttpStreamClient` 构建 Host 的流式 HTTP 客户端（`hosts/common/operit-host-native-http/src/lib.rs:837`）。
+流式 HTTP 客户端把 `ignoreSsl` 传给 `danger_accept_invalid_certs`（`hosts/common/operit-host-native-http/src/lib.rs:847`）。
+`NativeHttpServerHost` 由 `server` 子模块提供并在 http crate 入口重导出（`hosts/common/operit-host-native-http/src/lib.rs:15`）。
 
 ### 存储、归档暂存与 SQLite
 
 `NativeRuntimeStorageHost` 用 `runtimeRoot` 与 `workspaceRoot` 两个物理根构造（`hosts/common/operit-host-native-storage/src/lib.rs:22`）。
-NativeRuntimeStorageHost 的 `resolve` 把虚拟前缀映射到物理根，`runtime`/`data`/`local_workspaces` 三段路径先映射到 `localWorkspaceRootDir` 而非普通 runtime 根（`hosts/common/operit-host-native-storage/src/lib.rs:556`）。
-运行时存储路径必须以 `runtime/`、`workspaces/` 或 `secure/` 开头（`hosts/common/operit-host-native-storage/src/lib.rs:561`）。
-`managedRoot` 把 `workspaces`、三条 `runtime/data` 聊天目录与临时文件缓存目录 `RUNTIME_CLEAN_ON_EXIT_DIR_PATH`（runtime/temp/clean_on_exit）划为托管根（`hosts/common/operit-host-native-storage/src/lib.rs:569`）。
+NativeRuntimeStorageHost 的 `resolve` 把虚拟前缀映射到物理根，`runtime`/`data`/`local_workspaces` 三段路径先映射到 `localWorkspaceRootDir` 而非普通 runtime 根（`hosts/common/operit-host-native-storage/src/lib.rs:560`）。
+运行时存储路径必须以 `runtime/`、`workspaces/` 或 `secure/` 开头（`hosts/common/operit-host-native-storage/src/lib.rs:565`）。
+`managedRoot` 把 `workspaces`、三条 `runtime/data` 聊天目录与临时文件缓存目录 `RUNTIME_CLEAN_ON_EXIT_DIR_PATH`（runtime/temp/clean_on_exit）划为托管根（`hosts/common/operit-host-native-storage/src/lib.rs:573`）。
 NativeRuntimeStorageWriteSession 的 `commitInternal` 关闭文件后原子重命名发布（`hosts/common/operit-host-native-storage/src/lib.rs:36`）。
-`commit` 提交时强制设备刷盘，`commitFast` 提交时不强制刷盘（`hosts/common/operit-host-native-storage/src/lib.rs:83`）。
-`publishStagedFile` 先原子替换、同步时再同步父目录（`hosts/common/operit-host-native-storage/src/lib.rs:934`）。
-Windows 原子发布用 `MoveFileExW` 加 `MOVEFILE_REPLACE_EXISTING` 与 `MOVEFILE_WRITE_THROUGH`（`hosts/common/operit-host-native-storage/src/lib.rs:973`）。
-`ARCHIVE_STAGING_DIRECTORY_NAME` 的值是 `archive_staging`（`hosts/common/operit-host-native-storage/src/lib.rs:97`）。
-`stagingRootForRuntimeRoot` 把 staging 根放在运行时父目录下的 `ARCHIVE_STAGING_DIRECTORY_NAME` 命名空间（`hosts/common/operit-host-native-storage/src/lib.rs:196`）。
-遗留归档保留期为 7 天（`hosts/common/operit-host-native-storage/src/lib.rs:101`）。
-NativeArchiveStagingHost 的 `createArchive` 创建带声明字节长度的待上传归档（`hosts/common/operit-host-native-storage/src/lib.rs:387`）。
-NativeArchiveStagingHost 的 `appendArchive` 追加分块时不允许超过声明字节长度（`hosts/common/operit-host-native-storage/src/lib.rs:443`）。
-NativeArchiveStagingHost 的 `sealArchive` 校验实际长度等于声明长度后把上传文件重命名为密封文件（`hosts/common/operit-host-native-storage/src/lib.rs:477`）。
-NativeArchiveStagingHost 的 `writeExportArchive` 单块写入上限为 64 KiB（`hosts/common/operit-host-native-storage/src/lib.rs:398`）。
-NativeArchiveStagingHost 的 `archiveFileReference` 只对已密封归档返回文件引用（`hosts/common/operit-host-native-storage/src/lib.rs:425`）。
-NativeRuntimeStorageHost 的 `openSqliteDatabase` 在存储根下打开 SQLite 数据库（`hosts/common/operit-host-native-storage/src/lib.rs:1100`）。
-SQLite 事务用 `Immediate` 行为先占写锁再读（`hosts/common/operit-host-native-storage/src/lib.rs:1176`）。
+`commit` 提交时强制设备刷盘，`commitFast` 提交时不强制刷盘（`hosts/common/operit-host-native-storage/src/lib.rs:87`）。
+`publishStagedFile` 先原子替换、同步时再同步父目录（`hosts/common/operit-host-native-storage/src/lib.rs:938`）。
+Windows 原子发布用 `MoveFileExW` 加 `MOVEFILE_REPLACE_EXISTING` 与 `MOVEFILE_WRITE_THROUGH`（`hosts/common/operit-host-native-storage/src/lib.rs:977`）。
+`ARCHIVE_STAGING_DIRECTORY_NAME` 的值是 `archive_staging`（`hosts/common/operit-host-native-storage/src/lib.rs:101`）。
+`stagingRootForRuntimeRoot` 把 staging 根放在运行时父目录下的 `ARCHIVE_STAGING_DIRECTORY_NAME` 命名空间（`hosts/common/operit-host-native-storage/src/lib.rs:200`）。
+遗留归档保留期为 7 天（`hosts/common/operit-host-native-storage/src/lib.rs:105`）。
+NativeArchiveStagingHost 的 `createArchive` 创建带声明字节长度的待上传归档（`hosts/common/operit-host-native-storage/src/lib.rs:391`）。
+NativeArchiveStagingHost 的 `appendArchive` 追加分块时不允许超过声明字节长度（`hosts/common/operit-host-native-storage/src/lib.rs:447`）。
+NativeArchiveStagingHost 的 `sealArchive` 校验实际长度等于声明长度后把上传文件重命名为密封文件（`hosts/common/operit-host-native-storage/src/lib.rs:481`）。
+NativeArchiveStagingHost 的 `writeExportArchive` 单块写入上限为 64 KiB（`hosts/common/operit-host-native-storage/src/lib.rs:402`）。
+NativeArchiveStagingHost 的 `archiveFileReference` 只对已密封归档返回文件引用（`hosts/common/operit-host-native-storage/src/lib.rs:429`）。
+NativeRuntimeStorageHost 的 `openSqliteDatabase` 在存储根下打开 SQLite 数据库（`hosts/common/operit-host-native-storage/src/lib.rs:1104`）。
+SQLite 事务用 `Immediate` 行为先占写锁再读（`hosts/common/operit-host-native-storage/src/lib.rs:1184`）。
 `NativeFileSecretStore` 由 storage crate 从 `secrets` 子模块重导出（`hosts/common/operit-host-native-storage/src/lib.rs:3`）。
 
 ### 终端与托管运行时
@@ -281,11 +281,11 @@ operit-host-data-rescue 的 crate 文档称其为 `Native Host boundary for offl
 - `operit-host-native-common` — 聚合入口 crate（`hosts/common/operit-host-native-common/Cargo.toml:2`）
 - `PosixFileSystemHost` — 共享 POSIX 文件系统实现（`hosts/common/operit-host-native-filesystem/src/lib.rs:103`）
 - `NativeFileAppendHandle` — 共享追加写文件句柄（`hosts/common/operit-host-native-filesystem/src/lib.rs:36`）
-- `NativeHttpHost` — 共享 HTTP、WebSocket 与下载实现（`hosts/common/operit-host-native-http/src/lib.rs:39`）
-- `NativeHttpServerHost` — 共享 HTTP 服务端实现（`hosts/common/operit-host-native-http/src/lib.rs:13`）
-- `HttpClientPolicy` — HTTP 连接池策略标识（`hosts/common/operit-host-native-http/src/lib.rs:76`）
+- `NativeHttpHost` — 共享 HTTP、WebSocket 与下载实现（`hosts/common/operit-host-native-http/src/lib.rs:41`）
+- `NativeHttpServerHost` — 共享 HTTP 服务端实现（`hosts/common/operit-host-native-http/src/lib.rs:15`）
+- `HttpClientPolicy` — HTTP 连接池策略标识（`hosts/common/operit-host-native-http/src/lib.rs:78`）
 - `NativeRuntimeStorageHost` — 共享运行时存储实现（`hosts/common/operit-host-native-storage/src/lib.rs:22`）
-- `NativeArchiveStagingHost` — 共享归档暂存实现（`hosts/common/operit-host-native-storage/src/lib.rs:387`）
+- `NativeArchiveStagingHost` — 共享归档暂存实现（`hosts/common/operit-host-native-storage/src/lib.rs:391`）
 - `NativeFileSecretStore` — 共享文件密钥库实现（`hosts/common/operit-host-native-storage/src/lib.rs:3`）
 - `NativePtyTerminalHost` — `PtyHost<Posix>` 类型别名，共享 POSIX PTY 终端实现（`hosts/common/operit-host-native-terminal/src/lib.rs:52`）
 - `NativePtyShellCommand` — 显式 POSIX shell 配置（`hosts/common/operit-host-native-terminal/src/lib.rs:77`）
@@ -317,9 +317,9 @@ operit-host-data-rescue 的 crate 文档称其为 `Native Host boundary for offl
 1. 平台 Host 启用 feature，得到 operit-host-native-common 重导出的共享实现（`hosts/common/operit-host-native-common/src/lib.rs:41`）。
 2. Android 的 HTTP 实现内部持有 `operit_host_native_common::NativeHttpHost`，Android 侧见 [[host-android|Android Host]]（`hosts/android/src/http.rs:11`）。
 3. NativeHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1686`）。
-4. 连接池由 `HttpClientPolicy` 标识（`hosts/common/operit-host-native-http/src/lib.rs:76`）。
-5. NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件（`hosts/common/operit-host-native-http/src/lib.rs:484`）。
-6. downloadToFileAsync 写完临时文件后重命名发布到目标路径（`hosts/common/operit-host-native-http/src/lib.rs:541`）。
+4. 连接池由 `HttpClientPolicy` 标识（`hosts/common/operit-host-native-http/src/lib.rs:78`）。
+5. NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件（`hosts/common/operit-host-native-http/src/lib.rs:486`）。
+6. downloadToFileAsync 写完临时文件后重命名发布到目标路径（`hosts/common/operit-host-native-http/src/lib.rs:543`）。
 7. 托管运行时由 `TerminalManagedRuntimeProcess` 把终端 PTY 会话适配为 `ManagedRuntimeProcess`（`hosts/common/operit-host-native-common/src/ManagedRuntimePty.rs:29`）。
 8. 托管运行时 PTY 会话以 `MANAGED_RUNTIME_ROWS` 行、`MANAGED_RUNTIME_COLUMNS` 列创建（`hosts/common/operit-host-native-common/src/ManagedRuntimePty.rs:56`）。
 9. 托管运行时启动命令以 `stty -echo` 开头并打印就绪标记（`hosts/common/operit-host-native-common/src/ManagedRuntimePty.rs:276`）。

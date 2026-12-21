@@ -23,7 +23,7 @@ Android 运行时工具包的构建说明在 `BUILDING.md`。`tools/runtime/andr
 `arm64` — iOS 的 Rust 终端实现标识符。`tools/runtime/ios/README.md:13`
 `ios/build_arm64_runtime.sh` — 构建 iOS 的 ARM64 静态库。`tools/runtime/ios/README.md:9`
 `build.sh` — iOS 的 ARM64 构建脚本，负责 host、iOS device、iOS Simulator 与 XCFramework。`tools/runtime/linux/arm64/README.md:7`
-`liboperit_linux_terminal.so` — OpenHarmony 产品打包的内嵌 Linux 终端库，旧 QEMU-vroot 可执行文件已删除。`tools/build_scripts/build_flutter_ohos.py:409`
+`liboperit_linux_terminal.so` — OpenHarmony 产品打包的内嵌 Linux 终端库，旧 QEMU-vroot 可执行文件已删除。`tools/build_scripts/build_flutter_ohos.py:420`
 `build_rootfs_linux.sh` — OpenHarmony 与 iOS 共用的 Linux rootfs 构建脚本（ohos/ios 两种 profile）。`tools/runtime/ohos/build_alpine_rootfs_linux.sh:14`
 build_alpine_rootfs_linux.sh — OpenHarmony 的 Alpine rootfs 构建垫片，转发到共享的 `build_rootfs_linux.sh`。`tools/runtime/ohos/build_alpine_rootfs_linux.sh:14`
 `build_v86_runtime_wsl.sh` — Web 的 V86 运行时构建脚本。`tools/runtime/web/README.md:15`
@@ -35,8 +35,8 @@ OpenHarmony 的构建入口是垫片 build_alpine_rootfs_linux.sh，转发到共
 Web 的构建入口是 `build_v86_runtime_wsl.sh`。`tools/runtime/web/README.md:15`
 Android 产物去向是 `apps/flutter/app/android/app/src/main/jniLibs/<abi>/` 与 `apps/flutter/app/android/app/src/main/assets/android-runtime/<abi>/`。`tools/runtime/android/README.md:46`
 iOS 产物去向是 `Runner/arm64-rootfs.tar.gz`，导入持久的 ARM64 根目录。`tools/runtime/ios/README.md:10`
-OpenHarmony 构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:484`
-OpenHarmony 生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:502`
+OpenHarmony 构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:495`
+OpenHarmony 生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:513`
 Web 产物去向是 `apps/flutter/app/web/runtime/generated/v86/`，再发布到 R2。`tools/runtime/web/README.md:24`
 
 ## 核心机制
@@ -87,20 +87,20 @@ iOS 更广泛的运行时命令与当前限制见 ARM64 工具指南与运行时
 ### OpenHarmony：共享内嵌 Linux 运行时（旧 QEMU-vroot 工具包已删除）
 
 OpenHarmony 的旧 QEMU-vroot 工具包已删除，tools/runtime/ohos/ 只剩 build_alpine_rootfs_linux.sh 转发垫片，转发到共享的 `build_rootfs_linux.sh` 构建 rootfs，产品构建走共享内嵌 Linux 运行时。`tools/runtime/ohos/build_alpine_rootfs_linux.sh:14`
-OpenHarmony 旧工具包的 QEMU-vroot 可执行文件 qemu-harmonix-aarch64 已随工具包删除，产品打包的是 `liboperit_linux_terminal.so` 等内嵌 Linux 终端库。`tools/build_scripts/build_flutter_ohos.py:409`
+OpenHarmony 旧工具包的 QEMU-vroot 可执行文件 qemu-harmonix-aarch64 已随工具包删除，产品打包的是 `liboperit_linux_terminal.so` 等内嵌 Linux 终端库。`tools/build_scripts/build_flutter_ohos.py:420`
 OpenHarmony 旧工具包的 HNP 包已删除，终端打包改用小型 Alpine rootfs，选定的 Linux 运行时与带校验和的 rootfs 打包到 `resources/rawfile/ohos-linux/`。`tools/build_scripts/README.md:202`
 OpenHarmony 的 Alpine rootfs 由共享 Linux 工具按 ohos profile 构建完整归档，不再产出离线 APK 仓库；垫片输出仍写到 rawfile/ohos-vroot/ 下的 `alpine-minirootfs-3.23.8-aarch64.tar.gz`。`tools/runtime/ohos/build_alpine_rootfs_linux.sh:12` `tools/runtime/alpine-rootfs.json:7`
 OpenHarmony 的 rootfs（ohos profile）预装 bash、python3、nodejs（Node.js 24）、npm、uv、pnpm、证书、Poppler、Tesseract 与字体，在构建 rootfs 时装进完整归档，不再由终端属主在设备上 apk 安装；curl、Git、SSH 等构建工具不在默认包内，需要时在 guest 内用 apk 安装。`tools/runtime/linux/build_rootfs_linux.sh:65`
 OpenHarmony 已安装 rootfs 只核对来源校验和，不一致时报错并保留用户数据，不做软件包升级替换。`hosts/ohos/src/terminal.rs:78`
-OpenHarmony 构建把校验过的 rootfs 归档复制为 rawfile 下的 `rootfs.tar.gz` 并写出其 SHA-256 校验和文件。`tools/build_scripts/build_flutter_ohos.py:503`
+OpenHarmony 构建把校验过的 rootfs 归档复制为 rawfile 下的 `rootfs.tar.gz` 并写出其 SHA-256 校验和文件。`tools/build_scripts/build_flutter_ohos.py:514`
 OpenHarmony 的 rootfs 解压在首次使用终端时一次性发生，先解到暂存临时目录再整体改名为安装目录，不再有设备端软件包安装。`hosts/ohos/src/terminal.rs:86`
 OpenHarmony guest DNS 经 `OPERIT_LINUX_RESOLVER` 指向宿主 asset 目录的 resolv.conf。`hosts/ohos/src/terminal.rs:598`
 OpenHarmony 的 OCR 与 PDF 预览经同一内嵌 Linux 终端环境执行。`hosts/ohos/src/documents.rs:23`
-OpenHarmony 构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:484`
-OpenHarmony 生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:502`
+OpenHarmony 构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:495`
+OpenHarmony 生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:513`
 OpenHarmony 的 rawfile/ohos-vroot/ 与 rawfile/ohos-linux/ 都是构建输出目录，被 Git 忽略。`.gitignore:181`
 OpenHarmony 的 rootfs 在 Linux 上以 root 身份构建，非 root 或非 Linux 时构建脚本直接报错退出。`tools/runtime/linux/build_rootfs_linux.sh:7`
-OpenHarmony 构建的 SDK 目录由 `ohos_sdk_dir()` 从工程 local.properties 的 hwsdk.dir 读取，不再向 HNP 构建脚本传 OHOS_SDK_HOME。`tools/build_scripts/build_flutter_ohos.py:1084`
+OpenHarmony 构建的 SDK 目录由 `ohos_sdk_dir()` 从工程 local.properties 的 hwsdk.dir 读取，不再向 HNP 构建脚本传 OHOS_SDK_HOME。`tools/build_scripts/build_flutter_ohos.py:1020`
 OpenHarmony 的 build_alpine_rootfs_linux.sh 转发到的共享构建器要求以 root 身份在 Linux 上运行。`tools/runtime/linux/build_rootfs_linux.sh:7`
 OpenHarmony 的 ohos profile rootfs 固定 tessdata_fast 提交 `65727574dfcd264acbb0c3e07860e4e9e9b22185` 的五种 OCR 模型（eng、chi_sim、chi_tra、jpn、kor），逐个校验 SHA-256 后装入 usr/share/tessdata。`tools/runtime/linux/build_rootfs_linux.sh:91`
 OpenHarmony 的 tessdata_fast 模型随附 LICENSE，构建时校验其 SHA-256 后装入 usr/share/licenses/tessdata-fast/。`tools/runtime/linux/build_rootfs_linux.sh:108`
@@ -160,11 +160,11 @@ iOS、OpenHarmony、Web 三个目录下不存在 BUILDING.md，核验方法见 #
 `Runner/arm64-rootfs.tar.gz` — iOS 导入持久 ARM64 根目录的归档。`tools/runtime/ios/README.md:10`
 `run_arm64_simulator_smoke.py` — iOS 的 ARM64 模拟器冒烟测试。`tools/runtime/ios/README.md:20`
 `build.sh` — iOS 的 ARM64 构建脚本。`tools/runtime/linux/arm64/README.md:7`
-`liboperit_linux_terminal.so` — OpenHarmony 产品打包的内嵌 Linux 终端库，旧 QEMU-vroot 可执行文件已删除。`tools/build_scripts/build_flutter_ohos.py:409`
+`liboperit_linux_terminal.so` — OpenHarmony 产品打包的内嵌 Linux 终端库，旧 QEMU-vroot 可执行文件已删除。`tools/build_scripts/build_flutter_ohos.py:420`
 `build_rootfs_linux.sh` — OpenHarmony 与 iOS 共用的 Linux rootfs 构建脚本（ohos/ios 两种 profile）。`tools/runtime/ohos/build_alpine_rootfs_linux.sh:14`
 build_alpine_rootfs_linux.sh — OpenHarmony 的 Alpine rootfs 构建垫片，转发到共享的 `build_rootfs_linux.sh`。`tools/runtime/ohos/build_alpine_rootfs_linux.sh:14`
 test_ohos_rootfs.sh — OpenHarmony 的 ARM64 rootfs 集成检查脚本，要求 root 与 `qemu-user`。`tools/runtime/linux/test_ohos_rootfs.sh:9`
-`ohos_sdk_dir()` — 从工程 local.properties 的 hwsdk.dir 读取 OpenHarmony SDK 目录。`tools/build_scripts/build_flutter_ohos.py:1084`
+`ohos_sdk_dir()` — 从工程 local.properties 的 hwsdk.dir 读取 OpenHarmony SDK 目录。`tools/build_scripts/build_flutter_ohos.py:1020`
 `build_v86_runtime_wsl.sh` — Web 的 V86 运行时构建脚本。`tools/runtime/web/README.md:15`
 `publish_v86_runtime_r2.py` — Web 的 V86 运行时发布脚本。`tools/runtime/web/README.md:26`
 `publish_v86_runtime_r2_fedora.sh` — Web 的 V86 运行时 Fedora 发布脚本。`tools/runtime/web/README.md:41`
@@ -183,8 +183,8 @@ iOS：Flutter Runner 通过 `ios/build_arm64_runtime.sh` 构建 ARM64 静态库�
 iOS：原生桥接提供真实 PTY、流式输出、中断、窗口尺寸、共享宿主目录与 shell 会话。`tools/runtime/ios/README.md:11`
 iOS：在已启动的 ARM64 模拟器上运行 `python3 tools/tests/run_arm64_simulator_smoke.py`，演练生产安装器与桥接。`tools/runtime/ios/README.md:20`
 OpenHarmony：垫片 build_alpine_rootfs_linux.sh 以 root 身份转发到共享的 `build_rootfs_linux.sh` 构建 rootfs。`tools/runtime/ohos/build_alpine_rootfs_linux.sh:14`
-OpenHarmony：构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:484`
-OpenHarmony：生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:502`
+OpenHarmony：构建把 `liboperit_linux_terminal.so` 复制到 entry/libs 下对应 ABI 目录。`tools/build_scripts/build_flutter_ohos.py:495`
+OpenHarmony：生成的 rootfs 归档复制到 apps/flutter/app/ohos/entry/src/main/resources/rawfile/ohos-linux/。`tools/build_scripts/build_flutter_ohos.py:513`
 OpenHarmony：rootfs 解压在首次使用终端时一次性发生，先解到暂存临时目录再整体改名为安装目录，不再有设备端软件包安装。`hosts/ohos/src/terminal.rs:86`
 OpenHarmony：OCR 与 PDF 预览经同一内嵌 Linux 终端环境执行。`hosts/ohos/src/documents.rs:23`
 Web：`build_v86_runtime_wsl.sh` 在 Fedora WSL 构建。`tools/runtime/web/README.md:15`

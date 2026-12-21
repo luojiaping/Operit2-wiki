@@ -369,35 +369,35 @@
   },
   {
     "fact": "`ConversationService` 绑定一个 Provider 运行时上下文（`runtime_context`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:126"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:123"
   },
   {
     "fact": "prepare_conversation_history 先跑 `before_prepare_history` 钩子再组装历史（`dispatch_prompt_history_hooks`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:146"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:143"
   },
   {
     "fact": "历史里没有 `SYSTEM` 轮次时才注入系统提示（`PromptTurnKind::SYSTEM`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:161"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:158"
   },
   {
     "fact": "系统提示后追加用户偏好文本（`USER.md:` 段），除非配置禁用了用户偏好描述（`disable_user_preference_description`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:867"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:779"
   },
   {
     "fact": "系统提示里的 `{{aiName}}` 与 `{aiName}` 占位符替换为 AI 名称",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:875"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:787"
   },
   {
     "fact": "prepare_conversation_history 不再归一化工具标记，历史轮次原样克隆进准备结果（`prepared_history`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:179"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:176"
   },
   {
     "fact": "准备完再跑 `after_prepare_history` 钩子，返回钩子处理后的历史",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:182"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:179"
   },
   {
     "fact": "工具标记归一化已删除，结构化 part 直达供应商边界（`prepared_history`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:179"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:176"
   },
   {
     "fact": "助手消息整条 parts 原样进入一个 `ASSISTANT` 轮次（`assistantPromptTurnsFromParts`）",
@@ -420,56 +420,56 @@
     "ref": "core/crates/provider/services/src/chat/llmprovider/StructuredToolCallBridge.rs:46"
   },
   {
-    "fact": "总结用 `SUMMARY` 功能的模型配置与服务（`getModelConfigForFunction`、`getServiceForFunction`、`FunctionType::SUMMARY`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:267"
+    "fact": "总结用 `SUMMARY` 功能的模型配置与服务（`getModelConfigForFunction`、`FunctionType::SUMMARY`，服务经 getServiceForFunction 取）",
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:208"
   },
   {
     "fact": "总结生成先跑 `before_prepare_summary_prompt` 钩子",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:301"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:247"
   },
   {
     "fact": "总结发送前跑 `before_send_to_model` 钩子",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:330"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:276"
   },
   {
     "fact": "总结生成后跑 `after_generate_summary` 钩子",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:411"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:357"
   },
   {
     "fact": "总结请求带上会话的可用工具（`available_tools`），内容含工具调用时报错",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:373"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:319"
   },
   {
     "fact": "总结流经 `collect_response_text_observed` 收完并校验响应完整",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:381"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:327"
   },
   {
     "fact": "空总结通不过 `validateSummaryContent` 校验，返回带摘要模型名的 `EmptySummary` 错误",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:760"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:706"
   },
   {
     "fact": "总结的 token 用量在拿到服务端上报用量时才写回 Provider 模型（`updateTokensForProviderModel`），取上报的输入、计费输出与缓存输入 token",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:444"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:390"
   },
   {
     "fact": "总结请求按 `SUMMARY_GENERATION` 来源记用量统计（`recordProviderModelRequest`、`UsageRequestSource::SUMMARY_GENERATION`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:461"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:407"
   },
   {
     "fact": "总结提示由 buildSummaryPreparedHistory 按系统提示、历史、总结提问三段组装（`PromptTurnKind::SYSTEM`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:750"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:696"
   },
   {
     "fact": "会话标题由 generateConversationTitle 用标题生成功能的模型以流式请求生成（原为非流式，现 `stream: true`，用量记录同步为 true）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:536"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:482"
   },
   {
     "fact": "生成的会话标题经 `sanitizeConversationTitle` 清理：取首个非空行、去 Markdown 标记与控制字符、空白折叠，不再截到 40 字符",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:819"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:731"
   },
   {
-    "fact": "附件相对路径改写只处理用户轮次（`PromptTurnKind::USER`）",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:198"
+    "fact": "附件相对路径改写（`use_relative_attachment_paths`，已由 ConversationService 迁至 enhance/AttachmentPaths.rs）只处理用户轮次（`PromptTurnKind::USER`）",
+    "ref": "core/crates/provider/services/src/chat/enhance/AttachmentPaths.rs:10"
   },
   {
     "fact": "提示历史里工具元数据的暴露由 `SystemPromptOptions` 的 `permission_mode` 与 `tool_visibility` 控制，`getSystemPrompt` 仅当 `permission_mode` 非 `Disabled` 且 `tool_visibility` 的 `use_package` 未显式关闭时才写入包系统段。",

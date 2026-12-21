@@ -211,8 +211,8 @@ synchronizedChatId 只在 CHAT_SYNC_DOMAIN 下返回聊天 id；message 实体�
 ### 扩展、市场与主题预览
 
 getExtensionCatalogSnapshot 返回一份归一化本地扩展目录快照（`core/crates/runtime/application/src/core/application/OperitApplication.rs:637`）。
-getExtensionScopes 按 kind 分 package 与 skill 等类别处理（`core/crates/runtime/application/src/core/application/ExtensionCatalogSupport.rs:487`）。
-getExtensionScopes 对 package、skill、mcp、a2a 之外的 kind 返回 Unknown extension kind 错误（`core/crates/runtime/application/src/core/application/ExtensionCatalogSupport.rs:503`）。
+getExtensionScopes 按 kind 分 package 与 skill 等类别处理（`core/crates/runtime/application/src/core/application/ExtensionCatalogSupport.rs:493`）。
+getExtensionScopes 对 package、skill、mcp、a2a 之外的 kind 返回 Unknown extension kind 错误（`core/crates/runtime/application/src/core/application/ExtensionCatalogSupport.rs:509`）。
 extensionCatalogRevisionFlow 观测本地操作与设备空间同步带来的扩展目录变更（`core/crates/runtime/application/src/core/application/OperitApplication.rs:630`）。
 checkExtensionCatalogUpdates 把已安装市场条目与最新发布版本对照检查（`core/crates/runtime/application/src/core/application/OperitApplication.rs:645`）。
 deleteExtensionCatalogDiagnostic 在重新设计的卡片确认后删除一条包管理器诊断（`core/crates/runtime/application/src/core/application/OperitApplication.rs:654`）。
@@ -227,10 +227,10 @@ deleteA2A 删除 A2A 安装并移除其包工具（`core/crates/runtime/applicat
 invokeA2A 执行已安装包的工具所用的同一批 A2A 操作（`core/crates/runtime/application/src/core/application/OperitApplication.rs:616`）。
 getInstalledMarketVersions 返回仍已安装插件的市场条目与版本标记（`core/crates/runtime/application/src/core/application/OperitApplication.rs:737`）。
 installMarketEntry 安装市场条目并把成功安装的版本持久化进 Core（`core/crates/runtime/application/src/core/application/OperitApplication.rs:743`）。
-installMarketArtifact 拒绝含 / 或 \ 或不是纯文件名的文件名（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:189`）。
-installMarketArtifact 要求 SHA-256 为 64 位十六进制字符，输入先统一转小写再校验（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:195`）。
-installMarketArtifact 先调用 prepareMarketArtifactDownload 准备下载目标（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:200`）。
-installMarketArtifact 下载产物文件后以归一化 SHA-256 登记产物文件（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:205`）。
+installMarketArtifact 拒绝含 / 或 \ 或不是纯文件名的文件名（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:190`）。
+installMarketArtifact 要求 SHA-256 为 64 位十六进制字符，输入先统一转小写再校验（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:196`）。
+installMarketArtifact 先调用 prepareMarketArtifactDownload 准备下载目标（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:201`）。
+installMarketArtifact 下载产物文件后以归一化 SHA-256 登记产物文件（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:206`）。
 checkApplicationUpdate 使用 ApplicationUpdateManager 与 systemOperationHost 检查应用更新（`core/crates/runtime/application/src/core/application/OperitApplication.rs:900`）。
 applicationUpdateProgressFlow 观测 Host 下载进度而不暴露 URL 或原生文件路径（`core/crates/runtime/application/src/core/application/OperitApplication.rs:909`）。
 downloadApplicationUpdate 下载选定版本并返回不透明原生回执（`core/crates/runtime/application/src/core/application/OperitApplication.rs:919`）。

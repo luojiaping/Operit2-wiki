@@ -177,7 +177,7 @@
  },
  {
   "fact": "完整明暗配色作为可选的 `themePaletteJson` 外观字段保存，用户重新选择配色时清除完整配色，使用原有种子配色逻辑",
-  "ref": "apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:637"
+  "ref": "apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:660"
  },
  {
   "fact": "配置和复制后的资源沿用原有 Space 同步",
@@ -185,7 +185,7 @@
  },
  {
   "fact": "后续渲染读取配置与外观资源，不再依赖来源插件是否安装，也不会随来源模板更新而改写配置",
-  "ref": "apps/flutter/app/lib/ui/theme/OperitTheme.dart:1108"
+  "ref": "apps/flutter/app/lib/ui/theme/OperitTheme.dart:1122"
  },
  {
   "fact": "主题没有独立主题库、共享模板选择、只读锁定、主题专用卸载约束或模板恢复页面",
@@ -201,7 +201,7 @@
  },
  {
   "fact": "配色、字体或外观偏好无法准备时，客户端仍展示明确错误及“重试”“重置外观”操作，重试读取原有值；重置只由用户点击触发，保留头像与已保存配置，并显式选中自定义外观，运行时的临时图层回退不会自动改写保存值",
-  "ref": "apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:790"
+  "ref": "apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:819"
  },
  {
   "fact": "应用旧版配置时清除其没有声明的新增外观字段，避免沿用此前模板的输入框样式",
@@ -377,7 +377,7 @@
  },
  {
   "fact": "九宫格四角保留，上下边、左右边及中间区域按所选模式分别平铺或拉伸",
-  "ref": "apps/flutter/packages/operit_ui/lib/src/render/bubble_surface.dart:286"
+  "ref": "apps/flutter/packages/operit_ui/lib/src/render/bubble_surface.dart:299"
  },
  {
   "fact": "裁切、九宫格、缩放分为独立页签，参数两列排布，原图不随参数滚走",

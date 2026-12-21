@@ -112,18 +112,18 @@ date: 2026-11-11
 - `maxContentBytes` 只控制可选的内联 Base64 内容，未请求内联内容时同样返回可读取的 VFS 文件。`apps/flutter/app/lib/core/host/ComposeDslFilePickerService.dart:256`
 - 选中的目录保留平台适配器提供的授权后端，通过挂载目录注册为 /virtual/{namespace}/{kind}/{id}。`apps/flutter/app/lib/core/host/ComposeDslFilePickerStorage.dart:53`
 - Rust host 出口把选中的目录注册为挂载并返回其 VFS 挂载根，注册时校验命名空间与后端根。`core/crates/runtime/application/src/services/FileSelectionService.rs:102`
-- 聊天工作区中使用「选择本机文件夹」时，Android 打开系统 SAF 文档树选择器（Android）。`apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:409`
+- 聊天工作区中使用「选择本机文件夹」时，Android 打开系统 SAF 文档树选择器（Android）。`apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:411`
 - Android 文档树挂载形如 /virtual/android/documents/{mount-id}/，其下文件如 /virtual/android/documents/{mount-id}/src/main.py（Android）。`core/crates/foundation/vfs/src/MountRegistry.rs:277`
-- 不把 `content://` URI 强行转换为物理路径，也不依赖提供者的 authority 或文档 ID 格式（Android）。`apps/flutter/app/android/app/src/androidTest/kotlin/app/operit/OperitOpenFileProviderTest.kt:153`
+- 不把 `content://` URI 强行转换为物理路径，也不依赖提供者的 authority 或文档 ID 格式（Android）。`apps/flutter/app/android/app/src/androidTest/kotlin/app/operit/OperitOpenFileProviderTest.kt:151`
 - 挂载记录按当前运行时身份保存在 `config/vfs_mounts.json` 中，重启后仍需提供者存在且授权有效（Android）。`core/crates/foundation/vfs/src/MountRegistry.rs:65`
-- 授权撤销、只读树及提供者错误会作为文件操作错误返回（Android）。`apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:382`
-- Android 文档树支持列目录、元数据、文本/二进制读写、创建目录、删除、复制/移动、查找、内容搜索及 ZIP 压缩/解压（Android）。`apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:212`
-- Android 文档树的实际写入能力取决于提供者权限（Android）。`apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:382`
-- Android 文档树的移动通过复制后删除完成，不保证原子性，删除挂载根目录被禁止（Android）。`apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:218`
+- 授权撤销、只读树及提供者错误会作为文件操作错误返回（Android）。`apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:399`
+- Android 文档树支持列目录、元数据、文本/二进制读写、创建目录、删除、复制/移动、查找、内容搜索及 ZIP 压缩/解压（Android）。`apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:217`
+- Android 文档树的实际写入能力取决于提供者权限（Android）。`apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:399`
+- Android 文档树的移动通过复制后删除完成，不保证原子性，删除挂载根目录被禁止（Android）。`apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:223`
 - `/virtual/android/root/` 映射到 `/`，`/virtual/android/root/data/` 映射到 `/data/`（Android）。`core/crates/foundation/vfs/src/PathMapper.rs:1199`
-- `/virtual/android/root` 是路径映射，不是提权或内核挂载（Android）。`hosts/android/src/terminal.rs:2710`
-- 经 `/virtual/android/root` 的访问仍受 Android 的 UID、SELinux 与已有权限限制（Android）。`hosts/android/src/terminal.rs:2710`
-- 访问 Termux 私有目录应使用其授权的 SAF 文档树，不能靠 `/virtual/android/root` 绕过权限（Android）。`hosts/android/src/terminal.rs:2710`
+- `/virtual/android/root` 是路径映射，不是提权或内核挂载（Android）。`hosts/android/src/terminal.rs:2673`
+- 经 `/virtual/android/root` 的访问仍受 Android 的 UID、SELinux 与已有权限限制（Android）。`hosts/android/src/terminal.rs:2673`
+- 访问 Termux 私有目录应使用其授权的 SAF 文档树，不能靠 `/virtual/android/root` 绕过权限（Android）。`hosts/android/src/terminal.rs:2673`
 - 终端在执行设备校验工作区归属后，将本机 VFS 地址及后端定位符交给选定终端的 `mountWorkingDirectory` Host 契约；Android document 挂载保留 /virtual/android/documents/{mount-id} 及 /mnt 别名，所有提供者统一通过 SAF 操作桥接，不解析 URI、卷 ID 或原生目录。`hosts/android/src/terminal.rs:428`
 - 每次目录及路径操作均重新校验 SAF 授权，只读授权、撤销授权与提供者错误直接返回；OCR 等要求原生文件路径的调用仍会拒绝文档资源定位符。`core/crates/foundation/vfs/src/PathMapper.rs:63`
 - 测试经 `storageLocationPath` 把临时目录解析为当前 host 挂载根下的 VFS 路径，写入后断言 `fileInfo` 回显同一路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:1021`
@@ -197,14 +197,14 @@ date: 2026-11-11
 8. 元数据回映：VisualFileSystem 的 `fileInfo` 把宿主返回元数据的 `path` 改写为解析出的 `vfsPath`。`core/crates/foundation/vfs/src/VisualFileSystem.rs:441`
 9. Host 文件选择：选中的文件经 Flutter `XFile` 分块读取、经运行时写入宿主写入私有暂存文件，字节数验证通过并提交后才返回 /operitapp/data/temp/clean_on_exit/file_picker/{id}/{name}。`apps/flutter/app/lib/core/host/ComposeDslFilePickerService.dart:297`
 10. 目录选择：选中的目录保留平台适配器提供的授权后端，通过挂载目录注册为 /virtual/{namespace}/{kind}/{id}。`apps/flutter/app/lib/core/host/ComposeDslFilePickerStorage.dart:53`
-11. Android 文档树：聊天工作区中使用「选择本机文件夹」时，Android 打开系统 SAF 文档树选择器。`apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:409`
+11. Android 文档树：聊天工作区中使用「选择本机文件夹」时，Android 打开系统 SAF 文档树选择器。`apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:411`
 12. Android 文档树挂载形如 /virtual/android/documents/{mount-id}/，其下文件如 /virtual/android/documents/{mount-id}/src/main.py。`core/crates/foundation/vfs/src/MountRegistry.rs:277`
 13. 通用挂载：storage mounts 的 `add` 子命令以 namespace、backend、root、name 四个参数添加挂载，如 /virtual/local/folders native /absolute/project Project 添加原生目录挂载。`core/crates/command/core/src/commands/storage.rs:43`
 
 ## 来源
 
 - `core/crates/foundation/vfs/src/VisualFileSystem.rs`（1038 行）
-- `core/crates/foundation/vfs/src/PathMapper.rs`（1452 行）
+- `core/crates/foundation/vfs/src/PathMapper.rs`（1458 行）
 - `core/crates/foundation/vfs/src/MountRegistry.rs`（330 行）
 - `core/crates/foundation/host-api/src/HostManager.rs`（711 行）
 - `core/crates/tool/services/build_support/native_filesystem.rs`（322 行）
@@ -214,6 +214,6 @@ date: 2026-11-11
 - `core/crates/command/core/src/commands/storage.rs`（248 行）
 - `apps/flutter/app/lib/core/host/ComposeDslFilePickerService.dart`（364 行）
 - `apps/flutter/app/lib/core/host/ComposeDslFilePickerStorage.dart`（62 行）
-- `apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart`（426 行）
-- `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt`（635 行）
-- `hosts/android/src/terminal.rs`（2957 行）
+- `apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart`（429 行）
+- `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt`（652 行）
+- `hosts/android/src/terminal.rs`（2926 行）

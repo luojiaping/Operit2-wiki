@@ -2,7 +2,7 @@
 title: Provider——服务聚合
 module: core
 platforms: [all]
-sources: 8
+sources: 9
 date: 2026-11-11
 ---
 
@@ -14,8 +14,8 @@ date: 2026-11-11
 - README 宣称的目标布局是把 services 拆成 `contracts`、`llm`、`chat`、`media`、`memory`、`market` 六个 crate，该拆分是目标不是现状。（core/crates/provider/README.md:14）
 - 现状仍是单一 services crate，含 `chat`、`market`、`runtime_support`、`stt`、`tts` 五个公开模块。（core/crates/provider/services/src/lib.rs:3）
 - STT、TTS、market 都挂在 services crate 的顶层模块下，与 `chat`、`runtime_support` 并列。（core/crates/provider/services/src/lib.rs:3）
-- 本页讲三层：`AIService` 定义供应商接口，ClaudeProvider 是 Anthropic 协议的适配器实现，`EnhancedAIService` 编排对话、工具轮次与 token 用量，ProviderRuntimeSupport 把运行时能力交给 Provider 代码。（core/crates/provider/services/src/chat/EnhancedAIService.rs:87）
-- 本页定位见 [[intro-overview|Operit2 是什么]]；对话在节点间交接时经 `resume` 恢复，见 [[arch-routing|路由与转发]]。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1783）
+- 本页讲三层：`AIService` 定义供应商接口，ClaudeProvider 是 Anthropic 协议的适配器实现，`EnhancedAIService` 编排对话、工具轮次与 token 用量，ProviderRuntimeSupport 把运行时能力交给 Provider 代码。（core/crates/provider/services/src/chat/EnhancedAIService.rs:83）
+- 本页定位见 [[intro-overview|Operit2 是什么]]；对话在节点间交接时经 `resume` 恢复，见 [[arch-routing|路由与转发]]。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1616）
 
 ## AI 速览
 
@@ -25,20 +25,20 @@ date: 2026-11-11
 - `AiServiceError` — 供应商共享的错误类型。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:98）
 - `SharedAiResponseStream` — 供应商结构化响应事件流（`AiResponseEvent`）。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:8）
 - `ClaudeProvider` — Anthropic 协议的供应商适配器。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:33）
-- `EnhancedAIService` — 对话编排服务。（core/crates/provider/services/src/chat/EnhancedAIService.rs:87）
-- `MessageCancellationToken` — 每轮发送的取消门。（core/crates/provider/services/src/chat/EnhancedAIService.rs:229）
-- `ChatGuidanceInbox` — 轮次间传递用户指导的收件箱。（core/crates/provider/services/src/chat/EnhancedAIService.rs:275）
-- `SendMessageOptions` — 一次发送的全部控制参数。（core/crates/provider/services/src/chat/EnhancedAIService.rs:360）
-- `SendMessageLifecycleStage` — 发送全流程的 23 个阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:563）
-- `SendMessageRuntime` — 一次发送的运行时上下文。（core/crates/provider/services/src/chat/EnhancedAIService.rs:600）
+- `EnhancedAIService` — 对话编排服务。（core/crates/provider/services/src/chat/EnhancedAIService.rs:83）
+- `MessageCancellationToken` — 每轮发送的取消门。（core/crates/provider/services/src/chat/EnhancedAIService.rs:208）
+- `ChatGuidanceInbox` — 轮次间传递用户指导的收件箱。（core/crates/provider/services/src/chat/EnhancedAIService.rs:254）
+- `SendMessageOptions` — 一次发送的全部控制参数。（core/crates/provider/services/src/chat/EnhancedAIService.rs:339）
+- `prepareSendRequest` — 发送前准备：历史、工具、提示词定稿与窗口估算。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1787）
+- `SendMessageRuntime` — 一次发送的运行时上下文。（core/crates/provider/services/src/chat/EnhancedAIService.rs:508）
 - `ProviderRuntimeSupport` — Provider 代码向运行时索取能力的 trait。（core/crates/provider/services/src/runtime_support.rs:291）
 - `ProviderRuntimeContext` — 持有 `ProviderRuntimeSupport` 实现的上下文。（core/crates/provider/services/src/runtime_support.rs:440）
 - `ChatConfigurationResult` — 一次执行的参与者档案与执行快照。（core/crates/provider/services/src/runtime_support.rs:228）
 - `ChatConfigurationRequest` — 解析聊天配置的请求。（core/crates/provider/services/src/runtime_support.rs:69）
 - `ChatConfigurationPurpose` — Display 与 Execution 两种配置目的。（core/crates/provider/services/src/runtime_support.rs:58）
 - `ProviderFunctionModelBinding` — providerId 与 modelId 的绑定。（core/crates/provider/services/src/runtime_support.rs:23）
-- 主入口：EnhancedAIService 的 `sendMessage` — 用户消息经提示词、供应商、工具循环发送。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1674）
-- 数据流向：用户消息 → 对话历史准备 → 提示词定稿 → 请求窗口估算 → 模型请求 → 响应流收集 → 工具调用提取 → 工具执行 → 工具结果续轮 → 回复定稿。（core/crates/provider/services/src/chat/EnhancedAIService.rs:563）
+- 主入口：EnhancedAIService 的 `sendMessage` — 用户消息经提示词、供应商、工具循环发送。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1507）
+- 数据流向：用户消息 → 对话历史准备 → 提示词定稿 → 请求窗口估算 → 模型请求 → 响应流收集 → 工具调用提取 → 工具执行 → 工具结果续轮 → 回复定稿。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1937）
 
 ## 核心机制
 
@@ -84,9 +84,9 @@ date: 2026-11-11
 - SYSTEM 轮拼进 `system` 提示词，SUMMARY、SWITCH 与 USER 轮映射为 user 角色消息。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:339）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:348）
 - ASSISTANT 与 TOOL_CALL 轮映射为 assistant 角色消息，`enable_tool_call` 为真时 `build_serialized_history` 内联把未标 `incomplete` 的 `ToolCall` part 转为 `tool_use` 块。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:348）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:351）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:339）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:366）
 - TOOL_RESULT 轮映射为 user 角色消息，`enable_tool_call` 为真时 `ToolResult` part 内联转为 `tool_result` 块，`is_error` 由 part 的 `status` 属性是否不为 `success` 决定。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:348）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:351）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:370）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:372）
-- 未配对工具调用不再补造 tool_result：发送前 `prepare_history` 把无配对结果的调用标为 `incomplete`，跨 `is_tool_history_boundary` 的 USER、SYSTEM、SUMMARY、SWITCH 上下文边界时同样失效；`validate_history` 对仍未终结的配对返回错误。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:270）（core/crates/provider/services/src/chat/llmprovider/AIService.rs:271）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:100）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:16）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:25）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:172）
+- 未配对工具调用不再补造 tool_result：发送前 `prepare_history` 把无配对结果的调用标为 `incomplete`，跨 `is_tool_history_boundary` 的 USER、SYSTEM、SUMMARY、SWITCH 上下文边界时同样失效；`validate_history` 对仍未终结的配对返回错误。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:270）（core/crates/provider/services/src/chat/llmprovider/AIService.rs:271）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:96）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:16）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:25）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:170）
 - `tool_result` 块的 `tool_use_id` 原样取 part 的 `toolCallId`、不再清洗，无 id 时返回错误。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:371）
-- 历史末尾未配对调用同样在发送前被标 `incomplete` 并排除，不再追加 user 消息。（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:170）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:172）
+- 历史末尾未配对调用同样在发送前被标 `incomplete` 并排除，不再追加 user 消息。（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:168）（core/crates/provider/services/src/chat/llmprovider/ProviderResponse.rs:170）
 - `system` 提示词为空时 `system` 字段为 Null，否则为单个 text 块数组。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:384）
 - `apply_stable_cache_breakpoints` 按策略生成 `cache_control`：`OneHour` 带 ttl 为 `"1h"`，其余启用策略只有 type 为 ephemeral；`Disabled` 时不补任何自动断点。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:389）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:395）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:398）
 - `apply_stable_cache_breakpoints` 给 `tools` 与 `system` 数组的最后一个块补 `cache_control`；但请求顶层或任一内容块已有 `cache_control` 时整组自动断点都不补，已有的不被覆盖。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:389）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:390）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:402）
@@ -125,100 +125,100 @@ date: 2026-11-11
 
 ### EnhancedAIService：对话编排
 
-- `EnhancedAIService` 持有 `multi_service_manager`、`conversation_service`、`tool_handler`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:92）
-- `EnhancedAIService` 持有 `provider_runtime_context` 与共享状态 `shared_state`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:87）（core/crates/provider/services/src/chat/EnhancedAIService.rs:98）
-- 共享状态记录 `turn_token_usage`、`request_window_estimate`、`active_execution_contexts` 与 `execution_generation`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:109）
-- 共享状态记录 `last_reply_content`、`last_provider_model`、`last_turn_model_identity` 与 `pendingRouteChange`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:116）（core/crates/provider/services/src/chat/EnhancedAIService.rs:120）
-- `createExecutionContext` 在 generation 不匹配或取消令牌已取消时返回 `RequestCancelled`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:134）（core/crates/provider/services/src/chat/EnhancedAIService.rs:141）
-- `invalidateExecutionContexts` 把 `execution_generation` 加一，并把全部活动执行上下文标为不活跃。（core/crates/provider/services/src/chat/EnhancedAIService.rs:170）
-- `beginTurn` 在后台响应任务开始前记录选定的模型：`last_provider_model` 与 `last_turn_model_identity`，其中 `providerName` 取 `config.providerName`，`modelName` 取 `config.modelId`，并清空上一轮的回复与 token 用量。（core/crates/provider/services/src/chat/EnhancedAIService.rs:179）（core/crates/provider/services/src/chat/EnhancedAIService.rs:190）
-- `SendMessageCallbacks` 有 `onNonFatalError` 与 `onTokenLimitExceeded` 两个必需方法（均无默认实现），另有带默认实现（返回 `Ok(None)`）的 `onSystemPrompt`，在定稿系统提示词上提交设备环境切换并可返回一个 `PromptTurn`；工具调用回调仍由 `SendMessageOptions` 的 `onToolInvocation` 字段承载。（core/crates/provider/services/src/chat/EnhancedAIService.rs:196）（core/crates/provider/services/src/chat/EnhancedAIService.rs:201）（core/crates/provider/services/src/chat/EnhancedAIService.rs:360）（core/crates/provider/services/src/chat/EnhancedAIService.rs:384）
-- `MessageCancellationToken` 用共享的 `MessageCancellationState` 做取消门（`AtomicBool` 取消标志加 `Notify` 唤醒信号），`cancel` 置真并唤醒等待者，`isCancelled` 读取，新增异步 `cancelled` 等待取消。（core/crates/provider/services/src/chat/EnhancedAIService.rs:233）（core/crates/provider/services/src/chat/EnhancedAIService.rs:246）
-- `ChatGuidanceInbox` 的 `enqueue` 拒绝空消息与已关闭的回合。（core/crates/provider/services/src/chat/EnhancedAIService.rs:296）（core/crates/provider/services/src/chat/EnhancedAIService.rs:298）
-- `drainOrClose` 在无待处理指导时关闭收件箱，之后 `enqueue` 全部拒绝；有待处理指导时返回全部条目且保持开放。（core/crates/provider/services/src/chat/EnhancedAIService.rs:326）
-- `SendMessageOptions` 默认 `maxTokens` 0、`tokenUsageThreshold` 0.0。（core/crates/provider/services/src/chat/EnhancedAIService.rs:406）（core/crates/provider/services/src/chat/EnhancedAIService.rs:413）
-- `SendMessageOptions` 默认 `functionType` 与 `promptFunctionType` 都是 CHAT，`enableThinking` 为 false。（core/crates/provider/services/src/chat/EnhancedAIService.rs:406）（core/crates/provider/services/src/chat/EnhancedAIService.rs:420）
-- `SendMessageOptions` 默认 `stream` 为 true。（core/crates/provider/services/src/chat/EnhancedAIService.rs:406）（core/crates/provider/services/src/chat/EnhancedAIService.rs:433）
-- PreparedRequestWindow 的 `completeHistory` 只在历史长度等于请求时的长度时补一条助手回复，且同一轮最多补一次；空回复不产生合成回合。（core/crates/provider/services/src/chat/EnhancedAIService.rs:549）
-- `SendMessageLifecycleStage` 列出从 `SetProcessingState` 到 `UnregisterExecutionContext` 的 23 个发送阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:564）（core/crates/provider/services/src/chat/EnhancedAIService.rs:577）（core/crates/provider/services/src/chat/EnhancedAIService.rs:586）
-- `SendMessageRuntime` 含 `modelConfig`、`modelParameters`、`availableTools` 与 `aiService`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:600）（core/crates/provider/services/src/chat/EnhancedAIService.rs:617）（core/crates/provider/services/src/chat/EnhancedAIService.rs:620）
-- `RuntimePromptHistoryHooks` 把 `HistoryHookContext` 转为 `PromptHookContext` 分发历史钩子，并要求钩子保留 `prompt_function_type` 与 `processed_input`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:703）（core/crates/provider/services/src/chat/EnhancedAIService.rs:715）
-- `RuntimeSystemPromptComposer` 从 `tool_handler` 的 Host 环境与运行时存储 Host 解析工作区路径，每次请求重新解析。（core/crates/provider/services/src/chat/EnhancedAIService.rs:750）（core/crates/provider/services/src/chat/EnhancedAIService.rs:751）
-- 系统提示词组合从 `provider_runtime_context` 取 `aiVisibleSkillPackages`，取不到时 panic。（core/crates/provider/services/src/chat/EnhancedAIService.rs:829）（core/crates/provider/services/src/chat/EnhancedAIService.rs:831）
-- 启用的包列表排除 ToolPkg 容器包。（core/crates/provider/services/src/chat/EnhancedAIService.rs:811）
-- EnhancedAIService 的 `new` 用 `provider_runtime_context` 创建 `ConversationService`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:878）
-- `MultiServiceManager::from_runtime_context` 要求 runtime support 提供 data 目录，否则 panic。（core/crates/provider/services/src/chat/EnhancedAIService.rs:885）
-- `getAIServiceForFunction` 直接返回 `runtime.aiService`，忽略 `functionType` 与 provider/model 覆盖参数。（core/crates/provider/services/src/chat/EnhancedAIService.rs:909）（core/crates/provider/services/src/chat/EnhancedAIService.rs:916）
-- `getProviderAndModelForFunction` 在第一个冒号处切分 `providerModel`，无冒号时 panic。（core/crates/provider/services/src/chat/EnhancedAIService.rs:919）
-- `getModelConfigForFunction` 直接返回 `runtime.modelConfig`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:929）（core/crates/provider/services/src/chat/EnhancedAIService.rs:936）
-- `refreshServiceForFunction` 在刷新失败时 panic。（core/crates/provider/services/src/chat/EnhancedAIService.rs:943）
-- `refreshAllServices` 在刷新失败时 panic。（core/crates/provider/services/src/chat/EnhancedAIService.rs:950）
-- `estimatePreparedRequestWindow` 调服务句柄的 `calculate_input_tokens` 估算请求窗口，`publishEstimate` 为真时发布估算值。（core/crates/provider/services/src/chat/EnhancedAIService.rs:980）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1008）
-- `prepareConversationHistory` 从模型配置能力取 `toolCall`、`directImage`、`directAudio`、`directVideo`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1098）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1124）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1125）
-- `prepareConversationHistory` 把执行上下文的 `chatId` 与 `participantId` 交给系统提示词组合器。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1098）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1142）
-- `prepareConversationHistory` 完成后把附件路径改写为相对路径。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1099）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1187）
-- `generateSummaryForConfiguration` 经 `ConversationService` 与 `multi_service_manager` 生成摘要。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1248）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1255）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1275）
-- `generateConversationTitle` 经 `ConversationService` 与 `multi_service_manager` 生成标题。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1255）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1372）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1381）
-- `generateSummaryForConfiguration` 在已选定的原生参与者下运行摘要，并走工具运行时上下文。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1249）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1275）
-- `getAvailableToolsForFunction` 在 `permissionMode` 为 `Disabled` 时直接返回空列表；否则 `runtime.availableTools` 非空时直接返回，`functionType` 不是 CHAT 或模型不支持 `toolCall` 时返回空列表。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1386）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1396）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1402）
-- Cli 暴露模式已删除，工具列表统一调 `registerDefaultTools` 注册默认工具后按宿主环境取 `SystemToolPrompts` 全量分类。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1405）
-- `getAvailableToolsForFunction` 工具列表取系统工具分类中已在 `tool_handler` 注册的工具，再追加 `package_proxy` 代理工具。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1386）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1407）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1437）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3308）
-- `estimateRequestWindowFromMemoryWithBreakdown` 先用 `prepareConversationHistory` 准备历史，再用 `composeAvailableTools` 取工具。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1501）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1517）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1534）
-- `estimateRequestWindowFromMemory` 转调 `estimateRequestWindowFromMemoryWithBreakdown`，由后者调用 `estimatePreparedRequestWindowWithBreakdown` 估算已准备请求的窗口大小。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1464）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1500）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1583）
-- `registerExecutionContext` 与 `unregisterExecutionContext` 把执行上下文登记进或移出共享状态。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1592）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1597）
-- `invalidateAllExecutionContexts` 使全部活动执行上下文失效。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1628）
-- `isExecutionContextActive` 要求上下文仍活跃、取消令牌未取消、且共享状态中仍登记为活跃。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1651）
-- `startAssistantResponseRound` 开新一轮，经 `startNewRound` 重置本轮结构化状态。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1655）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1656）
-- `sendMessage` 先检查取消令牌，再解析聊天配置，最后走 `sendMessageWithConfiguration`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1674）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1691）
-- `sendMessageWithConfiguration` 先校验 `ChatConfigurationResult`，失败返回 `RequestFailed`；再把 `participantName`、`executionParticipantId`、`chatConfiguration` 写进 options。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1691）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1704）
-- `chatConfigurationRequestForOptions` 要求 provider 与 model 覆盖必须同时设置，否则返回 `RequestFailed`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1713）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1734）
-- 未设覆盖时，默认模型绑定取 `support` 的 `modelBindingForChat`，传聊天 id 与 `functionType`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1731）
-- `resolveChatConfigurationForOptions` 经 `provider_runtime_context` 的 `support()` 再调 `resolveChatConfiguration` 解析执行配置。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1754）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1759）
-- `resume` 直接复用 `sendMessage`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1783）
-- `requestCoreRouteChange` 转给 `tool_handler` 的 `runtimeSupport()` 再调 `requestCoreRouteChange`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1797）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1803）
-- `createSendMessageRuntime` 先校验配置，再按 `profile.modelBinding` 取服务包，得到 `modelConfig`、`modelParameters` 与 `aiService`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1811）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1820）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1851）
-- `createSendMessageRuntime` 把 `disableUserPreferenceDescription` 固定为 false，注释说明插件执行档案已应用持久化的 USER.md 策略。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1811）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1842）
-- `createSendMessageRuntime` 的识别标志 `hasImageRecognition`、`hasAudioRecognition`、`hasVideoRecognition` 由 `multi_service_manager` 的 `hasImageRecognitionConfigured`、`hasAudioRecognitionConfigured`、`hasVideoRecognitionConfigured` 判定；直连标志 `chatModelHasDirectImage`、`chatModelHasDirectAudio`、`chatModelHasDirectVideo` 与 `useToolCallApi` 仍取模型能力。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1811）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1844）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1847）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1850）
-- 工具暴露模式已删除，`createSendMessageRuntime` 不再解析暴露模式；提示词组装时改由 `SystemPromptOptions` 的 `permission_mode`（非 `Disabled`）与 `tool_visibility` 决定包系统是否可见。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1812）（core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:218）
-- `sendMessageWithRuntime` 在调度前捕获 `execution_generation`，并用它创建执行上下文。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1858）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1865）
-- `sendMessageWithRuntime` 把响应任务以 `"enhanced-ai-response"` 为名交给 Host 任务调度器异步执行。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1858）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1879）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1890）
-- 响应任务出错时，取消或 generation 已变的错误不写入终端失败、不改输入处理状态；其他错误写入终端失败并把输入处理状态置为 Error。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1915）
-- `executeSendMessageWithRuntime` 在准备历史前记录 `PrepareConversationHistory` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2022）
-- `executeSendMessageWithRuntime` 在发模型请求前记录 `SendMessageRequest` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2232）
-- `executeSendMessageWithRuntime` 在收流时记录 `CollectResponseStream` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2305）
-- `executeSendMessageWithRuntime` 在落 token 用量时记录 `PersistTokenUsage` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2343）
-- `executeSendMessageWithRuntime` 在处理流完成时记录 `ProcessStreamCompletion` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2388）
-- `executeSendMessageWithRuntime` 在注销执行上下文时记录 `UnregisterExecutionContext` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2493）
-- `processToolResults` 在工具结果 part 为空时返回 `RequestFailed`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2520）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2548）
-- `processToolResults` 在 `guidanceInbox` 有待处理指导时暂停，不发下一轮模型请求，返回 false。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2519）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2604）
-- `processToolResults` 在 `maxTokens` 大于 0 且当前 token 用量占比达到 `tokenUsageThreshold` 时触发超限。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2519）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2667）
-- token 超限时触发 `onTokenLimitExceeded` 回调并使执行上下文失效，返回 false。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2696）
-- `processToolResults` 的续轮模型请求设置 `enable_retry` 为 true。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2699）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2749）
-- 首次模型请求同样设置 `enable_retry` 为 true。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2275）
-- `processStreamCompletion` 循环处理模型轮次与工具轮次：无工具调用时完成，有工具调用时执行工具并把结果送回模型，任一环节返回停止信号时结束。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2850）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2864）
-- `completeResponseRound` 在内容为空且 `disableWarning` 为真时直接定稿助手回复并结束；`disableWarning` 为假时发出空回复警告并继续一轮。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2953）
-- 纯思考回复且 `disableWarning` 为真时，`completeResponseRound` 直接定稿。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2953）
-- 纯思考回复且 `disableWarning` 为假时，`completeResponseRound` 发出纯思考警告并继续一轮。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2953）
-- `completeResponseRound` 先提交本轮，再经 `invocationsFromParts` 从结构化 part 提取工具调用，文本不参与工具分发。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2958）
-- 无工具调用时，`completeResponseRound` 定稿助手回复并结束。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2953）
-- `handleToolInvocation` 要求至少一次调用，空列表返回 `RequestFailed`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2897）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2989）
-- `handleToolInvocation` 对每次调用触发 `onToolInvocation` 回调，显示名经 `resolveToolDisplayName` 解析。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2973）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3034）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3035）
-- `handleToolInvocation` 经 `ToolExecutionManager::executeInvocations` 执行整批工具调用，并传入 `extensionOwner` 与 `executionData`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2973）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3050）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3058）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3059）
-- 工具批产生 `routeChangeIntent` 时，`handleToolInvocation` 把意图存入 `pendingRouteChange` 并暂停本轮。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2973）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3073）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3074）
-- `finalizeAssistantResponse` 只保存最后回复内容。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3112）
-- `cancelConversation` 使全部执行上下文失效、取消全部流式发送、结束当前 token 请求，并把输入处理状态置回 Idle。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3116）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3123）
-- `beginRequestTokenUsage` 在上下文不活跃或已取消时返回 `RequestCancelled`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3186）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3196）
-- `setCurrentTurnTokenCounts` 把负数 token 计数钳制为 0。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3217）
-- `apply_finalized_current_user_turn` 在末轮 USER 内容与定稿相同时不改，与原文相同时替换为定稿内容（定稿为空时把该轮清空）；定稿为空且不命中前两种情况时返回历史，不追加新轮。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3262）
-- `apply_finalized_current_user_turn` 在其他情况下追加一个新的 USER 轮。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3262）
-- `resolveToolDisplayName` 把 `package_proxy` 解析为 `tool_name` 参数值，其他工具直接用工具名。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3292）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3298）
-- `package_proxy` 有 `tool_name` 参数，类型 string，必填。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3307）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3316）
-- `package_proxy` 有 `params` 参数，类型 object，必填。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3307）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3320）
-- `toolRuntimeContextForConfiguration` 先校验 `ChatConfigurationResult`，再构建 `ToolRuntimeContext`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3753）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3760）
-- 工具运行时上下文含 `callerParticipantId`（取配置 `profile.id`）、`extensionOwner` 与 `executionData`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3763）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3767）
-- `function_type_name` 覆盖 CHAT、SUMMARY、TITLE_GENERATION、MEMORY、UI_CONTROLLER、TRANSLATION、GREP、ROLE_RESPONSE_PLANNER、IMAGE_RECOGNITION、AUDIO_RECOGNITION、VIDEO_RECOGNITION 共 11 种功能类型。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3774）
-- `prompt_function_type_name` 只有 CHAT 与 VOICE 两种。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3791）
-- `resolve_workspace_path_mappings` 先按目录等价去重，再经 `VisualFileSystem` 校验并规范化路径，返回 `WorkspacePathMapping` 列表。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3845）
+- `EnhancedAIService` 持有 `multi_service_manager`、`conversation_service`、`tool_handler`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:86）
+- `EnhancedAIService` 持有 `provider_runtime_context` 与共享状态 `shared_state`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:83）（core/crates/provider/services/src/chat/EnhancedAIService.rs:89）
+- 共享状态记录 `turn_token_usage`、`request_window_estimate`、`active_execution_contexts` 与 `execution_generation`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:100）
+- 共享状态记录 `last_reply_content`、`last_provider_model`、`last_turn_model_identity` 与 `pendingRouteChange`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:104）（core/crates/provider/services/src/chat/EnhancedAIService.rs:108）
+- `createExecutionContext` 在 generation 不匹配或取消令牌已取消时返回 `RequestCancelled`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:122）（core/crates/provider/services/src/chat/EnhancedAIService.rs:129）
+- `invalidateExecutionContexts` 把 `execution_generation` 加一，并把全部活动执行上下文标为不活跃。（core/crates/provider/services/src/chat/EnhancedAIService.rs:149）
+- `beginTurn` 在后台响应任务开始前记录选定的模型：`last_provider_model` 与 `last_turn_model_identity`，其中 `providerName` 取 `config.providerName`，`modelName` 取 `config.modelId`，并清空上一轮的回复与 token 用量。（core/crates/provider/services/src/chat/EnhancedAIService.rs:158）（core/crates/provider/services/src/chat/EnhancedAIService.rs:169）
+- `SendMessageCallbacks` 有 `onNonFatalError` 与 `onTokenLimitExceeded` 两个必需方法（均无默认实现），另有带默认实现（返回 `Ok(None)`）的 `onSystemPrompt`，在定稿系统提示词上提交设备环境切换并可返回一个 `PromptTurn`；工具调用回调仍由 `SendMessageOptions` 的 `onToolInvocation` 字段承载。（core/crates/provider/services/src/chat/EnhancedAIService.rs:175）（core/crates/provider/services/src/chat/EnhancedAIService.rs:180）（core/crates/provider/services/src/chat/EnhancedAIService.rs:339）（core/crates/provider/services/src/chat/EnhancedAIService.rs:363）
+- `MessageCancellationToken` 用共享的 `MessageCancellationState` 做取消门（`AtomicBool` 取消标志加 `Notify` 唤醒信号），`cancel` 置真并唤醒等待者，`isCancelled` 读取，新增异步 `cancelled` 等待取消。（core/crates/provider/services/src/chat/EnhancedAIService.rs:212）（core/crates/provider/services/src/chat/EnhancedAIService.rs:225）
+- `ChatGuidanceInbox` 的 `enqueue` 拒绝空消息与已关闭的回合。（core/crates/provider/services/src/chat/EnhancedAIService.rs:275）（core/crates/provider/services/src/chat/EnhancedAIService.rs:277）
+- `drainOrClose` 在无待处理指导时关闭收件箱，之后 `enqueue` 全部拒绝；有待处理指导时返回全部条目且保持开放。（core/crates/provider/services/src/chat/EnhancedAIService.rs:305）
+- `SendMessageOptions` 默认 `maxTokens` 0、`tokenUsageThreshold` 0.0。（core/crates/provider/services/src/chat/EnhancedAIService.rs:385）（core/crates/provider/services/src/chat/EnhancedAIService.rs:415）
+- `SendMessageOptions` 默认 `functionType` 与 `promptFunctionType` 都是 CHAT，`enableThinking` 为 false。（core/crates/provider/services/src/chat/EnhancedAIService.rs:385）（core/crates/provider/services/src/chat/EnhancedAIService.rs:422）
+- `SendMessageOptions` 默认 `stream` 为 true。（core/crates/provider/services/src/chat/EnhancedAIService.rs:385）（core/crates/provider/services/src/chat/EnhancedAIService.rs:435）
+- PreparedRequestWindow 的 `completeHistory` 只在历史长度等于请求时的长度时补一条助手回复，且同一轮最多补一次；空回复不产生合成回合。（core/crates/provider/services/src/chat/enhance/RequestWindow.rs:52）
+- 发送生命周期阶段枚举已删除，不再记录阶段列表；`executeSendMessageWithRuntime` 拆为 `prepareSendRequest`、本体与 `finishSendRequest` 三段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1937）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1787）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2128）
+- `SendMessageRuntime` 含 `modelConfig`、`modelParameters`、`availableTools` 与 `aiService`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:508）（core/crates/provider/services/src/chat/EnhancedAIService.rs:525）（core/crates/provider/services/src/chat/EnhancedAIService.rs:528）
+- `RuntimePromptHistoryHooks` 把 `HistoryHookContext` 转为 `PromptHookContext` 分发历史钩子，并要求钩子保留 `prompt_function_type` 与 `processed_input`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:591）（core/crates/provider/services/src/chat/EnhancedAIService.rs:603）
+- `RuntimeSystemPromptComposer` 从 `tool_handler` 的 Host 环境与运行时存储 Host 解析工作区路径，每次请求重新解析。（core/crates/provider/services/src/chat/EnhancedAIService.rs:638）（core/crates/provider/services/src/chat/EnhancedAIService.rs:639）
+- 系统提示词组合从 `provider_runtime_context` 取 `aiVisibleSkillPackages`，取不到时 panic。（core/crates/provider/services/src/chat/EnhancedAIService.rs:717）（core/crates/provider/services/src/chat/EnhancedAIService.rs:719）
+- 启用的包列表排除 ToolPkg 容器包。（core/crates/provider/services/src/chat/EnhancedAIService.rs:699）
+- EnhancedAIService 的 `new` 用 `provider_runtime_context` 创建 `ConversationService`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:766）
+- `MultiServiceManager::from_runtime_context` 要求 runtime support 提供 data 目录，否则 panic。（core/crates/provider/services/src/chat/EnhancedAIService.rs:773）
+- getAIServiceForFunction 已删除，发送与估算直接用 `runtime.aiService`，不再经 functionType 与 provider/model 覆盖参数转发。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1917）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1417）
+- `getProviderAndModelForFunction` 在第一个冒号处切分 `providerModel`，无冒号时 panic。（core/crates/provider/services/src/chat/EnhancedAIService.rs:792）
+- EnhancedAIService 的 getModelConfigForFunction 已删除，`prepareConversationHistory` 直接用 `runtime.modelConfig`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:959）（core/crates/provider/services/src/chat/EnhancedAIService.rs:976）
+- `refreshServiceForFunction` 在刷新失败时 panic。（core/crates/provider/services/src/chat/EnhancedAIService.rs:805）
+- `refreshAllServices` 在刷新失败时 panic。（core/crates/provider/services/src/chat/EnhancedAIService.rs:812）
+- `estimatePreparedRequestWindow` 调服务句柄的 `calculate_input_tokens` 估算请求窗口，`publishEstimate` 为真时发布估算值。（core/crates/provider/services/src/chat/EnhancedAIService.rs:832）（core/crates/provider/services/src/chat/EnhancedAIService.rs:860）
+- `prepareConversationHistory` 从模型配置能力取 `toolCall`、`directImage`、`directAudio`、`directVideo`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:958）（core/crates/provider/services/src/chat/EnhancedAIService.rs:977）（core/crates/provider/services/src/chat/EnhancedAIService.rs:977）
+- `prepareConversationHistory` 把执行上下文的 `chatId` 与 `participantId` 交给系统提示词组合器。（core/crates/provider/services/src/chat/EnhancedAIService.rs:958）（core/crates/provider/services/src/chat/EnhancedAIService.rs:994）
+- `prepareConversationHistory` 把 `fileDirectory` 随 `HistoryFinalization` 返回，附件路径改写推迟到 `finalizeHistory` 定稿时经 `use_relative_attachment_paths` 做。（core/crates/provider/services/src/chat/EnhancedAIService.rs:959）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1038）（core/crates/provider/services/src/chat/EnhancedAIService.rs:503）（core/crates/provider/services/src/chat/EnhancedAIService.rs:917）（core/crates/provider/services/src/chat/EnhancedAIService.rs:953）
+- `generateSummaryForConfiguration` 经 `ConversationService` 与 `multi_service_manager` 生成摘要。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1097）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1104）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1124）
+- `generateConversationTitle` 经 `ConversationService` 与 `multi_service_manager` 生成标题。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1104）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1220）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1229）
+- `generateSummaryForConfiguration` 在已选定的原生参与者下运行摘要，并走工具运行时上下文。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1098）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1124）
+- `getAvailableToolsForFunction` 在 `permissionMode` 为 `Disabled` 时直接返回空列表；否则 `runtime.availableTools` 非空时直接返回，`functionType` 不是 CHAT 或模型不支持 `toolCall` 时返回空列表。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1234）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1244）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1250）
+- Cli 暴露模式已删除，工具列表统一调 `registerDefaultTools` 注册默认工具后按宿主环境取 `SystemToolPrompts` 全量分类。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1253）
+- `getAvailableToolsForFunction` 工具列表取系统工具分类中已在 `tool_handler` 注册的工具，再追加 `package_proxy` 代理工具。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1234）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1255）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1285）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2951）
+- `estimateRequestWindowFromMemoryWithBreakdown` 先用 `prepareConversationHistory` 准备历史，再用 `composeAvailableTools` 取工具。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1349）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1365）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1379）
+- `estimateRequestWindowFromMemory` 转调 `estimateRequestWindowFromMemoryWithBreakdown`，由后者调用 `estimatePreparedRequestWindowWithBreakdown` 估算已准备请求的窗口大小。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1312）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1348）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1416）
+- `registerExecutionContext` 与 `unregisterExecutionContext` 把执行上下文登记进或移出共享状态。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1425）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1430）
+- `invalidateAllExecutionContexts` 使全部活动执行上下文失效。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1461）
+- `isExecutionContextActive` 要求上下文仍活跃、取消令牌未取消、且共享状态中仍登记为活跃。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1484）
+- `startAssistantResponseRound` 开新一轮，经 `startNewRound` 重置本轮结构化状态。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1488）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1489）
+- `sendMessage` 先检查取消令牌，再解析聊天配置，最后走 `sendMessageWithConfiguration`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1507）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1524）
+- `sendMessageWithConfiguration` 先校验 `ChatConfigurationResult`，失败返回 `RequestFailed`；再把 `participantName`、`executionParticipantId`、`chatConfiguration` 写进 options。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1524）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1537）
+- `chatConfigurationRequestForOptions` 要求 provider 与 model 覆盖必须同时设置，否则返回 `RequestFailed`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1546）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1567）
+- 未设覆盖时，默认模型绑定取 `support` 的 `modelBindingForChat`，传聊天 id 与 `functionType`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1564）
+- `resolveChatConfigurationForOptions` 经 `provider_runtime_context` 的 `support()` 再调 `resolveChatConfiguration` 解析执行配置。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1587）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1592）
+- `resume` 直接复用 `sendMessage`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1616）
+- `requestCoreRouteChange` 转给 `tool_handler` 的 `runtimeSupport()` 再调 `requestCoreRouteChange`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1630）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1636）
+- `createSendMessageRuntime` 先校验配置，再按 `profile.modelBinding` 取服务包，得到 `modelConfig`、`modelParameters` 与 `aiService`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1644）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1653）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1684）
+- `createSendMessageRuntime` 把 `disableUserPreferenceDescription` 固定为 false，注释说明插件执行档案已应用持久化的 USER.md 策略。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1644）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1675）
+- `createSendMessageRuntime` 的识别标志 `hasImageRecognition`、`hasAudioRecognition`、`hasVideoRecognition` 由 `multi_service_manager` 的 `hasImageRecognitionConfigured`、`hasAudioRecognitionConfigured`、`hasVideoRecognitionConfigured` 判定；直连标志 `chatModelHasDirectImage`、`chatModelHasDirectAudio`、`chatModelHasDirectVideo` 与 `useToolCallApi` 仍取模型能力。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1644）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1677）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1680）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1683）
+- 工具暴露模式已删除，`createSendMessageRuntime` 不再解析暴露模式；提示词组装时改由 `SystemPromptOptions` 的 `permission_mode`（非 `Disabled`）与 `tool_visibility` 决定包系统是否可见。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1645）（core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:218）
+- `sendMessageWithRuntime` 在调度前捕获 `execution_generation`，并用它创建执行上下文。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1691）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1698）
+- `sendMessageWithRuntime` 把响应任务以 `"enhanced-ai-response"` 为名交给 Host 任务调度器异步执行。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1691）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1712）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1723）
+- 响应任务出错时，取消或 generation 已变的错误不写入终端失败、不改输入处理状态；其他错误写入终端失败并把输入处理状态置为 Error。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1748）
+- `prepareSendRequest` 先经 `prepareConversationHistory` 准备历史，再组合工具、跑提示词定稿钩子、定稿历史并估算请求窗口。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1787）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1817）
+- `executeSendMessageWithRuntime` 经 `provider_request` 组装请求后以 `send_message` 发模型请求。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1937）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1988）
+- `executeSendMessageWithRuntime` 以 `collect` 收响应流并经 `forwardResponseEvent` 转发事件。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1937）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2022）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2050）
+- 收流后经 `finishRequest` 落 token 用量。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2062）
+- 落用量后调 `processStreamCompletion` 处理流完成，再交 `finishSendRequest` 收尾。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2118）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2125）
+- `finishSendRequest` 注销执行上下文并关闭响应流。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2128）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2217）
+- `processToolResults` 在工具结果 part 为空时返回 `RequestFailed`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2234）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2245）
+- `processToolResults` 在 `guidanceInbox` 有待处理指导时暂停，不发下一轮模型请求，返回 false。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2233）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2299）
+- `processToolResults` 在 `maxTokens` 大于 0 且当前 token 用量占比达到 `tokenUsageThreshold` 时触发超限。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2233）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2363）
+- token 超限时触发 `onTokenLimitExceeded` 回调并使执行上下文失效，返回 false。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2397）
+- `processToolResults` 的续轮模型请求经 `provider_request` 组装，`enable_retry` 为 true。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2234）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2438）（core/crates/provider/services/src/chat/EnhancedAIService.rs:403）
+- 首次模型请求同样经 `provider_request` 组装，`enable_retry` 为 true。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1988）（core/crates/provider/services/src/chat/EnhancedAIService.rs:403）
+- `processStreamCompletion` 循环处理模型轮次与工具轮次：无工具调用时完成，有工具调用时执行工具并把结果送回模型，任一环节返回停止信号时结束。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2543）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2544）
+- `completeResponseRound` 在内容为空且 `disableWarning` 为真时直接定稿助手回复并结束；`disableWarning` 为假时发出空回复警告并继续一轮。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2604）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2604）
+- 纯思考回复且 `disableWarning` 为真时，`completeResponseRound` 直接定稿。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2604）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2604）
+- 纯思考回复且 `disableWarning` 为假时，`completeResponseRound` 发出纯思考警告并继续一轮。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2604）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2604）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2604）
+- `completeResponseRound` 先提交本轮，再经 `invocationsFromParts` 从结构化 part 提取工具调用，文本不参与工具分发。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2604）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2617）
+- 无工具调用时，`completeResponseRound` 定稿助手回复并结束。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2604）
+- `handleToolInvocation` 要求至少一次调用，空列表返回 `RequestFailed`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2573）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2665）
+- `handleToolInvocation` 对每次调用触发 `onToolInvocation` 回调，显示名经 `resolveToolDisplayName` 解析。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2653）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2713）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2714）
+- `handleToolInvocation` 经 `ToolExecutionManager::executeInvocations` 执行整批工具调用，并传入 `extensionOwner` 与 `executionData`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2653）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2727）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2734）
+- 工具批产生 `routeChangeIntent` 时，`handleToolInvocation` 把意图存入 `pendingRouteChange` 并暂停本轮。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2653）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2745）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2746）
+- `finalizeAssistantResponse` 只保存最后回复内容。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2783）
+- `cancelConversation` 使全部执行上下文失效、取消全部流式发送、结束当前 token 请求，并把输入处理状态置回 Idle。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2787）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2794）
+- `beginRequestTokenUsage` 在上下文不活跃或已取消时返回 `RequestCancelled`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2848）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2858）
+- `setCurrentTurnTokenCounts` 把负数 token 计数钳制为 0。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2879）
+- `apply_finalized_current_user_turn` 在末轮 USER 内容与定稿相同时不改，与原文相同时替换为定稿内容（定稿为空时把该轮清空）；定稿为空且不命中前两种情况时返回历史，不追加新轮。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2905）
+- `apply_finalized_current_user_turn` 在其他情况下追加一个新的 USER 轮。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2905）
+- `resolveToolDisplayName` 把 `package_proxy` 解析为 `tool_name` 参数值，其他工具直接用工具名。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2935）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2941）
+- `package_proxy` 有 `tool_name` 参数，类型 string，必填。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2950）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2959）
+- `package_proxy` 有 `params` 参数，类型 object，必填。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2950）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2963）
+- `toolRuntimeContextForConfiguration` 先校验 `ChatConfigurationResult`，再构建 `ToolRuntimeContext`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3157）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3164）
+- 工具运行时上下文含 `callerParticipantId`（取配置 `profile.id`）、`extensionOwner` 与 `executionData`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3167）（core/crates/provider/services/src/chat/EnhancedAIService.rs:3171）
+- `function_type_name` 覆盖 CHAT、SUMMARY、TITLE_GENERATION、MEMORY、UI_CONTROLLER、TRANSLATION、GREP、ROLE_RESPONSE_PLANNER、IMAGE_RECOGNITION、AUDIO_RECOGNITION、VIDEO_RECOGNITION 共 11 种功能类型。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3178）
+- `prompt_function_type_name` 只有 CHAT 与 VOICE 两种。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3195）
+- `resolve_workspace_path_mappings` 先按目录等价去重，再经 `VisualFileSystem` 校验并规范化路径，返回 `WorkspacePathMapping` 列表。（core/crates/provider/services/src/chat/EnhancedAIService.rs:3249）
 
 ### ProviderRuntimeSupport：向运行时索取能力
 
@@ -264,12 +264,12 @@ date: 2026-11-11
 - `AiServiceError` — 供应商共享的错误类型。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:98）
 - `SharedAiResponseStream` — 供应商结构化响应事件流（`AiResponseEvent`）。（core/crates/provider/services/src/chat/llmprovider/AIService.rs:8）
 - `ClaudeProvider` — Anthropic 协议的供应商适配器。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:33）
-- `EnhancedAIService` — 对话编排服务。（core/crates/provider/services/src/chat/EnhancedAIService.rs:87）
-- `MessageCancellationToken` — 每轮发送的取消门。（core/crates/provider/services/src/chat/EnhancedAIService.rs:229）
-- `ChatGuidanceInbox` — 轮次间传递用户指导的收件箱。（core/crates/provider/services/src/chat/EnhancedAIService.rs:275）
-- `SendMessageOptions` — 一次发送的全部控制参数。（core/crates/provider/services/src/chat/EnhancedAIService.rs:360）
-- `SendMessageRuntime` — 一次发送的运行时上下文。（core/crates/provider/services/src/chat/EnhancedAIService.rs:600）
-- `SendMessageLifecycleStage` — 发送全流程的 23 个阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:563）
+- `EnhancedAIService` — 对话编排服务。（core/crates/provider/services/src/chat/EnhancedAIService.rs:83）
+- `MessageCancellationToken` — 每轮发送的取消门。（core/crates/provider/services/src/chat/EnhancedAIService.rs:208）
+- `ChatGuidanceInbox` — 轮次间传递用户指导的收件箱。（core/crates/provider/services/src/chat/EnhancedAIService.rs:254）
+- `SendMessageOptions` — 一次发送的全部控制参数。（core/crates/provider/services/src/chat/EnhancedAIService.rs:339）
+- `SendMessageRuntime` — 一次发送的运行时上下文。（core/crates/provider/services/src/chat/EnhancedAIService.rs:508）
+- `finishSendRequest` — 发送收尾：窗口重算、注销执行上下文与关闭响应流。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2128）
 - `ProviderRuntimeSupport` — Provider 代码向运行时索取能力的 trait。（core/crates/provider/services/src/runtime_support.rs:291）
 - `ProviderRuntimeContext` — 持有 `ProviderRuntimeSupport` 实现的上下文。（core/crates/provider/services/src/runtime_support.rs:440）
 - `ChatConfigurationResult` — 一次执行的参与者档案与执行快照。（core/crates/provider/services/src/runtime_support.rs:228）
@@ -281,28 +281,29 @@ date: 2026-11-11
 
 ## 调用链
 
-1. `sendMessage` 检查取消令牌，再解析聊天配置，最后走 `sendMessageWithConfiguration`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1674）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1691）
-2. `sendMessageWithConfiguration` 校验 `ChatConfigurationResult`，把参与者信息写进 options。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1691）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1703）
-3. `createSendMessageRuntime` 按 `profile.modelBinding` 取服务包，得到 `modelConfig`、`modelParameters` 与 `aiService`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1811）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1820）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1851）
-4. `sendMessageWithRuntime` 捕获 `execution_generation`，创建执行上下文。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1858）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1865）
-5. `sendMessageWithRuntime` 把响应任务以 `"enhanced-ai-response"` 为名交给 Host 任务调度器异步执行。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1858）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1879）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1890）
-6. `executeSendMessageWithRuntime` 准备对话历史，记录 `PrepareConversationHistory` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1953）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2022）
-7. 执行 `before_finalize_prompt` 与 `before_send_to_model` 两轮提示词定稿钩子。（core/crates/provider/services/src/chat/EnhancedAIService.rs:696）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2155）
-8. 估算已准备请求的窗口大小，记录 `EstimatePreparedRequestWindow` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2205）
-9. 向 `AIService` 发模型请求，记录 `SendMessageRequest` 阶段，`enable_retry` 为 true。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2114）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2232）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2275）
-10. 收集响应流，记录 `CollectResponseStream` 阶段，落 token 用量时记录 `PersistTokenUsage` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2305）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2343）
-11. `processStreamCompletion` 循环：`completeResponseRound` 定稿或返回工具动作，`handleToolInvocation` 执行工具，`processToolResults` 把工具结果送回模型。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2850）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2890）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2896）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2916）
-12. 无工具调用时定稿助手回复，注销执行上下文，记录 `UnregisterExecutionContext` 阶段。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2493）
+1. `sendMessage` 检查取消令牌，再解析聊天配置，最后走 `sendMessageWithConfiguration`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1507）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1524）
+2. `sendMessageWithConfiguration` 校验 `ChatConfigurationResult`，把参与者信息写进 options。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1524）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1536）
+3. `createSendMessageRuntime` 按 `profile.modelBinding` 取服务包，得到 `modelConfig`、`modelParameters` 与 `aiService`。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1644）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1653）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1684）
+4. `sendMessageWithRuntime` 捕获 `execution_generation`，创建执行上下文。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1691）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1698）
+5. `sendMessageWithRuntime` 把响应任务以 `"enhanced-ai-response"` 为名交给 Host 任务调度器异步执行。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1691）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1712）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1723）
+6. `prepareSendRequest` 准备对话历史。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1787）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1817）
+7. 执行 `before_finalize_prompt` 与 `before_send_to_model` 两轮提示词定稿钩子。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1893）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1897）
+8. 以 `calculate_input_tokens` 估算已准备请求的窗口大小并发布估算值。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1917）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1920）
+9. `executeSendMessageWithRuntime` 经 `provider_request` 组装请求向供应商发模型请求，`enable_retry` 为 true。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1937）（core/crates/provider/services/src/chat/EnhancedAIService.rs:1988）（core/crates/provider/services/src/chat/EnhancedAIService.rs:403）
+10. 以 `collect` 收集响应流，收流后经 `finishRequest` 落 token 用量。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2022）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2062）
+11. `processStreamCompletion` 循环：`completeResponseRound` 定稿或返回工具动作，`handleToolInvocation` 执行工具，`processToolResults` 把工具结果送回模型。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2544）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2568）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2578）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2586）
+12. 无工具调用时定稿助手回复，`finishSendRequest` 注销执行上下文并关闭响应流。（core/crates/provider/services/src/chat/EnhancedAIService.rs:2128）（core/crates/provider/services/src/chat/EnhancedAIService.rs:2217）
 13. ClaudeProvider 的 `send_provider_message` 流式与非流式都经 Host 任务调度器以后台任务 `"claude-response"` 发送，错误写入终端失败。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:738）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:745）
 14. `create_request_body` 组装 Anthropic 请求体：`model`、`messages`、`stream`、`system`、`max_tokens`、条件 `tools`。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:284）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:292）（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:299）
 15. `process_streaming_response` 对 JSON 媒体类型按非流式解析，否则按 SSE 解码事件流。（core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs:898）
-16. `resume` 在目标 CoreNode 上同步历史后直接复用 `sendMessage` 恢复模型处理，见 [[arch-routing|路由与转发]]。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1783）
+16. `resume` 在目标 CoreNode 上同步历史后直接复用 `sendMessage` 恢复模型处理，见 [[arch-routing|路由与转发]]。（core/crates/provider/services/src/chat/EnhancedAIService.rs:1616）
 
 ## 来源
 
 - core/crates/provider/README.md
 - core/crates/provider/services/src/lib.rs
 - core/crates/provider/services/src/chat/EnhancedAIService.rs
+- core/crates/provider/services/src/chat/enhance/RequestWindow.rs
 - core/crates/provider/services/src/chat/llmprovider/AIService.rs
 - core/crates/provider/services/src/chat/llmprovider/ClaudeProvider.rs
 - core/crates/provider/services/src/chat/llmprovider/ProviderUsageNormalizer.rs

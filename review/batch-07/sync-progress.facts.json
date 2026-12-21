@@ -357,7 +357,7 @@
   },
   {
     "fact": "OperitTheme 根部保留一个 `RuntimeActivityOverlay` 消费包加载状态；大同步状态改由 DeviceSpaceState 订阅，不再进全局浮层。",
-    "ref": "apps/flutter/app/lib/ui/theme/OperitTheme.dart:551"
+    "ref": "apps/flutter/app/lib/ui/theme/OperitTheme.dart:553"
   },
   {
     "fact": "原 PluginLoadingOverlay 与设置页的 SpaceSyncProgressCard、同步订阅一起移除；当前浮层为 `RuntimeActivityOverlay`。",

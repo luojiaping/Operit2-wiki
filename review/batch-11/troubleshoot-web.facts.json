@@ -237,7 +237,7 @@
  },
  {
   "fact": "宿主交互订阅并发处理请求，visit_web 等待期间仍可处理它发起的浏览器会话命令。",
-  "ref": "core/crates/runtime/application/src/services/RuntimeHostInteractionService.rs:1026"
+  "ref": "core/crates/runtime/application/src/services/RuntimeHostInteractionService.rs:1028"
  },
  {
   "fact": "Core 会话及事件协议（RuntimeBrowserService）没有添加 Android 专用操作",
