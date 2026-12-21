@@ -109,7 +109,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 
 - 子 crate 需要父级行为时，子 crate 定义 trait 并消费 trait 对象，父级 runtime 实现并安装该 trait（`core/CRATE_BOUNDARIES.md:98`）
 - `ToolRuntimeSupport` trait 定义在 `core/crates/tool/services/src/runtime_support.rs:359`（`core/crates/tool/services/src/runtime_support.rs:359`）
-- `operit-runtime` 在 services/ToolRuntimeSupportService.rs 中以 `RuntimeToolSupport` 实现 `ToolRuntimeSupport`（`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:251` `core/crates/runtime/application/Cargo.toml:2`）
+- `operit-runtime` 在 services/ToolRuntimeSupportService.rs 中以 `RuntimeToolSupport` 实现 `ToolRuntimeSupport`（`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:254` `core/crates/runtime/application/Cargo.toml:2`）
 - `ProviderRuntimeSupport` trait 定义在 `core/crates/provider/services/src/runtime_support.rs:291`（`core/crates/provider/services/src/runtime_support.rs:291`）
 - `operit-runtime` 在 services/ProviderRuntimeSupportService.rs 中以 `RuntimeProviderSupport` 实现 `ProviderRuntimeSupport`（`core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:538` `core/crates/runtime/application/Cargo.toml:2`）
 - `LocalModelRuntimeSupport` trait 定义在 `core/crates/provider/local-model/src/runtime_support.rs:7`（`core/crates/provider/local-model/src/runtime_support.rs:7`）
@@ -190,7 +190,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 ## 调用链
 
 1. 子 crate 需要父级行为时，子 crate 定义 trait 并消费 trait 对象（`core/CRATE_BOUNDARIES.md:98`）
-2. 父级 `operit-runtime` 实现该 trait，例如 `RuntimeToolSupport` 实现 `ToolRuntimeSupport`（`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:251` `core/crates/runtime/application/Cargo.toml:2`）
+2. 父级 `operit-runtime` 实现该 trait，例如 `RuntimeToolSupport` 实现 `ToolRuntimeSupport`（`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:254` `core/crates/runtime/application/Cargo.toml:2`）
 3. 父级 `operit-runtime` 安装该 trait，例如 `RuntimeProviderSupport` 实现 `ProviderRuntimeSupport`（`core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:538` `core/crates/runtime/application/Cargo.toml:2`）
 4. 按 trait 机制，子 crate 通过 trait 对象调用父级服务，不直接依赖 `operit-runtime` 的内部实现（`operit-node-runtime` 的 javascript 可选依赖除外，见不一致小节）（`core/CRATE_BOUNDARIES.md:98` `core/crates/node/runtime/Cargo.toml:2` `core/crates/node/runtime/Cargo.toml:41`）
 5. 修改协议相关源码后运行 Cargo 构建，构建扫描带 `operit_core_route` 注解的方法算路由契约指纹（`core/crates/node/runtime/build.rs:20`、`core/crates/node/runtime/build.rs:131`）

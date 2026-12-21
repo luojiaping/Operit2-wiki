@@ -137,7 +137,7 @@
   },
   {
     "fact": "目标引用解析按精确 ID、精确名称、大小写不敏感名称、唯一前缀的顺序进行，重名或前缀歧义时返回候选列表而不猜测。",
-    "ref": "core/crates/tool/services/src/runtime_support.rs:204"
+    "ref": "core/crates/tool/services/src/runtime_support.rs:209"
   },
   {
     "fact": "每个需要路由的业务 key 必须有一条 Binding；创建可执行聊天时，Chat 仓库单独写入 Binding(chatId)。",
@@ -297,7 +297,7 @@
   },
   {
     "fact": "会话 ID 的删除是终态，由 SQL owner 在同一事务内删除历史并记录删除事实；迟到的消息、快照或 Binding 不能重建该 ID，新建或恢复会话必须使用新 ID。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:379"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:369"
   },
   {
     "fact": "请求类型由真实 Core 方法上的 #[operit_core_route(...)] 声明，经 typed Core codegen 生成，不通过对象名、方法名或路径字符串猜测业务含义。",
@@ -365,7 +365,7 @@
   },
   {
     "fact": "正常完成时，业务变更与同步 payload 在同一个 SQL 事务内原子提交；执行门控按会话预留 generation。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:745"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:735"
   },
   {
     "fact": "Binding Store 不读取任何 Chat 类型或表。",

@@ -61,7 +61,7 @@
 },
 {
 "fact": "聊天工作区中使用「选择本机文件夹」时，Android 打开系统 SAF 文档树选择器",
-"ref": "apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:409"
+"ref": "apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:411"
 },
 {
 "fact": "Android 文档树挂载形如 /virtual/android/documents/{mount-id}/，其下文件如 /virtual/android/documents/{mount-id}/src/main.py",
@@ -69,7 +69,7 @@
 },
 {
 "fact": "不把 `content://` URI 强行转换为物理路径，也不依赖提供者的 authority 或文档 ID 格式",
-"ref": "apps/flutter/app/android/app/src/androidTest/kotlin/app/operit/OperitOpenFileProviderTest.kt:153"
+"ref": "apps/flutter/app/android/app/src/androidTest/kotlin/app/operit/OperitOpenFileProviderTest.kt:151"
 },
 {
 "fact": "挂载记录按当前运行时身份保存在 `config/vfs_mounts.json` 中，重启后仍需提供者存在且授权有效",
@@ -77,19 +77,19 @@
 },
 {
 "fact": "授权撤销、只读树及提供者错误会作为文件操作错误返回",
-"ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:382"
+"ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:399"
 },
 {
 "fact": "Android 文档树支持列目录、元数据、文本/二进制读写、创建目录、删除、复制/移动、查找、内容搜索及 ZIP 压缩/解压",
-"ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:212"
+"ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:217"
 },
 {
 "fact": "Android 文档树的实际写入能力取决于提供者权限",
-"ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:382"
+"ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:399"
 },
 {
 "fact": "Android 文档树的移动通过复制后删除完成，不保证原子性，删除挂载根目录被禁止",
-"ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:218"
+"ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:223"
 },
 {
 "fact": "`/virtual/android/root/` 映射到 `/`，`/virtual/android/root/data/` 映射到 `/data/`",
@@ -97,15 +97,15 @@
 },
 {
 "fact": "`/virtual/android/root` 是路径映射，不是提权或内核挂载",
-"ref": "hosts/android/src/terminal.rs:2710"
+"ref": "hosts/android/src/terminal.rs:2673"
 },
 {
 "fact": "经 `/virtual/android/root` 的访问仍受 Android 的 UID、SELinux 与已有权限限制",
-"ref": "hosts/android/src/terminal.rs:2710"
+"ref": "hosts/android/src/terminal.rs:2673"
 },
 {
 "fact": "访问 Termux 私有目录应使用其授权的 SAF 文档树，不能靠 `/virtual/android/root` 绕过权限",
-"ref": "hosts/android/src/terminal.rs:2710"
+"ref": "hosts/android/src/terminal.rs:2673"
 },
 {
 "fact": "通用挂载目录记录 `namespace`、`backend`、`root`、`name` 与稳定 ID",

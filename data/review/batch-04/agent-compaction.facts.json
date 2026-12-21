@@ -145,15 +145,15 @@
   },
   {
     "fact": "在已准入回合完成、且回合工作要求回复后摘要（summaryPolicy 为 AfterReply）且结果已提交完成时，ToolRuntimeSupportService 调用 `checkSummaryAfterReply`",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1305"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1336"
   },
   {
     "fact": "执行中 `usageRatio` 达到 `tokenUsageThreshold` 时记 `chat.token_limit` 日志",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2672"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2379"
   },
   {
     "fact": "超限后调用 `onTokenLimitExceeded` 回调",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2697"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2398"
   },
   {
     "fact": "handleTokenLimitExceeded 有进行中摘要任务时只等 `summaryTaskForChat` 返回的任务完成，跳过无任务分支的 `isCurrentChatTurn` 回合归属校验",
@@ -293,31 +293,31 @@
   },
   {
     "fact": "ConversationService 在 `before_prepare_summary_prompt` 阶段分发摘要 hook 之前先以 `buildSummaryPreparedHistory` 生成 `prepared_history`，此时 `summary_result` 为空",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:306"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:252"
   },
   {
     "fact": "分发后以 `reconcileSummaryPreparedHistory` 调和 hook 改动：hook 显式改了 `prepared_history` 就保留，否则只在源组件变化时以 `buildSummaryPreparedHistory` 重建",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:730"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:676"
   },
   {
     "fact": "before_prepare_summary_prompt 的元数据含 `providerModel` 与 `sourceMessageCount`",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:281"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:227"
   },
   {
     "fact": "ConversationService 在 `before_send_to_model` 阶段分发摘要 hook，此时 `prepared_history` 已生成",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:332"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:278"
   },
   {
     "fact": "before_send_to_model 的元数据追加 `preparedMessageCount`",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:343"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:289"
   },
   {
     "fact": "ConversationService 在 `after_generate_summary` 阶段分发摘要 hook，此时 `summary_result` 为已生成内容",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:414"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:360"
   },
   {
     "fact": "after_generate_summary 的元数据追加 `preparedMessageCount`、`inputTokens`、`cachedInputTokens` 与 `outputTokens`",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:428"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:374"
   },
   {
     "fact": "ToolPkgSummaryHookBridge 的 hook id 为 `builtin.toolpkg.summary-generate-bridge`",

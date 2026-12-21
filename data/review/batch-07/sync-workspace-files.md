@@ -71,7 +71,7 @@ date: 2026-11-11
 - 整体排除 .operit/ 也不能排除 .operit 目录本身与 .operit/sync.json；二者是控制路径。`core/crates/persistence/store/src/FileSyncPolicy.rs:229`
 - 外部挂载目录 /virtual/... 与 /data/... 不会被扫描。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:214`
 - WorkspaceFileSyncStore 的 `scan` 只扫描受管根，不查挂载的 VFS 目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:215`
-- 软链接、链接目录、失效链接与 Windows junction/reparse point 在任何目录列表中都跳过、不跟随目标；非普通文件在受管工作区跳过。`hosts/common/operit-host-native-storage/src/lib.rs:831`
+- 软链接、链接目录、失效链接与 Windows junction/reparse point 在任何目录列表中都跳过、不跟随目标；非普通文件在受管工作区跳过。`hosts/common/operit-host-native-storage/src/lib.rs:835`
 - 接收端也不通过已有链接读写文件。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:947`
 - 所有平台共用文件名兼容规则：任一目录名或文件名含禁用字符、设备保留名、末尾空格/句点或超过 255 UTF-8 字节时，整个路径直接排除，不上传、下载或落盘；旧同步记录和待写入状态也忽略，不改名、不迁移引用、不生成删除通知。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:343`
 - 目标路径上某组件已存在但不在目录列表中时，接收端报错 `Workspace synchronization will not follow a link`。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:958`
@@ -110,7 +110,7 @@ date: 2026-11-11
 - 关闭 Core 后不后台运行，重新启动时补扫。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:230`
 - 停止 Space 同步服务时停止定时扫描。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:298`
 - 本地清单保存在 runtime/sync/`workspace_inventory.json`，记录已观察到的文件修改时间和大小，不同步给其他设备。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:299`
-- 目录随文件创建。`hosts/common/operit-host-native-storage/src/lib.rs:612`
+- 目录随文件创建。`hosts/common/operit-host-native-storage/src/lib.rs:616`
 - 删除后清理空的子目录，保留工作区根目录。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:930`
 - 独立空目录、文件权限和执行位不作为同步对象。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:588`
 - 同一文件的一组待处理状态只落盘最终胜者。`core/crates/runtime/application/src/core/application/SyncConsistency.rs:155`
@@ -192,12 +192,12 @@ date: 2026-11-11
 
 - `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs`（1013 行）
 - `core/crates/persistence/store/src/FileSyncPolicy.rs`（286 行）
-- `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（780 行）
+- `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（790 行）
 - `core/crates/foundation/util/src/FileUtils.rs`（233 行）
 - `core/crates/persistence/store/src/ChatOutputStore.rs`（104 行）
 - `core/crates/persistence/store/src/repository/ChatHistoryManager.rs`（2110 行）
 - `core/crates/runtime/application/src/ui/features/chat/webview/workspace/WorkspaceBackupManager.rs`（1427 行）
 - `core/crates/foundation/vfs/src/MountRegistry.rs`（330 行）
-- `hosts/common/operit-host-native-storage/src/lib.rs`（1878 行）
-- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（1983 行）
+- `hosts/common/operit-host-native-storage/src/lib.rs`（1899 行）
+- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（1976 行）
 - `core/crates/persistence/store/src/SyncOperationStore.rs`（2340 行）

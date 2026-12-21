@@ -63,10 +63,10 @@ date: 2026-11-11
 
 ### 会话删除是终态
 
-- 整段会话删除使用保留的 SQL 事务操作，历史行删除、删除事实与接收凭据在同一事务提交（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:379`）。
-- 删除操作载荷保留在 `sync_sql_deletions`，持久化生命周期查询使用随 SQL 快照传输的 `sync_sql_versions` 中的 `delete:chats`，不依赖 Space 成员或 Binding；对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:374`、`core/crates/persistence/store/src/db/AppDatabase.rs:1398`）。
+- 整段会话删除使用保留的 SQL 事务操作，历史行删除、删除事实与接收凭据在同一事务提交（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:368`）。
+- 删除操作载荷保留在 `sync_sql_deletions`，持久化生命周期查询使用随 SQL 快照传输的 `sync_sql_versions` 中的 `delete:chats`，不依赖 Space 成员或 Binding；对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:363`、`core/crates/persistence/store/src/db/AppDatabase.rs:1398`）。
 - 数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行（`core/crates/persistence/store/src/db/AppDatabase.rs:1446`）。
-- 退出后删除、重新加入也遵守删除规则（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:371`）。
+- 退出后删除、重新加入也遵守删除规则（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:360`）。
 
 ### 日志、待应用记录与内存边界
 
@@ -78,7 +78,7 @@ date: 2026-11-11
 
 ### 一致性比较
 
-- 一致性清单只使用 `digest` 判断内容是否相同（`core/crates/persistence/store/src/Transaction.rs:1412`）；连接与业务同步统一使用 `PeerProtocol::VERSION` 判断兼容性，同步收据没有独立版本（`core/crates/node/runtime/src/NodeSpaceService.rs:533`）。
+- 一致性清单只使用 `digest` 判断内容是否相同（`core/crates/persistence/store/src/Transaction.rs:1473`）；连接与业务同步统一使用 `PeerProtocol::VERSION` 判断兼容性，同步收据没有独立版本（`core/crates/node/runtime/src/NodeSpaceService.rs:533`）。
 - 聊天 owner 比较时排除 SQLite 本地分配的 `messageId` 和 `variantId`，插件 owner 排除对象存储的本地 CAS version（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:87`）。
 - 比较范围由各端自己的本轮导出收据确定，无需两端同时采样（`core/crates/node/runtime/src/SyncConsistency.rs:130`）。
 
@@ -122,7 +122,7 @@ date: 2026-11-11
 - 内容已经相同但仍有 `skip` 时也完成封存，矫正携带双方当次捕获的 `pending`／`skip` ID 与文件覆盖范围写入初始化事务，然后清理对应旧原文（`core/crates/node/runtime/src/SyncConsistency.rs:72`、`core/crates/node/runtime/src/SyncConsistency.rs:158`）。
 - 一致性校正由失败操作清单驱动：本轮失败操作 ID 收集进 `failed` 映射，传入 `synchronizeConsistency`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1002`）。
 - 交换中出现待处理操作或错误时，`recordPendingWork` 置对端 gate 的 `pendingWork` 为真（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:896` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:912`）；整轮同步完成时 `pendingWork` 按边界与 `pendingBodies` 重算：无边界或本轮有待传输文件体时为真（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1011`）。
-- 权威内容按内容字节数、业务修订、节点优先序依次比较选出：每个 owner 优先选完整且未损坏、同步业务内容字节数 `contentBytes` 更大的一端，大小相同时按业务修订、节点优先序决定（`core/crates/persistence/store/src/Transaction.rs:1431`）。
+- 权威内容按内容字节数、业务修订、节点优先序依次比较选出：每个 owner 优先选完整且未损坏、同步业务内容字节数 `contentBytes` 更大的一端，大小相同时按业务修订、节点优先序决定（`core/crates/persistence/store/src/Transaction.rs:1492`）。
 - 直接复制权威方的完整同步文件，并在两端保存相同初始化事务（`docs/transaction-model.md:146`、`docs/transaction-model.md:150`）。
 - 校正后的覆盖集合取双方已处理身份的并集，校正结果以事务合并封存（`docs/transaction-model.md:153`、`docs/transaction-model.md:160`）。
 - 故障恢复是人为规定的权威替换，允许权威内容不同于损坏历史的重放结果（`docs/transaction-model.md:166`、`docs/transaction-model.md:173`）。
@@ -171,13 +171,13 @@ date: 2026-11-11
 - core/crates/persistence/store/src/PreferenceMerge.rs（901 行，节选已读）
 - core/crates/persistence/store/src/PreferencesDataStore.rs（3393 行，节选已读）
 - core/crates/persistence/store/src/PreferenceLayout.rs（149 行，节选已读）
-- core/crates/persistence/store/src/Transaction.rs（1971 行，节选已读）
-- core/crates/persistence/store/src/transaction/Compaction.rs（676 行，节选已读）
+- core/crates/persistence/store/src/Transaction.rs（2040 行，节选已读）
+- core/crates/persistence/store/src/transaction/Compaction.rs（646 行，节选已读）
 - core/crates/persistence/store/src/transaction/Kernel.rs（455 行，节选已读）
 - core/crates/persistence/store/src/transaction/Journal.rs（506 行，节选已读）
-- core/crates/persistence/store/src/transaction/PreferenceOwner.rs（680 行，节选已读）
-- core/crates/persistence/store/src/sync/SqlChatSyncStore.rs（1620 行，节选已读）
-- core/crates/persistence/store/src/db/AppDatabase.rs（1650 行，节选已读）
+- core/crates/persistence/store/src/transaction/PreferenceOwner.rs（694 行，节选已读）
+- core/crates/persistence/store/src/sync/SqlChatSyncStore.rs（1612 行，节选已读）
+- core/crates/persistence/store/src/db/AppDatabase.rs（1732 行，节选已读）
 - core/crates/persistence/store/src/repository/ChatHistoryManager.rs（2110 行，节选已读）
 - core/crates/persistence/store/src/lib.rs（93 行，全文已读）
 

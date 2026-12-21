@@ -133,7 +133,7 @@
  },
  {
   "fact": "软链接、链接目录、失效链接与 Windows junction/reparse point 在任何目录列表中都跳过、不跟随目标；非普通文件在受管工作区跳过",
-  "ref": "hosts/common/operit-host-native-storage/src/lib.rs:831"
+  "ref": "hosts/common/operit-host-native-storage/src/lib.rs:835"
  },
  {
   "fact": "接收端也不通过已有链接读写文件",
@@ -297,7 +297,7 @@
  },
  {
   "fact": "目录随文件创建",
-  "ref": "hosts/common/operit-host-native-storage/src/lib.rs:612"
+  "ref": "hosts/common/operit-host-native-storage/src/lib.rs:616"
  },
  {
   "fact": "产出目录绑定保存在 `runtime/data/chat_output_bindings/<chatId>.json`，随 Space 同步",

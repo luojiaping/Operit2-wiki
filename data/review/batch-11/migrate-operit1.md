@@ -73,8 +73,8 @@ date: 2026-11-11
 - `buildOperit1PluginMemoryRecords` 构建角色插件记忆记录。`core/crates/runtime/application/src/data/backup/operit1/Operit1MemoryStorage.rs:130`
 - 导入结果的 `modelConfig` 为可选值，含 `completedSections`、`issues`、`importedChats`、`importedMessages`、`importedMemories`、`importedMemoryLinks`。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:154` `core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:161`
 - 导入后计数含 `importedFiles`、`importedExternalFiles`、`importedWorkspaces`、`importedWorkspaceFiles`。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:163`
-- `active_prompt_type`、`active_prompt_id`、`active_character_card_id`、`active_character_group_id`、`active_memory_space_id`、`memory_space_list` 属于不采纳的偏好键。`core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs:239`
-- `enable_thinking_mode` 与 `thinking_quality_level` 没有迁移目标，思考改为按模型设置，全局思考开关与质量等级不迁移。`core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs:248`
+- `active_prompt_type`、`active_prompt_id`、`active_character_card_id`、`active_character_group_id`、`active_memory_space_id`、`memory_space_list` 属于不采纳的偏好键。`core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs:243`
+- `enable_thinking_mode` 与 `thinking_quality_level` 没有迁移目标，思考改为按模型设置，全局思考开关与质量等级不迁移。`core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs:252`
 - `isDataStoreEntry` 判定条目以 `ENTRY_DATASTORE_PREFIX` 开头且以 .preferences_pb 结尾。`core/crates/runtime/application/src/data/backup/operit1/Operit1DataStorePreferences.rs:31`
 - `TOOLPKG_API_VERSION_1_0_0` 为 1.0.0，标注 original contract；`TOOLPKG_API_VERSION_1_0_1` 为 1.0.1，标注 legacy contract。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:4`
 - `TOOLPKG_API_VERSION_2_0_0` 为 2.0.0，是 Operit2 的 ToolPkg API 契约，`CURRENT_TOOLPKG_API_VERSION` 指向 2.0.1。`core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:10` `core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs:16`
@@ -131,5 +131,5 @@ date: 2026-11-11
 - 直接相关的一代文件（来源仓库：一代，AAswordman/Operit @ dbf71916）：app/src/main/java/com/ai/assistance/operit/data/backup/RawSnapshotBackupManager.kt、app/src/main/java/com/ai/assistance/operit/ui/features/settings/screens/ChatBackupSettingsScreen.kt，均已按引用行核验。`README.md:1`
 - 详细的 Operit1→Operit2 FAQ 在 Operit-wiki 附录草稿里，本页不重写。wiki-drafts/appendix-operit1-to-operit2-faq.md:2
 - 源码基线：AAswordman/Operit2 @ 7fbfa2b；一代 AAswordman/Operit @ dbf71916。`README.md:1`
-- 否定性核验方法（2026-11-12 对基线 364d1d594；2026-11-15 在 ff5373fb6 上重核，结论不变）：在 Operit2 仓库内对 docs/*.md 与 README.md 执行 grep -i faq，零命中，Operit2 仓库内无迁移 FAQ 正文；对 core/crates/runtime/application/src/data/backup/operit1/ 执行 ls 与 grep -i thinking，思考过程无独立迁移文件，全局思考开关见 Operit1PreferenceMigration.rs:245-247 的不采纳注释。`core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs:248`
+- 否定性核验方法（2026-11-12 对基线 364d1d594；2026-11-15 在 ff5373fb6 上重核，结论不变）：在 Operit2 仓库内对 docs/*.md 与 README.md 执行 grep -i faq，零命中，Operit2 仓库内无迁移 FAQ 正文；对 core/crates/runtime/application/src/data/backup/operit1/ 执行 ls 与 grep -i thinking，思考过程无独立迁移文件，全局思考开关见 Operit1PreferenceMigration.rs:245-247 的不采纳注释。`core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs:252`
 - 草稿勘误：wiki-drafts 附录草稿所写的聊天桥接目标为 SQLite V27、含独立思考过程迁移文件，两处在基线 364d1d594 上已过时，ff5373fb6 上重核仍成立：桥接目标为 V30，思考过程无独立迁移文件，全局思考开关不迁移。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:41`

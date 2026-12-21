@@ -289,27 +289,27 @@
   },
   {
     "fact": "`NativeHttpHost` 持有字节流、WebSocket 与 HTTP 客户端三张注册表",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:39"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:41"
   },
   {
     "fact": "`HttpClientPolicy` 由连接超时、读取超时、重定向、忽略证书与代理标识一个连接池",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:76"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:78"
   },
   {
     "fact": "WebSocket 发送队列容量为 64",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:110"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:112"
   },
   {
     "fact": "NativeHttpHost 的 `openWebSocket` 打开原生 WebSocket 并转发打开、消息与关闭回调",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:160"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:162"
   },
   {
     "fact": "NativeHttpHost 的 `closeWebSocket` 移除注册并置位取消信号",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:196"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:198"
   },
   {
     "fact": "NativeHttpHost 的 `imageDelivery` 返回 `HttpImageDelivery::Bytes`",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:479"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:481"
   },
   {
     "fact": "NativeHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应",
@@ -317,31 +317,31 @@
   },
   {
     "fact": "NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:484"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:486"
   },
   {
     "fact": "NativeHttpHost 的 `downloadFiles` 批量下载多个文件并上报进度",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:496"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:498"
   },
   {
     "fact": "断点续传时下载请求带 `RANGE` 头从已保留字节处继续",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:944"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:952"
   },
   {
     "fact": "`validateContentRange` 校验续传响应的起始位置与总量",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:1114"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:1122"
   },
   {
     "fact": "流式 HTTP 客户端把 `ignoreSsl` 传给 `danger_accept_invalid_certs`",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:845"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:847"
   },
   {
     "fact": "`NativeHttpServerHost` 由 `server` 子模块提供并在 http crate 入口重导出",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:13"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:15"
   },
   {
     "fact": "批量下载的并发任务数（并行上限）取 `maxConcurrency` 与文件总数中较小者",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:704"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:706"
   },
   {
     "fact": "`NativeRuntimeStorageHost` 用 `runtimeRoot` 与 `workspaceRoot` 两个物理根构造",
@@ -349,15 +349,15 @@
   },
   {
     "fact": "NativeRuntimeStorageHost 的 `resolve` 把虚拟前缀映射到物理根，`runtime`/`data`/`local_workspaces` 三段路径先映射到 `localWorkspaceRootDir` 而非普通 runtime 根",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:556"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:560"
   },
   {
     "fact": "运行时存储路径必须以 `runtime/`、`workspaces/` 或 `secure/` 开头",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:561"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:565"
   },
   {
     "fact": "`managedRoot` 把 `workspaces`、三条 `runtime/data` 聊天目录与临时文件缓存目录 `RUNTIME_CLEAN_ON_EXIT_DIR_PATH`（runtime/temp/clean_on_exit）划为托管根",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:569"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:573"
   },
   {
     "fact": "NativeRuntimeStorageWriteSession 的 `commitInternal` 关闭文件后原子重命名发布",
@@ -365,55 +365,55 @@
   },
   {
     "fact": "`commit` 提交时强制设备刷盘，`commitFast` 提交时不强制刷盘",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:83"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:87"
   },
   {
     "fact": "`ARCHIVE_STAGING_DIRECTORY_NAME` 的值是 `archive_staging`",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:97"
-  },
-  {
-    "fact": "遗留归档保留期为 7 天",
     "ref": "hosts/common/operit-host-native-storage/src/lib.rs:101"
   },
   {
+    "fact": "遗留归档保留期为 7 天",
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:105"
+  },
+  {
     "fact": "`stagingRootForRuntimeRoot` 把 staging 根放在运行时父目录下的 `ARCHIVE_STAGING_DIRECTORY_NAME` 命名空间",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:196"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:200"
   },
   {
     "fact": "NativeArchiveStagingHost 的 `createArchive` 创建带声明字节长度的待上传归档",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:387"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:391"
   },
   {
     "fact": "NativeArchiveStagingHost 的 `appendArchive` 追加分块时不允许超过声明字节长度",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:443"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:447"
   },
   {
     "fact": "NativeArchiveStagingHost 的 `sealArchive` 校验实际长度等于声明长度后把上传文件重命名为密封文件",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:477"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:481"
   },
   {
     "fact": "NativeArchiveStagingHost 的 `writeExportArchive` 单块写入上限为 64 KiB",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:398"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:402"
   },
   {
     "fact": "NativeArchiveStagingHost 的 `archiveFileReference` 只对已密封归档返回文件引用",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:425"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:429"
   },
   {
     "fact": "NativeRuntimeStorageHost 的 `openSqliteDatabase` 在存储根下打开 SQLite 数据库",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1100"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1104"
   },
   {
     "fact": "SQLite 事务用 `Immediate` 行为先占写锁再读",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1176"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1184"
   },
   {
     "fact": "Windows 原子发布用 `MoveFileExW` 加 `MOVEFILE_REPLACE_EXISTING` 与 `MOVEFILE_WRITE_THROUGH`",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:973"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:977"
   },
   {
     "fact": "`publishStagedFile` 先原子替换、同步时再同步父目录",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:934"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:938"
   },
   {
     "fact": "`NativeFileSecretStore` 由 storage crate 从 `secrets` 子模块重导出",
@@ -789,15 +789,15 @@
   },
   {
     "fact": "`buildHttpStreamClient` 构建 Host 的流式 HTTP 客户端",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:835"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:837"
   },
   {
     "fact": "downloadToFileAsync 写完临时文件后重命名发布到目标路径",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:511"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:513"
   },
   {
     "fact": "downloadToFileAsync 失败时删除临时文件",
-    "ref": "hosts/common/operit-host-native-http/src/lib.rs:511"
+    "ref": "hosts/common/operit-host-native-http/src/lib.rs:513"
   },
   {
     "fact": "crate 文档称 data-rescue 为 `Native Host boundary for offline rescue`",

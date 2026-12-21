@@ -11,8 +11,8 @@ date: 2026-11-11
 - 模型目录来自 models.dev：拉取模型、添加模型和对话时用到的价格、上下文长度、能力与思考档位取自该目录；程序内置一份完整快照，首次安装离线也能进入模型界面并识别能力（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:3` `core/crates/runtime/application/src/services/ModelCatalogService.rs:4`
 - 对话时用到的价格、上下文长度、能力与思考档位来自该目录，调用侧见 [[model-chat-send|模型调用与聊天发送契约]]。`core/crates/foundation/model/src/ModelsDevCatalog.rs:3`
 - 目录分两个文件下载，存到本机节点本地运行时存储；首次使用时先读本地完整下载，缺失时用内置快照兜底。`core/crates/runtime/application/src/services/ModelCatalogService.rs:86`
-- `OPENAI_CODEX` 已有模型列表接口，先请求服务商远程模型列表；`MODEL_CATALOG_MODEL_ROWS` 手工维护行只作已知订阅模型的内置补充元数据。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:804` `core/crates/foundation/model/collects/ModelCatalog.rs:1`
-- 补充元数据不等于绕过目录：`ModelSpecResolver::new` 在构造时先要求完整目录，`OPENAI_CODEX` 抓取远程列表后不再以 `catalogModelIds` 补充目录模型。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:796` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:805`
+- `OPENAI_CODEX` 已有模型列表接口，先请求服务商远程模型列表；`MODEL_CATALOG_MODEL_ROWS` 手工维护行只作已知订阅模型的内置补充元数据。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:824` `core/crates/foundation/model/collects/ModelCatalog.rs:1`
+- 补充元数据不等于绕过目录：`ModelSpecResolver::new` 在构造时先要求完整目录，`OPENAI_CODEX` 抓取远程列表后不再以 `catalogModelIds` 补充目录模型。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:816` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:825`
 - ModelSpecResolver 的 `new` 对非 `LOCAL_MODEL`、非 ToolPkg 动态供应商先要求完整目录。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:101`
 - 本地运行的模型不依赖此目录（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:105`
 
@@ -64,7 +64,7 @@ date: 2026-11-11
 - 本地目录缺失下载时间，或下载时间距今超过 `STALE_AFTER_MS` 时，需要重新下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:190`
 - 下载失败后 30 分钟内不自动重试：`needsDownload` 在 `lastFailureAt` 距今不足 `RETRY_AFTER_MS` 时返回 false。`core/crates/runtime/application/src/services/ModelCatalogService.rs:178` `core/crates/runtime/application/src/services/ModelCatalogService.rs:183`
 - `refreshCatalog` 立即下载目录并返回状态。`core/crates/runtime/application/src/services/ModelCatalogService.rs:120`
-- 用户可通过 `refreshModelCatalog` 手动重试（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1233`
+- 用户可通过 `refreshModelCatalog` 手动重试（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1253`
 
 ### 首次使用与失败处理
 
@@ -77,7 +77,7 @@ date: 2026-11-11
 - 下载失败时记录 `lastError` 与 `lastFailureAt`，在用目录保持不变。`core/crates/runtime/application/src/services/ModelCatalogService.rs:215`
 - 下载成功时在用目录被替换，`updatedAt` 更新，`lastError` 与 `lastFailureAt` 清空。`core/crates/runtime/application/src/services/ModelCatalogService.rs:205`
 - `catalogStatus` 返回 `ModelCatalogStatus`，含 `updatedAt` 与 `lastError`。`core/crates/runtime/application/src/services/ModelCatalogService.rs:110`
-- 下载失败只记诊断日志和 `getModelCatalogStatus` 返回的 `lastError`；添加模型界面的目录状态行只读 `updatedAt` 与手动重试错误，不读 `lastError`，界面不显示后台下载失败（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1228` `core/crates/runtime/application/src/services/ModelCatalogService.rs:110` `apps/flutter/app/lib/ui/features/settings/model/ModelSettingsPanel.dart:3677`
+- 下载失败只记诊断日志和 `getModelCatalogStatus` 返回的 `lastError`；添加模型界面的目录状态行只读 `updatedAt` 与手动重试错误，不读 `lastError`，界面不显示后台下载失败（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1248` `core/crates/runtime/application/src/services/ModelCatalogService.rs:110` `apps/flutter/app/lib/ui/features/settings/model/ModelSettingsPanel.dart:3658`
 - 两份目录完整下载、解析和保存成功才替换，失败不采用半份目录（已由代码验证）。`core/crates/runtime/application/src/services/ModelCatalogService.rs:193`
 - 本地目录读入失败时记录 `lastError` 并记一条警告日志。`core/crates/runtime/application/src/services/ModelCatalogService.rs:320`
 - 静态 `DOWNLOAD` 锁串行化下载，后台检查与拉取不会重复下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:50`
@@ -114,7 +114,7 @@ date: 2026-11-11
 
 - 模型能怎么思考取自 models.dev 条目的 `reasoning` 和 `reasoning_options`：一个开关、若干 effort 档位、一个 token 预算，或者都没有；厂商目录（`models.json`）不记录思考控制（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:563` `core/crates/foundation/model/src/ModelsDevCatalog.rs:279`
 - 思考档位统一成 `off`、`enabled`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`，界面在各种语言下都显示这些写法（已由代码验证）。`core/crates/command/core/src/commands/model.rs:726` `apps/flutter/app/lib/ui/common/ThinkingLevelText.dart:8`
-- 档位按模型保存为模型档案的 `thinkingLevel`；没设置过的模型沿用最近一次在任意模型上设置的档位，换成该模型最接近的一档（已由代码验证）。`core/crates/foundation/model/src/ModelConfigData.rs:772` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1706`
+- 档位按模型保存为模型档案的 `thinkingLevel`；没设置过的模型沿用最近一次在任意模型上设置的档位，换成该模型最接近的一档（已由代码验证）。`core/crates/foundation/model/src/ModelConfigData.rs:772` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1726`
 - 目录没有或说得不对的模型，用户可自己描述为模型档案的 `thinkingOverride`，描述整体替换目录的说法（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:203`
 - 本机运行的本地模型由内置运行时处理，每个模型都可开关思考（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:205`
 - 命令行有 `operit2 model catalog-status`、`operit2 model catalog-refresh` 与 `operit2 model thinking <provider-id> <model-id> [档位]`（已由代码验证）。`core/crates/command/core/src/commands/model.rs:1264` `core/crates/command/core/src/commands/model.rs:489`
@@ -163,7 +163,7 @@ date: 2026-11-11
 10. 下载成功后在用目录被替换，`updatedAt` 更新。`core/crates/runtime/application/src/services/ModelCatalogService.rs:205`
 11. 下载失败时记录 `lastError` 与 `lastFailureAt`，在用目录保持不变。`core/crates/runtime/application/src/services/ModelCatalogService.rs:215`
 12. `catalogStatus` 返回 `updatedAt` 与 `lastError`。`core/crates/runtime/application/src/services/ModelCatalogService.rs:110`
-- 13. `OPENAI_CODEX` 先抓取服务商远程模型列表，抓取后不再以 `catalogModelIds` 补充目录模型；目录要求由 `ModelSpecResolver::new` 在构造时完成。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:796` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:804`
+- 13. `OPENAI_CODEX` 先抓取服务商远程模型列表，抓取后不再以 `catalogModelIds` 补充目录模型；目录要求由 `ModelSpecResolver::new` 在构造时完成。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:816` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:824`
 
 ## 来源
 
@@ -173,16 +173,16 @@ date: 2026-11-11
 - `core/crates/foundation/model/src/ModelCatalog.rs`（502 行）
 - `core/crates/foundation/model/src/ModelConfigData.rs`（1064 行）
 - `core/crates/foundation/model/src/ModelThinking.rs`（402 行）
-- `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs`（4196 行）
+- `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs`（4216 行）
 - `core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs`（404 行）
 - `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（790 行）
 - `core/crates/command/core/src/commands/model.rs`（1301 行）
 - `core/crates/command/core/src/commands/mod.rs`（185 行）
-- `apps/flutter/app/lib/ui/features/settings/model/ModelSettingsPanel.dart`（10126 行）
+- `apps/flutter/app/lib/ui/features/settings/model/ModelSettingsPanel.dart`（10096 行）
 - `apps/flutter/app/lib/ui/common/ThinkingLevelText.dart`（44 行）
 - `tools/build_scripts/models_dev_bundle.py`（65 行）
 - `core/crates/runtime/application/build.rs`（554 行）
-- 以上行数按新基线 5ef8a4e 实测。最初三份 seed 为已删除的模型目录文档、目录服务与固定列表文件，源码基线为 `AAswordman/Operit2 @ 59de537f6`（2026-11-16，本地 worktree 已核验 `git rev-parse HEAD`）；为核实内置补充元数据行与目录初始化的关系，另读 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs` 与 `ModelSpecResolver.rs`（基线 59de537f6；非本页 seed）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:805`
+- 以上行数按新基线 5ef8a4e 实测。最初三份 seed 为已删除的模型目录文档、目录服务与固定列表文件，源码基线为 `AAswordman/Operit2 @ 59de537f6`（2026-11-16，本地 worktree 已核验 `git rev-parse HEAD`）；为核实内置补充元数据行与目录初始化的关系，另读 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs` 与 `ModelSpecResolver.rs`（基线 59de537f6；非本页 seed）。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:825`
 - 第 57 轮复核（基线 7fbfa2b）：上游删除了原模型目录文档，本页全部指向该文档的引用已迁到新树源码行，事实条数保持 74 条不变。本页相关源码文件与旧基线 d0ddc24 逐字相同，行为未变；原文档说法已逐条对新树代码核对，成立的改直接陈述并注明已由代码验证，与代码不符的两处说法（ChatGPT Codex 没有模型列表接口、目录识别不了时只有 OpenRouter 提供列表自带信息）已按代码改写。
 - 否定性结论核验方法为历史记录（2026-11-16，基线 59de537f6）：当时对三份 seed 文件执行符号 grep，`getModelCatalogStatus`、`refreshModelCatalog`、`ModelProfile`、`ThinkingDialect` 与 thinking/reasoning 相关符号仅在原文档中命中，两份代码文件零命中；固定列表列定义逐字读表头注释，无思考档位相关列；补充元数据行共 20 行且无其他服务商行；本地模型不依赖目录的说法当时只来自原文档。上述符号与说法已在第 57 轮对新树源码逐条复核并改锚。`core/crates/foundation/model/collects/ModelCatalog.rs:2`
 - 档位怎么写进请求由 `core/crates/provider/services/src/chat/llmprovider/ThinkingDialect.rs` 按接口协议决定，不在本页范围，未读未引。

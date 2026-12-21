@@ -241,11 +241,11 @@
   },
   {
     "fact": "getExtensionScopes 按 kind 分 package 与 skill 等类别处理。",
-    "ref": "core/crates/runtime/application/src/core/application/ExtensionCatalogSupport.rs:487"
+    "ref": "core/crates/runtime/application/src/core/application/ExtensionCatalogSupport.rs:493"
   },
   {
     "fact": "getExtensionScopes 对 package、skill、mcp、a2a 之外的 kind 返回 Unknown extension kind 错误。",
-    "ref": "core/crates/runtime/application/src/core/application/ExtensionCatalogSupport.rs:503"
+    "ref": "core/crates/runtime/application/src/core/application/ExtensionCatalogSupport.rs:509"
   },
   {
     "fact": "themeConfigManager 在缺少 RuntimeStorageHost 时返回错误。",
@@ -257,19 +257,19 @@
   },
   {
     "fact": "installMarketArtifact 拒绝含 / 或 \\ 或不是纯文件名的文件名。",
-    "ref": "core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:189"
+    "ref": "core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:190"
   },
   {
     "fact": "installMarketArtifact 要求 SHA-256 为 64 位十六进制字符，输入先统一转小写再校验。",
-    "ref": "core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:195"
+    "ref": "core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:196"
   },
   {
     "fact": "installMarketArtifact 先调用 prepareMarketArtifactDownload 准备下载目标。",
-    "ref": "core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:200"
+    "ref": "core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:201"
   },
   {
     "fact": "installMarketArtifact 下载产物文件后以归一化 SHA-256 登记产物文件。",
-    "ref": "core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:205"
+    "ref": "core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:206"
   },
   {
     "fact": "active_package_names 返回本应用运行时中启用的包名。",

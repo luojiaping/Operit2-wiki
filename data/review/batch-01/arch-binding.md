@@ -114,7 +114,7 @@ link-access-architecture.md 要求指定设备不可达时不能把请求改成�
 
 执行代次区分先后执行：旧执行者观察到代次变化后不能再发起下一轮，目标不能重复执行已完成代次；本机同一聊天同时只允许一个执行 lease，只有当前执行节点能够提交 Agent 发起的切换。`docs/core-node-space-binding-architecture.md:19` `core/crates/persistence/store/src/ChatExecutionLease.rs:126`
 
-assistant 消息段、结构化 parts、chat metadata 与同步操作在同一个 SQLite 事务内提交，消息记录带 `completedExecutionGeneration`；Binding Store 只处理不透明 key，不读取 Chat 类型或表。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:301` `core/crates/foundation/model/src/ChatMessage.rs:34`
+assistant 消息段、结构化 parts、chat metadata 与同步操作在同一个 SQLite 事务内提交，消息记录带 `completedExecutionGeneration`；Binding Store 只处理不透明 key，不读取 Chat 类型或表。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:290` `core/crates/foundation/model/src/ChatMessage.rs:34`
 
 ### 哪些请求走 Binding 路由
 

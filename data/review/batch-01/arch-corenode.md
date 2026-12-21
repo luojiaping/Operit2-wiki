@@ -124,7 +124,7 @@ list_core_nodes 只读取本机 Space 成员视图与当前路由可达性（`co
 
 `switch_core` 在调用时按同一份路由视图校验目标：目标不是 Space 成员或当前不可达时，工具直接返回失败（`core/crates/tool/services/src/tools/ToolRegistration.rs:1521`）。
 
-目标引用解析按精确 ID、精确名称、大小写不敏感名称、唯一前缀的顺序进行，重名或前缀歧义时返回候选列表而不猜测（`core/crates/tool/services/src/runtime_support.rs:204`）。
+目标引用解析按精确 ID、精确名称、大小写不敏感名称、唯一前缀的顺序进行，重名或前缀歧义时返回候选列表而不猜测（`core/crates/tool/services/src/runtime_support.rs:209`）。
 
 `BindingRouteStatus` 表示对话的执行节点，不表示模型推理位置或请求是否需要联网（`core/crates/node/runtime/src/CoreNodeRouter.rs:43`）。
 
@@ -220,7 +220,7 @@ Binding 不参与普通 watch 转发；持久化聊天界面优先观察本地�
 
 整段会话删除属于本地持久化操作，不要求存在 Binding，也不要求执行节点在线（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1460`）。
 
-会话 ID 的删除是终态，由 SQL owner 在同一事务内删除历史并记录删除事实；迟到的消息、快照或 Binding 不能重建该 ID，新建或恢复会话必须使用新 ID（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:379`）。
+会话 ID 的删除是终态，由 SQL owner 在同一事务内删除历史并记录删除事实；迟到的消息、快照或 Binding 不能重建该 ID，新建或恢复会话必须使用新 ID（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:369`）。
 
 请求类型由真实 Core 方法上的 `operit_core_route` 注解声明，经 typed Core codegen 生成，不通过对象名、方法名或路径字符串猜测业务含义（`core/crates/node/route-macros/src/lib.rs:101`）。
 
@@ -246,7 +246,7 @@ Agent 发起切换时，`Binding` 比较写入以当前 owner 为 expected；只
 
 assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目标节点不得重复执行相同或更高代次（`core/crates/foundation/model/src/ChatMessage.rs:34`）。
 
-正常完成时，业务变更与同步 payload 在同一个 SQL 事务内原子提交；执行门控按会话预留 generation（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:745`）。
+正常完成时，业务变更与同步 payload 在同一个 SQL 事务内原子提交；执行门控按会话预留 generation（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:735`）。
 
 `Binding` Store 以不透明 key 存取记录，不读取任何 Chat 类型或表（`core/crates/persistence/store/src/CoreNodeBindingStore.rs:81`）。
 
@@ -368,7 +368,7 @@ assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目�
 - core/crates/node/runtime/src/SpacePersistenceSyncService.rs（1976 行，同步门控核实）
 - core/crates/proxy/local/src/lib.rs（615 行）
 - core/crates/foundation/host-api/src/HostManager.rs（711 行）
-- core/crates/runtime/application/src/core/application/OperitApplication.rs（1589 行）
+- core/crates/runtime/application/src/core/application/OperitApplication.rs（1595 行）
 - core/crates/tool/services/src/tools/ToolRegistration.rs（1727 行，list_core_nodes 工具实现核实）
 - core/crates/persistence/store/src/CoreNodeBindingStore.rs（495 行，Binding 记录核实）
 - core/crates/foundation/link/src/protocol.rs（1295 行，RoutedCoreRequest 核实）

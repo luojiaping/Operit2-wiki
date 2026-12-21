@@ -345,23 +345,23 @@
   },
   {
     "fact": "摘要生成在 before_prepare_summary_prompt 阶段派发摘要 hook。",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:316"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:262"
   },
   {
     "fact": "摘要生成在 before_send_to_model 阶段派发摘要 hook。",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:350"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:296"
   },
   {
     "fact": "摘要生成在 after_generate_summary 阶段派发摘要 hook。",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:410"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:356"
   },
   {
     "fact": "`before_prepare_summary_prompt` 分发前先用 `buildSummaryPreparedHistory` 预生成 `prepared_history`，不再传空历史。",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:305"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:251"
   },
   {
     "fact": "分发后用 `reconcileSummaryPreparedHistory` 对账，取 hook 改动后的 preparedHistory。",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:319"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:265"
   },
   {
     "fact": "同文件的测试把 after_generate_summary 列为不创建预算的阶段。",
@@ -369,10 +369,10 @@
   },
   {
     "fact": "`ToolPkgSummaryHookObjectResult` 是 JS 侧的摘要 hook 对象结果，含 `chatHistory`、`preparedHistory` 与 `systemPrompt`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1114"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1121"
   },
   {
     "fact": "JS 侧摘要 hook 对象结果还含 `summaryPrompt` 与 `summaryResult`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1120"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1127"
   }
 ]

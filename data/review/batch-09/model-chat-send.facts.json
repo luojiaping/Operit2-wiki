@@ -1,47 +1,47 @@
 [
   {
     "fact": "ChatHost trait 定义聊天服务与执行参与者管理接口",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:440"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:441"
   },
   {
     "fact": "sendMessage 接收 ChatSendRequest，返回 JsFuture<ChatSendMessageResultData>",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:519"
-  },
-  {
-    "fact": "sendMessage 只在真实回执与原生清理完成后才 resolve",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:518"
-  },
-  {
-    "fact": "sendMessageStreaming 接收 ChatSendRequest，返回 JsAsyncIterable<ChatSendEvent>",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:525"
-  },
-  {
-    "fact": "sendMessageStreaming 经一个异步迭代器流式输出权威解析 part 快照与真实终端回执",
     "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:520"
   },
   {
+    "fact": "sendMessage 只在真实回执与原生清理完成后才 resolve",
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:519"
+  },
+  {
+    "fact": "sendMessageStreaming 接收 ChatSendRequest，返回 JsAsyncIterable<ChatSendEvent>",
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:522"
+  },
+  {
+    "fact": "sendMessageStreaming 经一个异步迭代器流式输出权威解析 part 快照与真实终端回执",
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:521"
+  },
+  {
     "fact": "cancel 只接收 chatId，返回 JsFuture<ChatCancelResultData>",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:527"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:528"
   },
   {
     "fact": "cancel 只取消调用插件在指定会话中已捕获的执行",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:526"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:527"
   },
   {
     "fact": "`call` 调用配置的功能模型且不向聊天历史加一轮；原生 callChatModel 对供应商恒以流式请求发送（原按有无 snapshots 决定 `stream`，现恒为 true），snapshots 只控制是否向调用方投递增量文本",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1138"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1165"
   },
   {
     "fact": "ChatSendRequest 以 kind 为标签区分请求形态",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:245"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:246"
   },
   {
     "fact": "ChatSendRequest 的 Submit 变体含 chatId、runtime、input、turn 与 notifyReply 字段",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:250"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:251"
   },
   {
     "fact": "Continue 变体含 userMessageTimestamp、participantId、notifyReply 与 summaryPolicy 字段",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:259"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:260"
   },
   {
     "fact": "ChatTurnInput 含 text、attachments 与 replyToMessageTimestamp 三个字段",
@@ -49,115 +49,115 @@
   },
   {
     "fact": "ChatInitialTurn 只有 record_only 与 execute 两种形态",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:222"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:223"
   },
   {
-    "fact": "ChatInitialTurn 的 Execute 变体可带可选的 participantId 与 hideUserMessage",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:226"
+    "fact": "ChatInitialTurn 的 Execute 变体可带可选的 participantId、hideUserMessage 与 workParentChatId，后者把工作呈现路由到直属父会话、执行仍留在子会话",
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:227"
   },
   {
     "fact": "ChatSummaryPolicy 的 defer 推迟普通历史摘要，但工具循环的上下文限制仍触发压缩",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:235"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:236"
   },
   {
     "fact": "after_reply 在该回复实际完成后才检查已配置的摘要阈值",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:238"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:239"
   },
   {
     "fact": "ChatSendRequest 的 validate 在 chatId 为空或全空白时拒绝请求",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:269"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:270"
   },
   {
     "fact": "Submit 要求文本或附件至少其一，二者都空时 validate 拒绝请求",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:272"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:273"
   },
   {
     "fact": "Submit 的 replyToMessageTimestamp 为非正值时请求被拒绝",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:275"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:276"
   },
   {
     "fact": "提交附件的 fileName 或 mimeType 为空、fileSize 为负或 nodeId 为空字符串时请求被拒绝",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:279"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:280"
   },
   {
     "fact": "ChatInitialTurn 的 Execute 变体所带的 participantId 为空字符串时请求被拒绝",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:284"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:285"
   },
   {
     "fact": "Continue 要求 userMessageTimestamp 为正且 participantId 非空，否则请求被拒绝",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:289"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:290"
   },
   {
     "fact": "ChatMessagePart 含 partId、sequence、kind、content、toolCallId、toolName、attributes、arguments、providerData 与 incomplete 字段",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:301"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:302"
   },
   {
     "fact": "ChatMessagePartKind 包括 markdown 与 thinking 两种 part",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:341"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:342"
   },
   {
     "fact": "消息 part 还包括 tool_call、tool_result 与 status 三种",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:345"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:346"
   },
   {
     "fact": "ChatSendEvent 有 part 与 completed 两种事件",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:358"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:359"
   },
   {
     "fact": "ChatSendEvent 的 Part 变体含 chatId、messageTimestamp、revision 与 parts 字段",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:360"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:361"
   },
   {
     "fact": "ChatSendEvent 的 Completed 变体携带 MessageSendResultData 作为 result",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:362"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:363"
   },
   {
     "fact": "ChatCancelResult 含 chatId 与 cancelRequested 两个字段",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:368"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:369"
   },
   {
     "fact": "ChatRuntime 只有 main 与 floating 两种取值",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:557"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:558"
   },
   {
     "fact": "ChatSendAttachment 含 vfsPath、filePath 与 nodeId 字段",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:591"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:592"
   },
   {
     "fact": "附件的 fileName、mimeType、fileSize 与 content 分别记录原始文件名、MIME 类型、字节数与原始内联载荷",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:598"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:599"
   },
   {
     "fact": "ChatSendContinuation 只含 userMessageTimestamp 一个字段",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:609"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:610"
   },
   {
     "fact": "ChatSendMessageOptions 含 runtime、persist_turn 与 notify_reply 字段",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:621"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:622"
   },
   {
     "fact": "发送选项还含 hide_user_message、disable_warning 与 timeout_ms 字段",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:631"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:632"
   },
   {
     "fact": "发送选项的 continuation 指向已提交的用户消息，附件、回复与替换文本被禁止",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:640"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:641"
   },
   {
     "fact": "part 事件替换整条有序 part 列表，包括被移除或修订的块",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:354"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:355"
   },
   {
     "fact": "契约测试断言不带 summaryPolicy 的基础请求无法解析为 ChatSendRequest",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:664"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:667"
   },
   {
     "fact": "契约测试只接受 summaryPolicy 为 defer 或 after_reply 的值",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:665"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:668"
   },
   {
     "fact": "契约测试断言 summaryPolicy 为 automatic 的请求反序列化失败",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:673"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:676"
   },
   {
     "fact": "TypeScript 导出位于 plugins/types/v201/chat.d.ts 的 Chat 命名空间内",
@@ -165,43 +165,43 @@
   },
   {
     "fact": "TypeScript 的 SendRequest 类型含 submit 与 continue 两种形态",
-    "ref": "plugins/types/v201/chat.d.ts:229"
+    "ref": "plugins/types/v201/chat.d.ts:230"
   },
   {
     "fact": "TypeScript 的 SummaryPolicy 为 defer 或 after_reply",
-    "ref": "plugins/types/v201/chat.d.ts:224"
+    "ref": "plugins/types/v201/chat.d.ts:225"
   },
   {
-    "fact": "TypeScript 的 InitialTurn 为 record_only 或 execute，execute 可带 participantId 与 hideUserMessage",
-    "ref": "plugins/types/v201/chat.d.ts:219"
+    "fact": "TypeScript 的 InitialTurn 为 record_only 或 execute，execute 可带 participantId、hideUserMessage 与 workParentChatId",
+    "ref": "plugins/types/v201/chat.d.ts:220"
   },
   {
     "fact": "TypeScript 的 SendEvent 含 part 与 completed 两种事件",
-    "ref": "plugins/types/v201/chat.d.ts:257"
+    "ref": "plugins/types/v201/chat.d.ts:258"
   },
   {
     "fact": "TypeScript 的 CancelResult 含 chatId 与 cancelRequested 字段",
-    "ref": "plugins/types/v201/chat.d.ts:262"
+    "ref": "plugins/types/v201/chat.d.ts:263"
   },
   {
     "fact": "TypeScript 的 MessagePartKind 有 markdown、thinking、tool_call、tool_result 与 status 五种",
-    "ref": "plugins/types/v201/chat.d.ts:250"
+    "ref": "plugins/types/v201/chat.d.ts:251"
   },
   {
     "fact": "TypeScript 导出 sendMessage(request: SendRequest)，返回 Promise<ChatSendMessageResultData>",
-    "ref": "plugins/types/v201/chat.d.ts:404"
+    "ref": "plugins/types/v201/chat.d.ts:405"
   },
   {
     "fact": "TypeScript 导出 sendMessageStreaming(request: SendRequest)，返回 AsyncIterable<SendEvent>",
-    "ref": "plugins/types/v201/chat.d.ts:408"
+    "ref": "plugins/types/v201/chat.d.ts:409"
   },
   {
     "fact": "TypeScript 导出 cancel(chatId: string)，返回 Promise<ChatCancelResultData>",
-    "ref": "plugins/types/v201/chat.d.ts:329"
+    "ref": "plugins/types/v201/chat.d.ts:330"
   },
   {
     "fact": "TypeScript 导出的 call 调用配置的功能模型且不向聊天历史加一轮",
-    "ref": "plugins/types/v201/chat.d.ts:319"
+    "ref": "plugins/types/v201/chat.d.ts:320"
   },
   {
     "fact": "SDK 对外暴露的发送与取消方法恰好是 sendMessage、sendMessageStreaming 与 cancel 三个",
@@ -225,7 +225,7 @@
   },
   {
     "fact": "submit 保留原始文本、完整附件与显式可空回复目标，其 turn 选择执行或真实仅用户持久化",
-    "ref": "plugins/types/v201/chat.d.ts:229"
+    "ref": "plugins/types/v201/chat.d.ts:230"
   },
   {
     "fact": "显式提供的 `participantId` 由注册的配置 owner 在解析执行配置时校验",
@@ -237,7 +237,7 @@
   },
   {
     "fact": "continue 标识已提交的用户时间戳与显式 participant，不能重提文本、附件或回复目标",
-    "ref": "plugins/types/v201/chat.d.ts:229"
+    "ref": "plugins/types/v201/chat.d.ts:230"
   },
   {
     "fact": "Core 核验 continue 的来源是真实用户行且未被另一用户行取代",
@@ -245,15 +245,15 @@
   },
   {
     "fact": "每次 continuation 都要求显式 summaryPolicy，取值为 defer 或 after_reply",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:665"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:668"
   },
   {
     "fact": "两种 summaryPolicy 都使 continuation 置 `deferSummary`，抑制回复前与回复中的自动摘要",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1392"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1423"
   },
   {
     "fact": "after_reply 只在成功持久化的助手回复与原生发送清理后才经 `summaryParticipantAfter` 检查已完成的会话",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1294"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1325"
   },
   {
     "fact": "已取消、被阻止、被消费与非持久化结果不触发 after_reply 检查，`summaryParticipantAfter` 只认已提交完成且有助手回复的结果",
@@ -265,15 +265,15 @@
   },
   {
     "fact": "两种模式共用一次准入与已有的 `startUserMessage` 管线",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1396"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1427"
   },
   {
     "fact": "原生执行拥有规范租约、输入钩子分发、持久化回执、完成发布与租约释放",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1265"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1296"
   },
   {
     "fact": "被接受的发送不依赖插件代码最终调用另一个 finish 方法，原生任务拥有其终结与清理",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:975"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:985"
   },
   {
     "fact": "Flutter 引导目前仅支持文本，附件或回复目标会被拒绝且不清空草稿",
@@ -289,23 +289,23 @@
   },
   {
     "fact": "引导不是第二次普通发送，也不获取另一个执行租约，只把文本入队到活动轮次",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1903"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1905"
   },
   {
     "fact": "活动聊天轮次拥有共享 FIFO 收件箱，provider 在已完成的工具结果之后、开始下一个模型请求之前查看该收件箱",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2607"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2299"
   },
   {
     "fact": "引导不取消在途的 provider 请求或工具调用，也不自己消费收件箱，provider 只查看待处理条目",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:272"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:251"
   },
   {
     "fact": "在已完成物理响应边界，外层聊天轮次提交当前助手段，再逐条抽干并持久化每条引导条目为各自可见的用户消息",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1605"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1607"
   },
   {
     "fact": "多条引导条目按 FIFO 顺序恰好消费一次，截止后到达的条目留给下一段",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:325"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:304"
   },
   {
     "fact": "最终回执仍标识原始用户提交，同时返回最终助手修订",
@@ -313,11 +313,11 @@
   },
   {
     "fact": "空的最终收件箱会原子关闭，之后的引导请求收到错误而不是被滞留在已完成的轮次中",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:325"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:304"
   },
   {
     "fact": "取消关闭收件箱且只丢弃尚未提交的条目",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:345"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:324"
   },
   {
     "fact": "该 Flutter/Core 控制路由不是新的插件 SDK 方法",
@@ -325,11 +325,11 @@
   },
   {
     "fact": "part 标识 markdown、thinking、工具调用、工具结果与 status，工具身份与属性已结构化",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:345"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:346"
   },
   {
     "fact": "被移除的 part 在下一次替换中消失，消费者必须替换消息状态而不是追加每次快照",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:354"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:355"
   },
   {
     "fact": "多个物理助手消息保留以各自实际消息时间戳标识的独立快照",
@@ -341,7 +341,7 @@
   },
   {
     "fact": "慢消费会把未消费的修订合并为最新权威状态，不产生仅追加的分块队列",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:355"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:356"
   },
   {
     "fact": "JavaScript 迭代器上同时只能有一个待处理的 `next` 调用",
@@ -377,19 +377,19 @@
   },
   {
     "fact": "`cancel` 在异步访问模型之前捕获调用引擎的已启用已认证包及其在该聊天的确切活动执行",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1018"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1028"
   },
   {
     "fact": "已排队的请求不能取消另一个包或更新的执行",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1017"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1027"
   },
   {
     "fact": "取消确认含 chatId 与 cancelRequested，终端回执报告原始发送的实际结果",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:368"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/chat.rs:369"
   },
   {
     "fact": "没有活动的自有执行时产生 `cancelRequested: false` 的真实确认",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1030"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1040"
   },
   {
     "fact": "`NativeGroupTurnTransport` 只用 `sendMessage` 与 `cancel`",
@@ -417,7 +417,7 @@
   },
   {
     "fact": "continuation 终结不会再次增加原始用户提交计数",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1281"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1312"
   },
   {
     "fact": "包在生产聊天输入钩子中注册 `group-input-submit`",
@@ -497,15 +497,15 @@
   },
   {
     "fact": "原生存储宿主用 `fs2` 文件锁而非标准库文件锁，因标准库文件锁不支持 Android",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:153"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:157"
   },
   {
     "fact": "争用的租约仍归活动进程所有，其他锁错误经宿主 API 传播",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:275"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:279"
   },
   {
     "fact": "`hideUserMessage` 为真时 Core 以 `HIDDEN_PLACEHOLDER` 展示模式记录用户消息，同时在持久化历史与模型上下文中保留原始 parts",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2076"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2088"
   },
   {
     "fact": "隐藏用户行在 Flutter 转录中只经 ChatTimelineMarker 显示紧凑占位符，点击打开完整原文纯文本；隐藏行省略复制、编辑重发与插件上下文菜单动作，并排除在多消息文本复制之外",

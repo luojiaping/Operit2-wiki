@@ -27,7 +27,7 @@ date: 2026-11-11
 - `previewToolPkgTheme` — 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源。(core/crates/runtime/application/src/core/application/OperitApplication.rs:1396)
 - `ThemeTemplateService` — 把模板图片和字体复制到 runtime/data/user_assets/theme 资源池并替换引用。(apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42) (core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:130)
 - ThemeConfigManager 的 `create` 与 `apply` — 创建并选中独立配置的原有入口。(apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491)
-- `themePaletteJson` — 保存完整明暗配色的可选外观字段。(apps/flutter/app/lib/ui/theme/OperitTheme.dart:1133)
+- `themePaletteJson` — 保存完整明暗配色的可选外观字段。(apps/flutter/app/lib/ui/theme/OperitTheme.dart:1147)
 - `export_toolpkg_from_theme_transfer` — Studio 创建包含模板的普通 ToolPkg 的入口。(core/crates/plugin/theme/src/export.rs:228)
 - `normalizeThemeDraft` — 校验并展开编辑态草稿默认值，返回 `canonicalThemeJson` 与 `themeSha256`。(core/crates/plugin/theme/src/wasm.rs:8)
 - exportToolPkgFromTheme — 生成确定性 Stored ZIP（.toolpkg）的 WASM 绑定。(core/crates/plugin/theme/src/wasm.rs:20)
@@ -86,7 +86,7 @@ date: 2026-11-11
 - 模板应用通过原有 ThemeConfigManager 的 `create` 和 `apply` 创建并选中独立配置，模板只是创建源，不是运行时主题本身。(apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491)
 - 从模板创建配置不会修改继承来源或此前选中的命名配置。(core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs:126)
 - 新配置的颜色、背景、字体、输入样式和气泡都可以继续编辑。(apps/flutter/app/lib/ui/features/settings/appearance/AppearanceSettingsPanel.dart:51)
-- 完整明暗配色作为可选的 `themePaletteJson` 外观字段保存，用户重新选择配色时清除完整配色，使用原有种子配色逻辑。(apps/flutter/app/lib/ui/theme/OperitTheme.dart:1133)
+- 完整明暗配色作为可选的 `themePaletteJson` 外观字段保存，用户重新选择配色时清除完整配色，使用原有种子配色逻辑。(apps/flutter/app/lib/ui/theme/OperitTheme.dart:1147)
 
 ### 安装、作用域、同步、更新与卸载
 
@@ -96,14 +96,14 @@ date: 2026-11-11
 - 主题没有独立主题库、共享模板选择、只读锁定、主题专用卸载约束或模板恢复页面。(core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:128)
 - 普通 ToolPkg 的 `themes` 声明、模板校验、共享 Flutter 渲染，以及 Studio 编辑和导出继续保留。(core/crates/plugin/theme/README.md:5)
 - 运行时单张背景、气泡图片或背景视频加载失败时，只降级对应资源：同类资源切换期间保留上一张成功图片或媒体，没有可用旧资源时显示默认背景或可读的气泡颜色；其它主题设置、文字、输入草稿和当前配置不被清空，客户端显示资源提示并提供“重试”，重试重新读取失败资源的原路径，不写入外观偏好，也不重新选择配置。(apps/flutter/packages/operit_ui/lib/src/assets/theme_asset_resolver.dart:463)
-- 配色、字体或外观偏好无法准备时，客户端仍展示明确错误及“重试”“重置外观”操作，重试读取原有值；重置只由用户点击触发，保留头像与已保存配置，并显式选中自定义外观，运行时的临时图层回退不会自动改写保存值。(apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:790)
+- 配色、字体或外观偏好无法准备时，客户端仍展示明确错误及“重试”“重置外观”操作，重试读取原有值；重置只由用户点击触发，保留头像与已保存配置，并显式选中自定义外观，运行时的临时图层回退不会自动改写保存值。(apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:819)
 - 应用旧版配置时清除其没有声明的新增外观字段，避免沿用此前模板的输入框样式。(core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs:484)
 
 ### 气泡贴图编辑
 
 - 气泡贴图编辑以完整原图为固定编辑区，支持缩放、平移和恢复完整显示。(apps/flutter/app/lib/ui/features/settings/appearance/BubbleImageAdjustEditor.dart:10)
 - 气泡贴图编辑用白框标出裁切边界，框外保留原图并压暗；蓝色两横两竖按渲染器实际像素切片分出九宫格。(apps/flutter/packages/operit_ui/lib/src/render/bubble_surface.dart:136)
-- 九宫格四角保留，上下边、左右边及中间区域按所选模式分别平铺或拉伸。(apps/flutter/packages/operit_ui/lib/src/render/bubble_surface.dart:286)
+- 九宫格四角保留，上下边、左右边及中间区域按所选模式分别平铺或拉伸。(apps/flutter/packages/operit_ui/lib/src/render/bubble_surface.dart:299)
 - 裁切、九宫格、缩放分为独立页签，参数两列排布，原图不随参数滚走。(apps/flutter/app/lib/ui/features/settings/appearance/BubbleImageAdjustEditor.dart:254)
 - 效果预览不叠加切线；关闭取消草稿，保存沿用既有气泡图片字段。(apps/flutter/app/lib/ui/features/settings/appearance/BubbleImageAdjustEditor.dart:10)
 
@@ -165,7 +165,7 @@ date: 2026-11-11
 - `ThemeTemplateService` — 复制模板资源并替换引用的服务。(apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart:42)
 - ThemeConfigManager 的 `create` — 创建独立命名配置的原有入口。(apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491)
 - ThemeConfigManager 的 apply — 选中独立配置的原有入口。(apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart:491)
-- `themePaletteJson` — 保存完整明暗配色的可选外观字段。(apps/flutter/app/lib/ui/theme/OperitTheme.dart:1133)
+- `themePaletteJson` — 保存完整明暗配色的可选外观字段。(apps/flutter/app/lib/ui/theme/OperitTheme.dart:1147)
 - `export_toolpkg_from_theme_transfer` — Studio 创建含模板 ToolPkg 的入口。(core/crates/plugin/theme/src/export.rs:228)
 - `normalizeThemeDraft` — WASM 绑定，校验并展开编辑态草稿默认值。(core/crates/plugin/theme/src/wasm.rs:5)
 - `exportToolPkgFromTheme` — WASM 绑定，生成确定性 Stored ZIP（.toolpkg）。(core/crates/plugin/theme/src/wasm.rs:20)
@@ -184,16 +184,16 @@ date: 2026-11-11
 
 ## 来源
 
-- `apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart`（830 行）
-- `apps/flutter/app/lib/ui/features/settings/appearance/AppearanceSettingsPanel.dart`（9877 行）
+- `apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart`（859 行）
+- `apps/flutter/app/lib/ui/features/settings/appearance/AppearanceSettingsPanel.dart`（9980 行）
 - `apps/flutter/app/lib/ui/features/settings/appearance/BubbleImageAdjustEditor.dart`（345 行）
 - `apps/flutter/app/lib/ui/features/settings/appearance/ThemeConfigurationControl.dart`（638 行）
 - `apps/flutter/app/lib/ui/features/settings/appearance/ThemeCreationDialog.dart`（737 行）
-- `apps/flutter/app/lib/ui/theme/OperitTheme.dart`（2142 行）
+- `apps/flutter/app/lib/ui/theme/OperitTheme.dart`（2164 行）
 - `apps/flutter/app/lib/ui/theme/ThemeTemplateService.dart`（201 行）
 - `apps/flutter/packages/operit_ui/lib/src/assets/theme_asset_resolver.dart`（585 行）
 - `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart`（138 行）
-- `apps/flutter/packages/operit_ui/lib/src/render/bubble_surface.dart`（1051 行）
+- `apps/flutter/packages/operit_ui/lib/src/render/bubble_surface.dart`（599 行）
 - `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（790 行）
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs`（80 行）
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs`（3728 行）
@@ -207,9 +207,9 @@ date: 2026-11-11
 - `core/crates/plugin/theme/src/toolpkg.rs`（284 行）
 - `core/crates/plugin/theme/src/wasm.rs`（60 行）
 - `core/crates/runtime/application/src/core/application/OperitApplication.rs`（1595 行）
-- `core/crates/runtime/application/src/data/preferences/PreferenceSpaceMerge.rs`（1274 行）
+- `core/crates/runtime/application/src/data/preferences/PreferenceSpaceMerge.rs`（1313 行）
 - `core/crates/runtime/application/src/data/preferences/ThemeConfigManager.rs`（582 行）
-- `core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs`（964 行）
+- `core/crates/runtime/application/src/data/preferences/ThemePreferenceSnapshot.rs`（982 行）
 - `plugins/packages/external/moss_atelier/manifest.json`（66 行）
 - `tools/apps/external/theme-studio/README.md`（45 行）
 - `tools/apps/external/theme-studio/preview/README.md`（30 行）
