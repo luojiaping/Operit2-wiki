@@ -4,7 +4,7 @@
     "ref": "apps/flutter/app/pubspec.yaml:1"
   },
   {
-    "fact": "Flutter 应用的 version 是 2.0.0+74",
+    "fact": "Flutter 应用的 version 是 2.0.0+77",
     "ref": "apps/flutter/app/pubspec.yaml:19"
   },
   {
@@ -24,7 +24,7 @@
     "ref": "apps/flutter/app/README.md:4"
   },
   {
-    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.25.2",
+    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.25.4",
     "ref": "apps/flutter/app/.fvmrc:2"
   },
   {
@@ -69,11 +69,11 @@
   },
   {
     "fact": "pubspec 在 dependency_overrides 中把 webview_all_ohos 指向本地 thirdparty 路径",
-    "ref": "apps/flutter/app/pubspec.yaml:166"
+    "ref": "apps/flutter/app/pubspec.yaml:167"
   },
   {
     "fact": "ffi ^2.2.0 声明在 pubspec 的 dev_dependencies 段",
-    "ref": "apps/flutter/app/pubspec.yaml:137"
+    "ref": "apps/flutter/app/pubspec.yaml:138"
   },
   {
     "fact": "Android 平台壳的清单文件是 AndroidManifest.xml，首行声明 manifest 元素",
@@ -169,7 +169,7 @@
   },
   {
     "fact": "operit_flutter_bridge_ffi_connect 是 FFI 连接入口，位于 FfiTransport.rs",
-    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:400"
+    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:401"
   },
   {
     "fact": "Flutter Core 调用与流只用 ABI 版本 6，早期 ABI 已移除",
@@ -185,7 +185,7 @@
   },
   {
     "fact": "FFI 描述符的 version 字段是整数 6",
-    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:422"
+    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:423"
   },
   {
     "fact": "ABI v6 携带标准 Link 结果并保留编码的源帧",
@@ -193,7 +193,7 @@
   },
   {
     "fact": "ABI v6 的连接描述符含 reportFailure 字段",
-    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:435"
+    "ref": "apps/flutter/native/operit-flutter-bridge/src/FfiTransport.rs:436"
   },
   {
     "fact": "Web 用 WebWasmCoreProxy、JS interop、Runtime Worker 与 Rust WASM",

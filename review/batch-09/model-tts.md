@@ -10,7 +10,7 @@ date: 2026-11-11
 
 - TTS 供应商目录是 Rust Core 内的一张静态表，集中保存每个 TTS 供应商的默认 endpoint、默认模型、默认音频格式、请求模板、鉴权头、响应管道与在线音色查询定义。`TtsCatalog`（core/crates/foundation/model/src/TtsCatalog.rs:10）
 - TTS 设置界面读取的供应商目录来自 Rust 的 `TtsCatalog`，条目含供应商、请求模板、鉴权头、音频格式、响应管道和音色列表操作。(core/crates/runtime/application/src/data/preferences/TtsConfigManager.rs:118)
-- 新增目录项会出现在 Flutter 的“新建 TTS 供应商”选项中。(apps/flutter/app/lib/ui/features/settings/tts/TtsProviderWorkspace.dart:1451)
+- 新增目录项会出现在 Flutter 的“新建 TTS 供应商”选项中。(apps/flutter/app/lib/ui/features/settings/tts/TtsProviderWorkspace.dart:1448)
 - 本页展开的七家为通义千问、Cartesia、Speechify、Inworld、Hume Octave、Rime 与 ElevenLabs，七家均在代码目录中，ElevenLabs 行与通义千问等行同列于同一张目录表。(core/crates/foundation/model/src/TtsCatalog.rs:23)
 - ElevenLabs 使用 `eleven_multilingual_v2`，提供预置音色和在线音色查询。(core/crates/foundation/model/src/TtsCatalog.rs:23)
 - 代码目录共 25 行供应商行，本页展开的七家之外另有其他供应商行。(core/crates/foundation/model/src/TtsCatalog.rs:12)
@@ -27,7 +27,7 @@ date: 2026-11-11
 - VoiceServiceFactory 的 `createVoiceService` — 按供应商类型创建语音服务。(core/crates/provider/services/src/tts/VoiceServiceFactory.rs:13)
 - `HttpVoiceProvider` — 非系统、非本地模型供应商的语音服务实现，由工厂创建。(core/crates/provider/services/src/tts/VoiceServiceFactory.rs:30)
 - 数据流向：`TtsCatalog` 提供供应商条目，工厂按类型创建服务。(core/crates/provider/services/src/tts/VoiceServiceFactory.rs:30)
-- 合成请求和音色查询通过 Host HTTP 接口（`defaultHttpHost` 的 `executeHttpRequest`）执行。(core/crates/provider/services/src/tts/HttpVoiceProvider.rs:554)
+- 合成请求和音色查询通过 Host HTTP 接口（`defaultHttpHost` 的 `executeHttpRequest`）执行。(core/crates/provider/services/src/tts/HttpVoiceProvider.rs:589)
 
 ## 核心机制
 
@@ -82,7 +82,7 @@ date: 2026-11-11
 - QWEN_TTS 供应商行只有一个 endpoint，没有地域字段。(core/crates/foundation/model/src/TtsCatalog.rs:31)
 - Speechify 的 `simba-3.0` 支持英语、德语、西班牙语、法语、意大利语和葡萄牙语。(core/crates/foundation/model/src/TtsCatalog.rs:33)
 - 在线音色查询只发出一次请求、只读取一页，需要列表之外的音色时直接填写控制台中的 ID。(core/crates/provider/services/src/tts/TtsVoiceListFetcher.rs:27)
-- 通义千问下载音频的 `http_get` 步骤不携带百炼鉴权头，其 headers 为空。(core/crates/provider/services/src/tts/HttpVoiceProviderTests.rs:268)
+- 通义千问下载音频的 `http_get` 步骤不携带百炼鉴权头，其 headers 为空。(core/crates/provider/services/src/tts/HttpVoiceProviderTests.rs:308)
 
 ### 目录之外的行
 
@@ -114,7 +114,7 @@ date: 2026-11-11
 6. 取到的 `TtsSynthesisHost` 用于创建 `SystemVoiceProvider`。(core/crates/provider/services/src/tts/VoiceServiceFactory.rs:23)
 7. LOCAL_MODEL 返回错误，要求由 runtime local model service 创建。(core/crates/provider/services/src/tts/VoiceServiceFactory.rs:25)
 8. 其余供应商类型先经 TtsCatalog 的 `provider` 校验，再创建 `HttpVoiceProvider`。(core/crates/provider/services/src/tts/VoiceServiceFactory.rs:29)
-9. 合成请求和音色查询通过 Host HTTP 接口（`defaultHttpHost` 的 `executeHttpRequest`）执行。(core/crates/provider/services/src/tts/HttpVoiceProvider.rs:554)
+9. 合成请求和音色查询通过 Host HTTP 接口（`defaultHttpHost` 的 `executeHttpRequest`）执行。(core/crates/provider/services/src/tts/HttpVoiceProvider.rs:589)
 10. 在线音色查询走 `list_voices` 操作，handlerId 固定为 `http_json`。(core/crates/foundation/model/src/TtsCatalog.rs:141)(core/crates/foundation/model/src/TtsCatalog.rs:148)
 
 ## 来源
@@ -123,12 +123,12 @@ date: 2026-11-11
 - `core/crates/foundation/model/collects/TtsCatalog.rs`（168 行）：预置音色表常量 `TTS_CATALOG_VOICE_ROWS`，由 `TtsCatalog.rs` 第 1–2 行以 `#[path]` 引入；七家供应商的预置音色行数与音色名均出自此文件。
 - `core/crates/foundation/model/src/TtsConfig.rs`（184 行）：供应商条目 `TtsProviderCatalogEntry` 的字段定义（请求模板、鉴权头、响应管道、操作列表）。
 - `core/crates/provider/services/src/tts/VoiceServiceFactory.rs`（34 行）：按供应商类型创建语音服务的工厂，SYSTEM_TTS、LOCAL_MODEL 与其余类型的分发逻辑均出自此文件。
-- `core/crates/provider/services/src/tts/HttpVoiceProvider.rs`（685 行）：HTTP 合成请求经 `defaultHttpHost` 执行，响应管道（含 `http_get` 下载步骤只带步骤自身 headers）在此实现。
+- `core/crates/provider/services/src/tts/HttpVoiceProvider.rs`（720 行）：HTTP 合成请求经 `defaultHttpHost` 执行，响应管道（含 `http_get` 下载步骤只带步骤自身 headers）在此实现。
 - `core/crates/provider/services/src/tts/TtsVoiceListFetcher.rs`（354 行）：在线音色查询只发出一次 `list_voices` 请求并解析返回列表，不做分页续查。
-- `core/crates/provider/services/src/tts/HttpVoiceProviderTests.rs`（269 行）：生产模板的速度路径、二进制音频直返与通义千问下载步骤 headers 为空的测试证据。
+- `core/crates/provider/services/src/tts/HttpVoiceProviderTests.rs`（309 行）：生产模板的速度路径、二进制音频直返与通义千问下载步骤 headers 为空的测试证据。
 - `core/crates/provider/services/src/tts/TtsVoiceListFetcherTests.rs`（135 行）：在线音色查询的 JSON 路径、配置模型保留、查询路由与鉴权测试。
 - `core/crates/runtime/application/src/data/preferences/TtsConfigManager.rs`（950 行）：`getProviderCatalogEntries` 返回 `TtsCatalog::providers()`，是设置界面目录的来源。
-- `apps/flutter/app/lib/ui/features/settings/tts/TtsSettingsPanel.dart`（384 行）：TTS 设置面板加载供应商目录条目并打开新建供应商工作区。
-- `apps/flutter/app/lib/ui/features/settings/tts/TtsProviderWorkspace.dart`（1647 行）：新建 TTS 供应商工作区遍历全部目录条目生成供应商选项。
+- `apps/flutter/app/lib/ui/features/settings/tts/TtsSettingsPanel.dart`（399 行）：TTS 设置面板加载供应商目录条目并打开新建供应商工作区。
+- `apps/flutter/app/lib/ui/features/settings/tts/TtsProviderWorkspace.dart`（1644 行）：新建 TTS 供应商工作区遍历全部目录条目生成供应商选项。
 - 否定性结论核验方法：第57轮于基线 7fbfa2b 对 `core/crates/foundation/model/collects/TtsCatalog.rs` 执行 `grep SPEECHIFY_TTS` 与 `grep HUME_TTS`，两者均为零命中，SPEECHIFY_TTS 与 HUME_TTS 在预置音色表中无行；“25 行供应商行”为数 `TtsCatalog.rs` 第 13–37 行的目录行所得。
 - 第57轮复核记录（基线 7fbfa2b）：上游已删除 TTS 供应商说明文档，本页原锚该文档的事实与正文引用已全部迁移到新树源码与测试行（目录表、Flutter 新建供应商 UI、Host HTTP 执行、音色查询单页、下载不带鉴权头、速度参数与音频字节直返均逐项对新树核对），原文档转述措辞改为直接陈述；事实条数不变（72 条），全部保持批准。供应商行数按新树实测由 22 行更正为 25 行，目录行与解析函数锚点同步对齐新树真实行号。

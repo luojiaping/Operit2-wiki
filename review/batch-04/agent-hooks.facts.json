@@ -353,7 +353,7 @@
   },
   {
     "fact": "摘要生成在 after_generate_summary 阶段派发摘要 hook。",
-    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:356"
+    "ref": "core/crates/provider/services/src/chat/enhance/ConversationService.rs:341"
   },
   {
     "fact": "`before_prepare_summary_prompt` 分发前先用 `buildSummaryPreparedHistory` 预生成 `prepared_history`，不再传空历史。",

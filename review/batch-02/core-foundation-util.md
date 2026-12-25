@@ -46,10 +46,10 @@ date: 2026-11-11
 - `DocumentConversionUtil` 的声明带 `#[cfg(feature = "full")]` 门（core/crates/foundation/util/src/lib.rs:12）。
 - `TokenCacheManager` 的声明带 `#[cfg(feature = "full")]` 门（core/crates/foundation/util/src/lib.rs:46）。
 - Cargo.toml 的 `default` 特性包含 `full`（core/crates/foundation/util/Cargo.toml:15）
-- `full` 特性拉入 `regex`、`zip` 两个可选依赖（core/crates/foundation/util/Cargo.toml:16）。
+- `full` 特性拉入 `lopdf`、`regex`、`zip` 三个可选依赖（core/crates/foundation/util/Cargo.toml:16）。
 - `flate2` 不再是可选依赖，是直接依赖（core/crates/foundation/util/Cargo.toml:23）。
-- `regex` 是可选依赖（core/crates/foundation/util/Cargo.toml:28）。
-- `zip` 是可选依赖（core/crates/foundation/util/Cargo.toml:33）。
+- `regex` 是可选依赖（core/crates/foundation/util/Cargo.toml:29）。
+- `zip` 是可选依赖（core/crates/foundation/util/Cargo.toml:34）。
 - 三个门控模块随默认构建编译，因为 `default` 包含 `full`（core/crates/foundation/util/Cargo.toml:15）。
 - `UpdateHttp` 是内部的私有模块，不对外公开（core/crates/foundation/util/src/lib.rs:18）。
 

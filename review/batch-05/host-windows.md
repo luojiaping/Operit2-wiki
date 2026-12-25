@@ -13,7 +13,7 @@ Windows Host crate 名为 `operit-host-windows-native`（`hosts/windows/Cargo.to
 `createRuntimeHostManager` 组装 Windows 自有的运行时 `HostManager`（`hosts/windows/src/lib.rs:39`）。
 Windows Host 的终端默认 PowerShell（`hosts/windows/src/tools/terminal/mod.rs:34`）。
 Windows Bash 只解析随包提供的 bash/usr/bin/bash.exe（`hosts/windows/src/tools/terminal/mod.rs:1108`）。
-Windows Host 的 daemon 控制端点是命名管道，不使用文件系统 socket 探测（`hosts/windows/src/daemon.rs:29`）。
+Windows Host 的 daemon 控制端点是命名管道，不使用文件系统 socket 探测（`hosts/windows/src/daemon.rs:32`）。
 Windows Host 的 Plugin SDK IPC 走命名管道，管道路径由 `pipeName` 映射（`hosts/windows/src/plugin_sdk_ipc.rs:84`）。
 对照阅读 [[host-android|Android Host]]、[[host-apple|Apple Host]]。
 
@@ -99,36 +99,36 @@ PTY 子进程析构时经 `TerminateProcess` 终止并等待其退出（`hosts/w
 ### 进程与后台命令
 
 `background_command` 以 `CREATE_NO_WINDOW` 创建后台命令，不分配 Windows 控制台窗口（`hosts/windows/src/process.rs:10`）。
-Reveal 动作调用 `explorer.exe`，非目录目标附加 /select, 参数（`hosts/windows/src/tools/runtime/mod.rs:43`）。
-Terminal 动作启动 `cmd.exe` 加 /k（`hosts/windows/src/tools/runtime/mod.rs:51`）。
-托管运行时工作目录位于 `LOCALAPPDATA` 下的 app.operit/Operit2/managed-runtime（`hosts/windows/src/tools/runtime/mod.rs:80`）。
-托管运行时按程序名解析 `node.exe`、`python.exe`、`uv.exe` 或 `pnpm.cmd`（`hosts/windows/src/tools/runtime/mod.rs:105`）。
-托管运行时子进程的 stdin、stdout、stderr 均以 `Stdio` 的 piped 模式连接（`hosts/windows/src/tools/runtime/mod.rs:127`）。
+Reveal 动作调用 `explorer.exe`，目录目标传反斜杠路径，非目录目标以 `raw_arg` 附 /select, 与引号包裹的反斜杠路径粘连参数（`hosts/windows/src/tools/runtime/mod.rs:43`、`hosts/windows/src/tools/runtime/mod.rs:50`）。
+Terminal 动作启动 `cmd.exe` 加 /k（`hosts/windows/src/tools/runtime/mod.rs:55`）。
+托管运行时工作目录位于 `LOCALAPPDATA` 下的 app.operit/Operit2/managed-runtime（`hosts/windows/src/tools/runtime/mod.rs:84`）。
+托管运行时按程序名解析 `node.exe`、`python.exe`、`uv.exe` 或 `pnpm.cmd`（`hosts/windows/src/tools/runtime/mod.rs:109`）。
+托管运行时子进程的 stdin、stdout、stderr 均以 `Stdio` 的 piped 模式连接（`hosts/windows/src/tools/runtime/mod.rs:131`）。
 托管运行时 stderr 缓冲上限 400 行，超限丢弃旧行（`hosts/common/managed_runtime_process.rs:57`）。
-`runRuntimeCommand` 运行一次性托管运行时命令并捕获输出（`hosts/windows/src/tools/runtime/mod.rs:135`）。
+`runRuntimeCommand` 运行一次性托管运行时命令并捕获输出（`hosts/windows/src/tools/runtime/mod.rs:139`）。
 托管运行时写 stdin 时 `writeFrames` 把多行拼成一个连续帧一次写出（`hosts/common/managed_runtime_process.rs:78`）。
 
 ### daemon：命名管道控制端点
 
-`control_endpoint` 把身份控制端点解析为命名管道路径，不使用文件系统 socket 探测（`hosts/windows/src/daemon.rs:29`）。
-控制端点路径格式为 operit2- 加目录哈希前 20 位加身份哈希加 -control 的命名管道名（`hosts/windows/src/daemon.rs:32`）。
-`ensure_private_dir` 用 `create_dir_all` 创建 daemon 目录（`hosts/windows/src/daemon.rs:35`）。
-`private_open_options` 返回未附加额外权限设置的 `OpenOptions`，daemon 文件继承身份目录的 Windows 权限（`hosts/windows/src/daemon.rs:39`）。
-`cleanup_endpoint` 直接返回成功，把命名管道生命周期留给内核与打开的句柄（`hosts/windows/src/daemon.rs:45`）。
-`create_pipe` 以 SDDL D:P(A;;GA;;;{sid}) 创建仅当前进程用户可访问的管道（`hosts/windows/src/daemon.rs:103`）。
-daemon 管道创建时以 `reject_remote_clients` 为 true 拒绝远程客户端（`hosts/windows/src/daemon.rs:128`）。
-`ControlListener` 的 `bind` 独占该身份的管道名（`hosts/windows/src/daemon.rs:143`）。
-`accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例（`hosts/windows/src/daemon.rs:151`）。
-`connect` 在管道忙时等待 20 毫秒后重试连接（`hosts/windows/src/daemon.rs:160`）。
-`spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon，不带控制台且不挂接调用方进程组（`hosts/windows/src/daemon.rs:180`）。
-`termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:187`）。
+`control_endpoint` 把身份控制端点解析为命名管道路径，不使用文件系统 socket 探测（`hosts/windows/src/daemon.rs:32`）。
+控制端点路径格式为 operit2- 加目录哈希前 20 位加身份哈希加 -control 的命名管道名（`hosts/windows/src/daemon.rs:35`）。
+`ensure_private_dir` 用 `create_dir_all` 创建 daemon 目录（`hosts/windows/src/daemon.rs:38`）。
+`private_open_options` 返回未附加额外权限设置的 `OpenOptions`，daemon 文件继承身份目录的 Windows 权限（`hosts/windows/src/daemon.rs:42`）。
+`cleanup_endpoint` 直接返回成功，把命名管道生命周期留给内核与打开的句柄（`hosts/windows/src/daemon.rs:48`）。
+`create_pipe` 以 SDDL D:P(A;;GA;;;{sid}) 创建仅当前进程用户可访问的管道（`hosts/windows/src/daemon.rs:106`）。
+daemon 管道创建时以 `reject_remote_clients` 为 true 拒绝远程客户端（`hosts/windows/src/daemon.rs:131`）。
+`ControlListener` 的 `bind` 独占该身份的管道名（`hosts/windows/src/daemon.rs:186`）。
+`accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例（`hosts/windows/src/daemon.rs:194`）。
+`connect` 在管道忙时等待 20 毫秒后重试连接（`hosts/windows/src/daemon.rs:205`）。
+`spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon，不带控制台且不挂接调用方进程组（`hosts/windows/src/daemon.rs:223`）。
+`termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:230`）。
 
 ### 与 Unix 平台的不同（Windows 侧事实）
 
-Windows daemon 控制端点是命名管道，不使用文件系统 socket 探测（`hosts/windows/src/daemon.rs:29`）。
+Windows daemon 控制端点是命名管道，不使用文件系统 socket 探测（`hosts/windows/src/daemon.rs:32`）。
 Windows 后台命令以 `CREATE_NO_WINDOW` 创建，不分配控制台窗口（`hosts/windows/src/process.rs:10`）。
-Windows daemon 脱离调用方用 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志（`hosts/windows/src/daemon.rs:180`）。
-Windows 终止信号监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:187`）。
+Windows daemon 脱离调用方用 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志（`hosts/windows/src/daemon.rs:223`）。
+Windows 终止信号监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:230`）。
 Windows Bash 只解析随包提供的 bash/usr/bin/bash.exe（`hosts/windows/src/tools/terminal/mod.rs:1108`）。
 Windows 文件路径校验只接受绝对 Windows 路径（`hosts/windows/src/tools/fs/mod.rs:41`）。
 Windows 密钥经 `CredReadW` 存取 Windows Credential Manager（`hosts/windows/src/tools/storage/mod.rs:53`）。
@@ -241,12 +241,12 @@ seek 先查 MCI 的 mode，播放中则以 play 从新位置继续（`hosts/wind
 合成经 PowerShell 调用 System.Speech 的 `SpeechSynthesizer` 完成（`hosts/windows/src/tools/tts/mod.rs:282`）。
 合成输出由 `SetOutputToWaveFile` 写为 WAV 文件（`hosts/windows/src/tools/tts/mod.rs:301`）。
 `synthesizeSpeechBytes` 导出合成音频字节并删除临时原生文件（`hosts/windows/src/tools/tts/mod.rs:198`）。
-语速换算为 System.Speech 的 Rate：(speed 减 1) 乘 10，范围负 10 到 10（`hosts/windows/src/tools/tts/mod.rs:452`）。
-Windows System.Speech 合成只支持 pitch 1.0（`hosts/windows/src/tools/tts/mod.rs:466`）。
+语速换算为 System.Speech 的 Rate：(speed 减 1) 乘 10，范围负 10 到 10（`hosts/windows/src/tools/tts/mod.rs:461`）。
+Windows System.Speech 合成只支持 pitch 1.0（`hosts/windows/src/tools/tts/mod.rs:475`）。
 新的朗读请求在已有合成或播放进行中且未指定 interrupt 时返回 busy 错误（`hosts/windows/src/tools/tts/mod.rs:101`）。
 朗读中途被新请求打断时，旧合成的临时音频文件会被删除（`hosts/windows/src/tools/tts/mod.rs:124`）。
 TTS 播放以 operit_tts_ 加 UUID 为 MCI 别名（`hosts/windows/src/tools/tts/mod.rs:379`）。
-TTS 临时文件位于系统临时目录下的 operit_tts 目录（`hosts/windows/src/tools/tts/mod.rs:431`）。
+TTS 临时文件位于系统临时目录下的 operit_tts 目录（`hosts/windows/src/tools/tts/mod.rs:440`）。
 TTS 播放 Host 的 `playAudio` 直接播放已生成的语音音频文件（`hosts/windows/src/tools/tts/mod.rs:65`）。
 `speechState` 返回当前语音播放状态（`hosts/windows/src/tools/tts/mod.rs:189`）。
 `stopSpeech` 递增 generation 使进行中的合成失效并停止播放（`hosts/windows/src/tools/tts/mod.rs:181`）。
@@ -284,7 +284,7 @@ WinSock 以 `WSAStartup` 0x0202 初始化一次（`hosts/windows/src/tools/bluet
 `WindowsBrowserAutomationHost` 的 `executeBrowserTool` 转发给内部 Chromium 自动化 Host（`hosts/windows/src/tools/browser/mod.rs:53`）。
 `WindowsHttpHost` 内部持有 `NativeHttpHost` 并转发请求（`hosts/windows/src/tools/http/mod.rs:60`）。
 `imageDelivery` 转发给内部原生 HTTP Host（`hosts/windows/src/tools/http/mod.rs:63`）。
-WindowsHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1686`）。
+WindowsHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1694`）。
 
 ### Plugin SDK IPC：命名管道
 
@@ -330,10 +330,10 @@ Plugin SDK 会话 ID 格式为 `plugin-sdk-windows-` 加序号（`hosts/windows/
 - `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:65`）
 - `NativeLocalInferenceHost` — Windows 本地推理 Host（`hosts/windows/src/lib.rs:64`）
 - `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:65`）
-- `control_endpoint` — 把身份控制端点解析为命名管道路径（`hosts/windows/src/daemon.rs:29`）
-- `ControlListener` — 拥有待接受管道实例的 daemon 控制监听器（`hosts/windows/src/daemon.rs:136`）
-- `spawn_detached` — 以脱离标志启动 daemon（`hosts/windows/src/daemon.rs:180`）
-- `termination_signal` — 监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:187`）
+- `control_endpoint` — 把身份控制端点解析为命名管道路径（`hosts/windows/src/daemon.rs:32`）
+- `ControlListener` — 拥有待接受管道实例的 daemon 控制监听器（`hosts/windows/src/daemon.rs:179`）
+- `spawn_detached` — 以脱离标志启动 daemon（`hosts/windows/src/daemon.rs:223`）
+- `termination_signal` — 监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:230`）
 - `background_command` — 以 `CREATE_NO_WINDOW` 创建后台命令（`hosts/windows/src/process.rs:8`）
 - `createPtySession` — 创建 PTY 会话（`hosts/windows/src/tools/terminal/mod.rs:821`）
 - `normalizeTerminalType` — 只接受 powershell 与 bash 两种终端类型（`hosts/windows/src/tools/terminal/mod.rs:1631`）
@@ -404,11 +404,11 @@ Plugin SDK 会话 ID 格式为 `plugin-sdk-windows-` 加序号（`hosts/windows/
 
 ### daemon 启动
 
-1. `control_endpoint` 把身份控制端点解析为命名管道路径（`hosts/windows/src/daemon.rs:29`）
-2. `ControlListener` 的 `bind` 独占该身份的管道名（`hosts/windows/src/daemon.rs:143`）
-3. `accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例（`hosts/windows/src/daemon.rs:151`）
-4. `spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon（`hosts/windows/src/daemon.rs:180`）
-5. `termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:187`）
+1. `control_endpoint` 把身份控制端点解析为命名管道路径（`hosts/windows/src/daemon.rs:32`）
+2. `ControlListener` 的 `bind` 独占该身份的管道名（`hosts/windows/src/daemon.rs:186`）
+3. `accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例（`hosts/windows/src/daemon.rs:194`）
+4. `spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon（`hosts/windows/src/daemon.rs:223`）
+5. `termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:230`）
 
 ## 来源
 

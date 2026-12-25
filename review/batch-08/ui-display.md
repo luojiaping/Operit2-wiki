@@ -76,7 +76,7 @@ date: 2026-11-11
 - 声明为文件差异视图的工具还可以使用显式 `<file-diff>` 协议。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:417`
 - 实时工具调用的展示声明附加在 Markdown XML 事件的 `display` 属性中。`core/crates/tool/services/src/tools/AIToolHandler.rs:722`
 - `proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:909`
-- `proxy` / `package_proxy` 的目标尚未完整到达时使用通用展示；`package_proxy` 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。`apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:447` `apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:475`
+- `proxy` / `package_proxy` 的目标尚未完整到达时使用通用展示；`package_proxy` 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。`apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:505` `apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:513` `apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:209`
 - 展示声明和结果载荷分别保存在消息部件属性的 `display`、`result_data` 中。`core/crates/tool/services/src/ConversationMarkupManager.rs:45`
 - 通用文本视图不额外附加重复的结构化结果。`core/crates/tool/services/src/ConversationMarkupManager.rs:44`
 - 完整结构化结果仅在现有单条工具结果预算内附加，超过预算时仍保留原有的有界文本结果。`core/crates/tool/services/src/ConversationMarkupManager.rs:48`
@@ -161,7 +161,7 @@ date: 2026-11-11
 - .github/workflows/ios-flutter-build.yml（178 行）
 - apps/flutter/app/.fvmrc（5 行）
 - apps/flutter/app/README.md（27 行）
-- apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart（663 行）
+- apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart（764 行）
 - apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart（1077 行）
 - apps/flutter/app/test/application_zoom_webview_test.dart（279 行）
 - apps/flutter/app/test/stream_markdown_merge_reuse_test.dart（263 行）
@@ -190,7 +190,7 @@ date: 2026-11-11
 - core/crates/plugin/sdk/src/js_sdk/tool_display_labels.json（118 行）
 - core/crates/plugin/sdk/src/js_sdk/tool_types.rs（343 行）
 - core/crates/plugin/sdk/src/package.rs（164 行）
-- core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs（3916 行）
+- core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs（3925 行）
 - core/crates/tool/services/src/ConversationMarkupManager.rs（160 行）
 - core/crates/tool/services/src/tools/AIToolHandler.rs（4755 行）
 - tools/tests/webview_zoom.test.mjs（109 行）

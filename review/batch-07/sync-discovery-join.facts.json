@@ -5,7 +5,7 @@
   },
   {
     "fact": "设备仅在已配置的网络监听器运行且 `discoveryEnabled` 启用时才广播",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1492"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1521"
   },
   {
     "fact": "默认监听器为 HTTP 与 WebSocket，监听 OS 分配的端口并绑定 `0.0.0.0`",
@@ -13,11 +13,11 @@
   },
   {
     "fact": "TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1689"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1718"
   },
   {
     "fact": "不完整的广播被拒绝并给出诊断信息，不编造协议数据",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1689"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1718"
   },
   {
     "fact": "添加设备对话框执行 5 秒主动扫描",
@@ -29,27 +29,27 @@
   },
   {
     "fact": "本地设备与已配对设备被有意排除在添加设备结果之外，包括当前离线的已配对设备",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1696"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1725"
   },
   {
     "fact": "被排除设备的已解析端点仍可供连接层使用",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:280"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:282"
   },
   {
     "fact": "可用性工作线程即使在添加设备对话框关闭时也订阅同一个 Host 浏览器",
-    "ref": "core/crates/node/runtime/src/peer/availability.rs:107"
+    "ref": "core/crates/node/runtime/src/peer/availability.rs:108"
   },
   {
     "fact": "离线的已配对网络设备用排序后的已发现地址重连，已保存地址作为后备",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:296"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:298"
   },
   {
-    "fact": "每个备选地址各获得一次有界的连接与认证尝试",
+    "fact": "备选地址连接竞速（最多 3 路并发打开，有非 Relay 端点时 Relay 延迟 250 毫秒），打开后逐个有界认证（多端点 5 秒、单端点 20 秒），失败继续下一个",
     "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:604"
   },
   {
-    "fact": "可用性工作线程在已允许的出站网络对端离线时最多每 15 秒主动刷新共享浏览器，用 3 秒扫描覆盖全部对端",
-    "ref": "core/crates/node/runtime/src/peer/availability.rs:222"
+    "fact": "可用性工作线程在已允许的出站网络对端离线时最多每 15 秒主动刷新共享浏览器，用 3 秒扫描覆盖全部对端；活通道消失时立即重查缓存路由并刷新发现",
+    "ref": "core/crates/node/runtime/src/peer/availability.rs:228"
   },
   {
     "fact": "主动刷新可恢复错过的端口变更通告，失败的初始订阅在刷新中重试；阻塞扫描跑在 Host 任务上，不延迟关闭，健康通道不触发主动扫描",
@@ -57,27 +57,27 @@
   },
   {
     "fact": "已发现的 `nodeId` 只是拨号提示，不是授权依据",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:280"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:282"
   },
   {
     "fact": "会话握手核验期望节点并证明持有已有配对密钥后，运行时把成功的地址与 transport 持久化到出站配对记录",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:910"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:939"
   },
   {
     "fact": "端点持久化包含 OS 分配监听端口的变化，不需要新的配对码",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:320"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:322"
   },
   {
     "fact": "认证失败时已保存的端点保持不变",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:910"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:939"
   },
   {
     "fact": "并发的解除配对或凭据替换不会被进行中的连接撤销",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:323"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:325"
   },
   {
     "fact": "已建立的通道复用到失败为止，发现不会为在线对端再开一条通道",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:852"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:881"
   },
   {
     "fact": "Windows、Linux、Android 与 OHOS 使用共享的原生 mDNS 提供方",
@@ -113,7 +113,7 @@
   },
   {
     "fact": "运行时记录本地、已配对、无效、可添加四类发现过滤总数",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1716"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1745"
   },
   {
     "fact": "两端都必须放行本地组播 DNS 流量（UDP 5353 到 224.0.0.251 / ff02::fb）与到已广播监听端口的入站连接",
@@ -133,11 +133,11 @@
   },
   {
     "fact": "二维码确认经已有的 SPAKE2 配对交换认证并提交 Space 加入请求，该路径两端都不显示手动配对码对话框",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:241"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:240"
   },
   {
     "fact": "同意绑定到所显示的 Space 与当前配对，旧邀请不能授权加入另一 Space",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1399"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1428"
   },
   {
     "fact": "二维码地址来自活动监听套接字与 Host 当前网络接口，通配符绑定、端口 0、环回与无作用域 IPv6 链路本地地址从不发布",
@@ -189,7 +189,7 @@
   },
   {
     "fact": "`watchSnapshot` 属于 Watch，`openPush`、发送 item 与关闭属于 Push 的生命周期，不增加基础操作族",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:3283"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:3301"
   },
   {
     "fact": "`CoreLinkClient` 与 `CoreLinkSharedClient` 的入口均为 `call`、`watchSnapshot`、`watch`、`openPush`",
@@ -209,7 +209,7 @@
   },
   {
     "fact": "控制目标 `$peer.session` / `data` 承载加密后的标准 Link 消息",
-    "ref": "core/crates/node/runtime/src/peer/crypto.rs:304"
+    "ref": "core/crates/node/runtime/src/peer/crypto.rs:340"
   },
   {
     "fact": "Space 连接协商目标为 `node.space.connections`（`SPACE_CONNECTION_TARGET`），经普通路由 Call 进行；原 $peer.space-channel 已不存在",
@@ -217,11 +217,11 @@
   },
   {
     "fact": "会话保活经控制目标 $peer.channel 的 `ping` 方法进行；原 $peer.keepalive 已不存在",
-    "ref": "core/crates/node/runtime/src/peer/crypto.rs:760"
+    "ref": "core/crates/node/runtime/src/peer/crypto.rs:805"
   },
   {
     "fact": "会话先编码内层 `PeerMessage` 并加密，再用目标 `$peer.session`、方法 `data` 的 Call 二进制 args 发送；接收侧检查序号与认证标签，解密后恢复原始 Call、Watch、Push 消息",
-    "ref": "core/crates/node/runtime/src/peer/crypto.rs:304"
+    "ref": "core/crates/node/runtime/src/peer/crypto.rs:340"
   },
   {
     "fact": "匿名连接不能进入普通业务 dispatch，认证后每个业务入口仍重校授权",
@@ -245,7 +245,7 @@
   },
   {
     "fact": "finish 阶段把六位配对码作为 SPAKE2（Ed25519 group）口令，不再发送可用 root 离线校验的 HMAC",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:629"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:657"
   },
   {
     "fact": "确认次数受跨会话令牌桶限制（全局与单来源），新建配对的 start 也受创建速率限制",
@@ -273,11 +273,11 @@
   },
   {
     "fact": "HTTP、WebSocket、TCP 使用同一个网络监听端口，每种 transport 只注册自己的处理器",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1492"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1521"
   },
   {
     "fact": "端口为 0 时只分配一次，后续 transport 使用实际端口；移除一种 transport 保留其它处理器，最后一种关闭后才释放端口",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1476"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1505"
   },
   {
     "fact": "裸 `ip:port` 用一次一次性 TCP 探测连接分类，发送 WebSocket 升级请求后按首个响应判定载体",
@@ -289,7 +289,7 @@
   },
   {
     "fact": "判定后地址按载体规范化，pending 配对记录保存规范化后的端点，后续重拨与观测地址刷新使用同一路径",
-    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:441"
+    "ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:449"
   },
   {
     "fact": "Transport 只通过 Host API 执行 I/O，不持有配对、Space 策略或业务 dispatch",
@@ -301,7 +301,7 @@
   },
   {
     "fact": "待清理项：不可达 Binding 改成本机，位置在 CoreNodeRouter 的 `effectiveBinding`，本次请求的有效执行节点被静默替换",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:457"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:461"
   },
   {
     "fact": "待清理项：部分路由失败后更换下一跳重发，位置在 route_forwarding 的 `forwardOperation`，普通 target 可重提交，设备工具与硬件 target 被排除",
@@ -329,43 +329,43 @@
   },
   {
     "fact": "`reconnectionEndpoints` 在已保存端点之前尝试 `discoveredPeerEndpoints` 返回的新发现地址，保留非网络载体",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:301"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:303"
   },
   {
     "fact": "`reconnectionEndpoints` 仅在已保存 transport 满足 `isDiscoverableTransport` 或为 `PeerTransport::Ice` 时使用已发现记录",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:301"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:303"
   },
   {
     "fact": "`discoveredPeerEndpoints` 按 `nodeId` 等于目标节点筛选已发现对端",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:282"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:284"
   },
   {
     "fact": "已发现对端地址按 URL scheme 映射为 `PeerTransport`：`http`/`https` 为 Http，`ws`/`wss` 为 WebSocket，其余为 Tcp",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:286"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:288"
   },
   {
     "fact": "非 `PeerTransport::Ice` 的已保存端点在未包含于列表时作为后备追加到末尾，`PeerTransport::Ice` 的已保存端点不追加",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:311"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:313"
   },
   {
     "fact": "`saveAuthenticatedEndpoint` 只提交已认证的地址，不恢复已删除或已替换的凭据",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:320"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:322"
   },
   {
     "fact": "`saveAuthenticatedEndpoint` 在当前 `sessionId` 或 `sessionSecret` 与原始记录不同时返回 `PEER_PAIRING_CHANGED` 错误",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:323"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:325"
   },
   {
     "fact": "saveAuthenticatedEndpoint 在当前端点或 transport 已被操作员改动时直接返回成功，不覆盖操作员的改动",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:329"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:331"
   },
   {
     "fact": "saveAuthenticatedEndpoint 在当前端点与 transport 已等于新地址时直接返回成功，不重复写回",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:330"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:332"
   },
   {
     "fact": "saveAuthenticatedEndpoint 经 `updateOutboundEndpointLocked` 写回新端点与 transport",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:332"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:334"
   },
   {
     "fact": "`DiscoveryState` 把 LAN 与目录两路发现记录收进同一个缓存",

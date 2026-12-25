@@ -38,23 +38,23 @@ tools/release/build_release.py 按 tools/release/RELEASE_SPEC.md 的发布身份
 
 ### 版本与 tag
 
-发布版本使用 SemVer 兼容格式：稳定版 `2.0.0`、预览版 `2.0.0-preview.1`、rc 版 `2.0.0-rc.1`、开发版 `2.0.0-dev.20260619`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1856`
+发布版本使用 SemVer 兼容格式：稳定版 `2.0.0`、预览版 `2.0.0-preview.1`、rc 版 `2.0.0-rc.1`、开发版 `2.0.0-dev.20260619`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1849`
 
-Git tag 在版本号前加 `v`，例如 `v2.0.0-preview.1`、v2.0.0-rc.1、`v2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707` `tools/release/RELEASE_SPEC.md:11`
+Git tag 在版本号前加 `v`，例如 `v2.0.0-preview.1`、v2.0.0-rc.1、`v2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1700` `tools/release/RELEASE_SPEC.md:11`
 
-构建元数据允许出现，且不改变更新顺序，例如 `2.0.0+20260619.shaabcdef`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1839`
+构建元数据允许出现，且不改变更新顺序，例如 `2.0.0+20260619.shaabcdef`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1832`
 
 不得把构建元数据用作发布计数器，公开预览构建使用 prerelease 标识。`tools/release/build_release.py:418`
 
-版本顺序为 `2.0.0-dev.20260619` < `2.0.0-preview.1` < `2.0.0-preview.2` < `2.0.0-rc.1` < `2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1856` `tools/release/RELEASE_SPEC.md:17`
+版本顺序为 `2.0.0-dev.20260619` < `2.0.0-preview.1` < `2.0.0-preview.2` < `2.0.0-rc.1` < `2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1849` `tools/release/RELEASE_SPEC.md:17`
 
 稳定版比同 major、minor、patch 的预发布版更新。`core/crates/foundation/util/src/GithubReleaseUtil.rs:747`
 
-预览版 tag 形式为 `v2.0.0-preview.1`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707`
+预览版 tag 形式为 `v2.0.0-preview.1`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1700`
 
-正式版 tag 形式为 `v2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1364`
+正式版 tag 形式为 `v2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1357`
 
-当前版本值为：两个 Cargo.toml 均为 `2.0.0-rc.2`，pubspec.yaml 为 `2.0.0+74`，已存在的最新 GitHub tag 为 v2.0.0-rc.1（rc.2 尚无对应 tag）。`apps/cli/Cargo.toml:3` `apps/flutter/app/pubspec.yaml:19`
+当前版本值为：两个 Cargo.toml 均为 `2.0.0-rc.2`，pubspec.yaml 为 `2.0.0+77`。`apps/cli/Cargo.toml:3` `apps/flutter/app/pubspec.yaml:19`
 
 ### 版本来源
 
@@ -62,9 +62,9 @@ Git tag 在版本号前加 `v`，例如 `v2.0.0-preview.1`、v2.0.0-rc.1、`v2.0
 
 CLI 用 Cargo 包版本作为 `cliVersion`。`apps/cli/src/cli/mod.rs:1587`
 
-App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:979`
+App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:993`
 
-Flutter 平台版本在 `apps/flutter/app/pubspec.yaml` 中为 `major.minor.patch+buildNumber`，当前 Flutter 平台版本为 `2.0.0+74`。`tools/release/build_release.py:457` `apps/flutter/app/pubspec.yaml:19`
+Flutter 平台版本在 `apps/flutter/app/pubspec.yaml` 中为 `major.minor.patch+buildNumber`，当前 Flutter 平台版本为 `2.0.0+77`。`tools/release/build_release.py:457` `apps/flutter/app/pubspec.yaml:19`
 
 构建与发布脚本对 Git tag 与更新器元数据使用完整 Operit2 SemVer，Flutter `major.minor.patch` 必须与 Operit2 发布版本一致，build number 仅是 Android、Windows、Linux、macOS 构建的平台包元数据。`tools/release/build_release.py:465`
 

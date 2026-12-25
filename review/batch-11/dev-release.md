@@ -21,7 +21,7 @@ Operit2 使用与 SemVer 兼容的版本。`tools/release/RELEASE_SPEC.md:24`
 - tools/build_scripts/release_artifacts.py — 共享的发布包命名实现。`tools/build_scripts/release_artifacts.py:64`
 - core/crates/foundation/util/src/GithubReleaseUtil.rs — 更新器实现。`core/crates/foundation/util/src/GithubReleaseUtil.rs:21`
 - `cliVersion` — CLI 以其 Cargo 包版本作为该值。`apps/cli/src/cli/mod.rs:1587`
-- `coreVersion` — App 从 operit_runtime 暴露该值。`core/crates/runtime/application/src/core/application/OperitApplication.rs:979`
+- `coreVersion` — App 从 operit_runtime 暴露该值。`core/crates/runtime/application/src/core/application/OperitApplication.rs:993`
 - 主入口 build_release.py，`--scope` 由 `ReleaseScope` 枚举定义取值。`tools/release/build_release.py:1310`
 - `ReleaseScope` 的取值为 `cli`、`app`、`full`、`none`。`tools/release/build_release.py:114`
 - 数据流向：Cargo 与 pubspec 版本 → `build_release.py` 校验与构建 → `tools/release/dist` 暂存资产 → publish_dist.py 上传到 GitHub Release → 更新器按通道与精确文件名发现更新。`BUILDING.md:426`
@@ -31,16 +31,16 @@ Operit2 使用与 SemVer 兼容的版本。`tools/release/RELEASE_SPEC.md:24`
 ### 版本号命名规则
 
 Operit2 的 stable 版本形式为 `2.0.0`。`tools/release/RELEASE_SPEC.md:17`
-Operit2 的 preview 版本形式为 `2.0.0-preview.1`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1851`
-Operit2 的 rc 版本形式为 `2.0.0-rc.1`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1853`
-Operit2 的 dev 版本形式为 `2.0.0-dev.20260619`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1856`
-Git tag 使用同一版本号并加前导 `v`，例如 `v2.0.0-preview.1`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707`
-构建元数据被允许且不改变更新顺序，例如 `2.0.0+20260619.shaabcdef`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1839`
+Operit2 的 preview 版本形式为 `2.0.0-preview.1`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1844`
+Operit2 的 rc 版本形式为 `2.0.0-rc.1`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1846`
+Operit2 的 dev 版本形式为 `2.0.0-dev.20260619`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1849`
+Git tag 使用同一版本号并加前导 `v`，例如 `v2.0.0-preview.1`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1700`
+构建元数据被允许且不改变更新顺序，例如 `2.0.0+20260619.shaabcdef`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1832`
 不得把构建元数据用作发布计数器，公开预览构建使用 prerelease 标识符。`tools/release/build_release.py:418`
-版本顺序为 `2.0.0-dev.20260619` < `2.0.0-preview.1` < `2.0.0-preview.2` < 2.0.0-rc.1 < `2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1856` `tools/release/RELEASE_SPEC.md:17`
+版本顺序为 `2.0.0-dev.20260619` < `2.0.0-preview.1` < `2.0.0-preview.2` < 2.0.0-rc.1 < `2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1849` `tools/release/RELEASE_SPEC.md:17`
 相同 major、minor、patch 的 stable 版本比 prerelease 版本更新。`core/crates/foundation/util/src/GithubReleaseUtil.rs:747`
-预览版 tag 形式为 `v2.0.0-preview.1`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707`
-正式版 tag 形式为 `v2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1364`
+预览版 tag 形式为 `v2.0.0-preview.1`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1700`
+正式版 tag 形式为 `v2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1357`
 
 ### 更新通道与 GitHub Release
 
@@ -66,9 +66,9 @@ MSI 计数器超过 199、不支持的 prerelease 标识符与 MSI 字段溢出�
 ### 版本来源
 
 发布版本的来源是 `apps/cli/Cargo.toml` 与 `core/crates/runtime/application/Cargo.toml` 的 package.version，两个值必须相同。`tools/build_scripts/release_artifacts.py:10` `tools/release/build_release.py:382`
-两个 Cargo 版本值不得包含构建元数据，CLI 以其 Cargo 包版本作为 cliVersion，App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:979`
+两个 Cargo 版本值不得包含构建元数据，CLI 以其 Cargo 包版本作为 cliVersion，App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:993`
 Flutter 平台元数据与 Operit2 发布版本分离，`apps/flutter/app/pubspec.yaml` 的版本形式为 `major.minor.patch+buildNumber`。`tools/release/build_release.py:457`
-当前发布版本 `2.0.0-rc.2` 对应的 Flutter 平台版本为 `2.0.0+74`。`apps/flutter/app/pubspec.yaml:19` `apps/cli/Cargo.toml:3`
+当前发布版本 `2.0.0-rc.2` 对应的 Flutter 平台版本为 `2.0.0+77`。`apps/flutter/app/pubspec.yaml:19` `apps/cli/Cargo.toml:3`
 Flutter 的 `major.minor.patch` 必须与 Operit2 发布版本一致，build number 只是 Android、Windows、Linux 与 macOS 构建的平台包元数据。`tools/release/build_release.py:465`
 App 与 full 运行先用当前 Flutter build number 构建，全部所选 App 资产成功后再把 apps/flutter/app/pubspec.yaml 的 build number 加 1；CLI-only 运行不改变 Flutter build number。`BUILDING.md:462`
 Android 的 `module.prop` 使用共享的完整发布版本，并以同一 Flutter build number 作为 `versionCode`；两种 Android 形态都成功后，App/full 发布才把 build number 加 1。`apps/android-module/README.md:46`
@@ -138,7 +138,7 @@ ARM64 运行时 LTO 构建选项 `OPERIT_ARM64_LTO` 默认开启。`hosts/common
 - tools/build_scripts/release_artifacts.py — 共享的发布包命名实现。`tools/build_scripts/release_artifacts.py:64`
 - core/crates/foundation/util/src/GithubReleaseUtil.rs — 更新器实现。`core/crates/foundation/util/src/GithubReleaseUtil.rs:21`
 - `cliVersion` — CLI 以其 Cargo 包版本作为该值。`apps/cli/src/cli/mod.rs:1587`
-- `coreVersion` — App 从 operit_runtime 暴露该值。`core/crates/runtime/application/src/core/application/OperitApplication.rs:979`
+- `coreVersion` — App 从 operit_runtime 暴露该值。`core/crates/runtime/application/src/core/application/OperitApplication.rs:993`
 - `OPERIT_ARM64_WASM` — 新增构建配置，默认 `OFF`。`tools/runtime/linux/arm64/build.sh:29`
 - `module.prop` — 使用共享的完整发布版本，并以同一 Flutter build number 作为 `versionCode`。`apps/android-module/README.md:46`
 - build number — Flutter 平台包元数据，App/full 成功后加 1。`BUILDING.md:462`

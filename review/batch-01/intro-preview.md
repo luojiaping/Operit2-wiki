@@ -18,10 +18,10 @@ Operit2 当前处于 `Preview Release` 阶段（`README.md:4`）。
 
 ## AI 速览
 
-- `2.0.0-preview.1` — 预览版版本号形式（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1851`）
-- `v2.0.0-preview.1` — 对应的 Git tag（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707`）
+- `2.0.0-preview.1` — 预览版版本号形式（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1844`）
+- `v2.0.0-preview.1` — 对应的 Git tag（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1700`）
 - `cliVersion` — CLI 暴露的 Cargo package version（`apps/cli/src/cli/mod.rs:1587`）
-- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:979`）
+- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:993`）
 - build number — Flutter 平台包元数据，App/full 构建成功后加 1（`BUILDING.md:462`）
 - `OPERIT_ARM64_WASM` — 构建配置，默认 OFF（`tools/runtime/linux/arm64/build.sh:29`）
 - GithubReleaseUtil.rs — 更新器的实现文件（`core/crates/foundation/util/src/GithubReleaseUtil.rs:21`）
@@ -29,12 +29,12 @@ Operit2 当前处于 `Preview Release` 阶段（`README.md:4`）。
 - `publish_dist.py` — 发布已 staged 文件的脚本（`BUILDING.md:572`）
 - tools/build_scripts/release_artifacts.py — 共享的发布包命名实现（`tools/build_scripts/release_artifacts.py:64`）
 
-检查命令：`operit2 cli update check`（`apps/cli/src/cli/mod.rs:1792`）。
+检查命令：`operit2 cli update check`（`apps/cli/src/cli/mod.rs:1802`）。
 无参数时自动用 `CARGO_PKG_VERSION` 作当前版本（`apps/cli/src/cli/mod.rs:310`）。
 
 带参形式：`operit2 cli update check <current-version>`，显式参数名为 `current_version`，覆盖版本比较基准（`apps/cli/src/cli/mod.rs:338`）。
 
-只检查不下载：`cli update check` 只检查是否有可用更新，不下载（`apps/cli/src/cli/mod.rs:1792`）。
+只检查不下载：`cli update check` 只检查是否有可用更新，不下载（`apps/cli/src/cli/mod.rs:1802`）。
 
 数据流向：已装版本 → 派生更新通道 → 更新发现按通道选出更新版本 → 下载安装（`core/crates/foundation/util/src/GithubReleaseUtil.rs:793`）。
 
@@ -52,21 +52,21 @@ Server 是未来的部署形态与 Host 方向，当前仓库没有可直接发�
 
 当前焦点是个人设备空间；数千节点调度未验证，企业组织治理不是产品目标；Rust 本身不保证无资源泄漏（`README.md:149`）。
 
-标记为 target、plan 或 direction of evolution 的架构文档不代表所有平台已实现；以源码、命令帮助输出、构建结果与目标平台运行时结果为准（`README.md:245`）。
+标记为 target、plan 或 direction of evolution 的架构文档不代表所有平台已实现；以源码、命令帮助输出、构建结果与目标平台运行时结果为准（`README.md:246`）。
 
 能力在各平台不完全相同：是否可执行取决于目标节点的 Host 描述、系统权限、已装服务与当前用户批准（`README.md:40`）。
 
 ### 版本号规则
 
-版本格式兼容 SemVer：stable 为 `2.0.0`、preview 为 `2.0.0-preview.1`、rc 为 2.0.0-rc.1、dev 为 `2.0.0-dev.20260619`（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1856` `tools/release/RELEASE_SPEC.md:17`）。
+版本格式兼容 SemVer：stable 为 `2.0.0`、preview 为 `2.0.0-preview.1`、rc 为 2.0.0-rc.1、dev 为 `2.0.0-dev.20260619`（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1849` `tools/release/RELEASE_SPEC.md:17`）。
 
-Git tag 使用同一版本加前缀 `v`，例如 `v2.0.0-preview.1`（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707`）。
+Git tag 使用同一版本加前缀 `v`，例如 `v2.0.0-preview.1`（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1700`）。
 
-Build metadata 允许存在且不改变更新顺序（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1839`）。
+Build metadata 允许存在且不改变更新顺序（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1832`）。
 
 不得把 build metadata 用作发布计数器；公开 preview 构建用 prerelease 标识（`tools/release/build_release.py:418`）。
 
-版本排序为 `2.0.0-dev.20260619` < `2.0.0-preview.1` < `2.0.0-preview.2` < `2.0.0-rc.1` < `2.0.0`；同 major.minor.patch 下 stable 新于 prerelease（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1856` `tools/release/RELEASE_SPEC.md:17`）。
+版本排序为 `2.0.0-dev.20260619` < `2.0.0-preview.1` < `2.0.0-preview.2` < `2.0.0-rc.1` < `2.0.0`；同 major.minor.patch 下 stable 新于 prerelease（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1849` `tools/release/RELEASE_SPEC.md:17`）。
 
 更新通道由当前已装版本派生：stable 版本走 stable channel，prerelease 版本走 preview channel（`core/crates/foundation/util/src/GithubReleaseUtil.rs:793`）。
 
@@ -76,9 +76,9 @@ Release tag 与 GitHub `prerelease` 标志必须一致：preview 与 rc 对应 `
 
 `draft` releases 被更新器忽略（`core/crates/foundation/util/src/GithubReleaseUtil.rs:869`）。
 
-预览版 tag 形式为 `v2.0.0-preview.1`（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707`）。
+预览版 tag 形式为 `v2.0.0-preview.1`（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1700`）。
 
-正式版 tag 形式为 `v2.0.0`（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1364`）。
+正式版 tag 形式为 `v2.0.0`（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1357`）。
 
 发布包文件名格式为 `operit2-<product>-<platform>-<architecture>-<release-version>.<extension>`（`tools/build_scripts/release_artifacts.py:64`）。
 
@@ -116,7 +116,7 @@ App/CLI 发布版本不控制 Core 或 Edge 的配对、路由与同步（`core/
 
 仓库已删除 docs/release-notes/ 下的 release notes 文件，当前发布版本为 `2.0.0-rc.2`（`apps/cli/Cargo.toml:3`）。
 
-当前 CLI 与 runtime 发布版本均为 `2.0.0-rc.2`。`apps/cli/Cargo.toml:3`
+当前 CLI 与 runtime 发布版本均为 `2.0.0-rc.2`，Flutter 平台版本为 `2.0.0+77`（`apps/flutter/app/pubspec.yaml:19`）。`apps/cli/Cargo.toml:3`
 
 Preview、RC 和 dev 用户共用预览更新渠道，也能收到正式版（`tools/release/RELEASE_SPEC.md:19`）。
 
@@ -140,10 +140,10 @@ RELEASE_SPEC.md 没有写明版本的支持期限；它定义了分支、候选�
 
 ## 关键符号
 
-- `2.0.0-preview.1` — 预览版版本号形式（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1851`）
-- `v2.0.0-preview.1` — 对应的 Git tag（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1707`）
+- `2.0.0-preview.1` — 预览版版本号形式（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1844`）
+- `v2.0.0-preview.1` — 对应的 Git tag（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1700`）
 - `cliVersion` — CLI 暴露的 Cargo package version（`apps/cli/src/cli/mod.rs:1587`）
-- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:979`）
+- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:993`）
 - `buildNumber` — Flutter 平台包元数据（`tools/release/build_release.py:457`）
 - `OPERIT_ARM64_WASM` — 构建配置，默认 OFF（`tools/runtime/linux/arm64/build.sh:29`）
 - GithubReleaseUtil.rs — 更新器的实现文件（`core/crates/foundation/util/src/GithubReleaseUtil.rs:21`）
@@ -157,17 +157,17 @@ RELEASE_SPEC.md 没有写明版本的支持期限；它定义了分支、候选�
 2. 派生更新通道：stable 版本走 stable channel，prerelease 版本走 preview channel（`core/crates/foundation/util/src/GithubReleaseUtil.rs:793`）。
 3. 更新发现：从最近 30 个 releases 懒加载，按通道筛选，只在当前页无兼容包时加载更老页面（`core/crates/foundation/util/src/GithubReleaseUtil.rs:16`）。
 4. 选出更新版本：同页内选最高的、与产品、平台、架构与完整 tag 版本精确匹配的包；只在新于已装版本时才提供，不降级（`core/crates/foundation/util/src/GithubReleaseUtil.rs:218`；精确匹配规则见 `core/crates/foundation/util/src/GithubReleaseUtil.rs:862`）。
-5. 检查可用更新：`cli update check` 只检查不下载（`apps/cli/src/cli/mod.rs:1792`）。
-6. 下载匹配资产：`cli update download` 下载匹配资产并显示进度而不安装（`apps/cli/src/cli/mod.rs:1795`）。
-7. 走完整更新路径：`cli update run` 含当前目标匹配时的安装覆盖（`apps/cli/src/cli/mod.rs:1794`）。
+5. 检查可用更新：`cli update check` 只检查不下载（`apps/cli/src/cli/mod.rs:1802`）。
+6. 下载匹配资产：`cli update download` 下载匹配资产并显示进度而不安装（`apps/cli/src/cli/mod.rs:1805`）。
+7. 走完整更新路径：`cli update run` 含当前目标匹配时的安装覆盖（`apps/cli/src/cli/mod.rs:1804`）。
 
 发布侧调用链：tools/release/build_release.py 按 `--scope` 构建发布资产（`tools/release/build_release.py:1310`）；资产 staged 到 `tools/release/dist` 后，`publish_dist.py` 上传，不重新构建（`BUILDING.md:572`）。
 发布使用当前已认证的 `gh` 会话（`tools/release/gh_publish.py:20`）。
 
 ## 来源
 
-- `README.md`（265 行）
+- `README.md`（266 行）
 - `tools/release/RELEASE_SPEC.md`（25 行）
 - `BUILDING.md`（1014 行）
-- `core/crates/foundation/util/src/GithubReleaseUtil.rs`（1867 行）
-- `apps/cli/src/cli/mod.rs`（2185 行）
+- `core/crates/foundation/util/src/GithubReleaseUtil.rs`（1860 行）
+- `apps/cli/src/cli/mod.rs`（2195 行）

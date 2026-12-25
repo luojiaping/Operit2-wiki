@@ -237,11 +237,11 @@
   },
   {
     "fact": "新增目录项会出现在 Flutter 的“新建 TTS 供应商”选项中",
-    "ref": "apps/flutter/app/lib/ui/features/settings/tts/TtsProviderWorkspace.dart:1451"
+    "ref": "apps/flutter/app/lib/ui/features/settings/tts/TtsProviderWorkspace.dart:1448"
   },
   {
     "fact": "合成请求和音色查询通过 Host HTTP 接口（defaultHttpHost 的 executeHttpRequest）执行",
-    "ref": "core/crates/provider/services/src/tts/HttpVoiceProvider.rs:554"
+    "ref": "core/crates/provider/services/src/tts/HttpVoiceProvider.rs:589"
   },
   {
     "fact": "通义千问默认连接北京地域，选择其他地域时 API Key 与 endpoint 必须对应",
@@ -261,7 +261,7 @@
   },
   {
     "fact": "通义千问下载音频的 http_get 步骤不携带百炼鉴权头，其 headers 为空",
-    "ref": "core/crates/provider/services/src/tts/HttpVoiceProviderTests.rs:268"
+    "ref": "core/crates/provider/services/src/tts/HttpVoiceProviderTests.rs:308"
   },
   {
     "fact": "供应商定义位于 core/crates/foundation/model/src/TtsCatalog.rs，预置音色位于 core/crates/foundation/model/collects/TtsCatalog.rs",

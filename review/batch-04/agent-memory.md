@@ -35,10 +35,10 @@ date: 2026-11-11
 
 ### 记忆位于哪里
 
-- 一个 owner 的完整记忆空间是 `MemorySpace`，含记忆、关系、分块、候选、设置、重建进度与向量（`plugins/packages/buildin/character_cards/src/model.ts:403`）。
-- 调度只读写 `MemoryJobState`，即记忆空间去掉记忆、关系、分块与向量后的部分（`plugins/packages/buildin/character_cards/src/model.ts:417`）。
-- 全部 owner 的记忆空间收在 CharacterState 的 `owners` 数组里（`plugins/packages/buildin/character_cards/src/model.ts:429`）。
-- `CharacterState` 的注释写明它只拥有本插件的文件模式，不施加全运行时范围的存储模式（`plugins/packages/buildin/character_cards/src/model.ts:420`）。
+- 一个 owner 的完整记忆空间是 `MemorySpace`，含记忆、关系、分块、候选、设置、重建进度与向量（`plugins/packages/buildin/character_cards/src/model.ts:405`）。
+- 调度只读写 `MemoryJobState`，即记忆空间去掉记忆、关系、分块与向量后的部分（`plugins/packages/buildin/character_cards/src/model.ts:419`）。
+- 全部 owner 的记忆空间收在 CharacterState 的 `owners` 数组里（`plugins/packages/buildin/character_cards/src/model.ts:431`）。
+- `CharacterState` 的注释写明它只拥有本插件的文件模式，不施加全运行时范围的存储模式（`plugins/packages/buildin/character_cards/src/model.ts:422`）。
 - 记忆数据库文件是 Space 数据目录下的 `memory.sqlite`（`plugins/packages/buildin/character_cards/src/storage/memory.ts:37`）。
 - 记忆操作作用于同步化的数据库记录，检索索引是 owner 本地的派生索引（`plugins/packages/buildin/character_cards/src/storage/memory-repository.ts:40`）。
 - 源记录与向量在一次同步化事务里一起发布（`plugins/packages/buildin/character_cards/src/storage/memory.ts:96`）。
@@ -184,8 +184,8 @@ date: 2026-11-11
 - `registerMemoryJobHooks` — 注册两个钩子（`plugins/packages/buildin/character_cards/src/memory-jobs/hooks.ts:23`）
 - `memoryJobProducer` — 读当前 CoreNode id（`plugins/packages/buildin/character_cards/src/memory-jobs/producer.ts:4`）
 - `extractionTemplate` — 提取提示词策略（`plugins/packages/buildin/character_cards/src/memory-jobs/prompt-template.ts:2`）
-- `MemorySpace` — 一个 owner 的完整记忆空间（`plugins/packages/buildin/character_cards/src/model.ts:403`）
-- `MemoryJobState` — 调度状态（`plugins/packages/buildin/character_cards/src/model.ts:417`）
+- `MemorySpace` — 一个 owner 的完整记忆空间（`plugins/packages/buildin/character_cards/src/model.ts:405`）
+- `MemoryJobState` — 调度状态（`plugins/packages/buildin/character_cards/src/model.ts:419`）
 - `CharacterMemoryDatabase` — 同步化的记忆数据库（`plugins/packages/buildin/character_cards/src/storage/memory.ts:31`）
 - `DatabaseMemoryRepository` — 同步数据库记录上的记忆操作（`plugins/packages/buildin/character_cards/src/storage/memory-repository.ts:40`）
 

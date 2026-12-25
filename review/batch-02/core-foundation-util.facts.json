@@ -25,18 +25,18 @@
   },
   {
     "fact": "operit-util 的直接依赖包括 serde、serde_json 与 tokio。",
-    "ref": "core/crates/foundation/util/Cargo.toml:29"
+    "ref": "core/crates/foundation/util/Cargo.toml:30"
   },
   {
     "fact": "operit-util 的直接依赖包括 uuid。",
-    "ref": "core/crates/foundation/util/Cargo.toml:32"
+    "ref": "core/crates/foundation/util/Cargo.toml:33"
   },
   {
     "fact": "Cargo.toml 的 default 特性包含 full。",
     "ref": "core/crates/foundation/util/Cargo.toml:15"
   },
   {
-    "fact": "full 特性拉入 regex、zip 两个可选依赖。",
+    "fact": "full 特性拉入 lopdf、regex、zip 三个可选依赖。",
     "ref": "core/crates/foundation/util/Cargo.toml:16"
   },
   {
@@ -45,11 +45,11 @@
   },
   {
     "fact": "regex 在依赖表里标记为 optional = true。",
-    "ref": "core/crates/foundation/util/Cargo.toml:28"
+    "ref": "core/crates/foundation/util/Cargo.toml:29"
   },
   {
     "fact": "zip 在依赖表里标记为 optional = true。",
-    "ref": "core/crates/foundation/util/Cargo.toml:33"
+    "ref": "core/crates/foundation/util/Cargo.toml:34"
   },
   {
     "fact": "ChatUtils 的模块声明带 #[cfg(feature = \"full\")] 门。",

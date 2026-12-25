@@ -289,7 +289,7 @@
   },
   {
     "fact": "未知属性的 watch 在解析工厂后失败，错误码为 WATCH_NOT_FOUND。",
-    "ref": "core/crates/proxy/local/src/lib.rs:562"
+    "ref": "core/crates/proxy/local/src/lib.rs:572"
   },
   {
     "fact": "LocalApplicationBridgeTarget 分发应用自有的 Link 请求，不进入服务对象路由。",
