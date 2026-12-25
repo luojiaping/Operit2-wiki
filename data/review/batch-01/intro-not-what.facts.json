@@ -89,19 +89,19 @@
   },
   {
     "fact": "PreferencesDataStore::newWithStorage 创建 Space 偏好存储",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2306"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2301"
   },
   {
     "fact": "偏好存储为存储路径创建 PreferencesSyncDescriptor 形式的 syncDescriptor",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2337"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2332"
   },
   {
     "fact": "偏好存储挂接 syncOperationStore",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2343"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2338"
   },
   {
     "fact": "writeProvider 把完整 ProviderProfile 作为同步偏好值写入 provider_<id>",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2154"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2162"
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
@@ -109,7 +109,7 @@
   },
   {
     "fact": "Provider 凭证存在随配置同步的路径",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2154"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2162"
   },
   {
     "fact": "Full 只表示 AI 能力限制放宽，不表示 Host 提权，也不能创造操作系统没有的能力",
@@ -125,7 +125,7 @@
   },
   {
     "fact": "架构文档中标注为目标、计划或演进方向的内容不代表所有平台已经实现，判断当前实际行为以源码、命令帮助输出、构建结果和目标平台运行结果为准",
-    "ref": "README.md:245"
+    "ref": "README.md:246"
   },
   {
     "fact": "身份是本地隔离边界，不同身份各自持有节点身份、配对关系、空间和业务数据。",
@@ -241,11 +241,11 @@
   },
   {
     "fact": "effectiveBinding 在绑定目标不可达时只修改返回副本的 nodeId，不写回持久化 Binding",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:457"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:461"
   },
   {
     "fact": "effectiveBinding 只支持本次选择本地执行，不承诺持久化 Binding 已完成原子接管",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:457"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:461"
   },
   {
     "fact": "加入请求要求当前配对关系。",

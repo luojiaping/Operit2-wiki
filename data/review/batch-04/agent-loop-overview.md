@@ -8,79 +8,79 @@ date: 2026-11-11
 
 ## 概述
 
-本页描述一轮 Agent 请求在 Core 层的完整链路，从用户输入经模型工具循环到回填（`core/crates/runtime/application/src/services/ChatServiceCore.rs:734`）。
-回路逻辑在 Rust Core 层实现，全部平台共用；`ChatInputMenuSettings` 的设置属于聊天绑定选定的执行 Core，不属于 UI 设备（`core/crates/runtime/application/src/services/ChatServiceCore.rs:123`）。
-ChatServiceCore 是 Runtime 域的聊天服务核心（见 [[core-runtime|Runtime 总览与 OperitApplication]]），持有四个委托与服务字段（`core/crates/runtime/application/src/services/ChatServiceCore.rs:256`）。
-模型工具循环本体在 EnhancedAIService 内，本页 seed 未通读其实现，只核实调用点（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:496`）。
-轮次编排本体在 MessageCoordinationDelegate，本页只读过其中 `sendRoutedContinuation` 与总结检查相关区段（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:548`）。
+本页描述一轮 Agent 请求在 Core 层的完整链路，从用户输入经模型工具循环到回填（`core/crates/runtime/application/src/services/ChatServiceCore.rs:744`）。
+回路逻辑在 Rust Core 层实现，全部平台共用；`ChatInputMenuSettings` 的设置属于聊天绑定选定的执行 Core，不属于 UI 设备（`core/crates/runtime/application/src/services/ChatServiceCore.rs:127`）。
+ChatServiceCore 是 Runtime 域的聊天服务核心（见 [[core-runtime|Runtime 总览与 OperitApplication]]），持有四个委托与服务字段（`core/crates/runtime/application/src/services/ChatServiceCore.rs:260`）。
+模型工具循环本体在 EnhancedAIService 内，本页 seed 未通读其实现，只核实调用点（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:494`）。
+轮次编排本体在 MessageCoordinationDelegate，本页只读过其中 `sendRoutedContinuation` 与总结检查相关区段（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:551`）。
 
 ## AI 速览
 
-- `sendUserMessage` — `operit_core_route` 路由入口，绑定键为 `chatIdOverride`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:734`）
-- `startUserMessage` — 发送入口，跑输入钩子后交协调委托（`core/crates/runtime/application/src/services/ChatServiceCore.rs:747`）
-- sendUserMessageStream — 按 `expectedByteLength` 收完流式文本再发送（`core/crates/runtime/application/src/services/ChatServiceCore.rs:761`）
-- `newEnhancedAiServiceForChat` — 按会话 id 取独占 `EnhancedAIService`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:541`）
-- MessageCoordinationDelegate.sendUserMessage — 协调委托的发送入口（`core/crates/runtime/application/src/services/ChatServiceCore.rs:379`）
-- AIMessageManager.sendMessage — 登记本次发送操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:352`）
-- `getMemoryFromMessages` — 从最后一条总结起取历史（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:716`）
-- prepare_conversation_history — 跑钩子、注入系统提示、原样保留结构化历史（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:143`）
+- `sendUserMessage` — `operit_core_route` 路由入口，绑定键为 `chatIdOverride`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:744`）
+- `startUserMessage` — 发送入口，跑输入钩子后交协调委托（`core/crates/runtime/application/src/services/ChatServiceCore.rs:790`）
+- sendUserMessageStream — 按 `expectedByteLength` 收完流式文本再发送（`core/crates/runtime/application/src/services/ChatServiceCore.rs:766`）
+- `newEnhancedAiServiceForChat` — 按会话 id 取独占 `EnhancedAIService`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:551`）
+- MessageCoordinationDelegate.sendUserMessage — 协调委托的发送入口（`core/crates/runtime/application/src/services/ChatServiceCore.rs:383`）
+- AIMessageManager.sendMessage — 登记本次发送操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:338`）
+- `getMemoryFromMessages` — 从最后一条总结起取历史（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:710`）
+- prepare_conversation_history — 跑钩子、注入系统提示、原样保留结构化历史（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:133`）
 - summarizeMemory — 只总结上一次总结之后的消息（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:575`）
-- `shouldGenerateSummary` — 只看配置的上下文 token 阈值（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:700`）
-- `insertSummary` — 只在用户或 AI 消息处插入总结（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1667`）
-- `compactChat` — 手动压缩为检查点，不论阈值（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1809`）
+- `shouldGenerateSummary` — 只看配置的上下文 token 阈值（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:697`）
+- `insertSummary` — 只在用户或 AI 消息处插入总结（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1720`）
+- `compactChat` — 手动压缩为检查点，不论阈值（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1739`）
 - switch_core — 内置工具，预检目标节点（`core/crates/tool/services/src/tools/ToolRegistration.rs:214`）
 - `resolveSwitchCoreTarget` — 解析目标节点引用（`core/crates/tool/services/src/tools/ToolRegistration.rs:1503`）
-- `beforeChangeRoute` — Binding 移动前检查执行归属（`core/crates/runtime/application/src/services/ChatServiceCore.rs:993`）
-- `afterChangeRoute` — 路由变更到达目标 Core 后恢复目标会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1012`）
-- `resumeFromRouteContext` — 用路由上下文恢复轮次（`core/crates/runtime/application/src/services/ChatServiceCore.rs:930`）
-- `sendRoutedContinuation` — 路由续发，不先做总结检查（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:548`）
-- `generateLocalLlm` — 只在 Binding 归属节点做模型推理（`core/crates/runtime/application/src/services/ChatServiceCore.rs:477`）
-- `callToolPkgRoute` — 经 Binding 路由执行插件方法（`core/crates/runtime/application/src/services/ChatServiceCore.rs:515`）
-- cancelOperationForId — 先取消令牌再关流、调 cancelConversation（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1085`）
-- `steerMessage` — 只引导当前逻辑轮次（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1055`）
+- `beforeChangeRoute` — Binding 移动前检查执行归属（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1011`）
+- `afterChangeRoute` — 路由变更到达目标 Core 后恢复目标会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1026`）
+- `resumeFromRouteContext` — 用路由上下文恢复轮次（`core/crates/runtime/application/src/services/ChatServiceCore.rs:944`）
+- `sendRoutedContinuation` — 路由续发，不先做总结检查（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:549`）
+- `generateLocalLlm` — 只在 Binding 归属节点做模型推理（`core/crates/runtime/application/src/services/ChatServiceCore.rs:481`）
+- `callToolPkgRoute` — 经 Binding 路由执行插件方法（`core/crates/runtime/application/src/services/ChatServiceCore.rs:519`）
+- cancelOperationForId — 先取消令牌再关流、调 cancelConversation（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1082`）
+- `steerMessage` — 只引导当前逻辑轮次（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1069`）
 
 ## 核心机制
 
 ### 一轮发送链路
 
-`sendUserMessage` 是 `operit_core_route` 路由入口，绑定键为 `chatIdOverride`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:734`）。
-路由入口把一轮发送交给 `startUserMessage` 执行（`core/crates/runtime/application/src/services/ChatServiceCore.rs:747`）。
-没有显式会话 id 时，发送入口先调 `initializeChatConfiguration` 再解析输入会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:581`）。
-原生序列执行要求 `admittedLease` 与 `deferSequenceCompletion`、`nativeExecutionId` 同时有或同时无（`core/crates/runtime/application/src/services/ChatServiceCore.rs:807`）。
-非续发（`continuation` 为空）且 `chatInputSubmitRequestedHandled` 未处理过时，发送前派发 `CHAT_INPUT_EVENT_SUBMIT_REQUESTED` 输入钩子，由 `dispatchRegisteredChatInputHooks` 执行（`core/crates/runtime/application/src/services/ChatServiceCore.rs:329`）。
-非续发且未处理过时，钩子返回 `CHAT_INPUT_SUBMIT_ACTION_BLOCK` 或 `CHAT_INPUT_SUBMIT_ACTION_CONSUME` 时本轮不发送（`core/crates/runtime/application/src/services/ChatServiceCore.rs:337`）。
-非续发且未处理过时，钩子返回 `CHAT_INPUT_SUBMIT_ACTION_REPLACE` 或 `CHAT_INPUT_SUBMIT_ACTION_ALLOW` 时继续发送，`REPLACE` 在钩子给出文本时用该文本替换输入（`core/crates/runtime/application/src/services/ChatServiceCore.rs:351`）。
-非续发且 `chatInputSubmittedHandled` 未处理过时，提交后派发 `CHAT_INPUT_EVENT_SUBMITTED` 输入钩子，钩子错误用 `?` 直接传播（`core/crates/runtime/application/src/services/ChatServiceCore.rs:363`）。
-钩子跑完后调用 `invalidateToggleDefinitions` 使输入菜单开关定义失效（`core/crates/runtime/application/src/services/ChatServiceCore.rs:370`）。
-有增强 AI 服务与协调可用时，发送启动器把该会话非空的待处理队列标记为阻塞（`wasBlocked`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:373`）。
-每轮发送通过 `newEnhancedAiServiceForChat` 取该会话独占的 AI 服务实例，未初始化时返回错误（`core/crates/runtime/application/src/services/ChatServiceCore.rs:813`）。
-发送入口经 ChatUserMessageStarter 捕获协调委托，再由启动器把本轮交给委托的 `sendUserMessage`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:379`）。
-sendMessage 先在该工具处理器所属运行时的 `chatManagerState` 状态里登记本次发送操作（`operations` 的 `register`），取操作 id（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:352`）。
+`sendUserMessage` 是 `operit_core_route` 路由入口，绑定键为 `chatIdOverride`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:744`）。
+路由入口把一轮发送交给 `startUserMessage` 执行（`core/crates/runtime/application/src/services/ChatServiceCore.rs:757`）。
+没有显式会话 id 时，发送入口先调 `initializeChatHistory` 再解析输入会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:822`）。
+原生序列执行要求 `admittedLease` 与 `deferSequenceCompletion`、`nativeExecutionId` 同时有或同时无（`core/crates/runtime/application/src/services/ChatServiceCore.rs:817`）。
+非续发（`continuation` 为空）且 `chatInputSubmitRequestedHandled` 未处理过时，发送前派发 `CHAT_INPUT_EVENT_SUBMIT_REQUESTED` 输入钩子，由 `dispatchRegisteredChatInputHooks` 执行（`core/crates/runtime/application/src/services/ChatServiceCore.rs:333`）。
+非续发且未处理过时，钩子返回 `CHAT_INPUT_SUBMIT_ACTION_BLOCK` 或 `CHAT_INPUT_SUBMIT_ACTION_CONSUME` 时本轮不发送（`core/crates/runtime/application/src/services/ChatServiceCore.rs:341`）。
+非续发且未处理过时，钩子返回 `CHAT_INPUT_SUBMIT_ACTION_REPLACE` 或 `CHAT_INPUT_SUBMIT_ACTION_ALLOW` 时继续发送，`REPLACE` 在钩子给出文本时用该文本替换输入（`core/crates/runtime/application/src/services/ChatServiceCore.rs:355`）。
+非续发且 `chatInputSubmittedHandled` 未处理过时，提交后派发 `CHAT_INPUT_EVENT_SUBMITTED` 输入钩子，钩子错误用 `?` 直接传播（`core/crates/runtime/application/src/services/ChatServiceCore.rs:367`）。
+钩子跑完后调用 `invalidateToggleDefinitions` 使输入菜单开关定义失效（`core/crates/runtime/application/src/services/ChatServiceCore.rs:373`）。
+有增强 AI 服务与协调可用时，发送启动器把该会话非空的待处理队列标记为阻塞（`wasBlocked`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:377`）。
+每轮发送通过 `newEnhancedAiServiceForChat` 取该会话独占的 AI 服务实例，未初始化时返回错误（`core/crates/runtime/application/src/services/ChatServiceCore.rs:823`）。
+发送入口经 ChatUserMessageStarter 捕获协调委托，再由启动器把本轮交给委托的 `sendUserMessage`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:383`）。
+sendMessage 先在该工具处理器所属运行时的 `chatManagerState` 状态里登记本次发送操作（`operations` 的 `register`），取操作 id（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:357`）。
 sendMessage 用 `promptHistoryOverride` 覆盖时跳过 `getMemoryFromMessages`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:381`）。
 图片链接与媒体链接不再按偏好轮数裁剪：sendMessage 调 `limitImageLinksInChatHistory`、`limitMediaLinksInChatHistory` 时均传 `i32::MAX`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:396`）。
-sendMessage 先调 `limitImageLinksInChatHistory` 再调 `limitMediaLinksInChatHistory` 裁剪历史（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:397`）。
+sendMessage 先调 `limitImageLinksInChatHistory` 再调 `limitMediaLinksInChatHistory` 裁剪历史（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:398`）。
 插件消息处理钩子命中时由插件执行接管本次发送（`ToolPkgMessageProcessingBridge::createExecutionIfMatched`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:400`）。
 偏好关闭流式输出时，本次发送不启用流式（`disableStreamOutputFlow`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:430`）。
-`resume` 为真时以 `ResumeRequest` 调 `resume`，否则调 `sendMessageWithConfiguration`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:496`）。
+`resume` 为真时以 `ResumeRequest` 调 `resume`，否则调 `sendMessageWithConfiguration`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:494`）。
 发送成功后把响应流登记进本次操作（`responseStream`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:514`）。
 响应流清理任务排在宿主运行时异步任务上（`scheduleHostRuntimeAsyncTask`），收完流才注销操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:528`）。
-历史准备在 ConversationService.prepare_conversation_history 内完成，先跑 `before_prepare_history` 钩子再组装历史（`dispatch_prompt_history_hooks`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:143`）。
-历史里没有 `SYSTEM` 轮次时才注入系统提示（`PromptTurnKind::SYSTEM`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:158`）。
-系统提示后追加用户偏好文本（`USER.md:` 段），除非配置禁用了用户偏好描述（`disable_user_preference_description`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:779`）。
-系统提示里的 `{{aiName}}` 与 `{aiName}` 占位符替换为 AI 名称（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:787`）。
-prepare_conversation_history 不再归一化工具标记，历史轮次原样克隆进准备结果（`prepared_history`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:176`）。
-准备完再跑 `after_prepare_history` 钩子，返回钩子处理后的历史（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:179`）。
-助手输出没有 XML 标签时，整段内容作一个助手轮次（`PromptTurnKind::ASSISTANT`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:933`）。
-助手消息不再按 XML 状态标签拆轮，整条消息的 parts 原样进入一个 `ASSISTANT` 轮次（`assistantPromptTurnsFromParts`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:786`）。
-工具调用与工具结果 part 保留在同一助手轮次内，不再拆成独立轮次（`PromptTurn::from_parts`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:786`）。
-`getMemoryFromMessages` 从最后一条总结消息起取历史，之前的消息不进入本轮（`lastSummaryIndex`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:716`）。
-总结消息在历史投影里是 `SUMMARY` 轮次（`PromptTurnKind::SUMMARY`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:755`）。
-工具调用 part 保留在助手轮次的 parts 中，工具名与参数不转文本协议（`message.parts`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:786`）。
-工具结果 part 同样保留在助手轮次的 parts 中，与调用 part 按原顺序共存（`message.parts`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:786`）。
-取消后，若当前轮次要求持久化（`persistTurn`）且有已生成部分消息，经 `commitAssistantMessageSegment` 提交为助手消息段（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1039`）。
-`steerMessage` 只引导当前逻辑轮次，不取消当前模型或工具回合（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1055`）。
-cancelOperationForId 先取消本次操作的取消令牌（`cancellationToken`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1098`）。
-取消操作随后调 `cancelConversation` 取消会话（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1114`）。
+历史准备在 ConversationService.prepare_conversation_history 内完成，先跑 `before_prepare_history` 钩子再组装历史（`dispatch_prompt_history_hooks`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:142`）。
+历史里没有 `SYSTEM` 轮次时才注入系统提示（`PromptTurnKind::SYSTEM`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:157`）。
+系统提示后追加用户偏好文本（`USER.md:` 段），除非配置禁用了用户偏好描述（`disable_user_preference_description`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:764`）。
+系统提示里的 `{{aiName}}` 与 `{aiName}` 占位符替换为 AI 名称（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:772`）。
+prepare_conversation_history 不再归一化工具标记，历史轮次原样克隆进准备结果（`prepared_history`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:175`）。
+准备完再跑 `after_prepare_history` 钩子，返回钩子处理后的历史（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:178`）。
+助手输出没有 XML 标签时，整段内容作一个助手轮次（`PromptTurnKind::ASSISTANT`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:918`）。
+助手消息不再按 XML 状态标签拆轮，整条消息的 parts 原样进入一个 `ASSISTANT` 轮次（`assistantPromptTurnsFromParts`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:782`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:783`）。
+工具调用与工具结果 part 保留在同一助手轮次内，不再拆成独立轮次（`PromptTurn::from_parts`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:783`）。
+`getMemoryFromMessages` 从最后一条总结消息起取历史，之前的消息不进入本轮（`lastSummaryIndex`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:713`）。
+总结消息在历史投影里是 `SUMMARY` 轮次（`PromptTurnKind::SUMMARY`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:751`）。
+工具调用 part 保留在助手轮次的 parts 中，工具名与参数不转文本协议（`message.parts`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:783`）。
+工具结果 part 同样保留在助手轮次的 parts 中，与调用 part 按原顺序共存（`message.parts`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:783`）。
+取消后，若当前轮次要求持久化（`persistTurn`）且有已生成部分消息，经 `commitAssistantMessageSegment` 提交为助手消息段（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1054`）。
+`steerMessage` 只引导当前逻辑轮次，不取消当前模型或工具回合（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1069`）。
+cancelOperationForId 先取消本次操作的取消令牌（`cancellationToken`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1095`）。
+取消操作随后调 `cancelConversation` 取消会话（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1111`）。
 
 ### 切换 CoreNode 的边界
 
@@ -92,114 +92,114 @@ switch_core 目标不是当前设备空间成员时工具调用直接失败（`C
 switch_core 目标有歧义时工具调用直接失败，并列出候选（`CoreNodeReferenceMatch::Ambiguous`）（`core/crates/tool/services/src/tools/ToolRegistration.rs:1527`）。
 switch_core 的实际 Binding 移动发生在当前模型轮次结束后，工具调用时只做预检（`core/crates/tool/services/src/tools/ToolRegistration.rs:241`）。
 switch_core 调用成功时返回规范节点 id（`stringResultData`、`targetNodeId`）（`core/crates/tool/services/src/tools/ToolRegistration.rs:261`）。
-`beforeChangeRoute` 在 Binding 移动前检查执行归属，保留当前上下文（`core/crates/runtime/application/src/services/ChatServiceCore.rs:993`）。
-beforeChangeRoute 先申请执行租约（`beginChatExecution`）再释放它（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1001`）。
-路由变更测试断言：执行中的会话拒绝切换，`beforeChangeRoute` 返回含 Conversation is executing 的错误（`core/crates/runtime/application/src/services/ChatServiceCore.rs:4176`）。
-`afterChangeRoute` 在路由变更到达目标 Core 后恢复目标会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1012`）。
+`beforeChangeRoute` 在 Binding 移动前检查执行归属，保留当前上下文（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1011`）。
+beforeChangeRoute 先申请执行租约（`beginChatExecution`）再释放它（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1017`）。
+路由变更测试断言：执行中的会话拒绝切换，`beforeChangeRoute` 返回含 Conversation is executing 的错误（`core/crates/runtime/application/src/services/ChatServiceCore.rs:3790`）。
+`afterChangeRoute` 在路由变更到达目标 Core 后恢复目标会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1026`）。
 
 ### Binding 路由与模型工具循环的配合
 
-`generateLocalLlm` 只在 Binding 归属节点上做模型推理，会话与工具各自走自己的路由（`bindingKey`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:477`）。
-`callToolPkgRoute` 经普通 Binding 路由目录执行带装饰的插件方法（`ToolPkgRouteRuntime::invoke`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:515`）。
-`watchToolPkgRoute` 返回被捕获的 Core 流（`ToolPkgRouteRuntime::stream`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:527`）。
-`pushToolPkgRoute` 在装饰插件的所属运行时消费有类型反向流（`core/crates/runtime/application/src/services/ChatServiceCore.rs:533`）。
-`toolPkgRouteHost` 在释放借用的聊天核心前克隆插件执行宿主（`core/crates/runtime/application/src/services/ChatServiceCore.rs:508`）。
-`resume` 在已拥有该会话 Binding 的 CoreNode 上恢复 AI 轮次（`core/crates/runtime/application/src/services/ChatServiceCore.rs:882`）。
-恢复轮次前先调 `resolveChatConfigurationForOptions` 解析该会话的执行配置（`core/crates/runtime/application/src/services/ChatServiceCore.rs:889`）。
-`resumeFromRouteContext` 用随路由变更带来的 `CoreRouteResumeContext` 恢复轮次（`core/crates/runtime/application/src/services/ChatServiceCore.rs:930`）。
-路由恢复先为会话申请执行租约（`ChatModelBindingService::beginExecution`），租约保存在 `executionLease` 里（`core/crates/runtime/application/src/services/ChatServiceCore.rs:959`）。
-路由恢复用 `ChatConfigurationApi::ready` 解析执行配置（`core/crates/runtime/application/src/services/ChatServiceCore.rs:962`）。
-路由恢复按 `ChatConfigurationPurpose::Execution` 解析配置，参与者取自路由上下文（`core/crates/runtime/application/src/services/ChatServiceCore.rs:966`）。
-路由恢复把轮次交给 `sendRoutedContinuation`，并把 `executionLease` 传过去（`core/crates/runtime/application/src/services/ChatServiceCore.rs:977`）。
-当配置的 `extensionOwner` 不是 `MODEL_CONFIGURATION_OWNER` 时，路由续发校验配置与执行快照的身份一致，扩展归属或参与者不符时返回错误（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:557`）。
+`generateLocalLlm` 只在 Binding 归属节点上做模型推理，会话与工具各自走自己的路由（`bindingKey`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:481`）。
+`callToolPkgRoute` 经普通 Binding 路由目录执行带装饰的插件方法（`ToolPkgRouteRuntime::invoke`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:519`）。
+`watchToolPkgRoute` 返回被捕获的 Core 流（`ToolPkgRouteRuntime::stream`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:534`）。
+`pushToolPkgRoute` 在装饰插件的所属运行时消费有类型反向流（`core/crates/runtime/application/src/services/ChatServiceCore.rs:540`）。
+`toolPkgRouteHost` 在释放借用的聊天核心前克隆插件执行宿主（`core/crates/runtime/application/src/services/ChatServiceCore.rs:512`）。
+`resume` 在已拥有该会话 Binding 的 CoreNode 上恢复 AI 轮次（`core/crates/runtime/application/src/services/ChatServiceCore.rs:892`）。
+恢复轮次前先调 `resolveChatConfigurationForOptions` 解析该会话的执行配置（`core/crates/runtime/application/src/services/ChatServiceCore.rs:908`）。
+`resumeFromRouteContext` 用随路由变更带来的 `CoreRouteResumeContext` 恢复轮次（`core/crates/runtime/application/src/services/ChatServiceCore.rs:944`）。
+路由恢复先为会话申请执行租约（`ChatModelBindingService::beginExecution`），租约保存在 `executionLease` 里（`core/crates/runtime/application/src/services/ChatServiceCore.rs:975`）。
+路由恢复用 `ChatConfigurationApi::ready` 解析执行配置（`core/crates/runtime/application/src/services/ChatServiceCore.rs:982`）。
+路由恢复按 `ChatConfigurationPurpose::Execution` 解析配置，参与者取自路由上下文（`core/crates/runtime/application/src/services/ChatServiceCore.rs:986`）。
+路由恢复把轮次交给 `sendRoutedContinuation`，并把 `executionLease` 传过去（`core/crates/runtime/application/src/services/ChatServiceCore.rs:997`）。
+当配置的 `extensionOwner` 不是 `MODEL_CONFIGURATION_OWNER` 时，路由续发校验配置与执行快照的身份一致，扩展归属或参与者不符时返回错误（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:560`）。
 路由续发以恢复模式发送，不把空消息记入历史（`suppressUserMessageInHistory`、`isResume`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:596`）。
 
 ### 切换与总结压缩
 
-路由变更测试断言：路由变更本身不总结、不改写会话，且切换后该会话无待处理总结任务（`summaryTaskForChat` 为空）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:4222`）。
-`sendRoutedContinuation` 直接调用消息处理委托发送续发，不先做总结检查（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:548`）。
+路由变更测试断言：路由变更本身不总结、不改写会话，且切换后该会话无待处理总结任务（`summaryTaskForChat` 为空）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:3836`）。
+`sendRoutedContinuation` 直接调用消息处理委托发送续发，不先做总结检查（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:551`）。
 `prepareSummaryForSend` 在发送前启动快照压缩且不延迟发送（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:847`）。
-快照压缩只在发送前检查开启且该会话无进行中总结任务时启动（`checkBeforeSend`、`summaryTaskForChat`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:869`）。
-发送前检查用 `shouldGenerateSummary` 判断 `contextWindowSize` 取的当前窗口（实时值优先、持久化值回退）是否达到阈值（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:885`）。
+快照压缩只在发送前检查开启且该会话无进行中总结任务时启动（`checkBeforeSend`、`summaryTaskForChat`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:870`）。
+发送前检查用 `shouldGenerateSummary` 判断 `contextWindowSize` 取的当前窗口（实时值优先、持久化值回退）是否达到阈值（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:886`）。
 达到阈值时以后台任务启动总结（`launchSummary`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:893`）。
-回复完成后按每位参与者的配置阈值复查是否需要总结（`checkSummaryAfterReply`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:920`）。
-`shouldGenerateSummary` 只看配置的上下文 token 阈值：开启总结、最大 token 大于 0、当前占比达到 `tokenUsageThreshold`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:700`）。
+回复完成后按每位参与者的配置阈值复查是否需要总结（`checkSummaryAfterReply`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:918`）。
+`shouldGenerateSummary` 只看配置的上下文 token 阈值：开启总结、最大 token 大于 0、当前占比达到 `tokenUsageThreshold`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:697`）。
 summarizeMemory 的待总结集只取上一次总结之后的消息（`lastSummaryIndex`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:575`）。
 总结沿用上一次总结的正文作为前序总结（`previousSummary`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:578`）。
 总结经 `generateSummaryForConfiguration` 生成（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:622`）。
-总结正文后附对话回顾（`appendConversationReview`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:631`）。
-对话回顾条数上限 `MAX_CONVERSATION_REVIEW_ENTRIES`（100 条），超限时保留前 `CONVERSATION_REVIEW_HEAD_ENTRIES`（30 条）与后 70 条，中间省略（总条数 − 100）条（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1180`）。
-总结消息的 token 数取自摘要生成的真实用量：输入 token 为 `usage.input`、输出 token 为 `usage.output`，另记缓存输入 token `usage.cached_input`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:653`）。
-总结消息的发送方记为 `summary`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:643`）。
-总结消息的角色名是 `system`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:650`）。
-总结用 `SUMMARY` 功能的模型配置与服务（`getModelConfigForFunction`、`getServiceForFunction`、`FunctionType::SUMMARY`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:209`、`core/crates/provider/services/src/chat/enhance/ConversationService.rs:218`）。
+对话回顾经 `appendConversationReview` 生成后单独成 `summary-review` part，不再拼进总结正文（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:634`）。
+对话回顾条数上限 `MAX_CONVERSATION_REVIEW_ENTRIES`（100 条），超限时保留前 `CONVERSATION_REVIEW_HEAD_ENTRIES`（30 条）与后 70 条，中间省略（总条数 − 100）条（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1177`）。
+总结消息的 token 数取自摘要生成的真实用量：输入 token 为 `usage.input`、输出 token 为 `usage.output`，另记缓存输入 token `usage.cached_input`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:648`）。
+总结消息的发送方记为 `summary`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:642`）。
+总结消息的角色名是 `system`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:645`）。
+总结用 `SUMMARY` 功能的模型配置与服务（`getModelConfigForFunction`、`getServiceForFunction`、`FunctionType::SUMMARY`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:208`、`core/crates/provider/services/src/chat/enhance/ConversationService.rs:218`）。
 总结生成先跑 `before_prepare_summary_prompt` 钩子（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:247`）。
 总结发送前跑 `before_send_to_model` 钩子（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:276`）。
-总结生成后跑 `after_generate_summary` 钩子（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:357`）。
-总结请求带上会话的可用工具（`available_tools`），内容含工具调用时报错（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:319`）。
-总结流经 `collect_response_text_observed` 收完并校验响应完整（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:327`）。
-空总结通不过 `validateSummaryContent` 校验，返回带摘要模型名的 `EmptySummary` 错误（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:706`）。
-总结的 token 用量在拿到服务端上报用量时才写回 Provider 模型（`updateTokensForProviderModel`），取上报的输入、计费输出与缓存输入 token（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:390`）。
-总结请求按 `SUMMARY_GENERATION` 来源记用量统计（`recordProviderModelRequest`、`UsageRequestSource::SUMMARY_GENERATION`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:407`）。
-总结提示由 buildSummaryPreparedHistory 按系统提示、历史、总结提问三段组装（`PromptTurnKind::SYSTEM`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:696`）。
-会话标题由 `generateConversationTitle` 用标题生成功能的模型以流式请求生成（原为非流式，现 `stream: true`，用量记录同步为 true）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:440` `core/crates/provider/services/src/chat/enhance/ConversationService.rs:482`）。
-`insertSummary` 只在用户或 AI 消息处插入总结（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1667`）。
-insertSummary 用 `summarizeMemory` 生成总结（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1726`）。
-insertSummary 生成有效总结后经 `addSummaryMessage` 插入到选定位置（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1751`）。
-`compactChat` 手动把当前会话压缩为检查点，不论阈值（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1809`）。
-`compactChat` 压缩前先为目标会话申请执行租约（`ChatModelBindingService::beginExecution`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1814`）。
-compactChat 压缩经 `manuallySummarizeConversationForChat` 执行（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1828`）。
-compactChat 压缩完成后释放执行租约（`executionLease`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1835`）。
+总结生成后跑 `after_generate_summary` 钩子（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:342`）。
+总结请求带上会话的可用工具（`available_tools`），内容含工具调用时报错（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:318`）。
+总结流经 `collect_response_text_observed` 收完并校验响应完整（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:326`）。
+空总结通不过 `validateSummaryContent` 校验，返回带摘要模型名的 `EmptySummary` 错误（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:691`）。
+总结的 token 用量在拿到服务端上报用量时才写回 Provider 模型（`updateTokensForProviderModel`），取上报的输入、计费输出与缓存输入 token（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:375`）。
+总结请求按 `SUMMARY_GENERATION` 来源记用量统计（`recordProviderModelRequest`、`UsageRequestSource::SUMMARY_GENERATION`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:392`）。
+总结提示由 buildSummaryPreparedHistory 按系统提示、历史、总结提问三段组装（`PromptTurnKind::SYSTEM`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:678`）。
+会话标题由 `generateConversationTitle` 用标题生成功能的模型以流式请求生成（原为非流式，现 `stream: true`，用量记录同步为 true）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:425` `core/crates/provider/services/src/chat/enhance/ConversationService.rs:467`）。
+`insertSummary` 只在用户或 AI 消息处插入总结（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1720`）。
+insertSummary 用 `summarizeMemory` 生成总结（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1295`）。
+insertSummary 生成有效总结后经 `addSummaryMessage` 插入到选定位置（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1320`）。
+`compactChat` 手动把当前会话压缩为检查点，不论阈值（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1739`）。
+`compactChat` 压缩前先为目标会话申请执行租约（`ChatModelBindingService::beginExecution`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1744`）。
+compactChat 压缩经 `manuallySummarizeConversationForChat` 执行（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1758`）。
+compactChat 压缩完成后释放执行租约（`executionLease`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1765`）。
 
 ## 关键符号
 
-- ChatServiceCore — 聊天服务核心，持有四个委托与服务字段（`core/crates/runtime/application/src/services/ChatServiceCore.rs:256`）
-- `chatEnhancedAiServicesByChatId` — 每会话独占 AI 服务缓存（`core/crates/runtime/application/src/services/ChatServiceCore.rs:266`）
+- ChatServiceCore — 聊天服务核心，持有四个委托与服务字段（`core/crates/runtime/application/src/services/ChatServiceCore.rs:260`）
+- `chatEnhancedAiServicesByChatId` — 每会话独占 AI 服务缓存（`core/crates/runtime/application/src/services/ChatServiceCore.rs:270`）
 - `AIMessageManager` — 无字段的单元结构体，负责发送、摘要与取消（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:44`）
 - `ChatOperationRegistry` — 按会话键保存操作，操作 id 全局递增（`nextOperationId`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:119`）
-- `ConversationService` — 绑定 Provider 运行时上下文（`runtime_context`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:123`）
+- `ConversationService` — 绑定 Provider 运行时上下文（`runtime_context`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:122`）
 - `SystemPromptOptions` — 提示词选项：`permission_mode`（非 `Disabled`）与 `tool_visibility` 决定包系统段是否写入提示词（`core/crates/provider/services/src/chat/config/SystemPromptConfig.rs:218`）
-- `CoreRouteResumeContext` — 随路由变更带来的恢复上下文（`core/crates/runtime/application/src/services/ChatServiceCore.rs:933`）
-- `ChatConfigurationPurpose::Execution` — 路由恢复解析配置的目的（`core/crates/runtime/application/src/services/ChatServiceCore.rs:966`）
+- `CoreRouteResumeContext` — 随路由变更带来的恢复上下文（`core/crates/runtime/application/src/services/ChatServiceCore.rs:947`）
+- `ChatConfigurationPurpose::Execution` — 路由恢复解析配置的目的（`core/crates/runtime/application/src/services/ChatServiceCore.rs:986`）
 - `BuiltinToolName::SwitchCore` — switch_core 的内置工具注册名（`core/crates/tool/services/src/tools/ToolRegistration.rs:214`）
 - `resolveSwitchCoreTarget` — 解析目标节点引用（`core/crates/tool/services/src/tools/ToolRegistration.rs:1503`）
 - `CoreNodeReferenceMatch::Unknown` — 目标不是设备空间成员的匹配结果（`core/crates/tool/services/src/tools/ToolRegistration.rs:1526`）
 - `CoreNodeReferenceMatch::Ambiguous` — 目标有歧义的匹配结果（`core/crates/tool/services/src/tools/ToolRegistration.rs:1527`）
-- `assistantPromptTurnsFromParts` — 助手消息 parts 原样进入单个助手轮次（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785`）
-- `PromptTurn::from_parts` — 以结构化 parts 构造轮次（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:786`）
-- `PromptTurnKind::SUMMARY` — 总结轮次（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:755`）
-- `ChatInputMenuSettings` — 设置属于执行 Core，不属于 UI 设备（`core/crates/runtime/application/src/services/ChatServiceCore.rs:123`）
-- `ChatRuntime::Main` — `FOLLOW_GLOBAL` 选主运行时；`ChatRuntime::Floating` — `LOCAL_ONLY` 选悬浮运行时（`core/crates/runtime/application/src/services/ChatServiceCore.rs:394`）
+- `assistantPromptTurnsFromParts` — 助手消息 parts 原样进入单个助手轮次（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:782`）
+- `PromptTurn::from_parts` — 以结构化 parts 构造轮次（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:783`）
+- `PromptTurnKind::SUMMARY` — 总结轮次（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:752`）
+- `ChatInputMenuSettings` — 设置属于执行 Core，不属于 UI 设备（`core/crates/runtime/application/src/services/ChatServiceCore.rs:127`）
+- `ChatRuntime::Main` — `FOLLOW_GLOBAL` 选主运行时；`ChatRuntime::Floating` — `LOCAL_ONLY` 选悬浮运行时（`core/crates/runtime/application/src/services/ChatServiceCore.rs:398`）
 
 ## 调用链
 
 一轮发送链：
 
-1. sendUserMessage（路由入口）把一轮发送交给 `startUserMessage`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:747`）。
-2. 非续发且未处理过时，startUserMessage 派发 `SUBMIT_REQUESTED` 钩子（`core/crates/runtime/application/src/services/ChatServiceCore.rs:325`）。
-3. 非续发且未处理过时，钩子放行后派发 `SUBMITTED` 钩子（`core/crates/runtime/application/src/services/ChatServiceCore.rs:365`）。
-4. 取会话独占 EnhancedAIService（`core/crates/runtime/application/src/services/ChatServiceCore.rs:813`）。
-5. 协调委托 `sendUserMessage`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:379`）。
+1. sendUserMessage（路由入口）把一轮发送交给 `startUserMessage`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:757`）。
+2. 非续发且未处理过时，startUserMessage 派发 `SUBMIT_REQUESTED` 钩子（`core/crates/runtime/application/src/services/ChatServiceCore.rs:333`）。
+3. 非续发且未处理过时，钩子放行后派发 `SUBMITTED` 钩子（`core/crates/runtime/application/src/services/ChatServiceCore.rs:369`）。
+4. 取会话独占 EnhancedAIService（`core/crates/runtime/application/src/services/ChatServiceCore.rs:823`）。
+5. 协调委托 `sendUserMessage`（`core/crates/runtime/application/src/services/ChatServiceCore.rs:383`）。
 6. AIMessageManager.sendMessage 登记本次发送操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:352`）。
 7. 投影历史，`promptHistoryOverride` 有值时跳过 `getMemoryFromMessages`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:381`）。
 8. 裁剪媒体链接（`limitImageLinksInChatHistory`、`limitMediaLinksInChatHistory`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:397`）。
-9. 插件消息处理钩子命中时由插件执行接管（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:402`）。
-10. `resume` 为真时以 `ResumeRequest` 调 `resume`，否则调 `sendMessageWithConfiguration`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:496`）。
-11. 历史准备：prepare_conversation_history 跑钩子、注入系统提示、原样保留结构化历史（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:143`）。
-12. 回填：取消后，若当前轮次要求持久化（`persistTurn`）且有已生成部分消息，经 `commitAssistantMessageSegment` 提交已生成的部分消息（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1039`）。
+9. 插件消息处理钩子命中时由插件执行接管（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:400`）。
+10. `resume` 为真时以 `ResumeRequest` 调 `resume`，否则调 `sendMessageWithConfiguration`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:494`）。
+11. 历史准备：prepare_conversation_history 跑钩子、注入系统提示、原样保留结构化历史（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:142`）。
+12. 回填：取消后，若当前轮次要求持久化（`persistTurn`）且有已生成部分消息，经 `commitAssistantMessageSegment` 提交已生成的部分消息（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1053`）。
 
 切换节点链：
 
 1. switch_core 只做预检，实际 Binding 移动发生在当前模型轮次结束后（`core/crates/tool/services/src/tools/ToolRegistration.rs:241`）。
-2. 轮次结束后走 `beforeChangeRoute` 检查执行归属（`core/crates/runtime/application/src/services/ChatServiceCore.rs:993`）。
-3. 到达目标 Core 后 `afterChangeRoute` 恢复目标会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1012`）。
-4. 恢复时 resumeFromRouteContext 先申请执行租约（`core/crates/runtime/application/src/services/ChatServiceCore.rs:959`）。
-5. 路由恢复把轮次交给 `sendRoutedContinuation`，并把 `executionLease` 传过去（`core/crates/runtime/application/src/services/ChatServiceCore.rs:977`）。
+2. 轮次结束后走 `beforeChangeRoute` 检查执行归属（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1011`）。
+3. 到达目标 Core 后 `afterChangeRoute` 恢复目标会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1026`）。
+4. 恢复时 resumeFromRouteContext 先申请执行租约（`core/crates/runtime/application/src/services/ChatServiceCore.rs:975`）。
+5. 路由恢复把轮次交给 `sendRoutedContinuation`，并把 `executionLease` 传过去（`core/crates/runtime/application/src/services/ChatServiceCore.rs:997`）。
 
 ## 来源
 
-- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4714 行）
-- `core/crates/runtime/application/src/core/chat/AIMessageManager.rs`（2059 行）
-- `core/crates/provider/services/src/chat/enhance/ConversationService.rs`（1032 行）
+- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4398 行）
+- `core/crates/runtime/application/src/core/chat/AIMessageManager.rs`（2134 行）
+- `core/crates/provider/services/src/chat/enhance/ConversationService.rs`（1017 行）
 - `core/crates/tool/services/src/tools/ToolRegistration.rs`（补充：switch_core 工具注册与 `resolveSwitchCoreTarget` 相关区段）
 - `core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs`（补充：`sendRoutedContinuation` 与总结检查相关区段）

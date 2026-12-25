@@ -77,51 +77,51 @@
   },
   {
     "fact": "`control_endpoint` 把身份控制端点解析为命名管道路径，不使用文件系统 socket 探测",
-    "ref": "hosts/windows/src/daemon.rs:29"
-  },
-  {
-    "fact": "控制端点路径格式为 operit2- 加目录哈希前 20 位加身份哈希加 -control 的命名管道名",
     "ref": "hosts/windows/src/daemon.rs:32"
   },
   {
-    "fact": "`ensure_private_dir` 用 `create_dir_all` 创建 daemon 目录",
+    "fact": "控制端点路径格式为 operit2- 加目录哈希前 20 位加身份哈希加 -control 的命名管道名",
     "ref": "hosts/windows/src/daemon.rs:35"
   },
   {
+    "fact": "`ensure_private_dir` 用 `create_dir_all` 创建 daemon 目录",
+    "ref": "hosts/windows/src/daemon.rs:38"
+  },
+  {
     "fact": "`private_open_options` 返回未附加额外权限设置的 `OpenOptions`，daemon 文件继承身份目录的 Windows 权限",
-    "ref": "hosts/windows/src/daemon.rs:39"
+    "ref": "hosts/windows/src/daemon.rs:42"
   },
   {
     "fact": "`cleanup_endpoint` 直接返回成功，把命名管道生命周期留给内核与打开的句柄",
-    "ref": "hosts/windows/src/daemon.rs:45"
+    "ref": "hosts/windows/src/daemon.rs:48"
   },
   {
     "fact": "`create_pipe` 以 SDDL D:P(A;;GA;;;{sid}) 创建仅当前进程用户可访问的管道",
-    "ref": "hosts/windows/src/daemon.rs:103"
+    "ref": "hosts/windows/src/daemon.rs:106"
   },
   {
     "fact": "daemon 管道创建时以 `reject_remote_clients` 为 true 拒绝远程客户端",
-    "ref": "hosts/windows/src/daemon.rs:128"
+    "ref": "hosts/windows/src/daemon.rs:131"
   },
   {
     "fact": "`ControlListener` 的 `bind` 独占该身份的管道名",
-    "ref": "hosts/windows/src/daemon.rs:143"
+    "ref": "hosts/windows/src/daemon.rs:186"
   },
   {
     "fact": "`accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例",
-    "ref": "hosts/windows/src/daemon.rs:151"
+    "ref": "hosts/windows/src/daemon.rs:194"
   },
   {
     "fact": "`connect` 在管道忙时等待 20 毫秒后重试连接",
-    "ref": "hosts/windows/src/daemon.rs:160"
+    "ref": "hosts/windows/src/daemon.rs:205"
   },
   {
     "fact": "`spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon，不带控制台且不挂接调用方进程组",
-    "ref": "hosts/windows/src/daemon.rs:180"
+    "ref": "hosts/windows/src/daemon.rs:223"
   },
   {
     "fact": "`termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号",
-    "ref": "hosts/windows/src/daemon.rs:187"
+    "ref": "hosts/windows/src/daemon.rs:230"
   },
   {
     "fact": "`background_command` 以 `CREATE_NO_WINDOW` 创建后台命令，不分配 Windows 控制台窗口",
@@ -308,24 +308,24 @@
     "ref": "hosts/windows/src/tools/fs/mod.rs:356"
   },
   {
-    "fact": "Reveal 动作调用 `explorer.exe`，非目录目标附加 /select, 参数",
+    "fact": "Reveal 动作调用 `explorer.exe`，目录目标传反斜杠路径，非目录目标以 raw_arg 附 /select, 与引号包裹的反斜杠路径粘连参数",
     "ref": "hosts/windows/src/tools/runtime/mod.rs:43"
   },
   {
     "fact": "Terminal 动作启动 `cmd.exe` 加 /k",
-    "ref": "hosts/windows/src/tools/runtime/mod.rs:51"
+    "ref": "hosts/windows/src/tools/runtime/mod.rs:55"
   },
   {
     "fact": "托管运行时工作目录位于 `LOCALAPPDATA` 下的 app.operit/Operit2/managed-runtime",
-    "ref": "hosts/windows/src/tools/runtime/mod.rs:80"
+    "ref": "hosts/windows/src/tools/runtime/mod.rs:84"
   },
   {
     "fact": "托管运行时按程序名解析 `node.exe`、`python.exe`、`uv.exe` 或 `pnpm.cmd`",
-    "ref": "hosts/windows/src/tools/runtime/mod.rs:105"
+    "ref": "hosts/windows/src/tools/runtime/mod.rs:109"
   },
   {
     "fact": "托管运行时子进程的 stdin、stdout、stderr 均以 `Stdio` 的 piped 模式连接",
-    "ref": "hosts/windows/src/tools/runtime/mod.rs:127"
+    "ref": "hosts/windows/src/tools/runtime/mod.rs:131"
   },
   {
     "fact": "托管运行时 stderr 缓冲上限 400 行，超限丢弃旧行",
@@ -333,7 +333,7 @@
   },
   {
     "fact": "`runRuntimeCommand` 运行一次性托管运行时命令并捕获输出",
-    "ref": "hosts/windows/src/tools/runtime/mod.rs:135"
+    "ref": "hosts/windows/src/tools/runtime/mod.rs:139"
   },
   {
     "fact": "托管运行时写 stdin 时 `writeFrames` 把多行拼成一个连续帧一次写出",
@@ -673,11 +673,11 @@
   },
   {
     "fact": "语速换算为 System.Speech 的 Rate：(speed 减 1) 乘 10，范围负 10 到 10",
-    "ref": "hosts/windows/src/tools/tts/mod.rs:452"
+    "ref": "hosts/windows/src/tools/tts/mod.rs:461"
   },
   {
     "fact": "Windows System.Speech 合成只支持 pitch 1.0",
-    "ref": "hosts/windows/src/tools/tts/mod.rs:466"
+    "ref": "hosts/windows/src/tools/tts/mod.rs:475"
   },
   {
     "fact": "新的朗读请求在已有合成或播放进行中且未指定 interrupt 时返回 busy 错误",
@@ -693,7 +693,7 @@
   },
   {
     "fact": "TTS 临时文件位于系统临时目录下的 operit_tts 目录",
-    "ref": "hosts/windows/src/tools/tts/mod.rs:431"
+    "ref": "hosts/windows/src/tools/tts/mod.rs:440"
   },
   {
     "fact": "TTS 播放 Host 的 `playAudio` 直接播放已生成的语音音频文件",
@@ -817,7 +817,7 @@
   },
   {
     "fact": "WindowsHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1686"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1694"
   },
   {
     "fact": "Plugin SDK 激活 URI 为 `operit2://plugin-sdk`",

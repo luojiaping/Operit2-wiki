@@ -158,7 +158,7 @@ Goal 和 Plan 都要求 `space` 安装，状态保存在各自的数据库中，
 
 ## 来源
 
-- plugins/README.md（96 行）
+- plugins/README.md（98 行）
 - plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md（1457 行）
 - plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md（142 行）
 - plugins/docs/V1_COMPATIBILITY.md（428 行）

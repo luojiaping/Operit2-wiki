@@ -64,7 +64,7 @@
     "ref": "tools/tests/check_peer_protocol.py:50"
   },
   {
-    "fact": "core/peer-protocol.json 的 revisions 共 49 条。",
+    "fact": "core/peer-protocol.json 的 revisions 共 53 条。",
     "ref": "core/peer-protocol.json:2"
   },
   {
@@ -76,12 +76,12 @@
     "ref": "core/peer-protocol.json:4"
   },
   {
-    "fact": "core/peer-protocol.json 的最新 revision 为 version 49。",
-    "ref": "core/peer-protocol.json:196"
+    "fact": "core/peer-protocol.json 的最新 revision 为 version 54。",
+    "ref": "core/peer-protocol.json:212"
   },
   {
-    "fact": "core/peer-protocol.json 的最新 revision 的 hash 为 54f6d2e4b75218eaf5163c4ec94fec289544493c09faf9b8597eef03a984d282。",
-    "ref": "core/peer-protocol.json:197"
+    "fact": "core/peer-protocol.json 的最新 revision 的 hash 为 1a622a4687118711cd61008abcc77848218dd11415b0797ff0b4f09eb27e1643。",
+    "ref": "core/peer-protocol.json:213"
   },
   {
     "fact": "node-runtime 的 build.rs 只在启用 CARGO_FEATURE_ROUTE_CATALOG 特性时执行路由目录生成，否则直接返回。",
@@ -100,7 +100,7 @@
     "ref": "core/crates/node/runtime/build_support/peer_protocol.rs:38"
   },
   {
-    "fact": "fingerprint 先写域分隔常量 operit-peer-route-signatures-v1 与 operit-peer-session-fragments-v1，各后跟一个空字节，再写路由契约内容。",
+    "fact": "fingerprint 先写域分隔常量 operit-peer-route-signatures-v1 与 operit-peer-session-fragments-deflate-v2，各后跟一个空字节，再写路由契约内容。",
     "ref": "core/crates/node/runtime/build_support/peer_protocol.rs:8"
   },
   {
@@ -113,7 +113,7 @@
   },
   {
     "fact": "route_contract 把排序后的路由声明与方法签名编码为一个路由契约字符串，与生成的分发代码文本无关。",
-    "ref": "core/crates/node/runtime/build.rs:160"
+    "ref": "core/crates/node/runtime/build.rs:168"
   },
   {
     "fact": "构建扫描 core/crates/runtime/application/src，仅提取带 operit_core_route 注解的方法，方法体不参与指纹。",

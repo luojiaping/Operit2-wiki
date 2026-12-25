@@ -57,15 +57,15 @@
  },
  {
   "fact": "hostOnboardingRequestPermission 路由到 android.root 时可带 rootExecutionMode、suCommand 两个可选字段",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:449"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:505"
  },
  {
   "fact": "只传 rootExecutionMode / suCommand 其一时另一项沿用已保存设置；已保存设置缺省为自动模式、su",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:461"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:517"
  },
  {
   "fact": "rootExecutionMode 取值 auto / libsu / exec，suCommand 接受自定义 su 命令",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:458"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:514"
  },
  {
   "fact": "首次引导快照对 android.root 直接调用 isRootAuthorized 自动检测当前配置（默认 su）；未传模式/命令时点击打开 Android Host Material 配置窗口，界面只编辑 su 可执行文件路径",
@@ -97,7 +97,7 @@
  },
  {
   "fact": "授权请求总预算为 30 秒（ROOT_AUTHORIZATION_TIMEOUT_MS），自动状态检测总预算为 10 秒，验证在后台线程执行",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:493"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:549"
  },
  {
   "fact": "RootAuto 单条命令的传输探测与实际执行共用调用者传入的超时预算",
@@ -117,7 +117,7 @@
  },
  {
   "fact": "普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 /system/bin/sh",
-  "ref": "hosts/android/src/terminal.rs:1739"
+  "ref": "hosts/android/src/terminal.rs:1746"
  },
  {
   "fact": "终端创建只读已有授权标记、不主动发起新的授权申请，身份在会话创建时确定，后续命令不重新路由",
@@ -217,11 +217,11 @@
  },
  {
   "fact": "ChatArea 的 _beginBottomFollowCompletion → _tickBottomFollow → jumpTo 路径允许回复完成后继续逐帧追赶底部，当前实现为 240 毫秒有界窗口内按剩余时间比例推进，停止阈值是 1 像素",
-  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:37"
+  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:39"
  },
  {
   "fact": "历史记录：没有做关闭自动跟随的对照试验，因此不把全部完成后 CPU 归因于该 ticker，也不宣称发生永久空转",
-  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:819"
+  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:821"
  },
  {
   "fact": "历史记录：当前是 Apple M5 上的 iOS 模拟器、Flutter debug 模式并附加采样，没有读取到物理 iPhone 的温度、瓦数或降频记录，不能据此给出手机温度或声称真机发热已解决",
@@ -241,31 +241,31 @@
  },
  {
   "fact": "历史记录：重新生成内容串用已复现并修复，历史刷新仅按时间戳保留流，会把旧回复正文覆盖到新保存/新选中的版本",
-  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:40"
+  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42"
  },
  {
   "fact": "历史记录：同一反馈里的“AI 漏字、逻辑不通”未关闭，正文串用能解释版本显示错乱，不能据此确认所有漏字原因",
-  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:40"
+  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42"
  },
  {
   "fact": "历史记录：思考内容外露未关闭，需要核对原图及当时返回格式",
-  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:40"
+  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42"
  },
  {
   "fact": "历史记录：重新生成后删不了第一个的 Core 删除与重新编号回归通过，原反馈设备上的按钮操作尚未验收",
-  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:40"
+  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42"
  },
  {
   "fact": "历史记录：本轮执行聊天界面/流中断 53 项通过，头像、附件、外观预览、聊天滚动四个测试文件 84 项通过、2 项失败",
-  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:40"
+  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42"
  },
  {
   "fact": "历史记录：84 项中的 2 项失败是实时聊天切换后的帧回调未结束、最终工具块未显示，保留失败，不能宣称聊天整套回归通过",
-  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:40"
+  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42"
  },
  {
   "fact": "历史记录：Edge 显示投影测试 3 通过、2 失败，失败断言要求未闭合工具标记必须报错，而当前共享解析器明确支持中断时补全",
-  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:40"
+  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42"
  },
  {
   "fact": "历史记录：审计覆盖全部 162 条普通反馈的 ID、平台、build、原文、截图数量及原清单关联",
@@ -305,7 +305,7 @@
  },
  {
   "fact": "历史记录：installMarketArtifact 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题",
-  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:724"
+  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:738"
  },
  {
   "fact": "历史记录：电量信息注入已修复插件空实现，接入真实设备信息，iOS/macOS 电量来源与未知电量处理已修改，Linux/Windows/Web 未知值统一为 unavailable",

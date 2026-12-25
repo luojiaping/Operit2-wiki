@@ -103,7 +103,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 - core/CRATE_BOUNDARIES.md:90–91 列出的 `operit-node-edge` 依赖是 `operit-edge-contract`、Host API、Link 与小型序列化/任务原语，未列出 `operit-node-runtime`，但 `edge/sdk/node/Cargo.toml:14` 明确依赖 `operit-node-runtime`（`edge/sdk/node/Cargo.toml:14`）
 - `core/CRATE_BOUNDARIES.md:92` 称 `operit-proxy-edge` 依赖 `operit-edge-contract` 与 Link，但 `edge/sdk/proxy/Cargo.toml:12` 还列出 `operit-host-api`（`edge/sdk/proxy/Cargo.toml:12`）
 - core/CRATE_BOUNDARIES.md:126–128 称 `operit-js-bridge` 用 `QuickJsExecutionProvider` 实现 `JsExecutionProvider`，但该名字在 `operit-js-bridge` 源码中不存在，实际实现是 `HostJsExecutionProvider`（`core/crates/plugin/javascript-bridge/src/javascript/JsExecutionProvider.rs:16`）
-- CRATE_BOUNDARIES.md 把宿主能力 trait 归于 `operit-host-api`，但新基线下 trait 定义已移到新 crate `operit-host-contract`，`operit-host-api` 只剩 `HostManager` 与对 `operit-host-contract` 的重导出（`core/crates/foundation/host-api/src/lib.rs:4` `core/crates/foundation/host-api/Cargo.toml:2` `core/crates/foundation/host-contract/Cargo.toml:2`）
+- CRATE_BOUNDARIES.md 把宿主能力 trait 归于 `operit-host-api`，但新基线下 trait 定义已移到新 crate `operit-host-contract`，`operit-host-api` 只剩 `HostManager`、`anr` 诊断模块与对 `operit-host-contract` 的重导出（`core/crates/foundation/host-api/src/lib.rs:10` `core/crates/foundation/host-api/Cargo.toml:2` `core/crates/foundation/host-contract/Cargo.toml:2`）
 
 ### 父级行为机制
 
@@ -135,19 +135,19 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 
 - `core/peer-protocol.json` 是 Core/Edge 通信协议版本及 SHA-256 指纹的唯一记录（`core/crates/node/runtime/build_support/peer_protocol.rs:36`）
 - core/peer-protocol.json 只含 `revisions` 数组，不再有 sources 与 schemaRoots（`core/peer-protocol.json:2`）
-- core/peer-protocol.json 的 `revisions` 记录 49 个协议版本，从 version 1 到 version 49（`core/peer-protocol.json:2` `core/peer-protocol.json:196`）
-- core/peer-protocol.json 的最新版本 49 的 SHA-256 指纹是 `54f6d2e4b75218eaf5163c4ec94fec289544493c09faf9b8597eef03a984d282`（`core/peer-protocol.json:197`）
-- 构建扫描 core/crates/runtime/application/src，仅提取带 `operit_core_route` 注解的方法（`core/crates/node/runtime/build.rs:20`、`core/crates/node/runtime/build.rs:131`）
+- core/peer-protocol.json 的 `revisions` 记录 53 个协议版本，从 version 1 到 version 54（缺 version 52）（`core/peer-protocol.json:2` `core/peer-protocol.json:212`）
+- core/peer-protocol.json 的最新版本 54 的 SHA-256 指纹是 `1a622a4687118711cd61008abcc77848218dd11415b0797ff0b4f09eb27e1643`（`core/peer-protocol.json:213`）
+- 构建扫描 core/crates/runtime/application/src，仅提取带 `operit_core_route` 注解的方法（`core/crates/node/runtime/build.rs:20`、`core/crates/node/runtime/build.rs:139`）
 - 版本记录只追加不替换已发布记录，版本号必须递增（`core/crates/node/runtime/build_support/peer_protocol.rs:23`）
-- 认证会话分块格式的显式修订标识 `operit-peer-session-fragments-v1` 纳入指纹；连接始终要求双方使用同一个当前协议版本（`core/crates/node/runtime/build_support/peer_protocol.rs:9`）
-- 路由声明与签名集合排序编码为路由契约后计算指纹，生成的分发代码不参与哈希（`core/crates/node/runtime/build.rs:160`）
-- 指纹只覆盖带 `operit_core_route` 注解的方法签名与路由元数据，未注解的方法不进入指纹（`core/crates/node/runtime/build.rs:160`、`core/crates/node/runtime/build.rs:131`）
+- 认证会话分块格式的显式修订标识 `operit-peer-session-fragments-deflate-v2` 纳入指纹；连接始终要求双方使用同一个当前协议版本（`core/crates/node/runtime/build_support/peer_protocol.rs:9`）
+- 路由声明与签名集合排序编码为路由契约后计算指纹，生成的分发代码不参与哈希（`core/crates/node/runtime/build.rs:168`）
+- 指纹只覆盖带 `operit_core_route` 注解的方法签名与路由元数据，未注解的方法不进入指纹（`core/crates/node/runtime/build.rs:168`、`core/crates/node/runtime/build.rs:139`）
 - 指纹变化时构建失败并打印新的 SHA-256，须在 `revisions` 末尾追加 version 递增的新记录，历史记录保持原样（`core/crates/node/runtime/build_support/peer_protocol.rs:28`）
 - 协议指纹在编译期检查、从不嵌入协议消息，运行时只比较协议版本（`core/crates/node/runtime/src/PeerProtocol.rs:21`）
 - 运行时只比较协议版本，相同继续配对、重连、路由和同步，不同返回明确的协议不兼容错误（`core/crates/node/runtime/src/PeerProtocol.rs:23`）
 - 协议版本不匹配返回 `PEER_PROTOCOL_MISMATCH`，缺少协议声明返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`（`core/crates/node/runtime/src/PeerProtocol.rs:13`）
 - 软件发布版本与通信协议版本分别回答是否值得升级与能否正确理解对方，Core 与 Edge 依据独立的通信协议版本判断兼容性（`docs/link-access-architecture.md:26`）
-- 认证会话透明分块：每块有效负载最多 64 KiB，`maxMessageBytes` 是物理报文的帧上限（`core/crates/node/runtime/src/peer/crypto.rs:20`、`core/crates/node/peer-link/src/transport/mod.rs:22`）
+- 认证会话透明分块：每块有效负载最多 64 KiB，`maxMessageBytes` 是物理报文的帧上限（`core/crates/node/runtime/src/peer/crypto.rs:21`、`core/crates/node/peer-link/src/transport/mod.rs:22`）
 - 指纹记录追加后再次构建即可校验，运行时版本常量由构建从 `revisions` 末尾生成（`core/crates/node/runtime/build_support/peer_protocol.rs:41`）
 - tools/tests/check_peer_protocol.py 将版本记录与 PR 基线比较，拒绝覆盖已发布记录或不递增版本（`tools/tests/check_peer_protocol.py:32`）
 
@@ -193,7 +193,7 @@ core/CRATE_BOUNDARIES.md 定义以 `operit-runtime` 为中心的 crate 拆分：
 2. 父级 `operit-runtime` 实现该 trait，例如 `RuntimeToolSupport` 实现 `ToolRuntimeSupport`（`core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:254` `core/crates/runtime/application/Cargo.toml:2`）
 3. 父级 `operit-runtime` 安装该 trait，例如 `RuntimeProviderSupport` 实现 `ProviderRuntimeSupport`（`core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:538` `core/crates/runtime/application/Cargo.toml:2`）
 4. 按 trait 机制，子 crate 通过 trait 对象调用父级服务，不直接依赖 `operit-runtime` 的内部实现（`operit-node-runtime` 的 javascript 可选依赖除外，见不一致小节）（`core/CRATE_BOUNDARIES.md:98` `core/crates/node/runtime/Cargo.toml:2` `core/crates/node/runtime/Cargo.toml:41`）
-5. 修改协议相关源码后运行 Cargo 构建，构建扫描带 `operit_core_route` 注解的方法算路由契约指纹（`core/crates/node/runtime/build.rs:20`、`core/crates/node/runtime/build.rs:131`）
+5. 修改协议相关源码后运行 Cargo 构建，构建扫描带 `operit_core_route` 注解的方法算路由契约指纹（`core/crates/node/runtime/build.rs:20`、`core/crates/node/runtime/build.rs:139`）
 6. 指纹变化时构建失败并打印新的 SHA-256，须在 `revisions` 末尾追加 version 递增的新记录（`core/crates/node/runtime/build_support/peer_protocol.rs:28`）
 7. 指纹记录追加后再次构建即可校验，运行时版本常量由构建从 `revisions` 末尾生成（`core/crates/node/runtime/build_support/peer_protocol.rs:41`）
 8. 运行时只比较协议版本，版本不匹配返回 `PEER_PROTOCOL_MISMATCH`（`core/crates/node/runtime/src/PeerProtocol.rs:13`）

@@ -10,17 +10,17 @@ date: 2026-11-11
 
 - 命令层是 `core` crate，把面向用户的命令行编排在应用表面之上（`core/crates/command/README.md:3`）。
 - 命令层入口 `run_core_command` 接收已初始化的 `OperitApplication` 引用（`core/crates/command/core/src/lib.rs:11`）。
-- 命令参数里的 `--json` 是 JSON 模式开关，分发前从参数中滤除（`core/crates/command/core/src/lib.rs:15`）。
+- 字面分隔符 `--` 之前的 `--json` 是 JSON 模式开关，分发前从参数中滤除；`--` 之后的 `--json` 保留为字面参数（`core/crates/command/core/src/lib.rs:67`）。
 - 本页 seed 覆盖 `chat`、`model`、`tool`、`sync` 四个命令文件的全文。
 - README 列出 14 组命令：`chat`、`model`、`memory`、`tool`、`plugin`、`package`、`skill`、`MCP`、`storage`、`workspace`、`host`、`prefs`、`update`、`log`（`core/crates/command/README.md:9`）。
 - README 列出的 14 组命令不含 sync，但 seed 内有 sync.rs 实现 `reset-transactions`（`core/crates/command/core/src/commands/sync.rs:11`）。
 - 其余 10 组（`memory`、`plugin`、`package`、`skill`、`MCP`、`storage`、`workspace`、`host`、`prefs`、`update`、`log`）的实现不在本页 seed 内，本页不展开（`core/crates/command/README.md:9`）。
-- 本页命令名以 seed 代码里的用法文本为准，不照抄 README 旧命令（`core/crates/command/core/src/commands/chat.rs:838`）。
+- 本页命令名以 seed 代码里的用法文本为准，不照抄 README 旧命令（`core/crates/command/core/src/commands/chat.rs:851`）。
 
 ## AI 速览
 
-- `run_core_command` — 对已初始化应用执行命令，处理 `--json` 开关（`core/crates/command/core/src/lib.rs:11`）
-- `CoreCommandOutput` — 命令输出载体，文本行与 JSON 两种形态（`core/crates/command/core/src/lib.rs:32`）
+- `run_core_command` — 对已初始化应用执行命令，经 `parse_command_arguments` 处理 `--` 之前的 `--json` 开关（`core/crates/command/core/src/lib.rs:11`、`core/crates/command/core/src/lib.rs:62`）
+- `CoreCommandOutput` — 命令输出载体，文本行与 JSON 两种形态（`core/crates/command/core/src/lib.rs:27`）
 - `run_chat_command` — 聊天子命令分发（`core/crates/command/core/src/commands/chat.rs:26`）
 - `run_model_command` — 模型与 Provider 子命令分发（`core/crates/command/core/src/commands/model.rs:55`）
 - `run_tool_command` — 工具查看与执行分发（`core/crates/command/core/src/commands/tool.rs:8`）
@@ -29,18 +29,18 @@ date: 2026-11-11
 - `FunctionalConfigManager` — 功能模型绑定管理器（`core/crates/command/core/src/commands/model.rs:34`）
 - `OperitApplication` — 应用门面，是 chat、sync、tool 三组命令的操作对象（`core/crates/command/core/src/lib.rs:12`）
 - 主入口是 `run_core_command`：复用已初始化应用（`core/crates/command/core/src/lib.rs:11`）。
-- 数据流向：CLI 参数 → `run_core_command` 剥离 `--json`（`core/crates/command/core/src/lib.rs:15`）。
-- 剥离后委托 `commands::run_core_command` 分发（`core/crates/command/core/src/lib.rs:57`）。
+- 数据流向：CLI 参数 → `run_core_command` 经 `parse_command_arguments` 剥离 `--` 之前的 `--json`（`core/crates/command/core/src/lib.rs:11`、`core/crates/command/core/src/lib.rs:62`）。
+- 剥离后委托 `commands::run_core_command` 分发（`core/crates/command/core/src/lib.rs:52`）。
 - 各组入口函数经门面方法或配置管理器读写状态，输出文本行与 JSON（`core/crates/command/core/src/commands/chat.rs:86`）。
 
 ## 核心机制
 
 **入口与 JSON 模式**
 
-- 新建 `CoreCommandOutput` 并按 `jsonMode` 调 `setJsonMode` 设 JSON 模式（`core/crates/command/core/src/lib.rs:32`）。
-- 分发结束后调 `output.finalizeJson` 收尾（`core/crates/command/core/src/lib.rs:59`）。
-- 首个参数为 `--cwd` 时，经 `hostManager` 的 `vfs` 调 `resolveResourcePath` 解析为 VFS 目录后从参数中剥离（`core/crates/command/core/src/lib.rs:26`）。
-- 带 --cwd 时分发包在 `ToolExecutionManager::scopeToolRuntimeContext` 内执行，`workspacePath` 与 `workspaceFolders` 设为该目录（`core/crates/command/core/src/lib.rs:51`）。
+- 新建 `CoreCommandOutput` 并按 `jsonMode` 调 `setJsonMode` 设 JSON 模式（`core/crates/command/core/src/lib.rs:27`）。
+- 分发结束后调 `output.finalizeJson` 收尾（`core/crates/command/core/src/lib.rs:54`）。
+- 首个参数为 `--cwd` 时，经 `hostManager` 的 `vfs` 调 `resolveResourcePath` 解析为 VFS 目录后从参数中剥离（`core/crates/command/core/src/lib.rs:21`）。
+- 带 --cwd 时分发包在 `ToolExecutionManager::scopeToolRuntimeContext` 内执行，`workspacePath` 与 `workspaceFolders` 设为该目录（`core/crates/command/core/src/lib.rs:46`）。
 
 **命令组覆盖**
 
@@ -60,7 +60,7 @@ date: 2026-11-11
 - `chat` 命令取 `application.chatRuntimeHolder` 的锁，再取 `MAIN` 槽操作（`core/crates/command/core/src/commands/chat.rs:80`）。
 - `tool` 命令直接用 `application.toolHandler` 查工具与执行调用（`core/crates/command/core/src/commands/tool.rs:26`）。
 - `sync` 命令调 `application.syncResetTransactions()` 重建同步历史（`core/crates/command/core/src/commands/sync.rs:25`）。
-- 有附件时经 `AttachmentTransferManager::getInstance` 取传输管理器，传入 `application.hostManager`（`core/crates/command/core/src/commands/chat.rs:728`）。
+- 有附件时经 `AttachmentTransferManager::getInstance` 取传输管理器，传入 `application.hostManager`（`core/crates/command/core/src/commands/chat.rs:741`）。
 - `model` 命令的首个参数改为 `application: &OperitApplication`，命令体从 `application.hostManager` 取出上下文供内部使用（`core/crates/command/core/src/commands/model.rs:62`）。
 - `model` 命令用 `ModelConfigManager::withStorage`（以命令持有的 runtime storage 构造）读写 Provider 与模型配置（`core/crates/command/core/src/commands/model.rs:29`）。
 - `model` 命令用 `FunctionalConfigManager::withStorage`（以命令持有的 runtime storage 构造）读写功能模型绑定（`core/crates/command/core/src/commands/model.rs:34`）。
@@ -80,18 +80,18 @@ date: 2026-11-11
 
 **条件与边界**
 
-- chat send 未指定会话且无当前会话时报错（`core/crates/command/core/src/commands/chat.rs:721`）。
-- chat send 先调 `requireChatExists` 确认会话存在（`core/crates/command/core/src/commands/chat.rs:722`）。
-- 无 --chat 时用 `currentChatIdFlow` 的当前会话 id（`core/crates/command/core/src/commands/chat.rs:720`）。
+- chat send 未指定会话且无当前会话时报错（`core/crates/command/core/src/commands/chat.rs:734`）。
+- chat send 先调 `requireChatExists` 确认会话存在（`core/crates/command/core/src/commands/chat.rs:735`）。
+- 无 --chat 时用 `currentChatIdFlow` 的当前会话 id（`core/crates/command/core/src/commands/chat.rs:733`）。
 - 回滚未应用时输出提示：消息须存在且为用户消息、工作区快照须仍可用，只保留最新一次编辑轮次（`core/crates/command/core/src/commands/chat.rs:237`）。
-- `stats` 只输出中性汇总统计：总会话数与总消息数（`core/crates/command/core/src/commands/chat.rs:385`）。
+- `stats` 只输出中性汇总统计：总会话数与总消息数（`core/crates/command/core/src/commands/chat.rs:384`）。
 - `tool exec` 用 `ToolExecutionPolicy::Direct` 策略执行，只取最后一个结果（`core/crates/command/core/src/commands/tool.rs:117`）。
 - `tool list` 的 `scope` 只接受 `public`、`internal`、`all`，其他值返回用法错误（`core/crates/command/core/src/commands/tool.rs:60`）。
 - `model use` 只把 `CHAT` 功能的模型绑定设为指定 provider 与 model（`core/crates/command/core/src/commands/model.rs:550`）。
 - provider-model-available-list 默认只保留 `isFetched` 的模型，传 `all` 才含历史（`core/crates/command/core/src/commands/model.rs:388`）。
 - provider-model-add 先调 `getAvailableProviderModels` 在可用列表里找指定模型，未列出则报错；找到后调 `addProviderModelFromAvailable` 添加（`core/crates/command/core/src/commands/model.rs:429`）。
 - `summary-set` 要求恰好 5 个参数（`core/crates/command/core/src/commands/model.rs:700`）。
-- `chat new` 的 `--set-current` 默认值为 `true`（`core/crates/command/core/src/commands/chat.rs:455`）。
+- `chat new` 的 `--set-current` 默认值为 `true`（`core/crates/command/core/src/commands/chat.rs:453`）。
 - `chat` 未知子命令返回错误，不打印用法（`core/crates/command/core/src/commands/chat.rs:54`）。
 - `model` 未知子命令落到 `print_model_usage`（`core/crates/command/core/src/commands/model.rs:903`）。
 - `tool` 未知子命令打印用法（`core/crates/command/core/src/commands/tool.rs:31`）。
@@ -100,15 +100,15 @@ date: 2026-11-11
 
 - `print_model_usage` 的用法列表包含 `codex-login`（`core/crates/command/core/src/commands/model.rs:1240`）。
 - 未知 `model` 子命令落到 `print_model_usage`；用法里列出的 codex-login 没有对应的执行分支（`core/crates/command/core/src/commands/model.rs:903`）。
-- `print_chat_usage` 写 `operit2 chat show <chat-id> [--runtime]`（`core/crates/command/core/src/commands/chat.rs:840`）。
+- `print_chat_usage` 写 `operit2 chat show <chat-id> [--runtime]`（`core/crates/command/core/src/commands/chat.rs:853`）。
 - `show_chat` 只读 `args`[0] 作 `chatId`，不读后续参数，`--runtime` 不起作用（`core/crates/command/core/src/commands/chat.rs:107`）。
-- `print_chat_usage` 的 `chat new` 用法行没有列出 --workspace（`core/crates/command/core/src/commands/chat.rs:838`）。
-- 解析器接受 `--workspace` 选项（`core/crates/command/core/src/commands/chat.rs:483`）。
+- `print_chat_usage` 的 `chat new` 用法行没有列出 --workspace（`core/crates/command/core/src/commands/chat.rs:851`）。
+- 解析器接受 `--workspace` 选项（`core/crates/command/core/src/commands/chat.rs:481`）。
 
 ## 关键符号
 
-- `run_core_command` — 对已初始化应用执行命令，处理 `--json` 开关（`core/crates/command/core/src/lib.rs:11`）
-- `CoreCommandOutput` — 命令输出载体，文本行与 JSON 两种形态（`core/crates/command/core/src/lib.rs:32`）
+- `run_core_command` — 对已初始化应用执行命令，经 `parse_command_arguments` 处理 `--` 之前的 `--json` 开关（`core/crates/command/core/src/lib.rs:11`、`core/crates/command/core/src/lib.rs:62`）
+- `CoreCommandOutput` — 命令输出载体，文本行与 JSON 两种形态（`core/crates/command/core/src/lib.rs:27`）
 - `run_chat_command` — 聊天子命令分发（`core/crates/command/core/src/commands/chat.rs:26`）
 - `run_model_command` — 模型与 Provider 子命令分发（`core/crates/command/core/src/commands/model.rs:55`）
 - `run_tool_command` — 工具查看与执行分发（`core/crates/command/core/src/commands/tool.rs:8`）
@@ -129,23 +129,23 @@ date: 2026-11-11
 ## 调用链
 
 1. CLI 入口调 `run_core_command`，传已初始化的 `OperitApplication`（`core/crates/command/core/src/lib.rs:11`）。
-2. `run_core_command` 识别并剥离 `--json`，建 CoreCommandOutput（`core/crates/command/core/src/lib.rs:15`）。
-3. 委托 `commands::run_core_command` 分发（`core/crates/command/core/src/lib.rs:57`）。
+2. `run_core_command` 经 `parse_command_arguments` 识别并剥离 `--` 之前的 `--json`，建 CoreCommandOutput（`core/crates/command/core/src/lib.rs:11`、`core/crates/command/core/src/lib.rs:62`）。
+3. 委托 `commands::run_core_command` 分发（`core/crates/command/core/src/lib.rs:52`）。
 4. `chat` 的 16 个子命令由 `match` 分支分发（`core/crates/command/core/src/commands/chat.rs:39`）。
-5. chat send：解析参数 → 取会话（--chat 或当前会话）（`core/crates/command/core/src/commands/chat.rs:720`）。
-6. 附件经 `AttachmentTransferManager` 导入（`core/crates/command/core/src/commands/chat.rs:728`）。
-7. `sendChatMessage` 发送并等回执（`core/crates/command/core/src/commands/chat.rs:762`）。
+5. chat send：解析参数 → 取会话（--chat 或当前会话）（`core/crates/command/core/src/commands/chat.rs:733`）。
+6. 附件经 `AttachmentTransferManager` 导入（`core/crates/command/core/src/commands/chat.rs:741`）。
+7. `sendChatMessage` 发送并等回执（`core/crates/command/core/src/commands/chat.rs:775`）。
 8. `model` 组现接收应用，从 `application.hostManager` 取上下文（`core/crates/command/core/src/commands/model.rs:62`）。
 9. `ModelConfigManager::withStorage` 与 `FunctionalConfigManager::withStorage` 以命令持有的 runtime storage 读写配置（`core/crates/command/core/src/commands/model.rs:29`）。
 10. `tool exec`：解析 params-json 为 `ToolCall`，以 `Direct` 策略执行，取最后一个结果（`core/crates/command/core/src/commands/tool.rs:117`）。
 11. sync reset-transactions：调 `syncResetTransactions` 重建同步历史（`core/crates/command/core/src/commands/sync.rs:25`）。
-12. 收尾：`output.finalizeJson`（`core/crates/command/core/src/lib.rs:59`）。
+12. 收尾：`output.finalizeJson`（`core/crates/command/core/src/lib.rs:54`）。
 
 ## 来源
 
 - core/crates/command/README.md（9 行）
-- core/crates/command/core/src/lib.rs（60 行）
-- core/crates/command/core/src/commands/chat.rs（859 行）
+- core/crates/command/core/src/lib.rs（89 行）
+- core/crates/command/core/src/commands/chat.rs（872 行）
 - core/crates/command/core/src/commands/sync.rs（44 行）
 - core/crates/command/core/src/commands/tool.rs（156 行）
 - core/crates/command/core/src/commands/model.rs（1301 行）

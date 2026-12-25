@@ -14,7 +14,7 @@ Binding 是一条记录：一个不透明的业务 key 对应的下一次路由�
 
 Binding 由 `key`、`nodeId`、`generation` 三个字段组成。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:83`
 
-Binding 层不知道 `key` 是否来自聊天、任务或其他业务对象；聊天路由直接使用现有 `chatId` 作为 `key`。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2034` `core/crates/runtime/application/src/services/ChatServiceCore.rs:881`
+Binding 层不知道 `key` 是否来自聊天、任务或其他业务对象；聊天路由直接使用现有 `chatId` 作为 `key`。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2171` `core/crates/runtime/application/src/services/ChatServiceCore.rs:891`
 
 Binding 不表示业务数据位于目标节点。`docs/core-node-space-binding-architecture.md:11`
 
@@ -35,14 +35,14 @@ Binding 是 [[arch-corenode|CoreNode]] 与 [[arch-space|Space]] 之间的执行�
 - `compareAndSet` — 以当前值比较写入的方式原子切换 Binding。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:185`
 - `binding` — 读取一个 key 的当前 Binding 记录，不存在时报错。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:119`
 - `delete` — 退役一个 key，即使其 Binding 尚未到达。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:173`
-- `applySyncedOperation` — 应用已同步的 Binding 操作，不产生新的本地操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:229`
-- `applyImmediateOperation` — 应用直接传输的 Binding 操作，不推进持久化同步时钟。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:275`
-- `changeRoute` — 交接主线：校验目标；非离线接管时调用 BeforeChangeRoute 并准备目标文件，离线接管跳过这两步；比较写入提交 Binding、安装 Binding 到目标，有续接上下文时调用 AfterChangeRoute。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1122`
-- `requestChangeRoute` — 提交 Binding 变更、在目标安装 Binding 并在目标恢复执行。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1099`
+- `applySyncedOperation` — 应用已同步的 Binding 操作，不产生新的本地操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:275`
+- `applyImmediateOperation` — 应用直接传输的 Binding 操作，不推进持久化同步时钟。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:321`
+- `changeRoute` — 交接主线：校验目标；非离线接管时调用 BeforeChangeRoute 并准备目标文件，离线接管跳过这两步；比较写入提交 Binding、安装 Binding 到目标，有续接上下文时调用 AfterChangeRoute。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1121`
+- `requestChangeRoute` — 提交 Binding 变更、在目标安装 Binding 并在目标恢复执行。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1098`
 - `CoreRouteResumeContext` — 交接运输的上下文，包含 runtimeChatHistory 等字段。`core/crates/tool/services/src/runtime_support.rs:27`
-- `resumeFromRouteContext` — 目标接收上下文并取得本地执行 lease。`core/crates/runtime/application/src/services/ChatServiceCore.rs:930`
-- `beforeChangeRoute` — Binding 移动前校验执行归属。`core/crates/runtime/application/src/services/ChatServiceCore.rs:993`
-- `effectiveBinding` — 目标不可达时选本机执行，不改动归属。`core/crates/node/runtime/src/CoreNodeRouter.rs:457`
+- `resumeFromRouteContext` — 目标接收上下文并取得本地执行 lease。`core/crates/runtime/application/src/services/ChatServiceCore.rs:944`
+- `beforeChangeRoute` — Binding 移动前校验执行归属。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1011`
+- `effectiveBinding` — 目标不可达时选本机执行，不改动归属。`core/crates/node/runtime/src/CoreNodeRouter.rs:461`
 
 主入口：`CoreNodeBindingStore::compareAndSet`（比较写入切换 Binding）与 `CoreNodeBindingStore::create`（新建 Binding）。
 
@@ -52,15 +52,15 @@ Binding 是 [[arch-corenode|CoreNode]] 与 [[arch-space|Space]] 之间的执行�
 
 ### key 的含义
 
-Binding 的 `key` 是业务方法声明的不透明 key，Binding 层不解释它的业务含义。聊天路由直接使用现有 `chatId` 作为 `key`，但该含义只存在于 Chat 业务代码和方法注解中。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2034` `core/crates/runtime/application/src/services/ChatServiceCore.rs:881`
+Binding 的 `key` 是业务方法声明的不透明 key，Binding 层不解释它的业务含义。聊天路由直接使用现有 `chatId` 作为 `key`，但该含义只存在于 Chat 业务代码和方法注解中。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2171` `core/crates/runtime/application/src/services/ChatServiceCore.rs:891`
 
-Agent 在当前工具调用上下文中已经拥有 `chatId`，因此切换工具只需要目标设备引用 `node_id`。`core/crates/runtime/application/src/services/ChatServiceCore.rs:881` `core/crates/tool/services/src/tools/ToolRegistration.rs:224`
+Agent 在当前工具调用上下文中已经拥有 `chatId`，因此切换工具只需要目标设备引用 `node_id`。`core/crates/runtime/application/src/services/ChatServiceCore.rs:891` `core/crates/tool/services/src/tools/ToolRegistration.rs:224`
 
 Binding 不表示业务数据位于目标节点；Agent、聊天、消息、记忆、工具结果、配置和 Binding 本身都由 Space 持久化同步服务复制到获准参与业务存储的成员。`docs/core-node-space-binding-architecture.md:13`
 
 ### generation 单调递增
 
-创建可执行聊天时，Chat 仓库为新聊天单独写入以 chatId 为 key 的初始 Binding。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2034`
+创建可执行聊天时，Chat 仓库为新聊天单独写入以 chatId 为 key 的初始 Binding。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2171`
 
 实际切换到不同目标并提交成功时，新记录的 `generation` 为 `current.generation + 1`。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:214`
 
@@ -68,7 +68,7 @@ Binding 不表示业务数据位于目标节点；Agent、聊天、消息、记�
 
 存储层印证这一规则：初始 Binding 的 `generation` 为 1。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:151`
 
-校验规则要求 Binding 的 `generation` 必须为正数。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:475`
+校验规则要求 Binding 的 `generation` 必须为正数。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:524`
 
 新文档要求目标不能重复执行已经完成的代次；已完成相同或更高代次时不重复调用模型或工具。`docs/core-node-space-binding-architecture.md:19`
 
@@ -80,11 +80,11 @@ Binding 不表示业务数据位于目标节点；Agent、聊天、消息、记�
 
 目标与当前相同时，比较写入直接返回当前记录与最新操作，不写入新记录。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:206`
 
-Binding 的冲突顺序复用同步操作的确定性全序（createdAt、originDeviceId、sequence）；同步元数据不是 Binding 的业务字段，记录本身只有 key、nodeId、generation。`core/crates/persistence/store/src/SyncOperationStore.rs:342` `core/crates/persistence/store/src/CoreNodeBindingStore.rs:83`
+Binding 的冲突顺序复用同步操作的确定性全序（createdAt、originDeviceId、sequence）；同步元数据不是 Binding 的业务字段，记录本身只有 key、nodeId、generation。`core/crates/persistence/store/src/SyncOperationStore.rs:356` `core/crates/persistence/store/src/CoreNodeBindingStore.rs:83`
 
-物化时，每个 `entityId` 只取按 `bindingOperationOrder` 排序的最新操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:317`
+物化时，每个 `entityId` 只取按 `bindingOperationOrder` 排序的最新操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:361`
 
-只有 `operation` 为 `upsert` 的操作才成为当前 Binding 记录。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:326`
+只有 `operation` 为 `upsert` 的操作才成为当前 Binding 记录。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:502`
 
 每个需要路由的业务 key 必须有一条 Binding。Binding 缺失时返回 Binding does not exist 错误，切换目标非 Space 成员时返回明确错误。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:119` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1137`
 
@@ -94,19 +94,19 @@ Binding 的冲突顺序复用同步操作的确定性全序（createdAt、origin
 
 CoreNode 切换必须发生在工具调用已经完成、工具结果已经持久化、下一轮模型请求尚未发起的边界。`docs/core-node-space-binding-architecture.md:17`
 
-运行时切换流程：changeRoute 先校验目标属 Space、具备执行能力且可达，准备文件元数据后比较写入得到新的 `generation` 和操作，再把 Binding operation 安装到目标并在目标恢复执行。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1122` `core/crates/persistence/store/src/CoreNodeBindingStore.rs:214`
+运行时切换流程：changeRoute 先校验目标属 Space、具备执行能力且可达，准备文件元数据后比较写入得到新的 `generation` 和操作，再把 Binding operation 安装到目标并在目标恢复执行。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1121` `core/crates/persistence/store/src/CoreNodeBindingStore.rs:214`
 
 新文档以数据进度表述同步屏障（旧 requiredClock 表述已删）：目标须等本地副本覆盖交接要求的写入再恢复，收到交接消息本身不能推进同步时钟；执行代次来自 Binding 条件更新，不复用模型进程内部的执行或轮次身份。`docs/core-node-space-binding-architecture.md:20`
 
-运行时交接不靠 requiredClock 字段：交接运输的 `CoreRouteResumeContext` 包含 `runtimeChatHistory` 等字段，不含 requiredClock 或 execution generation 参数，数据进度由文件元数据准备与同步时钟校验把关。`core/crates/tool/services/src/runtime_support.rs:27` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1274`
+运行时交接不靠 requiredClock 字段：交接运输的 `CoreRouteResumeContext` 包含 `runtimeChatHistory` 等字段，不含 requiredClock 或 execution generation 参数，数据进度由文件元数据准备与同步时钟校验把关。`core/crates/tool/services/src/runtime_support.rs:27` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1281`
 
-changeRoute 在比较写入前验证目标属于 Space、具备 runtime.execute 且 Link 路由可达；比较写入成功后目标就是新的唯一执行位置，后续安装或恢复失败不自动把 Binding 改回源节点。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1208`
+changeRoute 在比较写入前验证目标属于 Space、具备 runtime.execute 且 Link 路由可达；比较写入成功后目标就是新的唯一执行位置，后续安装或恢复失败不自动把 Binding 改回源节点。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1209`
 
 原节点离线时，用户可以把后续执行交给可达且有资格的成员做离线接管；接管只用已有副本，不自动续跑旧任务。`docs/core-node-space-binding-architecture.md:26`
 
-当前实现与该规定不一致：目标不可达时 `effectiveBinding` 只把所读记录副本的 `nodeId` 改为本机，不提交 CAS、不持久化新归属、不递增 generation。`core/crates/node/runtime/src/CoreNodeRouter.rs:457`
+当前实现与该规定不一致：目标不可达时 `effectiveBinding` 只把所读记录副本的 `nodeId` 改为本机，不提交 CAS、不持久化新归属、不递增 generation。`core/crates/node/runtime/src/CoreNodeRouter.rs:461`
 
-该行为与 link-access 文档的禁止回退约束不一致：本次请求的有效执行节点被静默替换。`core/crates/node/runtime/src/CoreNodeRouter.rs:457`
+该行为与 link-access 文档的禁止回退约束不一致：本次请求的有效执行节点被静默替换。`core/crates/node/runtime/src/CoreNodeRouter.rs:461`
 
 link-access-architecture.md 要求指定设备不可达时不能把请求改成本地执行，必须保持目标语义。`docs/link-access-architecture.md:24`
 
@@ -114,27 +114,27 @@ link-access-architecture.md 要求指定设备不可达时不能把请求改成�
 
 执行代次区分先后执行：旧执行者观察到代次变化后不能再发起下一轮，目标不能重复执行已完成代次；本机同一聊天同时只允许一个执行 lease，只有当前执行节点能够提交 Agent 发起的切换。`docs/core-node-space-binding-architecture.md:19` `core/crates/persistence/store/src/ChatExecutionLease.rs:126`
 
-assistant 消息段、结构化 parts、chat metadata 与同步操作在同一个 SQLite 事务内提交，消息记录带 `completedExecutionGeneration`；Binding Store 只处理不透明 key，不读取 Chat 类型或表。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:290` `core/crates/foundation/model/src/ChatMessage.rs:34`
+assistant 消息段、结构化 parts、chat metadata 与同步操作在同一个 SQLite 事务内提交，消息记录带 `completedExecutionGeneration`；Binding Store 只处理不透明 key，不读取 Chat 类型或表。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:312` `core/crates/foundation/model/src/ChatMessage.rs:35`
 
 ### 哪些请求走 Binding 路由
 
-Binding 路由覆盖面由方法注解决定：除发送、取消与实时执行状态外，聊天消息流、消息编辑删除与聊天配置等带 `binding = chatId` 注解的方法也经 Binding 路由，未注解的方法在本地 Core 执行。`core/crates/runtime/application/src/services/ChatServiceCore.rs:2975` `core/crates/runtime/application/src/services/ChatServiceCore.rs:1343`
+Binding 路由覆盖面由方法注解决定：除发送、取消与实时执行状态外，聊天消息流、消息编辑删除与聊天配置等带 `binding = chatId` 注解的方法也经 Binding 路由，未注解的方法在本地 Core 执行。`core/crates/runtime/application/src/services/ChatServiceCore.rs:2559` `core/crates/runtime/application/src/services/ChatServiceCore.rs:1363`
 
-整段会话删除在本地 Core 执行，不要求执行节点在线；删除时退役其 Binding，Binding 尚未到达也可退役。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1461`
+整段会话删除在本地 Core 执行，不要求执行节点在线；删除时退役其 Binding，Binding 尚未到达也可退役。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1489`
 
 请求类型由真实 Core 方法上的 `operit_core_route` 注解声明，经宏展开与 typed Core codegen 生成路由目录。`core/crates/node/route-macros/src/lib.rs:101` `core/crates/node/runtime/build.rs:10`
 
 ### Agent 的切换工具
 
-`list_core_nodes` 读取本机 `coreNodeRouteState` 返回的 Space 成员与当前路由可达性，不直接查询远端节点。`core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:815` `core/crates/node/runtime/src/CoreNodeRouter.rs:1658`
+`list_core_nodes` 读取本机 `coreNodeRouteState` 返回的 Space 成员与当前路由可达性，不直接查询远端节点。`core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:815` `core/crates/node/runtime/src/CoreNodeRouter.rs:1672`
 
-成员 `reachable` 与路由器同一实时视图：本机或当前 Peer Link 图能解析出路由计划（含直连的 1 跳）即为可达。`core/crates/node/runtime/src/CoreNodeRouter.rs:1673`
+成员 `reachable` 与路由器同一实时视图：本机或当前 Peer Link 图能解析出路由计划（含直连的 1 跳）即为可达。`core/crates/node/runtime/src/CoreNodeRouter.rs:1687`
 
 `switch_core` 在调用时按同一份路由视图校验目标：目标不是 Space 成员、当前不可达或不具备执行能力时，工具直接返回失败。`core/crates/tool/services/src/tools/ToolRegistration.rs:1516`
 
 目标引用按精确 ID、精确名称、大小写不敏感名称、唯一前缀的顺序解析，重名或前缀歧义时返回候选列表而不猜测。`core/crates/tool/services/src/runtime_support.rs:209`
 
-`BindingRouteStatus` 同时报告持久化归属（ownerNodeId、ownerReachable）与当前路由选中设备（activeNodeId）和 generation。`core/crates/node/runtime/src/CoreNodeRouter.rs:43`
+`BindingRouteStatus` 同时报告持久化归属（ownerNodeId、ownerReachable）与当前路由选中设备（activeNodeId）和 generation。`core/crates/node/runtime/src/CoreNodeRouter.rs:45`
 
 ### 存储操作与校验
 
@@ -142,17 +142,17 @@ Binding 路由覆盖面由方法注解决定：除发送、取消与实时执行
 
 `delete` 退役一个 key，即使其 Binding 尚未到达，也不需要其执行节点。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:173`
 
-`applyBootstrapOperation` 应用 Space 启动引导的 Binding 操作且不做本地冲突过滤。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:235`
+`applyBootstrapOperation` 应用 Space 启动引导的 Binding 操作且不做本地冲突过滤。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:281`
 
-`validateBindingOperation` 要求 `domain` 为 binding、`entityType` 为 binding、`operation` 为 `upsert` 或 `delete`、`semantics` 为 `EntityState`。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:454`
+`validateBindingOperation` 要求 `domain` 为 binding、`entityType` 为 binding、`operation` 为 `upsert` 或 `delete`、`semantics` 为 `EntityState`。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:503`
 
-`delete` 操作的 `payload` 必须为 null。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:464`
+`delete` 操作的 `payload` 必须为 null。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:513`
 
-upsert 操作的 `payload` 中 `binding.key` 必须与 `entityId` 一致。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:469`
+upsert 操作的 `payload` 中 `binding.key` 必须与 `entityId` 一致。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:518`
 
-`validateBindingKey` 要求 `key` 去空白后非空。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:482`
+`validateBindingKey` 要求 `key` 去空白后非空。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:531`
 
-`validateBindingNodeId` 要求 `nodeId` 去空白后非空。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:490`
+`validateBindingNodeId` 要求 `nodeId` 去空白后非空。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:539`
 
 ## 关键符号
 
@@ -168,25 +168,25 @@ upsert 操作的 `payload` 中 `binding.key` 必须与 `entityId` 一致。`core
 - `contains` — 报告一个 key 是否已有持久化的当前记录。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:134`
 - `compareAndSet` — 以当前值比较写入的方式原子切换 Binding。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:185`
 - `delete` — 退役一个 key。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:173`
-- `applySyncedOperation` — 应用已同步的 Binding 操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:229`
-- `applyBootstrapOperation` — 应用 Space 启动引导的 Binding 操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:235`
-- `applyImmediateOperation` — 应用直接传输的 Binding 操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:275`
-- `materializeBindingRecords` — 从公共同步日志物化全部当前 Binding。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:311`
-- `validateBindingOperation` — 校验 Binding 操作的完整契约。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:454`
-- `list_core_nodes` — Agent 获取精确节点 ID 的工具，读本机成员与可达性视图。`core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:815` `core/crates/node/runtime/src/CoreNodeRouter.rs:1658`
+- `applySyncedOperation` — 应用已同步的 Binding 操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:275`
+- `applyBootstrapOperation` — 应用 Space 启动引导的 Binding 操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:281`
+- `applyImmediateOperation` — 应用直接传输的 Binding 操作。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:321`
+- `materializeBindingRecords` — 从公共同步日志物化全部当前 Binding。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:357`
+- `validateBindingOperation` — 校验 Binding 操作的完整契约。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:503`
+- `list_core_nodes` — Agent 获取精确节点 ID 的工具，读本机成员与可达性视图。`core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:815` `core/crates/node/runtime/src/CoreNodeRouter.rs:1672`
 - `switch_core` — Agent 切换执行节点的工具，调用时校验目标。`core/crates/tool/services/src/tools/ToolRegistration.rs:1516`
-- `BindingRouteStatus` — 持久化归属与当前路由选中设备的状态。`core/crates/node/runtime/src/CoreNodeRouter.rs:43`
+- `BindingRouteStatus` — 持久化归属与当前路由选中设备的状态。`core/crates/node/runtime/src/CoreNodeRouter.rs:45`
 - 数据进度屏障 — 新文档表述：目标等本地副本覆盖交接要求的写入再恢复；旧 requiredClock 符号在新树源码与文档中已不存在。`docs/core-node-space-binding-architecture.md:20`
-- `changeRoute` — 交接主线：校验目标；非离线接管时调用 BeforeChangeRoute 并准备目标文件，离线接管跳过这两步；比较写入提交 Binding、安装 Binding 到目标，有续接上下文时调用 AfterChangeRoute。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1122`
-- `requestChangeRoute` — 提交 Binding 变更、在目标安装 Binding 并在目标恢复执行。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1099`
+- `changeRoute` — 交接主线：校验目标；非离线接管时调用 BeforeChangeRoute 并准备目标文件，离线接管跳过这两步；比较写入提交 Binding、安装 Binding 到目标，有续接上下文时调用 AfterChangeRoute。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1121`
+- `requestChangeRoute` — 提交 Binding 变更、在目标安装 Binding 并在目标恢复执行。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1098`
 - `CoreRouteResumeContext` — 交接运输的上下文，包含 runtimeChatHistory 等字段。`core/crates/tool/services/src/runtime_support.rs:27`
-- `resumeFromRouteContext` — 目标接收上下文并取得本地执行 lease。`core/crates/runtime/application/src/services/ChatServiceCore.rs:930`
-- `beforeChangeRoute` — Binding 移动前校验执行归属。`core/crates/runtime/application/src/services/ChatServiceCore.rs:993`
-- `effectiveBinding` — 目标不可达时把记录副本的 nodeId 改为本机，不改动归属。`core/crates/node/runtime/src/CoreNodeRouter.rs:457`
+- `resumeFromRouteContext` — 目标接收上下文并取得本地执行 lease。`core/crates/runtime/application/src/services/ChatServiceCore.rs:944`
+- `beforeChangeRoute` — Binding 移动前校验执行归属。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1011`
+- `effectiveBinding` — 目标不可达时把记录副本的 nodeId 改为本机，不改动归属。`core/crates/node/runtime/src/CoreNodeRouter.rs:461`
 
 ## 调用链
 
-本地请求经本机 CoreNodeRouter 分发：普通请求走 `LocalCoreProxy`；带注解的 Binding 请求按 key 路由到目标 CoreNode。`core/crates/proxy/local/src/lib.rs:37` `core/crates/node/runtime/src/CoreNodeRouter.rs:434`
+本地请求经本机 CoreNodeRouter 分发：普通请求走 `LocalCoreProxy`；带注解的 Binding 请求按 key 路由到目标 CoreNode。`core/crates/proxy/local/src/lib.rs:37` `core/crates/node/runtime/src/CoreNodeRouter.rs:438`
 
 一次 switch_core 交接的流程（chat-1 的 Binding 从 node-A 切到 node-D）。第 1–4 步为工具调用与意图生成，第 5 步起为运行时 changeRoute 的实际调用链：
 
@@ -198,34 +198,34 @@ upsert 操作的 `payload` 中 `binding.key` 必须与 `entityId` 一致。`core
 6. changeRoute 校验 node-D 具备 `runtime.execute` 能力。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1142`
 7. changeRoute 校验 node-D 可达，目标不是本机且 Link 不可达时返回错误。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1150`
 8. 非离线接管时，changeRoute 在比较写入前调用 `BeforeChangeRoute` 生命周期回调；离线接管（无续接上下文、原归属非本机且不可达，`offlineTakeover`）跳过该回调。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1156` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1162`
-9. 非离线接管时，changeRoute 先以 60 秒上限（`CORE_ROUTE_SYNC_TIMEOUT`）调用 `prepareRouteMetadata`：按原归属、目标的顺序同步聊天文件元数据，在目标订阅文件下载，并校验目标同步时钟已包含所需的元数据边界，缺失或超时都不改变归属；文件本体下载未完成（pending 大于 0）只记 `route_change.files_deferred` 日志，不再阻塞接管，本体传输留给目标的订阅继续完成。离线接管跳过这一步。随后提交比较写入。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1274` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:43` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1296`
-10. changeRoute 通过 `bindingStore.compareAndSet` 提交切换，得到新的 generation 和 operation。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1208`
-11. changeRoute 调用 `installRouteBindingOnTarget`，把已提交的 Binding operation 安装到 node-D。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1228`
-12. `installRouteBindingOnTarget` 在目标安装该操作，不推进持久化同步时钟。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1331`
-13. changeRoute 调用 `AfterChangeRoute` 生命周期回调，把 CoreRouteResumeContext 送到 node-D。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1249`
-14. node-D 的 `afterChangeRoute` 接收 `CoreRouteResumeContext`。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1012`
-15. afterChangeRoute 调用 `resumeFromRouteContext`，由目标恢复聊天。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1021`
-16. resumeFromRouteContext 经 `ChatModelBindingService::beginExecution` 先校验已存模型选择、再调 `beginChatExecution` 取得本地执行 lease。`core/crates/runtime/application/src/services/ChatServiceCore.rs:959` `core/crates/runtime/application/src/services/ChatModelBindingService.rs:24`
-17. resumeFromRouteContext 经 `sendRoutedContinuation` 发送路由续接。`core/crates/runtime/application/src/services/ChatServiceCore.rs:977`
+9. 非离线接管时，changeRoute 先以 60 秒上限（`CORE_ROUTE_SYNC_TIMEOUT`）调用 `prepareRouteMetadata`：按原归属、目标的顺序同步聊天文件元数据，在目标订阅文件下载，并校验目标同步时钟已包含所需的元数据边界，缺失或超时都不改变归属；文件本体下载未完成（pending 大于 0）只记 `route_change.files_deferred` 日志，不再阻塞接管，本体传输留给目标的订阅继续完成。离线接管跳过这一步。随后提交比较写入。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1281` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:43` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1303`
+10. changeRoute 通过 `bindingStore.compareAndSet` 提交切换，得到新的 generation 和 operation。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1209`
+11. changeRoute 调用 `installRouteBindingOnTarget`，把已提交的 Binding operation 安装到 node-D。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1229`
+12. `installRouteBindingOnTarget` 在目标安装该操作，不推进持久化同步时钟。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1338`
+13. changeRoute 调用 `AfterChangeRoute` 生命周期回调，把 CoreRouteResumeContext 送到 node-D。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1256`
+14. node-D 的 `afterChangeRoute` 接收 `CoreRouteResumeContext`。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1026`
+15. afterChangeRoute 调用 `resumeFromRouteContext`，由目标恢复聊天。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1035`
+16. resumeFromRouteContext 经 `ChatModelBindingService::beginExecution` 先校验已存模型选择、再调 `beginChatExecution` 取得本地执行 lease。`core/crates/runtime/application/src/services/ChatServiceCore.rs:975` `core/crates/runtime/application/src/services/ChatModelBindingService.rs:24`
+17. resumeFromRouteContext 经 `sendRoutedContinuation` 发送路由续接。`core/crates/runtime/application/src/services/ChatServiceCore.rs:997`
 
 ## 来源
 
-- `docs/core-node-space-binding-architecture.md`（40 行，100% 已读）
+- `docs/core-node-space-binding-architecture.md`（42 行，100% 已读）
 - `docs/link-access-architecture.md`（26 行，100% 已读）
-- `core/crates/persistence/store/src/CoreNodeBindingStore.rs`（495 行，100% 已读）
-- `core/crates/persistence/store/src/SyncOperationStore.rs`（2340 行；`SyncOperationOrder` :342-346 已读）
-- `core/crates/persistence/store/src/repository/ChatHistoryManager.rs`（2110 行；`createBinding` :2034、`deleteChatHistory` :1478 已读）
-- `core/crates/persistence/store/src/sync/SqlChatSyncStore.rs`（1620 行；`commitAssistantMessageSegment` :264-301 已读）
+- `core/crates/persistence/store/src/CoreNodeBindingStore.rs`（544 行，100% 已读）
+- `core/crates/persistence/store/src/SyncOperationStore.rs`（2466 行；`SyncOperationOrder` :356 已读）
+- `core/crates/persistence/store/src/repository/ChatHistoryManager.rs`（2247 行；`createBinding` :2171、`deleteChatHistory` :1590 已读）
+- `core/crates/persistence/store/src/sync/SqlChatSyncStore.rs`（1595 行；`commitAssistantMessageSegment` :275 已读）
 - `core/crates/persistence/store/src/ChatExecutionLease.rs`（220 行；`beginChatExecution` :126 已读）
-- `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1593 行；交接路径节选已读：`changeRoute` :1122-1270、`prepareRouteMetadata` :1274、`installRouteBindingOnTarget` :1331）
-- `core/crates/node/runtime/src/CoreNodeRouter.rs`（6157 行；`BindingRouteStatus` :41、`routeNodeId` :430、`effectiveBinding` :453、`coreNodeRouteState` :1693 已读）
-- `core/crates/node/route-macros/src/lib.rs`（796 行；`operit_core_route` :101 已读）
-- `core/crates/node/runtime/build.rs`（705 行；路由注解扫描 :10 已读）
-- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4714 行；`resume` 注解 :881、`resumeFromRouteContext` :930、`beforeChangeRoute` :993、`deleteChatHistory` :1461、`chatMessagesFlow` :2976 已读）
+- `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1600 行；交接路径节选已读：`changeRoute` :1121、`prepareRouteMetadata` :1281、`installRouteBindingOnTarget` :1338）
+- `core/crates/node/runtime/src/CoreNodeRouter.rs`（6177 行；`BindingRouteStatus` :45、`routeNodeId` :438、`effectiveBinding` :461、`coreNodeRouteState` :1672 已读）
+- `core/crates/node/route-macros/src/lib.rs`（1035 行；`operit_core_route` :101 已读）
+- `core/crates/node/runtime/build.rs`（709 行；路由注解扫描 :10 已读）
+- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4398 行；`resume` 注解 :891、`resumeFromRouteContext` :944、`beforeChangeRoute` :1011、`deleteChatHistory` :1489、`chatMessagesFlow` :2560 已读）
 - `core/crates/runtime/application/src/services/ChatModelBindingService.rs`（156 行；`beginExecution` :18 已读）
 - `core/crates/tool/services/src/runtime_support.rs`（879 行；`CoreRouteResumeContext` :27、`resolveNodeReference` :209 已读）
 - `core/crates/tool/services/src/tools/ToolRegistration.rs`（1727 行；`ListCoreNodes` :170、`SwitchCore` :217、`resolveSwitchCoreTarget` :1501 已读）
 - `core/crates/tool/services/src/ToolExecutionManager.rs`（750 行；`routeChangeIntentForResult` :422 已读）
-- `core/crates/proxy/local/src/lib.rs`（615 行；`LocalCoreProxy` :37 已读）
-- `core/crates/foundation/model/src/ChatMessage.rs`（145 行；`completedExecutionGeneration` :34 已读）
+- `core/crates/proxy/local/src/lib.rs`（625 行；`LocalCoreProxy` :37 已读）
+- `core/crates/foundation/model/src/ChatMessage.rs`（146 行；`completedExecutionGeneration` :35 已读）
 - `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs`（914 行；`list_core_nodes` :815 已读）

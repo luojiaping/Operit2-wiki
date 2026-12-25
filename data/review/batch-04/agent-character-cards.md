@@ -17,7 +17,7 @@ date: 2026-11-11
 ## AI 速览
 
 - `parseChatSelection` — 解析 `card` / `group` / `model` 选择串。(plugins/packages/buildin/character_cards/src/chat-bindings.ts:10)
-- `ChatBinding` — 聊天与选择的绑定记录，字段为 `chatId` 与 `selection`。(plugins/packages/buildin/character_cards/src/model.ts:447)
+- `ChatBinding` — 聊天与选择的绑定记录，字段为 `chatId` 与 `selection`。(plugins/packages/buildin/character_cards/src/model.ts:449)
 - `beforeChatCreate` — 聊前创建钩子，确定新聊天的绑定。(plugins/packages/buildin/character_cards/src/chat-lifecycle.ts:118)
 - `prepareChatBinding` — 预写草稿绑定。(plugins/packages/buildin/character_cards/src/storage/chats.ts:91)
 - `commitDraftBinding` — 把草稿绑定转为正式绑定。(plugins/packages/buildin/character_cards/src/storage/chats.ts:108)
@@ -39,7 +39,7 @@ date: 2026-11-11
 - `requireChatSelection` 要求选择串恰好命中一条已存卡片或群组记录，否则报错。(plugins/packages/buildin/character_cards/src/chat-bindings.ts:22)
 - 成员为空的群组不能作为绑定目标，校验时直接报错。(plugins/packages/buildin/character_cards/src/chat-bindings.ts:26)
 - `selectionForActive` 把当前生效提示词映射为选择串：`Model` 对应 `model:chat`，`CharacterCard` 对应 `card:` 加卡片 id，其余对应 `group:` 加群组 id。(plugins/packages/buildin/character_cards/src/chat-bindings.ts:45)
-- `ChatBinding` 只有 `chatId` 与 `selection` 两个字段。(plugins/packages/buildin/character_cards/src/model.ts:447)
+- `ChatBinding` 只有 `chatId` 与 `selection` 两个字段。(plugins/packages/buildin/character_cards/src/model.ts:449)
 - 绑定存在插件自己的偏好文件里，键名是 `binding_` 加聊天 id。(plugins/packages/buildin/character_cards/src/storage/chats.ts:43)
 - `findChatBinding` 查无绑定时返回 `null`，不抛错。(plugins/packages/buildin/character_cards/src/storage/chats.ts:14)
 - Core 扩展只保存不透明引用 {recordId, schemaVersion: 1}，选择串不在 Core 聊天扩展里。(plugins/packages/buildin/character_cards/src/chat-lifecycle.ts:135)
@@ -80,7 +80,7 @@ date: 2026-11-11
 - 插件注册 `chat.configuration.delete` 公开 API，Core 删会话后用它释放插件侧绑定。(plugins/packages/buildin/character_cards/src/public-api.ts:123)
 - `chatConfigurationDeleteApi` 只接受 host 调用方；无绑定时直接返回已删除，不报错。(plugins/packages/buildin/character_cards/src/public-api.ts:83)
 - `deleteChatBinding` 删 `binding_` 键并报告该绑定是否真实存在过。(plugins/packages/buildin/character_cards/src/storage/chats.ts:128)
-- Core 删会话后经该 API 释放插件绑定，历史快照仍保留，Core 不直接调绑定业务 API。(plugins/packages/buildin/character_cards/README.md:211)
+- Core 删会话后经该 API 释放插件绑定，历史快照仍保留，Core 不直接调绑定业务 API。(plugins/packages/buildin/character_cards/README.md:204)
 - `chatsForMemoryOwner` 反查属于某记忆 owner 的全部绑定聊天。(plugins/packages/buildin/character_cards/src/storage/chats.ts:58)
 
 ### 角色提示词如何组装进对话
@@ -106,13 +106,13 @@ date: 2026-11-11
 - 卡片未指定 TTS 配置时用请求的默认 TTS 配置。(plugins/packages/buildin/character_cards/src/domain.ts:340)
 - 执行数据 `ExecutionData` 含 version、selection、promptFunctionType、primaryOwnerKey、profile 与 participants。(plugins/packages/buildin/character_cards/src/chat-markers.ts:13)
 - 单卡执行要求恰好一个参与者且其 id 等于卡片 id。(plugins/packages/buildin/character_cards/src/chat-markers.ts:117)
-- 群组执行把身份约束与有序成员名加进各参与者的提示词，同一档案冻结进消息快照。(plugins/packages/buildin/character_cards/README.md:203)
-- 单卡执行只用卡片自己的 authored 提示词。(plugins/packages/buildin/character_cards/README.md:206)
+- 群组执行把身份约束与有序成员名加进各参与者的提示词，同一档案冻结进消息快照。(plugins/packages/buildin/character_cards/README.md:196)
+- 单卡执行只用卡片自己的 authored 提示词。(plugins/packages/buildin/character_cards/README.md:199)
 
 ### 角色卡与主题配置的关系
 
 - 卡片有一个可空的 `themeConfigId` 字段。(plugins/packages/buildin/character_cards/src/model.ts:21)
-- 群组也有一个可空的 `themeConfigId` 字段。(plugins/packages/buildin/character_cards/src/model.ts:49)
+- 群组也有一个可空的 `themeConfigId` 字段。(plugins/packages/buildin/character_cards/src/model.ts:51)
 - 选择引用只存 `themeConfigId` 引用，不存主题本身。(plugins/packages/buildin/character_cards/src/selection-application.ts:11)
 - `model` 选择的主题与 TTS 引用均为 null。(plugins/packages/buildin/character_cards/src/selection-application.ts:65)
 - 卡片选择的主题引用取自卡片自身的 `themeConfigId`，群组取自群组的。(plugins/packages/buildin/character_cards/src/selection-application.ts:69)
@@ -120,10 +120,10 @@ date: 2026-11-11
 - 主题或 TTS 应用失败时抛 `SelectionApplicationFailure`，记录已确认步骤与失败步骤。(plugins/packages/buildin/character_cards/src/selection-application.ts:94)
 - 应用失败后不自动撤销或重试，配置的实际存储状态待核对。(plugins/packages/buildin/character_cards/src/selection-application.ts:102)
 - 选择提交前先校验主题与 TTS 引用，整次提交恰好校验一次。(plugins/packages/buildin/character_cards/src/selection-application.ts:161)
-- 主题选择器经 `Tools.Theme.listConfigs()` 读真实命名配置。(plugins/packages/buildin/character_cards/README.md:138)
-- 选中只暂存编辑器的 `themeConfigId`，保存后才持久化，激活时经 `Tools.Theme.applyConfig(id)` 应用 exact 配置。(plugins/packages/buildin/character_cards/README.md:142)
-- 主题引用为 null 表示保持当前主题，群组不借用成员的主题。(plugins/packages/buildin/character_cards/README.md:144)
-- 主题引用可编辑，由持久化与互换保留。(plugins/packages/buildin/character_cards/README.md:137)
+- 主题选择器经 `Tools.Theme.listConfigs()` 读真实命名配置。(plugins/packages/buildin/character_cards/README.md:131)
+- 选中只暂存编辑器的 `themeConfigId`，保存后才持久化，激活时经 `Tools.Theme.applyConfig(id)` 应用 exact 配置。(plugins/packages/buildin/character_cards/README.md:135)
+- 主题引用为 null 表示保持当前主题，群组不借用成员的主题。(plugins/packages/buildin/character_cards/README.md:137)
+- 主题引用可编辑，由持久化与互换保留。(plugins/packages/buildin/character_cards/README.md:130)
 - 打开会话时，`onChatViewTheme` 在 `view_opened` 事件里调 `activateChatSelection`。(plugins/packages/buildin/character_cards/src/chat-view-theme.ts:5)
 - 视图钩子注册 id 为 `character-bound-theme`。(plugins/packages/buildin/character_cards/src/chat-view-theme.ts:13)
 - 按绑定类型分派：卡片调 `activePrompt.setCard`，群组调 `activePrompt.setGroup`，纯模型调 `activePrompt.setModel`。(plugins/packages/buildin/character_cards/src/service-runtime.ts:113)
@@ -136,7 +136,7 @@ date: 2026-11-11
 - `parseChatSelection` — 解析 `card` / `group` / `model` 选择串。(plugins/packages/buildin/character_cards/src/chat-bindings.ts:10)
 - `requireChatSelection` — 要求选择串恰好命中一条已存记录。(plugins/packages/buildin/character_cards/src/chat-bindings.ts:22)
 - `selectionForActive` — 当前生效提示词映射为选择串。(plugins/packages/buildin/character_cards/src/chat-bindings.ts:45)
-- `ChatBinding` — 聊天与选择的绑定记录，字段为 `chatId` 与 `selection`。(plugins/packages/buildin/character_cards/src/model.ts:447)
+- `ChatBinding` — 聊天与选择的绑定记录，字段为 `chatId` 与 `selection`。(plugins/packages/buildin/character_cards/src/model.ts:449)
 - `ChatMarker` — version 1 的聊天扩展标记，含选择串。(plugins/packages/buildin/character_cards/src/chat-markers.ts:8)
 - `ExecutionData` — 执行数据，含选择、功能类型、主记忆 owner 与参与者档案。(plugins/packages/buildin/character_cards/src/chat-markers.ts:13)
 - `CHARACTER_CARDS_NAMESPACE` — 插件命名空间常量 `com.operit.character_cards`。(plugins/packages/buildin/character_cards/src/chat-lifecycle.ts:25)

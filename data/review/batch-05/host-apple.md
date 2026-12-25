@@ -245,7 +245,7 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - 请求先序列化为 JSON 发给执行器，返回的 JSON 字符串再解码为响应（`hosts/apple/src/tools/local_inference/mod.rs:65`）。
 - `AppleHttpHost` 内部持有 `NativeHttpHost`（`hosts/apple/src/tools/http/mod.rs:15`）。
 - `imageDelivery` 委托给 `inner`（`hosts/apple/src/tools/http/mod.rs:62`）。
-- AppleHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1686`）。
+- AppleHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1694`）。
 - `downloadToFile` 的下载目标改为 `FileTarget` 能力（`hosts/apple/src/tools/http/mod.rs:68`）。
 - `openHttpResponseStream` 委托给 `inner`（`hosts/apple/src/tools/http/mod.rs:27`）。
 - `openWebSocket` 委托给 `inner`（`hosts/apple/src/tools/http/mod.rs:99`）。

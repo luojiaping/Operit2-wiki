@@ -29,27 +29,27 @@
   },
   {
     "fact": "无参数启动 operit2 进入 TUI",
-    "ref": "apps/cli/src/lib.rs:84"
+    "ref": "apps/cli/src/lib.rs:85"
   },
   {
     "fact": "operit2 rescue 把参数交给 rescue::run",
-    "ref": "apps/cli/src/lib.rs:94"
+    "ref": "apps/cli/src/lib.rs:98"
   },
   {
     "fact": "operit2 cli 把参数交给 cli::run_cli_root",
-    "ref": "apps/cli/src/lib.rs:99"
+    "ref": "apps/cli/src/lib.rs:103"
   },
   {
     "fact": "operit2 daemon 是已弃用别名，把参数交给 gateway::run_deprecated",
-    "ref": "apps/cli/src/lib.rs:105"
+    "ref": "apps/cli/src/lib.rs:109"
   },
   {
     "fact": "operit2 tui 把参数交给 tui::run_tui_command",
-    "ref": "apps/cli/src/lib.rs:108"
+    "ref": "apps/cli/src/lib.rs:112"
   },
   {
     "fact": "operit2 install 与 operit2 uninstall 把参数交给 cli::run_cli_root",
-    "ref": "apps/cli/src/lib.rs:111"
+    "ref": "apps/cli/src/lib.rs:115"
   },
   {
     "fact": "create_cli_core_application 启动 CLI 的 CoreApplication",
@@ -129,23 +129,23 @@
   },
   {
     "fact": "CLI_COMMANDS 表定义固有 CLI 命令族",
-    "ref": "apps/cli/src/cli/mod.rs:1626"
+    "ref": "apps/cli/src/cli/mod.rs:1628"
   },
   {
     "fact": "单元测试断言 CLI_COMMANDS 命令名唯一且均有描述",
-    "ref": "apps/cli/src/cli/mod.rs:2138"
+    "ref": "apps/cli/src/cli/mod.rs:2148"
   },
   {
     "fact": "read_cli_plugin_commands 通过 plugin commands --json 读取插件命令目录",
-    "ref": "apps/cli/src/cli/mod.rs:1678"
+    "ref": "apps/cli/src/cli/mod.rs:1680"
   },
   {
     "fact": "插件命令与固有 CLI 命令同名时报错",
-    "ref": "apps/cli/src/cli/mod.rs:1689"
+    "ref": "apps/cli/src/cli/mod.rs:1691"
   },
   {
     "fact": "cli_usage_lines 的用法文本列出 --link <session> 全局选项",
-    "ref": "apps/cli/src/cli/mod.rs:1701"
+    "ref": "apps/cli/src/cli/mod.rs:1703"
   },
   {
     "fact": "run_identity_command 处理 identity 本地管理命令",
@@ -153,7 +153,7 @@
   },
   {
     "fact": "identity 子命令包含 list、current、create、use、rename",
-    "ref": "apps/cli/src/cli/mod.rs:1772"
+    "ref": "apps/cli/src/cli/mod.rs:1782"
   },
   {
     "fact": "除 chat shell 外，chat 子命令转发给 Core 命令",
@@ -389,31 +389,31 @@
   },
   {
     "fact": "export memory 导出记忆",
-    "ref": "apps/cli/src/cli/transfer.rs:20"
+    "ref": "apps/cli/src/cli/transfer.rs:24"
   },
   {
     "fact": "export chat 导出聊天记录 JSON",
-    "ref": "apps/cli/src/cli/transfer.rs:36"
+    "ref": "apps/cli/src/cli/transfer.rs:40"
   },
   {
     "fact": "export snapshot 导出快照",
-    "ref": "apps/cli/src/cli/transfer.rs:53"
+    "ref": "apps/cli/src/cli/transfer.rs:110"
   },
   {
     "fact": "import 支持 operit1-snapshot 迁移一代快照",
-    "ref": "apps/cli/src/cli/transfer.rs:106"
+    "ref": "apps/cli/src/cli/transfer.rs:169"
   },
   {
     "fact": "backup 子命令包含 create、restore、inspect",
-    "ref": "apps/cli/src/cli/transfer.rs:120"
+    "ref": "apps/cli/src/cli/transfer.rs:183"
   },
   {
     "fact": "快照导入按 64 KiB 分块上传",
-    "ref": "apps/cli/src/cli/transfer.rs:11"
+    "ref": "apps/cli/src/cli/transfer.rs:12"
   },
   {
     "fact": "stageArchiveUpload 以流式分块暂存待导入的归档",
-    "ref": "apps/cli/src/cli/transfer.rs:291"
+    "ref": "apps/cli/src/cli/transfer.rs:427"
   },
   {
     "fact": "web 入口指向 https://web.operit.app/",

@@ -141,31 +141,31 @@
   },
   {
     "fact": "`reconnectionEndpoints` 先试新发现的地址，再试已保存的 endpoint，同时保留非网络载体；Ice 载体只用发现地址、不试已保存 endpoint，候选为空时返回 PAIRING_QR_REQUIRED 错误。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:296"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:298"
   },
   {
     "fact": "发现地址的传输由地址 URL scheme 推导：`http`/`https` 对应 Http，`ws`/`wss` 对应 WebSocket，其余对应 Tcp。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:284"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:286"
   },
   {
     "fact": "已保存的 endpoint 若不在候选列表中，追加在列表末尾（Ice 载体不追加）。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:312"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:314"
   },
   {
     "fact": "`saveAuthenticatedEndpoint` 只提交已鉴权的地址，`sessionId` 或 `sessionSecret` 不符时返回 `PEER_PAIRING_CHANGED` 错误。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:320"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:322"
   },
   {
     "fact": "并发的操作方编辑优先于正在进行的连接：endpoint 或 transport 已被改动时直接返回 Ok，不做变更。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:329"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:331"
   },
   {
     "fact": "地址与传输已与目标一致时直接返回 Ok，不做任何事。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:330"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:332"
   },
   {
     "fact": "地址更新成功后记一条 \"Authenticated pairing endpoint refreshed\" 日志并调用 `changed()`。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:334"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:336"
   },
   {
     "fact": "`DiscoveryState` 是发现共享缓存：`records` 缓存与 `directory` 目录共用同一缓存与刷新路径。",
@@ -185,7 +185,7 @@
   },
   {
     "fact": "`discoveredPeerEndpoints` 从共享缓存与中继快照取回发现记录，按节点过滤，中继地址走 `Relay`、其余按地址 URL scheme 推导传输。",
-    "ref": "core/crates/node/runtime/src/peer/discovery.rs:280"
+    "ref": "core/crates/node/runtime/src/peer/discovery.rs:282"
   },
   {
     "fact": "六位配对码只有在攻击者只有少量在线尝试次数时才安全。",
@@ -289,75 +289,75 @@
   },
   {
     "fact": "被注解方法的原实现改名为 `__operit_core_local_` 加原方法名，包装器保留原方法签名。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:245"
+    "ref": "core/crates/node/route-macros/src/lib.rs:316"
   },
   {
     "fact": "被路由方法最多接受一个 `ReverseStream` 输入，否则编译报错。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:252"
+    "ref": "core/crates/node/route-macros/src/lib.rs:323"
   },
   {
     "fact": "带 `ReverseStream` 的路由方法必须是 async 方法，否则编译报错。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:256"
+    "ref": "core/crates/node/route-macros/src/lib.rs:327"
   },
   {
     "fact": "被路由方法必须声明 `binding` 参数，否则编译报错。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:262"
+    "ref": "core/crates/node/route-macros/src/lib.rs:333"
   },
   {
     "fact": "宏生成 `__operit_core_binding_` 加原方法名，返回 binding 名对应的静态字符串。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:301"
+    "ref": "core/crates/node/route-macros/src/lib.rs:372"
   },
   {
     "fact": "宏生成 `__operit_core_permission_` 加原方法名，返回 permission 对应的静态字符串。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:302"
+    "ref": "core/crates/node/route-macros/src/lib.rs:373"
   },
   {
     "fact": "宏生成 `__operit_core_route_call_` 加原方法名的调用辅助函数。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:303"
-  },
-  {
-    "fact": "宏生成 `__operit_core_route_watch_snapshot_` 与 `__operit_core_route_watch_` 加原方法名的两个订阅辅助函数。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:305"
-  },
-  {
-    "fact": "路由参数排除反向流输入，逐个经 `core_arg_entry` 序列化。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:312"
-  },
-  {
-    "fact": "反向流路由包装器先问 `shouldRoute`，命中时走 `core_route_reverse_stream`。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:325"
-  },
-  {
-    "fact": "返回状态流的包装器用 `shouldRouteWatch` 与 `shouldUseLocalWatchSource` 决定走远端订阅还是本地源订阅。",
     "ref": "core/crates/node/route-macros/src/lib.rs:374"
   },
   {
-    "fact": "远端订阅经 `core_route_state_flow` 建立。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:337"
+    "fact": "宏生成 `__operit_core_route_watch_snapshot_` 与 `__operit_core_route_watch_` 加原方法名的两个订阅辅助函数。",
+    "ref": "core/crates/node/route-macros/src/lib.rs:376"
   },
   {
-    "fact": "本地源订阅经 `core_route_state_flow_with_local_source` 建立，本地实现作为数据源传入。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:352"
+    "fact": "路由参数排除反向流输入，逐个经 `core_arg_entry` 序列化。",
+    "ref": "core/crates/node/route-macros/src/lib.rs:383"
   },
   {
-    "fact": "异步调用包装器先问 `shouldRoute`，命中时经 `core_route_call_response` 发起远端调用并按声明的返回类型解码。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:394"
+    "fact": "反向流路由包装器先问 `shouldRoute`，命中时走 `core_route_reverse_stream`。",
+    "ref": "core/crates/node/route-macros/src/lib.rs:396"
   },
   {
-    "fact": "同步方法不走路由，包装器直接调本地实现。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:403"
-  },
-  {
-    "fact": "反向流方法生成 `__operit_core_route_push_` 加原方法名的推送辅助函数。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:414"
-  },
-  {
-    "fact": "对 `ReverseStream` 方法做值调用时返回 `REVERSE_STREAM_REQUIRES_PUSH` 错误，要求改走 Push 传输。",
+    "fact": "返回状态流的包装器用 `shouldRouteWatch` 与 `shouldUseLocalWatchSource` 决定走远端订阅还是本地源订阅。",
     "ref": "core/crates/node/route-macros/src/lib.rs:445"
   },
   {
+    "fact": "远端订阅经 `core_route_state_flow` 建立。",
+    "ref": "core/crates/node/route-macros/src/lib.rs:408"
+  },
+  {
+    "fact": "本地源订阅经 `core_route_state_flow_with_local_source` 建立，本地实现作为数据源传入。",
+    "ref": "core/crates/node/route-macros/src/lib.rs:423"
+  },
+  {
+    "fact": "异步调用包装器先问 `shouldRoute`，命中时经 `core_route_call_response` 发起远端调用并按声明的返回类型解码。",
+    "ref": "core/crates/node/route-macros/src/lib.rs:465"
+  },
+  {
+    "fact": "同步方法不走路由，包装器直接调本地实现。",
+    "ref": "core/crates/node/route-macros/src/lib.rs:474"
+  },
+  {
+    "fact": "反向流方法生成 `__operit_core_route_push_` 加原方法名的推送辅助函数。",
+    "ref": "core/crates/node/route-macros/src/lib.rs:485"
+  },
+  {
+    "fact": "对 `ReverseStream` 方法做值调用时返回 `REVERSE_STREAM_REQUIRES_PUSH` 错误，要求改走 Push 传输。",
+    "ref": "core/crates/node/route-macros/src/lib.rs:516"
+  },
+  {
     "fact": "被路由方法返回 owned future（impl Future + 'static）时，`expand_core_route` 改走 `expand_owned_core_route` 展开。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:241"
+    "ref": "core/crates/node/route-macros/src/lib.rs:312"
   },
   {
     "fact": "`expand_owned_core_route` 同步捕获路由操作，只暴露不依赖服务借用的 future。",
@@ -369,23 +369,23 @@
   },
   {
     "fact": "`operit_core_internal` 原样返回被注解项，只做内部方法标记。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:782"
+    "ref": "core/crates/node/route-macros/src/lib.rs:885"
   },
   {
     "fact": "`before_change_route` 标记在 Core 路由变更前立即调用的生命周期回调。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:788"
+    "ref": "core/crates/node/route-macros/src/lib.rs:891"
   },
   {
     "fact": "`after_change_route` 标记在 Core 路由到达目标后调用的生命周期回调。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:794"
+    "ref": "core/crates/node/route-macros/src/lib.rs:897"
   },
   {
     "fact": "unit 返回值编码为 `CoreValue::Null`。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:645"
+    "ref": "core/crates/node/route-macros/src/lib.rs:748"
   },
   {
     "fact": "成功时经 `to_core_value` 编码，失败时转为 `CoreLinkError::internal`。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:655"
+    "ref": "core/crates/node/route-macros/src/lib.rs:758"
   },
   {
     "fact": "peer-protocol.json 只剩 `revisions` 一项，sources 与 schemaRoots 已删除。",
@@ -396,19 +396,19 @@
     "ref": "core/peer-protocol.json:2"
   },
   {
-    "fact": "截至基线 5ef8a4e，最新修订为 version 49，hash 前缀 54f6d2e4。",
-    "ref": "core/peer-protocol.json:196"
+    "fact": "截至基线 c3ec99c，最新修订为 version 54，hash 前缀 1a622a46。",
+    "ref": "core/peer-protocol.json:212"
   },
   {
     "fact": "StateFlow 远端订阅失败时，生成的包装器以 panic 报错，而不是返回错误。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:345"
+    "ref": "core/crates/node/route-macros/src/lib.rs:416"
   },
   {
     "fact": "StateFlow 本地源订阅失败时，生成的包装器同样以 panic 报错。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:361"
+    "ref": "core/crates/node/route-macros/src/lib.rs:432"
   },
   {
     "fact": "远端调用响应解码失败时，`decode_core_call_response` 的结果经 expect 解包，失败即 panic。",
-    "ref": "core/crates/node/route-macros/src/lib.rs:750"
+    "ref": "core/crates/node/route-macros/src/lib.rs:853"
   }
 ]

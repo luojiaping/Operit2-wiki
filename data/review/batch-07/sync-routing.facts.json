@@ -81,7 +81,7 @@
   },
   {
     "fact": "每跳转发前重新检查 Space、目标成员资格与剩余跳数预算",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:738"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:742"
   },
   {
     "fact": "路由器用 Dijkstra 在未过期的有向链路测量上求活跃第一跳",
@@ -113,11 +113,11 @@
   },
   {
     "fact": "无合格路径时返回 `CORE_NODE_UNREACHABLE`，不凭成员关系凭空造边",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:790"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:794"
   },
   {
     "fact": "`routeTtl` 以 Space 成员数作为初始跳数预算",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1821"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1835"
   },
   {
     "fact": "Call、Watch、Push 转发时逐跳重新解析下一跳，失败的相邻设备会被排除后重试其他第一跳",
@@ -197,7 +197,7 @@
   },
   {
     "fact": "`nextActiveHopAvoiding` 排除上一跳与已失败相邻设备后解析下一跳",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:760"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:764"
   },
   {
     "fact": "Watch 生命周期在 Link 协议层区分为快照、打开与关闭三种请求",
@@ -225,11 +225,11 @@
   },
   {
     "fact": "持久同步先与直连配对对端交换 Space 投影，再枚举当前 Space 成员，对可达成员做同步",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:470"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:543"
   },
   {
     "fact": "多跳成员经路由路径参与持久同步，不要求与源设备直连配对",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:474"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:547"
   },
   {
     "fact": "拓扑记录同时含直连对端集合与链路广告，移除对端时其广告一并剪除",
@@ -252,67 +252,67 @@
     "ref": "core/crates/node/runtime/src/PeerSync.rs:25"
   },
   {
-    "fact": "PeerSyncMethod 枚举包含 SyncReadSnapshot、SyncReadCoverage、SyncRepairSnapshot、SyncOperationsSince、SyncApplyOperations、SyncBlobExists、SyncReadBlobChunk、SyncSendBlobs、SyncApplyImmediateBindingOperation、SyncPrepareChatFiles、SyncChatFileBoundary",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:36"
+    "fact": "PeerSyncMethod 枚举包含 SyncReadSnapshot、SyncReadCoverage、SyncRepairSnapshot、SyncStageInitialization、SyncOperationsSince、SyncApplyOperations、SyncBlobExists、SyncBlobOffsets、SyncReadBlobChunk、SyncSendBlobs、SyncApplyImmediateBindingOperation、SyncPrepareChatFiles、SyncChatFileBoundary",
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:38"
   },
   {
-    "fact": "PeerSyncMethod 的 requiresStorageProvider 对 SyncClock、SyncClockDigest、SyncOperationsSince、SyncApplyOperations、SyncBlobExists、SyncReadBlobChunk、SyncSendBlobs、SyncConsistency、SyncReadSnapshot、SyncReadCoverage、SyncRepairSnapshot、SyncRequest、SyncProgress、SyncPrepareChatFiles、SyncChatFileBoundary 返回 true",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:49"
+    "fact": "PeerSyncMethod 的 requiresStorageProvider 对 SyncClock、SyncClockDigest、SyncOperationsSince、SyncApplyOperations、SyncBlobExists、SyncBlobOffsets、SyncReadBlobChunk、SyncSendBlobs、SyncConsistency、SyncReadSnapshot、SyncReadCoverage、SyncRepairSnapshot、SyncStageInitialization、SyncRequest、SyncProgress、SyncPrepareChatFiles、SyncChatFileBoundary 返回 true",
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:51"
   },
   {
     "fact": "设备空间检查与即时执行绑定是控制面调用，不是复制持久业务数据的邀请",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:45"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:47"
   },
   {
     "fact": "PeerSyncMethod 的 request 用 NODE_SYNC_TARGET 与序列化后的方法名构建 CoreCallRequest",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:53"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:62"
   },
   {
     "fact": "PeerSyncMethod 的 fromRequest 校验确切的对端方法与类型化操作信封，未知方法以 PEER_SYNC_METHOD_DENIED 失败",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:65"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:74"
   },
   {
     "fact": "SyncApplyOperations 要求操作数组，参数无效时以 PEER_SYNC_INVALID_OPERATIONS 失败",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:78"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:79"
   },
   {
-    "fact": "SyncReadSnapshot 与 SyncReadCoverage 校验 ReadSnapshot 参数，SyncRepairSnapshot 校验 RepairSnapshot 参数，快照参数无效时以 PEER_SYNC_INVALID_SNAPSHOT 失败",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:94"
+    "fact": "SyncReadSnapshot 与 SyncReadCoverage 校验 ReadSnapshot 参数（Initialization 来源须校验初始化操作，coverage 不得带 superseded），SyncStageInitialization 校验 StageInitialization 参数，SyncRepairSnapshot 校验 RepairSnapshot 参数，快照参数无效时以 PEER_SYNC_INVALID_SNAPSHOT 失败",
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:95"
   },
   {
-    "fact": "ReadSnapshot 的字段为 owner 与 token，且该结构体用 deny_unknown_fields 拒绝未知字段",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:110"
+    "fact": "ReadSnapshot 的字段为 source（SnapshotSource）与 superseded（Option<RuntimeFileSyncReference>），且该结构体用 deny_unknown_fields 拒绝未知字段",
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:125"
   },
   {
     "fact": "RepairSnapshot 的字段为 owner、expected 与 reference，且该结构体用 deny_unknown_fields 拒绝未知字段",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:115"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:151"
   },
   {
     "fact": "ApplyOperations 的字段为 operations，类型为 `Vec<SyncOperation>`，且该结构体用 deny_unknown_fields 拒绝未知字段",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:120"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:156"
   },
   {
     "fact": "PeerSyncPushMethod 含 SyncReceiveBlob 与 SyncReceiveBlobs 两个变体",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:126"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:162"
   },
   {
     "fact": "PeerSyncPushMethod 的 fromRequest 只接受 syncReceiveBlob 与 syncReceiveBlobs 推送，其他推送方法以 PEER_SYNC_METHOD_DENIED 拒绝",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:132"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:168"
   },
   {
     "fact": "测试断言 PeerSyncMethod 经 request 与 fromRequest 往返后相等，且请求目标为 NODE_SYNC_TARGET",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:171"
-  },
-  {
-    "fact": "测试断言 startPairing 不是对端同步操作，PeerSyncMethod 的 fromRequest 对其返回错误",
     "ref": "core/crates/node/runtime/src/PeerSync.rs:207"
   },
   {
+    "fact": "测试断言 startPairing 不是对端同步操作，PeerSyncMethod 的 fromRequest 对其返回错误",
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:243"
+  },
+  {
     "fact": "测试断言 SyncApplyOperations 拒绝含 complete、forceApply、spaceMerge、firstJoin 的参数",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:212"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:248"
   },
   {
     "fact": "测试断言对端同步推送接受 syncReceiveBlob，startListening 被拒绝",
-    "ref": "core/crates/node/runtime/src/PeerSync.rs:228"
+    "ref": "core/crates/node/runtime/src/PeerSync.rs:264"
   }
 ]

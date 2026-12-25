@@ -13,23 +13,23 @@
   },
   {
     "fact": "Operit2 的 preview 版本形式为 `2.0.0-preview.1`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1851"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1844"
   },
   {
     "fact": "Operit2 的 rc 版本形式为 `2.0.0-rc.1`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1854"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1847"
   },
   {
     "fact": "Operit2 的 dev 版本形式为 `2.0.0-dev.20260619`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1856"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1849"
   },
   {
     "fact": "Git tag 使用同一版本号并加前导 `v`，例如 `v2.0.0-preview.1`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1707"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1700"
   },
   {
     "fact": "构建元数据被允许且不改变更新顺序，例如 `2.0.0+20260619.shaabcdef`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1839"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1832"
   },
   {
     "fact": "不得把构建元数据用作发布计数器，公开预览构建使用 prerelease 标识符。",
@@ -37,7 +37,7 @@
   },
   {
     "fact": "版本顺序为 `2.0.0-dev.20260619` < `2.0.0-preview.1` < `2.0.0-preview.2` < 2.0.0-rc.1 < `2.0.0`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1856"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1849"
   },
   {
     "fact": "相同 major、minor、patch 的 stable 版本比 prerelease 版本更新。",
@@ -69,11 +69,11 @@
   },
   {
     "fact": "首个公开 Operit2 预览版使用 `v2.0.0-preview.1`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1707"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1700"
   },
   {
     "fact": "首个 stable Operit2 发布使用 `v2.0.0`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1364"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1357"
   },
   {
     "fact": "全部发布包在扩展名之前紧跟完整发布版本（含 prerelease 标识符），命名模板为 `operit2-<product>-<platform>-<architecture>-<release-version>.<extension>`。",
@@ -136,7 +136,7 @@
     "ref": "tools/release/build_release.py:457"
   },
   {
-    "fact": "当前发布版本 2.0.0-rc.2 对应的 Flutter 平台版本为 `2.0.0+74`。",
+    "fact": "当前发布版本 2.0.0-rc.2 对应的 Flutter 平台版本为 `2.0.0+77`。",
     "ref": "apps/flutter/app/pubspec.yaml:19"
   },
   {
@@ -281,7 +281,7 @@
   },
   {
     "fact": "`cli update target` 显示当前桌面 CLI 的更新器目标。",
-    "ref": "apps/cli/src/cli/mod.rs:1793"
+    "ref": "apps/cli/src/cli/mod.rs:1803"
   },
   {
     "fact": "`cli update check 0.0.0-preview.0` 在不下载的情况下检查是否有 release 可用。",

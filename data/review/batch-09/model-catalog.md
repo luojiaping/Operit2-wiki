@@ -13,8 +13,8 @@ date: 2026-11-11
 - 目录分两个文件下载，存到本机节点本地运行时存储；首次使用时先读本地完整下载，缺失时用内置快照兜底。`core/crates/runtime/application/src/services/ModelCatalogService.rs:86`
 - `OPENAI_CODEX` 已有模型列表接口，先请求服务商远程模型列表；`MODEL_CATALOG_MODEL_ROWS` 手工维护行只作已知订阅模型的内置补充元数据。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:824` `core/crates/foundation/model/collects/ModelCatalog.rs:1`
 - 补充元数据不等于绕过目录：`ModelSpecResolver::new` 在构造时先要求完整目录，`OPENAI_CODEX` 抓取远程列表后不再以 `catalogModelIds` 补充目录模型。`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:816` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:825`
-- ModelSpecResolver 的 `new` 对非 `LOCAL_MODEL`、非 ToolPkg 动态供应商先要求完整目录。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:101`
-- 本地运行的模型不依赖此目录（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:105`
+- ModelSpecResolver 的 `new` 对非 `LOCAL_MODEL`、非 ToolPkg 动态供应商先要求完整目录。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:103`
+- 本地运行的模型不依赖此目录（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:107`
 
 ## AI 速览
 
@@ -42,7 +42,7 @@ date: 2026-11-11
 ### 数据来源
 
 - 服务商目录从 `https://models.dev/api.json` 下载，厂商目录从 `https://models.dev/models.json` 下载。`core/crates/runtime/application/src/services/ModelCatalogService.rs:20`
-- `api.json` 是各服务商的模型，`models.json` 是各厂商的模型，补充没有服务商列出、但账号可以调用的模型（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:279` `core/crates/foundation/model/src/ModelsDevCatalog.rs:344`
+- `api.json` 是各服务商的模型，`models.json` 是各厂商的模型，补充没有服务商列出、但账号可以调用的模型（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:282` `core/crates/foundation/model/src/ModelsDevCatalog.rs:355`
 - 两个目录文件下载后经 `ModelsDevCatalog::parse` 解析成在用目录。`core/crates/runtime/application/src/services/ModelCatalogService.rs:225`
 - 目录保存在设备本地 `runtime/cache/models_dev`，不参与 Space 同步（已由代码验证）。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:387`
 - 目录文件按 `RUNTIME_MODELS_DEV_CACHE_DIR_PATH` 加文件名寻址。`core/crates/runtime/application/src/services/ModelCatalogService.rs:327`
@@ -98,25 +98,25 @@ date: 2026-11-11
 
 ### 识别规则（已由代码验证）
 
-- 模型匹配在 `ModelsDevCatalog`，按顺序查找，先找到的生效（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:10` `core/crates/foundation/model/src/ModelsDevCatalog.rs:269`
-- 服务商自己在 models.dev 里的条目优先：服务商按接口地址对应到 models.dev 的 `api` 字段；models.dev 没有记录地址的官方服务商按服务商类型对应，只限接口地址在该厂商自己的服务器上（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:387`
-- 不分服务商按去掉 `/` 前缀的小写模型 ID 查找，上下文与能力取多数条目的说法，条目的 `canonical_model_id` 也算该模型的 ID（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:4` `core/crates/foundation/model/src/ModelsDevCatalog.rs:116`
-- `-pro-max` 与 `-pro`、`-mini`、:batch、`-2507` 等变体不会被当成同一个模型；价格只取对应服务商自己的条目，不使用其他服务商的价格（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:16` `core/crates/foundation/model/src/ModelsDevCatalog.rs:741` `core/crates/foundation/model/src/ModelsDevCatalog.rs:426`
-- 目录识别不了的模型使用添加时服务商列表自带的信息（`listed`，OpenRouter 的列表带价格、上下文与模态），再使用默认值（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:378` `core/crates/foundation/model/src/ModelCatalog.rs:42`
+- 模型匹配在 `ModelsDevCatalog`，按顺序查找，先找到的生效（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:11` `core/crates/foundation/model/src/ModelsDevCatalog.rs:270`
+- 服务商自己在 models.dev 里的条目优先：服务商按接口地址对应到 models.dev 的 `api` 字段；models.dev 没有记录地址的官方服务商按服务商类型对应，只限接口地址在该厂商自己的服务器上（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:399`
+- 不分服务商按去掉 `/` 前缀的小写模型 ID 查找，上下文与能力取多数条目的说法，条目的 `canonical_model_id` 也算该模型的 ID（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:4` `core/crates/foundation/model/src/ModelsDevCatalog.rs:117`
+- `-pro-max` 与 `-pro`、`-mini`、:batch、`-2507` 等变体不会被当成同一个模型；价格优先取对应服务商自己的条目，其次取添加时服务商列表价，两者都没有时才用模型厂商的原厂目录价跨渠道估算，不使用其他中转服务商的价格（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:17` `core/crates/foundation/model/src/ModelsDevCatalog.rs:762` `core/crates/foundation/model/src/ModelsDevCatalog.rs:438` `core/crates/foundation/model/src/ModelsDevCatalog.rs:455` `core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:391`
+- 目录识别不了的模型使用添加时服务商列表自带的信息（`listed`，OpenRouter 的列表带价格、上下文与模态），再使用默认值（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:380` `core/crates/foundation/model/src/ModelCatalog.rs:42`
 - 本机安装的本地模型不参与识别，按本地运行配置描述（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:7`
 
 ### 用户设置与目录（已由代码验证）
 
 - 模型配置里的 `*Override` 字段只保存用户改过的值，按字段区分；没改过的字段在读取时按目录计算，目录更新后已添加模型里用户没改过的字段跟着更新（已由代码验证）。`core/crates/foundation/model/src/ModelConfigData.rs:746`
-- 保存时和目录值相同的字段不会记为用户设置；上下文按整千 token 比较，因为设置页按整千显示（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:351`
+- 保存时和目录值相同的字段不会记为用户设置；上下文按整千 token 比较，因为设置页按整千显示（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:353`
 
 ### 思考档位（已由代码验证）
 
-- 模型能怎么思考取自 models.dev 条目的 `reasoning` 和 `reasoning_options`：一个开关、若干 effort 档位、一个 token 预算，或者都没有；厂商目录（`models.json`）不记录思考控制（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:563` `core/crates/foundation/model/src/ModelsDevCatalog.rs:279`
+- 模型能怎么思考取自 models.dev 条目的 `reasoning` 和 `reasoning_options`：一个开关、若干 effort 档位、一个 token 预算，或者都没有；厂商目录（`models.json`）不记录思考控制（已由代码验证）。`core/crates/foundation/model/src/ModelsDevCatalog.rs:584` `core/crates/foundation/model/src/ModelsDevCatalog.rs:282`
 - 思考档位统一成 `off`、`enabled`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`，界面在各种语言下都显示这些写法（已由代码验证）。`core/crates/command/core/src/commands/model.rs:726` `apps/flutter/app/lib/ui/common/ThinkingLevelText.dart:8`
-- 档位按模型保存为模型档案的 `thinkingLevel`；没设置过的模型沿用最近一次在任意模型上设置的档位，换成该模型最接近的一档（已由代码验证）。`core/crates/foundation/model/src/ModelConfigData.rs:772` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1726`
-- 目录没有或说得不对的模型，用户可自己描述为模型档案的 `thinkingOverride`，描述整体替换目录的说法（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:203`
-- 本机运行的本地模型由内置运行时处理，每个模型都可开关思考（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:205`
+- 档位按模型保存为模型档案的 `thinkingLevel`；没设置过的模型沿用最近一次在任意模型上设置的档位，换成该模型最接近的一档（已由代码验证）。`core/crates/foundation/model/src/ModelConfigData.rs:772` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1734`
+- 目录没有或说得不对的模型，用户可自己描述为模型档案的 `thinkingOverride`，描述整体替换目录的说法（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:205`
+- 本机运行的本地模型由内置运行时处理，每个模型都可开关思考（已由代码验证）。`core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs:207`
 - 命令行有 `operit2 model catalog-status`、`operit2 model catalog-refresh` 与 `operit2 model thinking <provider-id> <model-id> [档位]`（已由代码验证）。`core/crates/command/core/src/commands/model.rs:1264` `core/crates/command/core/src/commands/model.rs:489`
 - `provider-model-available-list` 的输出列出每个模型识别成的目录模型（已由代码验证）。`core/crates/command/core/src/commands/mod.rs:162` `core/crates/command/core/src/commands/model.rs:400`
 
@@ -169,13 +169,13 @@ date: 2026-11-11
 
 - `core/crates/runtime/application/src/services/ModelCatalogService.rs`（328 行）
 - `core/crates/foundation/model/collects/ModelCatalog.rs`（65 行）
-- `core/crates/foundation/model/src/ModelsDevCatalog.rs`（1150 行）
+- `core/crates/foundation/model/src/ModelsDevCatalog.rs`（1206 行）
 - `core/crates/foundation/model/src/ModelCatalog.rs`（502 行）
 - `core/crates/foundation/model/src/ModelConfigData.rs`（1064 行）
 - `core/crates/foundation/model/src/ModelThinking.rs`（402 行）
-- `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs`（4216 行）
-- `core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs`（404 行）
-- `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（790 行）
+- `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs`（4224 行）
+- `core/crates/runtime/application/src/data/preferences/ModelSpecResolver.rs`（453 行）
+- `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（792 行）
 - `core/crates/command/core/src/commands/model.rs`（1301 行）
 - `core/crates/command/core/src/commands/mod.rs`（185 行）
 - `apps/flutter/app/lib/ui/features/settings/model/ModelSettingsPanel.dart`（10096 行）

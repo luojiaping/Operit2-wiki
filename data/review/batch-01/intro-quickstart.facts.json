@@ -65,19 +65,19 @@
 },
 {
 "fact": "不带参数运行 operit2 默认进入 TUI",
-"ref": "README.md:180"
+"ref": "README.md:181"
 },
 {
 "fact": "Flutter App 从 apps/flutter/app 目录运行，fvm flutter run -d windows 中的 windows 只是示例设备名",
-"ref": "README.md:199"
+"ref": "README.md:200"
 },
 {
 "fact": "README 的 Web Access 开发步骤是单终端 fvm flutter run -d web-server，在 apps/flutter/app 运行并打开 http://127.0.0.1:4835",
-"ref": "README.md:207"
+"ref": "README.md:208"
 },
 {
 "fact": "README 的 Web Access 开发不再经过代理，没有 --upstream-port 与 4836 端口，开发服务器直接位于 http://127.0.0.1:4835",
-"ref": "README.md:207"
+"ref": "README.md:208"
 },
 {
 "fact": "operit2 cli link 的 usage 子命令清单是 discover、qr、pair、unpair、peers、prompts、listen、session、space、doctor、control、stream-probe、edge-call",
@@ -117,27 +117,27 @@
 },
 {
 "fact": "operit2 cli export snapshot <path> 导出快照",
-"ref": "apps/cli/src/cli/transfer.rs:53"
+"ref": "apps/cli/src/cli/transfer.rs:110"
 },
 {
 "fact": "operit2 cli backup create 等价于导出快照",
-"ref": "apps/cli/src/cli/transfer.rs:121"
+"ref": "apps/cli/src/cli/transfer.rs:184"
 },
 {
 "fact": "operit2 cli backup restore 导入快照",
-"ref": "apps/cli/src/cli/transfer.rs:122"
+"ref": "apps/cli/src/cli/transfer.rs:185"
 },
 {
 "fact": "operit2 cli backup inspect <snapshot-zip-path> 检查快照并打印格式版本、创建时间与文件清单",
-"ref": "apps/cli/src/cli/transfer.rs:123"
+"ref": "apps/cli/src/cli/transfer.rs:186"
 },
 {
 "fact": "operit2 cli backup inspect-operit1-snapshot 检查 Operit v1 快照",
-"ref": "apps/cli/src/cli/transfer.rs:146"
+"ref": "apps/cli/src/cli/transfer.rs:209"
 },
 {
 "fact": "不带参数运行 operit2 进入 TUI",
-"ref": "apps/cli/src/lib.rs:84"
+"ref": "apps/cli/src/lib.rs:85"
 },
 {
 "fact": "operit2 cli version 显示 CLI、Core 与 Link 版本",
@@ -149,7 +149,7 @@
 },
 {
 "fact": "发现查询 _operit-link._tcp.local.，不枚举 IP 地址",
-"ref": "core/crates/node/runtime/src/peer/discovery.rs:266"
+"ref": "core/crates/node/runtime/src/peer/discovery.rs:267"
 },
 {
 "fact": "默认监听配置绑定 0.0.0.0:0、传输方式为 HTTP 与 WebSocket、discoveryEnabled 开启，广播只在发现开启且有网络传输时进行",
@@ -157,7 +157,7 @@
 },
 {
 "fact": "TXT 元数据必须包含 nodeId、displayName 与 transports，不完整的广播会被拒绝并给出诊断",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1689"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1718"
 },
 {
 "fact": "添加设备面板手动扫描的发现超时是 5000 毫秒，之后每 5 秒后台刷新",
@@ -165,19 +165,19 @@
 },
 {
 "fact": "本地设备与已配对设备从添加设备候选中排除",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1672"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1701"
 },
 {
 "fact": "重连端点先用已发现地址排序，已保存地址作为后备追加",
-"ref": "core/crates/node/runtime/src/peer/discovery.rs:310"
+"ref": "core/crates/node/runtime/src/peer/discovery.rs:312"
 },
 {
 "fact": "认证成功后才把地址与传输方式提交到出站配对记录，未认证的发现地址不落盘",
-"ref": "core/crates/node/runtime/src/peer/discovery.rs:320"
+"ref": "core/crates/node/runtime/src/peer/discovery.rs:322"
 },
 {
 "fact": "并发的解除配对或凭证替换不会被进行中的连接撤销，配对已变化时认证端点提交被拒绝",
-"ref": "core/crates/node/runtime/src/peer/discovery.rs:324"
+"ref": "core/crates/node/runtime/src/peer/discovery.rs:326"
 },
 {
 "fact": "Windows、Linux、Android 与 OHOS 使用共享原生 mDNS 提供方",
@@ -257,7 +257,7 @@
 },
 {
 "fact": "发现过滤日志记录本地、已配对、无效与候选四类总数",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1717"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1746"
 },
 {
 "fact": "ModelConfigManager 的模型配置 store 由 preferenceStore 创建",
@@ -269,7 +269,7 @@
 },
 {
 "fact": "writeProvider 把整个 ProviderProfile 以 provider_<id> 为键写入同步偏好",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2154"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2162"
 },
 {
 "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
@@ -277,15 +277,15 @@
 },
 {
 "fact": "PreferencesDataStore::newWithStorage 创建 Space 偏好 store",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2306"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2301"
 },
 {
 "fact": "newSpaceWithResolvedPath 构建一个同步偏好 store",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2328"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2323"
 },
 {
 "fact": "同步偏好 store 按存储路径生成 PreferencesSyncDescriptor",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2337"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2332"
 },
 {
 "fact": "print_connection_qr 打印二维码与连接码",
@@ -349,6 +349,6 @@
 },
 {
 "fact": "Flutter 扫码确认提示 `peerQrConfirmJoinHint` 写明确认后直接连接并提交加入，无需输入配对码",
-"ref": "apps/flutter/app/lib/l10n/app_zh.arb:3007"
+"ref": "apps/flutter/app/lib/l10n/app_zh.arb:3048"
 }
 ]

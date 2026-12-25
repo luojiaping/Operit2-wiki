@@ -65,7 +65,7 @@ sharedCoreCommandRuntime 返回的副本不持有 extensionChanges 与 hostRunti
 onCreate 先以 runtimeStorageHost 调用 `NodeIdentityReplacement::complete` 完成已暂存的节点身份替换（缺运行时存储或完成失败即返回错误中断启动），再记录 appStartupTimeMs（`core/crates/runtime/application/src/core/application/OperitApplication.rs:310`）。
 runtimeStorageHost 存在时，onCreate 调用 PreferenceSpaceMerge::prepareLayout 准备偏好布局，失败时只记错误日志不中断启动（`core/crates/runtime/application/src/core/application/OperitApplication.rs:316`）。
 onCreate 先配置 OpenMP 环境，再确保 cleanOnExitPath 临时目录存在并调用 FileCache::onStartup 回收缓存；目录确保失败返回错误中断启动，缓存回收失败只记警告不中断启动（`core/crates/runtime/application/src/core/application/OperitApplication.rs:323`）。
-cleanOnExitFiles 已删除，其启动清理职责由 cleanOnExitPath 确保持久化容量受管临时目录存在与 FileCache::onStartup 在启动时按预算回收缓存承接（新旧对照：旧 cleanOnExitFiles 启动时清空 clean_on_exit，新机制保留缓存至启动再回收）（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1051`）。
+cleanOnExitFiles 已删除，其启动清理职责由 cleanOnExitPath 确保持久化容量受管临时目录存在与 FileCache::onStartup 在启动时按预算回收缓存承接（新旧对照：旧 cleanOnExitFiles 启动时清空 clean_on_exit，新机制保留缓存至启动再回收）（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1065`）。
 onCreate 依次初始化 WorkManager、AIMessageManager、JSON 序列化器、应用语言与 Android 权限偏好（`core/crates/runtime/application/src/core/application/OperitApplication.rs:332`）。
 onCreate 打开 AppDatabase、迁移主题外观并预加载数据库（`core/crates/runtime/application/src/core/application/OperitApplication.rs:335`）。
 onCreate 调用 toolHandler.registerDefaultTools 注册默认工具（`core/crates/runtime/application/src/core/application/OperitApplication.rs:358`）。
@@ -84,7 +84,7 @@ ingestRuntimeEvent 把一个归一化 Host 事件交给 RuntimeEventIngressServi
 
 CORE_VERSION 是编译进 runtime crate 的 Cargo 包版本，定义为 env!("CARGO_PKG_VERSION")（`core/crates/runtime/application/src/lib.rs:11`）。
 CORE_VERSION 的文档注释写明其用途是供 CoreNode 兼容检查使用（`core/crates/runtime/application/src/lib.rs:10`）。
-coreVersion 返回编译进 runtime crate 的 CORE_VERSION（`core/crates/runtime/application/src/core/application/OperitApplication.rs:979`）。
+coreVersion 返回编译进 runtime crate 的 CORE_VERSION（`core/crates/runtime/application/src/core/application/OperitApplication.rs:993`）。
 兼容检查的实现不在本页 seed 内，检查逻辑在节点运行时侧，见 [[core-node-runtime|节点——节点运行时]]。
 application crate 的 lib.rs 声明 R、core、data、plugins、services、ui 六个顶层模块（`core/crates/runtime/application/src/lib.rs:4`）。
 lib.rs 把 AIMessageManager 与 EnhancedAIService 重导出到 crate 根（`core/crates/runtime/application/src/lib.rs:12`）。
@@ -100,10 +100,10 @@ dispatchPluginLoading 在缺少 hostRuntimeTaskSchedulerHost 时把 readiness �
 插件启动任务用 MCPStarter::startAllDeployedPluginsWithTimeout 启动已部署插件，超时秒数取自 ApiPreferences::getMcpStartupTimeoutSeconds（`core/crates/runtime/application/src/core/application/OperitApplication.rs:524`）。
 pluginLoadingProgressFlow 返回包与插件加载进度流（`core/crates/runtime/application/src/core/application/OperitApplication.rs:548`）。
 skipPluginLoading 隐藏加载遮罩但不停止加载会话（`core/crates/runtime/application/src/core/application/OperitApplication.rs:554`）。
-packageManager 返回工具处理器拥有的共享包管理器（`core/crates/runtime/application/src/core/application/OperitApplication.rs:718`）。
-active_package_names 返回本应用运行时中启用的包名（`core/crates/runtime/application/src/core/application/OperitApplication.rs:754`）。
+packageManager 返回工具处理器拥有的共享包管理器（`core/crates/runtime/application/src/core/application/OperitApplication.rs:732`）。
+active_package_names 返回本应用运行时中启用的包名（`core/crates/runtime/application/src/core/application/OperitApplication.rs:768`）。
 mcpRepository 用本运行时 Host 与工具支持创建 MCPRepository（`core/crates/runtime/application/src/core/application/OperitApplication.rs:571`）。
-skillRepository 用本运行时 Host 与工具支持创建 SkillRepository（`core/crates/runtime/application/src/core/application/OperitApplication.rs:624`）。
+skillRepository 用本运行时 Host 与工具支持创建 SkillRepository（`core/crates/runtime/application/src/core/application/OperitApplication.rs:638`）。
 包工具与 MCP 工具的执行与管理见 [[core-tool-packages-mcp|工具包与 MCP 运行时]]。
 
 ### 聊天发送：AIMessageManager::sendMessage
@@ -123,7 +123,7 @@ resume 为 true 时 sendMessage 调用 EnhancedAIService::resume，否则调用 
 Provider 返回流后先登记到操作记录，未登记成功时关闭流并返回 RequestCancelled（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:521`）。
 响应清理以 ai-message-manager-response-cleanup 为名提交给 Host 任务调度器，收完流后结束操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:529`）。
 清理任务提交失败时取消本次操作并返回 RequestFailed（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:539`）。
-test_model_connection 使用 providerRuntimeContext 测试一个模型连接（`core/crates/runtime/application/src/core/application/OperitApplication.rs:827`）。
+test_model_connection 使用 providerRuntimeContext 测试一个模型连接（`core/crates/runtime/application/src/core/application/OperitApplication.rs:841`）。
 
 ### 用户消息内容：buildUserMessageContent
 
@@ -131,127 +131,127 @@ buildUserMessageContent 先经 InputProcessor::process_user_input 处理用户�
 buildUserMessageContent 在 proxySenderName 非空且正文不含 proxy_sender 标记时追加 proxy_sender 标签（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:270`）。
 buildUserMessageContent 在 workspacePath 非空且正文不含 workspace_attachment 标记时追加 workspace_attachment 标签（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:289`）。
 buildUserMessageContent 经 buildReplyTag 为回复消息生成 reply 标签（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:277`）。
-buildReplyTag 把回复内容截断到 100 字符并加省略号（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:790`）。
+buildReplyTag 把回复内容截断到 100 字符并加省略号（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:787`）。
 buildUserMessageContent 过滤掉空白部分后用空格连接成最终内容（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:317`）。
 buildRecordedUserMessageContent 只序列化原始用户输入，不选参与者、不调模型、不改写已提交文本（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:325`）。
 
 ### 附件标记：buildAttachmentTag
 
-buildAttachmentTag 对同步附件用 nodeId 拼 `VfsPath::nodePath` 地址，经 `localFilePath` 解析本机副本路径（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:839`）。
-非本节点附件直接返回普通 attachment 标签，不读文件 Host（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:844`）。
-直接图片附件失败时记错误日志并回退为普通附件，不中止整次发送（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:867`）。
-直接音频附件经 buildDirectMediaAttachmentTag 生成媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:880`）。
-直接视频附件经 buildDirectMediaAttachmentTag 生成媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:888`）。
-直接图片附件注册要求 VFS，读不到字节或文件为空时报错；经 fileResource 与 FileSource::readBytes 读取（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:924`）。
-图片池返回 imageId 为 error 时直接图片附件注册失败（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:933`）。
-附件属性含 id、filename、type，nodeId 非空时加 node_id（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1001`）。
-工具路径以 /app/、/operitapp/、/mnt/、/virtual/ 开头时附件属性加 path，fileSize 大于 0 时加 size（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1013`）。
+buildAttachmentTag 对同步附件用 nodeId 拼 `VfsPath::nodePath` 地址，经 `localFilePath` 解析本机副本路径（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:836`）。
+非本节点附件直接返回普通 attachment 标签，不读文件 Host（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:841`）。
+直接图片附件失败时记错误日志并回退为普通附件，不中止整次发送（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:864`）。
+直接音频附件经 buildDirectMediaAttachmentTag 生成媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:877`）。
+直接视频附件经 buildDirectMediaAttachmentTag 生成媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:885`）。
+直接图片附件注册要求 VFS，读不到字节或文件为空时报错；经 fileResource 与 FileSource::readBytes 读取（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:921`）。
+图片池返回 imageId 为 error 时直接图片附件注册失败（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:930`）。
+附件属性含 id、filename、type，nodeId 非空时加 node_id（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:998`）。
+工具路径以 /app/、/operitapp/、/mnt/、/virtual/ 开头时附件属性加 path，fileSize 大于 0 时加 size（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1010`）。
 
 ### 历史投影与摘要
 
-getMemoryFromMessages 从最后一条 summary 消息起取相关消息，无 summary 时取全部消息（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:713`）。
-getMemoryFromMessages 把 sender 为 summary 的消息转为 SUMMARY 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:755`）。
-labelUserMessages 开启时，getMemoryFromMessages 给用户消息加 [From user] 前缀（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:750`）。
-isolateParticipants 开启时，getMemoryFromMessages 按持久化参与者 id 区分己方与他人消息，他人发言转为 [From role: 名字] 的用户回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:728`）。
-isolateParticipants 开启时，AI 消息缺持久化作者或缺展示身份时 getMemoryFromMessages 返回错误（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:726`）。
+getMemoryFromMessages 从最后一条 summary 消息起取相关消息，无 summary 时取全部消息（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:710`）。
+getMemoryFromMessages 把 sender 为 summary 的消息转为 SUMMARY 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:752`）。
+labelUserMessages 开启时，getMemoryFromMessages 给用户消息加 [From user] 前缀（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:747`）。
+isolateParticipants 开启时，getMemoryFromMessages 按持久化参与者 id 区分己方与他人消息，他人发言转为 [From role: 名字] 的用户回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:725`）。
+isolateParticipants 开启时，AI 消息缺持久化作者或缺展示身份时 getMemoryFromMessages 返回错误（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:723`）。
 applyConfigurationIdentity 给 sender 为 ai 的消息写入 host.chat.identity（配置档案名与头像 URI），其余 sender 移除该键（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:216`）。
 applyConfigurationIdentity 在 extensionOwner 键下写入 participantId（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:227`）。
-assistantPromptTurnsFromParts 把消息的规范 parts 原样装入单个 ASSISTANT 回合，不再转成文本协议（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785`）。
-ToolCall 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_CALL 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785`）。
-ToolResult 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_RESULT 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:785`）。
-shouldGenerateSummary 要求开启摘要、maxTokens 大于 0 且当前 token 占比达到 tokenUsageThreshold（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:707`）。
+assistantPromptTurnsFromParts 把消息的规范 parts 原样装入单个 ASSISTANT 回合，不再转成文本协议（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:782`）。
+ToolCall 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_CALL 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:782`）。
+ToolResult 部分保留在同一 ASSISTANT 回合的 parts 中，不再拆为 TOOL_RESULT 回合（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:782`）。
+shouldGenerateSummary 要求开启摘要、maxTokens 大于 0 且当前 token 占比达到 tokenUsageThreshold（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:704`）。
 summarizeMemory 的待汇总集只取上一次 summary 之后的用户与 AI 消息（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:563`）。
 待汇总消息为空时 summarizeMemory 返回 Ok(None)（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:600`）。
-summarizeMemory 在 autoContinue 为 true 时在摘要后追加中文继续句（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:635`）。
-摘要消息的输入/输出 token 取自生成摘要返回的 usage（input/output/cached_input）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:651`）。
-summarizeMemory 返回 sender 为 summary 的 ChatMessage（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:643`）。
+summarizeMemory 把摘要正文与对话回顾拆为 `summary-body` 与 `summary-review` 两个 part，autoContinue 为 true 时在回顾 part 后追加中文继续句（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:635`）。
+摘要消息的输入/输出 token 取自生成摘要返回的 usage（input/output/cached_input）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:646`）。
+summarizeMemory 返回 sender 为 summary 的 ChatMessage（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:642`）。
 对话回顾条目上限为 100 条，其中头部保留 30 条（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:41`）。
-appendConversationReview 把对话回顾上限控制在 100 条：超限时保留前 30 条与后 70 条，中间省略并注明条数（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1158`）。
-cleanSummarySourceMessage 对 AI 消息经 condenseAssistantMessageForReview 取回顾文本（空结果返回空串），对其他消息去掉 memory 标签块与媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1194`）。
-condenseAssistantMessageForReview 丢弃 Thinking 部分（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1230`）。
-condenseAssistantMessageForReview 超过 25 段时只保留前 12 段与后 10 段并注明省略段数（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1230`）。
-calculateStableContextWindow 委托 calculateStableContextWindowWithBreakdown 估算窗口，该方法经 getMemoryFromMessages 生成记忆后调用 estimateRequestWindowFromMemoryWithBreakdown（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:663`）。
+appendConversationReview 把对话回顾上限控制在 100 条：超限时保留前 30 条与后 70 条，中间省略并注明条数（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1155`）。
+cleanSummarySourceMessage 对 AI 消息经 condenseAssistantMessageForReview 取回顾文本（空结果返回空串），对其他消息去掉 memory 标签块与媒体链接（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1191`）。
+condenseAssistantMessageForReview 丢弃 Thinking 部分（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1227`）。
+condenseAssistantMessageForReview 超过 25 段时只保留前 12 段与后 10 段并注明省略段数（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1227`）。
+calculateStableContextWindow 委托 calculateStableContextWindowWithBreakdown 估算窗口，该方法经 getMemoryFromMessages 生成记忆后调用 estimateRequestWindowFromMemoryWithBreakdown（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:658`）。
 
 ### 取消
 
-cancelCurrentOperation 取消最近活跃聊天的操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1071`）。
-cancelOperation 把空 chatId 当作默认聊天键（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1080`）。
-cancelOperationForId 先从注册表取走操作，无操作时直接返回 Ok（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1085`）。
-取消时立即调用 cancellationToken.cancel()（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1098`）。
-取消时关闭 operation.responseStream（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1112`）。
-取消最后调用 enhancedAiService.cancelConversation 并返回其结果（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1114`）。
-cancelAllOperations 快照当前全部操作并逐个按 id 取消（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1130`）。
-cancelAllOperations 把各聊天的取消错误用分号连接后返回（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1135`）。
+cancelCurrentOperation 取消最近活跃聊天的操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1068`）。
+cancelOperation 把空 chatId 当作默认聊天键（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1077`）。
+cancelOperationForId 先从注册表取走操作，无操作时直接返回 Ok（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1082`）。
+取消时立即调用 cancellationToken.cancel()（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1095`）。
+取消时关闭 operation.responseStream（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1109`）。
+取消最后调用 enhancedAiService.cancelConversation 并返回其结果（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1111`）。
+cancelAllOperations 快照当前全部操作并逐个按 id 取消（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1127`）。
+cancelAllOperations 把各聊天的取消错误用分号连接后返回（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1132`）。
 
 ### 同步入口
 
-syncClock 返回同步回执与 stateSummary 摘要（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1115`）。
-syncClock 还返回待处理操作数与 id、待传 blob 与错误列表，并经 chatMessageSync.advertise 附带可复用的聊天消息基线哈希 chatMessageBases（无可复用基线时不附带）（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1116`）。
-syncClockDigest 返回同步摘要（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1166`）。
-syncOperationsSince 从 clock JSON 读取 includeProgress 标志、经 chatMessageSync.peerBases 取对端聊天消息基线并校验 receipt，聊天域操作导出时经 chatMessageSync.export 在有匹配基线时把未变或纯追加的 part 压成 delta（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1188`）。
-syncApplyOperations 先经 RuntimeFileSyncStore 把文件类操作水合为原始操作，聊天域操作再经 chatMessageSync.restore 还原 part delta，失败的记入 errors 与 failedOperationIds（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1223`）。
+syncClock 返回同步回执与 stateSummary 摘要（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1133`）。
+syncClock 还返回待处理操作数与 id、待传 blob 与错误列表，并经 chatMessageSync.advertise 附带可复用的聊天消息基线哈希 chatMessageBases（无可复用基线时不附带）（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1134`）。
+syncClockDigest 返回同步摘要（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1208`）。
+syncOperationsSince 从 clock JSON 读取 includeProgress 标志、经 chatMessageSync.peerBases 取对端聊天消息基线并校验 receipt，聊天域操作导出时经 chatMessageSync.export 在有匹配基线时把未变或纯追加的 part 压成 delta（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1231`）。
+syncApplyOperations 先经 RuntimeFileSyncStore 把文件类操作水合为原始操作，聊天域操作再经 chatMessageSync.restore 还原 part delta，失败的记入 errors 与 failedOperationIds（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1270`）。
 syncApplyOperations 把操作接收进 journal 后应用待处理操作（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1233`）。
-syncApplyOperations 应用后先经 chatMessageSync.committed 更新聊天消息基线记录，再发布已应用变更（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1256`）。
-syncApplyImmediateBindingOperation 对单个路由传输的 Binding 操作直接应用，不移动持久同步时钟（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1273`）。
-dispatchSynchronizedChatChanges 对有活跃本地流的聊天跳过刷新（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1312`）。
+syncApplyOperations 应用后先经 chatMessageSync.committed 更新聊天消息基线记录，再发布已应用变更（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1305`）。
+syncApplyImmediateBindingOperation 对单个路由传输的 Binding 操作直接应用，不移动持久同步时钟（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1322`）。
+dispatchSynchronizedChatChanges 对有活跃本地流的聊天跳过刷新（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1368`）。
 dispatchSynchronizedChatChanges 对无活跃本地流的聊天调用 refreshChatMessagesFromPersistence 刷新（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1330`）。
-dispatchSynchronizedChatChanges 在缺少任务调度 Host 时返回错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1317`）。
-syncBlobExists 检查本地 blob 是否存在而不读内容，保留各文件的独立失败（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1341`）。
-syncReadBlobChunk 读取一个有界同步 blob 分块供传给另一 CoreNode（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1350`）。
-runtimeSyncOperationStore 用 RUNTIME_SYNC_DIR_PATH 创建本应用实例拥有的持久同步操作存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1428`）。
-runtimeBindingStore 创建本应用实例拥有的 Binding 存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1440`）。
-runtimeNetworkControlStore 创建本应用实例拥有的同步 Space 授权与控制存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1449`）。
-runtimeFileSyncStore 创建本应用实例拥有的内容寻址运行时文件存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1472`）。
-pluginSqliteHost 要求已注册的运行时 SQLite Host，用于插件存储同步（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1484`）。
-applyNonPreferenceSyncOperation 只处理 RUNTIME_FILE_SYNC_DOMAIN 下 file 实体的 upsert 与 delete 操作（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1501`）。
-applyNonPreferenceSyncOperation 对其他域、实体或操作返回 unsupported sync operation 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1519`）。
-synchronizationDataset 按域解析数据集：聊天走 synchronizedChatId，插件存储走 PluginStorage::syncDatasetPath，网络控制走 spaceId，其余用 (entityType, entityId)（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1526`）。
-synchronizedChatId 只在 CHAT_SYNC_DOMAIN 下返回聊天 id；message 实体按冒号切分出聊天 id（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1537`）。
+dispatchSynchronizedChatChanges 在缺少任务调度 Host 时返回错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1373`）。
+syncBlobExists 检查本地 blob 是否存在而不读内容，保留各文件的独立失败（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1404`）。
+syncReadBlobChunk 读取一个有界同步 blob 分块供传给另一 CoreNode（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1421`）。
+runtimeSyncOperationStore 用 RUNTIME_SYNC_DIR_PATH 创建本应用实例拥有的持久同步操作存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1499`）。
+runtimeBindingStore 创建本应用实例拥有的 Binding 存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1511`）。
+runtimeNetworkControlStore 创建本应用实例拥有的同步 Space 授权与控制存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1520`）。
+runtimeFileSyncStore 创建本应用实例拥有的内容寻址运行时文件存储（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1543`）。
+pluginSqliteHost 要求已注册的运行时 SQLite Host，用于插件存储同步（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1555`）。
+applyNonPreferenceSyncOperation 处理 RUNTIME_FILE_SYNC_DOMAIN 下 file 实体的 upsert 与 delete 操作，并把 USAGE_SYNC_DOMAIN 操作交给 applySyncedUsageReset 应用用量重置（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1572`）。
+applyNonPreferenceSyncOperation 对其他域、实体或操作返回 unsupported sync operation 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1590`）。
+synchronizationDataset 按域解析数据集：聊天走 synchronizedChatId，插件存储走 PluginStorage::syncDatasetPath，网络控制走 spaceId，其余用 (entityType, entityId)（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1597`）。
+synchronizedChatId 只在 CHAT_SYNC_DOMAIN 下返回聊天 id；message 实体按冒号切分出聊天 id（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1608`）。
 
 ### 扩展、市场与主题预览
 
-getExtensionCatalogSnapshot 返回一份归一化本地扩展目录快照（`core/crates/runtime/application/src/core/application/OperitApplication.rs:637`）。
+getExtensionCatalogSnapshot 返回一份归一化本地扩展目录快照（`core/crates/runtime/application/src/core/application/OperitApplication.rs:651`）。
 getExtensionScopes 按 kind 分 package 与 skill 等类别处理（`core/crates/runtime/application/src/core/application/ExtensionCatalogSupport.rs:493`）。
 getExtensionScopes 对 package、skill、mcp、a2a 之外的 kind 返回 Unknown extension kind 错误（`core/crates/runtime/application/src/core/application/ExtensionCatalogSupport.rs:509`）。
-extensionCatalogRevisionFlow 观测本地操作与设备空间同步带来的扩展目录变更（`core/crates/runtime/application/src/core/application/OperitApplication.rs:630`）。
-checkExtensionCatalogUpdates 把已安装市场条目与最新发布版本对照检查（`core/crates/runtime/application/src/core/application/OperitApplication.rs:645`）。
-deleteExtensionCatalogDiagnostic 在重新设计的卡片确认后删除一条包管理器诊断（`core/crates/runtime/application/src/core/application/OperitApplication.rs:654`）。
-inputMenuToggleBridge 创建由本应用工具包运行时支撑的输入菜单桥（`core/crates/runtime/application/src/core/application/OperitApplication.rs:697`）。
-chatComposerSlotBridge 创建由 Host 组合的聊天输入框槽位桥（`core/crates/runtime/application/src/core/application/OperitApplication.rs:703`）。
-themeConfigManager 在缺少 RuntimeStorageHost 时返回错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:710`）。
+extensionCatalogRevisionFlow 观测本地操作与设备空间同步带来的扩展目录变更（`core/crates/runtime/application/src/core/application/OperitApplication.rs:644`）。
+checkExtensionCatalogUpdates 把已安装市场条目与最新发布版本对照检查（`core/crates/runtime/application/src/core/application/OperitApplication.rs:659`）。
+deleteExtensionCatalogDiagnostic 在重新设计的卡片确认后删除一条包管理器诊断（`core/crates/runtime/application/src/core/application/OperitApplication.rs:668`）。
+inputMenuToggleBridge 创建由本应用工具包运行时支撑的输入菜单桥（`core/crates/runtime/application/src/core/application/OperitApplication.rs:711`）。
+chatComposerSlotBridge 创建由 Host 组合的聊天输入框槽位桥（`core/crates/runtime/application/src/core/application/OperitApplication.rs:717`）。
+themeConfigManager 在缺少 RuntimeStorageHost 时返回错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:724`）。
 importA2AConfig 把可移植 A2A 连接定义导入扩展与包注册表（`core/crates/runtime/application/src/core/application/OperitApplication.rs:577`）。
 getA2AConfig 读取已保存的连接清单供编辑或导出（`core/crates/runtime/application/src/core/application/OperitApplication.rs:585`）。
 discoverA2AAgent 在用户保存连接前获取并校验 Agent Card（`core/crates/runtime/application/src/core/application/OperitApplication.rs:592`）。
-setA2AEnabled 通过规范的归属记录启用或禁用已安装的 A2A 包（`core/crates/runtime/application/src/core/application/OperitApplication.rs:600`）。
-deleteA2A 删除 A2A 安装并移除其包工具（`core/crates/runtime/application/src/core/application/OperitApplication.rs:608`）。
+setA2AEnabled 通过规范的归属记录启用或禁用已安装的 A2A 包（`core/crates/runtime/application/src/core/application/OperitApplication.rs:606`）。
+deleteA2A 删除 A2A 安装并移除其包工具（`core/crates/runtime/application/src/core/application/OperitApplication.rs:614`）。
 invokeA2A 执行已安装包的工具所用的同一批 A2A 操作（`core/crates/runtime/application/src/core/application/OperitApplication.rs:616`）。
-getInstalledMarketVersions 返回仍已安装插件的市场条目与版本标记（`core/crates/runtime/application/src/core/application/OperitApplication.rs:737`）。
-installMarketEntry 安装市场条目并把成功安装的版本持久化进 Core（`core/crates/runtime/application/src/core/application/OperitApplication.rs:743`）。
+getInstalledMarketVersions 返回仍已安装插件的市场条目与版本标记（`core/crates/runtime/application/src/core/application/OperitApplication.rs:751`）。
+installMarketEntry 安装市场条目并把成功安装的版本持久化进 Core（`core/crates/runtime/application/src/core/application/OperitApplication.rs:757`）。
 installMarketArtifact 拒绝含 / 或 \ 或不是纯文件名的文件名（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:190`）。
 installMarketArtifact 要求 SHA-256 为 64 位十六进制字符，输入先统一转小写再校验（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:196`）。
 installMarketArtifact 先调用 prepareMarketArtifactDownload 准备下载目标（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:201`）。
 installMarketArtifact 下载产物文件后以归一化 SHA-256 登记产物文件（`core/crates/runtime/application/src/core/application/MarketInstallSupport.rs:206`）。
-checkApplicationUpdate 使用 ApplicationUpdateManager 与 systemOperationHost 检查应用更新（`core/crates/runtime/application/src/core/application/OperitApplication.rs:900`）。
-applicationUpdateProgressFlow 观测 Host 下载进度而不暴露 URL 或原生文件路径（`core/crates/runtime/application/src/core/application/OperitApplication.rs:909`）。
-downloadApplicationUpdate 下载选定版本并返回不透明原生回执（`core/crates/runtime/application/src/core/application/OperitApplication.rs:919`）。
-installApplicationUpdate 在 Core 内解析回执并经本地 Host 准备安装（`core/crates/runtime/application/src/core/application/OperitApplication.rs:968`）。
+checkApplicationUpdate 使用 ApplicationUpdateManager 与 systemOperationHost 检查应用更新（`core/crates/runtime/application/src/core/application/OperitApplication.rs:914`）。
+applicationUpdateProgressFlow 观测 Host 下载进度而不暴露 URL 或原生文件路径（`core/crates/runtime/application/src/core/application/OperitApplication.rs:923`）。
+downloadApplicationUpdate 下载选定版本并返回不透明原生回执（`core/crates/runtime/application/src/core/application/OperitApplication.rs:933`）。
+installApplicationUpdate 在 Core 内解析回执并经本地 Host 准备安装（`core/crates/runtime/application/src/core/application/OperitApplication.rs:982`）。
 ThemePreviewAsset 是只交给预览界面的内存资产，不是库记录，预览 API 从不写入它（`core/crates/runtime/application/src/core/application/OperitApplication.rs:83`）。
 ThemePreviewAsset 的 bytes 经 serde_bytes 以 MessagePack 二进制穿越 CoreLink 边界（`core/crates/runtime/application/src/core/application/OperitApplication.rs:85`）。
 ThemePreviewReceipt 携带校验回执、theme_id、version、theme_json 与 assets，不带选择或持久化结果（`core/crates/runtime/application/src/core/application/OperitApplication.rs:93`）。
-previewThemeArchive 只把 preview.png 与 assets/ 下的文件收进预览资产（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1374`）。
-previewToolPkgTheme 要求模板由该 ToolPkg 声明，否则返回 Theme template is not declared by this ToolPkg 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1407`）。
-validateThemeArchive 在归档中按 theme_id 查找模板，找不到时返回 Selected theme template is not declared by this ToolPkg 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1423`）。
-单元测试 preview_asset_bytes_use_messagepack_binary 校验主题预览资产可转为 CoreValue 映射（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1584`）。
-该测试断言 bytes 字段转为 CoreValue::Bytes（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1593`）。
+previewThemeArchive 只把 preview.png 与 assets/ 下的文件收进预览资产（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1445`）。
+previewToolPkgTheme 要求模板由该 ToolPkg 声明，否则返回 Theme template is not declared by this ToolPkg 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1478`）。
+validateThemeArchive 在归档中按 theme_id 查找模板，找不到时返回 Selected theme template is not declared by this ToolPkg 错误（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1494`）。
+单元测试 preview_asset_bytes_use_messagepack_binary 校验主题预览资产可转为 CoreValue 映射（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1655`）。
+该测试断言 bytes 字段转为 CoreValue::Bytes（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1664`）。
 
 ### 日志与目录
 
-logEntries 与 logText 分别返回内存中的应用日志条目与日志文件文本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:985`）。
-packageLogText 返回包管理器日志文件文本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:997`）。
-logFilePath 与 packageLogFilePath 返回两个日志文件路径（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1003`）。
-operitRootPath 返回用户可见的 Operit 根目录路径并确保目录存在（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1015`）。
-exportsPath 返回导出用户产物的目录路径并确保目录存在（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1023`）。
-cleanOnExitPath 返回持久化、容量受管的临时文件目录路径并确保目录存在（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1051`）。
+logEntries 与 logText 分别返回内存中的应用日志条目与日志文件文本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:999`）。
+packageLogText 返回包管理器日志文件文本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1011`）。
+logFilePath 与 packageLogFilePath 返回两个日志文件路径（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1017`）。
+operitRootPath 返回用户可见的 Operit 根目录路径并确保目录存在（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1029`）。
+exportsPath 返回导出用户产物的目录路径并确保目录存在（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1037`）。
+cleanOnExitPath 返回持久化、容量受管的临时文件目录路径并确保目录存在（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1065`）。
 messageTimingNow 记录当前毫秒时间戳（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:192`）。
 logMessageTiming 按“阶段 耗时=Nms”记录阶段耗时（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:205`）。
 
@@ -261,7 +261,7 @@ logMessageTiming 按“阶段 耗时=Nms”记录阶段耗时（`core/crates/run
 - newWithContext(HostManager) — 安装 Host 默认值并组装服务的主入口（`core/crates/runtime/application/src/core/application/OperitApplication.rs:138`）。
 - onCreate() — 启动入口：初始化存储、工具、插件与运行时事件（`core/crates/runtime/application/src/core/application/OperitApplication.rs:310`）。
 - CORE_VERSION — 编译进 runtime crate 的 Cargo 包版本（`core/crates/runtime/application/src/lib.rs:11`）。
-- coreVersion() — 返回 CORE_VERSION（`core/crates/runtime/application/src/core/application/OperitApplication.rs:979`）。
+- coreVersion() — 返回 CORE_VERSION（`core/crates/runtime/application/src/core/application/OperitApplication.rs:993`）。
 - AIMessageManager — 聊天消息发送、摘要与取消的无状态入口（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:44`）。
 - ChatOperationRegistry — 按聊天键登记进行中的发送操作（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:118`）。
 - ActiveChatOperation — 同一次发送的取消句柄与响应流（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:111`）。

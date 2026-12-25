@@ -65,67 +65,67 @@
   },
   {
     "fact": "契约定义数据接口 f 为 DataStore、SQL 和普通文件共有的逻辑访问与变换接口，暴露路径、归属、字段和值以及设置、删除、增量操作语义",
-    "ref": "docs/transaction-sync-contract.md:13"
-  },
-  {
-    "fact": "契约定义事务为以 SQL 记录承载的一组原子修改，含固定身份、顺序、目标和操作",
-    "ref": "docs/transaction-sync-contract.md:14"
-  },
-  {
-    "fact": "契约定义修改顺序为因果上后发生的修改排在后面，并发修改按统一逻辑时间和稳定身份排序",
-    "ref": "docs/transaction-sync-contract.md:15"
-  },
-  {
-    "fact": "契约定义 preference 迁移为格式迁移，转换同一数据集内部的字段、类型和编码，例如 name → displayName",
-    "ref": "docs/transaction-sync-contract.md:16"
-  },
-  {
-    "fact": "契约定义 layout 迁移为归属迁移，移动路径、转交模块或明确退休旧来源，本机持有执行进度",
-    "ref": "docs/transaction-sync-contract.md:17"
-  },
-  {
-    "fact": "契约定义 SQL 迁移为格式迁移，转换表结构及行的表示，数据库结构版本与业务修改版本分别记录",
-    "ref": "docs/transaction-sync-contract.md:18"
-  },
-  {
-    "fact": "契约定义 merge 为将两端事务按统一顺序和规则计算为一致的业务状态",
-    "ref": "docs/transaction-sync-contract.md:19"
-  },
-  {
-    "fact": "契约定义事务合并为用等价的较新事务或完整基线替代已覆盖历史，持久保存覆盖身份后删除旧 payload",
-    "ref": "docs/transaction-sync-contract.md:20"
-  },
-  {
-    "fact": "契约定义 merge rule 为数据所属模块声明的合并策略，包括冲突、删除、内容判同和引用处理",
     "ref": "docs/transaction-sync-contract.md:21"
   },
   {
+    "fact": "契约定义事务为以 SQL 记录承载的一组原子修改，含固定身份、顺序、目标和操作",
+    "ref": "docs/transaction-sync-contract.md:22"
+  },
+  {
+    "fact": "契约定义修改顺序为因果上后发生的修改排在后面，并发修改按统一逻辑时间和稳定身份排序",
+    "ref": "docs/transaction-sync-contract.md:23"
+  },
+  {
+    "fact": "契约定义 preference 迁移为格式迁移，转换同一数据集内部的字段、类型和编码，例如 name → displayName",
+    "ref": "docs/transaction-sync-contract.md:24"
+  },
+  {
+    "fact": "契约定义 layout 迁移为归属迁移，移动路径、转交模块或明确退休旧来源，本机持有执行进度",
+    "ref": "docs/transaction-sync-contract.md:25"
+  },
+  {
+    "fact": "契约定义 SQL 迁移为格式迁移，转换表结构及行的表示，数据库结构版本与业务修改版本分别记录",
+    "ref": "docs/transaction-sync-contract.md:26"
+  },
+  {
+    "fact": "契约定义 merge 为将两端事务按统一顺序和规则计算为一致的业务状态",
+    "ref": "docs/transaction-sync-contract.md:27"
+  },
+  {
+    "fact": "契约定义事务合并为用等价的较新事务或完整基线替代已覆盖历史，持久保存覆盖身份后删除旧 payload",
+    "ref": "docs/transaction-sync-contract.md:28"
+  },
+  {
+    "fact": "契约定义 merge rule 为数据所属模块声明的合并策略，包括冲突、删除、内容判同和引用处理",
+    "ref": "docs/transaction-sync-contract.md:29"
+  },
+  {
     "fact": "契约要求乱序、重复到达或离线修改按统一顺序合并，每个事务效果计入一次",
-    "ref": "docs/transaction-sync-contract.md:31"
+    "ref": "docs/transaction-sync-contract.md:39"
   },
   {
     "fact": "契约要求同一字段先赋值 A 再赋值 AB 时保留 AB 的原身份和顺序，删除被覆盖的 A",
-    "ref": "docs/transaction-sync-contract.md:33"
-  },
-  {
-    "fact": "契约要求旧事务同时修改 x、y 而新事务仅覆盖 x 时，y 仍有效，旧事务整体保留",
-    "ref": "docs/transaction-sync-contract.md:34"
-  },
-  {
-    "fact": "契约要求收到未来格式时原文进入待处理，升级就绪后应用",
-    "ref": "docs/transaction-sync-contract.md:40"
-  },
-  {
-    "fact": "契约要求旧路径事务晚到时按 layout 映射交给当前归属",
     "ref": "docs/transaction-sync-contract.md:41"
   },
   {
+    "fact": "契约要求旧事务同时修改 x、y 而新事务仅覆盖 x 时，y 仍有效，旧事务整体保留",
+    "ref": "docs/transaction-sync-contract.md:42"
+  },
+  {
+    "fact": "契约要求收到未来格式时原文进入待处理，升级就绪后应用",
+    "ref": "docs/transaction-sync-contract.md:48"
+  },
+  {
+    "fact": "契约要求旧路径事务晚到时按 layout 映射交给当前归属",
+    "ref": "docs/transaction-sync-contract.md:49"
+  },
+  {
     "fact": "契约要求同版本、本轮增量已交换且比较未过期、内容仍不同时判为同步错误，选权威快照覆盖并再次比较",
-    "ref": "docs/transaction-sync-contract.md:53"
+    "ref": "docs/transaction-sync-contract.md:61"
   },
   {
     "fact": "同一规则经共同 f 表示 `Form` 作用于完整数据与 SQL 事务效果，Data 与 Transaction 均实现该接口",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2005"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2226"
   },
   {
     "fact": "Transaction.rs 的 Backend 只有 DataStore 与 Sql 两项，未含 File",
@@ -397,7 +397,7 @@
   },
   {
     "fact": "SqlDataset 的 coverage 合并已提交事务身份、初始化覆盖与初始化事务操作身份",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1726"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1729"
   },
   {
     "fact": "SqlDataset 的 initialization 返回当前已保存的初始化事务操作",
@@ -405,55 +405,55 @@
   },
   {
     "fact": "SqlDataset 的 receive_initialization 在操作身份已被覆盖时返回 false，不重复接收",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1873"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2041"
   },
   {
     "fact": "receive_validated_initialization 先经 SqlDataset 的 migrate_data 按声明的迁移链转换历史 owner format，再在转换后 owner 或 domain 不符时返回 Initialization owner differs 错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1883"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2106"
   },
   {
     "fact": "提交快照时以 token 做 CAS，当前 token 与期望不符时返回 false",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1941"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2161"
   },
   {
     "fact": "提交快照时在定义给出时经 restore_schema 恢复表结构声明",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1961"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2181"
   },
   {
-    "fact": "covered_by_initialization 按初始化覆盖表判断操作是否已被封存",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1996"
+    "fact": "covered_by_initialization 按初始化覆盖（区间与逐字 ID 两表）判断操作是否已被封存",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2217"
   },
   {
     "fact": "Form 要求实现 migrate 与 apply_rule",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2005"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2226"
   },
   {
     "fact": "Data 实现 Form",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2009"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2230"
   },
   {
     "fact": "Transaction 实现 Form",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2017"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2238"
   },
   {
     "fact": "Migrations 的 migrate 先在副本上迁移，成功后才替换原文",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2026"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2247"
   },
   {
     "fact": "Rule 的 apply 先在副本上应用规则，成功后才替换原文",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2034"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2255"
   },
   {
     "fact": "operation_digest 对事务引用返回其内容哈希，否则对事务操作做摘要",
     "ref": "core/crates/persistence/store/src/Transaction.rs:63"
   },
   {
-    "fact": "SQL 快照的投影内容摘要由 sql_state 的 snapshot 以 projected 为真计算，是否需要独立投影由 needs_projection 按 local_columns 的本地列与 chat_extensions 的聊天 pluginExtensions 表共同决定（承接已删除的 projected_content_summary）",
-    "ref": "core/crates/persistence/store/src/transaction/SqlState.rs:252"
+    "fact": "SQL 快照的投影内容摘要由 sql_state 的 snapshot 以 projected 为真计算，是否需要独立投影由 needs_projection 按 local_columns 的本地列与 chat_extensions 的聊天 pluginExtensions 表共同决定，投影摘要还排除已被删除范围覆盖的聊天 scope 版本行（承接已删除的 projected_content_summary）",
+    "ref": "core/crates/persistence/store/src/transaction/SqlState.rs:364"
   },
   {
     "fact": "project 按 local_columns 剔除本地列，并把 chats、messages、message_variants 的 pluginExtensions 按 JSON 规范键序重编码后投影单行，投影摘要按行指纹去重计数（承接已删除的 project_sql_table）",
-    "ref": "core/crates/persistence/store/src/transaction/SqlState.rs:145"
+    "ref": "core/crates/persistence/store/src/transaction/SqlState.rs:199"
   },
   {
     "fact": "Transaction.rs 声明 transaction/Compaction.rs 为 compaction 模块",

@@ -35,7 +35,7 @@ Operit2 的一句话定位是 *An Agent core that connects your device space*（
 - MCP — 外部模型上下文协议服务器接入点（README.md:63）
 - Web Access — 浏览器访问已运行 CoreNode 的入口（README.md:73）
 
-主入口：`operit2`（无参数默认进入 TUI，README.md:180），命令参数以 `operit2 --help` 的实际输出为准（README.md:54）。
+主入口：`operit2`（无参数默认进入 TUI，README.md:181），命令参数以 `operit2 --help` 的实际输出为准（README.md:54）。
 
 数据流向一句话：用户在发起设备开始任务 → 工具结果持久化后同步记录到达目标节点 → 目标节点继续执行 → 进展经异步同步回到其他设备（README.md:23）。
 
@@ -152,12 +152,12 @@ Operit2 采用从外到内逐层收紧的能力模型（README.md:110）：
 - README 声明 API key、设备私钥、配对密钥、session 和本地平台权限默认属于节点本地，不会因为加入 Space 自动复制（README.md:129）
 - ModelConfigManager 的 `withStorage` 用 `preferenceStore` 创建模型配置存储（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:207）
 - `preferenceStore` 调用 `PreferencesDataStore::newWithStorage`（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164）
-- `newWithStorage` 创建 Space 偏好存储（core/crates/persistence/store/src/PreferencesDataStore.rs:2306）
-- 同步偏好存储创建时建立 `PreferencesSyncDescriptor`（core/crates/persistence/store/src/PreferencesDataStore.rs:2337）
-- 同步偏好存储创建时建立 `SyncOperationStore` 同步操作存储（core/crates/persistence/store/src/PreferencesDataStore.rs:2343）
-- ModelConfigManager 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>`（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2154）
+- `newWithStorage` 创建 Space 偏好存储（core/crates/persistence/store/src/PreferencesDataStore.rs:2301）
+- 同步偏好存储创建时建立 `PreferencesSyncDescriptor`（core/crates/persistence/store/src/PreferencesDataStore.rs:2332）
+- 同步偏好存储创建时建立 `SyncOperationStore` 同步操作存储（core/crates/persistence/store/src/PreferencesDataStore.rs:2338）
+- ModelConfigManager 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>`（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2162）
 - 该 `ProviderProfile` 包含 `apiKey` 和 `apiKeyPool`（core/crates/foundation/model/src/ModelConfigData.rs:837、core/crates/foundation/model/src/ModelConfigData.rs:846、core/crates/foundation/model/src/ModelConfigData.rs:848）
-- 因此 Provider 凭证存在随配置同步的路径，不能把它与设备身份、配对密钥、OS 权限统称“不复制”（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2154）
+- 因此 Provider 凭证存在随配置同步的路径，不能把它与设备身份、配对密钥、OS 权限统称“不复制”（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2162）
 - 该路径与 README.md:129 的“不复制”原则存在冲突（README.md:129）
 - 本页未做真实双设备同步实验，上述路径是否实际触发同步未验证
 - `Full` 只表示 AI 能力限制放宽，不表示 Host 提权，也不能创造操作系统没有的能力（README.md:130）
@@ -186,7 +186,7 @@ Rust Core、平台 Host、节点连接、持久化同步和插件运行时已经
 - `MCP` — 外部模型上下文协议服务器接入点（README.md:63）
 - `Web Access` — 浏览器访问已运行 CoreNode 的入口（README.md:73）
 - `Disabled` / `ReadOnly` / `WorkspaceWrite` / `Full` — 用户为 AI 选择的四档能力模式（`core/crates/tool/services/src/tools/ToolPermissionSystem.rs:15`）
-- `operit2` — Rust CLI/TUI 可执行文件，无参数默认进入 TUI（README.md:180）
+- `operit2` — Rust CLI/TUI 可执行文件，无参数默认进入 TUI（README.md:181）
 
 ## 调用链
 
@@ -212,12 +212,12 @@ Rust Core、平台 Host、节点连接、持久化同步和插件运行时已经
 3. 浏览器打开 `http://127.0.0.1:4835`（apps/flutter/app/web/README.md:32）
 4. Flutter 原生读取 `web_dev_config.yaml`，不需要单独的 Node 代理进程（apps/flutter/app/web/README.md:20）
 5. 开发服务器地址由 web_dev_config.yaml 配置为 127.0.0.1:4835（apps/flutter/app/web_dev_config.yaml:4）
-6. 新版 README 已改为单终端方式，不再有双终端加 Node 代理流程：在 `apps/flutter/app` 运行 `fvm flutter run -d web-server`，打开 `http://127.0.0.1:4835`（README.md:207）
+6. 新版 README 已改为单终端方式，不再有双终端加 Node 代理流程：在 `apps/flutter/app` 运行 `fvm flutter run -d web-server`，打开 `http://127.0.0.1:4835`（README.md:208）
 
 ## 来源
 
-- README.md（265 行，全文已读）
-- README-zh.md（265 行，全文已读）
+- README.md（266 行，全文已读）
+- README-zh.md（267 行，全文已读）
 - core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（核对 preferenceStore、writeProvider 相关行）
 - core/crates/foundation/model/src/ModelConfigData.rs（核对 ProviderProfile 字段）
 - core/crates/persistence/store/src/PreferencesDataStore.rs（核对 newWithStorage 与同步存储创建）
@@ -228,4 +228,4 @@ Rust Core、平台 Host、节点连接、持久化同步和插件运行时已经
 
 两份白皮书 PDF（docs/Operit2-Technical-Whitepaper.pdf、docs/Operit2技术白皮书.pdf）只核存在，未读正文，本页不引用白皮书内容。
 
-架构文档中标注为“目标”“计划”或“演进方向”的内容，不代表所有平台已经实现；判断当前实际行为时，以源码、命令帮助输出、构建结果和目标平台运行结果为准（README.md:245）。
+架构文档中标注为“目标”“计划”或“演进方向”的内容，不代表所有平台已经实现；判断当前实际行为时，以源码、命令帮助输出、构建结果和目标平台运行结果为准（README.md:246）。
