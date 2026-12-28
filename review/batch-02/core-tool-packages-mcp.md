@@ -12,42 +12,42 @@ date: 2026-11-11
 
 包格式与加载器不在本页，在 [[core-plugin-sdk|插件——Plugin SDK]]；JS 桥的完整机制在 [[core-plugin-js-bridge|插件——JS 桥]]；工具注册与执行器选择见 [[core-tool-execution|工具系统——执行与注册]]。
 
-包工具和 MCP 工具以冒号分隔命名空间：包工具是 `packageName:toolName`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:35），MCP 工具是 `server_name:tool_name`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:369）。
+包工具和 MCP 工具以冒号分隔命名空间：包工具是 `packageName:toolName`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:36），MCP 工具是 `server_name:tool_name`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:369）。
 
 技能不走冒号命名：调用方用 use_package 工具传 `package_name` 参数激活（core/crates/tool/services/src/tools/ToolRegistration.rs:84）。
 
 命中技能时，激活返回 `getSkillSystemPrompt` 生成的指令提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:467）。
 
-JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_execution_provider()` 创建（core/crates/tool/services/src/tools/PackageToolExecutor.rs:81），具体 JS 引擎随 Host 而异；Core 侧的适配与调度逻辑本身是平台无关的 Rust 代码。
+JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_execution_provider()` 创建（core/crates/tool/services/src/tools/PackageToolExecutor.rs:82），具体 JS 引擎随 Host 而异；Core 侧的适配与调度逻辑本身是平台无关的 Rust 代码。
 
 ## AI 速览
 
-- `PackageToolExecutor` — 绑定一个包名，执行单个 SDK 包的工具调用（core/crates/tool/services/src/tools/PackageToolExecutor.rs:15）
+- `PackageToolExecutor` — 绑定一个包名，执行单个 SDK 包的工具调用（core/crates/tool/services/src/tools/PackageToolExecutor.rs:16）
 - `PackageManagerJsRuntime` — 把 `RuntimePackageManager` 适配为 SDK 的 `JsPackageRuntime` 契约（core/crates/tool/services/src/tools/ToolJsRuntime.rs:35）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:52）
 - `SkillPackage` — 一个技能的记录：名、描述、显示名、目录、SKILL.md 路径（core/crates/tool/services/src/tools/skill/SkillPackage.rs:6）
 - `SkillManager` — 扫描、安装、删除技能，生成技能激活提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:18）
-- `MCPManager` — 按运行时存储属主隔离状态，注册 MCP 服务器并缓存桥接客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:21）
+- `MCPManager` — 按运行时存储属主隔离状态，注册 MCP 服务器并缓存桥接客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:23）
 - `MCPToolExecutor` — 按 `server_name:tool_name` 把调用发往 MCP 服务器并转换结果（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:69）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:369）
-- `MCPBridgeClient` — `mcp_runtime::plugins` 的桥接客户端，承载与 MCP 服务器的通信（core/crates/tool/services/src/tools/mcp/MCPManager.rs:5）
-- `materializeToolPkgResource` — 把 ToolPkg 资源物化为文件并返回 VFS 路径（core/crates/tool/services/src/tools/ToolJsRuntime.rs:110）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:178）
-- `invokeToolPkgIpc` — 调用 ToolPkg IPC 目标，带分阶段计时（core/crates/tool/services/src/tools/ToolJsRuntime.rs:243）
-- `inferToolPkgRuntime` — 按上下文键前缀推断 ToolPkg 运行时种类（core/crates/tool/services/src/tools/ToolJsRuntime.rs:552）
-- 主入口函数：包工具 PackageToolExecutor 的 `invokeAndStreamAsync`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:80），技能 SkillManager 的 `refreshAvailableSkills`（core/crates/tool/services/src/tools/skill/SkillManager.rs:67），MCP MCPToolExecutor 的 `invoke`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:355）
+- `MCPBridgeClient` — `mcp_runtime::plugins` 的桥接客户端，承载与 MCP 服务器的通信（core/crates/tool/services/src/tools/mcp/MCPManager.rs:7）
+- `materializeToolPkgResource` — 把 ToolPkg 资源物化为文件并返回 VFS 路径（core/crates/tool/services/src/tools/ToolJsRuntime.rs:108）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:175）
+- `invokeToolPkgIpc` — 调用 ToolPkg IPC 目标，带分阶段计时（core/crates/tool/services/src/tools/ToolJsRuntime.rs:239）
+- `inferToolPkgRuntime` — 按上下文键前缀推断 ToolPkg 运行时种类（core/crates/tool/services/src/tools/ToolJsRuntime.rs:548）
+- 主入口函数：包工具 PackageToolExecutor 的 `invokeAndStreamAsync`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:81），技能 SkillManager 的 `refreshAvailableSkills`（core/crates/tool/services/src/tools/skill/SkillManager.rs:67），MCP MCPToolExecutor 的 `invoke`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:355）
 - 数据流向一句话：模型发 `packageName:toolName` 或 `server_name:tool_name` 调用 → 对应执行器校验 → 包调用进 Host JS 执行器或技能提示词进上下文、MCP 调用经桥接客户端发往服务器 → 结构化结果转回 `ToolResult`。
 
 ## 核心机制
 
 ### 包工具执行
 
-- `PackageToolExecutor` 绑定一个包名与共享的 `RuntimePackageManager`，为单个 SDK 包提供执行器（core/crates/tool/services/src/tools/PackageToolExecutor.rs:15）
-- 包工具名必须是 `packageName:toolName` 的两段形式，两段都不能为空，否则返回 `Invalid package tool format` 错误（core/crates/tool/services/src/tools/PackageToolExecutor.rs:35）
-- 工具名首段必须等于执行器绑定的 `packageName`，否则返回 `Package mismatch` 错误（core/crates/tool/services/src/tools/PackageToolExecutor.rs:44）
-- 参数名重复时校验失败，报错 `Duplicate package tool parameter`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:53）
-- 包工具的 `accessSpec` 声明 `effect` 为 `WRITE`、`boundary` 为 `None`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:68）
-- 每次调用都新建一个 `PackageManagerJsRuntime`，并经 Host 的 `js_execution_provider` 创建包执行器（core/crates/tool/services/src/tools/PackageToolExecutor.rs:81）
-- `packageToolCallRequest` 把 `AITool` 转成 `JsPackageToolCallRequest`，参数变为 `name` 到 `value` 的映射（core/crates/tool/services/src/tools/PackageToolExecutor.rs:97）
-- `packageToolResult` 把 `JsPackageToolCallResult` 转成 `ToolResult`，成功的结果按 JSON 解析为 `JsonResultData`，失败的结果经 `stringResultData` 包装（core/crates/tool/services/src/tools/PackageToolExecutor.rs:107）（core/crates/plugin/sdk/src/js_sdk/results.rs:139）
-- 包工具校验只核对通用命名空间边界，不从过期包元数据中选取工具（core/crates/tool/services/src/tools/PackageToolExecutor.rs:33）
+- `PackageToolExecutor` 绑定一个包名与共享的 `RuntimePackageManager`，为单个 SDK 包提供执行器（core/crates/tool/services/src/tools/PackageToolExecutor.rs:16）
+- 包工具名必须是 `packageName:toolName` 的两段形式，两段都不能为空，否则返回 `Invalid package tool format` 错误（core/crates/tool/services/src/tools/PackageToolExecutor.rs:36）
+- 工具名首段必须等于执行器绑定的 `packageName`，否则返回 `Package mismatch` 错误（core/crates/tool/services/src/tools/PackageToolExecutor.rs:45）
+- 参数名重复时校验失败，报错 `Duplicate package tool parameter`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:54）
+- 包工具的 `accessSpec` 声明 `effect` 为 `WRITE`、`boundary` 为 `None`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:69）
+- 每次调用都新建一个 `PackageManagerJsRuntime`，并经 Host 的 `js_execution_provider` 创建包执行器（core/crates/tool/services/src/tools/PackageToolExecutor.rs:82）
+- `packageToolCallRequest` 把 `AITool` 转成 `JsPackageToolCallRequest`，参数变为 `name` 到 `value` 的映射（core/crates/tool/services/src/tools/PackageToolExecutor.rs:98）
+- `packageToolResult` 把 `JsPackageToolCallResult` 转成 `ToolResult`，成功的结果按 JSON 解析为 `JsonResultData`，失败的结果经 `stringResultData` 包装（core/crates/tool/services/src/tools/PackageToolExecutor.rs:108）（core/crates/plugin/sdk/src/js_sdk/results.rs:139）
+- 包工具校验只核对通用命名空间边界，不从过期包元数据中选取工具（core/crates/tool/services/src/tools/PackageToolExecutor.rs:34）
 
 ### 技能加载与管理
 
@@ -100,20 +100,20 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 
 ### MCP 服务器注册与连接
 
-- `MCPManager` 状态按运行时存储属主隔离，`INSTANCES` 为 `OnceLock` 注册表（core/crates/tool/services/src/tools/mcp/MCPManager.rs:21）
-- `getInstance` 按传入 `HostManager` 的 `runtimeStorageHost` 属主共享状态：同一属主返回已有状态且不更新 context，不同属主新建状态；无运行时存储时 panic（core/crates/tool/services/src/tools/mcp/MCPManager.rs:26）
-- 管理器内部状态含 `clientCache`、`serverConfigCache` 与 `connectionFailureReasons` 三个按名索引的表（core/crates/tool/services/src/tools/mcp/MCPManager.rs:15）
-- `isServerRegistered` 检查服务器名是否在 `serverConfigCache` 中（core/crates/tool/services/src/tools/mcp/MCPManager.rs:48）
-- `getRegisteredServers` 返回全部已注册 MCP 服务器配置的克隆（core/crates/tool/services/src/tools/mcp/MCPManager.rs:54）
-- `getLastConnectionFailureReason` 返回某服务器最近一次连接失败的原因（core/crates/tool/services/src/tools/mcp/MCPManager.rs:69）
-- `getClientForMetadata` 不发起网络 I/O，未缓存时新建一个未连接的 `MCPBridgeClient` 返回（core/crates/tool/services/src/tools/mcp/MCPManager.rs:78）
-- `getOrCreateClient` 不再走 ping 缓存快返：它取缓存或新建的客户端后直接调 `connect()`，成功才入缓存返回，失败则从缓存移除并记录失败原因（core/crates/tool/services/src/tools/mcp/MCPManager.rs:83）
-- 连接失败时记录失败原因并从缓存移除客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:93）
-- 未注册的服务器名，`getOrCreateClient` 返回 `None`，且不再记录失败原因（core/crates/tool/services/src/tools/mcp/MCPManager.rs:83）（core/crates/tool/services/src/tools/mcp/MCPManager.rs:95）
-- `registerServer` 注册或替换配置，同时清除失败原因与缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:103）
-- `registerServerFromEndpoint` 用 `capabilities` ["tools"] 注册服务器（core/crates/tool/services/src/tools/mcp/MCPManager.rs:111）（core/crates/tool/services/src/tools/mcp/MCPManager.rs:123）
-- `unregisterServer` 移除配置与失败原因并断开缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:133）
-- `shutdown` 断开全部缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:142）
+- `MCPManager` 状态按运行时存储属主隔离，`INSTANCES` 为 `ArcSwapOption` 注册表（core/crates/tool/services/src/tools/mcp/MCPManager.rs:24）
+- `getInstance` 按传入 `HostManager` 的 `runtimeStorageHost` 属主共享状态：同一属主返回已有状态且不更新 context，不同属主新建状态；无运行时存储时 panic（core/crates/tool/services/src/tools/mcp/MCPManager.rs:29）
+- 管理器内部状态含 `clientCache`、`serverConfigCache` 与 `connectionFailureReasons` 三个按名索引的表（core/crates/tool/services/src/tools/mcp/MCPManager.rs:18）
+- `isServerRegistered` 检查服务器名是否在 `serverConfigCache` 中（core/crates/tool/services/src/tools/mcp/MCPManager.rs:56）
+- `getRegisteredServers` 返回全部已注册 MCP 服务器配置的克隆（core/crates/tool/services/src/tools/mcp/MCPManager.rs:62）
+- `getLastConnectionFailureReason` 返回某服务器最近一次连接失败的原因（core/crates/tool/services/src/tools/mcp/MCPManager.rs:75）
+- `getClientForMetadata` 不发起网络 I/O，未缓存时新建一个未连接的 `MCPBridgeClient` 返回（core/crates/tool/services/src/tools/mcp/MCPManager.rs:84）
+- `getOrCreateClient` 不再走 ping 缓存快返：它取缓存或新建的客户端后直接调 `connect()`，成功才入缓存返回，失败则从缓存移除并记录失败原因（core/crates/tool/services/src/tools/mcp/MCPManager.rs:89）
+- 连接失败时记录失败原因并从缓存移除客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:97）
+- 未注册的服务器名，`getOrCreateClient` 返回 `None`，且不再记录失败原因（core/crates/tool/services/src/tools/mcp/MCPManager.rs:89）（core/crates/tool/services/src/tools/mcp/MCPManager.rs:82）
+- `registerServer` 注册或替换配置，同时清除失败原因与缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:108）
+- `registerServerFromEndpoint` 用 `capabilities` ["tools"] 注册服务器（core/crates/tool/services/src/tools/mcp/MCPManager.rs:118）（core/crates/tool/services/src/tools/mcp/MCPManager.rs:130）
+- `unregisterServer` 移除配置与失败原因并断开缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:138）
+- `shutdown` 断开全部缓存客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:151）
 
 ### MCP 工具调用
 
@@ -144,81 +144,81 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 - 含 `U+FFFD` 的参数调用在到达 MCP 服务器前被阻止并报错（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:481）
 - MCP 工具的 `accessSpec` 声明 `effect` 为 `WRITE`、`boundary` 为 `None`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:501）
 - `invokeAndStreamAsync` 在调用前解析图片保存目标，并从运行时支持取 `mcpInputHandler` 传给 `invokeWithInputs`（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:507）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:511）
-- 包工具与 MCP 工具均声明 `effect` 为 `WRITE`、`boundary` 为 `None`，两者权限边界声明一致（core/crates/tool/services/src/tools/PackageToolExecutor.rs:68）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:501）
+- 包工具与 MCP 工具均声明 `effect` 为 `WRITE`、`boundary` 为 `None`，两者权限边界声明一致（core/crates/tool/services/src/tools/PackageToolExecutor.rs:69）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:501）
 
 ### JS 运行时与 ToolPkg IPC
 
 - `PackageManagerJsRuntime` 把 `RuntimePackageManager` 适配为 SDK 的 `JsPackageRuntime` 契约（core/crates/tool/services/src/tools/ToolJsRuntime.rs:35）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:52）
 - 包语言取 Host 系统语言码并解析为支持的语言码（core/crates/tool/services/src/tools/ToolJsRuntime.rs:57）
-- `select_tool` 先要求注册表就绪，再检查包已启用，否则报错 `Package is disabled`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:67）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:78）
-- `select_tool` 返回工具定义、激活状态 `id`、包 API 版本与 ToolPkg 子包运行时；取不到包 API 版本时报错 `Package not registered`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:67）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:85）
-- ToolPkg 执行引擎在注册表锁外创建，避免创建过程重入包目录（core/crates/tool/services/src/tools/ToolJsRuntime.rs:102）
+- `select_tool` 先要求注册表就绪，再检查包已启用，否则报错 `Package is disabled`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:67）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:77）
+- `select_tool` 返回工具定义、激活状态 `id`、包 API 版本与 ToolPkg 子包运行时；取不到包 API 版本时报错 `Package not registered`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:67）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:84）
+- ToolPkg 执行引擎在取得注册表快照后创建，避免创建过程重入包目录（core/crates/tool/services/src/tools/ToolJsRuntime.rs:97）
 - ToolPkg IPC 分发函数名为 `__operit_toolpkg_runtime_dispatch__`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:21）
 - 分发函数在 `channel` 为 `$route` 时走 `__operitInvokeToolPkgRouteLocal`，否则走 `__operitInvokeToolPkgIpcLocal`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:26）
-- `materializeToolPkgResource` 把 ToolPkg 资源物化为文件，返回 `/operitapp/data` 下的 VFS 路径（core/crates/tool/services/src/tools/ToolJsRuntime.rs:110）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:178）
-- 资源输出文件名取请求指定值，否则取包声明值，并只保留最后一段路径（core/crates/tool/services/src/tools/ToolJsRuntime.rs:131）
-- 有容器运行时直接从容器复制资源，否则解析子包运行时复制（core/crates/tool/services/src/tools/ToolJsRuntime.rs:147）
-- 三种路径都找不到目标时报错 `ToolPkg resource target not found`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:162）
-- `resolveJsToolName` 中工具名已含冒号时原样返回（core/crates/tool/services/src/tools/ToolJsRuntime.rs:186）
-- 按 `package_name` 解析时包不存在报错 `Package not found`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:196）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:202）
-- `package_name` 与 `subpackage_id` 同时给出时报错（core/crates/tool/services/src/tools/ToolJsRuntime.rs:212）
-- 按 `subpackage_id` 解析时找首选包名，找不到报错 `ToolPkg subpackage not found`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:190）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:211）
-- ToolPkg IPC 计时只在 `OPERIT_PROFILE_COMPOSE_STAGES` 环境变量存在时启用（core/crates/tool/services/src/tools/ToolJsRuntime.rs:249）
-- 未给目标上下文键且运行时为 `main` 时，默认上下文键为 `toolpkg_main:` 后跟目标名（core/crates/tool/services/src/tools/ToolJsRuntime.rs:306）
-- 请求的运行时与上下文键推断的运行时不一致时报错（core/crates/tool/services/src/tools/ToolJsRuntime.rs:323）
-- `main` 目标的上下文键必须等于 `toolpkg_main:` 后跟目标名（core/crates/tool/services/src/tools/ToolJsRuntime.rs:330）
-- 依赖调用要求被调用的提供方目标为 `main` 运行时，且提供方包不同于调用方包（core/crates/tool/services/src/tools/ToolJsRuntime.rs:347）
-- 依赖调用的调用方只需绑定 ToolPkg context，请求的目标运行时固定为 `main`（core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:2339）
-- IPC 目标的 ToolPkg 容器不存在时报错 `ToolPkg container not found`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:342）
-- IPC 目标包被禁用时报错 `ToolPkg package is disabled`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:349）
-- 非 `main` 目标取不到已激活的执行引擎时报错 `ToolPkg runtime is not active`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:328）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:387）
-- 执行前校验引擎仍是当前引擎，否则报错执行上下文已被释放或替换（core/crates/tool/services/src/tools/ToolJsRuntime.rs:401）
-- 依赖调用要求调用方与提供方都启用（core/crates/tool/services/src/tools/ToolJsRuntime.rs:506）
-- 调用方必须在 `requires` 或 `optionalRequires` 中声明对提供方的依赖（core/crates/tool/services/src/tools/ToolJsRuntime.rs:510）
-- 提供方版本必须落在调用方声明的 `minVersion` 与 `maxVersion` 范围内，否则报错 `Dependency version mismatch`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:520）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:530）
-- 提供方必须发布 `public_api`，否则报错（core/crates/tool/services/src/tools/ToolJsRuntime.rs:538）
-- 依赖方法必须在提供方的 `publicApis` 中，否则报错 `Public API not found`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:547）
-- 上下文键 `toolpkg_main:` 前缀对应 `main` 运行时，`toolpkg_provider:` 对应 `provider` 运行时（core/crates/tool/services/src/tools/ToolJsRuntime.rs:554）
-- 上下文键 `toolpkg_compose:`、`toolpkg_compose_dsl:` 与 `toolpkg_xml_render:` 前缀对应 `ui` 运行时，`toolpkg_sandbox:` 对应 `sandbox` 运行时（core/crates/tool/services/src/tools/ToolJsRuntime.rs:560）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:566）
-- `requiredText` 要求非空字符串（core/crates/tool/services/src/tools/ToolJsRuntime.rs:578）
+- `materializeToolPkgResource` 把 ToolPkg 资源物化为文件，返回 `/operitapp/data` 下的 VFS 路径（core/crates/tool/services/src/tools/ToolJsRuntime.rs:108）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:175）
+- 资源输出文件名取请求指定值，否则取包声明值，并只保留最后一段路径（core/crates/tool/services/src/tools/ToolJsRuntime.rs:128）
+- 有容器运行时直接从容器复制资源，否则解析子包运行时复制（core/crates/tool/services/src/tools/ToolJsRuntime.rs:144）
+- 三种路径都找不到目标时报错 `ToolPkg resource target not found`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:159）
+- `resolveJsToolName` 中工具名已含冒号时原样返回（core/crates/tool/services/src/tools/ToolJsRuntime.rs:183）
+- 按 `package_name` 解析时包不存在报错 `Package not found`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:192）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:198）
+- `package_name` 与 `subpackage_id` 同时给出时报错（core/crates/tool/services/src/tools/ToolJsRuntime.rs:208）
+- 按 `subpackage_id` 解析时找首选包名，找不到报错 `ToolPkg subpackage not found`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:187）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:207）
+- ToolPkg IPC 计时只在 `OPERIT_PROFILE_COMPOSE_STAGES` 环境变量存在时启用（core/crates/tool/services/src/tools/ToolJsRuntime.rs:245）
+- 未给目标上下文键且运行时为 `main` 时，默认上下文键为 `toolpkg_main:` 后跟目标名（core/crates/tool/services/src/tools/ToolJsRuntime.rs:302）
+- 请求的运行时与上下文键推断的运行时不一致时报错（core/crates/tool/services/src/tools/ToolJsRuntime.rs:319）
+- `main` 目标的上下文键必须等于 `toolpkg_main:` 后跟目标名（core/crates/tool/services/src/tools/ToolJsRuntime.rs:326）
+- 依赖调用要求被调用的提供方目标为 `main` 运行时，且提供方包不同于调用方包（core/crates/tool/services/src/tools/ToolJsRuntime.rs:343）
+- 依赖调用的调用方只需绑定 ToolPkg context，请求的目标运行时固定为 `main`（core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:2343）
+- IPC 目标的 ToolPkg 容器不存在时报错 `ToolPkg container not found`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:338）
+- IPC 目标包被禁用时报错 `ToolPkg package is disabled`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:345）
+- 非 `main` 目标取不到已激活的执行引擎时报错 `ToolPkg runtime is not active`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:324）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:383）
+- 执行前校验引擎仍是当前引擎，否则报错执行上下文已被释放或替换（core/crates/tool/services/src/tools/ToolJsRuntime.rs:397）
+- 依赖调用要求调用方与提供方都启用（core/crates/tool/services/src/tools/ToolJsRuntime.rs:502）
+- 调用方必须在 `requires` 或 `optionalRequires` 中声明对提供方的依赖（core/crates/tool/services/src/tools/ToolJsRuntime.rs:506）
+- 提供方版本必须落在调用方声明的 `minVersion` 与 `maxVersion` 范围内，否则报错 `Dependency version mismatch`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:516）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:526）
+- 提供方必须发布 `public_api`，否则报错（core/crates/tool/services/src/tools/ToolJsRuntime.rs:534）
+- 依赖方法必须在提供方的 `publicApis` 中，否则报错 `Public API not found`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:543）
+- 上下文键 `toolpkg_main:` 前缀对应 `main` 运行时，`toolpkg_provider:` 对应 `provider` 运行时（core/crates/tool/services/src/tools/ToolJsRuntime.rs:550）
+- 上下文键 `toolpkg_compose:`、`toolpkg_compose_dsl:` 与 `toolpkg_xml_render:` 前缀对应 `ui` 运行时，`toolpkg_sandbox:` 对应 `sandbox` 运行时（core/crates/tool/services/src/tools/ToolJsRuntime.rs:556）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:562）
+- `requiredText` 要求非空字符串（core/crates/tool/services/src/tools/ToolJsRuntime.rs:574）
 
 ## 关键符号
 
-- `PackageToolExecutor` — 单个 SDK 包的工具执行器（core/crates/tool/services/src/tools/PackageToolExecutor.rs:15）
-- `PackageManagerJsRuntime` — 包管理器到 SDK JS 运行时契约的适配器（core/crates/tool/services/src/tools/ToolJsRuntime.rs:35）
+- `PackageToolExecutor` — 单个 SDK 包的工具执行器（core/crates/tool/services/src/tools/PackageToolExecutor.rs:16）
+- `PackageManagerJsRuntime` — 包管理器到 SDK JS 运行时契约的适配器（core/crates/tool/services/src/tools/ToolJsRuntime.rs:34）
 - `SkillPackage` — 技能记录：名、描述、显示名、目录、SKILL.md 路径（core/crates/tool/services/src/tools/skill/SkillPackage.rs:6）
 - `SkillManager` — 技能扫描、安装、删除与提示词生成（core/crates/tool/services/src/tools/skill/SkillManager.rs:18）
-- `MCPManager` — MCP 服务器注册表与客户端缓存（core/crates/tool/services/src/tools/mcp/MCPManager.rs:9）
+- `MCPManager` — MCP 服务器注册表与客户端缓存（core/crates/tool/services/src/tools/mcp/MCPManager.rs:11）
 - `MCPToolExecutor` — MCP 工具调用执行器（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:69）
-- `MCPBridgeClient` — 与 MCP 服务器通信的桥接客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:5）
+- `MCPBridgeClient` — 与 MCP 服务器通信的桥接客户端（core/crates/tool/services/src/tools/mcp/MCPManager.rs:7）
 - `ImageSaveTarget` — MCP 图片载荷的文件持久化目标（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:45）
-- `JsPackageToolCallRequest` — SDK 包工具调用请求（core/crates/tool/services/src/tools/PackageToolExecutor.rs:97）
-- `JsPackageToolCallResult` — SDK 包工具调用结果（core/crates/tool/services/src/tools/PackageToolExecutor.rs:107）
+- `JsPackageToolCallRequest` — SDK 包工具调用请求（core/crates/tool/services/src/tools/PackageToolExecutor.rs:98）
+- `JsPackageToolCallResult` — SDK 包工具调用结果（core/crates/tool/services/src/tools/PackageToolExecutor.rs:108）
 - `TOOLPKG_IPC_DISPATCH_FUNCTION_NAME` — ToolPkg IPC 分发函数名 `__operit_toolpkg_runtime_dispatch__`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:21）
 
 ## 调用链
 
 ### 包工具调用
 
-1. 模型发 `packageName:toolName` 调用，PackageToolExecutor 的 `validateParameters` 核对两段格式、包名归属与参数名去重（core/crates/tool/services/src/tools/PackageToolExecutor.rs:35）
-2. `invokeAndStreamAsync` 新建 `PackageManagerJsRuntime`，经 Host 的 `js_execution_provider` 创建包执行器（core/crates/tool/services/src/tools/PackageToolExecutor.rs:81）
-3. `packageToolCallRequest` 把调用转成 `JsPackageToolCallRequest`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:97）
-4. 包执行器执行 JS 工具并返回 `JsPackageToolCallResult`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:106）
-5. `packageToolResult` 转回 `ToolResult`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:107）
+1. 模型发 `packageName:toolName` 调用，PackageToolExecutor 的 `validateParameters` 核对两段格式、包名归属与参数名去重（core/crates/tool/services/src/tools/PackageToolExecutor.rs:36）
+2. `invokeAndStreamAsync` 新建 `PackageManagerJsRuntime`，经 Host 的 `js_execution_provider` 创建包执行器（core/crates/tool/services/src/tools/PackageToolExecutor.rs:82）
+3. `packageToolCallRequest` 把调用转成 `JsPackageToolCallRequest`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:98）
+4. 包执行器执行 JS 工具并返回 `JsPackageToolCallResult`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:107）
+5. `packageToolResult` 转回 `ToolResult`（core/crates/tool/services/src/tools/PackageToolExecutor.rs:108）
 
 ### 技能激活
 
 1. SkillManager 的 `refreshAvailableSkills` 扫描 device 与 space 两个位置（core/crates/tool/services/src/tools/skill/SkillManager.rs:67）
 2. 扫描按 `SKILL.md` 优先、`skill.md` 兜底解析元数据，冲突与缺失记入错误集合（core/crates/tool/services/src/tools/skill/SkillManager.rs:141）
 3. 模型调用 use_package 工具，`package_name` 参数指定技能名（core/crates/tool/services/src/tools/ToolRegistration.rs:84）
-4. `executeUsePackageTool` 调 `usePackage` 执行激活（core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1144）（core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1091）
+4. `executeUsePackageTool` 调 `usePackage` 执行激活（core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1201）（core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1148）
 5. 命中技能时返回 `getSkillSystemPrompt` 生成的提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:467）
 6. `getSkillSystemPrompt` 生成含目录树与 `SKILL.md` 全文的激活提示词（core/crates/tool/services/src/tools/skill/SkillManager.rs:467）（core/crates/tool/services/src/tools/skill/SkillManager.rs:495）
 
 ### MCP 工具调用
 
 1. 模型发 `server_name:tool_name` 调用，MCPToolExecutor 的 `invoke` 以无输入处理者委托 `invokeWithInputs`，后者按冒号切分服务器名与工具名（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:355）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:362）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:369）
-2. MCPManager 的 `getOrCreateClient` 取缓存客户端或建连（core/crates/tool/services/src/tools/mcp/MCPManager.rs:83）
+2. MCPManager 的 `getOrCreateClient` 取缓存客户端或建连（core/crates/tool/services/src/tools/mcp/MCPManager.rs:89）
 3. 客户端未激活时报错，提示先用 `use_package` 工具激活该包（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:394）
 4. 参数按 `inputSchema` 的 `properties` 过滤并按声明类型转换（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:300）
 5. `callToolWithInputs` 发起调用并传入当前调用的输入处理者（承接原 callToolWithArguments 调用点），响应按 `content` 项提取为文本（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:410）（core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:122）
@@ -226,11 +226,11 @@ JS 执行引擎由 Host 提供：包执行器经 `host.runtimeDependencies().js_
 
 ### ToolPkg IPC 调用
 
-1. `invokeToolPkgIpc` 确认上下文键与运行时种类一致（core/crates/tool/services/src/tools/ToolJsRuntime.rs:243）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:323）
-2. 校验容器存在且包已启用，依赖调用须过 `validateDependencyCall`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:342）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:356）
-3. `main` 目标租用主执行引擎并读主入口脚本，非 `main` 目标取已激活引擎（core/crates/tool/services/src/tools/ToolJsRuntime.rs:328）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:387）
-4. 执行前校验引擎仍是当前引擎（core/crates/tool/services/src/tools/ToolJsRuntime.rs:401）
-5. 引擎执行分发函数，结果经 `decode_js_execution_result_value` 解码（core/crates/tool/services/src/tools/ToolJsRuntime.rs:491）
+1. `invokeToolPkgIpc` 确认上下文键与运行时种类一致（core/crates/tool/services/src/tools/ToolJsRuntime.rs:239）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:319）
+2. 校验容器存在且包已启用，依赖调用须过 `validateDependencyCall`（core/crates/tool/services/src/tools/ToolJsRuntime.rs:338）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:352）
+3. `main` 目标租用主执行引擎并读主入口脚本，非 `main` 目标取已激活引擎（core/crates/tool/services/src/tools/ToolJsRuntime.rs:324）（core/crates/tool/services/src/tools/ToolJsRuntime.rs:383）
+4. 执行前校验引擎仍是当前引擎（core/crates/tool/services/src/tools/ToolJsRuntime.rs:397）
+5. 引擎执行分发函数，结果经 `decode_js_execution_result_value` 解码（core/crates/tool/services/src/tools/ToolJsRuntime.rs:487）
 
 ## 来源
 

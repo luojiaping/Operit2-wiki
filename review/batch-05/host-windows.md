@@ -12,7 +12,7 @@ Windows Host crate 名为 `operit-host-windows-native`（`hosts/windows/Cargo.to
 `operit-host-windows-native` 声明 `publish` 为 false，不对外发布（`hosts/windows/Cargo.toml:6`）。
 `createRuntimeHostManager` 组装 Windows 自有的运行时 `HostManager`（`hosts/windows/src/lib.rs:39`）。
 Windows Host 的终端默认 PowerShell（`hosts/windows/src/tools/terminal/mod.rs:34`）。
-Windows Bash 只解析随包提供的 bash/usr/bin/bash.exe（`hosts/windows/src/tools/terminal/mod.rs:1108`）。
+Windows Bash 只解析随包提供的 bash/usr/bin/bash.exe（`hosts/windows/src/tools/terminal/mod.rs:1112`）。
 Windows Host 的 daemon 控制端点是命名管道，不使用文件系统 socket 探测（`hosts/windows/src/daemon.rs:32`）。
 Windows Host 的 Plugin SDK IPC 走命名管道，管道路径由 `pipeName` 映射（`hosts/windows/src/plugin_sdk_ipc.rs:84`）。
 对照阅读 [[host-android|Android Host]]、[[host-apple|Apple Host]]。
@@ -61,23 +61,23 @@ daemon 模块只在 `daemon` 特性启用时编译（`hosts/windows/src/lib.rs:4
 ### 终端：PowerShell 默认，随包 Bash
 
 Windows 终端的 `PLATFORM` 为 windows，`TERMINAL` 为 native，默认终端类型 `PRIMARY_TERMINAL_TYPE` 为 powershell（`hosts/windows/src/tools/terminal/mod.rs:33`）。
-`normalizeTerminalType` 只接受 powershell 与 bash 两种终端类型（`hosts/windows/src/tools/terminal/mod.rs:1631`）。
+`normalizeTerminalType` 只接受 powershell 与 bash 两种终端类型（`hosts/windows/src/tools/terminal/mod.rs:1635`）。
 `terminalInfo` 用 `bundledBashExecutable` 判断随包 Bash 是否可用（hosts/windows/src/tools/terminal/mod.rs:207、hosts/windows/src/tools/terminal/mod.rs:215）。
 PowerShell 类型的可用性按 `PowerShellSource` 区分：`OnDemand` 源始终报告可用，描述为 PowerShell 7 · downloads on first use；`Bundled` 源仍由 `bundledPowerShellExecutable` 解析随应用分发的 powershell/pwsh.exe 是否存在决定（`hosts/windows/src/tools/terminal/mod.rs:208`）。
-`bundledBashExecutable` 只解析运行程序同目录下的 bash/usr/bin/bash.exe（`hosts/windows/src/tools/terminal/mod.rs:1113`）。
+`bundledBashExecutable` 只解析运行程序同目录下的 bash/usr/bin/bash.exe（`hosts/windows/src/tools/terminal/mod.rs:1117`）。
 PTY 会话经 `conpty::Process::spawn` 以 ConPTY 打开（`hosts/windows/src/tools/terminal/mod.rs:851`）。
-`windowsPtyCommand` 按 `PowerShellSource` 选择 PowerShell 7 可执行文件：`Bundled` 源用随应用分发的 powershell/pwsh.exe，`OnDemand` 源调用 `powershell_runtime::executable` 取缓存的按需下载版；仍加 -NoLogo、-NoProfile、-ExecutionPolicy Bypass、-NoExit 启动 PowerShell（`hosts/windows/src/tools/terminal/mod.rs:1148`）。
-`ptyCommand` 为 Bash 类型解析 `bundledBashExecutable` 的可执行文件（`hosts/windows/src/tools/terminal/mod.rs:973`）。
-Bash 会话的 `PROMPT_COMMAND` 在每次提示时输出 `OperitPrompt` 标记（`hosts/windows/src/tools/terminal/mod.rs:994`）。
-`ptyCommandLine` 把 Bash 命令交给 terminal_command 的 `posixCommandLine` 编码（`hosts/windows/src/tools/terminal/mod.rs:954`）。
-含控制字符的 PowerShell 命令经 Base64 编码后由 `Invoke-Expression` 执行（`hosts/windows/src/tools/terminal/mod.rs:962`）。
+`windowsPtyCommand` 按 `PowerShellSource` 选择 PowerShell 7 可执行文件：`Bundled` 源用随应用分发的 powershell/pwsh.exe，`OnDemand` 源调用 `powershell_runtime::executable` 取缓存的按需下载版；仍加 -NoLogo、-NoProfile、-ExecutionPolicy Bypass、-NoExit 启动 PowerShell（`hosts/windows/src/tools/terminal/mod.rs:1152`）。
+`ptyCommand` 为 Bash 类型解析 `bundledBashExecutable` 的可执行文件（`hosts/windows/src/tools/terminal/mod.rs:977`）。
+Bash 会话的 `PROMPT_COMMAND` 在每次提示时输出 `OperitPrompt` 标记（`hosts/windows/src/tools/terminal/mod.rs:998`）。
+`ptyCommandLine` 把 Bash 命令交给 terminal_command 的 `posixCommandLine` 编码（`hosts/windows/src/tools/terminal/mod.rs:958`）。
+含控制字符的 PowerShell 命令经 Base64 编码后由 `Invoke-Expression` 执行（`hosts/windows/src/tools/terminal/mod.rs:966`）。
 PTY 输出缓冲上限 `PTY_OUTPUT_LIMIT` 为 1 MiB（`hosts/windows/src/tools/terminal/mod.rs:30`）。
 `appendPtyOutput` 在缓冲超过 `PTY_OUTPUT_LIMIT` 时从队首丢弃旧字节（`hosts/windows/src/tools/terminal/mod.rs:879`）。
 PTY 提示标记前缀 `PTY_PROMPT_MARKER_PREFIX` 的值为 ESC ] 133 ; OperitPrompt =（`hosts/windows/src/tools/terminal/mod.rs:31`）。
-`findLastPtyPromptMarker` 在 PTY 输出中定位最后一个提示标记（`hosts/windows/src/tools/terminal/mod.rs:1217`）。
-提示标记载荷以冒号分隔，冒号前为退出码、后为工作目录（`hosts/windows/src/tools/terminal/mod.rs:1222`）。
+`findLastPtyPromptMarker` 在 PTY 输出中定位最后一个提示标记（`hosts/windows/src/tools/terminal/mod.rs:1221`）。
+提示标记载荷以冒号分隔，冒号前为退出码、后为工作目录（`hosts/windows/src/tools/terminal/mod.rs:1226`）。
 新建 PTY 会话等待初始提示最长 10000 毫秒（`hosts/windows/src/tools/terminal/mod.rs:889`）。
-命令完成以 `completedPtyPrompt` 检出提示标记并渲染出提示符确认，不再设 150 毫秒静默期（`hosts/windows/src/tools/terminal/mod.rs:1264`）。
+命令完成以 `completedPtyPrompt` 检出提示标记并渲染出提示符确认，不再设 150 毫秒静默期（`hosts/windows/src/tools/terminal/mod.rs:1268`）。
 会话已有命令运行时再次执行返回 Terminal session already has a command in progress 错误（`hosts/windows/src/tools/terminal/mod.rs:654`）。
 命令超时时返回 exitCode -1 与 timedOut true（`hosts/windows/src/tools/terminal/mod.rs:738`）。
 超时取消先向 PTY 写 0x03，再等待 shell 就绪提示标记；3000 毫秒内等不到则会话关闭并移除，但仍返回原超时结果（`hosts/windows/src/tools/terminal/mod.rs:773`、`hosts/windows/src/tools/terminal/mod.rs:797`、`hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51`）。
@@ -115,21 +115,21 @@ Terminal 动作启动 `cmd.exe` 加 /k（`hosts/windows/src/tools/runtime/mod.rs
 `ensure_private_dir` 用 `create_dir_all` 创建 daemon 目录（`hosts/windows/src/daemon.rs:38`）。
 `private_open_options` 返回未附加额外权限设置的 `OpenOptions`，daemon 文件继承身份目录的 Windows 权限（`hosts/windows/src/daemon.rs:42`）。
 `cleanup_endpoint` 直接返回成功，把命名管道生命周期留给内核与打开的句柄（`hosts/windows/src/daemon.rs:48`）。
-`create_pipe` 以 SDDL D:P(A;;GA;;;{sid}) 创建仅当前进程用户可访问的管道（`hosts/windows/src/daemon.rs:106`）。
-daemon 管道创建时以 `reject_remote_clients` 为 true 拒绝远程客户端（`hosts/windows/src/daemon.rs:131`）。
-`ControlListener` 的 `bind` 独占该身份的管道名（`hosts/windows/src/daemon.rs:186`）。
-`accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例（`hosts/windows/src/daemon.rs:194`）。
-`connect` 在管道忙时等待 20 毫秒后重试连接（`hosts/windows/src/daemon.rs:205`）。
-`spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon，不带控制台且不挂接调用方进程组（`hosts/windows/src/daemon.rs:223`）。
-`termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:230`）。
+`create_pipe` 以 SDDL D:P(A;;GA;;;{sid}) 创建仅当前进程用户可访问的管道（`hosts/windows/src/daemon.rs:191`）。
+daemon 管道创建时以 `reject_remote_clients` 为 true 拒绝远程客户端（`hosts/windows/src/daemon.rs:216`）。
+`ControlListener` 的 `bind` 独占该身份的管道名（`hosts/windows/src/daemon.rs:271`）。
+`accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例（`hosts/windows/src/daemon.rs:279`）。
+`connect` 在管道忙时等待 20 毫秒后重试连接（`hosts/windows/src/daemon.rs:290`）。
+`spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon，不带控制台且不挂接调用方进程组（`hosts/windows/src/daemon.rs:308`）。
+`termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:315`）。
 
 ### 与 Unix 平台的不同（Windows 侧事实）
 
 Windows daemon 控制端点是命名管道，不使用文件系统 socket 探测（`hosts/windows/src/daemon.rs:32`）。
 Windows 后台命令以 `CREATE_NO_WINDOW` 创建，不分配控制台窗口（`hosts/windows/src/process.rs:10`）。
-Windows daemon 脱离调用方用 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志（`hosts/windows/src/daemon.rs:223`）。
-Windows 终止信号监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:230`）。
-Windows Bash 只解析随包提供的 bash/usr/bin/bash.exe（`hosts/windows/src/tools/terminal/mod.rs:1108`）。
+Windows daemon 脱离调用方用 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志（`hosts/windows/src/daemon.rs:308`）。
+Windows 终止信号监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:315`）。
+Windows Bash 只解析随包提供的 bash/usr/bin/bash.exe（`hosts/windows/src/tools/terminal/mod.rs:1112`）。
 Windows 文件路径校验只接受绝对 Windows 路径（`hosts/windows/src/tools/fs/mod.rs:41`）。
 Windows 密钥经 `CredReadW` 存取 Windows Credential Manager（`hosts/windows/src/tools/storage/mod.rs:53`）。
 Windows Plugin SDK IPC 走命名管道，管道路径由 `pipeName` 映射（`hosts/windows/src/plugin_sdk_ipc.rs:84`）。
@@ -139,9 +139,9 @@ Windows Plugin SDK IPC 走命名管道，管道路径由 `pipeName` 映射（`ho
 文件系统 Host 的 `envLabel` 为 windows（`hosts/windows/src/tools/fs/mod.rs:33`）。
 文件系统 Host 的 `environmentDescriptor` 返回 `HostEnvironmentDescriptor` 的 windows 描述（`hosts/windows/src/tools/fs/mod.rs:37`）。
 `validatePath` 只接受绝对路径，非绝对路径报错 Path must be an absolute Windows path（`hosts/windows/src/tools/fs/mod.rs:41`）。
-用 `ShellExecuteW` 以系统默认应用打开文件（`hosts/windows/src/tools/fs/mod.rs:417`）。
+用 `ShellExecuteW` 以系统默认应用打开文件（`hosts/windows/src/tools/fs/mod.rs:421`）。
 在独立平台任务线程上以 `COINIT_APARTMENTTHREADED` 初始化 COM（`hosts/windows/src/tools/fs/mod.rs:402`）。
-通过 PowerShell 调用 Shell 项的 `InvokeVerb` 打开 Windows 分享面板（`hosts/windows/src/tools/fs/mod.rs:457`）。
+通过 PowerShell 调用 Shell 项的 `InvokeVerb` 打开 Windows 分享面板（`hosts/windows/src/tools/fs/mod.rs:461`）。
 代码搜索以 `BinaryDetection` 的 quit 模式在 NUL 字节处停止（`hosts/common/operit-host-native-filesystem/src/grep.rs:57`）。
 压缩使用 `CompressionMethod` 的 Deflated 方法（`hosts/windows/src/tools/fs/mod.rs:336`）。
 `zipFiles` 把文件或目录打包为 ZIP（`hosts/windows/src/tools/fs/mod.rs:324`）。
@@ -331,14 +331,14 @@ Plugin SDK 会话 ID 格式为 `plugin-sdk-windows-` 加序号（`hosts/windows/
 - `NativeLocalInferenceHost` — Windows 本地推理 Host（`hosts/windows/src/lib.rs:64`）
 - `ScriptUiAutomationHost` — Windows UI 自动化 Host（`hosts/windows/src/lib.rs:65`）
 - `control_endpoint` — 把身份控制端点解析为命名管道路径（`hosts/windows/src/daemon.rs:32`）
-- `ControlListener` — 拥有待接受管道实例的 daemon 控制监听器（`hosts/windows/src/daemon.rs:179`）
-- `spawn_detached` — 以脱离标志启动 daemon（`hosts/windows/src/daemon.rs:223`）
-- `termination_signal` — 监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:230`）
+- `ControlListener` — 拥有待接受管道实例的 daemon 控制监听器（`hosts/windows/src/daemon.rs:264`）
+- `spawn_detached` — 以脱离标志启动 daemon（`hosts/windows/src/daemon.rs:308`）
+- `termination_signal` — 监听控制台关闭、注销与系统关机（`hosts/windows/src/daemon.rs:315`）
 - `background_command` — 以 `CREATE_NO_WINDOW` 创建后台命令（`hosts/windows/src/process.rs:8`）
 - `createPtySession` — 创建 PTY 会话（`hosts/windows/src/tools/terminal/mod.rs:821`）
-- `normalizeTerminalType` — 只接受 powershell 与 bash 两种终端类型（`hosts/windows/src/tools/terminal/mod.rs:1631`）
-- `bundledBashExecutable` — 解析随包 Bash 可执行文件（`hosts/windows/src/tools/terminal/mod.rs:1113`）
-- `findLastPtyPromptMarker` — 定位最后一个 PTY 提示标记（`hosts/windows/src/tools/terminal/mod.rs:1217`）
+- `normalizeTerminalType` — 只接受 powershell 与 bash 两种终端类型（`hosts/windows/src/tools/terminal/mod.rs:1635`）
+- `bundledBashExecutable` — 解析随包 Bash 可执行文件（`hosts/windows/src/tools/terminal/mod.rs:1117`）
+- `findLastPtyPromptMarker` — 定位最后一个 PTY 提示标记（`hosts/windows/src/tools/terminal/mod.rs:1221`）
 - `validatePath` — 只接受绝对 Windows 路径（`hosts/windows/src/tools/fs/mod.rs:41`）
 - `readSecret` — 用 `CredReadW` 读 Windows Credential Manager（`hosts/windows/src/tools/storage/mod.rs:51`）
 - `writeSecret` — 以 Operit2 为用户名写入凭据（`hosts/windows/src/tools/storage/mod.rs:73`）
@@ -379,10 +379,10 @@ Plugin SDK 会话 ID 格式为 `plugin-sdk-windows-` 加序号（`hosts/windows/
 ### 终端命令执行
 
 1. `createOrGetSession` 在默认 powershell 类型上创建或复用会话（`hosts/windows/src/tools/terminal/mod.rs:384`）
-2. `ptyCommandLine` 把 Bash 命令交给 terminal_command 的 `posixCommandLine` 编码（`hosts/windows/src/tools/terminal/mod.rs:954`）
-3. 含控制字符的 PowerShell 命令经 Base64 编码后由 `Invoke-Expression` 执行（`hosts/windows/src/tools/terminal/mod.rs:962`）
-4. `findLastPtyPromptMarker` 在 PTY 输出中定位最后一个提示标记（`hosts/windows/src/tools/terminal/mod.rs:1217`）
-5. 命令完成以 `completedPtyPrompt` 检出提示标记并渲染出提示符确认，不再设 150 毫秒静默期（`hosts/windows/src/tools/terminal/mod.rs:1264`）
+2. `ptyCommandLine` 把 Bash 命令交给 terminal_command 的 `posixCommandLine` 编码（`hosts/windows/src/tools/terminal/mod.rs:958`）
+3. 含控制字符的 PowerShell 命令经 Base64 编码后由 `Invoke-Expression` 执行（`hosts/windows/src/tools/terminal/mod.rs:966`）
+4. `findLastPtyPromptMarker` 在 PTY 输出中定位最后一个提示标记（`hosts/windows/src/tools/terminal/mod.rs:1221`）
+5. 命令完成以 `completedPtyPrompt` 检出提示标记并渲染出提示符确认，不再设 150 毫秒静默期（`hosts/windows/src/tools/terminal/mod.rs:1268`）
 6. 命令超时时返回 exitCode -1 与 timedOut true（`hosts/windows/src/tools/terminal/mod.rs:738`）
 
 ### Plugin SDK IPC
@@ -405,10 +405,10 @@ Plugin SDK 会话 ID 格式为 `plugin-sdk-windows-` 加序号（`hosts/windows/
 ### daemon 启动
 
 1. `control_endpoint` 把身份控制端点解析为命名管道路径（`hosts/windows/src/daemon.rs:32`）
-2. `ControlListener` 的 `bind` 独占该身份的管道名（`hosts/windows/src/daemon.rs:186`）
-3. `accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例（`hosts/windows/src/daemon.rs:194`）
-4. `spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon（`hosts/windows/src/daemon.rs:223`）
-5. `termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:230`）
+2. `ControlListener` 的 `bind` 独占该身份的管道名（`hosts/windows/src/daemon.rs:271`）
+3. `accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例（`hosts/windows/src/daemon.rs:279`）
+4. `spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon（`hosts/windows/src/daemon.rs:308`）
+5. `termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号（`hosts/windows/src/daemon.rs:315`）
 
 ## 来源
 

@@ -11,8 +11,8 @@ date: 2026-11-11
 - 本页讲 Windows 平台的 Operit2 MSI 安装包、完整卸载界面与独立数据清理工具 Operit2DataCleanup.exe。`tools/release/windows-installer/README-Windows.txt:1`
 - MSI 安装版在 Windows 上卸载时默认保留用户数据。`tools/release/windows-installer/README-Windows.txt:65`
 - MSI 安装版的完整卸载界面提供勾选“同时永久删除本机用户数据”的选项，查看实际数据目录并确认后才会执行数据清理。`tools/release/windows-installer/README-Windows.txt:65`
-- 只显示系统简化界面的卸载入口会保留数据。`tools/release/windows-installer/README-Windows.txt:67`
-- 压缩包版运行 Operit2DataCleanup.exe，查看实际目录，确认后永久清理本机用户数据。`tools/release/windows-installer/README-Windows.txt:72`
+- Windows 设置和开始菜单的卸载入口都会打开 Operit2 卸载确认界面。`tools/release/windows-installer/README-Windows.txt:67`
+- 压缩包版运行 Operit2DataCleanup.exe，查看实际目录，确认后永久清理本机用户数据。`tools/release/windows-installer/README-Windows.txt:73`
 - MSI 安装版的完整卸载界面使用 UserDataCleanup 生成清理计划。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:95`
 - 压缩包版的独立清理工具以当前程序所在目录构造 UserDataCleanup。`tools/release/windows-installer/cleanup/Program.cs:58`
 - 本页只覆盖 Windows 平台。`tools/release/windows-installer/README-Windows.txt:1`
@@ -37,17 +37,17 @@ date: 2026-11-11
 
 - MSI 安装版在 Windows 设置 → 应用 → 已安装的应用中卸载，也可以通过开始菜单的 Operit2 Uninstall，或再次打开 MSI → 卸载应用。`tools/release/windows-installer/README-Windows.txt:63`
 - MSI 安装版的完整卸载界面提供勾选“同时永久删除本机用户数据”的选项，查看实际数据目录并确认后才会执行数据清理。`tools/release/windows-installer/README-Windows.txt:65`
-- 只显示系统简化界面的卸载入口需要清理数据时，使用完整卸载界面，或先运行本目录的 Operit2DataCleanup.exe，再卸载应用。`tools/release/windows-installer/README-Windows.txt:68`
-- 压缩包版清理数据前先退出所有 Operit2 窗口、后台进程和命令行。`tools/release/windows-installer/README-Windows.txt:71`
-- 压缩包版清理结束后可以删除解压的程序目录。`tools/release/windows-installer/README-Windows.txt:73`
-- 需要先删除程序、稍后清理时，可先将 Operit2DataCleanup.exe 单独保存到其他目录。`tools/release/windows-installer/README-Windows.txt:74`
-- MSI 普通卸载会清除属于当前安装副本的桌面、开始菜单和 operit2:// 协议入口。`tools/release/windows-installer/README-Windows.txt:91`
-- 独立清理工具只负责数据，不卸载 MSI，不删除其他副本的程序或快捷方式。`tools/release/windows-installer/README-Windows.txt:92`
-- 删除程序目录不会自动删除存放在 AppData 或自定义位置的用户数据。`tools/release/windows-installer/README-Windows.txt:93`
-- 无人值守 MSI 默认保留数据，命令为 msiexec /x {ProductCode} /qn。`tools/release/windows-installer/README-Windows.txt:96`
-- 无人值守 MSI 明确要求清理数据时使用 msiexec /x {ProductCode} /qn OPERIT_DELETE_USER_DATA=1。`tools/release/windows-installer/README-Windows.txt:97`
-- 无人值守 MSI 请使用当前用户身份执行，关闭所有 Operit2 进程，并在运行前备份自定义目录。`tools/release/windows-installer/README-Windows.txt:98`
-- 自动升级、同版本覆盖安装、修复均不会清理用户数据。`tools/release/windows-installer/README-Windows.txt:99`
+- 旧版若只显示系统卸载界面，可从开始菜单打开 Operit2 Uninstall，也可直接安装新版 MSI 更新系统卸载入口、无需先卸载旧版。`tools/release/windows-installer/README-Windows.txt:68`
+- 压缩包版清理数据前先退出所有 Operit2 窗口、后台进程和命令行。`tools/release/windows-installer/README-Windows.txt:72`
+- 压缩包版清理结束后可以删除解压的程序目录。`tools/release/windows-installer/README-Windows.txt:74`
+- 需要先删除程序、稍后清理时，可先将 Operit2DataCleanup.exe 单独保存到其他目录。`tools/release/windows-installer/README-Windows.txt:75`
+- MSI 普通卸载会清除属于当前安装副本的桌面、开始菜单和 operit2:// 协议入口。`tools/release/windows-installer/README-Windows.txt:92`
+- 独立清理工具只负责数据，不卸载 MSI，不删除其他副本的程序或快捷方式。`tools/release/windows-installer/README-Windows.txt:93`
+- 删除程序目录不会自动删除存放在 AppData 或自定义位置的用户数据。`tools/release/windows-installer/README-Windows.txt:94`
+- 无人值守 MSI 默认保留数据，命令为 msiexec /x {ProductCode} /qn。`tools/release/windows-installer/README-Windows.txt:97`
+- 无人值守 MSI 明确要求清理数据时使用 msiexec /x {ProductCode} /qn OPERIT_DELETE_USER_DATA=1。`tools/release/windows-installer/README-Windows.txt:98`
+- 无人值守 MSI 请使用当前用户身份执行，关闭所有 Operit2 进程，并在运行前备份自定义目录。`tools/release/windows-installer/README-Windows.txt:99`
+- 自动升级、同版本覆盖安装、修复均不会清理用户数据。`tools/release/windows-installer/README-Windows.txt:100`
 
 - DeleteData 属性在 Operation 为 Remove 且 DeleteUserData 复选框勾选时为真。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:25`
 - DeleteUserData 与 CleanupDetailsButton 只在 removing 时可见。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:64`
@@ -67,13 +67,13 @@ date: 2026-11-11
 
 ### 清理范围：六处位置
 
-- 清理范围包括 %APPDATA%\Operit2，包括固定启动配置、默认数据和工作区。`tools/release/windows-installer/README-Windows.txt:78`
-- 清理范围包括启动配置中记录的自定义 runtimeRoot、workspaceRoot 目录及其全部内容。`tools/release/windows-installer/README-Windows.txt:79`
-- 清理范围包括 %LOCALAPPDATA%\app.operit\Operit2，即托管运行环境。`tools/release/windows-installer/README-Windows.txt:80`
-- 清理范围包括 %LOCALAPPDATA%\Operit2，即崩溃报告。`tools/release/windows-installer/README-Windows.txt:81`
-- 清理范围包括 %LOCALAPPDATA%\webview_all_windows\operit2，即浏览器缓存、Cookie 等。`tools/release/windows-installer/README-Windows.txt:82`
-- 清理范围包括 Windows 凭据管理器中以 Operit2: 开头的应用凭据。`tools/release/windows-installer/README-Windows.txt:83`
-- 清理会覆盖本机所有身份。`tools/release/windows-installer/README-Windows.txt:84`
+- 清理范围包括 %APPDATA%\Operit2，包括固定启动配置、默认数据和工作区。`tools/release/windows-installer/README-Windows.txt:79`
+- 清理范围包括启动配置中记录的自定义 runtimeRoot、workspaceRoot 目录及其全部内容。`tools/release/windows-installer/README-Windows.txt:80`
+- 清理范围包括 %LOCALAPPDATA%\app.operit\Operit2，即托管运行环境。`tools/release/windows-installer/README-Windows.txt:81`
+- 清理范围包括 %LOCALAPPDATA%\Operit2，即崩溃报告。`tools/release/windows-installer/README-Windows.txt:82`
+- 清理范围包括 %LOCALAPPDATA%\webview_all_windows\operit2，即浏览器缓存、Cookie 等。`tools/release/windows-installer/README-Windows.txt:83`
+- 清理范围包括 Windows 凭据管理器中以 Operit2: 开头的应用凭据。`tools/release/windows-installer/README-Windows.txt:84`
+- 清理会覆盖本机所有身份。`tools/release/windows-installer/README-Windows.txt:85`
 - Describe 说明安装版与压缩包版共用这些数据，其他副本也会失去这些本机数据。`tools/release/windows-installer/shared/UserDataCleanup.cs:25`
 - Describe 说明清理包含所有本机身份的聊天、设置、插件、工作区、浏览器数据和运行环境。`tools/release/windows-installer/shared/UserDataCleanup.cs:24`
 - CreatePlan 从 roaming 下 Operit2 目录中 client\link\local_runtime_storage.json 读取启动配置。`tools/release/windows-installer/shared/UserDataCleanup.cs:72`
@@ -89,11 +89,11 @@ date: 2026-11-11
 - 凭据删除只针对 Type 为 1 且 TargetName 以 Operit2: 开头的凭据，调用 CredDelete 按目标名与类型删除。`tools/release/windows-installer/shared/UserDataCleanup.cs:263`
 - DeleteCredentials 用 CredEnumerate 按过滤器 Operit2:* 枚举当前用户的凭据。`tools/release/windows-installer/shared/UserDataCleanup.cs:251`
 - CredEnumerate 枚举不到凭据、错误为 1168 时直接返回，不抛异常。`tools/release/windows-installer/shared/UserDataCleanup.cs:254`
-- 清理不会向其他设备或云端发送删除指令。`tools/release/windows-installer/README-Windows.txt:86`
+- 清理不会向其他设备或云端发送删除指令。`tools/release/windows-installer/README-Windows.txt:87`
 
 ### 为什么清理不可回滚
 
-- 文件删除无法回滚；中途失败会说明未全部完成，请按提示处理后重新打开工具。`tools/release/windows-installer/README-Windows.txt:88`
+- 文件删除无法回滚；中途失败会说明未全部完成，请按提示处理后重新打开工具。`tools/release/windows-installer/README-Windows.txt:89`
 - DeleteData 先调用 ValidatePlan，再调用 clearCredentials，然后对每个存在的根目录调用 DeleteTree。`tools/release/windows-installer/shared/UserDataCleanup.cs:119`
 - 删除不跟随链接目录递归，删除文件前清除文件的 ReadOnly 属性。`tools/release/windows-installer/shared/UserDataCleanup.cs:213`
 - DeleteData 删除前弹出确认框，文案为永久删除列出的所有本机数据，此操作无法撤销。`tools/release/windows-installer/cleanup/Program.cs:81`
@@ -105,7 +105,7 @@ date: 2026-11-11
 
 ### Operit2DataCleanup.exe 为什么不依赖 Flutter、Rust DLL 或 MSI
 
-- Operit2DataCleanup.exe 不依赖 Flutter、Rust DLL 或 MSI，但需要 Windows 自带的 .NET Framework 4.7.2 或更新版本。`tools/release/windows-installer/README-Windows.txt:75`
+- Operit2DataCleanup.exe 不依赖 Flutter、Rust DLL 或 MSI，但需要 Windows 自带的 .NET Framework 4.7.2 或更新版本。`tools/release/windows-installer/README-Windows.txt:76`
 - Program.Main 的注释说明独立清理工具不需要 Flutter 或已安装的 MSI。`tools/release/windows-installer/cleanup/Program.cs:10`
 - Program.Main 以 STAThread 启动 WPF Application 并运行 CleanupWindow。`tools/release/windows-installer/cleanup/Program.cs:13`
 - Program.cs 只引用 System、System.IO、System.Threading.Tasks、System.Windows 与 System.Windows.Controls。`tools/release/windows-installer/cleanup/Program.cs:3`
@@ -173,13 +173,13 @@ date: 2026-11-11
 - 对每个已存在的清理根目录调用 CheckTree 检查。`tools/release/windows-installer/shared/UserDataCleanup.cs:111`
 - CheckTree 跳过带 ReparsePoint 属性的条目，对普通文件以 FileShare.None 打开检查文件锁。`tools/release/windows-installer/shared/UserDataCleanup.cs:199`
 - 清理根目录不存在但被文件占用时抛 IOException。`tools/release/windows-installer/shared/UserDataCleanup.cs:112`
-- 目录经过链接、指向受保护位置、配置损坏或文件被占用时会明确报错。`tools/release/windows-installer/README-Windows.txt:87`
+- 目录经过链接、指向受保护位置、配置损坏或文件被占用时会明确报错。`tools/release/windows-installer/README-Windows.txt:88`
 - PreventClosingWhileRunning 在清理运行时取消关闭。`tools/release/windows-installer/cleanup/Program.cs:106`
 - BeginFinalization 把 finalizing 置真并禁用取消按钮与关闭按钮。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:163`
 
 ### 程序入口与快捷方式：只删属于本副本的入口
 
-- MSI 普通卸载会清除属于当前安装副本的桌面、开始菜单和 operit2:// 协议入口。`tools/release/windows-installer/README-Windows.txt:91`
+- MSI 普通卸载会清除属于当前安装副本的桌面、开始菜单和 operit2:// 协议入口。`tools/release/windows-installer/README-Windows.txt:92`
 - RemoveShellEntries 针对 operit2 协议注册表键 Software\Classes\operit2 操作。`tools/release/windows-installer/shared/UserDataCleanup.cs:274`
 - operit2 协议键只在注册的打开命令等于本副本 operit2.exe "%1" 时才删除。`tools/release/windows-installer/shared/UserDataCleanup.cs:286`
 - 开始菜单创建 Operit2、Operit2 Data Rescue、Operit2 Data Cleanup、Operit2 Uninstall 快捷方式与桌面上的 Operit2.lnk。`tools/release/windows-installer/shared/UserDataCleanup.cs:334`
@@ -266,9 +266,9 @@ date: 2026-11-11
 - tools/build_scripts/build_windows_msi.py
 - 范围限定：SetupWindow.xaml 本体与 tools/release/windows-installer/actions/ 下的 4 个文件未计入大纲 seed，本页未读，正文不写这些文件的内容。
 - Package.wxs 声明 OperitPrepareRemoval 的 DllEntry 为 PrepareRemoval，入口实现不在本页 seed 范围内。`tools/release/windows-installer/Package.wxs:41`
-- “不依赖 Flutter、Rust DLL 或 MSI”是 README-Windows.txt 的声明，核验范围为本页 8 个来源文件。`tools/release/windows-installer/README-Windows.txt:75`
+- “不依赖 Flutter、Rust DLL 或 MSI”是 README-Windows.txt 的声明，核验范围为本页 8 个来源文件。`tools/release/windows-installer/README-Windows.txt:76`
 - Program.cs 的 using 块只含 System、System.IO、System.Threading.Tasks、System.Windows 与 System.Windows.Controls。`tools/release/windows-installer/cleanup/Program.cs:3`
 - UserDataCleanup.cs 的 using 块只含 System 系列命名空间与 Microsoft.Win32。`tools/release/windows-installer/shared/UserDataCleanup.cs:5`
-- 基线：AAswordman/Operit2 @ ff5373fb6，8 个来源文件共 1301 行，2026-11-15 核验。
+- 基线：AAswordman/Operit2 @ d03ce20，8 个来源文件共 1431 行。
 - README-Windows.txt 新增的安装排错章节（错误码 2502/2503、1603 等）未立事实，留待后续补充。
 - build_windows_msi.py 新增的 DEBUG_ASSET_FILES 调试资产拒绝由 tools-build-scripts 页覆盖，本页未立事实。

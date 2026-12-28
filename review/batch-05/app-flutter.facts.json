@@ -4,7 +4,7 @@
     "ref": "apps/flutter/app/pubspec.yaml:1"
   },
   {
-    "fact": "Flutter 应用的 version 是 2.0.0+77",
+    "fact": "Flutter 应用的 version 是 2.0.0+79",
     "ref": "apps/flutter/app/pubspec.yaml:19"
   },
   {
@@ -24,7 +24,7 @@
     "ref": "apps/flutter/app/README.md:4"
   },
   {
-    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.25.4",
+    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.25.7",
     "ref": "apps/flutter/app/.fvmrc:2"
   },
   {
@@ -241,19 +241,19 @@
   },
   {
     "fact": "启动流程调用 RuntimeBootstrapManager.instance.initialize",
-    "ref": "apps/flutter/app/lib/main.dart:113"
+    "ref": "apps/flutter/app/lib/main.dart:123"
   },
   {
     "fact": "主窗口启动 CoreApplicationService.instance.initialize，ownsRuntime 取 clientOnly 的反值",
-    "ref": "apps/flutter/app/lib/main.dart:168"
+    "ref": "apps/flutter/app/lib/main.dart:178"
   },
   {
     "fact": "主窗口根组件是 OperitDesignCaptureScope 包裹的 OperitApp",
-    "ref": "apps/flutter/app/lib/main.dart:242"
+    "ref": "apps/flutter/app/lib/main.dart:252"
   },
   {
     "fact": "启动流程调用 prepareLiquidGlass 初始化液态玻璃",
-    "ref": "apps/flutter/app/lib/main.dart:121"
+    "ref": "apps/flutter/app/lib/main.dart:131"
   },
   {
     "fact": "main.dart 从 operit_ui 导入 prepareLiquidGlass 与 OperitDesignCaptureScope",

@@ -28,12 +28,12 @@ Operit2 处于 Preview 阶段，底层结构、数据格式、插件契约与跨
 - `Binding` — 记录下一个继续任务的节点（`README.md:19`）
 - `PeerLink` — 承载 Space 请求与同步流量的传输层（`README.md:44`）
 - `discoveryEnabled` — 发现广播的开关，默认开启（`core/crates/node/runtime/src/PeerStateStore.rs:180`）
-- `nodeId` — 发现广播与连接码中的节点标识（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1718`）
+- `nodeId` — 发现广播与连接码中的节点标识（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1751`）
 - `ServiceDiscovery` — 记录解析到的服务、地址与端口的日志来源（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:201`）
-- 发现过滤日志 — 记录本地、已配对、无效与候选四类总数（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1746`）
-- `ProviderProfile` — 模型 Provider 配置，含 apiKey 与 apiKeyPool（`core/crates/foundation/model/src/ModelConfigData.rs:837`）
-- ModelConfigManager 的 `preferenceStore` — 模型配置管理器入口，用 newWithStorage 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164`）
-- PreferencesDataStore 的 `newWithStorage` — 创建 Space 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2301`）
+- 发现过滤日志 — 记录本地、已配对、无效与候选四类总数（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1779`）
+- `ProviderProfile` — 模型 Provider 配置，含 apiKey 与 apiKeyPool（`core/crates/foundation/model/src/ModelConfigData.rs:852`）
+- ModelConfigManager 的 `preferenceStore` — 模型配置管理器入口，用 newWithStorage 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:178`）
+- PreferencesDataStore 的 `newWithStorage` — 创建 Space 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:1864`）
 - `SpaceJoinRequest` — 加入申请记录，状态字段是 SpaceJoinStatus（`core/crates/node/runtime/src/NodeSpaceService.rs:316`）
 - `SpaceJoinStatus` — Pending、Approving、Approved、Rejected、Cancelled、Expired、Joined（`core/crates/node/runtime/src/NodeSpaceService.rs:313`）
 
@@ -75,8 +75,8 @@ Flutter App 从 `apps/flutter/app` 目录运行：`fvm install --skip-pub-get`�
 | 导出快照 | operit2 cli export snapshot \<path\> | `apps/cli/src/cli/transfer.rs:110` |
 | 创建备份 | operit2 cli backup create \<path\> | `apps/cli/src/cli/transfer.rs:184` |
 | 恢复备份 | operit2 cli backup restore \<path\> | `apps/cli/src/cli/transfer.rs:185` |
-| 检查快照 | operit2 cli backup inspect \<snapshot-zip-path\> | `apps/cli/src/cli/transfer.rs:186` |
-| 检查 Operit v1 快照 | operit2 cli backup inspect-operit1-snapshot \<path\> | `apps/cli/src/cli/transfer.rs:209` |
+| 检查快照 | operit2 cli backup inspect \<snapshot-zip-path\> | `apps/cli/src/cli/transfer.rs:203` |
+| 检查 Operit v1 快照 | operit2 cli backup inspect-operit1-snapshot \<path\> | `apps/cli/src/cli/transfer.rs:226` |
 | 打开 Web Access | operit2 cli web open | `apps/cli/src/cli/web.rs:6` |
 
 discover 的默认超时是 2000 毫秒（`core/crates/command/core/src/link/pairing.rs:157`）。
@@ -89,19 +89,19 @@ README 的命令示例有两处与代码不符，以代码为准：
 
 ### 发现与配对
 
-发现查询 `_operit-link._tcp.local.`，不枚举 IP 地址（`core/crates/node/runtime/src/peer/discovery.rs:267`）。
+发现查询 `_operit-link._tcp.local.`，不枚举 IP 地址（`core/crates/node/runtime/src/peer/discovery.rs:273`）。
 
 默认监听配置绑定 `0.0.0.0:0`、传输方式为 HTTP 与 WebSocket、`discoveryEnabled` 开启；广播只在发现开启且有网络传输时进行（`core/crates/node/runtime/src/PeerStateStore.rs:180`）。
 
-TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`，不完整的广播会被拒绝并给出诊断（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1718`）。
+TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`，不完整的广播会被拒绝并给出诊断（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1751`）。
 
-添加设备面板手动扫描的发现超时是 5000 毫秒，之后每 5 秒后台刷新（`apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:258`）。
+添加设备面板手动扫描的发现超时是 5000 毫秒，之后每 5 秒后台刷新（`apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:287`）。
 
-本地设备与已配对设备从添加设备候选中排除（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1701`）。
+本地设备与已配对设备从添加设备候选中排除（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1734`）。
 
-重连端点先用已发现地址排序，已保存地址作为后备追加（`core/crates/node/runtime/src/peer/discovery.rs:312`）。
+重连端点先用已发现地址排序，已保存地址作为后备追加（`core/crates/node/runtime/src/peer/discovery.rs:318`）。
 
-认证成功后才把地址与传输方式提交到出站配对记录，未认证的发现地址不落盘（`core/crates/node/runtime/src/peer/discovery.rs:322`）。并发的解除配对或凭证替换不会被进行中的连接撤销，配对已变化时认证端点提交被拒绝（`core/crates/node/runtime/src/peer/discovery.rs:326`）。
+认证成功后才把地址与传输方式提交到出站配对记录，未认证的发现地址不落盘（`core/crates/node/runtime/src/peer/discovery.rs:328`）。并发的解除配对或凭证替换不会被进行中的连接撤销，配对已变化时认证端点提交被拒绝（`core/crates/node/runtime/src/peer/discovery.rs:332`）。
 
 平台差异：Windows、Linux、Android 与 OHOS 使用共享原生 mDNS 提供方（`hosts/windows/src/lib.rs:84`）；iOS 与 macOS 使用系统 Bonjour 守护进程做服务发现，macOS 安装同样的 Apple 发现 Host（`hosts/apple/src/service_discovery.rs:1`）。
 
@@ -149,12 +149,12 @@ README 的 Web Access 开发步骤已改为与 web README 一致的单终端方�
 README 称 API 密钥、设备私钥、配对密钥、会话与本地平台权限默认归属本地节点，加入 `Space` 不会自动复制（`README.md:129`）。`Full` 只表示放宽 AI 能力限制，不提升 `Host` 权限，也不创造操作系统没有的能力（`README.md:130`）。
 
 Provider 配置走另一条路，与上面这句 README 原则冲突：
-ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:211`）。
-`preferenceStore` 用 PreferencesDataStore 的 `newWithStorage` 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164`）。
-`newWithStorage` 创建的是 `Space` 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2301`）。
-`writeProvider` 把整个 `ProviderProfile` 以 `provider_<id>` 为键写入同步偏好（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2162`）。
-`ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`（`core/crates/foundation/model/src/ModelConfigData.rs:837`、`core/crates/foundation/model/src/ModelConfigData.rs:846`、`core/crates/foundation/model/src/ModelConfigData.rs:848`）。
-结论：Provider 凭证存在随配置同步的实现路径，加入 Space 不会自动复制不能作为当前实现的保证（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2162`）。
+ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:225`）。
+`preferenceStore` 用 PreferencesDataStore 的 `newWithStorage` 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:178`）。
+`newWithStorage` 创建的是 `Space` 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:1864`）。
+`writeProvider` 把整个 `ProviderProfile` 以 `provider_<id>` 为键写入同步偏好（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2224`）。
+`ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`（`core/crates/foundation/model/src/ModelConfigData.rs:852`、`core/crates/foundation/model/src/ModelConfigData.rs:861`、`core/crates/foundation/model/src/ModelConfigData.rs:863`）。
+结论：Provider 凭证存在随配置同步的实现路径，加入 Space 不会自动复制不能作为当前实现的保证（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2224`）。
 范围说明：以上只核实了代码里的同步偏好写入路径，没有做真实双设备同步实验，不保证另一台设备实际收到凭证。
 
 ## 关键符号
@@ -165,12 +165,12 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - `Binding` — 记录下一个继续任务的节点（`README.md:19`）
 - `PeerLink` — 承载 Space 请求与同步流量的传输层（`README.md:44`）
 - `discoveryEnabled` — 发现广播的开关，默认开启（`core/crates/node/runtime/src/PeerStateStore.rs:180`）
-- `nodeId` — 发现广播与连接码中的节点标识（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1718`）
+- `nodeId` — 发现广播与连接码中的节点标识（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1751`）
 - `ServiceDiscovery` — 记录解析到的服务、地址与端口的日志来源（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:201`）
-- 发现过滤日志 — 记录本地、已配对、无效与候选四类总数（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1746`）
-- `ProviderProfile` — 模型 Provider 配置，含 apiKey 与 apiKeyPool（`core/crates/foundation/model/src/ModelConfigData.rs:837`）
-- ModelConfigManager 的 `preferenceStore` — 模型配置管理器入口，用 newWithStorage 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164`）
-- PreferencesDataStore 的 `newWithStorage` — 创建 Space 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:2301`）
+- 发现过滤日志 — 记录本地、已配对、无效与候选四类总数（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1779`）
+- `ProviderProfile` — 模型 Provider 配置，含 apiKey 与 apiKeyPool（`core/crates/foundation/model/src/ModelConfigData.rs:852`）
+- ModelConfigManager 的 `preferenceStore` — 模型配置管理器入口，用 newWithStorage 打开偏好 store（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:178`）
+- PreferencesDataStore 的 `newWithStorage` — 创建 Space 偏好 store（`core/crates/persistence/store/src/PreferencesDataStore.rs:1864`）
 - `SpaceJoinRequest` — 加入申请记录，状态字段是 SpaceJoinStatus（`core/crates/node/runtime/src/NodeSpaceService.rs:316`）
 - `SpaceJoinStatus` — 加入申请状态机（`core/crates/node/runtime/src/NodeSpaceService.rs:313`）
 - `web_dev_config.yaml` — Flutter Web 开发服务器的配置，内置服务器地址 127.0.0.1:4835（`apps/flutter/app/web/README.md:20`）
@@ -181,7 +181,7 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 1. 装环境：Rust stable 与 rustup、Flutter SDK 与 FVM、Node.js、Python 3（`README.md:157`）。
 2. 启动本节点：`operit2` 进入 TUI（`README.md:181`），或从仓库根目录用 `cargo run --manifest-path apps/cli/Cargo.toml --bin operit2` 启动 CLI（`README.md:176`）。
 3. 启动监听器：operit2 cli link listen http（`apps/cli/src/cli/link.rs:252`）；广播只在 `discoveryEnabled` 开启且有网络传输时进行（`core/crates/node/runtime/src/PeerStateStore.rs:180`）。
-4. 发现对端：`operit2 cli link discover`（`apps/cli/src/cli/link.rs:241`），或在添加设备面板里 5 秒扫描（`apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:258`）。
+4. 发现对端：`operit2 cli link discover`（`apps/cli/src/cli/link.rs:241`），或在添加设备面板里 5 秒扫描（`apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:287`）。
 5. 连接码配对——提供方：`operit2 cli link qr` 显示二维码与连接码（`apps/cli/src/cli/link.rs:248`）。
 6. 连接码配对——接收方：`operit2 cli link pair <connection-code>`，`operit://` 分支走邀请密钥配对，不出现六位码提示（`apps/cli/src/cli/link/terminal.rs:420`）。
 7. 手动配对：`operit2 cli link pair <device-name>` 后在接收设备上读六位码，用 `confirm <six-digit-code>` 完成配对（`apps/cli/src/cli/link/terminal.rs:445`）。
@@ -193,7 +193,7 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 13. 核对成员：用 operit2 cli link space show 核对 Space 名称与成员数量（`core/crates/command/core/src/link/space.rs:156`）。
 14. Flutter 扫码：扫码后点确认加入直接连接并提交加入请求，无需输入配对码（`apps/flutter/app/lib/l10n/app_zh.arb:3048`）。
 15. 用浏览器访问：`operit2 cli web open` 打开 https://web.operit.app/（`apps/cli/src/cli/web.rs:6`）；打开页面不会自动让浏览器成为 `Space` 中的独立节点（`README.md:73`）。
-16. 备份：`operit2 cli export snapshot <path>` 导出快照（`apps/cli/src/cli/transfer.rs:110`），恢复用 `operit2 cli backup restore <path>`（`apps/cli/src/cli/transfer.rs:185`），检查用 `operit2 cli backup inspect <snapshot-zip-path>`（`apps/cli/src/cli/transfer.rs:186`）。
+16. 备份：`operit2 cli export snapshot <path>` 导出快照（`apps/cli/src/cli/transfer.rs:110`），恢复用 `operit2 cli backup restore <path>`（`apps/cli/src/cli/transfer.rs:185`），检查用 `operit2 cli backup inspect <snapshot-zip-path>`（`apps/cli/src/cli/transfer.rs:203`）。
 
 ## 来源
 
@@ -202,26 +202,26 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - apps/cli/src/cli/link.rs（341 行）
 - apps/cli/src/cli/link/terminal.rs（583 行）
 - apps/cli/src/cli/mod.rs（2195 行）
-- apps/cli/src/cli/transfer.rs（590 行）
+- apps/cli/src/cli/transfer.rs（608 行）
 - apps/cli/src/cli/web.rs（17 行）
 - apps/cli/src/lib.rs（136 行）
 - apps/flutter/app/web_dev_config.yaml（12 行）
 - core/crates/command/core/src/commands/storage.rs（248 行）
 - core/crates/command/core/src/link/pairing.rs（172 行）
 - core/crates/command/core/src/link/space.rs（262 行）
-- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4224 行）
-- core/crates/foundation/model/src/ModelConfigData.rs（1064 行）
-- core/crates/persistence/store/src/PreferencesDataStore.rs（3392 行）
+- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4287 行）
+- core/crates/foundation/model/src/ModelConfigData.rs（1084 行）
+- core/crates/persistence/store/src/PreferencesDataStore.rs（2949 行）
 - core/crates/node/runtime/src/NodeSpaceService.rs（914 行）
-- core/crates/node/runtime/src/PeerStateStore.rs（2111 行）
+- core/crates/node/runtime/src/PeerStateStore.rs（2124 行）
 - core/crates/node/runtime/src/PeerConnectionCode.rs（242 行）
-- core/crates/node/runtime/src/HostRuntimePeerService.rs（2584 行）
-- core/crates/node/runtime/src/peer/discovery.rs（341 行）
+- core/crates/node/runtime/src/HostRuntimePeerService.rs（2617 行）
+- core/crates/node/runtime/src/peer/discovery.rs（347 行）
 - core/crates/node/runtime/src/peer/space_join.rs（1565 行）
 - hosts/common/operit-host-native-common/src/ServiceDiscovery.rs（633 行）
 - hosts/apple/src/service_discovery.rs（880 行）
 - hosts/windows/src/lib.rs（90 行）
 - apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart（755 行）
-- apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart（1134 行）
+- apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart（1163 行）
 - apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart（688 行）
-- apps/flutter/app/lib/l10n/app_zh.arb（5161 行）
+- apps/flutter/app/lib/l10n/app_zh.arb（5206 行）

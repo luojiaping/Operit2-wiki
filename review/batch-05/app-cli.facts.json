@@ -1,6 +1,6 @@
 [
   {
-    "fact": "operit-cli 的版本是 2.0.0-rc.2",
+    "fact": "operit-cli 的版本是 2.0.0-rc.3",
     "ref": "apps/cli/Cargo.toml:3"
   },
   {
@@ -404,7 +404,7 @@
     "ref": "apps/cli/src/cli/transfer.rs:169"
   },
   {
-    "fact": "backup 子命令包含 create、restore、inspect",
+    "fact": "backup 子命令包含 create、restore、repair-owner、inspect、inspect-operit1-snapshot",
     "ref": "apps/cli/src/cli/transfer.rs:183"
   },
   {
@@ -413,7 +413,7 @@
   },
   {
     "fact": "stageArchiveUpload 以流式分块暂存待导入的归档",
-    "ref": "apps/cli/src/cli/transfer.rs:427"
+    "ref": "apps/cli/src/cli/transfer.rs:444"
   },
   {
     "fact": "web 入口指向 https://web.operit.app/",

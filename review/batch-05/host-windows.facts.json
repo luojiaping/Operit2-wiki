@@ -97,31 +97,31 @@
   },
   {
     "fact": "`create_pipe` 以 SDDL D:P(A;;GA;;;{sid}) 创建仅当前进程用户可访问的管道",
-    "ref": "hosts/windows/src/daemon.rs:106"
+    "ref": "hosts/windows/src/daemon.rs:191"
   },
   {
     "fact": "daemon 管道创建时以 `reject_remote_clients` 为 true 拒绝远程客户端",
-    "ref": "hosts/windows/src/daemon.rs:131"
+    "ref": "hosts/windows/src/daemon.rs:216"
   },
   {
     "fact": "`ControlListener` 的 `bind` 独占该身份的管道名",
-    "ref": "hosts/windows/src/daemon.rs:186"
+    "ref": "hosts/windows/src/daemon.rs:271"
   },
   {
     "fact": "`accept` 在交出已连接实例前先调用 `create_pipe` 创建下一个管道实例",
-    "ref": "hosts/windows/src/daemon.rs:194"
+    "ref": "hosts/windows/src/daemon.rs:279"
   },
   {
     "fact": "`connect` 在管道忙时等待 20 毫秒后重试连接",
-    "ref": "hosts/windows/src/daemon.rs:205"
+    "ref": "hosts/windows/src/daemon.rs:290"
   },
   {
     "fact": "`spawn_detached` 以 `DETACHED_PROCESS` 与 `CREATE_NEW_PROCESS_GROUP` 标志启动 daemon，不带控制台且不挂接调用方进程组",
-    "ref": "hosts/windows/src/daemon.rs:223"
+    "ref": "hosts/windows/src/daemon.rs:308"
   },
   {
     "fact": "`termination_signal` 同时监听控制台关闭、注销与系统关机三类 Windows 信号",
-    "ref": "hosts/windows/src/daemon.rs:230"
+    "ref": "hosts/windows/src/daemon.rs:315"
   },
   {
     "fact": "`background_command` 以 `CREATE_NO_WINDOW` 创建后台命令，不分配 Windows 控制台窗口",
@@ -141,11 +141,11 @@
   },
   {
     "fact": "`bundledBashExecutable` 只解析运行程序同目录下的 bash/usr/bin/bash.exe",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1113"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1117"
   },
   {
     "fact": "`normalizeTerminalType` 只接受 powershell 与 bash 两种终端类型",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1631"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1635"
   },
   {
     "fact": "PTY 会话经 `conpty::Process::spawn` 以 ConPTY 打开",
@@ -165,31 +165,31 @@
   },
   {
     "fact": "`findLastPtyPromptMarker` 在 PTY 输出中定位最后一个提示标记",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1217"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1221"
   },
   {
     "fact": "提示标记载荷以冒号分隔，冒号前为退出码、后为工作目录",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1222"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1226"
   },
   {
     "fact": "`ptyCommandLine` 把 Bash 命令交给 terminal_command 的 `posixCommandLine` 编码",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:954"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:958"
   },
   {
     "fact": "含控制字符的 PowerShell 命令经 Base64 编码后由 `Invoke-Expression` 执行",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:962"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:966"
   },
   {
     "fact": "`windowsPtyCommand` 按 `PowerShellSource` 选择 PowerShell 7 可执行文件：`Bundled` 源用随应用分发的 powershell/pwsh.exe，`OnDemand` 源调用 `powershell_runtime::executable` 取缓存的按需下载版；仍加 -NoLogo、-NoProfile、-ExecutionPolicy Bypass、-NoExit 启动 PowerShell",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1148"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1152"
   },
   {
     "fact": "Bash 会话的 `PROMPT_COMMAND` 在每次提示时输出 `OperitPrompt` 标记",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:994"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:998"
   },
   {
     "fact": "`ptyCommand` 为 Bash 类型解析 `bundledBashExecutable` 的可执行文件",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:973"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:977"
   },
   {
     "fact": "新建 PTY 会话等待初始提示最长 10000 毫秒",
@@ -197,7 +197,7 @@
   },
   {
     "fact": "命令完成以 `completedPtyPrompt` 检出提示标记并渲染出提示符确认，不再设 150 毫秒静默期",
-    "ref": "hosts/windows/src/tools/terminal/mod.rs:1264"
+    "ref": "hosts/windows/src/tools/terminal/mod.rs:1268"
   },
   {
     "fact": "会话已有命令运行时再次执行返回 Terminal session already has a command in progress 错误",
@@ -281,7 +281,7 @@
   },
   {
     "fact": "用 `ShellExecuteW` 以系统默认应用打开文件",
-    "ref": "hosts/windows/src/tools/fs/mod.rs:417"
+    "ref": "hosts/windows/src/tools/fs/mod.rs:421"
   },
   {
     "fact": "在独立平台任务线程上以 `COINIT_APARTMENTTHREADED` 初始化 COM",
@@ -289,7 +289,7 @@
   },
   {
     "fact": "通过 PowerShell 调用 Shell 项的 `InvokeVerb` 打开 Windows 分享面板",
-    "ref": "hosts/windows/src/tools/fs/mod.rs:457"
+    "ref": "hosts/windows/src/tools/fs/mod.rs:461"
   },
   {
     "fact": "代码搜索以 `BinaryDetection` 的 quit 模式在 NUL 字节处停止",

@@ -41,7 +41,7 @@
   },
   {
     "fact": "发布广告时 `channelEpoch` 取通道 generation 的字符串，`sequence` 取当前毫秒数加一",
-    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:103"
+    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:96"
   },
   {
     "fact": "同一目标的本地广告只保留一条新记录，选路时跳过已过期的广告",
@@ -53,15 +53,15 @@
   },
   {
     "fact": "当前发布广告时 `lossPermille` 与 `congestionPermille` 固定写 0，尚未实测填充",
-    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:107"
+    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:100"
   },
   {
     "fact": "拓扑发布间隔为 15 秒，邻接与链路广告有效期为 45 秒，邻接刷新余量为 20 秒",
-    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:41"
+    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:36"
   },
   {
     "fact": "拓扑记录经现有活跃邻居交换传播，不等待 blob 或持久化收据",
-    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:152"
+    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:141"
   },
   {
     "fact": "边合格的条件之一是目标是当前 Space 成员",
@@ -81,7 +81,7 @@
   },
   {
     "fact": "每跳转发前重新检查 Space、目标成员资格与剩余跳数预算",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:742"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:743"
   },
   {
     "fact": "路由器用 Dijkstra 在未过期的有向链路测量上求活跃第一跳",
@@ -113,11 +113,11 @@
   },
   {
     "fact": "无合格路径时返回 `CORE_NODE_UNREACHABLE`，不凭成员关系凭空造边",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:794"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:795"
   },
   {
     "fact": "`routeTtl` 以 Space 成员数作为初始跳数预算",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1835"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1836"
   },
   {
     "fact": "Call、Watch、Push 转发时逐跳重新解析下一跳，失败的相邻设备会被排除后重试其他第一跳",
@@ -169,7 +169,7 @@
   },
   {
     "fact": "概念模型把队列占用计入边代价，但当前发布的 `congestionPermille` 固定为 0",
-    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:108"
+    "ref": "core/crates/node/runtime/src/peer/mesh/topology.rs:101"
   },
   {
     "fact": "共享上游构成以源为根的分发：A 到 B 只传一次，B 再分发给 C 与 D",
@@ -197,7 +197,7 @@
   },
   {
     "fact": "`nextActiveHopAvoiding` 排除上一跳与已失败相邻设备后解析下一跳",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:764"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:765"
   },
   {
     "fact": "Watch 生命周期在 Link 协议层区分为快照、打开与关闭三种请求",
@@ -225,11 +225,11 @@
   },
   {
     "fact": "持久同步先与直连配对对端交换 Space 投影，再枚举当前 Space 成员，对可达成员做同步",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:543"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:553"
   },
   {
     "fact": "多跳成员经路由路径参与持久同步，不要求与源设备直连配对",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:547"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:557"
   },
   {
     "fact": "拓扑记录同时含直连对端集合与链路广告，移除对端时其广告一并剪除",

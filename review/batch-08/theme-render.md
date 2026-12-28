@@ -17,10 +17,10 @@ date: 2026-11-11
 ## AI 速览
 
 - `validate_media_files` — 按 manifest 逐文件做 L4 媒体校验并出具收据。`core/crates/plugin/theme/src/media.rs:65`
-- `validate_bubble_pixels` — 检查三处气泡与输入框图片的裁剪与九宫格切片像素。`core/crates/plugin/theme/src/media.rs:903`
-- `validate_image` — 只接受 PNG 与 JPEG，做容器检查与完整解码。`core/crates/plugin/theme/src/media.rs:200`
-- `validate_svg` — 对静态 SVG 子集做结构与引用检查。`core/crates/plugin/theme/src/media.rs:242`
-- `validate_true_type` — 对静态 TrueType 字体做表结构、校验和与字形轮廓检查。`core/crates/plugin/theme/src/media.rs:765`
+- `validate_bubble_pixels` — 检查三处气泡与输入框图片的裁剪与九宫格切片像素。`core/crates/plugin/theme/src/media.rs:902`
+- `validate_image` — 只接受 PNG 与 JPEG，做容器检查与完整解码。`core/crates/plugin/theme/src/media.rs:199`
+- `validate_svg` — 对静态 SVG 子集做结构与引用检查。`core/crates/plugin/theme/src/media.rs:241`
+- `validate_true_type` — 对静态 TrueType 字体做表结构、校验和与字形轮廓检查。`core/crates/plugin/theme/src/media.rs:764`
 - `export_toolpkg_from_theme` — 导出主入口：校验草稿并生成确定性 Stored ZIP。`core/crates/plugin/theme/src/export.rs:44`
 - `export_toolpkg_from_theme_transfer` — 导出传输入口：元数据 JSON 与二进制媒体分开传输。`core/crates/plugin/theme/src/export.rs:227`
 - `normalize_draft` — 唯一给省略的创作 token 补版本化默认值的地方。`core/crates/plugin/theme/src/lib.rs:319`
@@ -87,61 +87,61 @@ date: 2026-11-11
 - `validate_media_files` 跳过 application/json 与 text/plain，拒绝未登记的声明媒体类型。`core/crates/plugin/theme/src/media.rs:65`
 - `ThemeMediaValidation` 有 Image、TrueTypeFont、SvgImage 三个变体且不含资源字节。`core/crates/plugin/theme/src/media.rs:27`
 - 媒体校验缓存键由路径、媒体类型、字节长度与 SHA-256 组成。`core/crates/plugin/theme/src/media.rs:87`
-- 媒体校验缓存最多保留 32 条，满时淘汰最旧一条。`core/crates/plugin/theme/src/media.rs:152`
-- preview.png 必须恰好为 1280×800。`core/crates/plugin/theme/src/media.rs:163`
-- 全部图片与 SVG 的像素总数不得超过 64,000,000。`core/crates/plugin/theme/src/media.rs:169`
-- `validate_image` 只接受 image/png 与 image/jpeg。`core/crates/plugin/theme/src/media.rs:200`
-- 解码器识别出的格式必须与声明的媒体类型一致。`core/crates/plugin/theme/src/media.rs:208`
-- 解码器限制为宽高各至多 4096 与单次分配至多 192 MiB。`core/crates/plugin/theme/src/media.rs:214`
-- 解码后宽高非零且至多 4096，像素数至多 16,777,216。`core/crates/plugin/theme/src/media.rs:222`
-- 解码尺寸必须与容器头记录的尺寸一致。`core/crates/plugin/theme/src/media.rs:228`
-- `validate_image` 返回的帧数为 1。`core/crates/plugin/theme/src/media.rs:197`
-- PNG 签名无效时拒绝。`core/crates/plugin/theme/src/media.rs:644`
-- PNG 块数上限为 4096。`core/crates/plugin/theme/src/media.rs:654`
-- PNG 逐块校验 CRC，且首块必须为 IHDR。`core/crates/plugin/theme/src/media.rs:666`
-- PNG 的 IDAT 块必须连续。`core/crates/plugin/theme/src/media.rs:680`
-- PNG 的 IEND 必须长度为 0、唯一、位于 IDAT 之后且为文件末尾。`core/crates/plugin/theme/src/media.rs:685`
-- PNG 拒绝 acTL、fcTL、fdAT 动画块。`core/crates/plugin/theme/src/media.rs:683`
-- PNG 拒绝 iCCP、zTXt、iTXt 压缩元数据并拒绝未知关键块。`core/crates/plugin/theme/src/media.rs:688`
-- PNG 缺少 IHDR、IDAT 或 IEND 时拒绝。`core/crates/plugin/theme/src/media.rs:696`
-- JPEG 必须以 SOI 标记 0xFFD8 开头。`core/crates/plugin/theme/src/media.rs:701`
-- JPEG 拒绝 MPF、Exif、ICC_PROFILE 的 APP 段。`core/crates/plugin/theme/src/media.rs:725`
-- JPEG 扫描头要求已有 SOF、组件数 1 至 4 且扫描总数至多 128。`core/crates/plugin/theme/src/media.rs:730`
-- JPEG 只接受 SOF 标记 0xc0 与 0xc2、8 位采样、组件数 1 至 4。`core/crates/plugin/theme/src/media.rs:735`
+- 媒体校验缓存为线程本地 `thread_local!` 加 `RefCell<VecDeque<(MediaCacheKey, ThemeMediaValidation)>>`，每线程最多保留 32 条，满时淘汰最旧一条。`core/crates/plugin/theme/src/media.rs:60` `core/crates/plugin/theme/src/media.rs:151`
+- preview.png 必须恰好为 1280×800。`core/crates/plugin/theme/src/media.rs:162`
+- 全部图片与 SVG 的像素总数不得超过 64,000,000。`core/crates/plugin/theme/src/media.rs:168`
+- `validate_image` 只接受 image/png 与 image/jpeg。`core/crates/plugin/theme/src/media.rs:199`
+- 解码器识别出的格式必须与声明的媒体类型一致。`core/crates/plugin/theme/src/media.rs:207`
+- 解码器限制为宽高各至多 4096 与单次分配至多 192 MiB。`core/crates/plugin/theme/src/media.rs:213`
+- 解码后宽高非零且至多 4096，像素数至多 16,777,216。`core/crates/plugin/theme/src/media.rs:221`
+- 解码尺寸必须与容器头记录的尺寸一致。`core/crates/plugin/theme/src/media.rs:227`
+- `validate_image` 返回的帧数为 1。`core/crates/plugin/theme/src/media.rs:196`
+- PNG 签名无效时拒绝。`core/crates/plugin/theme/src/media.rs:643`
+- PNG 块数上限为 4096。`core/crates/plugin/theme/src/media.rs:653`
+- PNG 逐块校验 CRC，且首块必须为 IHDR。`core/crates/plugin/theme/src/media.rs:665`
+- PNG 的 IDAT 块必须连续。`core/crates/plugin/theme/src/media.rs:679`
+- PNG 的 IEND 必须长度为 0、唯一、位于 IDAT 之后且为文件末尾。`core/crates/plugin/theme/src/media.rs:684`
+- PNG 拒绝 acTL、fcTL、fdAT 动画块。`core/crates/plugin/theme/src/media.rs:682`
+- PNG 拒绝 iCCP、zTXt、iTXt 压缩元数据并拒绝未知关键块。`core/crates/plugin/theme/src/media.rs:687`
+- PNG 缺少 IHDR、IDAT 或 IEND 时拒绝。`core/crates/plugin/theme/src/media.rs:695`
+- JPEG 必须以 SOI 标记 0xFFD8 开头。`core/crates/plugin/theme/src/media.rs:700`
+- JPEG 拒绝 MPF、Exif、ICC_PROFILE 的 APP 段。`core/crates/plugin/theme/src/media.rs:724`
+- JPEG 扫描头要求已有 SOF、组件数 1 至 4 且扫描总数至多 128。`core/crates/plugin/theme/src/media.rs:729`
+- JPEG 只接受 SOF 标记 0xc0 与 0xc2、8 位采样、组件数 1 至 4。`core/crates/plugin/theme/src/media.rs:734`
 
 ### SVG 校验
 
-- SVG 字节为空或超过 1 MiB 时拒绝。`core/crates/plugin/theme/src/media.rs:242`
-- SVG 在调用 XML 解析器前拒绝 DTD 与实体声明。`core/crates/plugin/theme/src/media.rs:250`
-- SVG 根元素必须为标准命名空间下的 svg 且必须带 viewBox。`core/crates/plugin/theme/src/media.rs:287`
-- SVG 元素数至多 512，嵌套深度至多 32。`core/crates/plugin/theme/src/media.rs:338`
-- SVG 只接受 svg、g、defs、path、rect、circle、ellipse、line、polyline、polygon、linearGradient、radialGradient、stop、clipPath、title、desc 元素。`core/crates/plugin/theme/src/media.rs:343`
-- SVG 文本只允许出现在 title 或 desc 节点内且至多 512 字符。`core/crates/plugin/theme/src/media.rs:397`
-- SVG 的本地 paint 或 clip 引用必须解析到已声明的 id。`core/crates/plugin/theme/src/media.rs:407`
-- SVG 固有宽高各自至多 4096。`core/crates/plugin/theme/src/media.rs:313`
-- SVG 路径数据为空或超过 65,536 字符时拒绝。`core/crates/plugin/theme/src/media.rs:565`
-- SVG 路径 token 数上限为 16,384。`core/crates/plugin/theme/src/media.rs:605`
-- 媒体校验规定 SVG 最大 1 MiB、512 个元素、32 层深、4096×4096 且至多 16,777,216 像素，拒绝 DTD/实体、脚本、事件属性、CSS/style、外链、foreignObject、滤镜、动画、嵌入式文档与未知属性。`core/crates/plugin/theme/src/media.rs:233`
+- SVG 字节为空或超过 1 MiB 时拒绝。`core/crates/plugin/theme/src/media.rs:241`
+- SVG 在调用 XML 解析器前拒绝 DTD 与实体声明。`core/crates/plugin/theme/src/media.rs:249`
+- SVG 根元素必须为标准命名空间下的 svg 且必须带 viewBox。`core/crates/plugin/theme/src/media.rs:286`
+- SVG 元素数至多 512，嵌套深度至多 32。`core/crates/plugin/theme/src/media.rs:337`
+- SVG 只接受 svg、g、defs、path、rect、circle、ellipse、line、polyline、polygon、linearGradient、radialGradient、stop、clipPath、title、desc 元素。`core/crates/plugin/theme/src/media.rs:342`
+- SVG 文本只允许出现在 title 或 desc 节点内且至多 512 字符。`core/crates/plugin/theme/src/media.rs:396`
+- SVG 的本地 paint 或 clip 引用必须解析到已声明的 id。`core/crates/plugin/theme/src/media.rs:406`
+- SVG 固有宽高各自至多 4096。`core/crates/plugin/theme/src/media.rs:312`
+- SVG 路径数据为空或超过 65,536 字符时拒绝。`core/crates/plugin/theme/src/media.rs:564`
+- SVG 路径 token 数上限为 16,384。`core/crates/plugin/theme/src/media.rs:604`
+- 媒体校验规定 SVG 最大 1 MiB、512 个元素、32 层深、4096×4096 且至多 16,777,216 像素，拒绝 DTD/实体、脚本、事件属性、CSS/style、外链、foreignObject、滤镜、动画、嵌入式文档与未知属性。`core/crates/plugin/theme/src/media.rs:232`
 
 ### 字体校验
 
-- 字体只接受 sfnt 版本 0x00010000 的静态 TrueType 轮廓。`core/crates/plugin/theme/src/media.rs:765`
-- 字体表数量为 0 或超过 64 时拒绝。`core/crates/plugin/theme/src/media.rs:767`
-- 字体表标签必须升序排列、逐表校验和通过且表之间不重叠。`core/crates/plugin/theme/src/media.rs:778`
-- 字体整文件校验和必须等于 0xb1b0_afba 且表间与尾部不得有非零未登记字节。`core/crates/plugin/theme/src/media.rs:786`
-- 字体拒绝 CFF、CFF2、COLR、CPAL、SVG、sbix、CBDT、CBLC、EBDT、EBLC、fvar、gvar、avar、HVAR、MVAR、VVAR、cvar 共 17 类表。`core/crates/plugin/theme/src/media.rs:787`
-- 字体必须包含 head、maxp、hhea、hmtx、loca、glyf、cmap 共 7 张必需表。`core/crates/plugin/theme/src/media.rs:789`
-- 字体 units_per_em 取值范围为 16 至 16384，loca 格式只接受 0 或 1。`core/crates/plugin/theme/src/media.rs:799`
-- 字体字形数为 0 或超过 65,535 时拒绝。`core/crates/plugin/theme/src/media.rs:801`
-- 字体 cmap 子表数为 0 或超过 64 时拒绝。`core/crates/plugin/theme/src/media.rs:869`
-- 字体 cmap 必须包含 Unicode 子表。`core/crates/plugin/theme/src/media.rs:876`
-- 字形轮廓遍历按单个字形至多 32,768 事件、总计至多 8,000,000 事件设限。`core/crates/plugin/theme/src/media.rs:863`
+- 字体只接受 sfnt 版本 0x00010000 的静态 TrueType 轮廓。`core/crates/plugin/theme/src/media.rs:764`
+- 字体表数量为 0 或超过 64 时拒绝。`core/crates/plugin/theme/src/media.rs:766`
+- 字体表标签必须升序排列、逐表校验和通过且表之间不重叠。`core/crates/plugin/theme/src/media.rs:777`
+- 字体整文件校验和必须等于 0xb1b0_afba 且表间与尾部不得有非零未登记字节。`core/crates/plugin/theme/src/media.rs:785`
+- 字体拒绝 CFF、CFF2、COLR、CPAL、SVG、sbix、CBDT、CBLC、EBDT、EBLC、fvar、gvar、avar、HVAR、MVAR、VVAR、cvar 共 17 类表。`core/crates/plugin/theme/src/media.rs:786`
+- 字体必须包含 head、maxp、hhea、hmtx、loca、glyf、cmap 共 7 张必需表。`core/crates/plugin/theme/src/media.rs:788`
+- 字体 units_per_em 取值范围为 16 至 16384，loca 格式只接受 0 或 1。`core/crates/plugin/theme/src/media.rs:798`
+- 字体字形数为 0 或超过 65,535 时拒绝。`core/crates/plugin/theme/src/media.rs:800`
+- 字体 cmap 子表数为 0 或超过 64 时拒绝。`core/crates/plugin/theme/src/media.rs:868`
+- 字体 cmap 必须包含 Unicode 子表。`core/crates/plugin/theme/src/media.rs:875`
+- 字形轮廓遍历按单个字形至多 32,768 事件、总计至多 8,000,000 事件设限。`core/crates/plugin/theme/src/media.rs:862`
 
 ### 九宫格像素检查与预览门禁
 
-- `validate_bubble_pixels` 检查 chat/user、chat/ai、input 三处图片。`core/crates/plugin/theme/src/media.rs:903`
-- 气泡裁剪后每轴至少保留 3 个源像素。`core/crates/plugin/theme/src/media.rs:918`
-- 九宫格切片要求 slice_start 至少为 1、slice_end 大于 slice_start 且小于裁剪后长度。`core/crates/plugin/theme/src/media.rs:924`
+- `validate_bubble_pixels` 检查 chat/user、chat/ai、input 三处图片。`core/crates/plugin/theme/src/media.rs:902`
+- 气泡裁剪后每轴至少保留 3 个源像素。`core/crates/plugin/theme/src/media.rs:917`
+- 九宫格切片要求 slice_start 至少为 1、slice_end 大于 slice_start 且小于裁剪后长度。`core/crates/plugin/theme/src/media.rs:923`
 - 校验通过后才允许调用 Flutter 图片解码与 FontLoader。`apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:134`
 - 单次 Worker 契约操作超时为 15 秒，首次 Flutter Web 场景帧等待上限为 60 秒。`tools/apps/external/theme-studio/preview/web/theme_contract_client.js:3`
 - 预览核调用 Flutter `RepaintBoundary` 的 `toImage`（pixelRatio: 1）截取真实渲染帧并返回 pngBytes 与 pngSha256。`tools/apps/external/theme-studio/preview/lib/main.dart:352`
@@ -180,12 +180,12 @@ date: 2026-11-11
 - `validate_palette` — 用与模板相同的完整颜色契约校验 palette。`core/crates/plugin/theme/src/lib.rs:312`
 - `check_visual_relations` — 要求三处图片的 slice 结束值至少比开始值大 0.01。`core/crates/plugin/theme/src/lib.rs:370`
 - `check_theme_template_files` — 要求 theme.json 引用的资产集合等于 manifest 声明的资产集合。`core/crates/plugin/theme/src/lib.rs:394`
-- `validate_template` — 先跑 `validate_media_files` `core/crates/plugin/theme/src/media.rs:65`再跑 `validate_bubble_pixels` `core/crates/plugin/theme/src/media.rs:903`，出具校验收据。`core/crates/plugin/theme/src/lib.rs:439`
+- `validate_template` — 先跑 `validate_media_files` `core/crates/plugin/theme/src/media.rs:65`再跑 `validate_bubble_pixels` `core/crates/plugin/theme/src/media.rs:902`，出具校验收据。`core/crates/plugin/theme/src/lib.rs:439`
 - `validate_media_files` — 按 manifest 逐文件做 L4 媒体校验。`core/crates/plugin/theme/src/media.rs:65`
-- `validate_image` — 只接受 PNG 与 JPEG，做容器检查与完整解码。`core/crates/plugin/theme/src/media.rs:200`
-- `validate_svg` — 对静态 SVG 子集做结构与引用检查。`core/crates/plugin/theme/src/media.rs:242`
-- `validate_true_type` — 对静态 TrueType 字体做表结构、校验和与字形轮廓检查。`core/crates/plugin/theme/src/media.rs:765`
-- `validate_bubble_pixels` — 检查三处气泡与输入框图片的裁剪与九宫格切片像素。`core/crates/plugin/theme/src/media.rs:903`
+- `validate_image` — 只接受 PNG 与 JPEG，做容器检查与完整解码。`core/crates/plugin/theme/src/media.rs:199`
+- `validate_svg` — 对静态 SVG 子集做结构与引用检查。`core/crates/plugin/theme/src/media.rs:241`
+- `validate_true_type` — 对静态 TrueType 字体做表结构、校验和与字形轮廓检查。`core/crates/plugin/theme/src/media.rs:764`
+- `validate_bubble_pixels` — 检查三处气泡与输入框图片的裁剪与九宫格切片像素。`core/crates/plugin/theme/src/media.rs:902`
 - `validate_theme_resource_path` — 资源路径为空、超过 128 字符、非 ASCII 或超过 4 段时拒绝。`core/crates/plugin/theme/src/lib.rs:487`
 - `metadata_for_path` — 返回模板本地资源的渲染媒体类型与字节上限。`core/crates/plugin/theme/src/lib.rs:529`
 - `export_toolpkg_from_theme` — 导出主入口：校验草稿并生成确定性 Stored ZIP。`core/crates/plugin/theme/src/export.rs:48`
@@ -198,9 +198,9 @@ date: 2026-11-11
 
 1. `parse_theme` 用 schema 校验、规范化并检查视觉关系。`core/crates/plugin/theme/src/lib.rs:302`
 2. `check_theme_template_files` 要求 theme.json 引用的资产集合等于 manifest 声明的资产集合。`core/crates/plugin/theme/src/lib.rs:394`
-3. `validate_template` 先跑 `validate_media_files` `core/crates/plugin/theme/src/media.rs:65`再跑 `validate_bubble_pixels` `core/crates/plugin/theme/src/media.rs:903`。`core/crates/plugin/theme/src/lib.rs:439`
+3. `validate_template` 先跑 `validate_media_files` `core/crates/plugin/theme/src/media.rs:65`再跑 `validate_bubble_pixels` `core/crates/plugin/theme/src/media.rs:902`。`core/crates/plugin/theme/src/lib.rs:439`
 4. `validate_media_files` 跳过 application/json 与 text/plain，拒绝未登记的声明媒体类型。`core/crates/plugin/theme/src/media.rs:65`
-5. `validate_bubble_pixels` 检查 chat/user、chat/ai、input 三处图片。`core/crates/plugin/theme/src/media.rs:903`
+5. `validate_bubble_pixels` 检查 chat/user、chat/ai、input 三处图片。`core/crates/plugin/theme/src/media.rs:902`
 6. 校验收据的 validator_version 为 1。`core/crates/plugin/theme/src/lib.rs:450`
 7. 校验收据的 trust 为 Untrusted。`core/crates/plugin/theme/src/lib.rs:468`
 
@@ -218,7 +218,7 @@ date: 2026-11-11
 - `core/crates/plugin/theme/src/export.rs`（288 行）
 - `core/crates/plugin/theme/src/json.rs`（74 行）
 - `core/crates/plugin/theme/src/lib.rs`（564 行）
-- `core/crates/plugin/theme/src/media.rs`（950 行）
+- `core/crates/plugin/theme/src/media.rs`（949 行）
 - `core/crates/plugin/theme/src/preview.rs`（162 行）
 - `tools/apps/external/theme-studio/preview/README.md`（30 行）
 - `tools/apps/external/theme-studio/preview/lib/main.dart`（941 行）

@@ -401,19 +401,19 @@
   },
   {
     "fact": "NativeRuntimeStorageHost 的 `openSqliteDatabase` 在存储根下打开 SQLite 数据库",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1166"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1187"
   },
   {
     "fact": "SQLite 事务用 `Immediate` 行为先占写锁再读",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1246"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1267"
   },
   {
     "fact": "Windows 原子发布用 `MoveFileExW` 加 `MOVEFILE_REPLACE_EXISTING` 与 `MOVEFILE_WRITE_THROUGH`",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1039"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1052"
   },
   {
     "fact": "`publishStagedFile` 先原子替换、同步时再同步父目录",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1000"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1013"
   },
   {
     "fact": "`NativeFileSecretStore` 由 storage crate 从 `secrets` 子模块重导出",
@@ -457,11 +457,11 @@
   },
   {
     "fact": "`requireNativeTerminal` 只接受 `TERMINAL` 终端实现",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1391"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1392"
   },
   {
     "fact": "`ptyCommandInput` 先经 `posixCommandLine` 编码命令再按协议追加完成标记",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1173"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1174"
   },
   {
     "fact": "超时取消的安顿等待为 3000 毫秒，清理失败时会话关闭并移除但仍返回原超时结果",
@@ -513,31 +513,31 @@
   },
   {
     "fact": "StorageLease 的 `acquire` 在维护模式取独占锁、在普通模式取共享锁",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:28"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:31"
   },
   {
     "fact": "普通启动时若 `data-rescue/commit.json` 存在则拒绝启动",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:38"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:41"
   },
   {
     "fact": "NativeRescueSession 的 `open` 不解析启动配置即取得独占维护访问",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:71"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:75"
   },
   {
     "fact": "NativeRescueSession 的 `open_file_secrets` 启用 CLI profile-file 密钥契约",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:79"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:83"
   },
   {
     "fact": "启动描述返回体中标注布局 `operit.files.v1`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:121"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:126"
   },
   {
-    "fact": "NativeRescueHost 的 `layout` 返回 `operit.files.v1`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:703"
+    "fact": "NativeRescueHost 的 `layout` 在 identity 作用域返回快照布局常量 `LAYOUT`（operit.runtime.v1），否则返回 `operit.files.v1`",
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:901"
   },
   {
     "fact": "`RescueRoots` 包含 `runtime_root`、`workspace_root` 与可选的 `cli_config_root`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:48"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:51"
   },
   {
     "fact": "`SECRET_KEYS` 只注册两项密钥",
@@ -545,31 +545,31 @@
   },
   {
     "fact": "NativeRescueHost 的 `commit_restore` 校验清单后写日志再发布",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:825"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1047"
   },
   {
     "fact": "NativeRescueHost 的 `resume_restore` 只恢复已持久化的发布计划",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:899"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1143"
   },
   {
     "fact": "NativeRescueHost 的 `discard_restore` 拒绝丢弃已发布导入的日志",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:948"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1195"
   },
   {
-    "fact": "`Journal` 记录 `managed_roots_only`、`publications`、`secret_envelope` 与 `verified_files`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:225"
+    "fact": "Journal 记录 `managed_roots_only`、`identity_id`、`publications`、`secret_envelope`、`secret_index`、`verified_files` 与 `storage_nodes`",
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:371"
   },
   {
     "fact": "`Publication` 记录 `staged`、`retained` 与 `had_original`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:216"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:358"
   },
   {
     "fact": "`save_journal` 把日志原子写入 `runtime/commit.json`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:525"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:696"
   },
   {
     "fact": "导出前若存在未完成导入，`list_files` 直接拒绝",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:712"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:915"
   },
   {
     "fact": "`visit_with_chromium` 分配调试端口、建临时 profile、启动浏览器、跑 CDP 访问后清理",
@@ -740,12 +740,12 @@
     "ref": "apps/cli/src/rescue.rs:85"
   },
   {
-    "fact": "原生归档用 `operit.files.v1` 布局，浏览器存储用独立的 operit.browser.v1 布局",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:121"
+    "fact": "identity 快照归档（原生 identity 作用域与浏览器）统一用 operit.runtime.v1 布局（snapshot::LAYOUT），原生非 identity 归档仍用 operit.files.v1 布局",
+    "ref": "hosts/web/src/data_rescue.rs:100"
   },
   {
-    "fact": "原生与浏览器归档使用不同布局，浏览器物理存储与原生目录发布相互独立",
-    "ref": "hosts/web/src/data_rescue.rs:60"
+    "fact": "原生 identity 与浏览器归档共用同一逻辑布局，浏览器物理存储与原生目录发布仍相互独立",
+    "ref": "hosts/web/src/data_rescue.rs:100"
   },
   {
     "fact": "CLI rescue 入口不启动 Core、不打开 SQLite",
@@ -800,7 +800,7 @@
     "ref": "hosts/common/operit-host-native-http/src/lib.rs:541"
   },
   {
-    "fact": "crate 文档称 data-rescue 为 `Native Host boundary for offline rescue`",
+    "fact": "crate 文档称 data-rescue 为 `Native Host boundary for offline rescue, process leases, and durable import publication`",
     "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1"
   },
   {

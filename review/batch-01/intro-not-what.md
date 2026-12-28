@@ -43,13 +43,13 @@ Operit2 的定位是一个连接用户设备空间的 `Agent` 核心，见 `READ
 加入 `Space` 不会自动授予节点其他设备的系统权限，见 `README.md:21`。
 `Space` 成员资格不会授予其他节点读取本机文件、使用本机终端或获得管理员/root 能力，见 `README.md:128`。
 README 声明 `API` key、设备私钥、配对密钥、session 和本地平台权限默认属于节点本地，不随加入 `Space` 复制，见 `README.md:129`。
-实现与该原则冲突：ModelConfigManager 经 `preferenceStore` 用 `PreferencesDataStore::newWithStorage` 打开模型配置存储，见 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:164`。
-PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:2301`。
-该存储为存储路径创建 `PreferencesSyncDescriptor` 形式的 `syncDescriptor`，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:2332`。
-该存储挂接 `syncOperationStore`，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:2338`。
-`writeProvider` 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>`，见 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2162`。
-`ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`，见 `core/crates/foundation/model/src/ModelConfigData.rs:837`、`core/crates/foundation/model/src/ModelConfigData.rs:846`、`core/crates/foundation/model/src/ModelConfigData.rs:848`。
-因此 `Provider` 凭证存在随配置同步的路径，不要把 `Provider` 凭证与设备身份、配对密钥、操作系统权限统称不复制，见 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2162`。
+实现与该原则冲突：ModelConfigManager 经 `preferenceStore` 用 `PreferencesDataStore::newWithStorage` 打开模型配置存储，见 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:178`。
+PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:1864`。
+该存储为存储路径创建 `PreferencesSyncDescriptor` 形式的 `syncDescriptor`，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:1895`。
+该存储挂接 `syncOperationStore`，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:1901`。
+`writeProvider` 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>`，见 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2224`。
+`ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`，见 `core/crates/foundation/model/src/ModelConfigData.rs:852`、`core/crates/foundation/model/src/ModelConfigData.rs:861`、`core/crates/foundation/model/src/ModelConfigData.rs:863`。
+因此 `Provider` 凭证存在随配置同步的路径，不要把 `Provider` 凭证与设备身份、配对密钥、操作系统权限统称不复制，见 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2224`。
 以上同步路径只核对到代码，未做真实双设备同步实验。
 `Full` 只表示 AI 能力限制放宽，不表示 `Host` 提权，也不能创造操作系统没有的能力，见 `README.md:130`。
 设备身份、配对 secret 和 `Host` 授权保持节点本地，`Space` 成员资格不授予其他节点直接读取本机文件或终端的能力，见 `README.md:129`。
@@ -71,9 +71,9 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 `Binding` 改变不移动数据，见 `docs/core-node-space-binding-architecture.md:11`。
 一个 chat 的同一执行轮次只有一个节点可以推进，见 `docs/core-node-space-binding-architecture.md:3`。
 原节点离线时可把后续执行交给可达且有资格的成员，接管不自动续跑旧任务，见 `docs/core-node-space-binding-architecture.md:26`。
-`effectiveBinding` 在目标不可达时只修改返回副本的 `nodeId`，不写回持久化 `Binding`，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:461`。
-`generation` 在比较写入成功后递增，见 `core/crates/persistence/store/src/CoreNodeBindingStore.rs:214`。
-因此该基线实现只支持本次选择本地执行，不能承诺持久化 `Binding` 已完成原子接管，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:461`。
+`effectiveBinding` 在目标不可达时只修改返回副本的 `nodeId`，不写回持久化 `Binding`，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:462`。
+`generation` 在比较写入成功后递增，见 `core/crates/persistence/store/src/CoreNodeBindingStore.rs:204`。
+因此该基线实现只支持本次选择本地执行，不能承诺持久化 `Binding` 已完成原子接管，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:462`。
 
 ### Space 不表达执行位置与数据归属
 
@@ -113,7 +113,7 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 - `Space` — 定义成员和协作范围，见 `docs/core-node-space-binding-architecture.md:9`
 - `Binding` — 一个 key 的下一次路由执行由哪个 `CoreNode` 完成，见 `docs/core-node-space-binding-architecture.md:11`
 - `chatId` — 聊天 `Binding` 直接以 `chatId` 为 key 比较写入，见 `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1209`
-- `generation` — 比较写入成功后 `generation` 递增，见 `core/crates/persistence/store/src/CoreNodeBindingStore.rs:214`
+- `generation` — 比较写入成功后 `generation` 递增，见 `core/crates/persistence/store/src/CoreNodeBindingStore.rs:204`
 - `Router` — 在当前 `Space` 中决定操作应发往哪里、是否允许转发，见 `docs/link-access-architecture.md:9`
 - 转发不能据此推断目的设备的系统能力已获授权，见 `docs/link-access-architecture.md:9`
 - `list_core_nodes` — 列出当前设备与设备空间内全部设备及可达性，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:816`
@@ -143,15 +143,15 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 - docs/core-node-space-binding-architecture.md（42 行）
 - docs/link-access-architecture.md（26 行）
 - apps/cli/src/cli/link.rs（341 行）
-- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4224 行）
-- core/crates/foundation/model/src/ModelConfigData.rs（1064 行）
-- core/crates/persistence/store/src/PreferencesDataStore.rs（3392 行）
-- core/crates/node/runtime/src/CoreNodeRouter.rs（6177 行）
+- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4287 行）
+- core/crates/foundation/model/src/ModelConfigData.rs（1084 行）
+- core/crates/persistence/store/src/PreferencesDataStore.rs（2949 行）
+- core/crates/node/runtime/src/CoreNodeRouter.rs（6178 行）
 - core/crates/node/runtime/src/RuntimeRemoteLinkService.rs（1600 行）
 - core/crates/node/runtime/src/peer/space_join.rs（1565 行）
 - core/crates/node/runtime/src/peer/sync_dispatch.rs（136 行）
-- core/crates/persistence/store/src/CoreNodeBindingStore.rs（544 行）
-- core/crates/persistence/store/src/CoreSpaceStore.rs（3102 行）
+- core/crates/persistence/store/src/CoreNodeBindingStore.rs（464 行）
+- core/crates/persistence/store/src/CoreSpaceStore.rs（3137 行）
 - core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs（792 行）
 - core/crates/application/core/src/lib.rs（280 行）
 - core/crates/application/core/README.md（28 行）

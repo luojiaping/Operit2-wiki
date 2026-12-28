@@ -69,13 +69,13 @@ TTS 由 Linux 自有实现提供（`hosts/linux/src/lib.rs:51`）。
 `Linux` 平台 `NAME` 为 linux，`TERMINAL` 为 native，`PRIMARY_TERMINAL_TYPE` 为 bash（原 PLATFORM 已由 `NAME` 承接）（`hosts/linux/src/tools/terminal/mod.rs:11`、`hosts/common/operit-host-native-terminal/src/lib.rs:26`）。
 `terminalInfo` 的 `types` 只含一项，`terminalType` 为 bash，描述为 Linux bash terminal（`hosts/common/operit-host-native-terminal/src/lib.rs:451`、`hosts/linux/src/tools/terminal/mod.rs:12`）。
 `normalizeTerminalType` 只接受 `PRIMARY_TERMINAL_TYPE`（`hosts/common/operit-host-native-terminal/src/lib.rs:381`、`hosts/common/operit-host-native-terminal/src/lib.rs:27`）。
-`requireNativeTerminal` 只接受 `TERMINAL` 这一种终端实现（`hosts/common/operit-host-native-terminal/src/lib.rs:1391`）。
+`requireNativeTerminal` 只接受 `TERMINAL` 这一种终端实现（`hosts/common/operit-host-native-terminal/src/lib.rs:1392`）。
 共享 `nativeBash` 构造 bash `--noprofile` `--norc` -i 子进程（原 linuxPtyCommand 已迁入共享终端）（`hosts/common/operit-host-native-terminal/src/lib.rs:127`、`hosts/common/operit-host-native-terminal/src/lib.rs:139`）。
-PTY 环境设置 `TERM` 为 xterm-256color、`COLORTERM` 为 truecolor、`LANG` 为 C.UTF-8、`PS1` 为 $PWD $ （`hosts/common/operit-host-native-terminal/src/lib.rs:1210`、`hosts/common/operit-host-native-terminal/src/lib.rs:1225`）。
-`PROMPT_COMMAND` 在每次提示时输出 base64 编码的工作目录与退出码（`hosts/common/operit-host-native-terminal/src/lib.rs:1233`）。
+PTY 环境设置 `TERM` 为 xterm-256color、`COLORTERM` 为 truecolor、`LANG` 为 C.UTF-8、`PS1` 为 $PWD $ （`hosts/common/operit-host-native-terminal/src/lib.rs:1211`、`hosts/common/operit-host-native-terminal/src/lib.rs:1226`）。
+`PROMPT_COMMAND` 在每次提示时输出 base64 编码的工作目录与退出码（`hosts/common/operit-host-native-terminal/src/lib.rs:1234`）。
 PTY 输出缓冲上限为 `Linux` 的 `OUTPUT_LIMIT`，1024 * 1024 字节（原 PTY_OUTPUT_LIMIT 已由 `OUTPUT_LIMIT` 承接）（`hosts/linux/src/tools/terminal/mod.rs:14`）。
 `timeoutMs` 为 0 时，PTY 输出缓冲超限从队首丢弃旧字节（`hosts/common/operit-host-native-terminal/src/lib.rs:928`）。
-新建会话等待初始提示最长 10000 毫秒（`hosts/common/operit-host-native-terminal/src/lib.rs:1145`）。
+新建会话等待初始提示最长 10000 毫秒（`hosts/common/operit-host-native-terminal/src/lib.rs:1146`）。
 同一个终端会话同一时间只允许一条命令在执行（`hosts/common/operit-host-native-terminal/src/lib.rs:857`）。
 命令超时时返回 exitCode -1 与 timedOut true，中断清理失败时会话关闭并移除但仍返回该超时结果（`hosts/common/operit-host-native-terminal/src/lib.rs:917`、`hosts/common/operit-host-native-terminal/src/lib.rs:1006`）。
 取消超时命令时写入 \x03（`hosts/common/operit-host-native-terminal/src/lib.rs:965`）。
@@ -297,7 +297,7 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 
 1. `createOrGetSession` 新建或复用 bash 会话（`hosts/common/operit-host-native-terminal/src/lib.rs:583`）
 2. 同一会话同一时间只允许一条命令在执行（`hosts/common/operit-host-native-terminal/src/lib.rs:857`）
-3. 新建会话等待初始提示最长 10000 毫秒（`hosts/common/operit-host-native-terminal/src/lib.rs:1145`）
+3. 新建会话等待初始提示最长 10000 毫秒（`hosts/common/operit-host-native-terminal/src/lib.rs:1146`）
 4. 命令超时时返回 exitCode -1 与 timedOut true（`hosts/common/operit-host-native-terminal/src/lib.rs:917`）
 5. 取消超时命令时写入 \x03（`hosts/common/operit-host-native-terminal/src/lib.rs:965`）
 6. `timeoutMs` 为 0 时，PTY 输出缓冲超限从队首丢弃旧字节（`hosts/common/operit-host-native-terminal/src/lib.rs:928`）

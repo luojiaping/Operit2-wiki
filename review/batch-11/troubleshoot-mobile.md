@@ -19,13 +19,13 @@ date: 2026-11-11
 - `AndroidCommandProcessRunner` — 直接 exec 和 Shizuku 共用的 stdout/stderr 并发读取、超时、关闭 stdin、清理进程和输出流。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidCommandProcessRunner.kt:26`
 - `AndroidPrivilegeAuthorization` — 状态查询直接使用当前 su 配置验证 UID，识别 Root 管理器已授予的权限，检测结果写入授权标记，持久化 true 本身不能证明当前仍有 Root 权限。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPrivilegeAuthorization.kt:18`
 - `RootAuto` — Android 授权检查和截图默认使用的自动模式，遵循同一套设置。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:2496`
-- `hostOnboardingRequestPermission` — 对 android.root 新增两个可选字段的 MethodChannel。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:241`
+- `hostOnboardingRequestPermission` — 对 android.root 新增两个可选字段的 MethodChannel。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:284`
 - execute_privileged_command — Owner 特权命令入口，支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
 - hosts/android/src/terminal.rs — Super Admin 非 Linux/proot 终端的 Rust 路由点，按 Root → Shizuku → 普通 sh 选择身份。 `hosts/android/src/terminal_privilege.rs:21`
 - notify_waiters — iOS 工具链中出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 原生运行样本中的广播通知。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
 - PipelineOwner.flushLayout — 流式阶段 Dart 样本占比 28.40% 的布局入口。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
 - ChatArea — 流式高度变化、逐帧底部跟随的界面组件，_beginBottomFollowCompletion → _tickBottomFollow → jumpTo 路径允许回复完成后继续逐帧追赶底部。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:880`
-- `installMarketArtifact` — 市场认证安装链路的入口，文件入口及字节入口均走该链路。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:738`
+- `installMarketArtifact` — 市场认证安装链路的入口，文件入口及字节入口均走该链路。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:750`
 - `themePrivateFontMaxBytes` — 私有字体上限，256 MiB，同时用于本地导入和保存后重新加载。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream — 至多 1 MiB 二进制块的分块写入入口。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
 - 主入口：Android 特权命令走 execute_privileged_command。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
@@ -44,9 +44,9 @@ date: 2026-11-11
 - Android 的授权检查和截图默认使用 `RootAuto`，遵循同一套设置。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:2496`
 - 自动选择优先复查最近成功的传输，首次探测遇到 KernelSU / APatch 的版本标识优先直接 exec，否则优先 libsu。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:147`
 - 失败时只在身份探测阶段尝试另一种执行方式。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:150`
-- `MethodChannel` 的 `hostOnboardingRequestPermission` 对 android.root 新增两个可选字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:241`
-- 现有 Flutter 调用不传字段时沿用已保存设置，首次默认为自动模式。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:517`
-- `rootExecutionMode` 取值 auto / libsu / exec，`suCommand` 接受自定义 su 命令。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:505`
+- `MethodChannel` 的 `hostOnboardingRequestPermission` 对 android.root 新增两个可选字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:284`
+- 现有 Flutter 调用不传字段时沿用已保存设置，首次默认为自动模式。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:560`
+- `rootExecutionMode` 取值 auto / libsu / exec，`suCommand` 接受自定义 su 命令。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:548`
 - 强制模式不会自动切换到另一种执行方式。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:151`
 - 默认 `su` 在 PATH 不可执行时还会尝试存在的常见 su 绝对路径。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:23`
 - Owner execute_privileged_command 支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
@@ -72,7 +72,7 @@ date: 2026-11-11
 - Android 系统终端的身份由 hosts/android/src/terminal_privilege.rs 的 select 按 Root → Shizuku → 普通 sh 选择。 `hosts/android/src/terminal_privilege.rs:21`
 - Root 身份在已有成功检测的授权标记后重新用 `id -u` 验证直接 su argv，再通过该 argv 启动持久 PTY。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:172`
 - Shizuku 身份在 Root 当前不可用且已有 Shizuku 授权时，通过 IShizukuService.newProcess 直接启动终端进程。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:112`
-- 普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`。 `hosts/android/src/terminal.rs:1746`
+- 普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`。 `hosts/android/src/terminal.rs:1752`
 - Shizuku 的默认工作目录从应用私有目录调整为 `/sdcard`，不携带应用私有动态库路径。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:221`
 - 没有 Kotlin 编译器时 Python 测试显式报告 skipped，不将其视为行为验证通过。 `tools/tests/test_android_root_commands.py:21`
 - Magisk / KernelSU / APatch 真机验证仍需进行，JVM 测试不能替代设备级兼容性验证。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:147`
@@ -90,7 +90,7 @@ date: 2026-11-11
 
 ### iOS 性能定位：两类真实 CPU 工作
 
-- iOS 工具调用原生栈包含 JsEngine::scriptRequestStepTask、NativeHostJavaScriptRuntime::callHostJavaScriptFunction、V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:726` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
+- iOS 工具调用原生栈包含 JsEngine::scriptRequestStepTask、NativeHostJavaScriptRuntime::callHostJavaScriptFunction、V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:741` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
 - 该调用链经 NativeHostRuntimeTaskSchedulerHost::scheduleHostRuntimeBlockingAsyncTask 与 RuntimeTaskQueue::sendMany 到达 tokio::sync::watch / BigNotify::notify_waiters。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
 - notify_waiters 出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 的原生运行样本中，该比例包含通知子调用，不等于函数本体的 self CPU。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
 - 当前共享任务队列 RuntimeTaskQueue::sendMany 入队后以 `notify_one` 定向唤醒，worker 按执行类别与负载选择，不再用 watch 广播全部接收者。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
@@ -125,7 +125,7 @@ date: 2026-11-11
 - 大字体缺陷已修复，本地字体由 32 MiB 扩至 256 MiB。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - `themePrivateFontMaxBytes` 为 256 MiB，同时用于本地导入和保存后重新加载。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream 接收至多 1 MiB 的二进制块，readBase64Chunk 每次读取至多 1 MiB，分块传输避开桌面本地传输的 64 MiB 单帧限制。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
-- `installMarketArtifact` 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:738`
+- `installMarketArtifact` 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:750`
 - 电量信息注入已修复插件空实现，接入真实设备信息，iOS/macOS 电量来源与未知电量处理已修改，Linux/Windows/Web 未知值统一为 unavailable。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardSystemOperationTools.rs:955`
 
 ### TestFlight 反馈：未关闭的典型问题
@@ -155,9 +155,9 @@ date: 2026-11-11
 - `AndroidCommandProcessRunner` — 直接 exec 和 Shizuku 共用的 stdout/stderr 并发读取、超时、关闭 stdin、清理进程和输出流。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidCommandProcessRunner.kt:26`
 - `AndroidPrivilegeAuthorization` — 状态查询直接使用当前 su 配置验证 UID，识别 Root 管理器已授予的权限，检测结果写入授权标记，持久化 true 本身不能证明当前仍有 Root 权限。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPrivilegeAuthorization.kt:18`
 - `RootAuto` — Android 授权检查和截图默认使用的自动模式。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:2496`
-- `hostOnboardingRequestPermission` — 对 android.root 新增两个可选字段的 MethodChannel。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:241`
-- `rootExecutionMode` — 取值 auto / libsu / exec 的 Root 执行模式字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:505`
-- `suCommand` — 接受自定义 su 命令的字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:506`
+- `hostOnboardingRequestPermission` — 对 android.root 新增两个可选字段的 MethodChannel。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:284`
+- `rootExecutionMode` — 取值 auto / libsu / exec 的 Root 执行模式字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:548`
+- `suCommand` — 接受自定义 su 命令的字段。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:549`
 - execute_privileged_command — Owner 特权命令入口，支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
 - hosts/android/src/terminal.rs — Super Admin 非 Linux/proot 终端的 Rust 路由点。 `hosts/android/src/terminal_privilege.rs:21`
 - `id -u` — 实际授权的验证命令，退出码为 0 且输出恰好为 `0` 才算授权。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:172`
@@ -167,7 +167,7 @@ date: 2026-11-11
 - RenderChatMessageSliverList.performLayout — 流式阶段 Dart 样本占比 24.46% 的消息列表布局。 `apps/flutter/app/lib/ui/features/chat/components/ChatMessageExtent.dart:230`
 - `ChatArea` — 流式高度变化、逐帧底部跟随的界面组件。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42`
 - FfiCoreTransport.dart — 消息桥接接收，当前采样占比低于布局链。 `apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:43`
-- `installMarketArtifact` — 市场认证安装链路的入口。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:738`
+- `installMarketArtifact` — 市场认证安装链路的入口。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:750`
 - `themePrivateFontMaxBytes` — 私有字体上限 256 MiB。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream — 至多 1 MiB 二进制块的分块写入入口。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
 - ThemeFontRegistry.registerBytes — 私有字体读取成功后曾被 32 MiB 公共主题包预算拒绝的注册点。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:103`
@@ -180,8 +180,8 @@ date: 2026-11-11
 
 ### Android 特权命令：授权与执行
 
-1. Flutter 经 `hostOnboardingRequestPermission` 传入可选字段，不传字段时沿用已保存设置。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:241`
-2. `rootExecutionMode` 取值 auto / libsu / exec，`suCommand` 接受自定义 su 命令。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:505`
+1. Flutter 经 `hostOnboardingRequestPermission` 传入可选字段，不传字段时沿用已保存设置。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:284`
+2. `rootExecutionMode` 取值 auto / libsu / exec，`suCommand` 接受自定义 su 命令。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:548`
 3. `AndroidPrivilegeAuthorization` 状态查询直接使用当前 su 配置验证 UID 并执行 `su`，是否弹出授权确认由 Root 管理器决定。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPrivilegeAuthorization.kt:18`
 4. 实际授权验证用 `id -u`，退出码为 0 且输出恰好为 `0` 才算授权。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:172`
 5. 自动选择优先复查最近成功的传输，首次探测遇到 KernelSU / APatch 的版本标识优先直接 exec，否则优先 libsu。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:147`
@@ -193,12 +193,12 @@ date: 2026-11-11
 - Android 系统终端的身份由 hosts/android/src/terminal_privilege.rs 的 select 按 Root → Shizuku → 普通 sh 选择。 `hosts/android/src/terminal_privilege.rs:21`
 2. 已有成功检测的授权标记时重新用 `id -u` 验证直接 su argv，再通过该 argv 启动持久 PTY，走 Root 身份。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:172`
 3. Root 当前不可用且已有 Shizuku 授权时通过 IShizukuService.newProcess 直接启动终端进程，走 Shizuku 身份。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:112`
-4. 两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`，走普通 sh 身份。 `hosts/android/src/terminal.rs:1746`
+4. 两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`，走普通 sh 身份。 `hosts/android/src/terminal.rs:1752`
 5. 身份在会话创建时确定，后续命令不重新路由，授权变化后需新建会话。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPrivilegeAuthorization.kt:42`
 
 ### iOS 工具调用：调度广播链
 
-1. JsEngine::scriptRequestStepTask 经 NativeHostJavaScriptRuntime::callHostJavaScriptFunction 进入 V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:726` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
+1. JsEngine::scriptRequestStepTask 经 NativeHostJavaScriptRuntime::callHostJavaScriptFunction 进入 V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:741` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
 2. 调用经 NativeHostRuntimeTaskSchedulerHost::scheduleHostRuntimeBlockingAsyncTask 与 RuntimeTaskQueue::sendMany 到达 tokio::sync::watch / BigNotify::notify_waiters。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
 - 当前共享任务队列 RuntimeTaskQueue::sendMany 入队后以 `notify_one` 定向唤醒，worker 按执行类别与负载选择，不再用 watch 广播全部接收者。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
 - 历史优化目标（按可运行任务定向通知、取消空队列状态广播）已落地为 sendMany 后的 `notify_one` 定向唤醒。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`

@@ -8,7 +8,7 @@ date: 2026-11-11
 
 ## 概述
 
-operit2 是 Operit2 的命令行应用，包名 `operit-cli`，版本是 2.0.0-rc.2（`apps/cli/Cargo.toml:3`）。
+operit2 是 Operit2 的命令行应用，包名 `operit-cli`，版本是 2.0.0-rc.3（`apps/cli/Cargo.toml:3`）。
 CLI 可执行文件名为 `operit2`（`apps/cli/Cargo.toml:13`）。
 无参数启动 operit2 进入 TUI（`apps/cli/src/lib.rs:85`）。
 operit2 rescue 把参数交给 `rescue` 的 `run`（`apps/cli/src/lib.rs:98`）。
@@ -153,9 +153,9 @@ export memory 导出记忆（`apps/cli/src/cli/transfer.rs:24`）。
 export chat 导出聊天记录 JSON（`apps/cli/src/cli/transfer.rs:40`）。
 export snapshot 导出快照（`apps/cli/src/cli/transfer.rs:110`）。
 `import` 支持 `operit1-snapshot` 迁移一代快照（`apps/cli/src/cli/transfer.rs:169`）。
-`backup` 子命令包含 `create`、`restore`、`inspect`（`apps/cli/src/cli/transfer.rs:183`）。
+`backup` 子命令包含 `create`、`restore`、`repair-owner`、`inspect`、`inspect-operit1-snapshot`（`apps/cli/src/cli/transfer.rs:183`）（`apps/cli/src/cli/transfer.rs:203`）（`apps/cli/src/cli/transfer.rs:226`）。
 快照导入按 64 KiB 分块上传（`apps/cli/src/cli/transfer.rs:12`）。
-`stageArchiveUpload` 以流式分块暂存待导入的归档（`apps/cli/src/cli/transfer.rs:427`）。
+`stageArchiveUpload` 以流式分块暂存待导入的归档（`apps/cli/src/cli/transfer.rs:444`）。
 `web` 入口指向 `https://web.operit.app/`（`apps/cli/src/cli/web.rs:3`）。
 `web` 子命令只接受 `open`（`apps/cli/src/cli/web.rs:6`）。
 
@@ -191,7 +191,7 @@ mcp_http_streaming.rs 包含流式响应与超时测试 `streamed_responses_and_
 - `discover_devices` — 浏览 mDNS 服务发现设备（`apps/cli/src/mdns.rs:51`）。
 - `run_tui_command` — TUI 入口（`apps/cli/src/tui/mod.rs:93`）。
 - `parse_shell_args` — 解析 shell 启动参数（`apps/cli/src/chat_runtime.rs:356`）。
-- `stageArchiveUpload` — 以流式分块暂存待导入的归档（`apps/cli/src/cli/transfer.rs:427`）。
+- `stageArchiveUpload` — 以流式分块暂存待导入的归档（`apps/cli/src/cli/transfer.rs:444`）。
 - `WEB_APP_URL` — web 入口地址 `https://web.operit.app/`（`apps/cli/src/cli/web.rs:3`）。
 
 ## 调用链

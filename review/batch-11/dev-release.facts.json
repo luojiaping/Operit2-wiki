@@ -13,23 +13,23 @@
   },
   {
     "fact": "Operit2 的 preview 版本形式为 `2.0.0-preview.1`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1844"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1831"
   },
   {
     "fact": "Operit2 的 rc 版本形式为 `2.0.0-rc.1`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1847"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1834"
   },
   {
     "fact": "Operit2 的 dev 版本形式为 `2.0.0-dev.20260619`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1849"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1836"
   },
   {
     "fact": "Git tag 使用同一版本号并加前导 `v`，例如 `v2.0.0-preview.1`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1700"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1687"
   },
   {
     "fact": "构建元数据被允许且不改变更新顺序，例如 `2.0.0+20260619.shaabcdef`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1832"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1819"
   },
   {
     "fact": "不得把构建元数据用作发布计数器，公开预览构建使用 prerelease 标识符。",
@@ -37,23 +37,23 @@
   },
   {
     "fact": "版本顺序为 `2.0.0-dev.20260619` < `2.0.0-preview.1` < `2.0.0-preview.2` < 2.0.0-rc.1 < `2.0.0`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1849"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1836"
   },
   {
     "fact": "相同 major、minor、patch 的 stable 版本比 prerelease 版本更新。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:747"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:742"
   },
   {
     "fact": "更新器通道由当前已安装版本推导：stable 版本走 stable channel，prerelease 版本走 preview channel。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:793"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:788"
   },
   {
     "fact": "stable channel 只接受 stable GitHub release。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:807"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:802"
   },
   {
     "fact": "preview channel 接受 prerelease 和 stable GitHub release。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:807"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:802"
   },
   {
     "fact": "发布 tag 与 GitHub prerelease 标志必须一致：preview 与 rc tag 对应 true，stable tag 对应 false。",
@@ -61,7 +61,7 @@
   },
   {
     "fact": "Draft release 被更新器忽略。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:869"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:864"
   },
   {
     "fact": "发布脚本从 tag 版本推导 GitHub prerelease 标志，prerelease tag 发布为 GitHub prerelease，stable tag 发布为 stable GitHub release。",
@@ -69,11 +69,11 @@
   },
   {
     "fact": "首个公开 Operit2 预览版使用 `v2.0.0-preview.1`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1700"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1687"
   },
   {
     "fact": "首个 stable Operit2 发布使用 `v2.0.0`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1357"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:1344"
   },
   {
     "fact": "全部发布包在扩展名之前紧跟完整发布版本（含 prerelease 标识符），命名模板为 `operit2-<product>-<platform>-<architecture>-<release-version>.<extension>`。",
@@ -88,8 +88,8 @@
     "ref": "tools/release/build_release.py:1013"
   },
   {
-    "fact": "MSI 为当前用户安装到 %LOCALAPPDATA%\\Programs\\Operit2，创建桌面与开始菜单快捷方式，并在 Windows 设置中注册修复与卸载。",
-    "ref": "tools/release/windows-installer/Package.wxs:55"
+    "fact": "MSI 为当前用户安装到 %LOCALAPPDATA%\\Programs\\Operit2，创建桌面与开始菜单快捷方式，并在 Windows 设置中以显式卸载项注册（原生 MSI 条目经 ARPSYSTEMCOMPONENT 隐藏，NoModify 与 NoRepair 均为 1，修改与修复禁用，卸载走完整 UI 的 msiexec /x /qf）。",
+    "ref": "tools/release/windows-installer/Package.wxs:56"
   },
   {
     "fact": "MSI 的三段版本号编码为 major.minor.(patch * 1000 + revision)。",
@@ -105,23 +105,23 @@
   },
   {
     "fact": "发布文件名中的版本与 Git tag 一致，但去掉前导 `v`。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:540"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:535"
   },
   {
     "fact": "更新器按每个 release 自身的 tag 与请求的 product、platform、architecture 构建精确文件名。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:540"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:535"
   },
   {
     "fact": "更新发现从最近 30 个 release 开始惰性加载 release 页面。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:16"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:17"
   },
   {
     "fact": "更新发现跳过没有精确 platform 与 architecture 包或超出已安装版本通道的 release，某页含兼容包时选取该页最高 SemVer 并停止请求更旧页面。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:862"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:857"
   },
   {
     "fact": "选中的版本仅在比已安装版本新时才提供，更新发现不降级已安装应用。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:218"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:219"
   },
   {
     "fact": "发布版本的来源是 `apps/cli/Cargo.toml` 与 `core/crates/runtime/application/Cargo.toml` 的 package.version，两个值必须相同。",
@@ -136,7 +136,7 @@
     "ref": "tools/release/build_release.py:457"
   },
   {
-    "fact": "当前发布版本 2.0.0-rc.2 对应的 Flutter 平台版本为 `2.0.0+77`。",
+    "fact": "当前发布版本 2.0.0-rc.3 对应的 Flutter 平台版本为 `2.0.0+79`。",
     "ref": "apps/flutter/app/pubspec.yaml:19"
   },
   {
@@ -253,7 +253,7 @@
   },
   {
     "fact": "更新器实现位于 core/crates/foundation/util/src/GithubReleaseUtil.rs。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:21"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:22"
   },
   {
     "fact": "更新器把版本严格解析为 `major.minor.patch[-prerelease][+build]`。",
@@ -261,15 +261,15 @@
   },
   {
     "fact": "更新器在版本比较时忽略构建元数据。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:738"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:733"
   },
   {
     "fact": "更新器按更新器通道选择 release，并按精确的 product、platform、architecture 与完整发布 tag 版本匹配资产。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:862"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:857"
   },
   {
     "fact": "更新器拒绝 GitHub prerelease 标志不一致的情况。",
-    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:815"
+    "ref": "core/crates/foundation/util/src/GithubReleaseUtil.rs:810"
   },
   {
     "fact": "App/CLI 发布版本不控制 Core 或 Edge 的配对、路由或同步。",
@@ -304,15 +304,15 @@
     "ref": "tools/build_scripts/build_esp32.py:18"
   },
   {
-    "fact": "仓库已删除 docs/release-notes/ 下的 release notes 文件，当前发布版本为 `2.0.0-rc.2`。",
+    "fact": "仓库已删除 docs/release-notes/ 下的 release notes 文件，当前发布版本为 `2.0.0-rc.3`。",
     "ref": "apps/cli/Cargo.toml:3"
   },
   {
-    "fact": "当前 CLI 发布版本为 `2.0.0-rc.2`，与 runtime 的发布版本相同。",
+    "fact": "当前 CLI 发布版本为 `2.0.0-rc.3`，与 runtime 的发布版本相同。",
     "ref": "apps/cli/Cargo.toml:3"
   },
   {
-    "fact": "当前 runtime 发布版本为 `2.0.0-rc.2`。",
+    "fact": "当前 runtime 发布版本为 `2.0.0-rc.3`。",
     "ref": "core/crates/runtime/application/Cargo.toml:3"
   },
   {
@@ -332,7 +332,7 @@
     "ref": "tools/release/gh_publish.py:60"
   },
   {
-    "fact": "候选版顺序为 `2.0.0-preview.53 < 2.0.0-rc.1 < 2.0.0-rc.2 < 2.0.0`。",
+    "fact": "候选版顺序为 2.0.0-preview.53 < 2.0.0-rc.1 < 2.0.0-rc.2 < 2.0.0-rc.3 < 2.0.0。",
     "ref": "tools/release/RELEASE_SPEC.md:17"
   },
   {

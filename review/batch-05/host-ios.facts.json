@@ -56,28 +56,28 @@
     "ref": "hosts/ios/README.md:24"
   },
   {
-    "fact": "iOS README 记录原生 bootstrap 通道把已持久化的 runtime/workspace 根恢复到当前容器。",
+    "fact": "iOS README 记录原生存储宿主把应用自有的 runtime/workspace 根相对容器存储，启动时解析两根，旧绝对路径仅在核对当前身份后迁移，且从不复制旧沙盒。",
     "ref": "hosts/ios/README.md:25"
   },
   {
     "fact": "脚本对终端自有文件使用 `$HOME`，对共享文件使用 Host 提供的当前绝对 workspace 路径。",
-    "ref": "hosts/ios/README.md:26"
+    "ref": "hosts/ios/README.md:28"
   },
   {
     "fact": "Core 通过 `SerialPortHost` 打开串口端点。",
-    "ref": "hosts/ios/README.md:31"
+    "ref": "hosts/ios/README.md:39"
   },
   {
     "fact": "iOS Host 当前报告没有已安装的原生串口 accessory provider。",
-    "ref": "hosts/ios/README.md:32"
+    "ref": "hosts/ios/README.md:40"
   },
   {
     "fact": "实现一个 accessory provider 并在 host manager 注册后，现有的 Link 成帧与配对协议无需 Core 增加平台分支即可启用。",
-    "ref": "hosts/ios/README.md:33"
+    "ref": "hosts/ios/README.md:41"
   },
   {
     "fact": "该串口说明不表示 iOS 上存在不受限的 USB/UART 访问。",
-    "ref": "hosts/ios/README.md:35"
+    "ref": "hosts/ios/README.md:43"
   },
   {
     "fact": "iOS Host 的 crate 名为 `operit-host-ios-native`，版本为 `0.1.0`。",

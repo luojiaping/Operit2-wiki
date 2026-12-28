@@ -21,11 +21,11 @@
   },
   {
     "fact": "协议规定 SVG 仅支持标准命名空间下的路径、基本图形、分组、渐变和本地 clip/paint 引用，上限为 1 MiB、512 个元素、32 层深、4096×4096 且不超过 16,777,216 像素",
-    "ref": "core/crates/plugin/theme/src/media.rs:233"
+    "ref": "core/crates/plugin/theme/src/media.rs:232"
   },
   {
     "fact": "SVG 拒绝 DTD/实体、脚本、事件属性、CSS/style、外链、foreignObject、滤镜、动画、嵌入式文档和未知属性",
-    "ref": "core/crates/plugin/theme/src/media.rs:238"
+    "ref": "core/crates/plugin/theme/src/media.rs:237"
   },
   {
     "fact": "Studio 加载部署生成的 theme-studio-config.json / renderer-release.json，获取固定的 rendererReleaseId、fixtureVersion 与 fixtureSourceSha256，并先订阅 window.message",

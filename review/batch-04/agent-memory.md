@@ -10,7 +10,7 @@ date: 2026-11-11
 
 记忆是 character_cards 插件的长期记忆图谱：从聊天记录里抽取实体、更新与关系，存进按 owner 划分的同步数据库（`plugins/packages/buildin/character_cards/src/storage/memory.ts:31`）。
 记忆子系统现位于 plugins/packages/buildin/character_cards/src/memory-jobs，旧名 extended_memory_tools 在本页 7 个 seed 内零命中（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:1`）。
-一个记忆 owner 是角色卡（`character:` 加角色卡 id）或共享库（`shared:` 加共享库 id）（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:45`）。
+一个记忆 owner 是角色卡（`character:` 加角色卡 id）或共享库（`shared:` 加共享库 id）（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:55`）。
 记忆写入分两步：先把候选排队，再由间隔任务批量提取（`plugins/packages/buildin/character_cards/src/memory-jobs/hooks.ts:24`）。
 记忆提取直接消费原始消息，不经过聊天摘要（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:262`）。
 记忆任务代码是 TypeScript，在 JS 执行宿主上运行；同步数据库文件位于各 Host 的 Space 数据目录下（`plugins/packages/buildin/character_cards/src/storage/memory.ts:37`）。
@@ -50,8 +50,8 @@ date: 2026-11-11
 - 任务状态写回用 `writeMemoryJobState`（`plugins/packages/buildin/character_cards/src/storage/memory-repository.ts:366`）。
 - 任务认领只认本设备：一个 owner 只有在本设备的重建仍在活动、或本设备有待处理候选时才会被推进（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:337`）。
 - 任务的生产设备标识是当前 CoreNode id，由 `memoryJobProducer` 经 `list_core_nodes` 读出（`plugins/packages/buildin/character_cards/src/memory-jobs/producer.ts:5`）。
-- 没有生产设备标识的历史候选会被标为失败，提示在应处理它的设备上重试（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:324`）。
-- 没有生产设备标识且仍在活动的历史重建任务会被标为失败（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:332`）。
+- 没有生产设备标识的历史候选会被标为失败，提示在应处理它的设备上重试（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:326`）。
+- 没有生产设备标识且仍在活动的历史重建任务会被标为失败（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:334`）。
 
 ### 候选入队
 
@@ -60,25 +60,25 @@ date: 2026-11-11
 - 钩子派发 `memory.candidate.enqueue`，来源类型为 `reply_finalized_auto`（`plugins/packages/buildin/character_cards/src/memory-jobs/hooks.ts:14`）。
 - 自动候选在全局记忆偏好 `autoUpdateEnabled` 关闭时直接返回空结果，不入队（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:55`）。
 - 候选必须恰好定位到一条源消息，否则抛错（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:62`）。
-- 自动候选在当前消息作者缺失时直接返回空结果，不入队（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:73`）。
-- 自动候选在 `ownerKey` 为空时取当前消息的 `primaryOwnerKey`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:74`）。
-- 选定用户消息的候选在显式给出 `ownerKey` 时用 `requireChatOwner` 校验（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:82`）。
-- 群聊的选定用户消息候选在参与者不是恰好一人时要求显式给出 owner（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:85`）。
-- 同一 owner 下已有相同四元组（聊天、时间戳、版本序号、来源类型）的候选时，返回已有候选 id，不再重复入队（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:95`）。
-- 新候选状态为 `pending`、`attemptCount` 为 0，并携带产生它的 `producerNodeId`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:103`）。
+- 自动候选在当前消息作者缺失时直接返回空结果，不入队（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:72`）。
+- 自动候选在 `ownerKey` 为空时取当前消息的 `primaryOwnerKey`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:73`）。
+- 选定用户消息的候选在显式给出 `ownerKey` 时用 `requireChatOwner` 校验（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:81`）。
+- 群聊的选定用户消息候选在参与者不是恰好一人时要求显式给出 owner（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:84`）。
+- 同一 owner 下已有相同四元组（聊天、时间戳、版本序号、来源类型）的候选时，返回已有候选 id，不再重复入队（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:94`）。
+- 新候选状态为 `pending`、`attemptCount` 为 0，并携带产生它的 `producerNodeId`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:102`）。
 
 ### 间隔推进
 
 - 间隔钩子每 60 秒调用 `runMemoryJobs()`（`plugins/packages/buildin/character_cards/src/memory-jobs/hooks.ts:18`）。
 - 导出的 `runMemoryJobs()` 把调用转给服务实例（`plugins/packages/buildin/character_cards/src/service-runtime.ts:290`）。
 - 服务运行时的 `runMemoryJobs` 调用 `jobs.tick()`（`plugins/packages/buildin/character_cards/src/service-runtime.ts:119`）。
-- `tick()` 在已有一次正在跑的 pass 时共享它（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:290`）。
-- 每轮先列出全部记忆 owner 再逐个推进（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:303`）。
-- 处理中超过 30 分钟租约的本设备候选会被打回 `pending`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:327`）。
-- 候选批次只有在待处理候选达到 5 条时才开始组织（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:361`）。
-- 待处理候选按聊天分组，按触发时间戳最旧优先排序，每聊天至多取 20 条（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:365`）。
-- 认领批次时候选状态改为 `processing`，`attemptCount` 加 1（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:392`）。
-- 本轮在任一 owner 失败时抛出 `MemoryJobPassError`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:310`）。
+- `tick()` 在已有一次正在跑的 pass 时共享它（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:292`）。
+- 每轮先列出全部记忆 owner 再逐个推进（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:305`）。
+- 处理中超过 30 分钟租约的本设备候选会被打回 `pending`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:329`）。
+- 候选批次只有在待处理候选达到 5 条时才开始组织（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:362`）。
+- 待处理候选按聊天分组，按触发时间戳最旧优先排序，每聊天至多取 20 条（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:366`）。
+- 认领批次时候选状态改为 `processing`，`attemptCount` 加 1（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:393`）。
+- 本轮在任一 owner 失败时抛出 `MemoryJobPassError`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:312`）。
 
 ### 提取与落库
 
@@ -98,8 +98,8 @@ date: 2026-11-11
 - 连边用 `createLink` 按解析出的两端记忆 id 建边（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:252`）。
 - 资料更新通过 `writeUser` 写回（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:256`）。
 - 模型引用了无法解析的标题时只跳过该条，不丢弃整轮提取（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:221`）。
-- 提取提交后，已完成的候选从任务状态里删除（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:252`）。
-- 失败的候选保留在任务状态里，状态为 `failed` 并记录 `lastError`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:197`）。
+- 提取提交后，已完成的候选从任务状态里删除（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:254`）。
+- 失败的候选保留在任务状态里，状态为 `failed` 并记录 `lastError`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:201`）。
 
 ### 提取策略（提示词）
 
@@ -112,14 +112,14 @@ date: 2026-11-11
 
 ### 重建
 
-- 重建为选定聊天规划窗口：窗口大小限制在 8 到 48 条消息之间（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:194`）。
-- 窗口按 `fromInclusive` / `toInclusive` 时间范围与空白内容过滤消息（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:202`）。
-- 助手回复前面没有用户消息时跳过该回复（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:208`）。
-- 窗口满时把最近一条用户消息作为下一窗口的携带上下文（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:209`）。
-- 已有重建处于 `preparing` 或 `running` 时新建重建抛错（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:120`）。
+- 重建为选定聊天规划窗口：窗口大小限制在 8 到 48 条消息之间（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:221`）。
+- 窗口按 `fromInclusive` / `toInclusive` 时间范围与空白内容过滤消息（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:229`）。
+- 助手回复前面没有用户消息时跳过该回复（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:235`）。
+- 窗口满时把最近一条用户消息作为下一窗口的携带上下文（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:236`）。
+- 已有重建处于 `preparing` 或 `running` 时新建重建抛错（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:119`）。
 - 重建窗口执行前逐条复核计划源消息的版本，版本变化或删除时抛错（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:165`）。
-- 重建窗口失败时 `failedWindows` 加 1 并记录 `lastError`，窗口照常推进（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:184`）。
-- 没有下一个窗口时进度状态置为 `completed`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:145`）。
+- 重建窗口失败时 `failedWindows` 加 1 并记录 `lastError`，窗口照常推进（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:187`）。
+- 没有下一个窗口时进度状态置为 `completed`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:146`）。
 
 ### 向量嵌入
 
@@ -135,47 +135,47 @@ date: 2026-11-11
 
 - 记忆提取的输入是调用方传入的原始消息数组，输入中不含聊天摘要（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:262`）。
 - 摘要的正文不进入提取流程；`inputTokens`/`outputTokens` 只在 `assertChat` 校验里出现，`messageCount` 另用于 readMessages 界定读取范围（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:11`）。
-- 手动更新取最后一条非空助手回复为锚点，只分析锚点及之前的消息，至多取最后 10 条（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:299`）。
+- 手动更新取最后一条非空助手回复为锚点，只分析锚点及之前的消息，至多取最后 10 条（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:301`）。
 
 ### 自动分类
 
-- 自动分类只处理放在根文件夹的记忆（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:303`）。
-- 分类调用要求模型恰好为每条记忆返回一个文件夹，否则抛错（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:313`）。
-- 分类结果按标题把记忆移入指定文件夹（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:318`）。
+- 自动分类只处理放在根文件夹的记忆（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:305`）。
+- 分类调用要求模型恰好为每条记忆返回一个文件夹，否则抛错（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:315`）。
+- 分类结果按标题把记忆移入指定文件夹（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:320`）。
 
 ### 归属与权限
 
-- 角色卡的记忆绑定分 `CHARACTER` 与 `SHARED` 两种模式（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:45`）。
-- 参与者从持久化的聊天选择中解析，模型选择对应零个参与者（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:31`）。
-- 群聊参与者按 `orderIndex` 排序后逐个取角色卡（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:37`）。
-- 写校验接受参与者主 owner 匹配，或参与者挂载的可写共享库（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:57`）。
-- 消息作者缺失时回退到聊天级的写校验（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:88`）。
+- 角色卡的记忆绑定分 `CHARACTER` 与 `SHARED` 两种模式（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:55`）。
+- 参与者从持久化的聊天选择中解析，模型选择对应零个参与者（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:41`）。
+- 群聊参与者按 `orderIndex` 排序后逐个取角色卡（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:47`）。
+- 写校验接受参与者主 owner 匹配，或参与者挂载的可写共享库（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:66`）。
+- 消息作者缺失时回退到聊天级的写校验（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:96`）。
 
 ### 清理
 
-- `listMemoryChats` 每批读 200 个聊天，并把 Core 侧已消失的聊天 id 列入 `missingChatIds`（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:119`）。
-- `pruneMissingMemoryChats` 删除已消失聊天的绑定与孤儿候选（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:138`）。
+- `listMemoryChats` 每批读 200 个聊天，并把 Core 侧已消失的聊天 id 列入 `missingChatIds`（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:126`）。
+- `pruneMissingMemoryChats` 删除已消失聊天的绑定与孤儿候选（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:145`）。
 
 ## 关键符号
 
-- `MemoryJobRunner` — 间隔任务的执行器（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:283`）
+- `MemoryJobRunner` — 间隔任务的执行器（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:285`）
 - `enqueueCandidate` — 候选入队（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:54`）
-- `startMemoryRebuild` — 规划重建并登记任务（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:114`）
-- `processCandidates` — 批量校验并提取候选（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:202`）
-- `processRebuildWindow` — 执行一个重建窗口（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:149`）
+- `startMemoryRebuild` — 规划重建并登记任务（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:113`）
+- `processCandidates` — 批量校验并提取候选（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:206`）
+- `processRebuildWindow` — 执行一个重建窗口（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:150`）
 - `MemoryJobPassError` — 按 owner 汇总失败（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:29`）
 - `MemoryJobStatusError` — 同时保留执行错误与状态发布错误（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:20`）
 - `extractMessages` — 调 MEMORY 模型提取并落库（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:262`）
 - `updateChatMemory` — 手动更新：取最后一条助手回复为锚点（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:289`）
-- `autoCategorizeMemory` — 根文件夹记忆自动分类（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:303`）
+- `autoCategorizeMemory` — 根文件夹记忆自动分类（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:305`）
 - `buildCandidateSearchQuery` — 检索查询：最后提问、最后回答、最近上下文（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:112`）
 - `parseModelJson` — 模型 JSON 解析（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:15`）
 - `requireChat` — 精确匹配聊天 id（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:17`）
-- `chatParticipants` — 从聊天选择解析参与者（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:27`）
-- `primaryOwner` — 角色卡或共享库的记忆 owner（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:44`）
-- `currentMessageMemoryAccess` — 解析消息作者的记忆读写权限（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:68`）
-- `readMessages` — 按升序读完整消息范围（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:170`）
-- `planWindows` — 切重建窗口（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:193`）
+- `chatParticipants` — 从聊天选择解析参与者（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:37`）
+- `primaryOwner` — 角色卡或共享库的记忆 owner（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:54`）
+- `currentMessageMemoryAccess` — 解析消息作者的记忆读写权限（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:77`）
+- `readMessages` — 按完整范围、指定时间戳或截至时间戳的有限窗口读消息（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:187`）
+- `planWindows` — 切重建窗口（`plugins/packages/buildin/character_cards/src/memory-jobs/chat.ts:220`）
 - `embedTexts` — 云端嵌入批量请求（`plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:38`）
 - `embeddingSpace` — 嵌入空间标识（`plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:20`）
 - `rebuildMemoryEmbeddings` — 向量重建（`plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:77`）
@@ -193,17 +193,17 @@ date: 2026-11-11
 
 1. 包注册时调用 `registerMemoryJobHooks()`，注册消息钩子与 60 秒间隔钩子（`plugins/packages/buildin/character_cards/src/main.ts:55`）。
 2. 助手回复落库后，消息钩子派发 `memory.candidate.enqueue`（`plugins/packages/buildin/character_cards/src/memory-jobs/hooks.ts:14`）。
-3. 校验发送者、作者权限与 owner，写入一条 `pending` 候选（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:103`）。
+3. 校验发送者、作者权限与 owner，写入一条 `pending` 候选（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:102`）。
 4. 每 60 秒，`onMemoryInterval` 调用 `runMemoryJobs()`（`plugins/packages/buildin/character_cards/src/memory-jobs/hooks.ts:18`）。
 5. `runMemoryJobs` 转给服务实例，调用 `jobs.tick()`（`plugins/packages/buildin/character_cards/src/service-runtime.ts:119`）。
-6. 推进各 owner：先回收超租约与无生产设备的历史任务（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:324`）。
+6. 推进各 owner：先回收超租约与无生产设备的历史任务（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:326`）。
 7. 本设备的重建任务按窗口推进，每窗口先复核源消息版本再提取（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:165`）。
-8. 待处理候选达到 5 条时才开始组织批次（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:361`）。
-9. 批次按聊天分组，按触发时间戳最旧优先排序，每聊天至多取 20 条（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:365`）。
-10. 认领批次后，`processCandidates` 逐条校验源消息，提取有效的候选（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:202`）。
+8. 待处理候选达到 5 条时才开始组织批次（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:362`）。
+9. 批次按聊天分组，按触发时间戳最旧优先排序，每聊天至多取 20 条（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:366`）。
+10. 认领批次后，`processCandidates` 逐条校验源消息，提取有效的候选（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:206`）。
 11. 检索已有记忆、组装提示词、调 `MEMORY` 模型（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:281`）。
 12. 模型结果经解析、校验后落库，合并先于更新处理（`plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:221`）。
-13. 提取提交后，已完成的候选从任务状态里删除（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:252`）。
+13. 提取提交后，已完成的候选从任务状态里删除（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:254`）。
 14. 云端嵌入开启时，记忆向量由 `embedTexts` 向云端端点批量请求（`plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:38`）。
 
 ## 来源
