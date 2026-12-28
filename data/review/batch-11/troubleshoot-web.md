@@ -31,7 +31,7 @@ date: 2026-11-11
 - `RuntimeWebVisitSession` — 收到请求时直接创建会话并开始加载、检测与提取。 `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:15`
 - `visit_web` — 总执行期限 45 秒的临时网页访问工具。 `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:66`
 - 主入口：开发运行从 `apps/flutter/app` 执行 `fvm flutter run -d edge`；已部署访问走 https://web.operit.app/。 `apps/flutter/app/web/README.md:28`
-- 数据流向：browser_* 工具 → `BrowserAutomationBridge` → `RuntimeBrowserOwnerHost` → `RuntimeBrowserOwner` 持有的 WebViewController。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardBrowserAutomationTools.rs:13` `core/crates/runtime/application/src/services/RuntimeHostInteractionService.rs:1028` `apps/flutter/app/lib/core/host/RuntimeHostInteractionSubscriber.dart:56` `apps/flutter/app/lib/core/browser/BrowserAutomationBridge.dart:10` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwnerHost.dart:26` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:148` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwner.dart:64`
+- 数据流向：browser_* 工具 → `BrowserAutomationBridge` → `RuntimeBrowserOwnerHost` → `RuntimeBrowserOwner` 持有的 WebViewController。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardBrowserAutomationTools.rs:13` `core/crates/runtime/application/src/services/RuntimeHostInteractionService.rs:1014` `apps/flutter/app/lib/core/host/RuntimeHostInteractionSubscriber.dart:56` `apps/flutter/app/lib/core/browser/BrowserAutomationBridge.dart:10` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwnerHost.dart:26` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:148` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwner.dart:64`
 - 数据流向：`visit_web` 工具 → WebVisitBridge → `RuntimeWebVisitSession` → `BrowserSessions` 协议。 `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:15`
 
 ## 核心机制
@@ -62,7 +62,7 @@ date: 2026-11-11
 
 - 浏览器执行属于运行时宿主，会话是否存在不由工作区是否打开决定。 `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwnerSurfaceHost.dart:20`
 - 通用浏览器使用现有会话协议；Android 的 `visit_web` 由进程级原生 Host 执行，工作区通过平台能力接口直接展示同一个 WebView；其他宿主继续使用运行时浏览器会话。 `hosts/android/src/web_visit.rs:6` `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:66`
-- Core 会话及事件协议没有添加 Android 专用操作。 `core/crates/runtime/application/src/services/RuntimeBrowserService.rs:135`
+- Core 会话及事件协议没有添加 Android 专用操作。 `core/crates/runtime/application/src/services/RuntimeBrowserService.rs:136`
 - `RuntimeBrowserOwnerSurfaceHost` 为每个存活会话保留一个真实 WebView，始终位于全局宿主，打开、隐藏、切换工作区不迁移它的 Element，不重建平台视图。 `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwnerSurfaceHost.dart:13`
 - `WorkspaceBrowserSurface` 是普通浏览器与临时网页访问共用的展示入口，原生展示提供 RuntimeBrowserSurfaceTarget 锚点，Web 展示继续使用已有的合成画面传输。 `apps/flutter/app/lib/ui/features/chat/components/workspace/browser/surface/WorkspaceBrowserSurface.dart:10`
 - 锚点通过 RenderObject 的 attach、layout、detach 发布展示位置与大小，RetainedPage 隐藏嵌套页面时即使 widget 未 dispose 也释放锚点，恢复时重新提供锚点，不依赖休眠子树完成构建。 `apps/flutter/app/lib/core/host/browser/RuntimeBrowserSurfaceRegistry.dart:7`
@@ -78,7 +78,7 @@ date: 2026-11-11
 - `visit_web` 总执行期限为 45 秒，单次脚本与清理分别最多 10 秒，为 Rust 宿主现有的 60 秒请求期限留出返回时间。 `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:66`
 - 脚本等待同时观察任务完成，取消时释放本地超时，事件订阅取消与会话关闭同时发起，避免互相等待。 `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:88`
 - `browser_wait_for` 的文本条件由宿主进行限时轮询，不依赖页面内定时器或原生 WebView 对 Promise 返回值的处理。 `hosts/common/chromium_browser.rs:674`
-- 宿主交互订阅并发处理请求，`visit_web` 等待期间仍可处理它发起的浏览器会话命令。 `core/crates/runtime/application/src/services/RuntimeHostInteractionService.rs:1028` `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:66`
+- 宿主交互订阅并发处理请求，`visit_web` 等待期间仍可处理它发起的浏览器会话命令。 `core/crates/runtime/application/src/services/RuntimeHostInteractionService.rs:1014` `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:66`
 - Web Host 的完整实现见 [[host-web|Web/WASM Host]]，桌面端排障见 [[troubleshoot-desktop|排障·桌面端（Windows / macOS / Linux）]]。 `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwnerSurfaceHost.dart:13`
 
 ### Web 端与桌面端渲染差异排查
@@ -91,7 +91,7 @@ date: 2026-11-11
 - iOS / WKWebView 后端使用 Flutter/UIKit 合成，页面缩放用 WKWebView pageZoom，输入映射沿用已有 UIKit 平台视图映射。 `apps/flutter/thirdparty/webview_flutter_wkwebview/lib/src/webkit_webview_controller.dart:803`
 - Android / WebView 后端使用 Flutter 平台视图合成，页面缩放用已有 WebView zoom API，输入映射沿用已有平台视图输入映射。 `apps/flutter/thirdparty/webview_flutter_android/lib/src/android_webview_controller.dart:743`
 - Windows / WebView2 后端使用 Flutter/原生合成，页面缩放用 WebView2 zoom factor，指针转发使用 Flutter 本地坐标。 `apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_controller.dart:1219`
-- OHOS / ArkWeb 后端默认使用原生显示合成（`displayWithHybridComposition` 默认 true），ArkWeb 留在 ArkUI 显示与输入树中直接接收触摸、鼠标与滚轮输入，页面缩放仍经每引擎桥接用主帧 CSS zoom。 `apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1608`
+- OHOS / ArkWeb 后端默认使用纹理合成（`displayWithHybridComposition` 默认 false），由 Flutter 合成 WebView 纹理、内容可位于 Flutter 浮层之下；原生显示合成仍可经 `displayWithHybridComposition` 启用，启用时 ArkWeb 留在 ArkUI 显示与输入树中直接接收触摸、鼠标与滚轮输入。页面缩放仍经每引擎桥接用主帧 CSS zoom。 `apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1609`
 - Web / iframe 后端使用 Flutter/DOM 合成，页面缩放用裁剪、反向定尺寸并缩放的 iframe，浏览器 DOM 变换映射指针输入，含跨域帧。 `apps/flutter/thirdparty/webview_all_web/lib/src/web_webview_controller.dart:171`
 - 原生覆盖后端在视口周围抵消应用绘制缩放，按显示尺寸布局视口，并把 `applicationZoom * pageZoom` 发给原生页面 API。 `apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:30`
 - `NativeWebViewZoom` 保留应用缩放与页面缩放两个因子，校验输入并序列化原生更新，同一 widget 结构在所有缩放下保持不变，避免重建平台视图。 `apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/native_webview_zoom.dart:6`
@@ -112,7 +112,7 @@ date: 2026-11-11
 
 ### 维护检查命令
 
-- SDK 版本锁定在 apps/flutter/app/.fvmrc，SDK 与应用命令从 apps/flutter/app 运行。 `apps/flutter/app/.fvmrc:2`
+- SDK 版本锁定在 apps/flutter/app/.fvmrc（`3.41.10-ohos-0.0.2-beta.operit.25.7`），SDK 与应用命令从 apps/flutter/app 运行。 `apps/flutter/app/.fvmrc:2`
 - Windows release 构建命令为 fvm flutter build windows --release --no-pub，SDK 安装为 fvm install --skip-pub-get。 `BUILDING.md:635`
 - 维护检查命令是 fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart，从 apps/flutter/app 运行。 `apps/flutter/app/test/application_zoom_webview_test.dart:1`
 - 浏览器端缩放检查命令是 fvm flutter test test/webview_zoom_browser_test.dart --platform chrome。 `apps/flutter/app/test/webview_zoom_browser_test.dart:1`
@@ -138,7 +138,7 @@ date: 2026-11-11
 - `RuntimeBrowserSurfaceTarget` — 原生展示提供的展示锚点。 `apps/flutter/app/lib/core/host/browser/RuntimeBrowserSurfaceRegistry.dart:69`
 - `RuntimeBrowserSurface` — 在相同挂载位置跟随锚点的展示面。 `apps/flutter/app/lib/core/host/browser/RuntimeBrowserSurface.dart:8`
 - `RuntimeWebVisitSession` — 收到请求时直接创建会话并开始加载、检测与提取。 `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:15`
-- `RuntimeBrowserSessionRegistry` — browser_* 链路中的会话注册表。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardBrowserAutomationTools.rs:13` `core/crates/runtime/application/src/services/RuntimeHostInteractionService.rs:1028` `apps/flutter/app/lib/core/host/RuntimeHostInteractionSubscriber.dart:56` `apps/flutter/app/lib/core/browser/BrowserAutomationBridge.dart:10` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwnerHost.dart:26` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:148` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwner.dart:64`
+- `RuntimeBrowserSessionRegistry` — browser_* 链路中的会话注册表。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardBrowserAutomationTools.rs:13` `core/crates/runtime/application/src/services/RuntimeHostInteractionService.rs:1014` `apps/flutter/app/lib/core/host/RuntimeHostInteractionSubscriber.dart:56` `apps/flutter/app/lib/core/browser/BrowserAutomationBridge.dart:10` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwnerHost.dart:26` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:148` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwner.dart:64`
 - `RuntimeWebVisitRegistry` — visit_web 链路中的临时访问注册表。 `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitRegistry.dart:14`
 - `BrowserSessions` — create / evaluate / events / close 协议。 `apps/flutter/app/lib/core/browser/BrowserSessions.dart:25`
 - `browser_wait_for` — 文本条件由宿主限时轮询的等待工具。 `hosts/common/chromium_browser.rs:674`
@@ -147,8 +147,8 @@ date: 2026-11-11
 
 1. 部署访问：部署服务器或反向代理为每个应用资产发送三个跨域隔离头 → 浏览器打开 https://web.operit.app/ → 启动时检查跨域隔离前提条件，取得运行时所有权后同步 Host 通道与插件工作线程使用 SharedArrayBuffer。 `apps/flutter/app/web/README.md:8`
 2. 开发运行：从 `apps/flutter/app` 执行 fvm flutter run -d edge（或 -d chrome、-d web-server）→ `web_dev_config.yaml` 配置的内置服务器在 `http://127.0.0.1:4835` 发送三个跨域隔离头 → Flutter 调试连接与热重载使用该源。 `apps/flutter/app/web/README.md:21`
-3. browser_* 工具 → `StandardBrowserAutomationTools` / `BrowserAutomationHost` → OwnerBrowserHosts / OwnerViewHosts → `RuntimeHostInteractionService` → `RuntimeHostInteractionSubscriber` → `BrowserAutomationBridge` → `RuntimeBrowserOwnerHost` → `RuntimeBrowserSessionRegistry` → `RuntimeBrowserOwner` 持有的 WebViewController。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardBrowserAutomationTools.rs:13` `core/crates/runtime/application/src/services/RuntimeHostInteractionService.rs:1028` `apps/flutter/app/lib/core/host/RuntimeHostInteractionSubscriber.dart:56` `apps/flutter/app/lib/core/browser/BrowserAutomationBridge.dart:10` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwnerHost.dart:26` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:148` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwner.dart:64`
-4. 其他宿主及 Android 独立模块发起的 `visit_web` → OwnerBrowserHosts / OwnerViewHosts → RuntimeHostInteractionService → RuntimeHostInteractionSubscriber → `WebVisitBridge` → RuntimeBrowserOwnerHost → `RuntimeWebVisitRegistry` / `RuntimeWebVisitSession` → `BrowserSessions`（create / evaluate / events / close 协议）→ `RuntimeBrowserService` → 同一个 RuntimeBrowserOwner；Android 通用 `visit_web` 改走 `AndroidWebVisitHost` → HostWebVisitManager 原生执行，PlatformWebVisitHost 观察状态并借用同一个 WebView 给工作区。 `core/crates/runtime/application/src/services/OwnerViewHosts.rs:30` `apps/flutter/app/lib/core/web_visit/WebVisitBridge.dart:8` `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitRegistry.dart:14` `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:15` `apps/flutter/app/lib/core/browser/BrowserSessions.dart:25` `core/crates/runtime/application/src/services/RuntimeBrowserService.rs:135` `hosts/android/src/web_visit.rs:6`
+3. browser_* 工具 → `StandardBrowserAutomationTools` / `BrowserAutomationHost` → OwnerBrowserHosts / OwnerViewHosts → `RuntimeHostInteractionService` → `RuntimeHostInteractionSubscriber` → `BrowserAutomationBridge` → `RuntimeBrowserOwnerHost` → `RuntimeBrowserSessionRegistry` → `RuntimeBrowserOwner` 持有的 WebViewController。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardBrowserAutomationTools.rs:13` `core/crates/runtime/application/src/services/RuntimeHostInteractionService.rs:1014` `apps/flutter/app/lib/core/host/RuntimeHostInteractionSubscriber.dart:56` `apps/flutter/app/lib/core/browser/BrowserAutomationBridge.dart:10` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwnerHost.dart:26` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:148` `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwner.dart:64`
+4. 其他宿主及 Android 独立模块发起的 `visit_web` → OwnerBrowserHosts / OwnerViewHosts → RuntimeHostInteractionService → RuntimeHostInteractionSubscriber → `WebVisitBridge` → RuntimeBrowserOwnerHost → `RuntimeWebVisitRegistry` / `RuntimeWebVisitSession` → `BrowserSessions`（create / evaluate / events / close 协议）→ `RuntimeBrowserService` → 同一个 RuntimeBrowserOwner；Android 通用 `visit_web` 改走 `AndroidWebVisitHost` → HostWebVisitManager 原生执行，PlatformWebVisitHost 观察状态并借用同一个 WebView 给工作区。 `core/crates/runtime/application/src/services/OwnerViewHosts.rs:30` `apps/flutter/app/lib/core/web_visit/WebVisitBridge.dart:8` `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitRegistry.dart:14` `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:15` `apps/flutter/app/lib/core/browser/BrowserSessions.dart:25` `core/crates/runtime/application/src/services/RuntimeBrowserService.rs:136` `hosts/android/src/web_visit.rs:6`
 5. 展示链路：`RuntimeBrowserOwnerSurfaceHost` 为存活会话保留真实 WebView → WorkspaceBrowserSurface 经 RuntimeBrowserSurfaceTarget 锚点展示，原生展示用锚点，Web 展示用已有合成画面传输。 `apps/flutter/app/lib/core/host/browser/RuntimeBrowserOwnerSurfaceHost.dart:13`
 6. 缩放链路（原生覆盖后端）：视口周围抵消应用绘制缩放，按显示尺寸布局视口 → `NativeWebViewZoom` 把 applicationZoom * pageZoom 发给原生页面 API。 `apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/native_webview_zoom.dart:6`
 7. 超时链路：`visit_web` 总期限 45 秒，单次脚本与清理分别最多 10 秒，为 Rust 宿主现有的 60 秒请求期限留出返回时间。 `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:66`

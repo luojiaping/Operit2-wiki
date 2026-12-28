@@ -45,79 +45,79 @@
   },
   {
     "fact": "SqliteStore 是共享 SQLite 连接包装器，连接由注册的 runtime host 提供。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:56"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:71"
   },
   {
     "fact": "SqliteStore::openWithHost 打开连接后经 fromConnection 执行 PRAGMA foreign_keys = ON 与 PRAGMA recursive_triggers = ON。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:116"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:146"
   },
   {
     "fact": "SqliteStore::executeBatch 执行一段 SQL 批处理。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:184"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:239"
   },
   {
     "fact": "SqliteStore::execute 执行一条 SQL 语句并返回受影响行数。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:190"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:245"
   },
   {
     "fact": "SqliteStore::queryRows 运行查询并返回全部行。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:201"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:256"
   },
   {
     "fact": "SqliteStore::queryOne 运行查询并返回首行的 Option，不存在时为空。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:214"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:269"
   },
   {
     "fact": "SqliteStore::queryScalar 取首行首列并转换类型，无行时报错 sqlite query returned no rows。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:221"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:276"
   },
   {
     "fact": "SqliteStore::getUserVersion 读 PRAGMA user_version。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:235"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:290"
   },
   {
     "fact": "SqliteStore::setUserVersion 写 PRAGMA user_version。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:241"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:296"
   },
   {
     "fact": "SqliteStore::tableExists 查 sqlite_master 判断指定表是否存在。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:248"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:303"
   },
   {
     "fact": "SqliteStore::addInvalidationObserver 注册失效回调。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:257"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:312"
   },
   {
     "fact": "SqliteStore::notifyInvalidated 依次调用全部已注册失效回调。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:271"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:355"
   },
   {
     "fact": "SqliteStore::transaction 在 action 成功时提交，失败时显式回滚；回滚也失败时返回同时携带 action 错误与 rollback 错误的 TransactionRollback。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:299"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:379"
   },
   {
     "fact": "测试 failed_action_rolls_back_explicitly_without_destructor_cleanup 要求失败的 action 恰好显式回滚一次，不依赖析构清理。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:682"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:764"
   },
   {
     "fact": "SqliteTransaction::execute 在事务内执行语句。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:317"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:397"
   },
   {
     "fact": "SqliteTransaction::lastInsertRowId 返回事务内最后插入行的 id。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:350"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:430"
   },
   {
     "fact": "FromSqliteValue 把 host 的 SqliteValue 转成 Rust 强类型值。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:399"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:479"
   },
   {
     "fact": "ToSqliteValue 把 Rust 值转成 host 的 SqliteValue。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:452"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:532"
   },
   {
     "fact": "sqliteParams! 宏把值转成 SqliteValue 参数向量。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:522"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:602"
   },
   {
     "fact": "CoreNodeIdentity 只有一个字段 nodeId。",
@@ -133,7 +133,7 @@
   },
   {
     "fact": "新身份的 nodeId 格式是 core-{毫秒时间戳}-{uuid}。",
-    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:82"
+    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:86"
   },
   {
     "fact": "CoreNodeIdentityStore::identity 在身份未初始化时报错 CoreNode identity is not initialized。",
@@ -141,19 +141,19 @@
   },
   {
     "fact": "CoreNodeIdentityStore::writeNodeId 先校验 nodeId 非空，再重写共享记录的 deviceId，同时保留 Link Access 展示元数据。",
-    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:95"
+    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:94"
   },
   {
     "fact": "CoreNodeIdentityStore::dataStore 把身份存在 RUNTIME_LINK_ACCESS_IDENTITY_PATH 的 CoreNodeStateStore，schema 版本为 2。",
-    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:120"
+    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:112"
   },
   {
     "fact": "身份 schema 的 v1 迁移接受 JSON 字符串与已解码对象两种旧记录形态。",
-    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:130"
+    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:122"
   },
   {
     "fact": "validateNodeId 只要求 nodeId 去空白后非空。",
-    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:148"
+    "ref": "core/crates/persistence/store/src/CoreNodeIdentityStore.rs:140"
   },
   {
     "fact": "Binding 的同步域是 binding，实体类型是 binding。",
@@ -161,43 +161,43 @@
   },
   {
     "fact": "CoreNodeBindingRecord 含 key、nodeId、generation 三个字段。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:83"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:85"
   },
   {
     "fact": "CoreNodeBindingCommit 含 binding 记录与持久化它的 SyncOperation。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:91"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:93"
   },
   {
     "fact": "CoreNodeBindingStore::new 先经 CoreNodeIdentityStore 初始化本地节点身份。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:107"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:109"
   },
   {
     "fact": "Binding 记录由 RUNTIME_SYNC_DIR_PATH 上的 SyncOperationStore 持久化。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:112"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:114"
   },
   {
     "fact": "CoreNodeBindingStore::create 为新 key 创建 generation 为 1 的初始 Binding。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:149"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:143"
   },
   {
     "fact": "CoreNodeBindingStore::create 在 key 已存在时报错 Binding already exists。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:144"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:148"
   },
   {
     "fact": "CoreNodeBindingStore::createLocal 以本地节点为初始目标创建 Binding。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:155"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:156"
   },
   {
     "fact": "CoreNodeBindingStore::compareAndSet 在当前节点与 expectedNodeId 不一致时返回 Binding conflict 错误。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:199"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:196"
   },
   {
     "fact": "CoreNodeBindingStore::compareAndSet 切换到不同目标并提交成功时 generation 加 1。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:212"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:184"
   },
   {
     "fact": "CoreNodeBindingStore::compareAndSet 在目标与当前相同时直接返回当前记录与最新操作，不写新记录。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:185"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:184"
   },
   {
     "fact": "CoreNodeBindingStore::delete 追加 delete 操作并清进程缓存，不要求目标执行节点在场。",
@@ -205,43 +205,43 @@
   },
   {
     "fact": "CoreNodeBindingStore::applySyncedOperation 应用已同步的 Binding 操作，不产生新的本地操作。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:273"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:248"
   },
   {
     "fact": "CoreNodeBindingStore::applyBootstrapOperation 应用 Space 引导的 Binding 操作，跳过本地冲突过滤。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:279"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:254"
   },
   {
-    "fact": "CoreNodeBindingStore::applyImmediateOperation 用 appendUnobservedOperation 追加直接传输的操作，不推进持久化时钟。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:329"
+    "fact": "CoreNodeBindingStore::applyImmediateOperation 经 applyOperation 以 observe=false 落库直接传输的操作，不推进持久化时钟（原 appendUnobservedOperation 路径已删除）。",
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:259"
   },
   {
     "fact": "materializeBindingRecords 按 bindingOperationOrder 取每个实体的最新操作。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:361"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:327"
   },
   {
     "fact": "只有 upsert 操作能成为当前 Binding 记录，delete 操作不产生记录。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:502"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:411"
   },
   {
     "fact": "validateBindingOperation 要求域、实体类型、操作名与 EntityState 语义四者一致。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:503"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:423"
   },
   {
     "fact": "Binding 的 delete 操作载荷必须为 null。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:512"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:432"
   },
   {
     "fact": "Binding 的 generation 必须为正数。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:523"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:444"
   },
   {
     "fact": "同一 storage host 与同步根路径上的 Binding store 共享一份进程内缓存。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:60"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:54"
   },
   {
-    "fact": "coreNodeBindingMutationLock 是进程内互斥锁，用于保持本地 compare-and-set 语义。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:54"
+    "fact": "本地 compare-and-set 语义由 commitSelection 在 journal writer 内校验选择并生成载荷保持（原 coreNodeBindingMutationLock 进程内互斥锁已删除）。",
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:371"
   },
   {
     "fact": "CoreSpace 含 spaceId、spaceName、spaceRevision、members 四个字段。",
@@ -493,223 +493,223 @@
   },
   {
     "fact": "PreferencesDataStore 的字段含 path、storagePath、storageHost、encryption、syncOperationStore、syncDescriptor。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1770"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1325"
   },
   {
     "fact": "PreferencesDataStore 的字段含 changeSignal、sharedState、schema。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1775"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1330"
   },
   {
     "fact": "PreferencesDataStore::newWithStoragePath 创建同步偏好 store。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2290"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1853"
   },
   {
     "fact": "PreferencesDataStore::newWithStorage 创建同步偏好 store。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2301"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1864"
   },
   {
     "fact": "PreferencesDataStore::newEncryptedWithStorage 创建加密的同步偏好 store。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2312"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1875"
   },
   {
     "fact": "PreferencesDataStore::newNodeLocalWithStorage 创建节点本地 store。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2351"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1914"
   },
   {
     "fact": "同步 store 的 syncOperationStore 与 syncDescriptor 均存在。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2338"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1901"
   },
   {
     "fact": "节点本地 store 的 syncOperationStore 与 syncDescriptor 均为 None。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2377"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1940"
   },
   {
     "fact": "PreferencesSyncDescriptor::forStoragePath 由存储路径推导同步描述符。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1816"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1371"
   },
   {
     "fact": "同步描述符的域固定为 preferences，实体类型取自文件名去掉 .preferences.json 与 .json 后缀。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1827"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1382"
   },
   {
     "fact": "Preferences::set 在值不变时直接返回，不记变更。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1563"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1118"
   },
   {
     "fact": "Preferences::set 把每次写记为一条 set 变更。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1569"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1124"
   },
   {
     "fact": "增量写记为 increment 操作，存增量而非绝对值。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1608"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1163"
   },
   {
     "fact": "Preferences::setObjectField 只改对象的一个字段。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1643"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1198"
   },
   {
     "fact": "对象字段的变更记为 patch_object 操作。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1679"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1234"
   },
   {
     "fact": "Preferences 的 PartialEq 只比较持久化值，不比较待提交变更。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1504"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1059"
   },
   {
     "fact": "偏好 schema 版本键是 __operit_preferences_schema_version，复制元数据键是 __operit_preferences_replication。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:94"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:96"
   },
   {
     "fact": "PreferencesDataStore::withSchema 声明当前 schema 版本与逐版本迁移回调。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2387"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1950"
   },
   {
     "fact": "readSchemaVersion 把缺失的版本键当作 0。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2598"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2158"
   },
   {
     "fact": "readSchemaVersion 接受字符串与数字两种版本写法。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2596"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2156"
   },
   {
     "fact": "存储版本高于声明版本时迁移返回 SchemaVersionTooNew。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2578"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2138"
   },
   {
     "fact": "迁移按版本逐级应用，每级迁移一次，完成后把 schema 版本键写为当前版本。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2586"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2146"
   },
   {
     "fact": "data() 在同步 store 或宿主保留偏好缓存的前提下，已缓存快照且 schema 已是最新时直接返回缓存。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2457"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2019"
   },
   {
     "fact": "PreferencesDataStore::edit 在内存中改偏好并持久化。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2687"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2253"
   },
   {
     "fact": "PreferencesDataStore::migrate 应用本地迁移或修复，不产生同步操作。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2715"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2281"
   },
   {
     "fact": "PreferencesDataStore::replace 整体替换快照并通知观察者。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2786"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2350"
   },
   {
     "fact": "PreferencesDataStore::replace 在内容不变且格式匹配时不写文件。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2832"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2396"
   },
   {
     "fact": "PreferencesDataStore::replaceRecoverably 与 replace 是同一替换路径。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2846"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2410"
   },
   {
     "fact": "PreferencesDataStore::dataFlow 返回带观察的 Flow<Preferences>。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2678"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2244"
   },
   {
     "fact": "Flow::subscribeWithCancellation 先发出当前值，再经共享观察源在源变化时发出新值（原 collectWithCancellation 与 waitChanged 阻塞收集路径已删除）。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:333"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:313"
   },
   {
     "fact": "StateFlow::set_value 在值不变时不通知订阅者。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:684"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:682"
   },
   {
     "fact": "StateFlow::compare_and_set 只在当前值等于 expect 时替换。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:723"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:688"
   },
   {
     "fact": "combine2 把两个 StateFlow 合并为一个派生 StateFlow。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:862"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:809"
   },
   {
     "fact": "combine5 最多合并五个 StateFlow。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1169"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:875"
   },
   {
     "fact": "CoreNodeStateStore::typedEntry 只解码请求的记录，不展开无关 JSON。",
-    "ref": "core/crates/persistence/store/src/NodePreferencesStore.rs:69"
+    "ref": "core/crates/persistence/store/src/NodePreferencesStore.rs:68"
   },
   {
     "fact": "CoreNodeStateStore::delete 同时删除文件与共享快照，避免后续相同导入被缓存跳过。",
-    "ref": "core/crates/persistence/store/src/NodePreferencesStore.rs:323"
+    "ref": "core/crates/persistence/store/src/NodePreferencesStore.rs:325"
   },
   {
     "fact": "CoreNodeSecretStore 存节点本地凭证与密钥，接受旧版加密文件；定义已由 PreferencesDataStore.rs 迁至 NodePreferencesStore.rs 并经 PreferencesDataStore 重导出。",
-    "ref": "core/crates/persistence/store/src/NodePreferencesStore.rs:505"
+    "ref": "core/crates/persistence/store/src/NodePreferencesStore.rs:499"
   },
   {
     "fact": "encodeStoredPreferences 的 bounded 模式指无同步描述符且存储宿主不保留偏好缓存。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2880"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2444"
   },
   {
     "fact": "encodeStoredPreferences 在 bounded 模式下写紧凑 JSON，否则写 pretty JSON。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2886"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2450"
   },
   {
     "fact": "读取偏好文件不改写文件，不创建新解密密钥。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2620"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2180"
   },
   {
     "fact": "加密偏好文件以 format 字段 operit.preferences.encrypted 标识。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2965"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2519"
   },
   {
     "fact": "PreferencesSyncedEntry::fromOperation 要求同步操作的域为 preferences。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1953"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1508"
   },
   {
     "fact": "偏好事务要求 formatVersion 为 2 且至少含 2 条。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1986"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1541"
   },
   {
     "fact": "偏好事务的条目键必须唯一。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2004"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1559"
   },
   {
     "fact": "偏好同步载荷的 formatVersion 只接受 1 与 2。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2040"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1595"
   },
   {
     "fact": "复制元数据键不许作为业务条目同步。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1976"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1531"
   },
   {
     "fact": "schema 元数据键不许作为业务条目同步。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2050"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1605"
   },
   {
     "fact": "increment、patch_object、alias 操作要求 Transaction 语义。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2072"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1627"
   },
   {
     "fact": "PreferencesSyncedEntry::requireSchemaVersion 在远端 schema 版本高于本地时返回 SchemaVersionTooNew。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2131"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1686"
   },
   {
     "fact": "prepareSync、isSyncPrepared、syncSnapshot、repairSyncedSnapshot 四个同步入口委托给 Transaction::preference。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3265"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2822"
   },
   {
     "fact": "同步的插件偏好路径必须以 .preferences.json 结尾。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3075"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2629"
   },
   {
     "fact": "同步的插件偏好路径必须归 Space 所有，节点本地与临时存储不许同步偏好。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3080"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2634"
   },
   {
     "fact": "同一 storage host 与路径的偏好 store 共享同一份 shared state。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3141"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2696"
   },
   {
     "fact": "同一 storage host 与路径的偏好 store 共享同一个 change signal。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:3169"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2732"
   },
   {
     "fact": "notifyChanged 递增版本号、唤醒等待者并调度订阅者回调。",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2943"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2503"
   },
   {
     "fact": "UNMEASURED_DIRECT_PEER_COST 的值是 1_000_000_000。",
@@ -721,6 +721,6 @@
   },
   {
     "fact": "SqliteStore 的 addInvalidationObserver 把实时 store 传给失效回调，回调不必持有自己的 store。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:257"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:312"
   }
 ]

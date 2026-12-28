@@ -157,7 +157,7 @@
  },
  {
   "fact": "选择模板后，`previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源",
-  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1467"
+  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1496"
  },
  {
   "fact": "`ThemeTemplateService` 将模板图片和字体复制到既有 runtime/data/user_assets/theme 资源池，把包内相对引用替换为外观资源引用",
@@ -221,11 +221,11 @@
  },
  {
   "fact": "SVG 仅支持标准命名空间下的路径、基本图形、分组、渐变和本地 clip/paint 引用，最大 1 MiB、512 个元素、32 层深、4096×4096 且不超过 16,777,216 像素",
-  "ref": "core/crates/plugin/theme/src/media.rs:233"
+  "ref": "core/crates/plugin/theme/src/media.rs:232"
  },
  {
   "fact": "SVG 拒绝 DTD/实体、脚本、事件属性、CSS/style、外链、foreignObject、滤镜、动画、嵌入式文档和未知属性",
-  "ref": "core/crates/plugin/theme/src/media.rs:238"
+  "ref": "core/crates/plugin/theme/src/media.rs:237"
  },
  {
   "fact": "握手第一步：Studio 加载部署生成的 `theme-studio-config.json`，获取固定的 `rendererReleaseId`、`fixtureVersion` 与 `fixtureSourceSha256`",

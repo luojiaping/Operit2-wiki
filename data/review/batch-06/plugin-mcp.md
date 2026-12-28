@@ -15,12 +15,12 @@ date: 2026-11-11
 - `MCPToolExecutor` 实现 `AsyncToolExecutor`，承接 Agent 的工具调用。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:457`
 - MCP 服务器的本地配置由 `MCPLocalServer` 管理。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:12`
 - MCP 服务器的安装由 `MCPRepository` 负责。`core/crates/tool/services/src/tools/mcp_runtime/MCPRepository.rs:26`
-- MCP 服务器的运行期注册表与桥接客户端缓存由 `MCPManager` 持有。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:9`
+- MCP 服务器的运行期注册表与桥接客户端缓存由 `MCPManager` 持有。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:11`
 - 执行路径独立：MCP 走 `MCPToolExecutor`，不走 ToolPkg 脚本执行，ToolPkg 的总览见 [[plugin-toolpkg-overview|ToolPkg 2.0.0 总览]]。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:457`
 
 ## AI 速览
 
-- `MCPManager` — 按 runtime storage owner 隔离共享的服务器注册表与桥接客户端缓存。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:9`
+- `MCPManager` — 按 runtime storage owner 隔离共享的服务器注册表与桥接客户端缓存。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:11`
 - `MCPServerConfig` — 一台 MCP 服务器的注册配置。`core/crates/tool/services/src/tools/mcp/MCPServerConfig.rs:6`
 - `MCPPackage` — 一台服务器的工具集合视图。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:11`
 - `MCPTool` — 一个 MCP 工具的名称、描述与参数。`core/crates/tool/services/src/tools/mcp/MCPTool.rs:4`
@@ -32,7 +32,7 @@ date: 2026-11-11
 - `ServerConfig` — 一台服务器的启动命令或远程地址等部署字段。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:28`
 - `ServerStatus` — 一台服务器的运行状态与缓存工具。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:85`
 - `MCPBridgeClient` — 与一台 MCP 服务器通信的桥接客户端。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:30`
-- 主入口函数：MCPManager 的 `getInstance`。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:26`
+- 主入口函数：MCPManager 的 `getInstance`。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:29`
 - 数据流向一句话：工具元数据经 `toToolPackage` 转成 `ToolPackage` 供 Agent 调用。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:73`
 
 ## 核心机制
@@ -41,11 +41,11 @@ date: 2026-11-11
 - mcp 模块导出 `MCPTool`、`MCPToolExecutor`、`MCPToolParameter`。`core/crates/tool/services/src/tools/mcp/mod.rs:14`
 - mcp_runtime 模块导出 `MCPLocalServer`、`MCPRepository` 与 `plugins`。`core/crates/tool/services/src/tools/mcp_runtime/mod.rs:4`
 - `MCPServerConfig` 的字段为 `name`、`endpoint`、`description`、`capabilities`、`extraData`。`core/crates/tool/services/src/tools/mcp/MCPServerConfig.rs:6`
-- MCPManager 的 `registerServerFromEndpoint` 从服务器名、endpoint 与描述注册服务器。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:111`
-- 从 endpoint 注册服务器时，默认 `capabilities` 含 `"tools"`。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:123`
-- MCPManager 的 `registerServer` 注册或替换服务器配置并清除该服务器的失败原因。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:100`
-- 注册服务器时，该服务器的 `clientCache` 缓存客户端被移除。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:106`
-- MCPManager 的 `getInstance` 按 runtime storage owner 返回共享管理器，不同 owner 隔离。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:26`
+- MCPManager 的 `registerServerFromEndpoint` 从服务器名、endpoint 与描述注册服务器。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:118`
+- 从 endpoint 注册服务器时，默认 `capabilities` 含 `"tools"`。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:130`
+- MCPManager 的 `registerServer` 注册或替换服务器配置并清除该服务器的失败原因。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:108`
+- 注册服务器时，该服务器的 `clientCache` 缓存客户端被移除。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:112`
+- MCPManager 的 `getInstance` 按 runtime storage owner 返回共享管理器，不同 owner 隔离。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:29`
 - MCPLocalServer 的 `addOrUpdateMCPServer` 添加或替换命令型服务器条目。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:214`
 - `addOrUpdateMCPServer` 在命令为空时返回错误。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:214`
 - MCPLocalServer 的 `addOrUpdateMCPServerConfig` 先经 `sanitizeServerConfig` 校验再添加或替换完整服务器配置。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:260`
@@ -64,9 +64,9 @@ date: 2026-11-11
 - 缓存工具时，`toolsCachedTime` 更新为当前时间。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:405`
 - MCPLocalServer 的 `getServerStatus` 返回单个服务器的运行状态。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:462`
 - MCPLocalServer 的 `getAllServerStatus` 返回全部服务器的运行状态。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:468`
-- MCPManager 的 `getLastConnectionFailureReason` 返回某服务器最近一次连接失败详情。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:64`
-- MCPManager 的 `unregisterServer` 移除服务器配置与失败原因并断开缓存客户端。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:131`
-- MCPManager 的 `shutdown` 断开全部缓存的桥接客户端。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:142`
+- MCPManager 的 `getLastConnectionFailureReason` 返回某服务器最近一次连接失败详情。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:71`
+- MCPManager 的 `unregisterServer` 移除服务器配置与失败原因并断开缓存客户端。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:138`
+- MCPManager 的 `shutdown` 断开全部缓存的桥接客户端。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:151`
 - MCPRepository 的 `installMCPServerWithObject` 从仓库 URL 与元数据对象安装 MCP 服务器。`core/crates/tool/services/src/tools/mcp_runtime/MCPRepository.rs:77`
 - MCPRepository 的 `installMCPServerFromZip` 从本地 zip 与元数据对象安装 MCP 服务器。`core/crates/tool/services/src/tools/mcp_runtime/MCPRepository.rs:98`
 - `installMCPServerWithObjectForFlutter` 供 Flutter 桥调用，从仓库 URL 安装 MCP 服务器。`core/crates/tool/services/src/tools/mcp_runtime/MCPRepository.rs:119`
@@ -130,17 +130,17 @@ date: 2026-11-11
 
 ## 关键符号
 
-- `MCPManager` — 按 runtime storage owner 隔离共享的服务器注册表与桥接客户端缓存。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:9`
-- MCPManager 的 `getInstance` — 返回该 runtime storage owner 的共享管理器。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:26`
-- MCPManager 的 `registerServer` — 注册或替换服务器配置。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:100`
-- MCPManager 的 `registerServerFromEndpoint` — 从 endpoint 注册服务器。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:111`
-- MCPManager 的 `getOrCreateClient` — 取缓存客户端或新建并连接。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:83`
-- MCPManager 的 `getClientForMetadata` — 取元数据客户端，不发起网络 I/O。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:74`
-- MCPManager 的 `getRegisteredServers` — 返回全部已注册服务器配置。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:54`
-- MCPManager 的 `isServerRegistered` — 判断服务器是否已注册。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:44`
-- MCPManager 的 `getLastConnectionFailureReason` — 取最近连接失败详情。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:64`
-- MCPManager 的 `unregisterServer` — 移除服务器并断开客户端。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:131`
-- MCPManager 的 `shutdown` — 断开全部缓存客户端。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:142`
+- `MCPManager` — 按 runtime storage owner 隔离共享的服务器注册表与桥接客户端缓存。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:11`
+- MCPManager 的 `getInstance` — 返回该 runtime storage owner 的共享管理器。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:29`
+- MCPManager 的 `registerServer` — 注册或替换服务器配置。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:108`
+- MCPManager 的 `registerServerFromEndpoint` — 从 endpoint 注册服务器。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:118`
+- MCPManager 的 `getOrCreateClient` — 取缓存客户端或新建并连接。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:89`
+- MCPManager 的 `getClientForMetadata` — 取元数据客户端，不发起网络 I/O。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:80`
+- MCPManager 的 `getRegisteredServers` — 返回全部已注册服务器配置。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:62`
+- MCPManager 的 `isServerRegistered` — 判断服务器是否已注册。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:53`
+- MCPManager 的 `getLastConnectionFailureReason` — 取最近连接失败详情。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:71`
+- MCPManager 的 `unregisterServer` — 移除服务器并断开客户端。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:138`
+- MCPManager 的 `shutdown` — 断开全部缓存客户端。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:151`
 - `MCPServerConfig` — 服务器注册配置，字段 `name`、`endpoint`、`description`、`capabilities`、`extraData`。`core/crates/tool/services/src/tools/mcp/MCPServerConfig.rs:6`
 - `MCPPackage` — 一台服务器的工具集合视图。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:11`
 - MCPPackage 的 `loadFromServer` — 连接服务器并加载工具。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:29`
@@ -183,7 +183,7 @@ date: 2026-11-11
 1. 配置写入：MCPLocalServer 的 `addOrUpdateMCPServer` 添加或替换命令型服务器条目。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:214`
 2. 配置读取：`readMCPConfig` 只读 `ExtensionStore` 中激活的 `mcp` 记录。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:702` `core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:153`
 3. 配置写回时，`scope` 为 `space` 的记录只接受远程服务器（`url` 缺失或为空、或 `command` 非空时均被拒）。`core/crates/tool/services/src/tools/mcp_runtime/MCPLocalServer.rs:731`
-4. 注册：MCPManager 的 `registerServer` 注册或替换服务器配置。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:100`
+4. 注册：MCPManager 的 `registerServer` 注册或替换服务器配置。`core/crates/tool/services/src/tools/mcp/MCPManager.rs:108`
 5. 发现：MCPPackage 的 `loadFromServer` 连接服务器并取工具元数据。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:29`
 6. 转换：MCPPackage 的 `toToolPackage` 把 MCP 工具转成 `ToolPackage`。`core/crates/tool/services/src/tools/mcp/MCPPackage.rs:73`
 7. 激活：未激活的服务调用时返回错误，提示用 `use_package` 工具以包名激活。`core/crates/tool/services/src/tools/mcp/MCPToolExecutor.rs:394`

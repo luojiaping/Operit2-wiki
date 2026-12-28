@@ -48,8 +48,8 @@ date: 2026-11-11
 - **信任边界**：TypeScript 通道 studio_message_port.ts、预览 JS Worker theme_contract_worker.js、Dart 预览壳 preview 与 wasm-bindgen 胶水均为受信任的应用代码。`tools/apps/external/theme-studio/README.md:9`
 - **信任边界**：父页声称的 `themeSha256` 或素材 SHA-256 仅用于一致性比对，不授予媒体解析权限。`tools/apps/external/theme-studio/studio_message_port.ts:26`
 - **信任边界**：预览核在自身同源 Rust/WASM Worker 中独立执行闭合 JSON Schema/语义校验以及与客户端导入完全一致的 L4 图片/SVG/字体/九宫格像素检查，校验通过后才允许调用 Flutter 图片解码与 FontLoader。`tools/apps/external/theme-studio/preview/README.md:9`
-- **信任边界**：协议规定 SVG 仅支持标准命名空间下的路径、基本图形、分组、渐变和本地 `clip`/`paint` 引用，上限为 1 MiB、512 个元素、32 层深、4096×4096 且不超过 16,777,216 像素。`core/crates/plugin/theme/src/media.rs:407`
-- **信任边界**：协议规定 SVG 拒绝 DTD/实体、脚本、事件属性、CSS/style、外链、foreignObject、滤镜、动画、嵌入式文档和未知属性。`core/crates/plugin/theme/src/media.rs:238`
+- **信任边界**：协议规定 SVG 仅支持标准命名空间下的路径、基本图形、分组、渐变和本地 `clip`/`paint` 引用，上限为 1 MiB、512 个元素、32 层深、4096×4096 且不超过 16,777,216 像素。`core/crates/plugin/theme/src/media.rs:406`
+- **信任边界**：协议规定 SVG 拒绝 DTD/实体、脚本、事件属性、CSS/style、外链、foreignObject、滤镜、动画、嵌入式文档和未知属性。`core/crates/plugin/theme/src/media.rs:237`
 - **信任边界**：`ValidatedThemePreview` 私有构造，调用方提供的哈希不能授予媒体权限。`core/crates/plugin/theme/src/preview.rs:30`
 - **信任边界**：`ValidatedThemePreview` 既不是渲染回执，也不是可安装包。`core/crates/plugin/theme/src/preview.rs:31`
 - **信任边界**：wasm.rs 是指向同一原生契约实现的轻量浏览器绑定，生成确定性字节，但不批准包也不安装包。`core/crates/plugin/theme/src/wasm.rs:1`
@@ -205,7 +205,7 @@ date: 2026-11-11
 
 - `core/crates/plugin/theme/README.md`（19 行）
 - `core/crates/plugin/theme/src/export.rs`（288 行）
-- `core/crates/plugin/theme/src/media.rs`（950 行）
+- `core/crates/plugin/theme/src/media.rs`（949 行）
 - `core/crates/plugin/theme/src/preview.rs`（162 行）
 - `core/crates/plugin/theme/src/wasm.rs`（60 行）
 - `tools/apps/external/theme-studio/README.md`（45 行）

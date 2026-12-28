@@ -10,7 +10,7 @@ date: 2026-11-11
 
 - 本页覆盖 core/crates/runtime/application 内的两块宿主职责：数据侧的 Operit1 快照导入迁移与插件侧的内置插件注册和 ToolPkg 会话创建钩子（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:335`）。
 - 数据侧的导入器是 `Operit1SnapshotImportManager`，它把 Operit1（Android 一代）的备份快照解析后按所选部分写入 Operit2 运行时存储（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:335`）。
-- 插件侧的注册表是 `PluginRegistry`，它是内置运行时插件的注册表，按运行时分状态保存（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:19`）。
+- 插件侧的注册表是 `PluginRegistry`，它是内置运行时插件的注册表，按运行时分状态保存（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:18`）。
 - 快照源自 Android 一代应用：内部路径以 `com.ai.assistance.operit` 开头（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:104`）。
 - 默认头像为 `file:///android_asset/operit.png`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:117`）。
 - 偏好分层在本页 seed 内只在导入侧可见，详见“偏好数据的导入侧分流”小节；AgreementPreferences.rs 全文件只有一行空 struct 声明，不含分层实现（`core/crates/runtime/application/src/data/preferences/AgreementPreferences.rs:1`）。
@@ -23,17 +23,17 @@ date: 2026-11-11
 - `Operit1SnapshotPreview` — 导入前预览，含聊天数、消息数、文件数与 `issues`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:122`、`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:134`）。
 - `Operit1SnapshotImportResult` — 导入结果，含可选 `modelConfig`、`completedSections`、`issues` 与聊天、消息、统计、记忆、文件计数（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:148`）。
 - `Operit1SnapshotImportProgress` — 导入进度，含 stage、title、detail、progress、active（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:171`）。
-- `PluginRegistry` — 内置插件注册表，按运行时分状态（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:19`）。
-- `OperitPlugin` — 运行时插件契约：`id`() 与 `register`()（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:10`）。
+- `PluginRegistry` — 内置插件注册表，按运行时分状态（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:18`）。
+- `OperitPlugin` — 运行时插件契约：`id`() 与 `register`()（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:12`）。
 - `ToolboxPlugin` — id 为 `builtin.toolbox`、注册为空实现的内置插件（`core/crates/runtime/application/src/plugins/toolbox/ToolboxPlugin.rs:6`）。
 - 构建期生成的插件资产引入点，全文件只有一行 `include!`（`core/crates/runtime/application/src/plugins/BuiltinPluginAssets.rs:1`）。
 - `snapshot`（toolHandler 参数） — 会话创建前钩子桥的快照入口，从拥有本次聊天操作的 toolHandler 选取钩子（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatLifecycleHookBridge.rs:60`）。
 - `CHAT_LIFECYCLE_BEFORE_CREATE` — 唯一创建生命周期阶段 `before_create`（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatLifecycleHookBridge.rs:14`）。
 - `AgreementPreferences` — 空 struct，全文件只有一行声明（`core/crates/runtime/application/src/data/preferences/AgreementPreferences.rs:1`）。
 - 主入口函数：数据侧为 `importSnapshotSource`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:394`）。
-- 主入口函数：插件侧为 `initializeBuiltins`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:67`）。
+- 主入口函数：插件侧为 `initializeBuiltins`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:68`）。
 - 数据流向：快照源 → 解析 → 所选部分（模型配置、语音、偏好、文件、角色和记忆、聊天、统计）→ 运行时存储（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:430`）。
-- 数据流向：插件侧为注册 → 一次性初始化 → 安装 → 会话创建前钩子分发（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:67`）。
+- 数据流向：插件侧为注册 → 一次性初始化 → 安装 → 会话创建前钩子分发（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:68`）。
 
 ## 核心机制
 
@@ -67,22 +67,22 @@ date: 2026-11-11
 - 进度节流间隔 `OPERIT1_PROGRESS_REPORT_INTERVAL_MS` 为 250 毫秒（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:103`）。
 - `observeOperit1SnapshotImportProgress` 返回导入进度的 `StateFlow` 供订阅（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:227`）。
 - 导入进度经 `operit1SnapshotImportProgressFlow().set_value` 发布（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:244`）。
-- 聊天数据库条目 `ENTRY_DATABASE` 暂存到 `OPERIT1_SNAPSHOT_SQLITE_INSPECTION_PATH`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:932`）。
-- WAL 与 SHM 边车仅当快照中存在对应条目时才暂存（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:915`）。
-- 暂存的聊天库经 sqliteHost 的 `openSqliteDatabase` 打开，再经 `prepareOperit1RoomImport` 规范化（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:947`）。
-- 暂存条目经 `writeArchiveEntryToStorage` 写入暂存路径，操作完成后经 storageHost 的 `delete` 删除（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:899`）。
-- 聊天解析用 `buildChatArchiveFromOperit1Database` 从旧库构建归档，单条聊天失败记入问题（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:714`）。
+- 聊天数据库条目 `ENTRY_DATABASE` 暂存到 `OPERIT1_SNAPSHOT_SQLITE_INSPECTION_PATH`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:930`）。
+- WAL 与 SHM 边车仅当快照中存在对应条目时才暂存（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:913`）。
+- 暂存的聊天库经 sqliteHost 的 `openSqliteDatabase` 打开，再经 `prepareOperit1RoomImport` 规范化（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:945`）。
+- 暂存条目经 `writeArchiveEntryToStorage` 写入暂存路径，操作完成后经 storageHost 的 `delete` 删除（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:897`）。
+- 聊天解析先用 `readOperit1ChatMetadata` 从旧库读取聊天元数据，消息再逐条流式读取，单条聊天失败记入问题（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:716`）。
 - 角色与记忆导入由 characters 部分调 `importCharactersAndMemory` 完成，并启用已导入角色（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:466`）。
-- 归档绑定由 `resolveOperit1ArchiveBindings` 解析，失败记入 `issues` 不中断聊天导入（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:721`）。
-- 归档绑定仅对未跳过的聊天逐个由 `publishOperit1ArchiveBindings` 发布，失败记入 `issues`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:742`）。
-- 聊天归档经 ChatHistoryManager 的 `importChatArchiveWithSkipped` 写入，带进度与跳过回调，失败聊天记入 `issues`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:734`）。
-- `importTokenStatistics` 仅当源 schema 为 `Operit1RoomSchemaVersion::V21` 时导入，否则返回 (0, 0)（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:753`）。
-- token 用量从 `token_usage_records` 表读取（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:763`）。
-- 定价模型从 `token_stats_models` 表读取（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:776`）。
-- 文件复制按 `buildSnapshotFileCopyPlan` 逐条进行（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:853`）。
-- 复制逐条经 `writeArchiveEntryToStorage` 写入目标存储，单条失败记入 `issues` 并继续（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:859`、`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:867`）。
-- 导入器文件末尾用 `include!` 引入 6 个 `operit1` 子文件，子文件内的映射表与转换细节不在本页 seed 内（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:967`）。
-- 导入器文件末尾还用 `include!` 引入 `Operit1CharacterPluginMigration.rs`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:978`）。
+- 归档绑定由 `resolveOperit1ArchiveBindings` 解析并返回角色卡映射，解析失败直接上抛中断聊天导入（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:717`）。
+- 归档绑定仅对成功写入的聊天逐个由 `publishOperit1ArchiveBindings` 发布，失败记入 `issues`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:740`）。
+- 聊天经 ChatHistoryManager 的 `importArchivedChatStream` 逐条流式写入，消息由 `streamOperit1Messages` 逐条读出并经 `adoptOperit1Authors` 采纳作者，失败聊天记入 `issues` 并继续下一条（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:725`、`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:735`）。
+- `importTokenStatistics` 仅当源 schema 为 `Operit1RoomSchemaVersion::V21` 时导入，否则返回 (0, 0)（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:751`）。
+- token 用量从 `token_usage_records` 表读取（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:761`）。
+- 定价模型从 `token_stats_models` 表读取（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:774`）。
+- 文件复制按 `buildSnapshotFileCopyPlan` 逐条进行（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:851`）。
+- 复制逐条经 `writeArchiveEntryToStorage` 写入目标存储，单条失败记入 `issues` 并继续（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:857`、`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:865`）。
+- 导入器文件末尾用 `include!` 引入 6 个 `operit1` 子文件，子文件内的映射表与转换细节不在本页 seed 内（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:965`）。
+- 导入器文件末尾还用 `include!` 引入 `Operit1CharacterPluginMigration.rs`（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:976`）。
 
 ### 单个模型配置导入
 
@@ -109,14 +109,14 @@ date: 2026-11-11
 
 ### 插件注册表
 
-- `OperitPlugin` trait 要求 `Send` 与 `Sync`，含 `id`() 与 `register`() 两个方法（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:10`）。
-- 注册表按运行时分状态：`PluginRegistryState` 含 `plugins`、`installedIds`、`builtinsInitialized` 三个 `Mutex` 字段，各运行时状态由 `PLUGIN_REGISTRY_STATES` 全局映射保存（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:19`）。
+- `OperitPlugin` trait 要求 `Send` 与 `Sync`，含 `id`() 与 `register`() 两个方法（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:12`）。
+- 注册表按运行时分状态：`PluginRegistryState` 的 `plugins` 与 `installedIds` 为 `PluginSnapshot` 快照字段、`builtinsInitialized` 为 `AtomicBool`，各运行时状态由 `PLUGIN_REGISTRY_STATES` 全局 `PluginSnapshot` 映射保存（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:19`）。
 - `register` 按 id 去重替换：先 `retain` 掉同 id 的已注册插件再 `push`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:51`）。
-- `register` 记录 `plugin.registry.register` 日志并带 `pluginId`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:59`）。
-- `initializeBuiltins` 用 `builtinsInitialized` 布尔门控保证每个运行时内置插件只初始化一次（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:67`）。
-- 初始化注册 `ToolboxPlugin` 与 ToolPkgCommonBridgePlugin 的 `new`(toolpkg_runtime)，随后调 `installAll`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:84`）。
-- 克隆插件列表并记录 `plugin.registry.install.scan` 日志，含 `pluginCount`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:102`）。
-- 每个插件只安装一次：已安装 id 集合 `insert` 成功才调 `plugin.register()`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:116`）。
+- `register` 记录 `plugin.registry.register` 日志并带 `pluginId`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:60`）。
+- `initializeBuiltins` 用 `builtinsInitialized` 布尔门控保证每个运行时内置插件只初始化一次（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:68`）。
+- 初始化注册 `ToolboxPlugin` 与 ToolPkgCommonBridgePlugin 的 `new`(toolpkg_runtime)，随后调 `installAll`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:78`）。
+- 克隆插件列表并记录 `plugin.registry.install.scan` 日志，含 `pluginCount`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:93`）。
+- 每个插件只安装一次：已安装 id 集合 `insert` 成功才调 `plugin.register()`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:102`）。
 - `ToolboxPlugin` 实现 `OperitPlugin`，id 为 `builtin.toolbox`（`core/crates/runtime/application/src/plugins/toolbox/ToolboxPlugin.rs:6`）。
 - ToolboxPlugin 的 `register`() 为空实现（`core/crates/runtime/application/src/plugins/toolbox/ToolboxPlugin.rs:10`）。
 - BuiltinPluginAssets.rs 全文件只有一行 `include!`，引入构建期生成的 `builtin_plugin_assets.rs`（`core/crates/runtime/application/src/plugins/BuiltinPluginAssets.rs:1`）。
@@ -161,8 +161,8 @@ date: 2026-11-11
 - `importSnapshotSource` — 按所选部分导入（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:394`）。
 - `importModelConfigSnapshotSource` — 按 configId 与 modelId 导入单个模型配置（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:506`）。
 - `AgreementPreferences` — 空 struct，全文件只有一行声明（`core/crates/runtime/application/src/data/preferences/AgreementPreferences.rs:1`）。
-- `PluginRegistry` — 内置插件注册表，按运行时分状态（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:19`）。
-- `OperitPlugin` — 运行时插件契约（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:10`）。
+- `PluginRegistry` — 内置插件注册表，按运行时分状态（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:18`）。
+- `OperitPlugin` — 运行时插件契约（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:12`）。
 - `ToolboxPlugin` — 内置工具箱插件，注册为空实现（`core/crates/runtime/application/src/plugins/toolbox/ToolboxPlugin.rs:6`）。
 - 构建期生成的插件资产引入点，全文件只有一行 `include!`（`core/crates/runtime/application/src/plugins/BuiltinPluginAssets.rs:1`）。
 - `snapshot`（toolHandler 参数） — 会话创建前钩子桥的快照入口，从拥有本次聊天操作的 toolHandler 选取钩子（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatLifecycleHookBridge.rs:60`）。
@@ -184,8 +184,8 @@ date: 2026-11-11
 6. preferences 部分调 `importDataStorePreferences`，起始进度 2/7（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:447`）。
 7. files 部分调 `importSnapshotFiles`，起始进度 3/7（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:449`）。
 8. characters、chats、statistics 部分依次调 `importCharactersAndMemory`、`importChatDatabase`、`importTokenStatistics`，起始进度 4/7、5/7、6/7（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:466`）。
-9. 聊天库经 `withStagedOperit1ChatDatabase` 暂存到检查路径（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:922`）。
-10. 暂存库经 `openSqliteDatabase` 打开、经 `prepareOperit1RoomImport` 规范化后导入（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:947`）。
+9. 聊天库经 `withStagedOperit1ChatDatabase` 暂存到检查路径（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:920`）。
+10. 暂存库经 `openSqliteDatabase` 打开、经 `prepareOperit1RoomImport` 规范化后导入（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:945`）。
 11. 导入完成时发布 `completed` 进度，progress 为 1.0（`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:202`）。
 
 ### 会话创建前钩子分发
@@ -200,15 +200,15 @@ date: 2026-11-11
 
 ### 内置插件初始化
 
-1. `initializeBuiltins` 用布尔门控保证每个运行时只初始化一次（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:67`）。
-2. 注册 `ToolboxPlugin` 与 ToolPkgCommonBridgePlugin 的 `new`(toolpkg_runtime)（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:84`）。
-3. 逐个安装未安装插件，每个插件只调一次 `register()`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:120`）。
+1. `initializeBuiltins` 用布尔门控保证每个运行时只初始化一次（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:68`）。
+2. 注册 `ToolboxPlugin` 与 ToolPkgCommonBridgePlugin 的 `new`(toolpkg_runtime)（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:78`）。
+3. 逐个安装未安装插件，每个插件只调一次 `register()`（`core/crates/runtime/application/src/plugins/PluginRegistry.rs:106`）。
 
 ## 来源
 
-- `core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs`（978 行）
+- `core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs`（976 行）
 - `core/crates/runtime/application/src/data/preferences/AgreementPreferences.rs`（1 行）
-- `core/crates/runtime/application/src/plugins/PluginRegistry.rs`（130 行）
+- `core/crates/runtime/application/src/plugins/PluginRegistry.rs`（116 行）
 - `core/crates/runtime/application/src/plugins/BuiltinPluginAssets.rs`（1 行）
 - `core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatLifecycleHookBridge.rs`（561 行）
 - `core/crates/runtime/application/src/plugins/toolbox/ToolboxPlugin.rs`（11 行）

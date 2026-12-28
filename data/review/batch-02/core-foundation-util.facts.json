@@ -13,27 +13,27 @@
   },
   {
     "fact": "operit-util 依赖 operit-host-api，路径指向 ../host-api。",
-    "ref": "core/crates/foundation/util/Cargo.toml:20"
+    "ref": "core/crates/foundation/util/Cargo.toml:23"
   },
   {
     "fact": "operit-util 的直接依赖包括 base64 与 chrono。",
-    "ref": "core/crates/foundation/util/Cargo.toml:21"
+    "ref": "core/crates/foundation/util/Cargo.toml:24"
   },
   {
     "fact": "operit-util 的直接依赖包括 heic-rs 与 image。",
-    "ref": "core/crates/foundation/util/Cargo.toml:26"
+    "ref": "core/crates/foundation/util/Cargo.toml:29"
   },
   {
     "fact": "operit-util 的直接依赖包括 serde、serde_json 与 tokio。",
-    "ref": "core/crates/foundation/util/Cargo.toml:30"
-  },
-  {
-    "fact": "operit-util 的直接依赖包括 uuid。",
     "ref": "core/crates/foundation/util/Cargo.toml:33"
   },
   {
+    "fact": "operit-util 的直接依赖包括 uuid。",
+    "ref": "core/crates/foundation/util/Cargo.toml:36"
+  },
+  {
     "fact": "Cargo.toml 的 default 特性包含 full。",
-    "ref": "core/crates/foundation/util/Cargo.toml:15"
+    "ref": "core/crates/foundation/util/Cargo.toml:13"
   },
   {
     "fact": "full 特性拉入 lopdf、regex、zip 三个可选依赖。",
@@ -41,27 +41,27 @@
   },
   {
     "fact": "flate2 不再是可选依赖，是直接依赖。",
-    "ref": "core/crates/foundation/util/Cargo.toml:23"
+    "ref": "core/crates/foundation/util/Cargo.toml:26"
   },
   {
     "fact": "regex 在依赖表里标记为 optional = true。",
-    "ref": "core/crates/foundation/util/Cargo.toml:29"
+    "ref": "core/crates/foundation/util/Cargo.toml:32"
   },
   {
     "fact": "zip 在依赖表里标记为 optional = true。",
-    "ref": "core/crates/foundation/util/Cargo.toml:34"
+    "ref": "core/crates/foundation/util/Cargo.toml:37"
   },
   {
     "fact": "ChatUtils 的模块声明带 #[cfg(feature = \"full\")] 门。",
-    "ref": "core/crates/foundation/util/src/lib.rs:8"
+    "ref": "core/crates/foundation/util/src/lib.rs:10"
   },
   {
     "fact": "DocumentConversionUtil 的模块声明带 #[cfg(feature = \"full\")] 门。",
-    "ref": "core/crates/foundation/util/src/lib.rs:12"
+    "ref": "core/crates/foundation/util/src/lib.rs:14"
   },
   {
     "fact": "TokenCacheManager 的模块声明带 #[cfg(feature = \"full\")] 门。",
-    "ref": "core/crates/foundation/util/src/lib.rs:46"
+    "ref": "core/crates/foundation/util/src/lib.rs:48"
   },
   {
     "fact": "AndroidUserPathUtils 与 AnrMonitor 是 operit-util 的公开模块。",
@@ -69,71 +69,71 @@
   },
   {
     "fact": "AppLogger、ArchiveUtil、AssetCopyUtils、ChainLogger 与 ChatMarkupRegex 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:3"
+    "ref": "core/crates/foundation/util/src/lib.rs:5"
   },
   {
     "fact": "ChatUtils 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:9"
+    "ref": "core/crates/foundation/util/src/lib.rs:11"
   },
   {
     "fact": "ColorQrCodeUtil 与 CrashRecoveryState 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:10"
+    "ref": "core/crates/foundation/util/src/lib.rs:12"
   },
   {
     "fact": "DocumentConversionUtil 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:13"
+    "ref": "core/crates/foundation/util/src/lib.rs:15"
   },
   {
     "fact": "FFmpegUtil、FileUtils 与 GithubReleaseUtil 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:14"
+    "ref": "core/crates/foundation/util/src/lib.rs:16"
   },
   {
     "fact": "GlobalExceptionHandler、HtmlParserUtil 与 HttpMultiPartDownloader 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:20"
+    "ref": "core/crates/foundation/util/src/lib.rs:22"
   },
   {
     "fact": "ImageBitmapLimiter、ImagePoolManager、IntRangeSerializer 与 LocalDateTimeSerializer 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:23"
+    "ref": "core/crates/foundation/util/src/lib.rs:25"
   },
   {
     "fact": "LocaleUtils、LocationUtils 与 MarkdownRenderStream 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:27"
+    "ref": "core/crates/foundation/util/src/lib.rs:29"
   },
   {
     "fact": "MediaBase64Limiter、MediaLinkBuilder、MediaPoolManager 与 MediaRegistration 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:30"
+    "ref": "core/crates/foundation/util/src/lib.rs:32"
   },
   {
     "fact": "NetworkUtils、OCRUtils 与 OperitPaths 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:34"
+    "ref": "core/crates/foundation/util/src/lib.rs:36"
   },
   {
     "fact": "PortProcessKiller、PluginStoragePaths 与 RuntimeStoreRoot 是 operit-util 的公开模块，RuntimeStorageLayout 改为从 operit_host_api 重导出。",
-    "ref": "core/crates/foundation/util/src/lib.rs:37"
+    "ref": "core/crates/foundation/util/src/lib.rs:39"
   },
   {
     "fact": "SerializationSetup、SkillRepoZipPoolManager 与 StructuredAssistantContentParser 是 operit-util 的公开模块（原 StreamingJsonXmlConverter 模块已删除）。",
-    "ref": "core/crates/foundation/util/src/lib.rs:42"
+    "ref": "core/crates/foundation/util/src/lib.rs:44"
   },
   {
     "fact": "TextSegmenter 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:45"
-  },
-  {
-    "fact": "TokenCacheManager 是 operit-util 的公开模块。",
     "ref": "core/crates/foundation/util/src/lib.rs:47"
   },
   {
+    "fact": "TokenCacheManager 是 operit-util 的公开模块。",
+    "ref": "core/crates/foundation/util/src/lib.rs:49"
+  },
+  {
     "fact": "TtsCleaner、TtsSegmenter、UriSerializer 与 WaifuMessageProcessor 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:48"
+    "ref": "core/crates/foundation/util/src/lib.rs:50"
   },
   {
     "fact": "exceptions、stream 与 streamnative 是 operit-util 的公开子模块树。",
-    "ref": "core/crates/foundation/util/src/lib.rs:52"
+    "ref": "core/crates/foundation/util/src/lib.rs:54"
   },
   {
     "fact": "UpdateHttp 是 operit-util 内部的私有模块，不对外公开。",
-    "ref": "core/crates/foundation/util/src/lib.rs:18"
+    "ref": "core/crates/foundation/util/src/lib.rs:20"
   },
   {
     "fact": "stream 子树包含 HotStream、ReverseStream、RevisableTextStream 与 Stream。",
@@ -205,291 +205,291 @@
   },
   {
     "fact": "AppLogger 的 VERBOSE=2、DEBUG=3、INFO=4 采用 Android 兼容的日志优先级。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:17"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:22"
   },
   {
     "fact": "AppLogger 的 WARN=5、ERROR=6、ASSERT=7 采用 Android 兼容的日志优先级。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:23"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:28"
   },
   {
     "fact": "VERBOSE_LEVEL_1 至 VERBOSE_LEVEL_3 的值是 1 至 3。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:30"
-  },
-  {
-    "fact": "VERBOSE_LEVEL_4 至 VERBOSE_LEVEL_6 的值是 4 至 6。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:36"
-  },
-  {
-    "fact": "VERBOSE_LEVEL_1 是进程与配置生命周期诊断，VERBOSE_LEVEL_2 是用户操作阶段诊断，VERBOSE_LEVEL_3 是服务与工具调用边界诊断。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:29"
-  },
-  {
-    "fact": "VERBOSE_LEVEL_4 是组件与会话生命周期诊断，VERBOSE_LEVEL_5 是路由与持久化内部诊断，VERBOSE_LEVEL_6 是逐项逐块细节诊断。",
     "ref": "core/crates/foundation/util/src/AppLogger.rs:35"
   },
   {
+    "fact": "VERBOSE_LEVEL_4 至 VERBOSE_LEVEL_6 的值是 4 至 6。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:41"
+  },
+  {
+    "fact": "VERBOSE_LEVEL_1 是进程与配置生命周期诊断，VERBOSE_LEVEL_2 是用户操作阶段诊断，VERBOSE_LEVEL_3 是服务与工具调用边界诊断。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:34"
+  },
+  {
+    "fact": "VERBOSE_LEVEL_4 是组件与会话生命周期诊断，VERBOSE_LEVEL_5 是路由与持久化内部诊断，VERBOSE_LEVEL_6 是逐项逐块细节诊断。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:40"
+  },
+  {
     "fact": "LogEntry 含 priority、verbose_level、tag、message、throwable 与 timestamp_ms 六个字段。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:56"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:61"
   },
   {
     "fact": "LogEntry 可序列化与反序列化。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:53"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:58"
   },
   {
     "fact": "AppLogger 默认启用文件日志与控制台日志，控制台最低级别是 INFO。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:154"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:224"
   },
   {
     "fact": "AppLogger 的控制台 Verbose 上限默认是 VERBOSE_LEVEL_6，内存历史默认保留。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:157"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:227"
   },
   {
     "fact": "AppLogger::set_retain_entries(false) 会清空内存历史。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:199"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:291"
   },
   {
     "fact": "AppLogger::set_console_min_level 只接受 VERBOSE 至 ASSERT 之间的级别。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:236"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:321"
   },
   {
     "fact": "AppLogger::set_console_max_verbose_level 只接受 VERBOSE_LEVEL_1 至 VERBOSE_LEVEL_6。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:256"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:337"
   },
   {
-    "fact": "AppLogger::configure_log_files 同时绑定运行日志与 ToolPkg 日志两个文件路径。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:297"
+    "fact": "AppLogger::configure_log_files 是 async fn，同时绑定运行日志与 ToolPkg 日志两个文件路径，绑定经文件任务队列完成。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:373"
   },
   {
     "fact": "任一日志文件准备失败时清空两个 sink、关闭文件日志并返回错误。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:317"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:832"
   },
   {
     "fact": "AppLogger::get_log_file 返回已绑定的运行日志路径。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:329"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:383"
   },
   {
     "fact": "AppLogger::get_package_log_file 返回已绑定的 ToolPkg 日志路径。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:339"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:388"
   },
   {
     "fact": "AppLogger::get_log_file_path 在未绑定时返回 AppLogger log file is not bound 错误。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:349"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:396"
   },
   {
-    "fact": "AppLogger::reset_log_file 关闭两个日志文件、把文件内容写空并清除内存条目。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:360"
+    "fact": "AppLogger::reset_log_file 是 async fn，经文件任务队列关闭两个日志文件、把文件内容写空并清除内存条目。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:407"
   },
   {
     "fact": "AppLogger::entries 返回内存日志条目的快照。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:376"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:422"
   },
   {
     "fact": "AppLogger::entries_json 把内存日志条目序列化为 JSON。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:385"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:431"
   },
   {
-    "fact": "AppLogger::text 通过文件系统宿主读回运行日志文件的文本。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:390"
-  },
-  {
-    "fact": "AppLogger::package_text 通过文件系统宿主读回 ToolPkg 日志文件的文本。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:401"
-  },
-  {
-    "fact": "AppLogger::v 写 VERBOSE_LEVEL_1 级别的诊断。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:412"
-  },
-  {
-    "fact": "AppLogger::v_with_level 对超出 VERBOSE_LEVEL_1 至 VERBOSE_LEVEL_6 的级别断言失败。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:417"
-  },
-  {
-    "fact": "AppLogger::v_with_level 在立即写入时写入成功返回 0、失败返回 -1。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:417"
-  },
-  {
-    "fact": "AppLogger::trace 写 VERBOSE_LEVEL_5 级别的诊断，AppLogger::trace_detail 写 VERBOSE_LEVEL_6 级别的诊断。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:426"
-  },
-  {
-    "fact": "AppLogger::d 写 DEBUG 级别，AppLogger::i 写 INFO 级别。",
+    "fact": "AppLogger::text 是 async fn，经文件任务队列通过文件系统宿主读回运行日志文件的文本。",
     "ref": "core/crates/foundation/util/src/AppLogger.rs:436"
   },
   {
-    "fact": "AppLogger::w 写 WARN 级别，AppLogger::e 写 ERROR 级别。",
+    "fact": "AppLogger::package_text 是 async fn，经文件任务队列通过文件系统宿主读回 ToolPkg 日志文件的文本。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:441"
+  },
+  {
+    "fact": "AppLogger::v 写 VERBOSE_LEVEL_1 级别的诊断。",
     "ref": "core/crates/foundation/util/src/AppLogger.rs:446"
   },
   {
-    "fact": "AppLogger::wtf 写 ASSERT 级别。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:456"
+    "fact": "AppLogger::v_with_level 对超出 VERBOSE_LEVEL_1 至 VERBOSE_LEVEL_6 的级别断言失败。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:451"
   },
   {
-    "fact": "AppLogger::println 显式指定优先级，VERBOSE 时带 VERBOSE_LEVEL_1 级别。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:461"
+    "fact": "AppLogger::v_with_level 无返回值，日志经 write_entry 提交到文件任务队列或当前同步批次，文件写入成败不回传调用方。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:451"
+  },
+  {
+    "fact": "AppLogger::trace 写 VERBOSE_LEVEL_5 级别的诊断，AppLogger::trace_detail 写 VERBOSE_LEVEL_6 级别的诊断。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:457"
+  },
+  {
+    "fact": "AppLogger::d 写 DEBUG 级别，AppLogger::i 写 INFO 级别。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:467"
+  },
+  {
+    "fact": "AppLogger::w 写 WARN 级别，AppLogger::e 写 ERROR 级别。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:477"
+  },
+  {
+    "fact": "AppLogger::wtf 写 ASSERT 级别。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:487"
+  },
+  {
+    "fact": "AppLogger::println 显式指定优先级且无返回值，VERBOSE 时带 VERBOSE_LEVEL_1 级别。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:492"
   },
   {
     "fact": "AppLogger::println_with_error 把错误链附加到日志消息。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:475"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:497"
   },
   {
     "fact": "AppLogger::get_stack_trace_string 在非 ESP-IDF 上用 Backtrace::capture 捕获栈。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:485"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:523"
   },
   {
     "fact": "AppLogger::get_stack_trace_string 在 ESP-IDF 上返回 Backtrace unavailable on ESP-IDF。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:489"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:527"
   },
   {
     "fact": "AppLogger::is_loggable 只比较级别与控制台最低级别，忽略 tag 参数。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:496"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:534"
   },
   {
     "fact": "AppLogger::is_verbose_loggable 要求 VERBOSE 通过控制台阈值且级别在 VERBOSE_LEVEL_1 至当前上限内。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:501"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:539"
   },
   {
-    "fact": "write_entry 的时间戳取 TimeUtils::currentTimeMillisU128。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:519"
+    "fact": "record_entry 的时间戳取 TimeUtils::currentTimeMillisU128。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:580"
   },
   {
     "fact": "TOOLPKG_LOG_TAG 的值是 ToolPkg。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:42"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:47"
   },
   {
-    "fact": "write_entry 在 tag 等于 TOOLPKG_LOG_TAG（忽略大小写）时额外生成一行包日志。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:531"
+    "fact": "record_entry 在 tag 等于 TOOLPKG_LOG_TAG（忽略大小写）时额外生成一行包日志。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:580"
   },
   {
-    "fact": "write_entry 在保留历史开启时把条目追加到内存历史。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:537"
+    "fact": "record_entry 在保留历史开启时把条目追加到内存历史。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:580"
   },
   {
-    "fact": "write_entry 把运行日志行追加到运行日志文件并把结果记入 write_result。",
+    "fact": "write_entry 把 record_entry 生成的运行日志行与包日志行提交到文件任务队列，或排入当前同步批次等待刷入，不再同步追加文件。",
     "ref": "core/crates/foundation/util/src/AppLogger.rs:546"
   },
   {
-    "fact": "write_entry 在立即写入时任一文件 sink 失败返回 Err。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:509"
+    "fact": "write_entry 无返回值，队列任务以 let _ = 丢弃 write_file_records 的结果，文件 sink 失败只经 report_log_io_error 报到控制台与 stderr，不回传调用方。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:546"
   },
   {
-    "fact": "控制台输出先走 tryLogHostConsole，失败时 ERROR 与 ASSERT 走 stderr、其余走 stdout。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:579"
+    "fact": "控制台输出经 emit_console 先走 send_host_console 内的 tryLogHostConsole（带 IN_CONSOLE_SINK 重入防护），失败时 ERROR 与 ASSERT 走 stderr、其余走 stdout。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:766"
   },
   {
-    "fact": "append_line 在批处理深度大于 0 时把同文件同宿主的写入合并到线程本地批。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:600"
+    "fact": "append_batched 把同文件同宿主的写入合并到线程本地批，write_entry 的批处理分支调用它排队。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:646"
   },
   {
-    "fact": "LogFileWriteBatch 在 drop 时深度减 1，为 0 时取出全部攒写。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:127"
+    "fact": "LogFileWriteBatch 在 drop 时深度减 1，为 0 时调用 flush_file_write_batch 取出全部攒写并提交文件任务队列。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:129"
   },
   {
-    "fact": "取出的攒写经 append_line_with_rotation_cap 按文件刷入。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:139"
+    "fact": "flush_file_write_batch 把取出的攒写作为一个有序文件任务提交队列，队列内经 append_record 按文件刷入。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:209"
   },
   {
     "fact": "LogFileWriteBatch 的刷入在解开过程也会执行。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:123"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:128"
   },
   {
     "fact": "AppLogger::batch_file_writes 合并一个同步作用域内的文件写入。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:180"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:272"
   },
   {
     "fact": "AppLogger::batch_future_file_writes 只按每次同步轮询分批，future 让出或换线程前刷掉。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:188"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:280"
   },
   {
-    "fact": "追加写入时文件字节数超过 rotate_bytes 上限则触发轮转。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:637"
+    "fact": "append_record 追加写入时文件字节数超过 rotate_bytes 上限则触发轮转。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:682"
   },
   {
     "fact": "LOG_ROTATE_BYTES 等于 LOG_FILE_MAX_BYTES。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:655"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:710"
   },
   {
     "fact": "轮转时旧文件移到 .1 归档并重建空文件。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:679"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:714"
   },
   {
     "fact": "轮转前删掉已存在的旧 .1 归档。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:667"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:714"
   },
   {
-    "fact": "追加时部分写入失败会丢弃已缓存的句柄，不重试该记录。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:647"
+    "fact": "append_record 追加时部分写入失败会丢弃已缓存的句柄，不重试该记录。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:682"
   },
   {
     "fact": "内存历史超过 4096 条时淘汰最旧记录，只保留最新 2048 条。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:695"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:777"
   },
   {
     "fact": "evict_log_file_oldest 只在日志文件超过 4 MB 时裁剪。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:712"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:787"
   },
   {
     "fact": "日志裁剪后写入一条 oldest records evicted 提示行。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:724"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:806"
   },
   {
     "fact": "ensure_log_file 在路径是目录时返回错误。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:758"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:861"
   },
   {
     "fact": "ensure_log_file 在路径缺失时建父目录并创建空文件。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:768"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:861"
   },
   {
     "fact": "ensure_log_file 在绑定时裁剪上次运行留下的超大日志。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:776"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:861"
   },
   {
     "fact": "format_log_line 输出 时间戳 优先级/标签: 消息。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:794"
-  },
-  {
-    "fact": "format_log_line 把 throwable 的每一行都带上相同前缀。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:811"
-  },
-  {
-    "fact": "format_package_log_line 从消息里提取 toolPkgId 等 token 写成 [PKG:...]。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:831"
-  },
-  {
-    "fact": "format_package_log_line 从消息里提取 script 等 token 写成 [SCRIPT:...]。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:836"
-  },
-  {
-    "fact": "format_package_log_line 从消息里提取 plugin 等 token 写成 [PLUGIN:...]。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:840"
-  },
-  {
-    "fact": "ESP-IDF 上时间戳只用 UTC 日时钟字段输出。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:863"
-  },
-  {
-    "fact": "非 ESP-IDF 上时间戳输出本地时间。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:876"
-  },
-  {
-    "fact": "priority_label 对 VERBOSE 带级别时输出 V{级别}，否则输出单个字符。",
     "ref": "core/crates/foundation/util/src/AppLogger.rs:905"
   },
   {
+    "fact": "format_log_line 把 throwable 的每一行都带上相同前缀。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:922"
+  },
+  {
+    "fact": "format_package_log_line 从消息里提取 toolPkgId 等 token 写成 [PKG:...]。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:942"
+  },
+  {
+    "fact": "format_package_log_line 从消息里提取 script 等 token 写成 [SCRIPT:...]。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:947"
+  },
+  {
+    "fact": "format_package_log_line 从消息里提取 plugin 等 token 写成 [PLUGIN:...]。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:951"
+  },
+  {
+    "fact": "ESP-IDF 上时间戳只用 UTC 日时钟字段输出。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:975"
+  },
+  {
+    "fact": "非 ESP-IDF 上时间戳输出本地时间。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:988"
+  },
+  {
+    "fact": "priority_label 对 VERBOSE 带级别时输出 V{级别}，否则输出单个字符。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:1013"
+  },
+  {
     "fact": "is_console_loggable 要求优先级不低于控制台最低级别，VERBOSE 还要求级别不超过上限。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:918"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:1023"
   },
   {
     "fact": "extract_named_token 在消息里找 name= 标记并取到空白或逗号为止的值。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:928"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:1039"
   },
   {
     "fact": "error_chain 把错误与各级 cause 拼成 caused by 链。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:949"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:1060"
   },
   {
     "fact": "AppLogger 的测试在 AppLoggerTests.rs 文件里，用 #[path] 引入。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:962"
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:1072"
   },
   {
     "fact": "StreamLogger 的诊断开关默认启用。",
@@ -604,11 +604,11 @@
     "ref": "core/crates/foundation/util/src/stream/Stream.rs:391"
   },
   {
-    "fact": "批处理分支中 append_line 在排队后立即返回 Ok(())，文件尚未实际写入。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:615"
+    "fact": "批处理分支中 write_entry 把日志行排入线程本地批后即返回（无返回值），文件尚未实际写入，须等批次 drop 刷入队列。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:546"
   },
   {
-    "fact": "LogFileWriteBatch 刷入排队写入的结果以 let _ = 丢弃，刷入失败无法回传给此前已结束的日志调用。",
-    "ref": "core/crates/foundation/util/src/AppLogger.rs:139"
+    "fact": "flush_file_write_batch 提交的队列任务以 let _ = 丢弃 append_record 的结果，刷入失败无法回传给此前已结束的日志调用。",
+    "ref": "core/crates/foundation/util/src/AppLogger.rs:209"
   }
 ]

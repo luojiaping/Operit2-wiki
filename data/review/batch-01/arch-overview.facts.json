@@ -81,7 +81,7 @@
   },
   {
     "fact": "能力模型内层两层是 AI Capability Limit（Disabled、ReadOnly、WorkspaceWrite、Full 四档）与 User Tool Approval",
-    "ref": "core/crates/tool/services/src/tools/ToolPermissionSystem.rs:15"
+    "ref": "core/crates/tool/services/src/tools/ToolPermissionSystem.rs:17"
   },
   {
     "fact": "Space 成员资格不授予其他节点读取本机文件、使用本机终端或获得管理员/root 能力",
@@ -93,31 +93,31 @@
   },
   {
     "fact": "ModelConfigManager 的 preferenceStore 经 PreferencesDataStore::newWithStorage 打开 Space 偏好存储",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:168"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:182"
   },
   {
     "fact": "writeProvider 把完整 ProviderProfile 作为同步偏好值写入 provider_<id> 键",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2162"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2224"
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
-    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:846"
+    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:861"
   },
   {
     "fact": "Space 偏好存储构造时创建同步描述符 PreferencesSyncDescriptor",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2332"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1895"
   },
   {
     "fact": "Space 偏好存储构造时创建同步日志 SyncOperationStore",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:2338"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1901"
   },
   {
     "fact": "localStateSummary 调用 publishPreferenceOutboxes 发布偏好同步 outbox",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:809"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:817"
   },
   {
     "fact": "偏好（preferences）属于 Space 持久化同步的载荷类别",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1829"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1384"
   },
   {
     "fact": "Full 只表示放宽 AI 能力限制，不提升 Host 特权，也不创造操作系统没有的能力",
@@ -169,47 +169,47 @@
   },
   {
     "fact": "Binding 由 key、nodeId、generation 组成，只表达 key 对应的下一次路由执行由哪个 CoreNode 完成",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:82"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:84"
   },
   {
     "fact": "聊天路由直接使用现有 chatId 作为 key；Binding 不表示业务数据位于目标节点",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:891"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:885"
   },
   {
     "fact": "compareAndSet 比较写入成功后 generation 递增一；旧执行者观察到代次变化就不能再发起下一轮",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:185"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:184"
   },
   {
     "fact": "list_core_nodes 读取本机 Space 成员视图，并结合活跃 Peer 路由计划计算每个成员的可达性",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1672"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1673"
   },
   {
     "fact": "switch_core 在调用时按同一份路由视图校验目标，目标不是 Space 成员或当前不可达时工具直接返回失败",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1501"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1498"
   },
   {
     "fact": "内置 admin 角色为通配能力，user 与 relay 显式含 storage.provide；业务副本同步只在双方均获 storage.provide 且实际提供 Core 存储服务时运行",
-    "ref": "core/crates/persistence/store/src/NetworkControlStore.rs:1262"
+    "ref": "core/crates/persistence/store/src/NetworkControlStore.rs:1315"
   },
   {
     "fact": "SpacePersistenceSyncService 是 CoreNode 启动后变更触发的持久化同步服务，经认证路由与可达成员交换操作日志与同步时钟",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:243"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:264"
   },
   {
     "fact": "每个同步周期由 peerPassRequired 决定是否完整交换；正常存储复制门控分支用时钟摘要探针判断对端是否变化",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:847"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:855"
   },
   {
     "fact": "同步门控先处理退避、待处理工作与失败重试，退避未到期时本轮跳过",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:869"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:866"
   },
   {
     "fact": "未获存储复制授权的成员走 authority_only 分支，不调用 probeRemoteClockSummary，直接继续控制交换",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:887"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:884"
   },
   {
     "fact": "probeRemoteClockSummary 经 PeerSyncMethod::SyncClockDigest 读取对端时钟摘要",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:915"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:912"
   },
   {
     "fact": "同步页单侧一页最多 DEFAULT_SYNC_PAGE_BYTES（8 MiB）",
@@ -233,11 +233,11 @@
   },
   {
     "fact": "每个 CoreNode 保存 Space 拓扑，第一跳必须是当前活跃且获准承载该 Space 流量的直接 Peer Link",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:764"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:765"
   },
   {
     "fact": "ttl 每转发一次减一；无有效路径、TTL 用尽或目标不属于 Space 时属于路由失败",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:756"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:757"
   },
   {
     "fact": "本地 App 经 LocalCoreProxy 进入本机 Core，跨节点请求再经本机 CoreNodeRouter 路由",
@@ -245,7 +245,7 @@
   },
   {
     "fact": "带 Binding 注解的方法（聊天发送、恢复、取消、本地推理、ToolPkg 路由等）进入 Binding 路由；未注解的方法留在本地 Core 执行",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:891"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:885"
   },
   {
     "fact": "请求类型由真实 Core 方法上的 #[operit_core_route(...)] 声明，经 typed Core codegen 生成；未标注的方法始终留在本地 Core",
@@ -261,11 +261,11 @@
   },
   {
     "fact": "Binding 路由段以 nodeId 与 generation 双重确认仍为当前段；Agent 发起的切换以当前 owner 为期望提交，离线接管是另一条路径",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1652"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:1653"
   },
   {
     "fact": "收到路由信封后验证 spaceId 与本机 Space 一致，且上一跳、原始发起者与目标均为该 Space 成员",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:811"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:812"
   },
   {
     "fact": "Space 定义协作范围；Binding 把业务对象绑定到节点和执行代次，切换执行者只改变后续执行权，不搬迁副本",
@@ -273,7 +273,7 @@
   },
   {
     "fact": "operit-store 负责操作日志、收据、Binding 与各存储 owner 的提交，以及拓扑记录与确定性路由计算",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:82"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:84"
   },
   {
     "fact": "operit-link 的线协议只有 Call、Watch、Push 三族，含事件、错误和流的协议契约",
@@ -293,7 +293,7 @@
   },
   {
     "fact": "runtime/application 的 OperitApplication 拥有 HostManager 与聊天运行时，是单节点业务运行时本体",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:109"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:110"
   },
   {
     "fact": "application/core 的 CoreApplication 组装 Core、Proxy、Node 与 Host 的应用树",

@@ -1,11 +1,11 @@
 [
   {
     "fact": "工具的展示信息由工具所有者声明，Core 在消息展示投影中传递，Flutter 负责渲染。",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:259"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:261"
   },
   {
     "fact": "工具名称、参数名称、运行平台和结果的自然语言文案都不用于推断展示语义。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:5"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:6"
   },
   {
     "fact": "`ToolResultMap` 中展示声明与工具名和结果类型放在一起。",
@@ -33,11 +33,11 @@
   },
   {
     "fact": "`ToolDisplayDeclaration` 的 `builtin` 方法从 `tool_display_labels.json` 加载本地化资源，`action` 是该文件的键。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:34"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:35"
   },
   {
     "fact": "`tool_display_labels.json` 缺少 `action` 对应的资源时触发 panic。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:44"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:45"
   },
   {
     "fact": "tool_display_labels.json 为 `list` 提供英文 `List` 与中文 `列出`。",
@@ -45,11 +45,11 @@
   },
   {
     "fact": "`ToolResultRenderer` 的取值为 `Directory`、`FileDiff` 与默认的 `Text`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:9"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:10"
   },
   {
     "fact": "Rust 侧 `ToolResultRenderer` 用 `#[serde(other)]` 把未知值反序列化为 `Text`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:12"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:13"
   },
   {
     "fact": "`tool_display` 宏遇到未知的 `result` 取值时返回编译错误 `unknown result renderer`。",
@@ -69,55 +69,55 @@
   },
   {
     "fact": "客户端解析 `label` 时依次选择完整语言标签、语言代码、`default`、`en`、首个声明文本。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:165"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:166"
   },
   {
     "fact": "没有声明文本时显示原始工具名。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:477"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:491"
   },
   {
     "fact": "`resultRenderer` 缺省或未知值时，Flutter 侧回退为通用文本视图 `ToolResultRenderer.text`。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:156"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:157"
   },
   {
-    "fact": "Flutter 不根据工具名、返回值的 __type 或对象是否含有某些字段自动选择结果视图，只按声明的 `resultRenderer` 选择。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:330"
+    "fact": "Flutter 一般不根据工具名、返回值的 __type 或对象是否含有某些字段自动选择结果视图，只按声明的 `resultRenderer` 选择；例外是 `read_file` 成功且结果为完整图片链接时，展开时按 `readFileImage` 显示图片预览。",
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:340"
   },
   {
     "fact": "目录视图读取含 `path` 与 `entries` 数组的结构，条目含 `name`、`isDirectory`、`size`。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:425"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:438"
   },
   {
     "fact": "文件差异视图读取含 `operation` 与 `diffContent` 的结构，`operation` 含 `path` 与 `details`。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:405"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:418"
   },
   {
     "fact": "`icon` 支持 file、folder、edit、image、delete、search、terminal、web、download、package、time、notification、clipboard、audio。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:350"
-  },
-  {
-    "fact": "Flutter 侧图标映射新增 `info`、`screen`、`tap`、`double_tap`、`long_press`、`swipe`、`keyboard` 七个图标。",
     "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:363"
   },
   {
+    "fact": "Flutter 侧图标映射新增 `info`、`screen`、`tap`、`double_tap`、`long_press`、`swipe`、`keyboard` 七个图标。",
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:376"
+  },
+  {
     "fact": "`icon` 缺省时 Flutter 侧解析为通用工具图标 `tool`。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:151"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:152"
   },
   {
     "fact": "`icon` 不改变执行行为或权限。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:345"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:358"
   },
   {
     "fact": "没有 `display` 的工具使用通用展示。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:477"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:491"
   },
   {
     "fact": "非法的 `display` 声明使元数据加载返回错误，不会静默丢弃对应工具。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:105"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:106"
   },
   {
     "fact": "Core 从当前运行时的有效插件声明读取展示信息，不向其他身份、节点或 Host 查询展示信息。",
-    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:670"
+    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:690"
   },
   {
     "fact": "Core 保留原生 `ToolResultData`，仅当声明的 `result_renderer` 非 `Text` 时附加结构化结果载荷；Flutter 按声明选择结果视图并校验数据结构。",
@@ -125,19 +125,19 @@
   },
   {
     "fact": "目录数据来自执行 Host 返回的数据，不扫描 Flutter 所在设备。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:391"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:404"
   },
   {
     "fact": "声明为文件差异视图的工具还可以使用显式 `<file-diff>` 协议。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:417"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:430"
   },
   {
     "fact": "实时工具调用的展示声明附加在 Markdown XML 事件的 `display` 属性中。",
-    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:722"
+    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:741"
   },
   {
     "fact": "`proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:909"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:941"
   },
   {
     "fact": "proxy / package_proxy 的目标尚未完整到达时使用通用展示；package_proxy 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。",
@@ -165,15 +165,15 @@
   },
   {
     "fact": "测试断言 `ReadFile` 的 `display()` 结果 `target_parameter` 为 `path`、`icon` 为 `file`、`result_renderer` 为 `Text`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:69"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:70"
   },
   {
     "fact": "`ListFiles` 的 `display` 的 `result_renderer` 为 `Directory`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:75"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:76"
   },
   {
     "fact": "`ApplyFile` 的 `display` 的 `result_renderer` 为 `FileDiff`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:82"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_display.rs:83"
   },
   {
     "fact": "Flutter 应用支持 Android、iOS、macOS、Windows、Linux、OHOS 与 Web。",
@@ -293,7 +293,7 @@
   },
   {
     "fact": "OHOS 控制器用 `NativeWebViewZoom` 只发页面缩放，因为平台视图已复合应用绘制缩放，再乘应用缩放会翻倍。",
-    "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1126"
+    "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1127"
   },
   {
     "fact": "Windows 上引擎所有的 composition visual 直接赋给浏览器控制器，原生浏览器显示不经 Flutter Texture 或连续截屏。",

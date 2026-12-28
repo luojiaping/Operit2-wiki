@@ -35,7 +35,7 @@ date: 2026-11-11
 - `VERSION` — 本端协议版本常量，兼容判断只比较对端版本与它。`core/crates/node/runtime/src/PeerProtocol.rs:24`
 - 主入口函数：`synchronizeConsistency`。`core/crates/node/runtime/src/SyncConsistency.rs:45`
 - 数据流向一句话：构建扫描带路由注解的方法，提取签名与路由元数据算 SHA-256 指纹。`core/crates/node/runtime/build.rs:68`
-- 数据流向一句话：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:672`
+- 数据流向一句话：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:681`
 
 ## 核心机制
 
@@ -52,14 +52,14 @@ date: 2026-11-11
 - 认证会话分块标识 `operit-peer-session-fragments-deflate-v2` 是指纹的固定输入。`core/crates/node/runtime/build_support/peer_protocol.rs:9`
 - 连接与投影都要求对端声明统一协议版本。`core/crates/node/runtime/src/PeerProtocol.rs:61`
 - `maxMessageBytes` 是逻辑载荷预算，物理会话帧可以更小并走认证分块。`core/crates/node/runtime/src/RuntimePeerService.rs:56`
-- hello 声明本端帧上限，transcript 同时绑定 `clientMaxFrameBytes` 与 `serverMaxFrameBytes`，通道使用两者较小值。`core/crates/node/runtime/src/HostRuntimePeerService.rs:664` `core/crates/node/runtime/src/HostRuntimePeerService.rs:742`
-- 每块未压缩有效负载最多 64 KiB，达到 1024 字节且压缩后更小时载荷用 DEFLATE，载体含 TCP、HTTP、WebSocket、串口和蓝牙。`core/crates/node/runtime/src/peer/crypto.rs:21` `core/crates/node/peer-link/src/transport/mod.rs:110`
-- 每块经 `$peer.session` 的 `data` 信封发送，明文前 16 字节依次为大端 u64 的完整消息字节数与带 DEFLATE 标志位的未压缩偏移（最高位为压缩标志，低位为偏移），头和内容一起加密认证，nonce 逐块递增。`core/crates/node/runtime/src/peer/crypto.rs:339` `core/crates/node/runtime/src/peer/crypto.rs:390` `core/crates/node/runtime/src/peer/crypto.rs:311`
-- 接收端检查长度、偏移、认证和顺序，收齐后才交付完整的原始逻辑消息。`core/crates/node/runtime/src/peer/crypto.rs:463`
-- 部分接收状态跨共享 reader 的 future 取消保留，错误或断线后释放，不交付半条消息。`core/crates/node/runtime/src/peer/crypto.rs:331`
-- 接收只累积实际收到的已认证字节，不按对端声明的总长度预分配。`core/crates/node/runtime/src/peer/crypto.rs:334`
-- 分块的成功写入与认证接收都递增通道活动计数，持续传输计入活动。`core/crates/node/runtime/src/peer/crypto.rs:478`
-- 分块复用既有会话信封，不建立额外连接，写入失败直接向调用方报告。`core/crates/node/runtime/src/peer/crypto.rs:394`
+- hello 声明本端帧上限，transcript 同时绑定 `clientMaxFrameBytes` 与 `serverMaxFrameBytes`，通道使用两者较小值。`core/crates/node/runtime/src/HostRuntimePeerService.rs:676` `core/crates/node/runtime/src/HostRuntimePeerService.rs:754`
+- 每块未压缩有效负载最多 64 KiB，达到 1024 字节且压缩后更小时载荷用 DEFLATE，载体含 TCP、HTTP、WebSocket、串口和蓝牙。`core/crates/node/runtime/src/peer/crypto.rs:22` `core/crates/node/peer-link/src/transport/mod.rs:110`
+- 每块经 `$peer.session` 的 `data` 信封发送，明文前 16 字节依次为大端 u64 的完整消息字节数与带 DEFLATE 标志位的未压缩偏移（最高位为压缩标志，低位为偏移），头和内容一起加密认证，nonce 逐块递增。`core/crates/node/runtime/src/peer/crypto.rs:340` `core/crates/node/runtime/src/peer/crypto.rs:391` `core/crates/node/runtime/src/peer/crypto.rs:312`
+- 接收端检查长度、偏移、认证和顺序，收齐后才交付完整的原始逻辑消息。`core/crates/node/runtime/src/peer/crypto.rs:464`
+- 部分接收状态跨共享 reader 的 future 取消保留，错误或断线后释放，不交付半条消息。`core/crates/node/runtime/src/peer/crypto.rs:332`
+- 接收只累积实际收到的已认证字节，不按对端声明的总长度预分配。`core/crates/node/runtime/src/peer/crypto.rs:335`
+- 分块的成功写入与认证接收都递增通道活动计数，持续传输计入活动。`core/crates/node/runtime/src/peer/crypto.rs:479`
+- 分块复用既有会话信封，不建立额外连接，写入失败直接向调用方报告。`core/crates/node/runtime/src/peer/crypto.rs:395`
 - hash 必须是 64 位小写十六进制。`core/crates/node/runtime/build_support/peer_protocol.rs:22`
 - Cargo 构建校验路由指纹与账本一致，检查脚本把账本与 PR 基线比较，拒绝改写历史。`tools/tests/check_peer_protocol.py:5`
 - 本地账本检查命令为 python3 tools/tests/check_peer_protocol.py --base HEAD。`tools/tests/check_peer_protocol.py:38`
@@ -76,11 +76,11 @@ date: 2026-11-11
 - `revisions` — 版本与 hash 的历史记录，共 53 条。`core/peer-protocol.json:2`
 - `operit-peer-session-fragments-deflate-v2` — 认证会话分块标识，是指纹的固定输入。`core/crates/node/runtime/build_support/peer_protocol.rs:9`
 - `maxMessageBytes` — 逻辑载荷预算，物理帧可以更小。`core/crates/node/runtime/src/RuntimePeerService.rs:56`
-- `$peer.session` 的 `data` — 认证会话分块的发送信封。`core/crates/node/runtime/src/peer/crypto.rs:339`
+- `$peer.session` 的 `data` — 认证会话分块的发送信封。`core/crates/node/runtime/src/peer/crypto.rs:340`
 - `PEER_PROTOCOL_MISMATCH` — 协议版本不匹配时返回的错误。`core/crates/node/runtime/src/PeerProtocol.rs:13`
 - `PEER_PROTOCOL_UPGRADE_REQUIRED` — 缺少协议声明时返回的错误。`core/crates/node/runtime/src/PeerProtocol.rs:14`
 - `protocolVersion` — 设备资料中的协议版本字段，拓扑状态比较它。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1505`
-- `PeerSyncMethod::Protocol` — 读取最终目标协议版本的方法，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:672`
+- `PeerSyncMethod::Protocol` — 读取最终目标协议版本的方法，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:681`
 - `VERSION` — 本端协议版本常量，兼容判断只比较对端版本与它。`core/crates/node/runtime/src/PeerProtocol.rs:24`
 - `consistencyReports` — 经 `callSide` 对远端与本地两端都发 `PeerSyncMethod::SyncConsistency` 取报告。`core/crates/node/runtime/src/SyncConsistency.rs:35`
 - `reportsAtExchange` — 要求本地与远端报告的 `boundary` 分别等于各自收据经 `digest` 算出的值。`core/crates/node/runtime/src/SyncConsistency.rs:180`
@@ -92,9 +92,9 @@ date: 2026-11-11
 2. 指纹变化：指纹与账本不一致时构建失败并打印应追加的版本与 hash。`core/crates/node/runtime/build_support/peer_protocol.rs:28`
 3. 追加记录：在 `revisions` 末尾追加记录并递增 `version`，仅语义变化时 hash 可以不变，历史记录保持原样。`core/crates/node/runtime/build_support/peer_protocol.rs:65`
 4. 回归验证：再次构建并执行 Core / Edge 互通回归；不同平台可以独立发布软件。`docs/link-access-architecture.md:26`
-5. 配对与重连：新配对与已有凭据重连的 transcript 都包含协议版本字段 `protocol`。`core/crates/node/runtime/src/peer/crypto.rs:284`
+5. 配对与重连：新配对与已有凭据重连的 transcript 都包含协议版本字段 `protocol`。`core/crates/node/runtime/src/peer/crypto.rs:285`
 6. 投影协商：空间投影协商校验对端声明的同一协议版本。`core/crates/node/runtime/src/peer/space_projection.rs:31`
-7. 业务同步：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:672`
+7. 业务同步：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:681`
 8. 拓扑比较：拓扑状态比较设备资料中的 `protocolVersion`，缺失时状态为未知。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1505`
 9. 版本不匹配：协议版本不匹配返回 `PEER_PROTOCOL_MISMATCH`。`core/crates/node/runtime/src/PeerProtocol.rs:13`
 10. 缺少声明：缺少协议声明返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`core/crates/node/runtime/src/PeerProtocol.rs:14`
@@ -111,9 +111,9 @@ date: 2026-11-11
 - `core/crates/node/runtime/build.rs`（709 行，路由扫描与签名/元数据收集、指纹输入编码）
 - `core/crates/node/runtime/build_support/peer_protocol.rs`（68 行，指纹计算、账本校验、版本常量生成）
 - `core/crates/node/runtime/src/PeerProtocol.rs`（133 行，兼容判断与错误码、指纹不嵌入消息）
-- `core/crates/node/runtime/src/peer/crypto.rs`（1019 行，transcript 绑定协议版本与帧上限、认证分块发送与重组）
-- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2584 行，hello 声明协议版本与帧上限、握手校验）
+- `core/crates/node/runtime/src/peer/crypto.rs`（1052 行，transcript 绑定协议版本与帧上限、认证分块发送与重组）
+- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2617 行，hello 声明协议版本与帧上限、握手校验）
 - `tools/tests/check_peer_protocol.py`（54 行，账本不可改写与基线比较检查）
 - `core/crates/node/runtime/src/SyncConsistency.rs`（349 行，一致性报告取数、边界与完成校验）
-- `core/crates/persistence/store/src/CoreSpaceStore.rs`（3102 行，设备资料协议版本字段与旧资料反序列化）
+- `core/crates/persistence/store/src/CoreSpaceStore.rs`（3137 行，设备资料协议版本字段与旧资料反序列化）
 - 旧文档 docs/peer-protocol-versioning.md 已删除，本页流程表述改锚构建脚本、检查脚本与运行时源码；CI 是否调用检查脚本未在新树工作流中核到，正文只写检查脚本本身的基线比较行为。

@@ -14,10 +14,10 @@ Flutter Runner 的终端通过 Rust 桥接调用 `Arm64TerminalBridge.mm`，使�
 独立运行时的分层细节见 [[host-ios-linux-runtime|iOS 内嵌 ARM64 Linux 运行时（vendored）]]，其位置在 `linux-runtime` 子目录（`hosts/ios/README.md:5`）。
 Host 目录通过运行时 bind mount 以原始绝对路径共享（`hosts/ios/README.md:15`）。
 shell 与原生文件工具立即读写同一批文件（`hosts/ios/README.md:19`）。
-iOS Host 当前报告没有已安装的原生串口 accessory provider（`hosts/ios/README.md:32`）。
+iOS Host 当前报告没有已安装的原生串口 accessory provider（`hosts/ios/README.md:40`）。
 `IosSerialPortHost` 的 `open` 接收 `port` 与 `_baud_rate`，恒返回 `Err`（`hosts/ios/src/serial.rs:11`）。
 模拟器使用 `/Users/...` 路径，iOS 在更新期间可以更改容器 UUID（`hosts/ios/README.md:24`）。
-iOS README 记录原生 bootstrap 通道把已持久化的 runtime/workspace 根恢复到当前容器（`hosts/ios/README.md:25`）。
+iOS README 记录原生存储宿主把应用自有的 runtime/workspace 根相对容器存储，启动时解析两根，旧绝对路径仅在核对当前身份后迁移，且从不复制旧沙盒（`hosts/ios/README.md:25`）。
 
 ## AI 速览
 
@@ -125,22 +125,22 @@ iOS README 记录原生 bootstrap 通道把已持久化的 runtime/workspace 根
 - `/root` 这类仅 Linux 路径属于持久化 Alpine 文件系统（`hosts/ios/README.md:21`）。
 - 真机上 Host 路径以应用的 `/var/mobile/...` 容器路径开头（`hosts/ios/README.md:23`）。
 - 模拟器使用 `/Users/...` 路径，iOS 在更新期间可以更改容器 UUID（`hosts/ios/README.md:24`）。
-- iOS README 记录原生 bootstrap 通道把已持久化的 runtime/workspace 根恢复到当前容器（`hosts/ios/README.md:25`）。
-- 脚本对终端自有文件使用 `$HOME`，对共享文件使用 Host 提供的当前绝对 workspace 路径（`hosts/ios/README.md:26`）。
+- iOS README 记录原生存储宿主把应用自有的 runtime/workspace 根相对容器存储，启动时解析两根，旧绝对路径仅在核对当前身份后迁移，且从不复制旧沙盒（`hosts/ios/README.md:25`）。
+- 脚本对终端自有文件使用 `$HOME`，对共享文件使用 Host 提供的当前绝对 workspace 路径（`hosts/ios/README.md:28`）。
 - 运行时存储 Host 由 `IosRuntimeStorageHost::new(runtimeRoot, workspaceRoot)` 创建（`hosts/ios/src/lib.rs:48`）。
 - 同一 `IosRuntimeStorageHost` 实例被克隆用作运行时存储写 Host、运行时 SQLite Host 与 Host 密钥库（`hosts/ios/src/lib.rs:48`）。
 - 归档暂存 Host 由 `NativeArchiveStagingHost` 以 `runtimeStorageHost` 的 `runtimeRootDir()` 创建，缺失时以 “iOS runtime storage root must be configured” 报错（`hosts/ios/src/lib.rs:54`）。
 
 ### 串口现状
 
-- Core 通过 `SerialPortHost` 打开串口端点（`hosts/ios/README.md:31`）。
-- iOS Host 当前报告没有已安装的原生串口 accessory provider（`hosts/ios/README.md:32`）。
+- Core 通过 `SerialPortHost` 打开串口端点（`hosts/ios/README.md:39`）。
+- iOS Host 当前报告没有已安装的原生串口 accessory provider（`hosts/ios/README.md:40`）。
 - `IosSerialPortHost` 的 `open` 接收 `port` 与 `_baud_rate`，恒返回 `Err`（`hosts/ios/src/serial.rs:11`）。
 - `open` 的错误文本说明 iOS Host 对该端口没有串口 accessory provider，需要原生 accessory transport（`hosts/ios/src/serial.rs:13`）。
 - `hostManager.serialPortHost` 设置为 `IosSerialPortHost`（`hosts/ios/src/lib.rs:65`）。
 - 原生 accessory provider 可以实现同一 `SerialPortHost` 契约，无需改动 Core 的串口 Link 协议（`hosts/ios/src/serial.rs:6`）。
-- 实现一个 accessory provider 并在 host manager 注册后，现有的 Link 成帧与配对协议无需 Core 增加平台分支即可启用（`hosts/ios/README.md:33`）。
-- 该串口说明不表示 iOS 上存在不受限的 USB/UART 访问（`hosts/ios/README.md:35`）。
+- 实现一个 accessory provider 并在 host manager 注册后，现有的 Link 成帧与配对协议无需 Core 增加平台分支即可启用（`hosts/ios/README.md:41`）。
+- 该串口说明不表示 iOS 上存在不受限的 USB/UART 访问（`hosts/ios/README.md:43`）。
 
 ### Host 组装
 
