@@ -57,15 +57,15 @@
  },
  {
   "fact": "hostOnboardingRequestPermission 路由到 android.root 时可带 rootExecutionMode、suCommand 两个可选字段",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:548"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:553"
  },
  {
   "fact": "只传 rootExecutionMode / suCommand 其一时另一项沿用已保存设置；已保存设置缺省为自动模式、su",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:560"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:565"
  },
  {
   "fact": "rootExecutionMode 取值 auto / libsu / exec，suCommand 接受自定义 su 命令",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:557"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:562"
  },
  {
   "fact": "首次引导快照对 android.root 直接调用 isRootAuthorized 自动检测当前配置（默认 su）；未传模式/命令时点击打开 Android Host Material 配置窗口，界面只编辑 su 可执行文件路径",
@@ -97,7 +97,7 @@
  },
  {
   "fact": "授权请求总预算为 30 秒（ROOT_AUTHORIZATION_TIMEOUT_MS），自动状态检测总预算为 10 秒，验证在后台线程执行",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:592"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:597"
  },
  {
   "fact": "RootAuto 单条命令的传输探测与实际执行共用调用者传入的超时预算",
@@ -117,7 +117,7 @@
  },
  {
   "fact": "普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 /system/bin/sh",
-  "ref": "hosts/android/src/terminal.rs:1752"
+  "ref": "hosts/android/src/terminal.rs:1770"
  },
  {
   "fact": "终端创建只读已有授权标记、不主动发起新的授权申请，身份在会话创建时确定，后续命令不重新路由",
@@ -221,7 +221,7 @@
  },
  {
   "fact": "历史记录：没有做关闭自动跟随的对照试验，因此不把全部完成后 CPU 归因于该 ticker，也不宣称发生永久空转",
-  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:821"
+  "ref": "apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:846"
  },
  {
   "fact": "历史记录：当前是 Apple M5 上的 iOS 模拟器、Flutter debug 模式并附加采样，没有读取到物理 iPhone 的温度、瓦数或降频记录，不能据此给出手机温度或声称真机发热已解决",
@@ -305,7 +305,7 @@
  },
  {
   "fact": "历史记录：installMarketArtifact 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题",
-  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:750"
+  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:762"
  },
  {
   "fact": "历史记录：电量信息注入已修复插件空实现，接入真实设备信息，iOS/macOS 电量来源与未知电量处理已修改，Linux/Windows/Web 未知值统一为 unavailable",
@@ -329,7 +329,7 @@
  },
  {
   "fact": "FfiCoreTransport 负责消息桥接接收，历史采样中占比低于布局链",
-  "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:43"
+  "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:44"
  },
  {
   "fact": "历史记录：已确认的字体缺陷是私有字体读取成功后在 ThemeFontRegistry.registerBytes 被 32 MiB 公共主题包预算拒绝",

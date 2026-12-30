@@ -30,7 +30,7 @@ hosts/tests/daemon.rs 只有 Unix daemon 传输的测试脚手架，没有独立
 - `NativeRuntimeStorageHost` — 共享运行时存储实现（`hosts/common/operit-host-native-storage/src/lib.rs:22`）
 - `NativeArchiveStagingHost` — 共享归档暂存实现（`hosts/common/operit-host-native-storage/src/lib.rs:399`）
 - `NativePtyTerminalHost` — `PtyHost<Posix>` 类型别名，共享 POSIX PTY 终端实现（`hosts/common/operit-host-native-terminal/src/lib.rs:52`）
-- `NativeHostRuntimeTaskSchedulerHost` — 共享原生任务调度器实现（`hosts/common/operit-host-native-scheduler/src/lib.rs:20`）
+- `NativeHostRuntimeTaskSchedulerHost` — 共享原生任务调度器实现（`hosts/common/operit-host-native-scheduler/src/lib.rs:21`）
 - `MemoryPluginSdkIpcHost` — 共享插件 SDK 内存 IPC 实现（`hosts/common/operit-host-native-plugin-sdk-ipc/src/lib.rs:9`）
 - `NativeRescueSession` — 离线数据救援维护会话（`hosts/common/operit-host-data-rescue/src/lib.rs:75`）
 - `ChromiumBrowserAutomationHost` — 共享 Chromium 浏览器自动化实现（`hosts/common/chromium_browser.rs:35`）
@@ -86,7 +86,7 @@ WebSocket 发送队列容量为 128（`hosts/common/operit-host-native-http/src/
 NativeHttpHost 的 `openWebSocket` 打开原生 WebSocket 并转发打开、消息与关闭回调（`hosts/common/operit-host-native-http/src/lib.rs:171`）。
 NativeHttpHost 的 `closeWebSocket` 移除注册并置位取消信号（`hosts/common/operit-host-native-http/src/lib.rs:209`）。
 NativeHttpHost 的 `imageDelivery` 返回 `HttpImageDelivery::Bytes`（`hosts/common/operit-host-native-http/src/lib.rs:509`）。
-NativeHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1694`）。
+NativeHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1722`）。
 NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件（`hosts/common/operit-host-native-http/src/lib.rs:514`）。
 downloadToFileAsync 写完临时文件后重命名发布到目标路径（`hosts/common/operit-host-native-http/src/lib.rs:571`）。
 downloadToFileAsync 失败时删除临时文件（`hosts/common/operit-host-native-http/src/lib.rs:580`）。
@@ -117,7 +117,7 @@ NativeArchiveStagingHost 的 `sealArchive` 校验实际长度等于声明长度�
 NativeArchiveStagingHost 的 `writeExportArchive` 单块写入上限为 64 KiB（`hosts/common/operit-host-native-storage/src/lib.rs:410`）。
 NativeArchiveStagingHost 的 `archiveFileReference` 只对已密封归档返回文件引用（`hosts/common/operit-host-native-storage/src/lib.rs:437`）。
 NativeRuntimeStorageHost 的 `openSqliteDatabase` 在存储根下打开 SQLite 数据库（`hosts/common/operit-host-native-storage/src/lib.rs:1187`）。
-SQLite 事务用 `Immediate` 行为先占写锁再读（`hosts/common/operit-host-native-storage/src/lib.rs:1267`）。
+SQLite 写事务用 `Immediate` 行为先占写锁再读（`hosts/common/operit-host-native-storage/src/lib.rs:1287`）。
 `NativeFileSecretStore` 由 storage crate 从 `secrets` 子模块重导出（`hosts/common/operit-host-native-storage/src/lib.rs:3`）。
 
 ### 终端与托管运行时
@@ -125,15 +125,15 @@ SQLite 事务用 `Immediate` 行为先占写锁再读（`hosts/common/operit-hos
 共享 PTY 宿主自报平台 `posix`、终端 `native`、默认类型 `bash`（`hosts/common/operit-host-native-terminal/src/lib.rs:46`、`hosts/common/operit-host-native-terminal/src/lib.rs:26`）。
 `Posix` 的 `OUTPUT_LIMIT` 为 16 MiB（原 PTY_OUTPUT_LIMIT 已由 `OUTPUT_LIMIT` 承接）（`hosts/common/operit-host-native-terminal/src/lib.rs:49`）。
 NativePtyTerminalHost 的 `systemShell` 启动系统 `/bin/sh` 终端（`hosts/common/operit-host-native-terminal/src/lib.rs:316`）。
-NativePtyTerminalHost 的 `customShell` 用 `NativePtyShellCommand` 配置启动一个显式 POSIX shell（`hosts/common/operit-host-native-terminal/src/lib.rs:325`）。
-NativePtyTerminalHost 的 `loginShell` 创建带登录启动参数的原生 shell（`hosts/common/operit-host-native-terminal/src/lib.rs:346`）。
-NativePtyTerminalHost 的 `withControllingTty` 选择 PTY 是否成为子进程的控制终端（`hosts/common/operit-host-native-terminal/src/lib.rs:340`）。
-NativePtyTerminalHost 的 `probe` 以 1 行 1 列启动并关闭会话验证能力（`hosts/common/operit-host-native-terminal/src/lib.rs:368`）。
-NativePtyTerminalHost 的 `executeHiddenCommand` 按执行器键复用隐藏会话（`hosts/common/operit-host-native-terminal/src/lib.rs:661`）。
-NativePtyTerminalHost 的 `getSessionScreen` 返回渲染后的屏幕文本与行列数（`hosts/common/operit-host-native-terminal/src/lib.rs:738`）。
-`requireNativeTerminal` 只接受 `TERMINAL` 终端实现（`hosts/common/operit-host-native-terminal/src/lib.rs:1392`）。
-`ptyCommandInput` 先经 `posixCommandLine` 编码命令再按协议追加完成标记（`hosts/common/operit-host-native-terminal/src/lib.rs:1174`）。
-超时取消的安顿等待为 3000 毫秒，清理失败时会话关闭并移除但仍返回原超时结果（`hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51`、`hosts/common/operit-host-native-terminal/src/lib.rs:1006`）。
+NativePtyTerminalHost 的 `customShell` 用 `NativePtyShellCommand` 配置启动一个显式 POSIX shell（`hosts/common/operit-host-native-terminal/src/lib.rs:343`）。
+NativePtyTerminalHost 的 `loginShell` 创建带登录启动参数的原生 shell（`hosts/common/operit-host-native-terminal/src/lib.rs:364`）。
+NativePtyTerminalHost 的 `withControllingTty` 选择 PTY 是否成为子进程的控制终端（`hosts/common/operit-host-native-terminal/src/lib.rs:358`）。
+NativePtyTerminalHost 的 `probe` 以 1 行 1 列启动并关闭会话验证能力（`hosts/common/operit-host-native-terminal/src/lib.rs:386`）。
+NativePtyTerminalHost 的 `executeHiddenCommand` 按执行器键复用隐藏会话（`hosts/common/operit-host-native-terminal/src/lib.rs:679`）。
+NativePtyTerminalHost 的 `getSessionScreen` 返回渲染后的屏幕文本与行列数（`hosts/common/operit-host-native-terminal/src/lib.rs:756`）。
+`requireNativeTerminal` 只接受 `TERMINAL` 终端实现（`hosts/common/operit-host-native-terminal/src/lib.rs:1410`）。
+`ptyCommandInput` 先经 `posixCommandLine` 编码命令再按协议追加完成标记（`hosts/common/operit-host-native-terminal/src/lib.rs:1192`）。
+超时取消的安顿等待为 3000 毫秒，清理失败时会话关闭并移除但仍返回原超时结果（`hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51`、`hosts/common/operit-host-native-terminal/src/lib.rs:1024`）。
 `TerminalManagedRuntimeLaunch` 描述经指定终端启动的托管运行时程序（`hosts/common/operit-host-native-common/src/ManagedRuntimePty.rs:17`）。
 `TerminalManagedRuntimeProcess` 把终端 PTY 会话适配为 `ManagedRuntimeProcess`（`hosts/common/operit-host-native-common/src/ManagedRuntimePty.rs:29`）。
 托管运行时 PTY 会话以 `MANAGED_RUNTIME_ROWS` 行、`MANAGED_RUNTIME_COLUMNS` 列创建（`hosts/common/operit-host-native-common/src/ManagedRuntimePty.rs:56`）。
@@ -147,12 +147,12 @@ TerminalManagedRuntimeProcess 的 `drainStderr` 返回空字符串，因为 PTY 
 ### 调度器与插件 SDK IPC
 
 scheduler crate 默认启用 `javascript` feature（`hosts/common/operit-host-native-scheduler/Cargo.toml:9`）。
-`NativeHostJavaScriptRuntimeHost` 由 `javascript` feature 门控导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:17`）。
-`NativeHostRuntimeEventSchedulerHost` 不经 `javascript` 门控导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:19`）。
-`NativeHostRuntimeTaskSchedulerHost` 不经 `javascript` 门控导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:20`）。
-`scheduleNativeBlockingTask`、`scheduleNativeServiceTask`、`scheduleNativeServiceTasks` 与 `NativeTaskHandle` 由 `task_handle` 模块导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:38`）。
-`LocalHostRuntimeTaskSchedulerHost` 与 `DEVICE_ASYNC_STACK_BYTES`、`DEVICE_BLOCKING_STACK_BYTES` 由 `local_task_scheduler` 模块导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:29`）。
-`withStackBudget` 由 `esp32-compat` feature 门控导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:26`）。
+`NativeHostJavaScriptRuntimeHost` 由 `javascript` feature 门控导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:18`）。
+`NativeHostRuntimeEventSchedulerHost` 不经 `javascript` 门控导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:20`）。
+`NativeHostRuntimeTaskSchedulerHost` 不经 `javascript` 门控导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:21`）。
+`scheduleNativeBlockingTask`、`scheduleNativeServiceTask`、`scheduleNativeServiceTasks` 与 `NativeTaskHandle` 由 `task_handle` 模块导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:39`）。
+`LocalHostRuntimeTaskSchedulerHost` 与 `DEVICE_ASYNC_STACK_BYTES`、`DEVICE_BLOCKING_STACK_BYTES` 由 `local_task_scheduler` 模块导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:30`）。
+`withStackBudget` 由 `esp32-compat` feature 门控导出（`hosts/common/operit-host-native-scheduler/src/lib.rs:27`）。
 `PLUGIN_SDK_IPC_MAX_FRAME_BYTES` 与帧读写函数由 `framing` 模块导出（`hosts/common/operit-host-native-plugin-sdk-ipc/src/lib.rs:8`）。
 `MemoryPluginSdkIpcHost` 由 `memory` 模块导出（`hosts/common/operit-host-native-plugin-sdk-ipc/src/lib.rs:9`）。
 `pipes` 与 `stream` 是 plugin-sdk-ipc 的公开子模块（`hosts/common/operit-host-native-plugin-sdk-ipc/src/lib.rs:5`）。
@@ -175,10 +175,10 @@ Windows 串口打开遇 `PermissionDenied` 最多重试 4 次（`hosts/common/op
 `ServiceDiscoveryProvider` 为每种服务类型保存一个共享 `Browser`（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:158`）。
 ServiceDiscoveryProvider 的 `supportsAdvertisement` 返回 true（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:373`）。
 ServiceDiscoveryProvider 的 `advertise` 发布 Host 拥有的局域网服务广告（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:378`）。
-ServiceDiscoveryProvider 的 `discover` 要求 `timeoutMs` 为正（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:403`）。
-ServiceDiscoveryProvider 的 `subscribe` 接受 `DiscoveryCallback` 并返回订阅句柄（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:424`）。
+ServiceDiscoveryProvider 的 `startDiscovery` 启动 mDNS 查询并返回 `DiscoverySnapshot` 快照闭包，不再接受超时参数睡眠等待（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:402`）。
+ServiceDiscoveryProvider 的 `subscribe` 接受 `DiscoveryCallback` 并返回订阅句柄（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:422`）。
 ServiceDiscoveryProvider 的 `localAddresses` 返回本机接口地址（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:368`）。
-`localNetworkAddresses` 枚举接口地址并排序去重（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:627`）。
+`localNetworkAddresses` 枚举接口地址并排序去重（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:626`）。
 mDNS 后台错误由 `operit-discovery-monitor` 任务监听并记录（`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:97`）。
 `SharedBuffer` 用 `Bytes` 保存不可变字节并记录 `sealed` 状态（`hosts/common/operit-host-native-common/src/SharedBuffer.rs:6`）。
 SharedBuffer 的 `sealed` 创建已密封的共享缓冲（`hosts/common/operit-host-native-common/src/SharedBuffer.rs:14`）。
@@ -215,7 +215,7 @@ Windows 终端工具以 #[path] 把 `../../../../common/terminal_command.rs` 编
 terminal crate 以 #[path] 把 `../../terminal_command.rs` 编为 `terminal_command` 模块（`hosts/common/operit-host-native-terminal/src/lib.rs:1`）。
 `posixCommandLine` 只在命令含控制字符或 `!` 时才编码（`hosts/common/terminal_command.rs:7`）。
 编码后的命令以 `eval` 加 `printf '%b'` 的形式提交（`hosts/common/terminal_command.rs:29`）。
-`ptyCommandInput` 先经 `posixCommandLine` 编码命令再按协议追加完成标记（`hosts/common/operit-host-native-terminal/src/lib.rs:1174`）。
+`ptyCommandInput` 先经 `posixCommandLine` 编码命令再按协议追加完成标记（`hosts/common/operit-host-native-terminal/src/lib.rs:1192`）。
 
 ### Chromium 浏览器自动化
 
@@ -259,8 +259,8 @@ Journal 记录 `managed_roots_only`、`identity_id`、`publications`、`secret_e
 `Publication` 记录 `staged`、`retained` 与 `had_original`（`hosts/common/operit-host-data-rescue/src/lib.rs:358`）。
 `save_journal` 把日志原子写入 `runtime/commit.json`（`hosts/common/operit-host-data-rescue/src/lib.rs:696`）。
 NativeRescueHost 的 `commit_restore` 校验清单后写日志再发布（`hosts/common/operit-host-data-rescue/src/lib.rs:1047`）。
-NativeRescueHost 的 `resume_restore` 只恢复已持久化的发布计划（`hosts/common/operit-host-data-rescue/src/lib.rs:1143`）。
-NativeRescueHost 的 `discard_restore` 拒绝丢弃已发布导入的日志（`hosts/common/operit-host-data-rescue/src/lib.rs:1195`）。
+NativeRescueHost 的 `resume_restore` 只恢复已持久化的发布计划（`hosts/common/operit-host-data-rescue/src/lib.rs:1146`）。
+NativeRescueHost 的 `discard_restore` 拒绝丢弃已发布导入的日志（`hosts/common/operit-host-data-rescue/src/lib.rs:1198`）。
 导出前若存在未完成导入，`list_files` 直接拒绝（`hosts/common/operit-host-data-rescue/src/lib.rs:915`）。
 
 ### 数据救援与 CLI rescue 的关系
@@ -289,10 +289,10 @@ operit-host-data-rescue 的 crate 文档称其为 `Native Host boundary for offl
 - `NativeFileSecretStore` — 共享文件密钥库实现（`hosts/common/operit-host-native-storage/src/lib.rs:3`）
 - `NativePtyTerminalHost` — `PtyHost<Posix>` 类型别名，共享 POSIX PTY 终端实现（`hosts/common/operit-host-native-terminal/src/lib.rs:52`）
 - `NativePtyShellCommand` — 显式 POSIX shell 配置（`hosts/common/operit-host-native-terminal/src/lib.rs:77`）
-- `NativeHostJavaScriptRuntimeHost` — 共享 JS 运行时实现（`hosts/common/operit-host-native-scheduler/src/lib.rs:17`）
-- `NativeHostRuntimeEventSchedulerHost` — 共享运行时事件调度器实现（`hosts/common/operit-host-native-scheduler/src/lib.rs:19`）
-- `NativeHostRuntimeTaskSchedulerHost` — 共享运行时任务调度器实现（`hosts/common/operit-host-native-scheduler/src/lib.rs:20`）
-- `scheduleNativeServiceTask` — 调度原生服务任务（`hosts/common/operit-host-native-scheduler/src/lib.rs:38`）
+- `NativeHostJavaScriptRuntimeHost` — 共享 JS 运行时实现（`hosts/common/operit-host-native-scheduler/src/lib.rs:18`）
+- `NativeHostRuntimeEventSchedulerHost` — 共享运行时事件调度器实现（`hosts/common/operit-host-native-scheduler/src/lib.rs:20`）
+- `NativeHostRuntimeTaskSchedulerHost` — 共享运行时任务调度器实现（`hosts/common/operit-host-native-scheduler/src/lib.rs:21`）
+- `scheduleNativeServiceTask` — 调度原生服务任务（`hosts/common/operit-host-native-scheduler/src/lib.rs:39`）
 - `MemoryPluginSdkIpcHost` — 共享插件 SDK 内存 IPC 实现（`hosts/common/operit-host-native-plugin-sdk-ipc/src/lib.rs:9`）
 - `pluginSdkIpcInstanceName` — 插件 SDK IPC 实例名构造（`hosts/common/operit-host-native-plugin-sdk-ipc/src/lib.rs:13`）
 - `StorageLease` — 数据救援存储租约（`hosts/common/operit-host-data-rescue/src/lib.rs:31`）
@@ -316,7 +316,7 @@ operit-host-data-rescue 的 crate 文档称其为 `Native Host boundary for offl
 
 1. 平台 Host 启用 feature，得到 operit-host-native-common 重导出的共享实现（`hosts/common/operit-host-native-common/src/lib.rs:41`）。
 2. Android 的 HTTP 实现内部持有 `operit_host_native_common::NativeHttpHost`，Android 侧见 [[host-android|Android Host]]（`hosts/android/src/http.rs:11`）。
-3. NativeHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1694`）。
+3. NativeHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1722`）。
 4. 连接池由 `HttpClientPolicy` 标识（`hosts/common/operit-host-native-http/src/lib.rs:78`）。
 5. NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件（`hosts/common/operit-host-native-http/src/lib.rs:514`）。
 6. downloadToFileAsync 写完临时文件后重命名发布到目标路径（`hosts/common/operit-host-native-http/src/lib.rs:571`）。
@@ -328,7 +328,7 @@ operit-host-data-rescue 的 crate 文档称其为 `Native Host boundary for offl
 12. NativeRescueHost 的 `commit_restore` 校验清单后写日志再发布（`hosts/common/operit-host-data-rescue/src/lib.rs:1047`）。
 13. `save_journal` 把日志原子写入 `runtime/commit.json`（`hosts/common/operit-host-data-rescue/src/lib.rs:696`）。
 14. 普通启动时若 `data-rescue/commit.json` 存在则拒绝启动（`hosts/common/operit-host-data-rescue/src/lib.rs:41`）。
-15. 中断的导入由 NativeRescueHost 的 `resume_restore` 只恢复已持久化的发布计划（`hosts/common/operit-host-data-rescue/src/lib.rs:1143`）。
+15. 中断的导入由 NativeRescueHost 的 `resume_restore` 只恢复已持久化的发布计划（`hosts/common/operit-host-data-rescue/src/lib.rs:1146`）。
 16. CLI rescue 的 describe 在无显式根时用 `NativeRescueSession::open` 打开默认运行时，CLI 侧见 [[app-cli|CLI]]（`apps/cli/src/rescue.rs:91`）。
 17. 浏览器访问由 `visit_with_chromium` 分配调试端口、建临时 profile、启动浏览器、跑 CDP 访问后清理（`hosts/common/chromium_browser.rs:21`）。
 18. `wait_for_browser` 轮询 DevTools 端点直到就绪或超时（`hosts/common/chromium_browser.rs:1150`）。

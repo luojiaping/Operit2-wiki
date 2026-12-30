@@ -21,7 +21,7 @@ Operit2 当前处于 `Preview Release` 阶段（`README.md:4`）。
 - `2.0.0-preview.1` — 预览版版本号形式（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1831`）
 - `v2.0.0-preview.1` — 对应的 Git tag（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1687`）
 - `cliVersion` — CLI 暴露的 Cargo package version（`apps/cli/src/cli/mod.rs:1587`）
-- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1004`）
+- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1016`）
 - build number — Flutter 平台包元数据，App/full 构建成功后加 1（`BUILDING.md:462`）
 - `OPERIT_ARM64_WASM` — 构建配置，默认 OFF（`tools/runtime/linux/arm64/build.sh:29`）
 - GithubReleaseUtil.rs — 更新器的实现文件（`core/crates/foundation/util/src/GithubReleaseUtil.rs:22`）
@@ -114,9 +114,9 @@ App/CLI 发布版本不控制 Core 或 Edge 的配对、路由与同步（`core/
 
 ### 当前发布身份
 
-仓库已删除 docs/release-notes/ 下的 release notes 文件，当前发布版本为 `2.0.0-rc.3`（`apps/cli/Cargo.toml:3`）。
+仓库已删除 docs/release-notes/ 下的 release notes 文件，当前发布版本为 `2.0.0-rc.4`（`apps/cli/Cargo.toml:3`）。
 
-当前 CLI 与 runtime 发布版本均为 `2.0.0-rc.3`，Flutter 平台版本为 `2.0.0+79`（`apps/flutter/app/pubspec.yaml:19`）。`apps/cli/Cargo.toml:3`
+当前 CLI 与 runtime 发布版本均为 `2.0.0-rc.4`，Flutter 平台版本为 `2.0.0+83`（`apps/flutter/app/pubspec.yaml:19`）。`apps/cli/Cargo.toml:3`
 
 Preview、RC 和 dev 用户共用预览更新渠道，也能收到正式版（`tools/release/RELEASE_SPEC.md:19`）。
 
@@ -143,7 +143,7 @@ RELEASE_SPEC.md 没有写明版本的支持期限；它定义了分支、候选�
 - `2.0.0-preview.1` — 预览版版本号形式（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1831`）
 - `v2.0.0-preview.1` — 对应的 Git tag（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1687`）
 - `cliVersion` — CLI 暴露的 Cargo package version（`apps/cli/src/cli/mod.rs:1587`）
-- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1004`）
+- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1016`）
 - `buildNumber` — Flutter 平台包元数据（`tools/release/build_release.py:457`）
 - `OPERIT_ARM64_WASM` — 构建配置，默认 OFF（`tools/runtime/linux/arm64/build.sh:29`）
 - GithubReleaseUtil.rs — 更新器的实现文件（`core/crates/foundation/util/src/GithubReleaseUtil.rs:22`）

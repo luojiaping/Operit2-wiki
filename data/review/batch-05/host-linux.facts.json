@@ -97,15 +97,15 @@
  },
  {
   "fact": "terminalInfo 的 types 只含一项，terminalType 为 bash，描述为 Linux bash terminal",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:451"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:469"
  },
  {
   "fact": "normalizeTerminalType 只接受 PRIMARY_TERMINAL_TYPE",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:381"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:399"
  },
  {
   "fact": "requireNativeTerminal 只接受 TERMINAL 这一种终端实现",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1392"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1410"
  },
  {
   "fact": "共享 nativeBash 构造 bash --noprofile --norc -i 子进程（原 linuxPtyCommand 已迁入共享终端）",
@@ -113,11 +113,11 @@
  },
  {
   "fact": "PTY 环境设置 TERM 为 xterm-256color、COLORTERM 为 truecolor、LANG 为 C.UTF-8、PS1 为 $PWD $ ",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1211"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1229"
  },
  {
   "fact": "PROMPT_COMMAND 在每次提示时输出 base64 编码的工作目录与退出码",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1234"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1252"
  },
  {
   "fact": "Linux 平台 OUTPUT_LIMIT 为 1024 * 1024 字节（原 PTY_OUTPUT_LIMIT 已由 OUTPUT_LIMIT 承接）",
@@ -125,23 +125,23 @@
  },
  {
   "fact": "timeoutMs 为 0 时，PTY 输出缓冲超限从队首丢弃旧字节",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:928"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:946"
  },
  {
   "fact": "新建会话等待初始提示最长 10000 毫秒",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1146"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1164"
  },
  {
   "fact": "同一个终端会话同一时间只允许一条命令在执行",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:857"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:875"
  },
  {
   "fact": "命令超时时返回 exitCode -1 与 timedOut true，中断清理失败时会话关闭并移除但仍返回该超时结果",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:917"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:935"
  },
  {
   "fact": "取消超时命令时写入 \\x03",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:965"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:983"
  },
  {
   "fact": "取消超时命令后，共享的 `waitForTerminalEvent` 以 3000 毫秒为限等待中断就绪",
@@ -149,23 +149,23 @@
  },
  {
   "fact": "新建终端会话默认尺寸为 24 行 80 列",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:588"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:606"
  },
  {
   "fact": "executorKey 为空时默认取 default",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:661"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:679"
  },
  {
   "fact": "隐藏会话名形如 hidden:{executorLabel}",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:782"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:800"
  },
  {
   "fact": "input 与 control 至少一个非空",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:693"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:711"
  },
  {
   "fact": "getSessionScreen 返回会话当前屏幕内容与行列数",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:738"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:756"
  },
  {
   "fact": "PTY 提示标记前缀为 \\x1b]133;OperitPrompt=",
@@ -497,7 +497,7 @@
  },
  {
   "fact": "LinuxHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应",
-  "ref": "core/crates/foundation/host-contract/src/lib.rs:1694"
+  "ref": "core/crates/foundation/host-contract/src/lib.rs:1722"
  },
  {
   "fact": "downloadToFile 的目标参数改走 FileTarget",
@@ -717,11 +717,11 @@
  },
  {
   "fact": "listSessions 遍历全部 PTY 会话并刷新退出码",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:561"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:579"
  },
  {
   "fact": "会话列表条目的 sessionKind 为 pty",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:574"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:592"
  },
  {
   "fact": "getSystemLanguageCode 委托给 get_linux_system_language_code",
@@ -729,6 +729,6 @@
  },
  {
   "fact": "hiddenPtySessionId 按 executorKey 复用已存在的隐藏会话",
-  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:782"
+  "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:800"
  }
 ]

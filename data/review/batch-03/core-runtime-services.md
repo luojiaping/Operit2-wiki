@@ -10,8 +10,8 @@ date: 2026-11-11
 
 ## 概述
 
-本页写 core/crates/runtime/application/src/services/ 下的四个服务：聊天核心 `ChatServiceCore`（core/crates/runtime/application/src/services/ChatServiceCore.rs:255）、Provider 支持 `ProviderRuntimeSupportService`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:32）、工具支持 `ToolRuntimeSupportService`（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:52）、终端服务 `RuntimeTerminalService`（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:104）。
-`ChatServiceCore` 是聊天回合的执行入口：收用户消息、跑提交钩子、驱动模型与工具回合、管理聊天历史与工作区（core/crates/runtime/application/src/services/ChatServiceCore.rs:255）。
+本页写 core/crates/runtime/application/src/services/ 下的四个服务：聊天核心 `ChatServiceCore`（core/crates/runtime/application/src/services/ChatServiceCore.rs:318）、Provider 支持 `ProviderRuntimeSupportService`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:32）、工具支持 `ToolRuntimeSupportService`（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:52）、终端服务 `RuntimeTerminalService`（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:104）。
+`ChatServiceCore` 是聊天回合的执行入口：收用户消息、跑提交钩子、驱动模型与工具回合、管理聊天历史与工作区（core/crates/runtime/application/src/services/ChatServiceCore.rs:318）。
 `ProviderRuntimeSupportService` 与 `ToolRuntimeSupportService` 是两座桥：把 provider crate 与 tools crate 要的接口接到 runtime 自有的管理器与注册表上（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:32、core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:52）。
 `RuntimeTerminalService` 是宿主终端 API 的外观：PTY 会话的创建、输入、输出流与退出码都经它走（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:104）。
 浏览器服务不在本页 4 个 seed 文件中，本页不写浏览器挂接。
@@ -19,84 +19,84 @@ date: 2026-11-11
 
 ## AI 速览
 
-- `ChatServiceCore` — 聊天回合的执行入口，持有三个 delegate 与每聊天一个 `EnhancedAIService`（core/crates/runtime/application/src/services/ChatServiceCore.rs:255、core/crates/runtime/application/src/services/ChatServiceCore.rs:263）
-- `MessageProcessingDelegate` — 消息处理状态，由 ChatServiceCore 持有并分发给协调 delegate（core/crates/runtime/application/src/services/ChatServiceCore.rs:264）
-- `ChatHistoryDelegate` — 聊天历史操作，由 ChatServiceCore 持有（core/crates/runtime/application/src/services/ChatServiceCore.rs:265）
-- MessageCoordinationDelegate — 回合协调，由 ChatServiceCore 在 `initializeDelegates` 里新建（core/crates/runtime/application/src/services/ChatServiceCore.rs:571）
-- `ChatUserMessageStarter` — 一次发送的依赖持有者，发送管线在后台执行时不借用 ChatServiceCore（core/crates/runtime/application/src/services/ChatServiceCore.rs:277）
+- `ChatServiceCore` — 聊天回合的执行入口，持有三个 delegate 与每聊天一个 `EnhancedAIService`（core/crates/runtime/application/src/services/ChatServiceCore.rs:318、core/crates/runtime/application/src/services/ChatServiceCore.rs:327）
+- `MessageProcessingDelegate` — 消息处理状态，由 ChatServiceCore 持有并分发给协调 delegate（core/crates/runtime/application/src/services/ChatServiceCore.rs:328）
+- `ChatHistoryDelegate` — 聊天历史操作，由 ChatServiceCore 持有（core/crates/runtime/application/src/services/ChatServiceCore.rs:329）
+- MessageCoordinationDelegate — 回合协调，由 ChatServiceCore 在 `initializeDelegates` 里新建（core/crates/runtime/application/src/services/ChatServiceCore.rs:633）
+- `ChatUserMessageStarter` — 一次发送的依赖持有者，发送管线在后台执行时不借用 ChatServiceCore（core/crates/runtime/application/src/services/ChatServiceCore.rs:341）
 - `ChatConfigurationApi` — 聊天配置解析入口，插件后端可选，原生模型路径独立可用（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:75）
 - `MODEL_CONFIGURATION_OWNER` — 内置模型会话归属常量，值为 `host.chat.model`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:64）
 - `RuntimeProviderSupport` — `ProviderRuntimeSupport` trait 的 runtime 实现（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:490、core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:538）
 - `RuntimeToolSupport` — ToolRuntimeSupport trait 的 runtime 实现（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:84）
 - `RuntimeTerminalService` — 宿主终端 API 的外观（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:104）
-- `ChatState` — 一次聊天运行时的状态快照：标题、工作区、加载态、待发队列、工具权限请求（core/crates/runtime/application/src/services/ChatServiceCore.rs:195）
-- `PendingChatQueueState` — 一次聊天的待发消息队列状态（core/crates/runtime/application/src/services/ChatServiceCore.rs:214）
-- `ChatInputMenuSettings` — 输入框行为设置：权限模式、流式开关、画像描述开关、插件开关（core/crates/runtime/application/src/services/ChatServiceCore.rs:130）
-- `ChatPluginPage` — 插件列表一页：条目加总数（core/crates/runtime/application/src/services/ChatServiceCore.rs:168）
-- `ChatPluginDetails` — 一个插件的有界详情：描述、工具名、偏移与总数（core/crates/runtime/application/src/services/ChatServiceCore.rs:175）
+- `ChatState` — 一次聊天运行时的状态快照：标题、工作区、加载态、待发队列、工具权限请求（core/crates/runtime/application/src/services/ChatServiceCore.rs:198）
+- `PendingChatQueueState` — 一次聊天的待发消息队列状态（core/crates/runtime/application/src/services/ChatServiceCore.rs:219）
+- `ChatInputMenuSettings` — 输入框行为设置：权限模式、流式开关、画像描述开关、插件开关（core/crates/runtime/application/src/services/ChatServiceCore.rs:133）
+- `ChatPluginPage` — 插件列表一页：条目加总数（core/crates/runtime/application/src/services/ChatServiceCore.rs:171）
+- `ChatPluginDetails` — 一个插件的有界详情：描述、工具名、偏移与总数（core/crates/runtime/application/src/services/ChatServiceCore.rs:178）
 - `RuntimeTerminalSessionInfo` — 已发布的终端会话元数据（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:29）
 - `RuntimeTerminalScreen` — 宿主返回的当前终端屏幕快照（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:42）
-- 主入口：`sendUserMessage`（core/crates/runtime/application/src/services/ChatServiceCore.rs:738）
+- 主入口：`sendUserMessage`（core/crates/runtime/application/src/services/ChatServiceCore.rs:800）
 - 主入口：`ChatConfigurationApi` 的 `ready`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:84）
 - 主入口：ToolRuntimeSupportService 的 `create`（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:56）
 - 主入口：RuntimeTerminalService 的 `getInstance`（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:241）
-- 数据流向：用户消息 → 提交钩子 → MessageCoordinationDelegate → EnhancedAIService → 模型与工具回合（core/crates/runtime/application/src/services/ChatServiceCore.rs:784）
+- 数据流向：用户消息 → 提交钩子 → MessageCoordinationDelegate → EnhancedAIService → 模型与工具回合（core/crates/runtime/application/src/services/ChatServiceCore.rs:846）
 
 ## 核心机制
 
-ChatServiceCore 的 `new` 按 `ChatSelectionMode` 决定 `chatInputRuntime`：`FOLLOW_GLOBAL` 用 `ChatRuntime::Main`，`LOCAL_ONLY` 用 `ChatRuntime::Floating`（core/crates/runtime/application/src/services/ChatServiceCore.rs:401）。
-`initializeDelegates` 只新建 MessageCoordinationDelegate；`ChatHistoryDelegate` 与 `MessageProcessingDelegate` 已在 `new` 构造时创建（core/crates/runtime/application/src/services/ChatServiceCore.rs:571、core/crates/runtime/application/src/services/ChatServiceCore.rs:432）。
-`initializeChatConfiguration` 成功恢复持久化历史后只初始化一次，失败不缓存、下次调用可重试（core/crates/runtime/application/src/services/ChatServiceCore.rs:585）。
-initializeChatConfiguration 成功后置 `initialized` 为 true（core/crates/runtime/application/src/services/ChatServiceCore.rs:595）。
-`newEnhancedAiServiceForChat` 按 chatId 返回独立的 `EnhancedAIService` 实例并缓存（core/crates/runtime/application/src/services/ChatServiceCore.rs:554）。
-`sendUserMessage` 是带 `operit_core_route` 的公开发送入口，binding 为 `chatIdOverride`（core/crates/runtime/application/src/services/ChatServiceCore.rs:738）。
-sendUserMessage 转交给 `startUserMessage` 执行（core/crates/runtime/application/src/services/ChatServiceCore.rs:750）。
-`sendUserMessageStream` 要求显式空提交块加 EOF，中断上传不得把已收前缀变成聊天消息（core/crates/runtime/application/src/services/ChatServiceCore.rs:758）。
-sendUserMessageStream 先经 `chat_input_stream::receive` 收齐流式文本，再由捕获的 starter 执行发送管线（core/crates/runtime/application/src/services/ChatServiceCore.rs:777）。
-`startUserMessage` 要求 admittedLease、deferSequenceCompletion、nativeExecutionId 三者一致，否则返回错误（core/crates/runtime/application/src/services/ChatServiceCore.rs:784）。
-`startUserMessage` 先经 `captureUserMessageStarter` 捕获共享聊天状态与起始选择，后台 `MessageCoordinationDelegate` 由 `forBackgroundWork` 从 `messageProcessingDelegate` 的克隆共享 `tokenStatisticsDelegate`，再由 starter 执行发送管线（core/crates/runtime/application/src/services/ChatServiceCore.rs:784、core/crates/runtime/application/src/services/ChatServiceCore.rs:807、core/crates/runtime/application/src/services/ChatServiceCore.rs:818、core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:115）。
-startUserMessage 在提交前先派发 `CHAT_INPUT_EVENT_SUBMIT_REQUESTED` 钩子（core/crates/runtime/application/src/services/ChatServiceCore.rs:339）。
-提交钩子返回 `BLOCK` 或 `CONSUME` 时本轮不进入生成，`CONSUME` 对应 outcome `Consumed`，`BLOCK` 对应 outcome Blocked（core/crates/runtime/application/src/services/ChatServiceCore.rs:349）。
-提交钩子返回 `REPLACE` 或 `ALLOW` 时继续执行，`REPLACE` 用决策文本替换原消息文本（core/crates/runtime/application/src/services/ChatServiceCore.rs:358）。
-startUserMessage 在 SUBMIT_REQUESTED 之后还派发 `CHAT_INPUT_EVENT_SUBMITTED` 钩子（core/crates/runtime/application/src/services/ChatServiceCore.rs:372）。
-`generateLocalLlm` 只在 Binding 归属节点做模型推理，对话与工具走各自的路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:484）。
-`resume` 在已拥有聊天的 CoreNode 上恢复 AI 回合（core/crates/runtime/application/src/services/ChatServiceCore.rs:886）。
-`resumeFromRouteContext` 用路由变更携带的 `CoreRouteResumeContext` 恢复目标聊天（core/crates/runtime/application/src/services/ChatServiceCore.rs:938）。
-`beforeChangeRoute` 在路由变更前开启执行租约并立即释放以校验执行归属（core/crates/runtime/application/src/services/ChatServiceCore.rs:1005）。
-afterChangeRoute 把恢复交给 `resumeFromRouteContext`（core/crates/runtime/application/src/services/ChatServiceCore.rs:1029，恢复入口 core/crates/runtime/application/src/services/ChatServiceCore.rs:938）。
-`cancelMessage` 取消指定聊天的消息生成，persistTurn 为真时提交已生成的部分消息（core/crates/runtime/application/src/services/ChatServiceCore.rs:1047、core/crates/runtime/application/src/services/ChatServiceCore.rs:1034）。
-`steerMessage` 在不取消当前模型或工具回合的前提下引导进行中的逻辑回合（core/crates/runtime/application/src/services/ChatServiceCore.rs:1063）。
-`enqueuePendingQueueMessage` 向指定聊天的待发消息队列追加一条消息并置 wasBlocked 为 true（core/crates/runtime/application/src/services/ChatServiceCore.rs:1071）。
-`takeNextPendingQueueMessageIfReady` 仅当聊天未在处理、队列曾被阻塞且未被抑制时取出下一条排队消息（core/crates/runtime/application/src/services/ChatServiceCore.rs:1152）。
-`restorePendingQueueMessage` 把被拒绝的排队消息插回所属聊天队列头部（core/crates/runtime/application/src/services/ChatServiceCore.rs:1182）。
-`setPendingQueueExpanded` 更新指定聊天待发消息队列在界面上的展开状态（core/crates/runtime/application/src/services/ChatServiceCore.rs:1198）。
-`chatConfiguration` 只解析通用展示身份、有序参与者与插件初始化数据（core/crates/runtime/application/src/services/ChatServiceCore.rs:1358）。
-`chatConfigurationForMessage` 按消息的配置归属解析模型与语音回放用的消息作者（core/crates/runtime/application/src/services/ChatServiceCore.rs:1388）。
-`chatConfigurationForParticipant` 精确解析指定执行参与者，解析出的 profile 与请求不一致且归属不是 MODEL_CONFIGURATION_OWNER 时返回错误（core/crates/runtime/application/src/services/ChatServiceCore.rs:1432）。
-`projectMessagesForDisplay` 对客户端消息快照做一次深度查询并经消息变换桥批量投影显示（core/crates/runtime/application/src/services/ChatServiceCore.rs:1230）。
-`splitMarkdownContent` 经 `MarkdownRenderEventStream::fromContent` 把 Markdown 内容拆成渲染事件，XML-like 文本走 XML 分发、不再字面化，并经工具处理器装饰工具展示事件（core/crates/runtime/application/src/services/ChatServiceCore.rs:1208）。
-`messageTransformRevisionFlow` 暴露消息变换处理器的修订号流（core/crates/runtime/application/src/services/ChatServiceCore.rs:1216）。
-`deleteChatHistory` 删除会话前先取消破坏性变更中的消息生成并删除待发队列（core/crates/runtime/application/src/services/ChatServiceCore.rs:1483）。
-`compactChat` 手动把当前聊天压缩为检查点，不论阈值是否达到（core/crates/runtime/application/src/services/ChatServiceCore.rs:1733）。
-`insertSummary` 仅在用户或 AI 消息处插入总结，其他发送者返回失败（core/crates/runtime/application/src/services/ChatServiceCore.rs:1714）。
-`updateMessage` 在持久化前先调用 `prepareChatForDestructiveMutation`，再经 `ToolPkgMessageTransformBridge` 对编辑后消息做 before_persist 变换，变换失败返回 false（core/crates/runtime/application/src/services/ChatServiceCore.rs:1568、core/crates/runtime/application/src/services/ChatServiceCore.rs:1609、core/crates/runtime/application/src/services/ChatServiceCore.rs:1624）；switch 环境切换消息经 `ChatEnvironment::editSwitch` 编辑（core/crates/runtime/application/src/services/ChatServiceCore.rs:1592）。
-`rollbackToMessage` 仅当目标消息是用户消息时回滚聊天到该消息（core/crates/runtime/application/src/services/ChatServiceCore.rs:2206）。
-`rewindAndResendMessage` 回滚用户消息后用编辑内容作为新回合重新发送（core/crates/runtime/application/src/services/ChatServiceCore.rs:2221）。
-`regenerateSingleAiMessage` 原地重新生成一条 AI 消息，保留周围聊天历史（core/crates/runtime/application/src/services/ChatServiceCore.rs:2241）。
-`handleAttachment` 委托 `ChatAttachmentTask` 按前缀分发粘贴文本与粘贴图片附件（core/crates/runtime/application/src/services/ChatServiceCore.rs:2313）。
+ChatServiceCore 的 `new` 按 `ChatSelectionMode` 先映射槽位：`FOLLOW_GLOBAL` 用 `ChatRuntimeSlot::MAIN`，`LOCAL_ONLY` 用 `ChatRuntimeSlot::FLOATING`（core/crates/runtime/application/src/services/ChatServiceCore.rs:457）；再按槽位决定 `chatInputRuntime`：MAIN 用 `ChatRuntime::Main`，FLOATING 用 `ChatRuntime::Floating`，DETACHED 为 None（core/crates/runtime/application/src/services/ChatServiceCore.rs:484）。
+`initializeDelegates` 只新建 MessageCoordinationDelegate；`ChatHistoryDelegate` 与 `MessageProcessingDelegate` 已在 `new` 构造时创建（core/crates/runtime/application/src/services/ChatServiceCore.rs:633、core/crates/runtime/application/src/services/ChatServiceCore.rs:493）。
+`initializeChatConfiguration` 成功恢复持久化历史后只初始化一次，失败不缓存、下次调用可重试（core/crates/runtime/application/src/services/ChatServiceCore.rs:647）。
+initializeChatConfiguration 成功后置 `initialized` 为 true（core/crates/runtime/application/src/services/ChatServiceCore.rs:657）。
+`newEnhancedAiServiceForChat` 按 chatId 返回独立的 `EnhancedAIService` 实例并缓存（core/crates/runtime/application/src/services/ChatServiceCore.rs:616）。
+`sendUserMessage` 是带 `operit_core_route` 的公开发送入口，binding 为 `chatIdOverride`（core/crates/runtime/application/src/services/ChatServiceCore.rs:800）。
+sendUserMessage 转交给 `startUserMessage` 执行（core/crates/runtime/application/src/services/ChatServiceCore.rs:812）。
+`sendUserMessageStream` 要求显式空提交块加 EOF，中断上传不得把已收前缀变成聊天消息（core/crates/runtime/application/src/services/ChatServiceCore.rs:820）。
+sendUserMessageStream 先经 `chat_input_stream::receive` 收齐流式文本，再由捕获的 starter 执行发送管线（core/crates/runtime/application/src/services/ChatServiceCore.rs:839）。
+`startUserMessage` 要求 admittedLease、deferSequenceCompletion、nativeExecutionId 三者一致，否则返回错误（core/crates/runtime/application/src/services/ChatServiceCore.rs:846）。
+`startUserMessage` 先经 `captureUserMessageStarter` 捕获共享聊天状态与起始选择，后台 `MessageCoordinationDelegate` 由 `forBackgroundWork` 从 `messageProcessingDelegate` 的克隆共享 `tokenStatisticsDelegate`，再由 starter 执行发送管线（core/crates/runtime/application/src/services/ChatServiceCore.rs:846、core/crates/runtime/application/src/services/ChatServiceCore.rs:869、core/crates/runtime/application/src/services/ChatServiceCore.rs:880、core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:129）。
+startUserMessage 在提交前先派发 `CHAT_INPUT_EVENT_SUBMIT_REQUESTED` 钩子（core/crates/runtime/application/src/services/ChatServiceCore.rs:402）。
+提交钩子返回 `BLOCK` 或 `CONSUME` 时本轮不进入生成，`CONSUME` 对应 outcome `Consumed`，`BLOCK` 对应 outcome Blocked（core/crates/runtime/application/src/services/ChatServiceCore.rs:412）。
+提交钩子返回 `REPLACE` 或 `ALLOW` 时继续执行，`REPLACE` 用决策文本替换原消息文本（core/crates/runtime/application/src/services/ChatServiceCore.rs:421）。
+startUserMessage 在 SUBMIT_REQUESTED 之后还派发 `CHAT_INPUT_EVENT_SUBMITTED` 钩子（core/crates/runtime/application/src/services/ChatServiceCore.rs:435）。
+`generateLocalLlm` 只在 Binding 归属节点做模型推理，对话与工具走各自的路由（core/crates/runtime/application/src/services/ChatServiceCore.rs:546）。
+`resume` 在已拥有聊天的 CoreNode 上恢复指定聊天的 AI 回合，不改变当前选定聊天（core/crates/runtime/application/src/services/ChatServiceCore.rs:947）。
+`resumeFromRouteContext` 用路由变更携带的 `CoreRouteResumeContext` 恢复目标聊天（core/crates/runtime/application/src/services/ChatServiceCore.rs:998）。
+`beforeChangeRoute` 在路由变更前开启执行租约并立即释放以校验执行归属（core/crates/runtime/application/src/services/ChatServiceCore.rs:1065）。
+afterChangeRoute 把恢复交给 `resumeFromRouteContext`（core/crates/runtime/application/src/services/ChatServiceCore.rs:1089，恢复入口 core/crates/runtime/application/src/services/ChatServiceCore.rs:998）。
+`cancelMessage` 取消指定聊天的消息生成，persistTurn 为真时提交已生成的部分消息（core/crates/runtime/application/src/services/ChatServiceCore.rs:1107、core/crates/runtime/application/src/services/ChatServiceCore.rs:1094）。
+`steerMessage` 新增 `attachments` 与 `fromQueue` 参数，在不取消当前模型或工具回合的前提下引导进行中的逻辑回合，非队列来源时消费输入框中对应的草稿附件（core/crates/runtime/application/src/services/ChatServiceCore.rs:1123）。
+`enqueuePendingQueueMessage` 向指定聊天的待发消息队列追加一条消息并消费对应的草稿附件，被阻塞的队列恢复为就绪，聊天未在处理时调度自动发送（core/crates/runtime/application/src/services/ChatServiceCore.rs:1148）。
+`takeNextPendingQueueMessageIfReady` 已改为私有方法，仅当聊天未在处理、队列归属本槽位且投递状态为就绪时取出下一条排队消息并置为提交中（core/crates/runtime/application/src/services/ChatServiceCore.rs:1222）。
+`restorePendingQueueMessage` 把被拒绝的排队消息插回所属聊天队列头部（core/crates/runtime/application/src/services/ChatServiceCore.rs:1281）。
+`setPendingQueueExpanded` 更新指定聊天待发消息队列在界面上的展开状态（core/crates/runtime/application/src/services/ChatServiceCore.rs:1293）。
+`chatConfiguration` 只解析通用展示身份、有序参与者与插件初始化数据（core/crates/runtime/application/src/services/ChatServiceCore.rs:1451）。
+`chatConfigurationForMessage` 按消息的配置归属解析模型与语音回放用的消息作者（core/crates/runtime/application/src/services/ChatServiceCore.rs:1481）。
+`chatConfigurationForParticipant` 精确解析指定执行参与者，解析出的 profile 与请求不一致且归属不是 MODEL_CONFIGURATION_OWNER 时返回错误（core/crates/runtime/application/src/services/ChatServiceCore.rs:1525）。
+`projectMessagesForDisplay` 对客户端消息快照做一次深度查询并经消息变换桥批量投影显示（core/crates/runtime/application/src/services/ChatServiceCore.rs:1323）。
+`splitMarkdownContent` 经 `MarkdownRenderEventStream::fromContent` 把 Markdown 内容拆成渲染事件，XML-like 文本走 XML 分发、不再字面化，并经工具处理器装饰工具展示事件（core/crates/runtime/application/src/services/ChatServiceCore.rs:1301）。
+`messageTransformRevisionFlow` 暴露消息变换处理器的修订号流（core/crates/runtime/application/src/services/ChatServiceCore.rs:1309）。
+`deleteChatHistory` 删除会话前先取消破坏性变更中的消息生成并删除待发队列（core/crates/runtime/application/src/services/ChatServiceCore.rs:1576）。
+`compactChat` 手动把当前聊天压缩为检查点，不论阈值是否达到（core/crates/runtime/application/src/services/ChatServiceCore.rs:1830）。
+`insertSummary` 仅在用户或 AI 消息处插入总结，其他发送者返回失败（core/crates/runtime/application/src/services/ChatServiceCore.rs:1811）。
+`updateMessage` 在持久化前先调用 `prepareChatForDestructiveMutation`，再经 `ToolPkgMessageTransformBridge` 对编辑后消息做 before_persist 变换，变换失败返回 false（core/crates/runtime/application/src/services/ChatServiceCore.rs:1661、core/crates/runtime/application/src/services/ChatServiceCore.rs:1706、core/crates/runtime/application/src/services/ChatServiceCore.rs:1721）；switch 环境切换消息经 `ChatEnvironment::editSwitch` 编辑（core/crates/runtime/application/src/services/ChatServiceCore.rs:1689）。
+`rollbackToMessage` 仅当目标消息是用户消息时回滚聊天到该消息，工作区文件快照不可用时不再阻断回滚（core/crates/runtime/application/src/services/ChatServiceCore.rs:2301）。
+`rewindAndResendMessage` 回滚用户消息后用编辑内容作为新回合重新发送（core/crates/runtime/application/src/services/ChatServiceCore.rs:2316）。
+`regenerateSingleAiMessage` 原地重新生成一条 AI 消息，保留周围聊天历史（core/crates/runtime/application/src/services/ChatServiceCore.rs:2336）。
+`handleAttachment` 委托 `ChatAttachmentTask` 按前缀分发粘贴文本与粘贴图片附件（core/crates/runtime/application/src/services/ChatServiceCore.rs:2408）。
 handleAttachment 经 ChatAttachmentTask 收到 `screen_capture`、`notifications_capture`、location_capture 时分别做屏幕 OCR、通知与位置捕获（core/crates/runtime/application/src/services/ChatAttachmentTask.rs:99、core/crates/runtime/application/src/services/ChatAttachmentTask.rs:103）。
 handleAttachment 用 `PACKAGE_ATTACHMENT_PREFIX` 与 `WORKSPACE_MENTION_ATTACHMENT_PREFIX` 分发包附件与工作区引用附件（core/crates/runtime/application/src/services/ChatAttachmentTask.rs:111、core/crates/runtime/application/src/services/ChatAttachmentTask.rs:115）。
-`chatAvailablePlugins` 只列出已启用且包名不超过 108 字符的插件容器（core/crates/runtime/application/src/services/ChatServiceCore.rs:2734）。
-chatAvailablePlugins 的 items 用 `take(6)` 截取，每页返回 6 个插件（core/crates/runtime/application/src/services/ChatServiceCore.rs:2748）。
-chatPluginDetails 的 tools 用 `take(3)` 截取，每页返回 3 个工具名（core/crates/runtime/application/src/services/ChatServiceCore.rs:2779）。
-`chatPluginStatus` 只运行插件自有的诊断导出，不做只读模块存在检查（core/crates/runtime/application/src/services/ChatServiceCore.rs:2787）。
-chatPluginStatus 的 `testKind` 缺省为 `connection`，对应 `test_connection`；`tool` 对应 `test_tool_call`（core/crates/runtime/application/src/services/ChatServiceCore.rs:2801）。
-`chatMessagesWindowFlow` 按消息索引分页显示窗口，不传输完整历史或工具负载（core/crates/runtime/application/src/services/ChatServiceCore.rs:2584）。
-`chatMessagesWindowFlow` 向前翻页时一次加载 14 条消息（core/crates/runtime/application/src/services/ChatServiceCore.rs:2584）。
-chatImagePreviewChunk 先校验图片归属再返回图像预览分块，格式仅支持 `rgb565le`（core/crates/runtime/application/src/services/ChatServiceCore.rs:2617）。
-`authorizeChatImage` 仅当图片 id 被本聊天的消息引用且长度不超过 80 字符时才授权（core/crates/runtime/application/src/services/ChatServiceCore.rs:3577）。
-`localChatMessagesFlow` 返回本地 Core 上指定聊天的消息流；打开时若该聊天有进行中的显示流，会把活动流补挂到未完成、选中版本一致且尚无 contentStream 的占位消息上，晚到观察者也能看到实时回复（core/crates/runtime/application/src/services/ChatServiceCore.rs:3064）。
-localChatStateFlow 用 `combine5` 合并执行状态、显示窗口状态、文件上下文、待发队列与工具权限请求五路流（core/crates/runtime/application/src/services/ChatServiceCore.rs:3133）。
+`chatAvailablePlugins` 只列出已启用且包名不超过 108 字符的插件容器（core/crates/runtime/application/src/services/ChatServiceCore.rs:2829）。
+chatAvailablePlugins 的 items 用 `take(6)` 截取，每页返回 6 个插件（core/crates/runtime/application/src/services/ChatServiceCore.rs:2843）。
+chatPluginDetails 的 tools 用 `take(3)` 截取，每页返回 3 个工具名（core/crates/runtime/application/src/services/ChatServiceCore.rs:2874）。
+`chatPluginStatus` 只运行插件自有的诊断导出，不做只读模块存在检查（core/crates/runtime/application/src/services/ChatServiceCore.rs:2882）。
+chatPluginStatus 的 `testKind` 缺省为 `connection`，对应 `test_connection`；`tool` 对应 `test_tool_call`（core/crates/runtime/application/src/services/ChatServiceCore.rs:2896）。
+`chatMessagesWindowFlow` 按消息索引分页显示窗口，不传输完整历史或工具负载（core/crates/runtime/application/src/services/ChatServiceCore.rs:2679）。
+`chatMessagesWindowFlow` 向前翻页时一次加载 14 条消息（core/crates/runtime/application/src/services/ChatServiceCore.rs:2679）。
+chatImagePreviewChunk 先校验图片归属再返回图像预览分块，格式仅支持 `rgb565le`（core/crates/runtime/application/src/services/ChatServiceCore.rs:2712）。
+`authorizeChatImage` 仅当图片 id 被本聊天的消息引用且长度不超过 80 字符时才授权（core/crates/runtime/application/src/services/ChatServiceCore.rs:3674）。
+`localChatMessagesFlow` 返回本地 Core 上指定聊天的消息流；打开时若该聊天有进行中的显示流，会把活动流补挂到未完成、选中版本一致且尚无 contentStream 的占位消息上，晚到观察者也能看到实时回复（core/crates/runtime/application/src/services/ChatServiceCore.rs:3159）。
+localChatStateFlow 用 `combine5` 合并执行状态、显示窗口状态、文件上下文、待发队列与工具权限请求五路流（core/crates/runtime/application/src/services/ChatServiceCore.rs:3229）。
 `ChatConfigurationApi` 的 `ready` 加载可选插件后端，不把插件就绪作为聊天前提（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:84）。
 `extensionOwner` 无插件时返回 `MODEL_CONFIGURATION_OWNER`，有插件时返回插件归属（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:117）。
 `pluginConfiguration` 以 CONFIGURATION_TIMEOUT_MILLIS 为限调用插件公开 API，失败后禁用插件并回退（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:124）。
@@ -116,10 +116,10 @@ modelProfile 生成的参与者 `toolAccess` 关闭，内置工具、包、技�
 `selectChatConfigurationOwner` 拒绝插件注册冒用 `MODEL_CONFIGURATION_OWNER`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:431）。
 `validateModelExecutionData` 要求 `schemaVersion` 为 1、`contextKey` 与 profile id 均为 `model:chat`、名称等于模型绑定模型 id、单一参与者、resources 与三段提示词均为空（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:459）。
 `validateNativeModelExecutionData` 还要求 `participantId` 与保存的 profile id 一致（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:471）。
-RuntimeProviderSupport::generateLocalLlm 经 `LocalLlmService` 做本地推理，`bindingKey` 为空时先调用 `ensureLocalLlmBinding`，并把可选的 onToken 回调透传给本地推理（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:566）。
-注：RuntimeProviderSupport 的 dataDir 接口已删除；`modelBindingForFunction`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:690）、`resolvedModelConfig`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:728）、`providerProfile`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:772）三函数改用运行时存储宿主的配置管理器，不再接收 rootDir 参数。
-RuntimeProviderSupport::resolveChatConfiguration 在异步任务中经 `ChatConfigurationApi` 解析持久化聊天上下文，调度器取自工具处理器上下文、缺失时返回错误（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:648、core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:658）。
-RuntimeProviderSupport 的 `loadCodexTokens` 返回保存的 ChatGPT Codex 会话，未保存时返回错误（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:750）。
+RuntimeProviderSupport::generateLocalLlm 经 `LocalLlmService` 做本地推理，`bindingKey` 为空时先调用 `ensureLocalLlmBinding`，并把可选的 onToken 回调透传给本地推理；调用方停止收集本地响应时丢弃已路由的推理工作（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:567）。
+注：RuntimeProviderSupport 的 dataDir 接口已删除；`modelBindingForFunction`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:694）、`resolvedModelConfig`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:732）、`providerProfile`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:776）三函数改用运行时存储宿主的配置管理器，不再接收 rootDir 参数。
+RuntimeProviderSupport::resolveChatConfiguration 在异步任务中经 `ChatConfigurationApi` 解析持久化聊天上下文，调度器取自工具处理器上下文、缺失时返回错误（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:652、core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:662）。
+RuntimeProviderSupport 的 `loadCodexTokens` 返回保存的 ChatGPT Codex 会话，未保存时返回错误（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:754）。
 `bindRuntimeServices` 绑定工具处理器与 provider 运行时上下文，重复绑定返回错误（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:198）。
 `bindChatHistoryManager` 捕获与聊天 delegate 共享的规范记录管理器，重复绑定返回错误（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:223）。
 `bindDeviceToolRuntime` 安装设备工具运行时，重复初始化返回错误（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:365）。
@@ -141,7 +141,7 @@ speakSpeech 经 TtsPlaybackService 的 `speakConfigured` 异步播放，播放�
 `openPluginChatMessage` 准入恰好一次已认证发送并拥有其生成、最终收据与清理（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:981）。
 `requestPluginChatCancellation` 同步捕获归属以便排队取消不指向后续执行（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1024）。
 `sendChatMessage` 在 Holder 之外调用权威提交钩子，只等待发起回合的实际提交收据（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1049）。
-`callChatModel` 直接调用配置的功能模型，不记入聊天历史；对 provider 恒开启流式，`request.snapshots` 为 Some 时才向调用方发布合并后的可见 Markdown 文本快照，快照只控制交付、不控制 provider 流式（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1112）（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1187）。
+`callChatModel` 直接调用配置的功能模型，不记入聊天历史；对 provider 恒开启流式，`request.snapshots` 为 Some 时才向调用方发布合并后的可见 Markdown 文本快照，快照只控制交付、不控制 provider 流式；采样选项须经归属交互范围审批后才应用到模型参数（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1112）（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1192）。
 RuntimeTerminalService 的 `getInstance` 要求 `TerminalHost` 已配置，否则 panic（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:246）。
 `startTerminalPty` 返回 Future，在宿主阻塞池上启动 PTY 终端会话并挂接输出流，启动期间不持有 Core proxy 锁（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:545）。
 startTerminalPty 在 `enterTerminalDirectory` 失败时关闭已建会话并返回错误（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:634）。
@@ -158,27 +158,27 @@ poll_terminal_pty_output 已删除；宿主在 EOF 前排空最后到达的字�
 
 ## 关键符号
 
-- `ChatServiceCore` — 聊天回合的执行入口（core/crates/runtime/application/src/services/ChatServiceCore.rs:255）
-- `ChatState` — 一次聊天运行时的状态快照（core/crates/runtime/application/src/services/ChatServiceCore.rs:195）
-- `ChatInputMenuSettings` — 输入框行为设置（core/crates/runtime/application/src/services/ChatServiceCore.rs:130）
-- `ChatInputMenuSummary` — 输入框摘要：窗口大小与 token 计数（core/crates/runtime/application/src/services/ChatServiceCore.rs:140）
-- `ChatPluginPage` — 插件列表一页（core/crates/runtime/application/src/services/ChatServiceCore.rs:168）
-- `ChatPluginDetails` — 一个插件的有界详情（core/crates/runtime/application/src/services/ChatServiceCore.rs:175）
-- `PendingChatQueueState` — 一次聊天的待发消息队列状态（core/crates/runtime/application/src/services/ChatServiceCore.rs:214）
-- `PendingChatQueueStore` — 在各聊天 surface 间共享待发消息队列（core/crates/runtime/application/src/services/ChatServiceCore.rs:237）
-- `ChatServiceUiBridge` — 聊天服务 UI 桥 trait，当前实现为空桥（core/crates/runtime/application/src/services/ChatServiceCore.rs:97）
-- `EmptyChatServiceUiBridge` — 空的 UI 桥实现（core/crates/runtime/application/src/services/ChatServiceCore.rs:99）
-- `sendUserMessage` — 公开发送入口（core/crates/runtime/application/src/services/ChatServiceCore.rs:738）
-- `startUserMessage` — 内部发送管线：钩子、队列、delegate（core/crates/runtime/application/src/services/ChatServiceCore.rs:784）
-- `captureUserMessageStarter` — 捕获共享聊天状态与起始选择，供发送管线在后台执行（core/crates/runtime/application/src/services/ChatServiceCore.rs:807）
-- `recordOnlySequenceInput` — 只提交原始输入的序列入口（core/crates/runtime/application/src/services/ChatServiceCore.rs:828）
-- `finishNativeChatSequence` — 校验收据后发布序列级完成（core/crates/runtime/application/src/services/ChatServiceCore.rs:864）
-- `chatConfiguration` — 解析通用展示配置（core/crates/runtime/application/src/services/ChatServiceCore.rs:1358）
-- `chatConfigurationForMessage` — 按消息归属解析消息作者配置（core/crates/runtime/application/src/services/ChatServiceCore.rs:1388）
-- `chatConfigurationForParticipant` — 精确解析指定执行参与者（core/crates/runtime/application/src/services/ChatServiceCore.rs:1432）
-- `projectMessagesForDisplay` — 对客户端消息快照做消息变换投影（core/crates/runtime/application/src/services/ChatServiceCore.rs:1230）
-- `projectMessageForDisplay` — 投影单条客户端消息（core/crates/runtime/application/src/services/ChatServiceCore.rs:1222）
-- `messageTransformRevisionFlow` — 消息变换处理器修订号流（core/crates/runtime/application/src/services/ChatServiceCore.rs:1216）
+- `ChatServiceCore` — 聊天回合的执行入口（core/crates/runtime/application/src/services/ChatServiceCore.rs:318）
+- `ChatState` — 一次聊天运行时的状态快照（core/crates/runtime/application/src/services/ChatServiceCore.rs:198）
+- `ChatInputMenuSettings` — 输入框行为设置（core/crates/runtime/application/src/services/ChatServiceCore.rs:133）
+- `ChatInputMenuSummary` — 输入框摘要：窗口大小与 token 计数（core/crates/runtime/application/src/services/ChatServiceCore.rs:143）
+- `ChatPluginPage` — 插件列表一页（core/crates/runtime/application/src/services/ChatServiceCore.rs:171）
+- `ChatPluginDetails` — 一个插件的有界详情（core/crates/runtime/application/src/services/ChatServiceCore.rs:178）
+- `PendingChatQueueState` — 一次聊天的待发消息队列状态（core/crates/runtime/application/src/services/ChatServiceCore.rs:219）
+- `PendingChatQueueStore` — 在各聊天 surface 间共享待发消息队列（core/crates/runtime/application/src/services/ChatServiceCore.rs:251）
+- `ChatServiceUiBridge` — 聊天服务 UI 桥 trait，当前实现为空桥（core/crates/runtime/application/src/services/ChatServiceCore.rs:100）
+- `EmptyChatServiceUiBridge` — 空的 UI 桥实现（core/crates/runtime/application/src/services/ChatServiceCore.rs:102）
+- `sendUserMessage` — 公开发送入口（core/crates/runtime/application/src/services/ChatServiceCore.rs:800）
+- `startUserMessage` — 内部发送管线：钩子、队列、delegate（core/crates/runtime/application/src/services/ChatServiceCore.rs:846）
+- `captureUserMessageStarter` — 捕获共享聊天状态与起始选择，供发送管线在后台执行（core/crates/runtime/application/src/services/ChatServiceCore.rs:869）
+- `recordOnlySequenceInput` — 只提交原始输入的序列入口（core/crates/runtime/application/src/services/ChatServiceCore.rs:889）
+- `finishNativeChatSequence` — 校验收据后发布序列级完成（core/crates/runtime/application/src/services/ChatServiceCore.rs:925）
+- `chatConfiguration` — 解析通用展示配置（core/crates/runtime/application/src/services/ChatServiceCore.rs:1451）
+- `chatConfigurationForMessage` — 按消息归属解析消息作者配置（core/crates/runtime/application/src/services/ChatServiceCore.rs:1481）
+- `chatConfigurationForParticipant` — 精确解析指定执行参与者（core/crates/runtime/application/src/services/ChatServiceCore.rs:1525）
+- `projectMessagesForDisplay` — 对客户端消息快照做消息变换投影（core/crates/runtime/application/src/services/ChatServiceCore.rs:1323）
+- `projectMessageForDisplay` — 投影单条客户端消息（core/crates/runtime/application/src/services/ChatServiceCore.rs:1315）
+- `messageTransformRevisionFlow` — 消息变换处理器修订号流（core/crates/runtime/application/src/services/ChatServiceCore.rs:1309）
 - `ProviderRuntimeSupportService` — 创建 provider 运行时服务的工厂（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:32）
 - `MODEL_CONFIGURATION_OWNER` — 内置模型会话归属常量（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:64）
 - `ChatConfigurationApi` — 聊天配置解析入口（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:75）
@@ -210,29 +210,29 @@ poll_terminal_pty_output 已删除；宿主在 EOF 前排空最后到达的字�
 - `RuntimeTerminalPtyOutputStream` — 暴露 PTY 输出给 Kotlin 风格收集器的流包装（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:111）
 - `startTerminalPty` — 启动 PTY 终端会话（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:545）
 - `terminalPtyOutput` — 返回 PTY 会话的共享输出流（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:651）
-- `getMimeTypeFromPath` — 按扩展名返回 MIME 类型（core/crates/runtime/application/src/services/ChatServiceCore.rs:3500）
-- `authorizeChatImage` — 校验图片归属后授权预览（core/crates/runtime/application/src/services/ChatServiceCore.rs:3577）
+- `getMimeTypeFromPath` — 按扩展名返回 MIME 类型（core/crates/runtime/application/src/services/ChatServiceCore.rs:3597）
+- `authorizeChatImage` — 校验图片归属后授权预览（core/crates/runtime/application/src/services/ChatServiceCore.rs:3674）
 
 ## 调用链
 
-1. 用户发消息 → `sendUserMessage` → startUserMessage（core/crates/runtime/application/src/services/ChatServiceCore.rs:738）。
-2. startUserMessage 派发 `CHAT_INPUT_EVENT_SUBMIT_REQUESTED` 钩子：BLOCK/CONSUME 拦截本轮，REPLACE/ALLOW 继续执行（core/crates/runtime/application/src/services/ChatServiceCore.rs:339）。
-3. startUserMessage 再派发 `CHAT_INPUT_EVENT_SUBMITTED` 钩子，然后把回合交给 MessageCoordinationDelegate（core/crates/runtime/application/src/services/ChatServiceCore.rs:372）。
-4. 协调 delegate 用按 chatId 缓存的 `EnhancedAIService` 跑模型与工具回合（core/crates/runtime/application/src/services/ChatServiceCore.rs:554）；收据经 `finishNativeChatSequence` 校验后发布（core/crates/runtime/application/src/services/ChatServiceCore.rs:864）。
+1. 用户发消息 → `sendUserMessage` → startUserMessage（core/crates/runtime/application/src/services/ChatServiceCore.rs:800）。
+2. startUserMessage 派发 `CHAT_INPUT_EVENT_SUBMIT_REQUESTED` 钩子：BLOCK/CONSUME 拦截本轮，REPLACE/ALLOW 继续执行（core/crates/runtime/application/src/services/ChatServiceCore.rs:402）。
+3. startUserMessage 再派发 `CHAT_INPUT_EVENT_SUBMITTED` 钩子，然后把回合交给 MessageCoordinationDelegate（core/crates/runtime/application/src/services/ChatServiceCore.rs:435）。
+4. 协调 delegate 用按 chatId 缓存的 `EnhancedAIService` 跑模型与工具回合（core/crates/runtime/application/src/services/ChatServiceCore.rs:616）；收据经 `finishNativeChatSequence` 校验后发布（core/crates/runtime/application/src/services/ChatServiceCore.rs:925）。
 5. 配置解析：`ChatConfigurationApi` 的 `ready`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:84）找公开 API 为 `chat.configuration.resolve`（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:96）的插件后端；有插件时走插件解析，失败或无插件时走原生模型路径。
 6. 原生模型路径：modelProfile 生成 id 为 `model:chat` 的参与者，`nativeModelExecution` 生成 `schemaVersion` 为 1 的执行数据（core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs:351）。
-7. 路由变更：`beforeChangeRoute` 开启并释放执行租约，afterChangeRoute 经 resumeFromRouteContext 在目标 Core 恢复（core/crates/runtime/application/src/services/ChatServiceCore.rs:1005）。
+7. 路由变更：`beforeChangeRoute` 开启并释放执行租约，afterChangeRoute 经 resumeFromRouteContext 在目标 Core 恢复（core/crates/runtime/application/src/services/ChatServiceCore.rs:1065）。
 8. 工具侧发送：RuntimeToolSupport 的 `sendChatMessage` 在 Holder 之外跑权威提交钩子，再调 ChatServiceCore::startUserMessage 并等待提交收据（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1049）。
 9. 插件发送：`openPluginChatMessage` 准入一次已认证发送，异步任务跑回合并做最终收据与租约清理（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:981）。
 10. 语音合成：`synthesizeSpeech` → TtsSynthesisService；朗读：speakSpeech → TtsPlaybackService；转录：transcribeSpeech → SttRecognitionService（core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:448）。
 11. 终端：`getInstance` 取宿主 `TerminalHost`（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:246），`startTerminalPty` 建会话并挂输出流（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:545）。
 12. 终端输入输出：`terminalPtyOutput` 读输出（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:651）、`writeTerminalPty` 写输入（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:663）。
 13. 终端退出：`pollTerminalPtyExit` 查退出码（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:695）、`closeTerminalPty` 关闭（core/crates/runtime/application/src/services/RuntimeTerminalService.rs:709）。
-14. 状态聚合：localChatStateFlow 用 `combine5` 合并执行状态、显示窗口状态、文件上下文、待发队列、工具权限请求，产出 ChatState（core/crates/runtime/application/src/services/ChatServiceCore.rs:3133）。
+14. 状态聚合：localChatStateFlow 用 `combine5` 合并执行状态、显示窗口状态、文件上下文、待发队列、工具权限请求，产出 ChatState（core/crates/runtime/application/src/services/ChatServiceCore.rs:3229）。
 
 ## 来源
 
-- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4422 行）
-- `core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs`（1149 行）
-- `core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs`（1541 行）
+- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4567 行）
+- `core/crates/runtime/application/src/services/ProviderRuntimeSupportService.rs`（1153 行）
+- `core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs`（1546 行）
 - `core/crates/runtime/application/src/services/RuntimeTerminalService.rs`（856 行）

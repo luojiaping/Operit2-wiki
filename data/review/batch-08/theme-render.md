@@ -23,12 +23,12 @@ date: 2026-11-11
 - `validate_true_type` — 对静态 TrueType 字体做表结构、校验和与字形轮廓检查。`core/crates/plugin/theme/src/media.rs:764`
 - `export_toolpkg_from_theme` — 导出主入口：校验草稿并生成确定性 Stored ZIP。`core/crates/plugin/theme/src/export.rs:44`
 - `export_toolpkg_from_theme_transfer` — 导出传输入口：元数据 JSON 与二进制媒体分开传输。`core/crates/plugin/theme/src/export.rs:227`
-- `normalize_draft` — 唯一给省略的创作 token 补版本化默认值的地方。`core/crates/plugin/theme/src/lib.rs:319`
-- `parse_theme` — 用 schema 校验、规范化并检查视觉关系。`core/crates/plugin/theme/src/lib.rs:302`
-- `check_theme_template_files` — 核对主题引用资产与 manifest 声明资产一致。`core/crates/plugin/theme/src/lib.rs:394`
+- `normalize_draft` — 唯一给省略的创作 token 补版本化默认值的地方。`core/crates/plugin/theme/src/lib.rs:320`
+- `parse_theme` — 用 schema 校验、规范化并检查视觉关系。`core/crates/plugin/theme/src/lib.rs:303`
+- `check_theme_template_files` — 核对主题引用资产与 manifest 声明资产一致。`core/crates/plugin/theme/src/lib.rs:395`
 - `ThemeMediaValidation` — 单个媒体文件的 L4 校验收据，不含资源字节。`core/crates/plugin/theme/src/media.rs:27`
-- `ThemeValidationReceipt` — 单个模板的确定性渲染证据。`core/crates/plugin/theme/src/lib.rs:171`
-- 主入口函数为 `export_toolpkg_from_theme`（导出）`core/crates/plugin/theme/src/export.rs:44`与 `validate_template`（模板全量校验）`core/crates/plugin/theme/src/lib.rs:439`。
+- `ThemeValidationReceipt` — 单个模板的确定性渲染证据。`core/crates/plugin/theme/src/lib.rs:172`
+- 主入口函数为 `export_toolpkg_from_theme`（导出）`core/crates/plugin/theme/src/export.rs:44`与 `validate_template`（模板全量校验）`core/crates/plugin/theme/src/lib.rs:440`。
 - 数据流向一句话：主题 JSON 与资产字节先过契约与 L4 校验，再由导出写成确定性 Stored ZIP。`core/crates/plugin/theme/src/export.rs:90`
 
 ## 核心机制
@@ -41,45 +41,45 @@ date: 2026-11-11
 - JSON 输入必须为 UTF-8。`core/crates/plugin/theme/src/json.rs:68`
 - json 的 `parse` 在字节数超过上限时拒绝输入。`core/crates/plugin/theme/src/json.rs:63`
 - json 的 `parse` 在反序列化后要求无多余尾随内容。`core/crates/plugin/theme/src/json.rs:62`
-- `parse_theme` 用 schema 校验、规范化并检查视觉关系。`core/crates/plugin/theme/src/lib.rs:302`
-- `normalize_draft` 是唯一给省略的创作 token 补版本化默认值的地方。`core/crates/plugin/theme/src/lib.rs:319`
-- `validate_palette` 用与模板相同的完整颜色契约校验 palette。`core/crates/plugin/theme/src/lib.rs:312`
-- `check_visual_relations` 要求用户气泡、AI 气泡、输入框图片的 slice 结束值至少比开始值大 0.01。`core/crates/plugin/theme/src/lib.rs:370`
-- 资源路径为空、超过 128 字符、非 ASCII 或超过 4 段时拒绝。`core/crates/plugin/theme/src/lib.rs:487`
-- 资源路径拒绝 con、prn、aux、nul、com1 至 com9、lpt1 至 lpt9 等 Windows 保留名。`core/crates/plugin/theme/src/lib.rs:503`
-- 资源路径拼写由固定正则表达式限定，只接受 manifest.json、theme.json、preview.png、assets/images/、assets/fonts/、licenses/ 下的登记拼写。`core/crates/plugin/theme/src/lib.rs:513`
-- 模板资源超过 24 个或字体超过 3 个时拒绝。`core/crates/plugin/theme/src/lib.rs:286`
-- 模板必须包含 theme.json 与 preview.png。`core/crates/plugin/theme/src/lib.rs:292`
-- `check_theme_template_files` 要求 theme.json 引用的资产集合等于 manifest 声明的资产集合。`core/crates/plugin/theme/src/lib.rs:394`
-- `ContractCheckedTheme` 只证明契约与文件集合，不作为媒体安全凭证、安装回执、官方徽章或 ZIP 校验证据。`core/crates/plugin/theme/src/lib.rs:145`
-- `canonical_bytes` 输出对象键已排序的紧凑 UTF-8 JSON。`core/crates/plugin/theme/src/lib.rs:109`
-- ThemeSpecV1 的 `sha256` 对 `canonical_bytes` 求 SHA-256。`core/crates/plugin/theme/src/lib.rs:116`
-- `asset_paths` 收集 background 与 chat 下的资产指针。`core/crates/plugin/theme/src/lib.rs:124`
-- `asset_paths` 收集 input 与 typography 下的资产指针。`core/crates/plugin/theme/src/lib.rs:121`
-- `asset_paths` 只收以 assets/ 开头的值。`core/crates/plugin/theme/src/lib.rs:121`
-- `metadata_for_path` 给 manifest.json 定 application/json 与 64 KiB 上限，给 theme.json 定 application/json 与 256 KiB 上限，给 preview.png 定 image/png 与 4 MiB 上限。`core/crates/plugin/theme/src/lib.rs:529`
-- `metadata_for_path` 给 assets/images/ 下的 png、jpg、jpeg 定 16 MiB 上限。`core/crates/plugin/theme/src/lib.rs:529`
-- `metadata_for_path` 给 assets/images/ 下的 svg 定 image/svg+xml 与 1 MiB 上限。`core/crates/plugin/theme/src/lib.rs:529`
-- `metadata_for_path` 给 assets/fonts/ 下的 ttf 定 font/ttf 与 32 MiB 上限。`core/crates/plugin/theme/src/lib.rs:529`
-- `metadata_for_path` 给 licenses/ 下的 txt 定 text/plain 与 128 KiB 上限。`core/crates/plugin/theme/src/lib.rs:529`
+- `parse_theme` 用 schema 校验、规范化并检查视觉关系。`core/crates/plugin/theme/src/lib.rs:303`
+- `normalize_draft` 是唯一给省略的创作 token 补版本化默认值的地方。`core/crates/plugin/theme/src/lib.rs:320`
+- `validate_palette` 用与模板相同的完整颜色契约校验 palette。`core/crates/plugin/theme/src/lib.rs:313`
+- `check_visual_relations` 要求用户气泡、AI 气泡、输入框图片的 slice 结束值至少比开始值大 0.01。`core/crates/plugin/theme/src/lib.rs:371`
+- 资源路径为空、超过 128 字符、非 ASCII 或超过 4 段时拒绝。`core/crates/plugin/theme/src/lib.rs:488`
+- 资源路径拒绝 con、prn、aux、nul、com1 至 com9、lpt1 至 lpt9 等 Windows 保留名。`core/crates/plugin/theme/src/lib.rs:504`
+- 资源路径拼写由固定正则表达式限定，只接受 manifest.json、theme.json、preview.png、assets/images/、assets/fonts/、licenses/ 下的登记拼写。`core/crates/plugin/theme/src/lib.rs:514`
+- 模板资源超过 24 个或字体超过 3 个时拒绝。`core/crates/plugin/theme/src/lib.rs:287`
+- 模板必须包含 theme.json 与 preview.png。`core/crates/plugin/theme/src/lib.rs:293`
+- `check_theme_template_files` 要求 theme.json 引用的资产集合等于 manifest 声明的资产集合。`core/crates/plugin/theme/src/lib.rs:395`
+- `ContractCheckedTheme` 只证明契约与文件集合，不作为媒体安全凭证、安装回执、官方徽章或 ZIP 校验证据。`core/crates/plugin/theme/src/lib.rs:146`
+- `canonical_bytes` 输出对象键已排序的紧凑 UTF-8 JSON。`core/crates/plugin/theme/src/lib.rs:110`
+- ThemeSpecV1 的 `sha256` 对 `canonical_bytes` 求 SHA-256。`core/crates/plugin/theme/src/lib.rs:117`
+- `asset_paths` 收集 background 与 chat 下的资产指针。`core/crates/plugin/theme/src/lib.rs:125`
+- `asset_paths` 收集 input 与 typography 下的资产指针。`core/crates/plugin/theme/src/lib.rs:122`
+- `asset_paths` 只收以 assets/ 开头的值。`core/crates/plugin/theme/src/lib.rs:122`
+- `metadata_for_path` 给 manifest.json 定 application/json 与 64 KiB 上限，给 theme.json 定 application/json 与 256 KiB 上限，给 preview.png 定 image/png 与 4 MiB 上限。`core/crates/plugin/theme/src/lib.rs:530`
+- `metadata_for_path` 给 assets/images/ 下的 png、jpg、jpeg 定 16 MiB 上限。`core/crates/plugin/theme/src/lib.rs:530`
+- `metadata_for_path` 给 assets/images/ 下的 svg 定 image/svg+xml 与 1 MiB 上限。`core/crates/plugin/theme/src/lib.rs:530`
+- `metadata_for_path` 给 assets/fonts/ 下的 ttf 定 font/ttf 与 32 MiB 上限。`core/crates/plugin/theme/src/lib.rs:530`
+- `metadata_for_path` 给 licenses/ 下的 txt 定 text/plain 与 128 KiB 上限。`core/crates/plugin/theme/src/lib.rs:530`
 
 ### 预算总表
 
-- 归档总字节上限 `MAX_ARCHIVE_BYTES` 为 64 MiB。`core/crates/plugin/theme/src/lib.rs:44`
-- 展开总字节上限 `MAX_EXPANDED_BYTES` 为 128 MiB。`core/crates/plugin/theme/src/lib.rs:45`
-- manifest 上限 `MAX_MANIFEST_BYTES` 为 64 KiB。`core/crates/plugin/theme/src/lib.rs:46`
-- 主题 JSON 上限 `MAX_THEME_BYTES` 为 256 KiB。`core/crates/plugin/theme/src/lib.rs:47`
-- 资源上限 `MAX_RESOURCES` 为 24，字体上限 `MAX_FONTS` 为 3。`core/crates/plugin/theme/src/lib.rs:48`
-- 单张图片上限 `MAX_IMAGE_BYTES` 为 16 MiB。`core/crates/plugin/theme/src/lib.rs:50`
-- SVG 上限 `MAX_SVG_BYTES` 为 1 MiB。`core/crates/plugin/theme/src/lib.rs:51`
-- 字体上限 `MAX_FONT_BYTES` 为 32 MiB。`core/crates/plugin/theme/src/lib.rs:52`
-- 协议文本上限 `MAX_LICENSE_BYTES` 为 128 KiB，预览图上限 `MAX_PREVIEW_BYTES` 为 4 MiB。`core/crates/plugin/theme/src/lib.rs:53`
-- 单图边长上限 `MAX_IMAGE_DIMENSION` 为 4096，单图像素上限 `MAX_IMAGE_PIXELS` 为 16,777,216。`core/crates/plugin/theme/src/lib.rs:55`
-- 像素总计上限 `MAX_TOTAL_IMAGE_PIXELS` 为 64,000,000。`core/crates/plugin/theme/src/lib.rs:57`
-- 预览图尺寸 `PREVIEW_WIDTH` 为 1280，`PREVIEW_HEIGHT` 为 800。`core/crates/plugin/theme/src/lib.rs:58`
-- 字体表上限 `MAX_FONT_TABLES` 为 64，字形上限 `MAX_FONT_GLYPHS` 为 65,535。`core/crates/plugin/theme/src/lib.rs:60`
-- `MAX_VALIDATOR_MEMORY_BYTES` 声明为 512 MiB，基线中无执行消费者，未接入校验器内存执行约束。`core/crates/plugin/theme/src/lib.rs:62`
-- `MAX_VALIDATOR_TASK_MILLIS` 声明为 15,000，Rust 侧无执行消费者。`core/crates/plugin/theme/src/lib.rs:63`
+- 归档总字节上限 `MAX_ARCHIVE_BYTES` 为 64 MiB。`core/crates/plugin/theme/src/lib.rs:45`
+- 展开总字节上限 `MAX_EXPANDED_BYTES` 为 128 MiB。`core/crates/plugin/theme/src/lib.rs:46`
+- manifest 上限 `MAX_MANIFEST_BYTES` 为 64 KiB。`core/crates/plugin/theme/src/lib.rs:47`
+- 主题 JSON 上限 `MAX_THEME_BYTES` 为 256 KiB。`core/crates/plugin/theme/src/lib.rs:48`
+- 资源上限 `MAX_RESOURCES` 为 24，字体上限 `MAX_FONTS` 为 3。`core/crates/plugin/theme/src/lib.rs:49`
+- 单张图片上限 `MAX_IMAGE_BYTES` 为 16 MiB。`core/crates/plugin/theme/src/lib.rs:51`
+- SVG 上限 `MAX_SVG_BYTES` 为 1 MiB。`core/crates/plugin/theme/src/lib.rs:52`
+- 字体上限 `MAX_FONT_BYTES` 为 32 MiB。`core/crates/plugin/theme/src/lib.rs:53`
+- 协议文本上限 `MAX_LICENSE_BYTES` 为 128 KiB，预览图上限 `MAX_PREVIEW_BYTES` 为 4 MiB。`core/crates/plugin/theme/src/lib.rs:54`
+- 单图边长上限 `MAX_IMAGE_DIMENSION` 为 4096，单图像素上限 `MAX_IMAGE_PIXELS` 为 16,777,216。`core/crates/plugin/theme/src/lib.rs:56`
+- 像素总计上限 `MAX_TOTAL_IMAGE_PIXELS` 为 64,000,000。`core/crates/plugin/theme/src/lib.rs:58`
+- 预览图尺寸 `PREVIEW_WIDTH` 为 1280，`PREVIEW_HEIGHT` 为 800。`core/crates/plugin/theme/src/lib.rs:59`
+- 字体表上限 `MAX_FONT_TABLES` 为 64，字形上限 `MAX_FONT_GLYPHS` 为 65,535。`core/crates/plugin/theme/src/lib.rs:61`
+- `MAX_VALIDATOR_MEMORY_BYTES` 声明为 512 MiB，基线中无执行消费者，未接入校验器内存执行约束。`core/crates/plugin/theme/src/lib.rs:63`
+- `MAX_VALIDATOR_TASK_MILLIS` 声明为 15,000，Rust 侧无执行消费者。`core/crates/plugin/theme/src/lib.rs:64`
 - Worker 契约任务由 `MAX_TASK_MILLIS` 计时，超时关闭通道。`tools/apps/external/theme-studio/preview/web/theme_contract_client.js:3`
 
 ### 图片校验
@@ -150,7 +150,7 @@ date: 2026-11-11
 ### 导出为二进制
 
 - `export_toolpkg_from_theme` 先 `normalize_draft` 再 `validate_export_metadata`。`core/crates/plugin/theme/src/export.rs:44`
-- 导出在写 ZIP 前先跑 `check_theme_template_files`，且文件总字节超过 64 MiB 时拒绝。`core/crates/plugin/theme/src/lib.rs:394`
+- 导出在写 ZIP 前先跑 `check_theme_template_files`，且文件总字节超过 64 MiB 时拒绝。`core/crates/plugin/theme/src/lib.rs:395`
 - 导出 ZIP 用 Stored 压缩、固定 DOS 时间戳 1980-01-01 00:00:00 与 Unix 权限 0o100644。`core/crates/plugin/theme/src/export.rs:72`
 - 导出 ZIP 按 manifest.json、theme.json、preview.png、assets/、licenses/ 的顺序写条目。`core/crates/plugin/theme/src/export.rs:78`
 - 导出在返回前用 `validate_toolpkg_theme_templates` 对生成的归档字节做完整自检。`core/crates/plugin/theme/src/export.rs:90`
@@ -167,47 +167,47 @@ date: 2026-11-11
 
 ## 关键符号
 
-- `ThemeSpecV1` `core/crates/plugin/theme/src/lib.rs:96` — 校验后的主题视觉定义，`canonical_bytes` 输出对象键已排序的紧凑 UTF-8 JSON。`core/crates/plugin/theme/src/lib.rs:109`
-- ThemeSpecV1 的 `sha256` — 对 `canonical_bytes` 求 SHA-256。`core/crates/plugin/theme/src/lib.rs:116`
+- `ThemeSpecV1` `core/crates/plugin/theme/src/lib.rs:97` — 校验后的主题视觉定义，`canonical_bytes` 输出对象键已排序的紧凑 UTF-8 JSON。`core/crates/plugin/theme/src/lib.rs:110`
+- ThemeSpecV1 的 `sha256` — 对 `canonical_bytes` 求 SHA-256。`core/crates/plugin/theme/src/lib.rs:117`
 - `ThemeMediaValidation` — 单个媒体文件的 L4 校验收据，不含资源字节。`core/crates/plugin/theme/src/media.rs:27`
-- `ThemeValidationReceipt` — 单个模板的确定性渲染证据，validator_version 为 1。`core/crates/plugin/theme/src/lib.rs:171`
-- `ThemeValidationReceipt` 的 trust 字段为 Untrusted。`core/crates/plugin/theme/src/lib.rs:171`
-- 校验收据逐文件记录 path、字节数与 SHA-256。`core/crates/plugin/theme/src/lib.rs:460`
-- `ThemeTemplateTrust` — 只有 `Untrusted` 一个变体。`core/crates/plugin/theme/src/lib.rs:188`
-- `ContractCheckedTheme` — 只证明契约与文件集合的中间结果。`core/crates/plugin/theme/src/lib.rs:145`
-- `parse_theme` — 用 schema 校验、规范化并检查视觉关系。`core/crates/plugin/theme/src/lib.rs:302`
-- `normalize_draft` — 唯一给省略的创作 token 补版本化默认值的地方。`core/crates/plugin/theme/src/lib.rs:319`
-- `validate_palette` — 用与模板相同的完整颜色契约校验 palette。`core/crates/plugin/theme/src/lib.rs:312`
-- `check_visual_relations` — 要求三处图片的 slice 结束值至少比开始值大 0.01。`core/crates/plugin/theme/src/lib.rs:370`
-- `check_theme_template_files` — 要求 theme.json 引用的资产集合等于 manifest 声明的资产集合。`core/crates/plugin/theme/src/lib.rs:394`
-- `validate_template` — 先跑 `validate_media_files` `core/crates/plugin/theme/src/media.rs:65`再跑 `validate_bubble_pixels` `core/crates/plugin/theme/src/media.rs:902`，出具校验收据。`core/crates/plugin/theme/src/lib.rs:439`
+- `ThemeValidationReceipt` — 单个模板的确定性渲染证据，validator_version 为 1。`core/crates/plugin/theme/src/lib.rs:172`
+- `ThemeValidationReceipt` 的 trust 字段为 Untrusted。`core/crates/plugin/theme/src/lib.rs:172`
+- 校验收据逐文件记录 path、字节数与 SHA-256。`core/crates/plugin/theme/src/lib.rs:461`
+- `ThemeTemplateTrust` — 只有 `Untrusted` 一个变体。`core/crates/plugin/theme/src/lib.rs:189`
+- `ContractCheckedTheme` — 只证明契约与文件集合的中间结果。`core/crates/plugin/theme/src/lib.rs:146`
+- `parse_theme` — 用 schema 校验、规范化并检查视觉关系。`core/crates/plugin/theme/src/lib.rs:303`
+- `normalize_draft` — 唯一给省略的创作 token 补版本化默认值的地方。`core/crates/plugin/theme/src/lib.rs:320`
+- `validate_palette` — 用与模板相同的完整颜色契约校验 palette。`core/crates/plugin/theme/src/lib.rs:313`
+- `check_visual_relations` — 要求三处图片的 slice 结束值至少比开始值大 0.01。`core/crates/plugin/theme/src/lib.rs:371`
+- `check_theme_template_files` — 要求 theme.json 引用的资产集合等于 manifest 声明的资产集合。`core/crates/plugin/theme/src/lib.rs:395`
+- `validate_template` — 先跑 `validate_media_files` `core/crates/plugin/theme/src/media.rs:65`再跑 `validate_bubble_pixels` `core/crates/plugin/theme/src/media.rs:902`，出具校验收据。`core/crates/plugin/theme/src/lib.rs:440`
 - `validate_media_files` — 按 manifest 逐文件做 L4 媒体校验。`core/crates/plugin/theme/src/media.rs:65`
 - `validate_image` — 只接受 PNG 与 JPEG，做容器检查与完整解码。`core/crates/plugin/theme/src/media.rs:199`
 - `validate_svg` — 对静态 SVG 子集做结构与引用检查。`core/crates/plugin/theme/src/media.rs:241`
 - `validate_true_type` — 对静态 TrueType 字体做表结构、校验和与字形轮廓检查。`core/crates/plugin/theme/src/media.rs:764`
 - `validate_bubble_pixels` — 检查三处气泡与输入框图片的裁剪与九宫格切片像素。`core/crates/plugin/theme/src/media.rs:902`
-- `validate_theme_resource_path` — 资源路径为空、超过 128 字符、非 ASCII 或超过 4 段时拒绝。`core/crates/plugin/theme/src/lib.rs:487`
-- `metadata_for_path` — 返回模板本地资源的渲染媒体类型与字节上限。`core/crates/plugin/theme/src/lib.rs:529`
+- `validate_theme_resource_path` — 资源路径为空、超过 128 字符、非 ASCII 或超过 4 段时拒绝。`core/crates/plugin/theme/src/lib.rs:488`
+- `metadata_for_path` — 返回模板本地资源的渲染媒体类型与字节上限。`core/crates/plugin/theme/src/lib.rs:530`
 - `export_toolpkg_from_theme` — 导出主入口：校验草稿并生成确定性 Stored ZIP。`core/crates/plugin/theme/src/export.rs:48`
 - `export_toolpkg_from_theme_transfer` — 导出传输入口：元数据 JSON 与二进制媒体分开传输。`core/crates/plugin/theme/src/export.rs:227`
-- `MAX_VALIDATOR_TASK_MILLIS` — 声明为 15,000，Rust 侧无执行消费者。`core/crates/plugin/theme/src/lib.rs:63`
+- `MAX_VALIDATOR_TASK_MILLIS` — 声明为 15,000，Rust 侧无执行消费者。`core/crates/plugin/theme/src/lib.rs:64`
 
 ## 调用链
 
 ### 模板全量校验
 
-1. `parse_theme` 用 schema 校验、规范化并检查视觉关系。`core/crates/plugin/theme/src/lib.rs:302`
-2. `check_theme_template_files` 要求 theme.json 引用的资产集合等于 manifest 声明的资产集合。`core/crates/plugin/theme/src/lib.rs:394`
-3. `validate_template` 先跑 `validate_media_files` `core/crates/plugin/theme/src/media.rs:65`再跑 `validate_bubble_pixels` `core/crates/plugin/theme/src/media.rs:902`。`core/crates/plugin/theme/src/lib.rs:439`
+1. `parse_theme` 用 schema 校验、规范化并检查视觉关系。`core/crates/plugin/theme/src/lib.rs:303`
+2. `check_theme_template_files` 要求 theme.json 引用的资产集合等于 manifest 声明的资产集合。`core/crates/plugin/theme/src/lib.rs:395`
+3. `validate_template` 先跑 `validate_media_files` `core/crates/plugin/theme/src/media.rs:65`再跑 `validate_bubble_pixels` `core/crates/plugin/theme/src/media.rs:902`。`core/crates/plugin/theme/src/lib.rs:440`
 4. `validate_media_files` 跳过 application/json 与 text/plain，拒绝未登记的声明媒体类型。`core/crates/plugin/theme/src/media.rs:65`
 5. `validate_bubble_pixels` 检查 chat/user、chat/ai、input 三处图片。`core/crates/plugin/theme/src/media.rs:902`
-6. 校验收据的 validator_version 为 1。`core/crates/plugin/theme/src/lib.rs:450`
-7. 校验收据的 trust 为 Untrusted。`core/crates/plugin/theme/src/lib.rs:468`
+6. 校验收据的 validator_version 为 1。`core/crates/plugin/theme/src/lib.rs:451`
+7. 校验收据的 trust 为 Untrusted。`core/crates/plugin/theme/src/lib.rs:469`
 
 ### 导出为二进制 ToolPkg
 
 1. `export_toolpkg_from_theme` 先 `normalize_draft` 再 `validate_export_metadata`。`core/crates/plugin/theme/src/export.rs:48`
-2. 写 ZIP 前先跑 `check_theme_template_files`，且文件总字节超过 64 MiB 时拒绝。`core/crates/plugin/theme/src/lib.rs:394`
+2. 写 ZIP 前先跑 `check_theme_template_files`，且文件总字节超过 64 MiB 时拒绝。`core/crates/plugin/theme/src/lib.rs:395`
 3. 导出 ZIP 用 Stored 压缩、固定 DOS 时间戳 1980-01-01 00:00:00 与 Unix 权限 0o100644。`core/crates/plugin/theme/src/export.rs:72`
 4. 导出 ZIP 按 manifest.json、theme.json、preview.png、assets/、licenses/ 的顺序写条目。`core/crates/plugin/theme/src/export.rs:78`
 5. 导出在返回前用 `validate_toolpkg_theme_templates` 对生成的归档字节做完整自检。`core/crates/plugin/theme/src/export.rs:90`
@@ -217,7 +217,7 @@ date: 2026-11-11
 - `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart`（138 行）
 - `core/crates/plugin/theme/src/export.rs`（288 行）
 - `core/crates/plugin/theme/src/json.rs`（74 行）
-- `core/crates/plugin/theme/src/lib.rs`（564 行）
+- `core/crates/plugin/theme/src/lib.rs`（565 行）
 - `core/crates/plugin/theme/src/media.rs`（949 行）
 - `core/crates/plugin/theme/src/preview.rs`（162 行）
 - `tools/apps/external/theme-studio/preview/README.md`（30 行）

@@ -17,18 +17,18 @@ ToolPkg 支持将多个功能相关的子包（`subpackages`）组织在一起�
 ## AI 速览
 
 - `ToolPkg` — 打包和分发工具包的标准格式（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:11`）
-- `api_version` — ToolPkg API 契约版本，Operit2 新建包显式填写 `2.0.1`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`）
-- `schema_version` — 清单格式版本，当前为 `1`，不是 ToolPkg API 版本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:179`）
-- `version` — 插件自身的发布版本，与 `api_version`、`schema_version` 分别声明（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:182`）
-- `toolpkg_id` — 包的唯一标识符，建议使用反向域名格式（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:181`）
-- `main` — ToolPkg 主入口脚本路径，用于执行注册函数（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:184`）
-- `registerToolPkg` — 包注册函数，在独立的临时 JavaScript engine 中执行，60 秒期限仅为格式指南要求，注册链路实际不执行该期限，详见“注册与执行上下文”一节（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）
-- `ToolPkg.ipc` — 跨上下文共享状态与调用能力的显式通道（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:605`）
-- `ToolPkg.wasm.call` — 调用 native WASM runtime 的导出函数，当前 ABI 支持 `i32`、`i64`、`f32`、`f64` 标量参数和返回值（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:317`）
+- `api_version` — ToolPkg API 契约版本，Operit2 新建包显式填写 `2.0.1`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:181`）
+- `schema_version` — 清单格式版本，当前为 `1`，不是 ToolPkg API 版本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`）
+- `version` — 插件自身的发布版本，与 `api_version`、`schema_version` 分别声明（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:186`）
+- `toolpkg_id` — 包的唯一标识符，建议使用反向域名格式（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:185`）
+- `main` — ToolPkg 主入口脚本路径，用于执行注册函数（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:188`）
+- `registerToolPkg` — 包注册函数，在独立的临时 JavaScript engine 中执行，60 秒期限仅为格式指南要求，注册链路实际不执行该期限，详见“注册与执行上下文”一节（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:479`）
+- `ToolPkg.ipc` — 跨上下文共享状态与调用能力的显式通道（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:609`）
+- `ToolPkg.wasm.call` — 调用 native WASM runtime 的导出函数，当前 ABI 支持 `i32`、`i64`、`f32`、`f64` 标量参数和返回值（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:321`）
 - `ToolPkg.getConfigDir` — 包配置目录，在模块顶层、`registerToolPkg` 内和执行期间均可用（`core/crates/plugin/javascript-bridge/src/javascript/tests/JsEngineTests.rs:3929`）
-- ToolPkg.`route` — 路由装饰器，`binding` 是包含现有 Core Binding key 的参数的从零开始的位置（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3751`）（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3892`）
-- `installation_scope` — 固定安装范围为 `device` 或 `space`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:796`）
-- 主入口函数是 `registerToolPkg`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）
+- ToolPkg.`route` — 路由装饰器，`binding` 是包含现有 Core Binding key 的参数的从零开始的位置（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3775`）（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3916`）
+- `installation_scope` — 固定安装范围为 `device` 或 `space`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:812`）
+- 主入口函数是 `registerToolPkg`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:479`）
 
 ## 核心机制
 
@@ -45,125 +45,125 @@ ToolPkg API `2.0.0` 基本所有公共接口都通过统一 host 能力提供跨
 
 ### 三个版本号
 
-`schema_version` 是清单格式版本，当前为 `1`，不是 ToolPkg API 版本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:179`）。
-`api_version` 是 ToolPkg API 契约版本，Operit2 新建包显式填写 `2.0.1`，省略时按旧版 `1.0.0` 契约加载，启用对应适配和运行依赖（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`）。
-`version` 是插件自身的发布版本，建议使用语义化版本，与 `api_version`、`schema_version` 分别声明（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:182`）。
-`schema_version` 表示清单格式版本，`api_version` 表示 ToolPkg API 契约，`version` 表示插件自身的发布版本，三者不能混用（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:15`）。
+`schema_version` 是清单格式版本，当前为 `1`，不是 ToolPkg API 版本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`）。
+`api_version` 是 ToolPkg API 契约版本，Operit2 新建包显式填写 `2.0.1`，省略时按旧版 `1.0.0` 契约加载，启用对应适配和运行依赖（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:181`）。
+`version` 是插件自身的发布版本，建议使用语义化版本，与 `api_version`、`schema_version` 分别声明（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:186`）。
+`schema_version` 表示清单格式版本，`api_version` 表示 ToolPkg API 契约，`version` 表示插件自身的发布版本，三者不能混用（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:17`）。
 
 ### 三类包的打包区别
 
-`packages/buildin/` 是打包为内置插件的 ToolPkg 源码（`plugins/README.md:17`）。
-`packages/external/` 是随应用打包、由用户从 "more plugins" 加载的官方捆绑 ToolPkg 源码（`plugins/README.md:18`）。
-`packages/examples/` 是用于开发和手动测试的示例 ToolPkg 源码（`plugins/README.md:19`）。
-`packages/buildin/`、`packages/external/`、`packages/examples/` 使用相同的源码布局，区别是打包方式：`buildin` 作为当前内置插件加载，`external` 作为可选官方插件捆绑，`examples` 保留为开发示例（`plugins/README.md:39`）。
-`packages/external/image_workbench/` 提供可选的官方 Image Workbench，从 "more plugins" 提供，默认禁用（`plugins/README.md:33`）。
-主仓库内置与 external 资源同步脚本是 `plugins/tools/sync_plugin_packages.py`，同步更新 `core/crates/runtime/application/assets/plugins/buildin/` 与 `external/`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:865`）。
-内置资源同步服务于应用资源构建，不等于向正在运行的应用安装插件（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:865`）。
+`packages/buildin/` 是打包为内置插件的 ToolPkg 源码（`plugins/README.md:30`）。
+`packages/external/` 是随应用打包、由用户从 "more plugins" 加载的官方捆绑 ToolPkg 源码（`plugins/README.md:31`）。
+`packages/examples/` 是用于开发和手动测试的示例 ToolPkg 源码（`plugins/README.md:32`）。
+`packages/buildin/`、`packages/external/`、`packages/examples/` 使用相同的源码布局，区别是打包方式：`buildin` 作为当前内置插件加载，`external` 作为可选官方插件捆绑，`examples` 保留为开发示例（`plugins/README.md:52`）。
+`packages/external/image_workbench/` 提供可选的官方 Image Workbench，从 "more plugins" 提供，默认禁用（`plugins/README.md:46`）。
+主仓库内置与 external 资源同步脚本是 `plugins/tools/sync_plugin_packages.py`，同步更新 `core/crates/runtime/application/assets/plugins/buildin/` 与 `external/`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:869`）。
+内置资源同步服务于应用资源构建，不等于向正在运行的应用安装插件（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:869`）。
 
 ### 注册与执行上下文
 
 清单文件是 `manifest.json` 或 `manifest.hjson`，定义包的元数据和结构（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:69`）。
-`main` 是 ToolPkg 主入口脚本路径（相对于 ZIP 根目录），用于执行注册函数（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:184`）。
-`subpackages` 是子包列表，每个子包是一个独立的工具集（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:188`）。
-子包脚本必须包含 `METADATA` 注释块（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:250`）。
-子包脚本中定义的工具会被注册为 `<subpackage_id>:<tool_name>` 格式（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:251`）。
-子包的 `enabled_by_default` 表示是否默认启用，默认为 `false`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:244`）。
-每个 ToolPkg 的 `registerToolPkg()` 在独立的临时 JavaScript engine 中执行，注册状态不会跨包共享（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）。
-格式指南要求主脚本注册在 60 秒内完成，并要求终止同步死循环和超过时限的异步注册（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）。
-注册链路实际未执行该期限：注册执行传入的中断参数是 `HostJavaScriptExecutionInterrupt::unlimited()`，即无截止时间（`core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:704`）。
-注册期间禁止调用 `ToolPkg.readResource(...)` 和 `ToolPkg.wasm.call(...)`，调用会立即抛出异常（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）。
-`ToolPkg.registerToolboxUiModule` 注册 UI 模块，`runtime` 默认 `compose_dsl`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:481`）。
-`ToolPkg.registerUiRoute` 注册 UI 路由，不填 `route` 或 `routeId` 时宿主按 `toolpkg:<toolpkg_id>:ui:<id>` 自动生成稳定路由 ID（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:487`）。
-`ToolPkg.registerNavigationEntry` 的挂载面 `surface` 支持 `toolbox`、`main_sidebar_plugins`、`app_bar`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:494`）。
-`ToolPkg.registerAppLifecycleHook` 的 `event` 字段是生命周期事件名（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:507`）。
-`ToolPkg.registerAppLifecycleHook` 支持的 `event` 包括 `application_on_create`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:527`）。
-`ToolPkg.registerDesktopWidget` 是桌面小部件注册接口（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1449`）。
-ToolPkg 运行时按执行来源分为 `main`、`ui`、`sandbox`、`provider` 四类上下文（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:567`）。
-同一个 ToolPkg 容器共用一个包级 JS engine，`main` 上下文的内部 context key 形如 `toolpkg_main:<toolpkg_id>`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:567`）。
-每个 UI route、widget、XML render 实例有自己的 JS engine（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:568`）。
-ToolPkg main 上下文导入一次、UI 上下文再导入一次同一模块时，`count` 是两份，模块顶层变量不会自动跨上下文共享（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:603`）。
-跨上下文共享状态或调用能力时显式使用 `ToolPkg.ipc`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:605`）。
-`ToolPkg.ipc.call(channel, payload)` 的语义是非 main 上下文调用同包 ToolPkg main，main 上下文调用本地 handler（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:652`）。
-`ToolPkg.ipc` 的 `payload` 和返回值使用 JSON 可序列化数据，包括字符串、数字、布尔值、数组、普通对象和 `null`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:654`）。
-UI 模块通过 `ToolPkg.readResource(key)` 访问资源（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:695`）。
-目录资源在 `ToolPkg.readResource(key)` 时先被压缩成 zip，再返回这个 zip 的临时文件路径（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:698`）。
-`ToolPkg.wasm.call(moduleId, exportName, args)` 已接入 native WASM runtime，当前 ABI 支持 `i32`、`i64`、`f32`、`f64` 标量参数和返回值（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:317`）。
-`i64` 结果以字符串返回，JS 传入 `i64` 时建议使用字符串，避免超过 JS safe integer 后丢精度（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:318`）。
-Java/Kotlin Bridge 仅适用于已提供 Java Bridge 的 host，不代表所有宿主都具备 Java 或 Android 类（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:973`）。
+`main` 是 ToolPkg 主入口脚本路径（相对于 ZIP 根目录），用于执行注册函数（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:188`）。
+`subpackages` 是子包列表，每个子包是一个独立的工具集（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:192`）。
+子包脚本必须包含 `METADATA` 注释块（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:254`）。
+子包脚本中定义的工具会被注册为 `<subpackage_id>:<tool_name>` 格式（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:255`）。
+子包的 `enabled_by_default` 表示是否默认启用，默认为 `false`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:248`）。
+每个 ToolPkg 的 `registerToolPkg()` 在独立的临时 JavaScript engine 中执行，注册状态不会跨包共享（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:479`）。
+格式指南要求主脚本注册在 60 秒内完成，并要求终止同步死循环和超过时限的异步注册（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:479`）。
+注册链路实际未执行该期限：注册执行传入的中断参数是 `HostJavaScriptExecutionInterrupt::unlimited()`，即无截止时间（`core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:711`）。
+注册期间禁止调用 `ToolPkg.readResource(...)` 和 `ToolPkg.wasm.call(...)`，调用会立即抛出异常（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:479`）。
+`ToolPkg.registerToolboxUiModule` 注册 UI 模块，`runtime` 默认 `compose_dsl`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:485`）。
+`ToolPkg.registerUiRoute` 注册 UI 路由，不填 `route` 或 `routeId` 时宿主按 `toolpkg:<toolpkg_id>:ui:<id>` 自动生成稳定路由 ID（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:491`）。
+`ToolPkg.registerNavigationEntry` 的挂载面 `surface` 支持 `toolbox`、`main_sidebar_plugins`、`app_bar`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:498`）。
+`ToolPkg.registerAppLifecycleHook` 的 `event` 字段是生命周期事件名（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:511`）。
+`ToolPkg.registerAppLifecycleHook` 支持的 `event` 包括 `application_on_create`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:531`）。
+`ToolPkg.registerDesktopWidget` 是桌面小部件注册接口（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1453`）。
+ToolPkg 运行时按执行来源分为 `main`、`ui`、`sandbox`、`provider` 四类上下文（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:571`）。
+同一个 ToolPkg 容器共用一个包级 JS engine，`main` 上下文的内部 context key 形如 `toolpkg_main:<toolpkg_id>`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:571`）。
+每个 UI route、widget、XML render 实例有自己的 JS engine（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:572`）。
+ToolPkg main 上下文导入一次、UI 上下文再导入一次同一模块时，`count` 是两份，模块顶层变量不会自动跨上下文共享（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:607`）。
+跨上下文共享状态或调用能力时显式使用 `ToolPkg.ipc`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:609`）。
+`ToolPkg.ipc.call(channel, payload)` 的语义是非 main 上下文调用同包 ToolPkg main，main 上下文调用本地 handler（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:656`）。
+`ToolPkg.ipc` 的 `payload` 和返回值使用 JSON 可序列化数据，包括字符串、数字、布尔值、数组、普通对象和 `null`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:658`）。
+UI 模块通过 `ToolPkg.readResource(key)` 访问资源（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:699`）。
+目录资源在 `ToolPkg.readResource(key)` 时先被压缩成 zip，再返回这个 zip 的临时文件路径（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:702`）。
+`ToolPkg.wasm.call(moduleId, exportName, args)` 已接入 native WASM runtime，当前 ABI 支持 `i32`、`i64`、`f32`、`f64` 标量参数和返回值（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:321`）。
+`i64` 结果以字符串返回，JS 传入 `i64` 时建议使用字符串，避免超过 JS safe integer 后丢精度（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:322`）。
+Java/Kotlin Bridge 仅适用于已提供 Java Bridge 的 host，不代表所有宿主都具备 Java 或 Android 类（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:977`）。
 
 ### 安装范围与远程路由
 
-manifest 可以用 `installation_scope` 固定安装范围为 `device` 或 `space`，固定范围的包不能安装或移动到另一范围（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:796`）。
-Device 安装拥有本地数据，Space 安装拥有同步数据（`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:296`）。
-Goal 和 Plan 都要求 `space` 安装，状态保存在各自的数据库中，与聊天工作区无关（`plugins/packages/buildin/goal_mode/manifest.json:24`）（`plugins/packages/buildin/plan_mode/manifest.json:38`）。
-包环境变量属于安装所有者，包括其全部子包；Space 安装同步这些配置快照，device 安装保留在本地（`core/crates/persistence/store/src/ExtensionStore.rs:812`）。
+manifest 可以用 `installation_scope` 固定安装范围为 `device` 或 `space`，固定范围的包不能安装或移动到另一范围（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:812`）。
+Device 安装拥有本地数据，Space 安装拥有同步数据（`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:301`）。
+Goal 和 Plan 都要求 `space` 安装，状态保存在各自的数据库中，与聊天工作区无关（`plugins/packages/buildin/goal_mode/manifest.json:25`）（`plugins/packages/buildin/plan_mode/manifest.json:39`）。
+包环境变量属于安装所有者，包括其全部子包；Space 安装同步这些配置快照，device 安装保留在本地（`core/crates/persistence/store/src/ExtensionStore.rs:832`）。
 只有 `space` 安装的包才能对外暴露远程实现（`core/crates/tool/services/src/tools/packTool/ToolPkgRouteRuntime.rs:34`）。
-`@ToolPkg.route({ binding: 0 })` 装饰的方法可被路由，`binding` 是包含现有 Core Binding key 的参数的从零开始的位置（`plugins/packages/buildin/goal_mode/src/shared/goal_mode_ipc.ts:78`）（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3892`）。
+`@ToolPkg.route({ binding: 0 })` 装饰的方法可被路由，`binding` 是包含现有 Core Binding key 的参数的从零开始的位置（`plugins/packages/buildin/goal_mode/src/shared/goal_mode_ipc.ts:78`）（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3916`）。
 示例用 `ToolPkg.getSpaceDataDir()` 拼接 `goals.sqlite` 路径打开 Space 数据目录下的数据库（`plugins/packages/buildin/goal_mode/src/shared/goal_mode_persistence.ts:9`）。
 `ToolPkg.getConfigDir()` 在模块顶层、`registerToolPkg` 内和执行期间均可用（`core/crates/plugin/javascript-bridge/src/javascript/tests/JsEngineTests.rs:3929`）。
-只有 `submit_requested` 和 pre-hooks 受 pre-hook 超时预算约束，预算按插件隔离：同一插件在一次分发内的顺序 hook 共享自身额度，等待其他插件不扣额度；默认 4 秒，可在高级工具设置中配置为 1 至 60 秒（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatInputHookBridge.rs:18`）（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:8`）（`core/crates/runtime/application/src/data/preferences/ApiPreferences.rs:28`）。
+只有 `submit_requested` 和 pre-hooks 受 pre-hook 超时预算约束，预算按插件隔离：同一插件在一次分发内的顺序 hook 共享自身额度，等待其他插件不扣额度；默认 4 秒，可在高级工具设置中配置为 1 至 60 秒（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatInputHookBridge.rs:19`）（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:8`）（`core/crates/runtime/application/src/data/preferences/ApiPreferences.rs:28`）。
 `function write(path: string, content: string, append?: boolean)` 返回 `FileApplyResultData`，与 toolCall("write_file", ...) 相同（`plugins/types/v201/files.d.ts:196`）（`plugins/types/v201/tool-types.d.ts:27`）。
 
 ### 同 ID 更新与打包
 
-通过 `Tools.Files.zip(sourceVfsPath, artifactVfsPath, false)` 创建不含外层目录的归档，第三个参数 `false` 保证 manifest 位于归档根目录（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:849`）。
-普通本地外部 .toolpkg 可用同一个 `package import` 命令原地更新，不提供任意同名包覆盖或通用热更新（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1408`）。
-普通本地外部 .toolpkg 可通过相同 `toolpkg_id` 再次执行 `package import` 原地更新；新归档完整校验通过后替换旧归档，保留安装位置、配置和既有容器及子包的启用状态；新增子包默认关闭；更新仍是用户明确授权的修改操作（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:121`）。
-同 ID 更新第三步是直接调用 `["package", "import", "<artifact_host_path>"]`，不先卸载；导入失败时核对旧归档和安装状态的回滚结果，保留错误并停止；恢复失败也必须如实报告，不自动改 id 或执行删除重装（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:125`）。
+通过 `Tools.Files.zip(sourceVfsPath, artifactVfsPath, false)` 创建不含外层目录的归档，第三个参数 `false` 保证 manifest 位于归档根目录（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:853`）。
+普通本地外部 .toolpkg 可用同一个 `package import` 命令原地更新，不提供任意同名包覆盖或通用热更新（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1412`）。
+普通本地外部 .toolpkg 可通过相同 `toolpkg_id` 再次执行 `package import` 原地更新；新归档完整校验通过后替换旧归档，保留安装位置、配置和既有容器及子包的启用状态；新增子包默认关闭；更新仍是用户明确授权的修改操作（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:124`）。
+同 ID 更新第三步是直接调用 `{"args":"package import '<artifact_host_path>'"}`，不先卸载；导入失败时核对旧归档和安装状态的回滚结果，保留错误并停止；恢复失败也必须如实报告，不自动改 id 或执行删除重装（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:128`）。
 
 ## 关键符号
 
-- `schema_version` — 清单格式版本，当前为 `1`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:179`）
-- `api_version` — ToolPkg API 契约版本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`）
-- `version` — 插件自身的发布版本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:182`）
-- `toolpkg_id` — 包的唯一标识符（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:181`）
-- `main` — 主入口脚本路径（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:184`）
-- `subpackages` — 子包列表（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:188`）
-- `enabled_by_default` — 子包是否默认启用（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:244`）
-- `METADATA` — 子包脚本必需的注释块（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:250`）
-- `registerToolPkg` — 包注册函数（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）
-- `ToolPkg.registerToolboxUiModule` — 注册 UI 模块（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:481`）
-- `ToolPkg.registerUiRoute` — 注册 UI 路由（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:486`）
-- `ToolPkg.registerNavigationEntry` — 注册导航入口（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:492`）
-- `ToolPkg.registerDesktopWidget` — 注册桌面小部件（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:498`）
-- `ToolPkg.registerAppLifecycleHook` — 注册应用生命周期钩子（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:506`）
-- `ToolPkg.registerMessageProcessingPlugin` — 注册消息处理插件（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:509`）
-- `ToolPkg.registerXmlRenderPlugin` — 注册 XML 渲染插件（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:511`）
-- `ToolPkg.registerInputMenuTogglePlugin` — 注册输入菜单开关插件（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:514`）
-- `ToolPkg.ipc` — 跨上下文通道（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:605`）
-- `ToolPkg.readResource` — 读取资源（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:695`）
-- `ToolPkg.wasm.call` — 调用 WASM 导出函数（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:317`）
-- `installation_scope` — 固定安装范围为 `device` 或 `space`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:796`）
-- ToolPkg.`getSpaceDataDir` — Space 数据目录（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3887`）
+- `schema_version` — 清单格式版本，当前为 `1`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180`）
+- `api_version` — ToolPkg API 契约版本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:181`）
+- `version` — 插件自身的发布版本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:186`）
+- `toolpkg_id` — 包的唯一标识符（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:185`）
+- `main` — 主入口脚本路径（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:188`）
+- `subpackages` — 子包列表（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:192`）
+- `enabled_by_default` — 子包是否默认启用（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:248`）
+- `METADATA` — 子包脚本必需的注释块（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:254`）
+- `registerToolPkg` — 包注册函数（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:479`）
+- `ToolPkg.registerToolboxUiModule` — 注册 UI 模块（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:485`）
+- `ToolPkg.registerUiRoute` — 注册 UI 路由（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:490`）
+- `ToolPkg.registerNavigationEntry` — 注册导航入口（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:496`）
+- `ToolPkg.registerDesktopWidget` — 注册桌面小部件（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:502`）
+- `ToolPkg.registerAppLifecycleHook` — 注册应用生命周期钩子（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:510`）
+- `ToolPkg.registerMessageProcessingPlugin` — 注册消息处理插件（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:513`）
+- `ToolPkg.registerXmlRenderPlugin` — 注册 XML 渲染插件（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:515`）
+- `ToolPkg.registerInputMenuTogglePlugin` — 注册输入菜单开关插件（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:518`）
+- `ToolPkg.ipc` — 跨上下文通道（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:609`）
+- `ToolPkg.readResource` — 读取资源（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:699`）
+- `ToolPkg.wasm.call` — 调用 WASM 导出函数（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:321`）
+- `installation_scope` — 固定安装范围为 `device` 或 `space`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:812`）
+- ToolPkg.`getSpaceDataDir` — Space 数据目录（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3911`）
 - `ToolPkg.getConfigDir` — 包配置目录（`core/crates/plugin/javascript-bridge/src/javascript/tests/JsEngineTests.rs:3929`）
-- ToolPkg.`route` — 路由装饰器（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3751`）
+- ToolPkg.`route` — 路由装饰器（`core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:3775`）
 - `FileApplyResultData` — 文件写回执（`plugins/types/v201/results.d.ts:464`）
-- `submit_requested` — 受按插件隔离的 pre-hook 超时预算约束的提交事件（`plugins/types/v201/toolpkg.d.ts:772`）
-- `sync_plugin_packages.py` — 主仓库内置与 external 资源同步脚本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:853`）
-- `types/` — 按 ToolPkg API 版本索引的 TypeScript 声明，每个版本一份 README（`plugins/README.md:15`）
+- `submit_requested` — 受按插件隔离的 pre-hook 超时预算约束的提交事件（`plugins/types/v201/toolpkg.d.ts:776`）
+- `sync_plugin_packages.py` — 主仓库内置与 external 资源同步脚本（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:857`）
+- `types/` — 按 ToolPkg API 版本索引的 TypeScript 声明，每个版本一份 README（`plugins/README.md:28`）
 - `types/v100/` — 独立手写的 v1 声明快照（`plugins/docs/V1_COMPATIBILITY.md:26`）
 
 ## 调用链
 
 1. 具体 API 以 Operit 插件开发套件的当前版本 `types/` 为准，包名和目录树是格式示例（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:5`）。
-2. `Tools.Files.zip(sourceVfsPath, artifactVfsPath, false)` 创建不含外层目录的 .toolpkg 归档，`manifest` 位于归档根目录（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:849`）。
-3. 用户在包管理中执行 package import 导入成品，再执行 package enable 启用包（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:104`）。
-4. `registerToolPkg()` 在独立的临时 JavaScript engine 中执行注册，60 秒期限仅为格式指南要求，注册链路实际不执行该期限，详见“注册与执行上下文”一节（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:475`）。
-5. 子包工具按 `<subpackage_id>:<tool_name>` 注册（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:251`）。
-6. `ToolPkg.registerToolboxUiModule` 与 `ToolPkg.registerUiRoute` 注册 UI 模块与路由（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:481`）。
-7. 运行时按 `main`、`ui`、`sandbox`、`provider` 分发执行上下文（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:567`）。
-8. 跨上下文共享状态或调用能力时显式使用 `ToolPkg.ipc`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:605`）。
-9. 只有 `submit_requested` 和 pre-hooks 受按插件隔离的超时预算约束，默认 4 秒（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatInputHookBridge.rs:18`）（`core/crates/runtime/application/src/data/preferences/ApiPreferences.rs:28`）。
+2. `Tools.Files.zip(sourceVfsPath, artifactVfsPath, false)` 创建不含外层目录的 .toolpkg 归档，`manifest` 位于归档根目录（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:853`）。
+3. 用户在包管理中执行 package import 导入成品，再执行 package enable 启用包（`plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:107`）。
+4. `registerToolPkg()` 在独立的临时 JavaScript engine 中执行注册，60 秒期限仅为格式指南要求，注册链路实际不执行该期限，详见“注册与执行上下文”一节（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:479`）。
+5. 子包工具按 `<subpackage_id>:<tool_name>` 注册（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:255`）。
+6. `ToolPkg.registerToolboxUiModule` 与 `ToolPkg.registerUiRoute` 注册 UI 模块与路由（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:485`）。
+7. 运行时按 `main`、`ui`、`sandbox`、`provider` 分发执行上下文（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:571`）。
+8. 跨上下文共享状态或调用能力时显式使用 `ToolPkg.ipc`（`plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:609`）。
+9. 只有 `submit_requested` 和 pre-hooks 受按插件隔离的超时预算约束，默认 4 秒（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatInputHookBridge.rs:19`）（`core/crates/runtime/application/src/data/preferences/ApiPreferences.rs:28`）。
 10. 超时终止所属 hook，报告错误并中止依赖操作（`core/crates/runtime/application/src/plugins/toolpkg/ToolPkgPreHookTimeout.rs:74`）。
 
 ## 来源
 
-- plugins/README.md（98 行）
-- plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md（1457 行）
-- plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md（142 行）
+- plugins/README.md（111 行）
+- plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md（1461 行）
+- plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md（145 行）
 - plugins/docs/V1_COMPATIBILITY.md（428 行）
-- core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs（3728 行）
-- core/crates/persistence/store/src/ExtensionStore.rs（1352 行）
+- core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs（3785 行）
+- core/crates/persistence/store/src/ExtensionStore.rs（1372 行）
 
 类型声明目录对照：旧 `types-v1/` 改名承接为 `types/v100/`；`types/` 下按 `api_version` 分 `v100`、`v200`、`v201` 三套声明。
 

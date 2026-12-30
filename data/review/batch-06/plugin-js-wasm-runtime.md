@@ -8,9 +8,9 @@ date: 2026-11-11
 
 ## 概述
 
-外部 ToolPkg 归档加载不再经 loadToolPkgFromExternalFile（已删除），调用方直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）。
+外部 ToolPkg 归档加载不再经 loadToolPkgFromExternalFile（已删除），包注册表扫描以 `IndexedToolPkg` 打开归档后调用其 `load` 方法（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:237`、`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:264`）。
 `buildToolPkgRegistrationBridgeScript` 接受 `restrictHostCapabilities` 参数生成注册桥脚本（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:3`）。
-桥脚本经 `installGlobal` 把 `ToolPkg` 对象安装为全局（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:700`）。
+桥脚本经 `installGlobal` 把 `ToolPkg` 对象安装为全局（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:705`）。
 JS 运行时类型声明文件名为 quickjs-runtime.d.ts，声明了 `QuickJsTimerHandler` 等运行时全局（`plugins/types/v200/quickjs-runtime.d.ts:20`）。
 5 个 seed 文件没有给出 JS 引擎的 Rust 侧实现代码，引擎名只体现在类型声明文件名与 `QuickJsTimerHandler` 声明中（`plugins/types/v200/quickjs-runtime.d.ts:20`）。
 Rust 侧 Wasm 宿主基于 wasmi，只在非 wasm32 目标上执行（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:7`）。
@@ -23,16 +23,16 @@ ToolPkg.wasm 在注册期间不可用（`core/crates/plugin/sdk/src/toolpkg/Tool
 - `Engine::default` — wasmi 引擎创建（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:32`）
 - `__operitCreateToolPkgWasmApi` — JS 侧 ToolPkg.wasm API 工厂（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:67`）
 - `__operitNativeLoadToolPkgWasm` — JS 侧取回 Wasm 模块字节与元数据的宿主函数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:79`）
-- `loadToolPkgFromArchiveBytes` — 归档字节加载入口，四个旧入口已删除（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:16`）
+- `loadToolPkgFromArchiveBytes` — 归档字节加载入口，四个旧入口已删除（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:17`）
 - `buildToolPkgRegistrationBridgeScript` — 注册桥脚本生成器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:3`）
-- `registerMessageTransformHook` — 消息变换钩子注册（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:642`）
-- `registerMessageStreamTransform` — 消息流变换注册（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:643`）
+- `registerMessageTransformHook` — 消息变换钩子注册（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:647`）
+- `registerMessageStreamTransform` — 消息流变换注册（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:648`）
 - ToolPkg.wasm 的 `call` — JS 侧 Wasm 导出调用入口（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:103`）
 - `parseWasmArg` — JS ABI 参数到 wasmi 标量值的转换（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:79`）
 - `encodeWasmResult` — wasmi 标量结果到 JS 结果信封的转换（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:148`）
 - `setTimeout` — 声明的计时器创建函数，返回 number 计时器 id（`plugins/types/v200/quickjs-runtime.d.ts:22`）
 - 主入口函数是 `callWasmExport`（Rust 侧 Wasm 调用）（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs:10`）
-- 数据流向一句话：归档字节由 `ZipArchive` 打开后进入解析与注册（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:39`）
+- 数据流向一句话：归档字节由 `ZipArchive` 打开后进入解析与注册（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:70`）
 
 ## 核心机制
 
@@ -96,48 +96,48 @@ tests 模块的 `callsPrimeDemoExports` 用内置 PRIME_WASM 演示模块验证 
 
 ### 注册流程
 
-外部文件加载不再经 loadToolPkgFromExternalFile（已删除），调用方直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）。
-归档字节由调用方直接传入 `loadToolPkgFromArchiveBytes`，Loader 不再接收 filesystem 参数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:16`）。
-外部文件加载以 `ToolPkgSourceType::EXTERNAL` 标记来源（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:128`）。
-loadToolPkgFromBundledExternalAsset 已删除，捆绑外部资源加载改由调用方直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）。
-捆绑外部资源加载时，归档未声明安装范围默认使用 `ToolPkgConfigScope::Device`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:487`）。
-loadToolPkgFromBuiltInAsset 已删除，内置资源加载改由包注册表扫描直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）。
-内置资源加载以 `ToolPkgSourceType::ASSET` 标记来源（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:69`）。
-loadToolPkgFromMarketFile 已删除，市场文件加载改由 RuntimePackageManager 导入路径直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5243`）。
-市场文件加载以 `ToolPkgSourceType::MARKET` 标记来源（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5240`）。
-非内置加载时，归档要求的安装范围与传入范围不一致时返回错误（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:32`）。
-归档加载调用 `readThemeTemplates` 校验主题模板（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:37`）。
-归档字节用 `ZipArchive` 打开（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:39`）。
-归档字节解析入口 `loadToolPkgFromArchiveBytes` 是公开函数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:16`）。
-归档加载不再本地预读文本资源，文本资源由调用方以 `ToolPkgTextResourceHost` 传入（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:23`）。
-主脚本直接由 `ToolPkgMainRegistrationScriptParser` 的 `parseWithTextResources` 解析注册声明（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:65`）。
-主注册解析委托给 `ToolPkgMainRegistrationScriptParser` 的 `parseWithTextResources`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:65`）。
-归档加载不再本地建小写键文本资源缓存，文本资源改由调用方传入的 `ToolPkgTextResourceHost` 提供（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:23`）。
-归档文本资源改为由 `ToolPkgArchiveParser` 的 `readZipEntryText` 按条目名直接读取（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:44`）。
+外部文件加载不再经 loadToolPkgFromExternalFile（已删除），包注册表扫描以 `IndexedToolPkg` 打开归档后调用其 `load` 方法（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:237`、`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:264`）。
+归档字节由调用方直接传入 `loadToolPkgFromArchiveBytes`，Loader 不再接收 filesystem 参数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:17`）。
+外部文件加载以 `ToolPkgSourceType::EXTERNAL` 标记来源（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:120`）。
+loadToolPkgFromBundledExternalAsset 已删除，捆绑外部资源加载改由包注册表扫描以 `IndexedToolPkg` 打开归档后调用其 `load` 方法（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:237`、`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:264`）。
+捆绑外部资源加载时，归档未声明安装范围默认使用 `ToolPkgConfigScope::Device`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:471`）。
+loadToolPkgFromBuiltInAsset 已删除，内置资源加载改由包注册表扫描以 `IndexedToolPkg` 打开归档后调用其 `load` 方法（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:237`、`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:264`）。
+内置资源加载以 `ToolPkgSourceType::ASSET` 标记来源（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:67`）。
+loadToolPkgFromMarketFile 已删除，市场文件加载改由 RuntimePackageManager 导入路径以 `IndexedToolPkg` 打开归档后调用其 `load` 方法（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5246`、`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5263`）。
+市场文件加载以 `ToolPkgSourceType::MARKET` 标记来源（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5260`）。
+非内置加载时，归档要求的安装范围与传入范围不一致时返回错误（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:105`）。
+归档加载调用 `indexedThemeTemplates` 校验主题模板（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:111`）。
+归档字节用 `ZipArchive` 打开（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:70`）。
+归档字节解析入口 `loadToolPkgFromArchiveBytes` 是公开函数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:17`）。
+归档加载不再本地预读文本资源，文本资源由调用方以 `ToolPkgTextResourceHost` 传入（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:24`）。
+主脚本直接由 `ToolPkgMainRegistrationScriptParser` 的 `parseWithTextResources` 解析注册声明（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:136`）。
+主注册解析委托给 `ToolPkgMainRegistrationScriptParser` 的 `parseWithTextResources`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:136`）。
+归档加载不再本地建小写键文本资源缓存，文本资源改由调用方传入的 `ToolPkgTextResourceHost` 提供（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:24`）。
+归档文本资源改为由 `ToolPkgArchiveParser` 的 `readZipEntryText` 按条目名直接读取（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:115`）。
 `buildToolPkgRegistrationBridgeScript` 在 `restrictHostCapabilities` 为真时把 `registrationOnly` 置为 `true` 字符串（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:4`）。
-桥脚本模板把 ToolPkgWasmApi.js 内联进来（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:704`）。
-桥脚本模板把 `registrationOnly` 占位符替换为 true 或 false 字符串（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:705`）。
+桥脚本模板把 ToolPkgWasmApi.js 内联进来（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:709`）。
+桥脚本模板把 `registrationOnly` 占位符替换为 true 或 false 字符串（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:710`）。
 桥脚本把 `capture` 对象挂到 `__operitToolPkgRegistrationCapture` 上（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:54`）。
 `capture` 收集 `publicApis`、`toolboxUiModules`、`uiRoutes` 等注册桶（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:19`）。
 capture 新增 `messageTransformHooks` 与 `messageStreamTransforms` 两个注册桶（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:33`）。
-ToolPkg 新增 `registerMessageTransformHook` 与 `registerMessageStreamTransform` 两个注册函数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:642`）。
-ToolPkg.wasm 的值是 `__operitCreateToolPkgWasmApi` 的返回值（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:693`）。
-`registerApi` 要求 `definition` 的 `name` 为非空字符串（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:551`）。
-`registerApi` 用 `normalizeFunctionField` 处理 `definition` 的 `function`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:553`）。
-规范化后的公开 API 定义写入 `capture.publicApis`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:556`）。
-`normalizeFunctionField` 要求 `definition` 的目标字段为函数引用，否则抛错（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:236`）。
-函数字段经 `resolveDurableFunctionRef` 转为 durable 引用（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:240`）。
-`resolveDurableFunctionRef` 先用 `OperitToolPkgExports` 的 `nameOf` 取已导出函数名（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:215`）。
-`registrationOnly` 为真时 `ToolPkg.readResource` 抛错不可用（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:437`）。
-`registrationOnly` 为真时浮动窗口命令抛错不可用（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:517`）。
+ToolPkg 新增 `registerMessageTransformHook` 与 `registerMessageStreamTransform` 两个注册函数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:647`）。
+ToolPkg.wasm 的值是 `__operitCreateToolPkgWasmApi` 的返回值（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:698`）。
+`registerApi` 要求 `definition` 的 `name` 为非空字符串（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:552`）。
+`registerApi` 用 `normalizeFunctionField` 处理 `definition` 的 `function`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:554`）。
+规范化后的公开 API 定义写入 `capture.publicApis`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:557`）。
+`normalizeFunctionField` 要求 `definition` 的目标字段为函数引用，否则抛错（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:237`）。
+函数字段经 `resolveDurableFunctionRef` 转为 durable 引用（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:241`）。
+`resolveDurableFunctionRef` 先用 `OperitToolPkgExports` 的 `nameOf` 取已导出函数名（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:216`）。
+`registrationOnly` 为真时 `ToolPkg.readResource` 抛错不可用（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:438`）。
+`registrationOnly` 为真时浮动窗口命令抛错不可用（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:518`）。
 导航 `surface` 清单包含 `toolbox`、`main_sidebar_plugins`、`app_bar`、`chat_attachments`、`chat_sidebar_tabs`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:80`）。
-导航 `surface` 清单包含 `workspace` 与 `workspace_home`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:90`）。
-导航 `surface` 清单还包含 `chat_input_menu`、`chat_input_menu_sections`、`chat_message_after`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:88`）。
-`registerChatLifecycleHook` 要求 `definition` 的 `id` 为非空字符串（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:646`）。
-同一包重复注册聊天生命周期钩子时抛 `Duplicate chat lifecycle hook owner` 错误（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:649`）。
-`captureMarketOrigin` 在非注册期调用时直接返回，不改动注册捕获状态（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:361`）。
-插件配置目录经 `__operitNativeGetScopedPluginConfigDir` 取回（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:484`）。
-插件配置目录为绝对 VFS 路径，否则抛错（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:488`）。
+导航 `surface` 清单包含 `workspace` 与 `workspace_home`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:91`）。
+导航 `surface` 清单还包含 `chat_input_menu`、`chat_input_menu_sections`、`chat_message_after`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:89`）。
+`registerChatLifecycleHook` 要求 `definition` 的 `id` 为非空字符串（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:651`）。
+同一包重复注册聊天生命周期钩子时抛 `Duplicate chat lifecycle hook owner` 错误（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:654`）。
+`captureMarketOrigin` 在非注册期调用时直接返回，不改动注册捕获状态（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:362`）。
+插件配置目录经 `__operitNativeGetScopedPluginConfigDir` 取回（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:485`）。
+插件配置目录为绝对 VFS 路径，否则抛错（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:489`）。
 
 ### 超时与取消
 
@@ -160,18 +160,18 @@ ToolPkg.wasm 的 `call` 参数只有模块 id、导出名与 `args`，无超时�
 - `__operitCreateToolPkgWasmApi` — JS 侧 ToolPkg.wasm API 工厂（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:67`）
 - `__operitNativeLoadToolPkgWasm` — JS 侧取回 Wasm 模块字节与元数据的宿主函数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:79`）
 - `scalarArguments` — JS 侧 Wasm 标量参数校验与转换（`core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js:7`）
-- `ToolPkgLoader` — ToolPkg 归档加载器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:11`）
-- loadToolPkgFromExternalFile — 已删除，外部文件加载改由调用方直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）
-- loadToolPkgFromBundledExternalAsset — 已删除，捆绑外部资源加载改由调用方直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）
-- loadToolPkgFromBuiltInAsset — 已删除，内置资源加载改由包注册表扫描直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）
-- loadToolPkgFromMarketFile — 已删除，市场文件加载改由 RuntimePackageManager 导入路径直接调 `loadToolPkgFromArchiveBytes`（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5243`）
-- `loadToolPkgFromArchiveBytes` — 归档字节解析与主脚本注册入口（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:16`）
-- `parseWithTextResources` — 主注册脚本解析入口（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:65`）
+- `ToolPkgLoader` — ToolPkg 归档加载器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:12`）
+- loadToolPkgFromExternalFile — 已删除，外部文件加载改由包注册表扫描以 `IndexedToolPkg` 打开归档后调用其 `load` 方法（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:237`、`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:264`）
+- loadToolPkgFromBundledExternalAsset — 已删除，捆绑外部资源加载改由包注册表扫描以 `IndexedToolPkg` 打开归档后调用其 `load` 方法（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:237`、`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:264`）
+- loadToolPkgFromBuiltInAsset — 已删除，内置资源加载改由包注册表扫描以 `IndexedToolPkg` 打开归档后调用其 `load` 方法（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:237`、`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:264`）
+- loadToolPkgFromMarketFile — 已删除，市场文件加载改由 RuntimePackageManager 导入路径以 `IndexedToolPkg` 打开归档后调用其 `load` 方法（`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5246`、`core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:5263`）
+- `loadToolPkgFromArchiveBytes` — 归档字节解析与主脚本注册入口（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:17`）
+- `parseWithTextResources` — 主注册脚本解析入口（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:136`）
 - `buildToolPkgRegistrationBridgeScript` — 注册桥脚本生成器（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:3`）
-- `normalizeFunctionField` — 注册函数字段的规范化（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:236`）
-- `resolveDurableFunctionRef` — 函数到 durable 引用的解析（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:215`）
-- `registerApi` — 公开 API 注册函数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:551`）
-- `getToolPkgConfigDir` — 插件配置目录解析（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:477`）
+- `normalizeFunctionField` — 注册函数字段的规范化（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:237`）
+- `resolveDurableFunctionRef` — 函数到 durable 引用的解析（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:216`）
+- `registerApi` — 公开 API 注册函数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:552`）
+- `getToolPkgConfigDir` — 插件配置目录解析（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:478`）
 - `QuickJsTimerHandler` — QuickJS 计时器回调类型（`plugins/types/v200/quickjs-runtime.d.ts:20`）
 - `VerboseLogLevel` — 1 至 6 的诊断级别类型（`plugins/types/v200/quickjs-runtime.d.ts:6`）
 - `setTimeout` — 计时器创建函数（`plugins/types/v200/quickjs-runtime.d.ts:22`）
@@ -181,16 +181,16 @@ ToolPkg.wasm 的 `call` 参数只有模块 id、导出名与 `args`，无超时�
 
 **归档加载与注册：**
 
-1. 调用方直接以归档字节调 `loadToolPkgFromArchiveBytes` 传入归档，四个旧入口已删除（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:280`）
-2. 归档字节由调用方读入后传入 `loadToolPkgFromArchiveBytes`，Loader 不再接收 filesystem 参数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:16`）
-3. 非内置加载时，归档要求的安装范围与传入范围不一致时返回错误（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:32`）
-4. 归档加载调用 `readThemeTemplates` 校验主题模板（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:37`）
-5. 归档字节用 `ZipArchive` 打开（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:39`）
-6. 文本资源由调用方以 `ToolPkgTextResourceHost` 传入，不再本地预读（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:23`）
-7. 主脚本直接由 `ToolPkgMainRegistrationScriptParser` 的 `parseWithTextResources` 解析注册声明（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:65`）
-8. 主注册解析委托给 `ToolPkgMainRegistrationScriptParser` 的 `parseWithTextResources`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:65`）
+1. 包注册表扫描以 `IndexedToolPkg` 打开归档字节后调用其 `load` 方法，四个旧入口已删除（`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:237`、`core/crates/tool/services/src/tools/packTool/PackageRegistryScan.rs:264`）
+2. 归档字节由调用方读入后传入 `loadToolPkgFromArchiveBytes`，Loader 不再接收 filesystem 参数（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:17`）
+3. 非内置加载时，归档要求的安装范围与传入范围不一致时返回错误（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:105`）
+4. 归档加载调用 `indexedThemeTemplates` 校验主题模板（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:111`）
+5. 归档字节用 `ZipArchive` 打开（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:70`）
+6. 文本资源由调用方以 `ToolPkgTextResourceHost` 传入，不再本地预读（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:24`）
+7. 主脚本直接由 `ToolPkgMainRegistrationScriptParser` 的 `parseWithTextResources` 解析注册声明（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:136`）
+8. 主注册解析委托给 `ToolPkgMainRegistrationScriptParser` 的 `parseWithTextResources`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs:136`）
 9. 桥脚本把 `capture` 对象挂到 `__operitToolPkgRegistrationCapture` 上（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:54`）
-10. 规范化后的公开 API 定义写入 `capture.publicApis`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:556`）
+10. 规范化后的公开 API 定义写入 `capture.publicApis`（`core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs:557`）
 
 **JS 侧 Wasm 调用：**
 
@@ -219,6 +219,6 @@ ToolPkg.wasm 的 `call` 参数只有模块 id、导出名与 `args`，无超时�
 
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmRuntime.rs`（241 行）
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgWasmApi.js`（124 行）
-- `core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs`（80 行）
-- `core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs`（896 行）
+- `core/crates/plugin/sdk/src/toolpkg/ToolPkgLoader.rs`（150 行）
+- `core/crates/plugin/sdk/src/toolpkg/ToolPkgRegistrationBridge.rs`（901 行）
 - `plugins/types/v200/quickjs-runtime.d.ts`（46 行）

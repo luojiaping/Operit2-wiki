@@ -9,7 +9,7 @@ date: 2026-11-11
 ## 概述
 
 TUI 一侧的命令清单由 `COMMAND_SPECS` 静态表定义（apps/cli/src/tui/input/commands.rs:181）。
-交互式 shell 一侧由 `handle_shell_command_with_core` 按首词 match 分发（apps/cli/src/chat_runtime.rs:566）。
+交互式 shell 一侧由 `handle_shell_command_with_core` 按首词 match 分发（apps/cli/src/chat_runtime.rs:563）。
 旧调查称 18 个内置命令，与当前 HEAD 实测的 76 条不符（apps/cli/src/tui/input/commands.rs:181）。
 commands.rs 只定义补全表与补全逻辑，不含执行分发（apps/cli/src/tui/input/commands.rs:963）。
 
@@ -21,16 +21,16 @@ commands.rs 只定义补全表与补全逻辑，不含执行分发（apps/cli/sr
 - `TuiCommandSuggestion` — 内置、插件或参数值建议（apps/cli/src/tui/input/commands.rs:95）。
 - `matching_command_specs` — 按前缀筛补全候选，混入插件命令（apps/cli/src/tui/input/commands.rs:1034）。
 - `expand_plugin_command` — 把插件用法展开为多条子命令建议（apps/cli/src/tui/input/commands.rs:908）。
-- `handle_shell_command_with_core` — 交互式 shell 的命令分发器（apps/cli/src/chat_runtime.rs:566）。
-- `split_shell_command_line` — shell 输入切分器（apps/cli/src/chat_runtime.rs:713）。
-- `parse_shell_args` — shell 启动参数解析器，含 --resume（apps/cli/src/chat_runtime.rs:356）。
+- `handle_shell_command_with_core` — 交互式 shell 的命令分发器（apps/cli/src/chat_runtime.rs:563）。
+- `split_shell_command_line` — shell 输入切分器（apps/cli/src/chat_runtime.rs:710）。
+- `parse_shell_args` — shell 启动参数解析器，含 --resume（apps/cli/src/chat_runtime.rs:353）。
 - `read_cli_plugin_commands` — 向 Core 取插件命令目录（apps/cli/src/cli/mod.rs:1680）。
 - `CLI_COMMANDS` — 33 个固有 CLI 命令族（apps/cli/src/cli/mod.rs:1628）。
 - `run_cli_root_inner` — CLI 总分发器（apps/cli/src/cli/mod.rs:113）。
-- 主入口（shell）：`run_shell_command_with_core`（apps/cli/src/chat_runtime.rs:428）。
+- 主入口（shell）：`run_shell_command_with_core`（apps/cli/src/chat_runtime.rs:425）。
 - 主入口（CLI）：`run_cli_root_inner`（apps/cli/src/cli/mod.rs:113）。
 - 数据流向（补全）：TUI 输入 → `matching_command_specs` 筛候选（apps/cli/src/tui/input/commands.rs:1034）。
-- 数据流向（shell）：输入 → `split_shell_command_line` 切分 → `handle_shell_command_with_core` 分发（apps/cli/src/chat_runtime.rs:571）。
+- 数据流向（shell）：输入 → `split_shell_command_line` 切分 → `handle_shell_command_with_core` 分发（apps/cli/src/chat_runtime.rs:568）。
 
 ## 核心机制
 
@@ -62,32 +62,32 @@ commands.rs 只定义补全表与补全逻辑，不含执行分发（apps/cli/sr
 插件命令的唯一来源是 Core：CLI 调 `plugin` `commands` `--json` 取目录（apps/cli/src/cli/mod.rs:1684），用户写文件定义 slash 命令的加载机制在 seed 内不存在。
 插件命令名与 `CLI_COMMANDS` 冲突时 CLI 报错拒绝启动（apps/cli/src/cli/mod.rs:1690）。
 三份 seed 内没有用户自定义 slash 命令的文件加载入口：custom 一词在三份文件里零命中；commands.rs 唯一的文件读取是为补全文件路径参数读当前目录名（apps/cli/src/tui/input/commands.rs:1251），不加载命令定义；插件命令的唯一来源是 Core 返回的 `TuiPluginCommandSpec`（apps/cli/src/tui/input/commands.rs:68）。
-交互式 shell 的提示符由 `short_chat_label` 取 chat-id 前 8 个字符拼成（apps/cli/src/chat_runtime.rs:437）。
-空行跳过，以斜杠开头的输入进 `handle_shell_command_with_core`（apps/cli/src/chat_runtime.rs:451）。
-不以斜杠开头的输入经 `ChatSendArgs` 发为当前聊天的消息（apps/cli/src/chat_runtime.rs:457）。
-`split_shell_command_line` 处理单引号、双引号与反斜杠转义（apps/cli/src/chat_runtime.rs:713）。
-引号未闭合时返回错误 unterminated quote（apps/cli/src/chat_runtime.rs:748）。
-附件只在消息发送成功后清空，失败时保留队列（apps/cli/src/chat_runtime.rs:466）。
-未知 shell 命令返回错误 unknown shell command: /{command}（apps/cli/src/chat_runtime.rs:707）。
-`print_shell_usage` 打印 12 行命令，不含 current（apps/cli/src/chat_runtime.rs:760）。
-/show 打印当前聊天的完整历史（apps/cli/src/chat_runtime.rs:661）。
-`/attach` 只把路径排入待发送附件队列（apps/cli/src/chat_runtime.rs:665）。
-/chat 与 /current 都打印当前聊天 id（apps/cli/src/chat_runtime.rs:584）。
-`/new` 拒绝 --chat；无 source/input 时先复用已有空聊天，否则执行 chat new --json 建新聊天（apps/cli/src/chat_runtime.rs:587）。
-`/switch` 调 `switchChat` 切换（apps/cli/src/chat_runtime.rs:622）。
-`send_chat_message_with_core_result` 走 Core 命令 chat send --json（apps/cli/src/chat_runtime.rs:792）。
-chat send 可带 `--chat` 与 `--attachment` 选项（apps/cli/src/chat_runtime.rs:796）。
-chat send 的 `--reply-to` 选项传消息时间戳（apps/cli/src/chat_runtime.rs:800）。
-启动参数 --resume 走 `latest_chat_id_with_core`，取 updatedAt 最大的聊天切换（apps/cli/src/chat_runtime.rs:485）。
-`latest_chat_id_with_core` 用 `max_by` 取 updatedAt 最大的聊天（apps/cli/src/chat_runtime.rs:538）。
-无历史时返回错误 no previous chat to resume（apps/cli/src/chat_runtime.rs:555）。
-交互式 shell 里的 /resume 排除当前聊天，取其他聊天中 `max_by` 选出的最新者（apps/cli/src/chat_runtime.rs:639）。
-updatedAt 相同时用 `displayOrder` 二次比较（apps/cli/src/chat_runtime.rs:649）。
-无其他聊天时 /resume 打印 no previous chat to resume 并继续循环（apps/cli/src/chat_runtime.rs:652）。
-有目标时 /resume 调 `switchChat` 切换并打印 Chat: {id}（apps/cli/src/chat_runtime.rs:656）。
-启动 --resume 与 shell 内 /resume 的差别：启动时取全部历史的最新者，shell 内排除当前聊天（apps/cli/src/chat_runtime.rs:485）。
-parse_shell_args 拒绝重复的 `--resume`（apps/cli/src/chat_runtime.rs:368）。
-parse_shell_args 拒绝 --chat 与 --resume 同用，也拒绝 --resume 与 --source 或 --input 同用（apps/cli/src/chat_runtime.rs:400）。
+交互式 shell 的提示符由 `short_chat_label` 取 chat-id 前 8 个字符拼成（apps/cli/src/chat_runtime.rs:434）。
+空行跳过，以斜杠开头的输入进 `handle_shell_command_with_core`（apps/cli/src/chat_runtime.rs:448）。
+不以斜杠开头的输入经 `ChatSendArgs` 发为当前聊天的消息（apps/cli/src/chat_runtime.rs:454）。
+`split_shell_command_line` 处理单引号、双引号与反斜杠转义（apps/cli/src/chat_runtime.rs:710）。
+引号未闭合时返回错误 unterminated quote（apps/cli/src/chat_runtime.rs:745）。
+附件只在消息发送成功后清空，失败时保留队列（apps/cli/src/chat_runtime.rs:463）。
+未知 shell 命令返回错误 unknown shell command: /{command}（apps/cli/src/chat_runtime.rs:704）。
+`print_shell_usage` 打印 12 行命令，不含 current（apps/cli/src/chat_runtime.rs:757）。
+/show 打印当前聊天的完整历史（apps/cli/src/chat_runtime.rs:658）。
+`/attach` 只把路径排入待发送附件队列（apps/cli/src/chat_runtime.rs:662）。
+/chat 与 /current 都打印当前聊天 id（apps/cli/src/chat_runtime.rs:581）。
+`/new` 拒绝 --chat；无 source/input 时先复用已有空聊天，否则执行 chat new --json 建新聊天（apps/cli/src/chat_runtime.rs:584）。
+`/switch` 调 `switchChat` 切换（apps/cli/src/chat_runtime.rs:619）。
+`send_chat_message_with_core_result` 走 Core 命令 chat send --json（apps/cli/src/chat_runtime.rs:789）。
+chat send 可带 `--chat` 与 `--attachment` 选项（apps/cli/src/chat_runtime.rs:793）。
+chat send 的 `--reply-to` 选项传消息时间戳（apps/cli/src/chat_runtime.rs:797）。
+启动参数 --resume 走 `latest_chat_id_with_core`，取 updatedAt 最大的聊天切换（apps/cli/src/chat_runtime.rs:482）。
+`latest_chat_id_with_core` 用 `max_by` 取 updatedAt 最大的聊天（apps/cli/src/chat_runtime.rs:535）。
+无历史时返回错误 no previous chat to resume（apps/cli/src/chat_runtime.rs:552）。
+交互式 shell 里的 /resume 排除当前聊天，取其他聊天中 `max_by` 选出的最新者（apps/cli/src/chat_runtime.rs:636）。
+updatedAt 相同时用 `displayOrder` 二次比较（apps/cli/src/chat_runtime.rs:646）。
+无其他聊天时 /resume 打印 no previous chat to resume 并继续循环（apps/cli/src/chat_runtime.rs:649）。
+有目标时 /resume 调 `switchChat` 切换并打印 Chat: {id}（apps/cli/src/chat_runtime.rs:653）。
+启动 --resume 与 shell 内 /resume 的差别：启动时取全部历史的最新者，shell 内排除当前聊天（apps/cli/src/chat_runtime.rs:482）。
+parse_shell_args 拒绝重复的 `--resume`（apps/cli/src/chat_runtime.rs:365）。
+parse_shell_args 拒绝 --chat 与 --resume 同用，也拒绝 --resume 与 --source 或 --input 同用（apps/cli/src/chat_runtime.rs:397）。
 CLI 调用先处理 `help`、-h、--help，再按首词分发（apps/cli/src/cli/mod.rs:119）。
 `version` 只打印本地版本，不建 Core（apps/cli/src/cli/mod.rs:126）。
 `link`、`identity`、`web` 在建 Core 前本地分发（apps/cli/src/cli/mod.rs:131、apps/cli/src/cli/mod.rs:140）。
@@ -114,13 +114,13 @@ CLI 命令的完整分发见 [[core-command|命令层——CLI 命令编排]]。
 - `expand_plugin_command` — 把插件用法展开为多条子命令建议（apps/cli/src/tui/input/commands.rs:908）。
 - `complete_command_input` — 用 usage 字面段补全输入（apps/cli/src/tui/input/commands.rs:1266）。
 - `keyword_options_for` — 取某命令词声明的 keyword-value 选项（apps/cli/src/tui/input/commands.rs:969）。
-- `handle_shell_command_with_core` — 交互式 shell 的命令分发器（apps/cli/src/chat_runtime.rs:566）。
-- `split_shell_command_line` — shell 输入切分器（apps/cli/src/chat_runtime.rs:713）。
-- `parse_shell_args` — shell 启动参数解析器（apps/cli/src/chat_runtime.rs:356）。
-- `ShellArgs` — shell 启动参数：resume、chatId、sourceChatId、input、updateCurrentVersion（apps/cli/src/chat_runtime.rs:298）。
-- `latest_chat_id_with_core` — 取 updatedAt 最大的聊天 id（apps/cli/src/chat_runtime.rs:538）。
-- `send_chat_message_with_core_result` — 经 Core 命令 chat send 发消息（apps/cli/src/chat_runtime.rs:792）。
-- `print_shell_usage` — 打印 shell 的 12 行命令表（apps/cli/src/chat_runtime.rs:760）。
+- `handle_shell_command_with_core` — 交互式 shell 的命令分发器（apps/cli/src/chat_runtime.rs:563）。
+- `split_shell_command_line` — shell 输入切分器（apps/cli/src/chat_runtime.rs:710）。
+- `parse_shell_args` — shell 启动参数解析器（apps/cli/src/chat_runtime.rs:353）。
+- `ShellArgs` — shell 启动参数：resume、chatId、sourceChatId、input、updateCurrentVersion（apps/cli/src/chat_runtime.rs:295）。
+- `latest_chat_id_with_core` — 取 updatedAt 最大的聊天 id（apps/cli/src/chat_runtime.rs:535）。
+- `send_chat_message_with_core_result` — 经 Core 命令 chat send 发消息（apps/cli/src/chat_runtime.rs:789）。
+- `print_shell_usage` — 打印 shell 的 12 行命令表（apps/cli/src/chat_runtime.rs:757）。
 - `run_cli_root_inner` — CLI 总分发器（apps/cli/src/cli/mod.rs:113）。
 - `CLI_COMMANDS` — 33 个固有 CLI 命令族（apps/cli/src/cli/mod.rs:1628）。
 - `read_cli_plugin_commands` — 向 Core 取插件命令目录（apps/cli/src/cli/mod.rs:1680）。
@@ -132,11 +132,11 @@ CLI 命令的完整分发见 [[core-command|命令层——CLI 命令编排]]。
 1. 用户在 TUI 输入 / 前缀，`matching_command_specs` 按前缀筛候选（apps/cli/src/tui/input/commands.rs:1034）。
 2. 选中建议后 `complete_command_input` 补全字面段（apps/cli/src/tui/input/commands.rs:1266）。
 3. 插件命令由 Core 返回，经 `expand_plugin_command` 展开后混入候选（apps/cli/src/tui/input/commands.rs:908）。
-4. 交互式 shell 读行：斜杠开头进 `handle_shell_command_with_core`，其余当消息发（apps/cli/src/chat_runtime.rs:451）。
-5. `handle_shell_command_with_core` 用 `split_shell_command_line` 切分后按首词 match（apps/cli/src/chat_runtime.rs:571）。
-6. /resume 在除当前聊天外的历史里取 `max_by` 选出的最新聊天（apps/cli/src/chat_runtime.rs:639）。
-7. 选中后调 `switchChat` 切换并打印 Chat: {id}（apps/cli/src/chat_runtime.rs:656）。
-8. 消息经 `send_chat_message_with_core_result` 走 Core 命令 chat send --json（apps/cli/src/chat_runtime.rs:792）。
+4. 交互式 shell 读行：斜杠开头进 `handle_shell_command_with_core`，其余当消息发（apps/cli/src/chat_runtime.rs:448）。
+5. `handle_shell_command_with_core` 用 `split_shell_command_line` 切分后按首词 match（apps/cli/src/chat_runtime.rs:568）。
+6. /resume 在除当前聊天外的历史里取 `max_by` 选出的最新聊天（apps/cli/src/chat_runtime.rs:636）。
+7. 选中后调 `switchChat` 切换并打印 Chat: {id}（apps/cli/src/chat_runtime.rs:653）。
+8. 消息经 `send_chat_message_with_core_result` 走 Core 命令 chat send --json（apps/cli/src/chat_runtime.rs:789）。
 9. CLI 调用先处理 `help`、-h、--help，再按首词分发（apps/cli/src/cli/mod.rs:119）。
 10. 插件命令先由 `read_cli_plugin_commands` 取目录，名命中后转发给 Core（apps/cli/src/cli/mod.rs:175）。
 

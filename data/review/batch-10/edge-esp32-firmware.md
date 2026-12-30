@@ -48,8 +48,8 @@ date: 2026-11-11
 - mDNS 在 Wi-Fi netif 启动后才初始化，沿用同一 HostManager 注入该能力。`edge/boards/esp32/src/main.rs:245`
 - mDNS 主机名为 operit-{nodeId}，通告 `_operit-link` 服务，属性含 nodeId、displayName 与 transports=tcp。`edge/boards/esp32/src/runtime_host.rs:140`
 - `localAddresses` 直接读取 `WIFI_STA_DEF` 与 `WIFI_AP_DEF` 两个 netif 的地址。`edge/boards/esp32/src/runtime_host.rs:155`
-- ESP32 的 `discover` 未实现，返回未实现错误。`edge/boards/esp32/src/runtime_host.rs:194`
-- ESP32 的 `subscribe` 未实现，返回未实现错误。`edge/boards/esp32/src/runtime_host.rs:197`
+- ESP32 的 `startDiscovery` 未实现，返回未实现错误。`edge/boards/esp32/src/runtime_host.rs:195`
+- ESP32 的 `subscribe` 未实现，返回未实现错误。`edge/boards/esp32/src/runtime_host.rs:198`
 - `pairingState` 以 `pairedPeers()` 非空判断已配对。`edge/boards/esp32/src/main.rs:331`
 - `pairingState` 从 `pairingPrompts()` 取提示并经 `pairingCodeSelection.select` 选出显示的配对码。`edge/boards/esp32/src/main.rs:331`
 - 配对码每 1 秒轮询刷新一次。`edge/boards/esp32/src/main.rs:543`
@@ -235,7 +235,7 @@ date: 2026-11-11
 
 - `edge/boards/esp32/README.md`：固件说明文档，全文 313 行。
 - `edge/boards/esp32/src/main.rs`：固件入口与主循环，全文 612 行。
-- `edge/boards/esp32/src/runtime_host.rs`：NVS 存储后端与 mDNS 通告，全文 204 行。
+- `edge/boards/esp32/src/runtime_host.rs`：NVS 存储后端与 mDNS 通告，全文 205 行。
 - `edge/boards/esp32/src/wifi.rs`：Station 连接与设置 AP，全文 153 行。
 - `edge/boards/esp32/src/device_services.rs`：原生设备服务分发，全文 74 行。
 - `edge/boards/esp32/src/device_preferences.rs`：设备 preference 配置编辑端点，全文 67 行。

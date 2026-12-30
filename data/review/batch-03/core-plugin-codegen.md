@@ -37,7 +37,7 @@ date: 2026-11-11
 - 主入口：plugin/sdk 的 build.rs 在构建时依次运行 generate_js_tools_runtime、generate_declaration_tree、generate_builtin_tool_names（core/crates/plugin/sdk/build.rs:55）
 - 数据流向：Rust SDK 源码 → codegen → TypeScript 声明树、js_tools.js、builtin_tool_names.rs（core/crates/plugin/sdk/build.rs:55）
 - 数据流向：Core 代理扫描 → 四语言客户端与路由白名单（core/crates/proxy/local/build.rs:54）
-- 数据流向：插件 SDK 客户端 → PluginSdkIpcMessage 帧 → PluginSdkIpcServer → Link 目标（core/crates/plugin/sdk-ipc/src/server.rs:192）
+- 数据流向：插件 SDK 客户端 → PluginSdkIpcMessage 帧 → PluginSdkIpcServer → Link 目标（core/crates/plugin/sdk-ipc/src/server.rs:195）
 
 ## 核心机制
 
@@ -70,43 +70,43 @@ date: 2026-11-11
 - emit_struct_fields 在组只读或字段只读时输出 readonly 修饰（core/crates/plugin/codegen/src/declarations.rs:707）。
 - `group_methods` 收集 trait 方法与公开固有 impl 方法（core/crates/plugin/codegen/src/declarations.rs:749）。
 - group_methods 跳过带 trait 的 impl（core/crates/plugin/codegen/src/declarations.rs:770）。
-- emit_type_group 把 ToolReturnType 特判为按 ToolResultMap 键的条件类型（core/crates/plugin/codegen/src/declarations.rs:802）。
-- emit_type_group 把枚举生成联合类型、类型别名展开底层类型、包装结构体展开内部类型或交集（core/crates/plugin/codegen/src/declarations.rs:814）。
-- emit_variable_group 在根作用域输出 export declare，CommonJsExports 用 var 其余用 const（core/crates/plugin/codegen/src/declarations.rs:842）。
-- emit_method 按样式输出：根函数为 export declare function，类静态方法加 static，构造器输出 constructor 关键字（core/crates/plugin/codegen/src/declarations.rs:922）。
-- emit_method 在方法无返回值时输出 void（core/crates/plugin/codegen/src/declarations.rs:958）。
-- `emit_field_type` 把 Option 字段在 nullable_wire_fields 为真时输出 `| null`，否则输出内部类型；JsOptional 输出 `| null`（core/crates/plugin/codegen/src/declarations.rs:972）。
-- `emit_parameter_type` 把 Option 与 JsOptional 参数标记为可选参数（core/crates/plugin/codegen/src/declarations.rs:986）。
-- emit_path_type 的标量映射：String/str/JsDate 映射为 string，bool 映射为 boolean，整数与浮点映射为 number，Value 映射为 unknown，JsBigInt 映射为 bigint，JsUint8Array 映射为 Uint8Array，JsAny 映射为 any（core/crates/plugin/codegen/src/declarations.rs:1138）。
-- emit_path_type 把 JsObject 映射为 object，JsNever 映射为 never（core/crates/plugin/codegen/src/declarations.rs:1144）。
-- emit_path_type 把 Option 在 nullable_wire_fields 时映射为 `| null`，否则为 `| undefined`，JsOptional 映射为 `| null | undefined`，JsNullable 映射为 `| null`（core/crates/plugin/codegen/src/declarations.rs:1154）。
-- emit_path_type 把 JsFuture 映射为 Promise，JsAsyncIterable 映射为 AsyncIterable（core/crates/plugin/codegen/src/declarations.rs:1160）。
-- emit_enum_union 把无字段枚举变体输出为字符串字面量联合，Null、Undefined、Void 三个变体分别输出 null、undefined、void（core/crates/plugin/codegen/src/declarations.rs:1310）。
-- emit_enum_union 对带 serde tag 与 content 的枚举输出带判别字段的对象联合（core/crates/plugin/codegen/src/declarations.rs:1326）。
-- `resolve_named_type` 对同一文件或 global 作用域的类型输出相对路径（core/crates/plugin/codegen/src/declarations.rs:1434）。
-- resolve_named_type 对跨文件类型记录 import type 导入（core/crates/plugin/codegen/src/declarations.rs:1444）。
-- declaration_options 的 kind 只接受 interface、class、type，其他值报错（core/crates/plugin/codegen/src/declarations.rs:1565）。
-- `field_is_readonly` 只认字段上的 js(readonly)，未知 js 字段选项与重复 readonly 均报错（core/crates/plugin/codegen/src/declarations.rs:1586）。
-- `public_item_ref` 只收公开的 struct、enum、type alias、trait（core/crates/plugin/codegen/src/declarations.rs:1622）。
-- `default_item_kind` 把元组结构体与扁平交集结构体判为 type，普通结构体与 trait 判为 interface，枚举与类型别名判为 type（core/crates/plugin/codegen/src/declarations.rs:1650）。
-- is_flattened_intersection 在全部字段带 serde flatten，或字段名为 member_1、member_2 依次编号时成立（core/crates/plugin/codegen/src/declarations.rs:1667）。
-- infer_declaration 优先使用显式 scope/name/kind，ToolPkgBroadcastTopicKey 直接跳过不生成声明（core/crates/plugin/codegen/src/declarations.rs:1688）。
-- infer_declaration 把 FilesHost、NetHost、SystemHost 等 Host trait 按命名空间映射（core/crates/plugin/codegen/src/declarations.rs:1709）。
-- infer_declaration 把 UIHost 映射到 UI 命名空间；原 UIAgentHost 已随高层自动化子代理 API 删除，不再映射（core/crates/plugin/codegen/src/declarations.rs:1727）。
-- infer_declaration 把 ChatHost、StorageHost、StorageFacadeHost 映射到 Chat 与 Storage 命名空间（core/crates/plugin/codegen/src/declarations.rs:1728）。
-- infer_declaration 按输出文件经 `prefixed_path` 加命名空间前缀：仅当 Rust 名以该前缀开头时进入命名空间，否则输出到根：files.d.ts 映射为 Files、network.d.ts 映射为 Net、system.d.ts 映射为 System、models.d.ts 映射为 Models、tts.d.ts 映射为 Tts、stt.d.ts 映射为 Stt、theme.d.ts 映射为 Theme、catalog.d.ts 映射为 Catalog、media.d.ts 映射为 Media（core/crates/plugin/codegen/src/declarations.rs:1745）。
-- infer_declaration 把 software_settings.d.ts、ui.d.ts、storage.d.ts 的声明分别归入 SoftwareSettings、UI、Storage 命名空间；仅当 Rust 名以该前缀开头时进入命名空间，否则输出到根；ui.d.ts 中以 `UINode` 开头的声明直接输出原名（core/crates/plugin/codegen/src/declarations.rs:1752）。
-- infer_declaration 把 chat.d.ts、toolpkg.d.ts 的声明分别归入 Chat、ToolPkg 命名空间（core/crates/plugin/codegen/src/declarations.rs:1765）。
-- `prefixed_path` 在 Rust 名以前缀开头时剥离前缀生成两段路径，否则保留原名（core/crates/plugin/codegen/src/declarations.rs:1774）。
-- `is_inherited_base_field` 把带 serde flatten 的非附加属性字段，或 base_ 开头且非可选的字段判为继承基字段（core/crates/plugin/codegen/src/declarations.rs:1819）。
-- `is_additional_properties_field` 只认名为 additional_properties 或 additionalProperties 的字段（core/crates/plugin/codegen/src/declarations.rs:1829）。
-- typescript_generic_bound 把 AsRef<str|String> 映射为 string（core/crates/plugin/codegen/src/declarations.rs:1874）。
-- typescript_generic_bound 把 ToolPkgBroadcastTopicKey 映射为 ToolPkg.BroadcastTopic，Send/Sync/Sized 忽略，其他泛型 bound 直接 panic（core/crates/plugin/codegen/src/declarations.rs:1889）。
-- `is_function_type` 在 Fn trait 对象，或 Arc/Box/Pin 包裹的 Fn 类型时成立（core/crates/plugin/codegen/src/declarations.rs:1899）。
-- `emit_jsdoc` 把 Rust 文档注释输出为 JSDoc 块，裁掉首尾空行（core/crates/plugin/codegen/src/declarations.rs:2052）。
-- `method_name` 去掉 Rust 方法名中的 _overload_ 后缀与 r# 前缀（core/crates/plugin/codegen/src/declarations.rs:2079）。
-- `pattern_name` 要求 SDK trait 参数使用标识符模式，否则 panic（core/crates/plugin/codegen/src/declarations.rs:2090）。
-- `typescript_module_path` 把 .d.ts 文件名转为 ./<模块名> 的相对导入路径（core/crates/plugin/codegen/src/declarations.rs:2290）。
+- emit_type_group 把 ComposeNodeFactory 特判为只推断键的泛型函数类型、ToolReturnType 特判为按 ToolResultMap 键的条件类型（core/crates/plugin/codegen/src/declarations.rs:801）。
+- emit_type_group 对其余类型把枚举生成联合类型、类型别名展开底层类型、包装结构体展开内部类型或交集（core/crates/plugin/codegen/src/declarations.rs:830）。
+- emit_variable_group 在根作用域输出 export declare，CommonJsExports 用 var 其余用 const（core/crates/plugin/codegen/src/declarations.rs:858）。
+- emit_method 按样式输出：根函数为 export declare function，类静态方法加 static，构造器输出 constructor 关键字（core/crates/plugin/codegen/src/declarations.rs:938）。
+- emit_method 在方法无返回值时输出 void（core/crates/plugin/codegen/src/declarations.rs:974）。
+- `emit_field_type` 把 Option 字段在 nullable_wire_fields 为真时输出 `| null`，否则输出内部类型；JsOptional 输出 `| null`（core/crates/plugin/codegen/src/declarations.rs:988）。
+- `emit_parameter_type` 把 Option 与 JsOptional 参数标记为可选参数（core/crates/plugin/codegen/src/declarations.rs:1002）。
+- emit_path_type 的标量映射：String/str/JsDate 映射为 string，bool 映射为 boolean，整数与浮点映射为 number，Value 映射为 unknown，JsBigInt 映射为 bigint，JsUint8Array 映射为 Uint8Array，JsAny 映射为 any（core/crates/plugin/codegen/src/declarations.rs:1154）。
+- emit_path_type 把 JsObject 映射为 object，JsNever 映射为 never（core/crates/plugin/codegen/src/declarations.rs:1160）。
+- emit_path_type 把 Option 在 nullable_wire_fields 时映射为 `| null`，否则为 `| undefined`，JsOptional 映射为 `| null | undefined`，JsNullable 映射为 `| null`（core/crates/plugin/codegen/src/declarations.rs:1170）。
+- emit_path_type 把 JsFuture 映射为 Promise，JsAsyncIterable 映射为 AsyncIterable（core/crates/plugin/codegen/src/declarations.rs:1176）。
+- emit_enum_union 把无字段枚举变体输出为字符串字面量联合，Null、Undefined、Void 三个变体分别输出 null、undefined、void（core/crates/plugin/codegen/src/declarations.rs:1326）。
+- emit_enum_union 对带 serde tag 与 content 的枚举输出带判别字段的对象联合（core/crates/plugin/codegen/src/declarations.rs:1342）。
+- `resolve_named_type` 对同一文件或 global 作用域的类型输出相对路径（core/crates/plugin/codegen/src/declarations.rs:1450）。
+- resolve_named_type 对跨文件类型记录 import type 导入（core/crates/plugin/codegen/src/declarations.rs:1460）。
+- declaration_options 的 kind 只接受 interface、class、type，其他值报错（core/crates/plugin/codegen/src/declarations.rs:1581）。
+- `field_is_readonly` 只认字段上的 js(readonly)，未知 js 字段选项与重复 readonly 均报错（core/crates/plugin/codegen/src/declarations.rs:1602）。
+- `public_item_ref` 只收公开的 struct、enum、type alias、trait（core/crates/plugin/codegen/src/declarations.rs:1638）。
+- `default_item_kind` 把元组结构体与扁平交集结构体判为 type，普通结构体与 trait 判为 interface，枚举与类型别名判为 type（core/crates/plugin/codegen/src/declarations.rs:1666）。
+- is_flattened_intersection 在全部字段带 serde flatten，或字段名为 member_1、member_2 依次编号时成立（core/crates/plugin/codegen/src/declarations.rs:1683）。
+- infer_declaration 优先使用显式 scope/name/kind，ToolPkgBroadcastTopicKey 直接跳过不生成声明（core/crates/plugin/codegen/src/declarations.rs:1704）。
+- infer_declaration 把 FilesHost、NetHost、SystemHost 等 Host trait 按命名空间映射（core/crates/plugin/codegen/src/declarations.rs:1725）。
+- infer_declaration 把 UIHost 映射到 UI 命名空间；原 UIAgentHost 已随高层自动化子代理 API 删除，不再映射（core/crates/plugin/codegen/src/declarations.rs:1743）。
+- infer_declaration 把 ChatHost、StorageHost、StorageFacadeHost 映射到 Chat 与 Storage 命名空间（core/crates/plugin/codegen/src/declarations.rs:1744）。
+- infer_declaration 按输出文件经 `prefixed_path` 加命名空间前缀：仅当 Rust 名以该前缀开头时进入命名空间，否则输出到根：files.d.ts 映射为 Files、network.d.ts 映射为 Net、system.d.ts 映射为 System、models.d.ts 映射为 Models、tts.d.ts 映射为 Tts、stt.d.ts 映射为 Stt、theme.d.ts 映射为 Theme、catalog.d.ts 映射为 Catalog、media.d.ts 映射为 Media（core/crates/plugin/codegen/src/declarations.rs:1761）。
+- infer_declaration 把 software_settings.d.ts、ui.d.ts、storage.d.ts 的声明分别归入 SoftwareSettings、UI、Storage 命名空间；仅当 Rust 名以该前缀开头时进入命名空间，否则输出到根；ui.d.ts 中以 `UINode` 开头的声明直接输出原名（core/crates/plugin/codegen/src/declarations.rs:1768）。
+- infer_declaration 把 chat.d.ts、toolpkg.d.ts 的声明分别归入 Chat、ToolPkg 命名空间（core/crates/plugin/codegen/src/declarations.rs:1781）。
+- `prefixed_path` 在 Rust 名以前缀开头时剥离前缀生成两段路径，否则保留原名（core/crates/plugin/codegen/src/declarations.rs:1790）。
+- `is_inherited_base_field` 把带 serde flatten 的非附加属性字段，或 base_ 开头且非可选的字段判为继承基字段（core/crates/plugin/codegen/src/declarations.rs:1835）。
+- `is_additional_properties_field` 只认名为 additional_properties 或 additionalProperties 的字段（core/crates/plugin/codegen/src/declarations.rs:1845）。
+- typescript_generic_bound 把 AsRef<str|String> 映射为 string（core/crates/plugin/codegen/src/declarations.rs:1890）。
+- typescript_generic_bound 把 ToolPkgBroadcastTopicKey 映射为 ToolPkg.BroadcastTopic，Send/Sync/Sized 忽略，其他泛型 bound 直接 panic（core/crates/plugin/codegen/src/declarations.rs:1905）。
+- `is_function_type` 在 Fn trait 对象，或 Arc/Box/Pin 包裹的 Fn 类型时成立（core/crates/plugin/codegen/src/declarations.rs:1915）。
+- `emit_jsdoc` 把 Rust 文档注释输出为 JSDoc 块，裁掉首尾空行（core/crates/plugin/codegen/src/declarations.rs:2068）。
+- `method_name` 去掉 Rust 方法名中的 _overload_ 后缀与 r# 前缀（core/crates/plugin/codegen/src/declarations.rs:2095）。
+- `pattern_name` 要求 SDK trait 参数使用标识符模式，否则 panic（core/crates/plugin/codegen/src/declarations.rs:2106）。
+- `typescript_module_path` 把 .d.ts 文件名转为 ./<模块名> 的相对导入路径（core/crates/plugin/codegen/src/declarations.rs:2306）。
 
 ### JS Tools 运行时生成
 
@@ -120,28 +120,28 @@ date: 2026-11-11
 - JS_TOOL_API_VARIANTS 同一版本号重复声明时报错（core/crates/plugin/codegen/src/runtime_bindings.rs:207）。
 - generate_js_tools_runtime 先校验 Host trait 声明的方法集合与绑定表完全一致，缺失或多余时返回 Rust Tools bindings differ from active host traits 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:299）。
 - generate_js_tools_runtime 生成的 JavaScript 先输出 __operitToolParameterRules，再定义 Tools 命名空间（core/crates/plugin/codegen/src/runtime_bindings.rs:313）。
-- 生成的 JavaScript 内嵌 chat_runtime.js、terminal_runtime.js 与 storage_runtime.js 三个手写运行时（core/crates/plugin/codegen/src/runtime_bindings.rs:401）。
-- Chat 命名空间的方法挂在 __operitToolPkgApi.namespace("Tools.Chat") 下（core/crates/plugin/codegen/src/runtime_bindings.rs:480）。
-- 生成输出末尾追加 compat/v1 的 9 个手写适配器、compat/compose_webview.js 与 DeviceTools.script.js（core/crates/plugin/codegen/src/runtime_bindings.rs:509）。
-- 生成输出在写入前用 tree-sitter 校验 JavaScript 语法（core/crates/plugin/codegen/src/runtime_bindings.rs:523）。
-- 生成输出以 __operitCanonicalTools 保存 Tools 命名空间的深拷贝（core/crates/plugin/codegen/src/runtime_bindings.rs:504）。
-- AsyncIterator facade 经 __operitCreateToolStream 建流并要求恰好一个请求参数；绑定带固定参数时只接受单个 op 固定开流操作并作为第三参传入，其余固定参数返回 Stream bindings accept only a fixed opening operation 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:443）。
-- TerminalCallback 走 __operitExecTerminalStreaming，TerminalRun 走 __operitRunTerminal，TerminalWait 走 __operitWaitTerminal（core/crates/plugin/codegen/src/runtime_bindings.rs:454）。
-- Promise 与 Storage facade 走生成的 JS 函数（core/crates/plugin/codegen/src/runtime_bindings.rs:455）。
-- 未知 facade 返回 Unknown result facade 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:461）。
-- 带 API 版本变体的方法经 __operitToolPkgApi.method().since() 或 .between() 生成版本门控函数（core/crates/plugin/codegen/src/runtime_bindings.rs:470）。
-- 非 Chat 的版本变体方法再调 .build("Tools.<命名空间>.<方法>")（core/crates/plugin/codegen/src/runtime_bindings.rs:487）。
-- __operitInvokeToolsBinding 先构造参数，带设备上下文时调用 __operitDeviceToolCall，否则调用 toolCall（core/crates/plugin/codegen/src/runtime_bindings.rs:390）。
+- 生成的 JavaScript 内嵌 chat_runtime.js、terminal_runtime.js 与 storage_runtime.js 三个手写运行时（core/crates/plugin/codegen/src/runtime_bindings.rs:404）。
+- Chat 命名空间的方法挂在 __operitToolPkgApi.namespace("Tools.Chat") 下（core/crates/plugin/codegen/src/runtime_bindings.rs:483）。
+- 生成输出末尾追加 compat/v1 的 9 个手写适配器、compat/compose_webview.js 与 DeviceTools.script.js（core/crates/plugin/codegen/src/runtime_bindings.rs:512）。
+- 生成输出在写入前用 tree-sitter 校验 JavaScript 语法（core/crates/plugin/codegen/src/runtime_bindings.rs:526）。
+- 生成输出以 __operitCanonicalTools 保存 Tools 命名空间的深拷贝（core/crates/plugin/codegen/src/runtime_bindings.rs:507）。
+- AsyncIterator facade 经 __operitCreateToolStream 建流并要求恰好一个请求参数；绑定带固定参数时只接受单个 op 固定开流操作并作为第三参传入，其余固定参数返回 Stream bindings accept only a fixed opening operation 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:446）。
+- TerminalCallback 走 __operitExecTerminalStreaming，TerminalRun 走 __operitRunTerminal，TerminalWait 走 __operitWaitTerminal（core/crates/plugin/codegen/src/runtime_bindings.rs:457）。
+- Promise 与 Storage facade 走生成的 JS 函数（core/crates/plugin/codegen/src/runtime_bindings.rs:458）。
+- 未知 facade 返回 Unknown result facade 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:464）。
+- 带 API 版本变体的方法经 __operitToolPkgApi.method().since() 或 .between() 生成版本门控函数（core/crates/plugin/codegen/src/runtime_bindings.rs:473）。
+- 非 Chat 的版本变体方法再调 .build("Tools.<命名空间>.<方法>")（core/crates/plugin/codegen/src/runtime_bindings.rs:490）。
+- __operitInvokeToolsBinding 先构造参数；Files 命名空间且 receiver 带 __operitFileToolCall 时优先走它，否则带设备上下文时调用 __operitDeviceToolCall，再否则调用 toolCall（core/crates/plugin/codegen/src/runtime_bindings.rs:387）。
 - __operitToolsSelectOverload 在唯一重载时直接选它，首参为对象且存在扁平化重载时选扁平化重载，否则选参数最多的重载（core/crates/plugin/codegen/src/runtime_bindings.rs:349）。
 - __operitToolsBuildParameters 按选定重载映射参数：扁平化参数展开对象字段，标量联合后缀参数映射为标量字段，最后追加固定参数（core/crates/plugin/codegen/src/runtime_bindings.rs:362）。
 - 除 preserve_object_namespaces（Net、Media、UI）内的命名空间外，扁平化参数展开对象字段时经 __operitToolsSnakeCase 转 snake_case；Net、Media 与 UI 保留原字段名（core/crates/plugin/codegen/src/runtime_bindings.rs:372）。
-- generate_parameter_rules 读取 JS_TOOL_PARAMETER_RULES 常量，要求恰好 4 个字段：flatten_arguments、scalar_union_suffixes、preserve_object_namespaces、argument_names（core/crates/plugin/codegen/src/runtime_bindings.rs:570）。
-- generate_parameter_rules 要求每个参数别名是四元组且引用已声明的方法与参数，重复别名报错（core/crates/plugin/codegen/src/runtime_bindings.rs:596）。
-- argument_checks 为 strict_arguments 的方法生成参数校验：String 参数要求非空且首尾无空白，其他路径类型用 __operitSnapshotJsonObject 快照，不支持的类型报错（core/crates/plugin/codegen/src/runtime_bindings.rs:547）。
-- `read_host_method_arguments` 从 HOST_TRAITS 的 trait 中读取每个重载的有序参数名（core/crates/plugin/codegen/src/runtime_bindings.rs:650）。
-- `validate_javascript_syntax` 用 tree-sitter 解析生成的 JavaScript，含错误节点时返回 generated JavaScript Tools runtime contains a syntax error 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:690）。
-- `runtime_method_name` 去掉方法名前的 r# 前缀与 _overload_ 后缀（core/crates/plugin/codegen/src/runtime_bindings.rs:736）。
-- `pascal_case_to_snake_case` 把 PascalCase 变体名还原为 snake_case（core/crates/plugin/codegen/src/runtime_bindings.rs:743）。
+- generate_parameter_rules 读取 JS_TOOL_PARAMETER_RULES 常量，要求恰好 4 个字段：flatten_arguments、scalar_union_suffixes、preserve_object_namespaces、argument_names（core/crates/plugin/codegen/src/runtime_bindings.rs:573）。
+- generate_parameter_rules 要求每个参数别名是四元组且引用已声明的方法与参数，重复别名报错（core/crates/plugin/codegen/src/runtime_bindings.rs:599）。
+- argument_checks 为 strict_arguments 的方法生成参数校验：String 参数要求非空且首尾无空白，其他路径类型用 __operitSnapshotJsonObject 快照，不支持的类型报错（core/crates/plugin/codegen/src/runtime_bindings.rs:550）。
+- `read_host_method_arguments` 从 HOST_TRAITS 的 trait 中读取每个重载的有序参数名（core/crates/plugin/codegen/src/runtime_bindings.rs:653）。
+- `validate_javascript_syntax` 用 tree-sitter 解析生成的 JavaScript，含错误节点时返回 generated JavaScript Tools runtime contains a syntax error 错误（core/crates/plugin/codegen/src/runtime_bindings.rs:693）。
+- `runtime_method_name` 去掉方法名前的 r# 前缀与 _overload_ 后缀（core/crates/plugin/codegen/src/runtime_bindings.rs:739）。
+- `pascal_case_to_snake_case` 把 PascalCase 变体名还原为 snake_case（core/crates/plugin/codegen/src/runtime_bindings.rs:746）。
 
 ### 内置工具名与注册契约
 
@@ -265,32 +265,32 @@ date: 2026-11-11
 - PluginSdkIpcServer 的 `new` 接受宿主、任务调度器、端点、Link 目标与路由白名单（core/crates/plugin/sdk-ipc/src/server.rs:47）。
 - `start` 二次调用时返回 PLUGIN_SDK_IPC_ALREADY_STARTED 错误（core/crates/plugin/sdk-ipc/src/server.rs:71）。
 - `start` 通过宿主启动监听器，并以 plugin-sdk-ipc 为任务名在宿主运行时调度一个转发工作循环（core/crates/plugin/sdk-ipc/src/server.rs:104）。
-- `stop` 先取消全部会话状态并发送停机信号（core/crates/plugin/sdk-ipc/src/server.rs:142）。
-- `stop` 最后停止宿主监听器（core/crates/plugin/sdk-ipc/src/server.rs:155）。
-- `enqueue` 解码失败时回发 ProtocolError，否则把消息排入工作循环的无界通道（core/crates/plugin/sdk-ipc/src/server.rs:172）。
-- `handleMessage` 把 Call、WatchOpen、WatchSnapshot、WatchClose、PushOpen、PushItem、PushClose 分发到各自处理函数（core/crates/plugin/sdk-ipc/src/server.rs:192）。
-- handleMessage 收到服务端方向的消息时回发 CLIENT_MESSAGE_NOT_ALLOWED 协议错误（core/crates/plugin/sdk-ipc/src/server.rs:218）。
-- `handleCall` 先校验路由是否暴露，未暴露时直接返回错误 CallResponse，否则转发给 Link 目标并回发响应（core/crates/plugin/sdk-ipc/src/server.rs:230）。
-- `handleWatchSnapshot` 处理订阅快照请求（core/crates/plugin/sdk-ipc/src/server.rs:243）。
-- handleWatchSnapshot 在路由未暴露时直接发带错误的 WatchClose（core/crates/plugin/sdk-ipc/src/server.rs:252）。
-- handleWatchSnapshot 成功时先发带 requestId 的 WatchEvent 再发无错误的 WatchClose（core/crates/plugin/sdk-ipc/src/server.rs:266）。
-- handleWatchSnapshot 在目标调用失败时发带错误的 WatchClose（core/crates/plugin/sdk-ipc/src/server.rs:278）。
-- handleWatchOpen 用 registerRequest 登记请求（core/crates/plugin/sdk-ipc/src/server.rs:304）。
-- `registerRequest` 以 (会话 ID, 请求 ID) 为键登记活跃请求（core/crates/plugin/sdk-ipc/src/server.rs:494）。
-- registerRequest 对重复请求 ID 返回 REQUEST_ID_IN_USE 错误（core/crates/plugin/sdk-ipc/src/server.rs:503）。
-- `forwardStream` 按序转发事件（core/crates/plugin/sdk-ipc/src/server.rs:343）。
-- forwardStream 给每个事件打上 requestId 后转发，取消标志置位时停止（core/crates/plugin/sdk-ipc/src/server.rs:355）。
-- forwardStream 正常结束时发送无错误的 WatchClose（core/crates/plugin/sdk-ipc/src/server.rs:367）。
-- handlePushOpen 打开 Core 推送流后以 (会话 ID, 推送 ID) 为键保存会话句柄（core/crates/plugin/sdk-ipc/src/server.rs:397）。
-- handlePushOpen 成功后回发 PushOpened 确认（core/crates/plugin/sdk-ipc/src/server.rs:402）。
-- handlePushItem 在推送不存在时返回 PUSH_NOT_FOUND 错误（core/crates/plugin/sdk-ipc/src/server.rs:436）。
-- handlePushItem 在推送已关闭时返回 PUSH_CLOSED 错误（core/crates/plugin/sdk-ipc/src/server.rs:448）。
-- handlePushClose 在推送不存在时返回 PUSH_NOT_FOUND，已关闭时返回 PUSH_CLOSED（core/crates/plugin/sdk-ipc/src/server.rs:478）。
-- handlePushClose 移除保存的推送会话并关闭它，回发 PushClosed 确认（core/crates/plugin/sdk-ipc/src/server.rs:486）。
-- `finishRequest` 只在登记句柄一致时移除请求，返回请求是否仍可发布（core/crates/plugin/sdk-ipc/src/server.rs:518）。
-- `cancelRequest` 把指定活跃请求的取消标志置位（core/crates/plugin/sdk-ipc/src/server.rs:535）。
-- `cancelSessionState` 传入 None 时取消全部会话的请求并清空推送会话，传入会话 ID 时只清理该会话（core/crates/plugin/sdk-ipc/src/server.rs:553）。
-- `PluginSdkIpcServer` 被释放时 Drop 调用 stop 停止宿主监听器（core/crates/plugin/sdk-ipc/src/server.rs:592）。
+- `stop` 先取走 shutdown：取不到时（非活监听所有者，如回调副本或已退役身份）直接返回 Ok 无操作，取到才取消全部会话状态并发送停机信号（core/crates/plugin/sdk-ipc/src/server.rs:138）。
+- `stop` 在所有者路径最后停止宿主监听器，非所有者不触碰监听器（core/crates/plugin/sdk-ipc/src/server.rs:156）。
+- `enqueue` 解码失败时回发 ProtocolError，否则把消息排入工作循环的无界通道（core/crates/plugin/sdk-ipc/src/server.rs:175）。
+- `handleMessage` 把 Call、WatchOpen、WatchSnapshot、WatchClose、PushOpen、PushItem、PushClose 分发到各自处理函数（core/crates/plugin/sdk-ipc/src/server.rs:195）。
+- handleMessage 收到服务端方向的消息时回发 CLIENT_MESSAGE_NOT_ALLOWED 协议错误（core/crates/plugin/sdk-ipc/src/server.rs:221）。
+- `handleCall` 先校验路由是否暴露，未暴露时直接返回错误 CallResponse，否则转发给 Link 目标并回发响应（core/crates/plugin/sdk-ipc/src/server.rs:233）。
+- `handleWatchSnapshot` 处理订阅快照请求（core/crates/plugin/sdk-ipc/src/server.rs:246）。
+- handleWatchSnapshot 在路由未暴露时直接发带错误的 WatchClose（core/crates/plugin/sdk-ipc/src/server.rs:255）。
+- handleWatchSnapshot 成功时先发带 requestId 的 WatchEvent 再发无错误的 WatchClose（core/crates/plugin/sdk-ipc/src/server.rs:269）。
+- handleWatchSnapshot 在目标调用失败时发带错误的 WatchClose（core/crates/plugin/sdk-ipc/src/server.rs:281）。
+- handleWatchOpen 用 registerRequest 登记请求（core/crates/plugin/sdk-ipc/src/server.rs:307）。
+- `registerRequest` 以 (会话 ID, 请求 ID) 为键登记活跃请求（core/crates/plugin/sdk-ipc/src/server.rs:497）。
+- registerRequest 对重复请求 ID 返回 REQUEST_ID_IN_USE 错误（core/crates/plugin/sdk-ipc/src/server.rs:506）。
+- `forwardStream` 按序转发事件（core/crates/plugin/sdk-ipc/src/server.rs:346）。
+- forwardStream 给每个事件打上 requestId 后转发，取消标志置位时停止（core/crates/plugin/sdk-ipc/src/server.rs:358）。
+- forwardStream 正常结束时发送无错误的 WatchClose（core/crates/plugin/sdk-ipc/src/server.rs:370）。
+- handlePushOpen 打开 Core 推送流后以 (会话 ID, 推送 ID) 为键保存会话句柄（core/crates/plugin/sdk-ipc/src/server.rs:400）。
+- handlePushOpen 成功后回发 PushOpened 确认（core/crates/plugin/sdk-ipc/src/server.rs:405）。
+- handlePushItem 在推送不存在时返回 PUSH_NOT_FOUND 错误（core/crates/plugin/sdk-ipc/src/server.rs:439）。
+- handlePushItem 在推送已关闭时返回 PUSH_CLOSED 错误（core/crates/plugin/sdk-ipc/src/server.rs:451）。
+- handlePushClose 在推送不存在时返回 PUSH_NOT_FOUND，已关闭时返回 PUSH_CLOSED（core/crates/plugin/sdk-ipc/src/server.rs:481）。
+- handlePushClose 移除保存的推送会话并关闭它，回发 PushClosed 确认（core/crates/plugin/sdk-ipc/src/server.rs:489）。
+- `finishRequest` 只在登记句柄一致时移除请求，返回请求是否仍可发布（core/crates/plugin/sdk-ipc/src/server.rs:521）。
+- `cancelRequest` 把指定活跃请求的取消标志置位（core/crates/plugin/sdk-ipc/src/server.rs:538）。
+- `cancelSessionState` 传入 None 时取消全部会话的请求并清空推送会话，传入会话 ID 时只清理该会话（core/crates/plugin/sdk-ipc/src/server.rs:556）。
+- `PluginSdkIpcServer` 被释放时 Drop 调用 stop，只有持有 shutdown 的活监听所有者才真正停止宿主监听器，回调副本与已退役身份释放时无操作（core/crates/plugin/sdk-ipc/src/server.rs:595）。
 - 帧的底层编解码属于 [[core-rslink|RsLink——Rust 间 Link 协议层]] 的 operit_link（core/crates/plugin/sdk-ipc/src/frame.rs:69）。
 
 ### sdk-ipc-bridge 与应用接线
@@ -298,10 +298,10 @@ date: 2026-11-11
 - `OperitPluginSdkIpcBridge` 只有 36 行，结构体只持有一个 PluginSdkIpcServer（core/crates/plugin/sdk-ipc-bridge/src/lib.rs:10）。
 - OperitPluginSdkIpcBridge 的 `new` 接受宿主、任务调度器、端点、Link 目标与路由白名单，直接构造 PluginSdkIpcServer，不引入工具专属处理器（core/crates/plugin/sdk-ipc-bridge/src/lib.rs:19）。
 - OperitPluginSdkIpcBridge 的 `start` 与 stop 直接转发给内部服务器，返回 Result<(), CoreLinkError>（core/crates/plugin/sdk-ipc-bridge/src/lib.rs:31）。
-- CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge，端点用 PluginSdkIpcEndpoint::standard()，目标为节点路由，路由白名单为 pluginSdkSurface()（core/crates/application/core/src/lib.rs:180）。
-- 桥接器创建后立即启动（core/crates/application/core/src/lib.rs:186）。
-- 创建桥接器时缺少宿主任务调度器直接返回 Plugin SDK IPC requires a Host task scheduler 错误（core/crates/application/core/src/lib.rs:175）。
-- 应用侧组装见 [[core-application|应用组装——CoreApplication 门面]]（core/crates/application/core/src/lib.rs:180）。
+- CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge，端点用 PluginSdkIpcEndpoint::standard()，目标为节点路由，路由白名单为 pluginSdkSurface()（core/crates/application/core/src/lib.rs:202）。
+- 桥接器创建后立即启动（core/crates/application/core/src/lib.rs:208）。
+- 创建桥接器时缺少宿主任务调度器直接返回 Plugin SDK IPC requires a Host task scheduler 错误（core/crates/application/core/src/lib.rs:197）。
+- 应用侧组装见 [[core-application|应用组装——CoreApplication 门面]]（core/crates/application/core/src/lib.rs:202）。
 
 ### 构建时触发
 
@@ -358,14 +358,14 @@ date: 2026-11-11
 1. 构建时，plugin/sdk 的 build.rs 依次运行 generate_js_tools_runtime、generate_declaration_tree、generate_builtin_tool_names（core/crates/plugin/sdk/build.rs:55）。
 2. 构建时，proxy/local 的 build.rs 用 scan_core_proxy 扫描 Core 代理，生成四语言客户端与路由白名单（core/crates/proxy/local/build.rs:54）。
 3. 构建时，tool/services 的 build.rs 用 check_tool_registration_contract 校验工具注册与 Rust SDK 工具映射一致（core/crates/tool/services/build.rs:16）。
-4. 应用启动时，CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge（core/crates/application/core/src/lib.rs:180）。
-5. 桥接器创建后立即启动，start 转发给内部 PluginSdkIpcServer（core/crates/application/core/src/lib.rs:186）。
+4. 应用启动时，CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge（core/crates/application/core/src/lib.rs:202）。
+5. 桥接器创建后立即启动，start 转发给内部 PluginSdkIpcServer（core/crates/application/core/src/lib.rs:208）。
 6. 插件调用时，PluginSdkClient::call 把请求登记到 pendingCalls 后发送 Call 帧（core/crates/plugin/sdk-ipc/src/client.rs:141）。
-7. 服务端收到 Call 帧后，handleCall 先校验路由是否暴露，未暴露直接返回错误 CallResponse，否则转发给 Link 目标并回发响应（core/crates/plugin/sdk-ipc/src/server.rs:230）。
+7. 服务端收到 Call 帧后，handleCall 先校验路由是否暴露，未暴露直接返回错误 CallResponse，否则转发给 Link 目标并回发响应（core/crates/plugin/sdk-ipc/src/server.rs:233）。
 8. 插件订阅时，PluginSdkClient::watch 把订阅登记到 pendingWatches 与 watches，发送 WatchOpen（core/crates/plugin/sdk-ipc/src/client.rs:188）。
-9. 服务端收到 WatchOpen 后，handleWatchOpen 用 registerRequest 登记请求，forwardStream 给每个事件打上 requestId 后按序转发（core/crates/plugin/sdk-ipc/src/server.rs:304）。
+9. 服务端收到 WatchOpen 后，handleWatchOpen 用 registerRequest 登记请求，forwardStream 给每个事件打上 requestId 后按序转发（core/crates/plugin/sdk-ipc/src/server.rs:307）。
 10. 插件推送时，PluginSdkClient::openPush 把推送登记到 pendingPushOpens，发送 PushOpen（core/crates/plugin/sdk-ipc/src/client.rs:225）。
-11. 服务端收到 PushOpen 后，handlePushOpen 打开 Core 推送流，以 (会话 ID, 推送 ID) 为键保存会话句柄，成功后回发 PushOpened 确认（core/crates/plugin/sdk-ipc/src/server.rs:397）。
+11. 服务端收到 PushOpen 后，handlePushOpen 打开 Core 推送流，以 (会话 ID, 推送 ID) 为键保存会话句柄，成功后回发 PushOpened 确认（core/crates/plugin/sdk-ipc/src/server.rs:400）。
 12. 帧编解码全程复用 operit_link 的 encodeLink/decodeLink（core/crates/plugin/sdk-ipc/src/frame.rs:69）。
 
 ## 来源

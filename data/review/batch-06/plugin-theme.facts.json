@@ -1,7 +1,7 @@
 [
  {
   "fact": "ToolPkg 的 manifest 通过 `themes` 数组声明多个主题模板，并与 main、`subpackages`、`resources`、`workspace_templates` 等能力共存",
-  "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:802"
+  "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:818"
  },
  {
   "fact": "主题模板的发行格式只有 `.toolpkg`",
@@ -13,11 +13,11 @@
  },
  {
   "fact": "模板声明 schema 只约束 `themes` 的一项，不定义另一份包 manifest",
-  "ref": "core/crates/plugin/theme/src/toolpkg.rs:128"
+  "ref": "core/crates/plugin/theme/src/toolpkg.rs:141"
  },
  {
   "fact": "视觉定义由 `theme-v1.schema.json` 约束，模板声明由 `theme-template.schema.json` 约束",
-  "ref": "core/crates/plugin/theme/src/lib.rs:42"
+  "ref": "core/crates/plugin/theme/src/lib.rs:43"
  },
  {
   "fact": "模板声明必填 `id`、`path`、`preview`、`files` 四项",
@@ -25,7 +25,7 @@
  },
  {
   "fact": "模板声明项的 `id` 在同一个包中唯一",
-  "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1179"
+  "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1224"
  },
  {
   "fact": "节点选择主题模板使用 `toolpkg_id:template_id` 身份",
@@ -33,7 +33,7 @@
  },
  {
   "fact": "模板声明的 `path` 和 `preview` 是 manifest 所在目录的相对路径",
-  "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1183"
+  "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1228"
  },
  {
   "fact": "资源清单中的 `theme.json`、`preview.png` 对应 `path` 与 `preview` 两个显式引用",
@@ -81,7 +81,7 @@
  },
  {
   "fact": "包的 `api_version` 和 `version` 沿用 ToolPkg 本身的含义，主题模块不增加版本格式要求",
-  "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:766"
+  "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:773"
  },
  {
   "fact": "可选的包级 `license` 引用包内协议原文，使用普通安全相对路径，不要求 SPDX 枚举或每个图片、字体另附协议",
@@ -105,7 +105,7 @@
  },
  {
   "fact": "显式非法值、未知视觉字段、远程资源路径及非法九宫格切片会报错",
-  "ref": "core/crates/plugin/theme/src/lib.rs:319"
+  "ref": "core/crates/plugin/theme/src/lib.rs:320"
  },
  {
   "fact": "Rust operit-plugin-theme 为每个模板检查资源存在性、实际大小、视觉关系、PNG/JPEG 解码、受限静态 SVG、九宫格像素范围及静态 TrueType 字体结构",
@@ -116,8 +116,8 @@
   "ref": "core/crates/plugin/theme/README.md:10"
  },
  {
-  "fact": "`ToolPkgArchiveParser::readThemeTemplates` 通过普通 ToolPkg manifest 解析器枚举模板，再调用 `validate_declared_theme_templates` 校验其资源",
-  "ref": "core/crates/plugin/theme/README.md:8"
+  "fact": "ToolPkgArchiveParser::readThemeTemplates 通过普通 ToolPkg manifest 解析器枚举模板，再经 `indexedThemeTemplates` 调用 validate_indexed_theme_templates 校验其资源",
+  "ref": "core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs:1136"
  },
  {
   "fact": "没有 `themes` 的普通包调用 `readThemeTemplates` 返回空集合",
@@ -141,7 +141,7 @@
  },
  {
   "fact": "客户端沿用原有外观设置和命名配置管理，外观编辑分区为主题、背景、排版、交互四类",
-  "ref": "apps/flutter/app/lib/ui/features/settings/appearance/AppearanceSettingsPanel.dart:51"
+  "ref": "apps/flutter/app/lib/ui/features/settings/appearance/AppearanceSettingsPanel.dart:53"
  },
  {
   "fact": "新建配置时可选择默认外观、当前外观、继承已有配置，或者使用已安装 ToolPkg 声明的模板",
@@ -157,7 +157,7 @@
  },
  {
   "fact": "选择模板后，`previewToolPkgTheme` 读取当前注册包，验证模板和媒体，返回规范化视觉 JSON 与资源",
-  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1496"
+  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1508"
  },
  {
   "fact": "`ThemeTemplateService` 将模板图片和字体复制到既有 runtime/data/user_assets/theme 资源池，把包内相对引用替换为外观资源引用",
@@ -173,11 +173,11 @@
  },
  {
   "fact": "新配置的颜色、背景、字体、输入样式和气泡都可以继续编辑",
-  "ref": "apps/flutter/app/lib/ui/features/settings/appearance/AppearanceSettingsPanel.dart:51"
+  "ref": "apps/flutter/app/lib/ui/features/settings/appearance/AppearanceSettingsPanel.dart:53"
  },
  {
   "fact": "完整明暗配色作为可选的 `themePaletteJson` 外观字段保存，用户重新选择配色时清除完整配色，使用原有种子配色逻辑",
-  "ref": "apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:676"
+  "ref": "apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:712"
  },
  {
   "fact": "配置和复制后的资源沿用原有 Space 同步",
@@ -185,7 +185,7 @@
  },
  {
   "fact": "后续渲染读取配置与外观资源，不再依赖来源插件是否安装，也不会随来源模板更新而改写配置",
-  "ref": "apps/flutter/app/lib/ui/theme/OperitTheme.dart:1122"
+  "ref": "apps/flutter/app/lib/ui/theme/OperitTheme.dart:1142"
  },
  {
   "fact": "主题没有独立主题库、共享模板选择、只读锁定、主题专用卸载约束或模板恢复页面",
@@ -201,7 +201,7 @@
  },
  {
   "fact": "配色、字体或外观偏好无法准备时，客户端仍展示明确错误及“重试”“重置外观”操作，重试读取原有值；重置只由用户点击触发，保留头像与已保存配置，并显式选中自定义外观，运行时的临时图层回退不会自动改写保存值",
-  "ref": "apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:835"
+  "ref": "apps/flutter/app/lib/data/preferences/UserPreferencesManager.dart:873"
  },
  {
   "fact": "应用旧版配置时清除其没有声明的新增外观字段，避免沿用此前模板的输入框样式",
@@ -328,48 +328,48 @@
   "ref": "tools/apps/external/theme-studio/README.md:11"
  },
  {
-  "fact": "`moss_atelier` 的 `toolpkg_id` 为 `com.operit.moss_atelier`，`version` 为 `0.1.0`，`api_version` 为 `2.0.0`",
+  "fact": "`moss_atelier` 的 `toolpkg_id` 为 `com.operit.moss_atelier`，`version` 为 `0.1.1`，`api_version` 为 `2.0.0`",
   "ref": "plugins/packages/external/moss_atelier/manifest.json:3"
  },
  {
   "fact": "`moss_atelier` 的中文显示名为苔庭，英文显示名为 Moss Atelier",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:7"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:8"
  },
  {
   "fact": "示例包的 `enabled_by_default` 为 false",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:17"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:18"
  },
  {
   "fact": "中文描述为苔绿与暖砂两套外观模板，配有完整明暗配色、柔和背景与悬浮输入框",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:11"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:12"
  },
  {
   "fact": "示例包的 `themes` 包含 `moss` 模板",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:28"
- },
- {
-  "fact": "第二套模板的 `id` 为 `dune`",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:47"
- },
- {
-  "fact": "`moss` 模板的 `path` 为 `templates/moss/theme.json`，`preview` 为 `templates/moss/preview.png`",
   "ref": "plugins/packages/external/moss_atelier/manifest.json:29"
  },
  {
-  "fact": "模板资源清单登记 `theme.json`（`application/json`）、`preview.png`（`image/png`）、`assets/images/ambient.png`（`image/png`）三项",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:37"
- },
- {
-  "fact": "`dune` 模板的 `path` 为 `templates/dune/theme.json`，`preview` 为 `templates/dune/preview.png`",
+  "fact": "第二套模板的 `id` 为 `dune`",
   "ref": "plugins/packages/external/moss_atelier/manifest.json:48"
  },
  {
+  "fact": "`moss` 模板的 `path` 为 `templates/moss/theme.json`，`preview` 为 `templates/moss/preview.png`",
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:30"
+ },
+ {
+  "fact": "模板资源清单登记 `theme.json`（`application/json`）、`preview.png`（`image/png`）、`assets/images/ambient.png`（`image/png`）三项",
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:38"
+ },
+ {
+  "fact": "`dune` 模板的 `path` 为 `templates/dune/theme.json`，`preview` 为 `templates/dune/preview.png`",
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:49"
+ },
+ {
   "fact": "第二套模板的资源清单也是 `theme.json`、`preview.png`、`assets/images/ambient.png` 三项",
-  "ref": "plugins/packages/external/moss_atelier/manifest.json:57"
+  "ref": "plugins/packages/external/moss_atelier/manifest.json:58"
  },
  {
   "fact": "气泡贴图编辑以完整原图为固定编辑区，支持缩放、平移和恢复完整显示",
-  "ref": "apps/flutter/app/lib/ui/features/settings/appearance/BubbleImageAdjustEditor.dart:10"
+  "ref": "apps/flutter/app/lib/ui/features/settings/appearance/BubbleImageAdjustEditor.dart:36"
  },
  {
   "fact": "气泡贴图编辑用白框标出裁切边界，框外保留原图并压暗；蓝色两横两竖按渲染器实际像素切片分出九宫格",
@@ -385,6 +385,6 @@
  },
  {
   "fact": "效果预览不叠加切线；关闭取消草稿，保存沿用既有气泡图片字段",
-  "ref": "apps/flutter/app/lib/ui/features/settings/appearance/BubbleImageAdjustEditor.dart:10"
+  "ref": "apps/flutter/app/lib/ui/features/settings/appearance/BubbleImageAdjustEditor.dart:36"
  }
 ]

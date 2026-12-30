@@ -21,7 +21,7 @@
   },
   {
     "fact": "LocalClientConfigurator 是 FnOnce 闭包类型，在共享本地客户端前对 LocalCoreProxy 做设置。",
-    "ref": "core/crates/application/core/src/lib.rs:23"
+    "ref": "core/crates/application/core/src/lib.rs:22"
   },
   {
     "fact": "CoreApplicationConfig 只公开 hostManager 与 deviceInfo 两个字段，其余三个字段私有。",
@@ -76,7 +76,7 @@
     "ref": "core/crates/application/core/src/lib.rs:79"
   },
   {
-    "fact": "start 是三个公开启动入口中唯一的 async 函数。",
+    "fact": "start 是 start、startWithLocalClient 与 startWithSharedLocalClient 三个公开启动入口中唯一的 async 函数。",
     "ref": "core/crates/application/core/src/lib.rs:84"
   },
   {
@@ -117,19 +117,19 @@
   },
   {
     "fact": "startWithSharedLocalClientConfigured 的第三个参数 startSpaceSync 决定持久化工作线程是否由本 Core 树拥有。",
-    "ref": "core/crates/application/core/src/lib.rs:132"
+    "ref": "core/crates/application/core/src/lib.rs:154"
   },
   {
     "fact": "startWithSharedLocalClientConfigured 是私有函数，只在 start 与 startWithSharedLocalClient 内部调用。",
-    "ref": "core/crates/application/core/src/lib.rs:129"
+    "ref": "core/crates/application/core/src/lib.rs:151"
   },
   {
     "fact": "节点运行时取自 localClient 的 coreNodeLocalRuntime 方法。",
-    "ref": "core/crates/application/core/src/lib.rs:134"
+    "ref": "core/crates/application/core/src/lib.rs:156"
   },
   {
     "fact": "CoreNodeRouter 由 nodeRuntime 创建并包进 Arc。",
-    "ref": "core/crates/application/core/src/lib.rs:135"
+    "ref": "core/crates/application/core/src/lib.rs:157"
   },
   {
     "fact": "nodeRuntime 字段的类型是 CoreNodeLocalRuntime。",
@@ -137,95 +137,95 @@
   },
   {
     "fact": "nodeRouter 绑定 localClient 的 deviceToolService 作为设备工具服务。",
-    "ref": "core/crates/application/core/src/lib.rs:136"
+    "ref": "core/crates/application/core/src/lib.rs:158"
   },
   {
     "fact": "只有 hostManager 提供 hostRuntimeTaskSchedulerHost 时才绑定 CoreDeviceToolRuntime。",
-    "ref": "core/crates/application/core/src/lib.rs:139"
+    "ref": "core/crates/application/core/src/lib.rs:161"
   },
   {
     "fact": "RuntimeRemoteLinkService 由 nodeRuntime 与 nodeRouter 创建。",
-    "ref": "core/crates/application/core/src/lib.rs:144"
+    "ref": "core/crates/application/core/src/lib.rs:166"
   },
   {
     "fact": "initializeDeviceInfo 初始化设备资料，失败时只记日志并保留原 deviceInfo。",
-    "ref": "core/crates/application/core/src/lib.rs:151"
+    "ref": "core/crates/application/core/src/lib.rs:173"
   },
   {
     "fact": "localClient 绑定路由变更处理函数，变更请求经 routeChangeServices 转发给 requestChangeRoute。",
-    "ref": "core/crates/application/core/src/lib.rs:159"
+    "ref": "core/crates/application/core/src/lib.rs:181"
   },
   {
     "fact": "pluginSdkIpcBridge 只在 hostManager 提供 pluginSdkIpcHost 时创建。",
-    "ref": "core/crates/application/core/src/lib.rs:170"
+    "ref": "core/crates/application/core/src/lib.rs:192"
   },
   {
     "fact": "创建 Plugin SDK IPC 桥要求 Host 任务调度器，缺失时返回 \"Plugin SDK IPC requires a Host task scheduler\" 错误。",
-    "ref": "core/crates/application/core/src/lib.rs:175"
+    "ref": "core/crates/application/core/src/lib.rs:197"
   },
   {
     "fact": "Plugin SDK IPC 桥的目标是 nodeRouter，类型为 PluginSdkLinkTarget。",
-    "ref": "core/crates/application/core/src/lib.rs:176"
+    "ref": "core/crates/application/core/src/lib.rs:198"
   },
   {
     "fact": "桥使用 operit_proxy_local 的 pluginSdkSurface 作为插件表面。",
-    "ref": "core/crates/application/core/src/lib.rs:182"
+    "ref": "core/crates/application/core/src/lib.rs:204"
   },
   {
     "fact": "pluginSdkIpcBridge 创建后调用 bridge.start，失败时装配返回错误。",
-    "ref": "core/crates/application/core/src/lib.rs:186"
+    "ref": "core/crates/application/core/src/lib.rs:208"
   },
   {
     "fact": "installNodeServices 先把 NodeServices 装进 nodeRouter，再按 startSpaceSync 决定是否启动 Space 同步。",
-    "ref": "core/crates/application/core/src/lib.rs:202"
+    "ref": "core/crates/application/core/src/lib.rs:224"
   },
   {
     "fact": "startSpaceSync 失败时只记日志，不返回错误。",
-    "ref": "core/crates/application/core/src/lib.rs:205"
+    "ref": "core/crates/application/core/src/lib.rs:227"
   },
   {
     "fact": "nodeServices 在未装配时返回错误，不把缺失服务伪装成配对成功。",
-    "ref": "core/crates/application/core/src/lib.rs:213"
-  },
-  {
-    "fact": "localClient 返回 Arc 包裹的 LocalCoreProxy 句柄。",
-    "ref": "core/crates/application/core/src/lib.rs:218"
-  },
-  {
-    "fact": "nodeRuntime 返回节点树拥有的 CoreNodeLocalRuntime 句柄。",
-    "ref": "core/crates/application/core/src/lib.rs:223"
-  },
-  {
-    "fact": "nodeRouter 返回拥有 Rust 路由分发的 CoreNodeRouter。",
-    "ref": "core/crates/application/core/src/lib.rs:228"
-  },
-  {
-    "fact": "deviceInfo 返回 LinkDeviceInfo 引用。",
-    "ref": "core/crates/application/core/src/lib.rs:233"
-  },
-  {
-    "fact": "localNodeId 取自 nodeRouter 的 localNodeId。",
     "ref": "core/crates/application/core/src/lib.rs:235"
   },
   {
+    "fact": "localClient 返回 Arc 包裹的 LocalCoreProxy 句柄。",
+    "ref": "core/crates/application/core/src/lib.rs:240"
+  },
+  {
+    "fact": "nodeRuntime 返回节点树拥有的 CoreNodeLocalRuntime 句柄。",
+    "ref": "core/crates/application/core/src/lib.rs:245"
+  },
+  {
+    "fact": "nodeRouter 返回拥有 Rust 路由分发的 CoreNodeRouter。",
+    "ref": "core/crates/application/core/src/lib.rs:250"
+  },
+  {
+    "fact": "deviceInfo 返回 LinkDeviceInfo 引用。",
+    "ref": "core/crates/application/core/src/lib.rs:255"
+  },
+  {
+    "fact": "localNodeId 取自 nodeRouter 的 localNodeId。",
+    "ref": "core/crates/application/core/src/lib.rs:257"
+  },
+  {
     "fact": "updateDeviceInfo 经 accessServices 的 updateDeviceInfo 更新设备资料并写回。",
-    "ref": "core/crates/application/core/src/lib.rs:237"
+    "ref": "core/crates/application/core/src/lib.rs:259"
   },
   {
     "fact": "accessServices 返回 RuntimeRemoteLinkService 门面。",
-    "ref": "core/crates/application/core/src/lib.rs:243"
+    "ref": "core/crates/application/core/src/lib.rs:265"
   },
   {
     "fact": "shutdown 先停 Space 同步，再停 peers，最后调 shutdownNow。",
-    "ref": "core/crates/application/core/src/lib.rs:248"
+    "ref": "core/crates/application/core/src/lib.rs:270"
   },
   {
     "fact": "shutdownNow 停桥、停 Space 同步、关 ToolPkg 执行引擎、清 Core 路由运行时。",
-    "ref": "core/crates/application/core/src/lib.rs:258"
+    "ref": "core/crates/application/core/src/lib.rs:280"
   },
   {
     "fact": "CoreApplication 被 drop 时停桥、停 Space 同步、关 ToolPkg 执行引擎。",
-    "ref": "core/crates/application/core/src/lib.rs:271"
+    "ref": "core/crates/application/core/src/lib.rs:293"
   },
   {
     "fact": "本文件是 ToolPkg 之上的双工门面，复用已认证的 Watch 与 Push 路由。",

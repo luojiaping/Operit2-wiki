@@ -417,67 +417,67 @@
   },
   {
     "fact": "未给目标上下文键且运行时为 main 时，默认上下文键为 toolpkg_main:{目标}。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:302"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:303"
   },
   {
     "fact": "请求的运行时与上下文键推断的运行时不一致时报错。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:319"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:320"
   },
   {
     "fact": "main 目标的上下文键必须等于 toolpkg_main:{目标}。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:326"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:327"
   },
   {
     "fact": "依赖调用要求被调用的提供方目标为 main 运行时，且提供方包不同于调用方包。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:343"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:344"
   },
   {
     "fact": "IPC 目标的 ToolPkg 容器不存在时报错 ToolPkg container not found。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:338"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:339"
   },
   {
     "fact": "IPC 目标包被禁用时报错 ToolPkg package is disabled。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:345"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:346"
   },
   {
     "fact": "非 main 目标取不到已激活的执行引擎时报错 ToolPkg runtime is not active。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:383"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:384"
   },
   {
     "fact": "执行前校验引擎仍是当前引擎，否则报错执行上下文已被释放或替换。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:397"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:398"
   },
   {
     "fact": "依赖调用要求调用方与提供方都启用。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:502"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:503"
   },
   {
     "fact": "调用方必须在 requires 或 optionalRequires 中声明对提供方的依赖。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:506"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:507"
   },
   {
     "fact": "提供方版本必须落在调用方声明的 minVersion 与 maxVersion 范围内，否则报错 Dependency version mismatch。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:523"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:524"
   },
   {
     "fact": "提供方必须发布 public_api，否则报错。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:534"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:535"
   },
   {
     "fact": "依赖方法必须在提供方的 publicApis 中，否则报错 Public API not found。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:543"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:544"
   },
   {
     "fact": "上下文键 toolpkg_main: 前缀对应 main 运行时，toolpkg_provider: 对应 provider 运行时。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:550"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:551"
   },
   {
     "fact": "上下文键 toolpkg_compose:、toolpkg_compose_dsl: 与 toolpkg_xml_render: 前缀对应 ui 运行时，toolpkg_sandbox: 对应 sandbox 运行时。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:562"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:563"
   },
   {
     "fact": "requiredText 要求非空字符串。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:574"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:575"
   },
   {
     "fact": "指定子目录导入时找不到 SKILL.md，报错 No SKILL.md found in the selected import path。",
@@ -489,7 +489,7 @@
   },
   {
     "fact": "依赖调用的调用方只需绑定 ToolPkg context，请求的目标运行时固定为 main。",
-    "ref": "core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:2343"
+    "ref": "core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:2379"
   },
   {
     "fact": "`package_name` 参数指定要激活的包。",
@@ -501,6 +501,6 @@
   },
   {
     "fact": "激活经 `usePackage` 执行。",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1148"
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1159"
   }
 ]

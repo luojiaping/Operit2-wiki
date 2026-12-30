@@ -105,7 +105,7 @@
  },
  {
   "fact": "PlatformWebViewController.requiresNativeApplicationZoom 按后端能力选择策略，不是共享 widget 里的 macOS 专属分支。",
-  "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:434"
+  "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:463"
  },
  {
   "fact": "macOS / WKWebView 后端使用未缩放原生视口加原生内容缩放，页面缩放用 WKWebView pageZoom，AppKit 使用仅平移的原生帧。",
@@ -113,23 +113,23 @@
  },
  {
   "fact": "Linux / WebKitGTK 后端使用未缩放原生视口加原生内容缩放，页面缩放用 WebKitGTK zoom level，GTK 收到仅平移的帧，不做不支持的缩放隐藏。",
-  "ref": "apps/flutter/thirdparty/webview_all_linux/lib/src/linux_webview_controller.dart:817"
+  "ref": "apps/flutter/thirdparty/webview_all_linux/lib/src/linux_webview_controller.dart:831"
  },
  {
   "fact": "iOS / WKWebView 使用 Flutter/UIKit 合成（requiresNativeApplicationZoom 仅 macOS 为真），页面缩放走 WKWebView pageZoom，使用已有的 UIKit platform-view 映射",
-  "ref": "apps/flutter/thirdparty/webview_flutter_wkwebview/lib/src/webkit_webview_controller.dart:803"
+  "ref": "apps/flutter/thirdparty/webview_flutter_wkwebview/lib/src/webkit_webview_controller.dart:828"
  },
  {
   "fact": "Android / WebView 使用 Flutter platform-view 合成，页面缩放走已有的 WebView zoomBy API，使用已有的 platform-view 输入映射",
-  "ref": "apps/flutter/thirdparty/webview_flutter_android/lib/src/android_webview_controller.dart:743"
+  "ref": "apps/flutter/thirdparty/webview_flutter_android/lib/src/android_webview_controller.dart:767"
  },
  {
   "fact": "Windows / WebView2 后端使用 Flutter/原生合成，页面缩放用 WebView2 zoom factor，指针转发使用 Flutter 本地坐标。",
-  "ref": "apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_controller.dart:1219"
+  "ref": "apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_controller.dart:1276"
  },
  {
   "fact": "OHOS / ArkWeb 后端默认使用纹理合成（displayWithHybridComposition 默认 false），由 Flutter 合成 WebView 纹理、内容可位于 Flutter 浮层之下；原生显示合成仍可经 displayWithHybridComposition 启用，启用时 ArkWeb 留在 ArkUI 显示与输入树中直接接收触摸、鼠标与滚轮输入。页面缩放仍经每引擎桥接用主帧 CSS zoom。",
-  "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1609"
+  "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1623"
  },
  {
   "fact": "Web / iframe 后端使用 Flutter/DOM 合成，页面缩放用裁剪、反向定尺寸并缩放的 iframe，浏览器 DOM 变换映射指针输入，含跨域帧。",
@@ -145,7 +145,7 @@
  },
  {
   "fact": "合成后端保留应用绘制缩放，把应用因子再发给页面 API 会导致内容缩放两次，因此其能力标志保持 false。",
-  "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:434"
+  "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:463"
  },
  {
   "fact": "iframe 页面缩放实现不检查嵌入文档，支持跨域内容与禁用 JavaScript 的页面。",
@@ -165,22 +165,22 @@
  },
  {
   "fact": "WebView2 直接向 Windows 引擎提供合成视觉，Flutter 平台视图层决定放置、变换、裁剪与绘制顺序。",
-  "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.h:220"
+  "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.h:222"
  },
  {
   "fact": "Windows 原生浏览器显示使用合成视觉（AttachVisual 挂到引擎 DirectComposition visual），不用 Flutter Texture 或连续屏幕捕获",
-  "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.h:220"
+  "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.h:222"
  },
  {
   "fact": "DirectComposition visual 由引擎持有，WebView2 输出挂到该 visual 上按 Flutter 绘制顺序合成",
-  "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.h:220"
+  "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.h:222"
  },
  {
   "fact": "Flutter 对话框与模态屏障必须覆盖浏览器并拦截指针输入。",
   "ref": "apps/flutter/app/tool/windows_native_composition_probe.dart:102"
  },
  {
-  "fact": "SDK 版本锁定在 apps/flutter/app/.fvmrc（3.41.10-ohos-0.0.2-beta.operit.25.7），SDK 与应用命令从 apps/flutter/app 运行。",
+  "fact": "SDK 版本锁定在 apps/flutter/app/.fvmrc（3.41.10-ohos-0.0.2-beta.operit.25.10），SDK 与应用命令从 apps/flutter/app 运行。",
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {
@@ -241,19 +241,19 @@
  },
  {
   "fact": "Core 会话及事件协议（RuntimeBrowserService）没有添加 Android 专用操作",
-  "ref": "core/crates/runtime/application/src/services/RuntimeBrowserService.rs:136"
+  "ref": "core/crates/runtime/application/src/services/RuntimeBrowserService.rs:147"
  },
  {
   "fact": "创建浏览器会话时，宿主打开标签的操作直接返回该标签的会话 ID，运行时按这个 ID 返回对应会话。",
-  "ref": "apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:237"
+  "ref": "apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:241"
  },
  {
   "fact": "并发创建与宿主尚未挂载时排队的创建各自保留返回值与错误。",
-  "ref": "apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:243"
+  "ref": "apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:247"
  },
  {
   "fact": "请求归属不得通过全局新增会话列表或当前活动标签推断，否则两个访问会绑定到同一会话，并在其中一个完成清理时影响另一个。",
-  "ref": "apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:237"
+  "ref": "apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:241"
  },
  {
   "fact": "RuntimeBrowserOwnerSurfaceHost 为每个存活会话保留一个真实 WebView，始终位于全局宿主，打开、隐藏、切换工作区不迁移它的 Element，不重建平台视图。",

@@ -1,27 +1,27 @@
 [
  {
   "fact": "`MemorySpace` 的 `memories`、`links`、`chunks`、`candidates` 四个集合与 `ownerKey` 同属一个按 owner 划分的记忆空间。",
-  "ref": "plugins/packages/buildin/character_cards/src/model.ts:410"
+  "ref": "plugins/packages/buildin/character_cards/src/model.ts:421"
  },
  {
   "fact": "`MemorySpace` 还包含 `settings`、`searchConfig`、`userDocumentPath`、`rebuildProgress`、`rebuildTask`。",
-  "ref": "plugins/packages/buildin/character_cards/src/model.ts:415"
+  "ref": "plugins/packages/buildin/character_cards/src/model.ts:426"
  },
  {
   "fact": "记忆空间的 `embeddings` 字段保存记忆向量。",
-  "ref": "plugins/packages/buildin/character_cards/src/model.ts:416"
+  "ref": "plugins/packages/buildin/character_cards/src/model.ts:427"
  },
  {
   "fact": "`MemoryJobState` 是 `MemorySpace` 去掉 `memories`、`links`、`chunks`、`embeddings` 后的调度状态类型。",
-  "ref": "plugins/packages/buildin/character_cards/src/model.ts:419"
+  "ref": "plugins/packages/buildin/character_cards/src/model.ts:430"
  },
  {
   "fact": "`CharacterState` 的注释写明它只拥有本插件的文件模式，不施加全运行时范围的存储模式。",
-  "ref": "plugins/packages/buildin/character_cards/src/model.ts:422"
+  "ref": "plugins/packages/buildin/character_cards/src/model.ts:433"
  },
  {
   "fact": "角色卡状态的 `owners` 字段是 `MemorySpace` 数组。",
-  "ref": "plugins/packages/buildin/character_cards/src/model.ts:431"
+  "ref": "plugins/packages/buildin/character_cards/src/model.ts:442"
  },
  {
   "fact": "`CharacterMemoryDatabase` 的注释写明它保存同步化的记忆记录并执行有界数据库查询。",
@@ -37,319 +37,319 @@
  },
  {
   "fact": "`DatabaseMemoryRepository` 在同步化的数据库记录上实现记忆操作，检索索引是 owner 本地的派生索引。",
-  "ref": "plugins/packages/buildin/character_cards/src/storage/memory-repository.ts:40"
+  "ref": "plugins/packages/buildin/character_cards/src/storage/memory-repository.ts:42"
  },
  {
   "fact": "`readMemoryJobState` 按 `ownerKey` 读出该记忆空间的任务状态。",
-  "ref": "plugins/packages/buildin/character_cards/src/storage/memory-repository.ts:356"
+  "ref": "plugins/packages/buildin/character_cards/src/storage/memory-repository.ts:358"
  },
  {
   "fact": "`writeMemoryJobState` 按 `ownerKey` 写回该记忆空间的任务状态。",
-  "ref": "plugins/packages/buildin/character_cards/src/storage/memory-repository.ts:366"
+  "ref": "plugins/packages/buildin/character_cards/src/storage/memory-repository.ts:368"
  },
  {
   "fact": "`CandidateSource` 只有 `reply_finalized_auto` 与 `selected_user_message` 两种取值。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:9"
- },
- {
-  "fact": "`CandidateRequest` 包含 `chatId`、`timestamp`、`variantIndex`、`sourceType`、`ownerKey` 五个字段。",
   "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:10"
  },
  {
+  "fact": "`CandidateRequest` 包含 `chatId`、`timestamp`、`variantIndex`、`sourceType`、`ownerKey` 五个字段。",
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:11"
+ },
+ {
   "fact": "`enqueueCandidate` 在 `sourceType` 为 `reply_finalized_auto` 且全局记忆偏好 `autoUpdateEnabled` 关闭时直接返回空结果，不入队。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:55"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:56"
  },
  {
   "fact": "`enqueueCandidate` 在 `variantIndex` 超过 2147483647 时抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:57"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:58"
  },
  {
   "fact": "候选必须恰好定位到一条源消息，否则抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:62"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:63"
  },
  {
   "fact": "`reply_finalized_auto` 的候选要求源消息发送者是 `ai` 或 `assistant`。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:64"
- },
- {
-  "fact": "`selected_user_message` 的候选要求源消息发送者是 `user`。",
   "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:65"
  },
  {
+  "fact": "`selected_user_message` 的候选要求源消息发送者是 `user`。",
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:66"
+ },
+ {
   "fact": "候选源消息内容为空白时抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:68"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:69"
  },
  {
   "fact": "自动候选在当前消息作者缺失（`authorMissing`）时直接返回空结果，不入队。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:72"
- },
- {
-  "fact": "自动候选在 `ownerKey` 为空时取当前消息的 `primaryOwnerKey` 作为记忆 owner。",
   "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:73"
  },
  {
+  "fact": "自动候选在 `ownerKey` 为空时取当前消息的 `primaryOwnerKey` 作为记忆 owner。",
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:74"
+ },
+ {
   "fact": "自动候选在当前消息作者对目标 owner 不可写时抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:77"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:78"
  },
  {
   "fact": "选定用户消息的候选在显式给出 `ownerKey` 时用 `requireChatOwner` 校验该聊天对该 owner 可写。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:81"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:82"
  },
  {
   "fact": "群聊的选定用户消息候选在参与者不是恰好一人时要求显式给出 owner，否则抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:84"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:85"
  },
  {
   "fact": "入队时会删掉没有记忆 owner 记录的候选 owner。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:87"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:88"
  },
  {
   "fact": "同一 owner 下已存在相同 `chatId`、`timestamp`、`variantIndex`、`sourceType` 的候选时，返回已有候选 id，不再重复入队。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:94"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:95"
  },
  {
   "fact": "新候选的状态为 `pending`、`attemptCount` 为 0，并携带产生它的 `producerNodeId`。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:102"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:103"
  },
  {
   "fact": "入队时若 `autoSaveIntervalMinutes` 大于 0 且 `nextAutoSaveRunAtMs` 为 0，则按间隔设置下一次自动保存时间。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:105"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:106"
  },
  {
   "fact": "已有重建处于 `preparing` 或 `running` 时，新建重建抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:119"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:120"
  },
  {
   "fact": "重建聊天 id 出现重复时抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:122"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:123"
  },
  {
   "fact": "新建重建用 `planWindows` 把选定聊天切成窗口。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:126"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:127"
  },
  {
   "fact": "选定历史没有任何窗口时抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:130"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:131"
  },
  {
   "fact": "新重建任务建立后进度状态为 `preparing`。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:133"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:134"
  },
  {
   "fact": "`advanceRebuildWindow` 把 `completedWindows` 加 1，并把当前窗口的 `sourceMessageCount` 累加到 `processedSourceMessages`。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:142"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:143"
  },
  {
   "fact": "没有下一个窗口时把进度状态置为 `completed`，否则置为 `running`。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:146"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:147"
  },
  {
   "fact": "重建窗口执行前用 `sameMessageRevision` 逐条复核计划源消息的版本，版本变化或删除时抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:166"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:167"
  },
  {
   "fact": "重建窗口用 `extractMessages` 对窗口消息做提取。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:171"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:172"
  },
  {
   "fact": "重建窗口失败时 `failedWindows` 加 1 并记录 `lastError`，窗口照常推进，不发布部分记忆修改。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:187"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:188"
  },
  {
   "fact": "`CANDIDATE_PROCESSING_LEASE_MS` 为 30 分钟，即一条处理中候选可被认领的最长占用时间。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:198"
- },
- {
-  "fact": "`failCandidate` 把候选状态置为 `failed` 并记录 `lastError` 与更新时间。",
   "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:201"
  },
  {
+  "fact": "`failCandidate` 把候选状态置为 `failed` 并记录 `lastError` 与更新时间。",
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:204"
+ },
+ {
   "fact": "候选源消息已删除或版本已变化时跳过该候选并记为 failed、记录原因。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:210"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:216"
  },
  {
   "fact": "候选源消息的发送者已变化时跳过该候选并记为 failed。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:224"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:230"
  },
  {
   "fact": "`selected_user_message` 批次只提取通过校验的选定用户消息。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:237"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:243"
  },
  {
   "fact": "自动回复来源的批次只取截至最后一条候选时间戳的消息，且至多取最后 48 条。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:241"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:247"
  },
  {
   "fact": "提取提交后从 `space.candidates` 里删除已完成的候选。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:254"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:260"
  },
  {
   "fact": "`MemoryJobStatusError` 同时保留执行错误与状态发布错误，不用成功掩盖任一失败。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:20"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:21"
  },
  {
   "fact": "`MemoryJobPassError` 保留每个失败 owner 的原始错误与本轮报告。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:29"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:30"
  },
  {
   "fact": "`MemoryJobReport` 统计 `owners`、`rebuildWindows`、`candidateBatches` 三个数。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:280"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:314"
  },
  {
   "fact": "`tick()` 在已有一次正在跑的 pass 时共享它，不另起一轮。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:292"
- },
- {
-  "fact": "`runTick` 通过 `listMemoryOwnerKeys` 列出全部记忆 owner 并逐个推进。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:305"
- },
- {
-  "fact": "本轮在任一 owner 失败时抛出 `MemoryJobPassError`。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:312"
- },
- {
-  "fact": "没有 `producerNodeId` 且未失败的历史候选会被标为失败，提示在应处理它的设备上重试。",
   "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:326"
  },
  {
+  "fact": "`runTick` 通过 `listMemoryOwnerKeys` 列出全部记忆 owner 并逐个推进。",
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:339"
+ },
+ {
+  "fact": "本轮在任一 owner 失败时抛出 `MemoryJobPassError`。",
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:346"
+ },
+ {
+  "fact": "没有 `producerNodeId` 且未失败的历史候选会被标为失败，提示在应处理它的设备上重试。",
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:360"
+ },
+ {
   "fact": "处理中超过 30 分钟租约的本设备候选会被打回 `pending`。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:329"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:363"
  },
  {
   "fact": "没有 `producerNodeId` 且仍在活动的历史重建任务会被标为失败。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:334"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:368"
  },
  {
   "fact": "一个 owner 只有在本设备的重建仍在活动、或本设备有待处理候选时才会被推进。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:338"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:372"
  },
  {
   "fact": "候选批次只有在全局记忆偏好 `autoUpdateEnabled` 开启时才会产生。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:354"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:387"
  },
  {
   "fact": "`autoSaveIntervalMinutes` 为 0 或未到 `nextAutoSaveRunAtMs` 时不产生候选批次。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:356"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:389"
  },
  {
-  "fact": "候选批次只有在待处理候选达到 5 条时才开始组织。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:362"
+  "fact": "待处理候选少于 5 条时，只有已尝试过的候选（重试）成批，新候选等凑满 5 条才组织批次。",
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:291"
  },
  {
   "fact": "待处理候选按聊天分组，按触发时间戳最旧优先排序，每聊天至多取 20 条。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:366"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:302"
  },
  {
   "fact": "候选批次按 `selected_user_message` 与 `reply_finalized_auto` 两种来源分别成批。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:370"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:304"
  },
  {
   "fact": "认领批次时候选若已不是本设备的待处理状态则抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:392"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:404"
  },
  {
   "fact": "认领批次时候选状态改为 `processing`，`attemptCount` 加 1。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:393"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:405"
  },
  {
   "fact": "`parseModelJson` 去掉模型输出里的思考块与代码围栏后解析 JSON，失败时回退到首尾花括号切片。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:16"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:17"
  },
  {
   "fact": "解析失败时的回退用 `JSON.parse` 解析首尾花括号之间的切片。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:21"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:22"
  },
  {
   "fact": "`Analysis` 包含 `main`、`new`、`update`、`merge`、`links`、`profile_markdown`、`skipped`。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:12"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:13"
  },
  {
   "fact": "`entity` 校验要求标题、内容、标签数组与 `folder_path` 齐全。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:29"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:30"
  },
  {
   "fact": "`merge` 校验要求 `source_titles` 非空。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:45"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:46"
  },
  {
   "fact": "`objectArray` 跳过校验失败的条目并计入跳过数，不丢弃其余条目。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:59"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:60"
  },
  {
   "fact": "模型返回空对象 `{}` 时分析结果为 null，表示没有可复用的事实。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:66"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:67"
  },
  {
   "fact": "`new` 超过 5 条时提取抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:72"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:73"
  },
  {
   "fact": "`normalizeCandidateSearchText` 去掉思考块、工具块、记忆块与链接后截断文本。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:103"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:104"
  },
  {
   "fact": "检索查询取最后一条用户提问（至多 500 字符）、最后一条助手回答（至多 180 字符）、最近 12 条消息（至多 1200 字符）。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:122"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:123"
  },
  {
   "fact": "`cleanMessage` 去掉思考块与工具结果块，用户消息还去掉记忆块，工具结果替换为占位文本。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:135"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:136"
  },
  {
   "fact": "`memoryByTitle` 要求标题恰好对应一条已存记忆，否则抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:142"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:143"
  },
  {
   "fact": "发现标题完全相同的记忆时，提取提示要求强烈优先使用 `merge`，不要再为同一事实创建平行 `new` 记忆。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:169"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:170"
  },
  {
   "fact": "资料更新提示只在 `profileAutoUpdateEnabled` 开启且 `profileAutoUpdateLocked` 未锁定时才启用。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:171"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:172"
  },
  {
   "fact": "模型引用了无法解析的标题时只跳过该条，不丢弃整轮提取。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:221"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:214"
  },
  {
   "fact": "`applyAnalysis` 的报告统计 `created`、`updated`、`merged`、`links`、`profileUpdated`、`skipped`。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:198"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:191"
  },
  {
   "fact": "模型返回了 owner 设置禁止的资料更新时，`applyAnalysis` 抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:202"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:195"
  },
  {
   "fact": "`merge` 先于更新处理。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:221"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:214"
  },
  {
   "fact": "处理 `update` 时用 `saveMemory` 保存改写后的记忆。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:231"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:224"
  },
  {
   "fact": "`main` 新建记忆时 `source` 为 `memory_analysis`、`credibility` 为 1、`importance` 为 0.8。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:238"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:231"
  },
  {
   "fact": "`new` 新建记忆时 `credibility` 与 `importance` 均为 0.5。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:246"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:239"
  },
  {
   "fact": "处理 `links` 时用 `createLink` 按解析出的两端记忆 id 建边。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:252"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:245"
  },
  {
   "fact": "资料更新通过 `writeUser` 写回，并把 `profileUpdated` 置为真。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:256"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:249"
  },
  {
   "fact": "`extractMessages` 在输入里没有用户消息时抛错；用户消息全部空白时返回空报告，不再抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:262"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:255"
  },
  {
   "fact": "提取用 `MEMORY_SEARCH_THRESHOLD` 作为相关度阈值检索已有记忆。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:279"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:275"
  },
  {
   "fact": "提取提示最多只带前 15 条检索到的候选记忆。",
@@ -361,7 +361,7 @@
  },
  {
   "fact": "`extractMessages` 的输入是调用方传入的原始消息数组，输入中不含聊天摘要。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:262"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/analysis.ts:255"
  },
  {
   "fact": "`updateChatMemory` 取最后一条非空助手回复作为手动更新的锚点。",
@@ -413,7 +413,7 @@
  },
  {
   "fact": "作者为模型聊天时 `primaryOwnerKey` 为空、`resources` 为空（`authorMissing` 为 false），入队时因 `ownerKey` 为空返回空结果。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:73"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:74"
  },
  {
   "fact": "`requireMessageOwner` 在作者缺失时回退到聊天级的 `requireChatOwner` 校验。",
@@ -465,27 +465,27 @@
  },
  {
   "fact": "`SourceEmbedding` 包含 `space`、`text`、`vector` 三个字段。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:6"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:7"
  },
  {
   "fact": "`assertEmbedding` 要求向量非空且范数有限非零。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:13"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:21"
  },
  {
   "fact": "`embeddingSpace` 要求开启云端嵌入且端点为绝对 HTTP 地址，空间标识为端点、模型与 `unit-v1` 的组合。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:22"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:32"
  },
  {
   "fact": "`embedTexts` 在设置了云端嵌入密钥时用 `Bearer` 方式携带。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:42"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:73"
  },
  {
   "fact": "每批从 `next` 起取 `cloudEmbeddingBatchSize` 条文本。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:45"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:76"
  },
  {
   "fact": "向端点加 `/embeddings` 后缀发 POST，请求体为 `input`、模型与 `encoding_format` 为 `float`。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:53"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:84"
  },
  {
   "fact": "嵌入请求返回非 2xx 状态码时抛错。",
@@ -493,19 +493,19 @@
  },
  {
   "fact": "用 `Promise.allSettled` 并行跑最多 4 个 worker。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:69"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:93"
  },
  {
   "fact": "嵌入批次内向量维度不一致时抛错。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:71"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:95"
  },
  {
   "fact": "`normalize` 把提供方返回的向量归一化为单位长度。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:28"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:40"
  },
  {
   "fact": "`rebuildMemoryEmbeddings` 把重建工作交给仓库的 `rebuildMemoryEmbeddings`。",
-  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:77"
+  "ref": "plugins/packages/buildin/character_cards/src/memory-jobs/embeddings.ts:101"
  },
  {
   "fact": "`onMemoryMessagePersisted` 只处理 `ai` 或 `assistant` 发送者。",

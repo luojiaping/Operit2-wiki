@@ -656,7 +656,7 @@
     "ref": "hosts/apple/src/tools/tts/mod.rs:92"
   },
   {
-    "fact": "stopSpeech 与 speechState 分别映射为 stop 与 status 命令",
+    "fact": "stopSpeech 与 speechState 分别映射为 stop 与 state 命令",
     "ref": "hosts/apple/src/tools/tts/mod.rs:102"
   },
   {
@@ -669,7 +669,7 @@
   },
   {
     "fact": "AppleHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1694"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1722"
   },
   {
     "fact": "openHttpResponseStream 委托给 inner",
@@ -800,16 +800,16 @@
     "ref": "hosts/apple/src/service_discovery.rs:82"
   },
   {
-    "fact": "discover 要求 timeoutMs 为正，超时为 0 时报错",
+    "fact": "`startDiscovery` 启动 Bonjour 查询并返回 `DiscoverySnapshot` 快照闭包，浏览器保持存活至快照被读取或取消",
     "ref": "hosts/apple/src/service_discovery.rs:701"
   },
   {
-    "fact": "discover 刷新浏览器后等待 timeoutMs 再返回快照",
+    "fact": "`startDiscovery` 不再接受超时参数、不睡眠等待，调用返回的快照闭包时才取浏览器 `snapshot` 记录",
     "ref": "hosts/apple/src/service_discovery.rs:701"
   },
   {
     "fact": "已有记录通过 callback(record) 立即回放给订阅者",
-    "ref": "hosts/apple/src/service_discovery.rs:737"
+    "ref": "hosts/apple/src/service_discovery.rs:735"
   },
   {
     "fact": "取消订阅时 Drop 实现只移除本次订阅的回调",

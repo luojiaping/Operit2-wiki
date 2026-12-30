@@ -29,7 +29,7 @@
   },
   {
     "fact": "`call` 调用配置的功能模型且不向聊天历史加一轮；原生 callChatModel 对供应商恒以流式请求发送（原按有无 snapshots 决定 `stream`，现恒为 true），snapshots 只控制是否向调用方投递增量文本",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1152"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1157"
   },
   {
     "fact": "ChatSendRequest 以 kind 为标签区分请求形态",
@@ -229,7 +229,7 @@
   },
   {
     "fact": "显式提供的 `participantId` 由注册的配置 owner 在解析执行配置时校验",
-    "ref": "plugins/packages/buildin/character_cards/src/domain.ts:423"
+    "ref": "plugins/packages/buildin/character_cards/src/domain.ts:430"
   },
   {
     "fact": "群组执行先记录输入再规划，然后在 continuation 上提供每个实际规划的 participant",
@@ -249,11 +249,11 @@
   },
   {
     "fact": "两种 summaryPolicy 都使 continuation 置 `deferSummary`，抑制回复前与回复中的自动摘要",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1407"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1412"
   },
   {
     "fact": "after_reply 只在成功持久化的助手回复与原生发送清理后才经 `summaryParticipantAfter` 检查已完成的会话",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1310"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1315"
   },
   {
     "fact": "已取消、被阻止、被消费与非持久化结果不触发 after_reply 检查，`summaryParticipantAfter` 只认已提交完成且有助手回复的结果",
@@ -261,51 +261,51 @@
   },
   {
     "fact": "摘要失败经 `checkSummaryAfterReply` 只上报而不改变已完成发送的结果，已提交的消息保留；摘要后没有自动 continuation",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:918"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:932"
   },
   {
     "fact": "两种模式共用一次准入与已有的 `startUserMessage` 管线",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1411"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1416"
   },
   {
     "fact": "原生执行拥有规范租约、输入钩子分发、持久化回执、完成发布与租约释放",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1283"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1288"
   },
   {
     "fact": "被接受的发送不依赖插件代码最终调用另一个 finish 方法，原生任务拥有其终结与清理",
     "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:978"
   },
   {
-    "fact": "Flutter 引导目前仅支持文本，附件或回复目标会被拒绝且不清空草稿",
-    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2602"
+    "fact": "Flutter 引导支持文本与附件（至少其一），回复目标会被拒绝且不清空草稿",
+    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2664"
   },
   {
-    "fact": "Flutter 的 Guide current conversation 调用内部 `steerMessage`（`chatId`、`messageText`）Core 路由",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1063"
+    "fact": "Flutter 的 Guide current conversation 调用内部 `steerMessage`（`chatId`、`messageText`、`attachments`、`fromQueue`）Core 路由",
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1123"
   },
   {
     "fact": "Flutter 的 Interrupt and send 有意组合 `cancelMessage` 与新普通发送；桌面端空输入按 Enter 也会打断当前轮次并发送队首排队消息",
-    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2668"
+    "ref": "apps/flutter/app/lib/ui/features/chat/screens/AIChatScreen.dart:2680"
   },
   {
-    "fact": "引导不是第二次普通发送，也不获取另一个执行租约，只把文本入队到活动轮次",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1889"
+    "fact": "引导不是第二次普通发送，也不获取另一个执行租约，只把文本与附件入队到活动轮次",
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1917"
   },
   {
     "fact": "活动聊天轮次拥有共享 FIFO 收件箱，provider 在已完成的工具结果之后、开始下一个模型请求之前查看该收件箱",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2305"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2381"
   },
   {
     "fact": "引导不取消在途的 provider 请求或工具调用，也不自己消费收件箱，provider 只查看待处理条目",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:253"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:264"
   },
   {
     "fact": "在已完成物理响应边界，外层聊天轮次提交当前助手段，再逐条抽干并持久化每条引导条目为各自可见的用户消息",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1589"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1617"
   },
   {
     "fact": "多条引导条目按 FIFO 顺序恰好消费一次，截止后到达的条目留给下一段",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:302"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:316"
   },
   {
     "fact": "最终回执仍标识原始用户提交，同时返回最终助手修订",
@@ -313,15 +313,15 @@
   },
   {
     "fact": "空的最终收件箱会原子关闭，之后的引导请求收到错误而不是被滞留在已完成的轮次中",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:302"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:316"
   },
   {
     "fact": "取消关闭收件箱且只丢弃尚未提交的条目",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:318"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:331"
   },
   {
     "fact": "该 Flutter/Core 控制路由不是新的插件 SDK 方法",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1063"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1123"
   },
   {
     "fact": "part 标识 markdown、thinking、工具调用、工具结果与 status，工具身份与属性已结构化",
@@ -417,7 +417,7 @@
   },
   {
     "fact": "continuation 终结不会再次增加原始用户提交计数",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1297"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1302"
   },
   {
     "fact": "包在生产聊天输入钩子中注册 `group-input-submit`",
@@ -445,7 +445,7 @@
   },
   {
     "fact": "会话级上下文刷新读取当前绑定并为每个当前绑定 participant 估算请求窗口，存储的会话窗口取其中最大值",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:278"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:292"
   },
   {
     "fact": "带显式 participant 的刷新只估算该 participant，历史助手作者不选择会话的当前配置",
@@ -453,11 +453,11 @@
   },
   {
     "fact": "重新生成助手修订需要该修订的持久化 participant 身份，缺失身份、目录初始化错误与扩展读取错误以原始失败停止重新生成而不是选替代 participant",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:161"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:175"
   },
   {
     "fact": "手动摘要插入以不带显式执行 participant 的选项解析配置并调用摘要模型，用户消息处也可插入",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1271"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1240"
   },
   {
     "fact": "共享 JavaScript 运行时为每个待处理 Promise 反应经 `retainCallReference` 保留一次调用引用，主钩子完成可返回 Consume 而这些反应让会话保持分离",
@@ -473,7 +473,7 @@
   },
   {
     "fact": "群组同时启用 `isolateParticipants` 与 `labelUserMessages`，单卡与普通模型会话两者都为 false；Core 对模型请求与上下文窗口估算都应用该策略",
-    "ref": "plugins/packages/buildin/character_cards/src/domain.ts:438"
+    "ref": "plugins/packages/buildin/character_cards/src/domain.ts:445"
   },
   {
     "fact": "隔离的助手消息按其持久化 participant ID 在已认证配置 owner 下归属，其他 participant 的有序 Markdown 发言成为前缀为 [From role: name] 的用户参考上下文",
@@ -489,7 +489,7 @@
   },
   {
     "fact": "最终回复后 Core 检查已配置的摘要阈值：单参与者用实时聊天窗口（contextWindowSize：实时估算大于 0 时取实时值、否则取持久化窗口，与发送前检查同口径），多参与者才刷新会话窗口并检查每个已配置模型的阈值，超阈值调度规范摘要任务且 `autoContinue` 为 false",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:966"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:980"
   },
   {
     "fact": "该 API 的配置与历史策略类型只声明通用 participant 策略，不含角色卡群组概念",
@@ -505,7 +505,7 @@
   },
   {
     "fact": "`hideUserMessage` 为真时 Core 以 `HIDDEN_PLACEHOLDER` 展示模式记录用户消息，同时在持久化历史与模型上下文中保留原始 parts",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2078"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2106"
   },
   {
     "fact": "隐藏用户行在 Flutter 转录中只经 ChatTimelineMarker 显示紧凑占位符，点击打开完整原文纯文本；隐藏行省略复制、编辑重发与插件上下文菜单动作，并排除在多消息文本复制之外",

@@ -4,7 +4,7 @@
     "ref": "apps/flutter/app/pubspec.yaml:1"
   },
   {
-    "fact": "Flutter 应用的 version 是 2.0.0+79",
+    "fact": "Flutter 应用的 version 是 2.0.0+83",
     "ref": "apps/flutter/app/pubspec.yaml:19"
   },
   {
@@ -24,7 +24,7 @@
     "ref": "apps/flutter/app/README.md:4"
   },
   {
-    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.25.7",
+    "fact": ".fvmrc 钉住的 Flutter 版本是 3.41.10-ohos-0.0.2-beta.operit.25.10",
     "ref": "apps/flutter/app/.fvmrc:2"
   },
   {
@@ -133,38 +133,38 @@
   },
   {
     "fact": "桥接在 Android 上依赖 operit-host-android-native，路径指向 hosts/android",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:68"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:69"
   },
   {
     "fact": "桥接在 Windows 上依赖 operit-host-windows-native，路径指向 hosts/windows",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:72"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:73"
   },
   {
     "fact": "桥接在 Linux 上依赖 operit-host-linux-native，路径指向 hosts/linux",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:75"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:76"
   },
   {
     "fact": "桥接在 OpenHarmony 上依赖 operit-host-ohos-native，路径指向 hosts/ohos",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:78"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:79"
   },
   {
     "fact": "桥接在 iOS 上依赖 operit-host-ios-native，路径指向 hosts/ios",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:81"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:82"
   },
   {
     "fact": "桥接在 macOS 上依赖 operit-host-macos-native，带 arm64-runtime 特性",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:84"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:85"
   },
   {
     "fact": "桥接在 wasm32 上依赖 operit-host-web，路径指向 hosts/web",
-    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:89"
+    "ref": "apps/flutter/native/operit-flutter-bridge/Cargo.toml:90"
   },
   {
     "fact": "在非 Android、非 OpenHarmony 平台上，BridgeExports 导出 operit_flutter_bridge_create 创建引用计数的 runtime",
     "ref": "apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:46"
   },
   {
-    "fact": "OpenHarmony 用独立的 operit_flutter_bridge_create_ohos 入口，参数含 runtime_root、workspace_root、system_language_code、device_model",
+    "fact": "OpenHarmony 用独立的 operit_flutter_bridge_create_ohos_with_bundle 入口，参数含 runtime_root、workspace_root、system_language_code、device_model",
     "ref": "apps/flutter/native/operit-flutter-bridge/src/BridgeExports.rs:115"
   },
   {
@@ -177,7 +177,7 @@
   },
   {
     "fact": "Dart 拒绝 version 不是 6 的描述符",
-    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:136"
+    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:143"
   },
   {
     "fact": "每个 Flutter isolate 在 operit/runtime 平台通道上惰性调用 connectCoreFfi",
@@ -201,15 +201,15 @@
   },
   {
     "fact": "FfiCoreTransport 实现 CoreByteTransport",
-    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:43"
+    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:44"
   },
   {
     "fact": "FfiCoreTransport 的 _connect 在 MethodChannel operit/runtime 上调用 connectCoreFfi",
-    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:86"
+    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:93"
   },
   {
     "fact": "FfiCoreTransport 校验描述符 version 等于 6 且 NativeApi.majorVersion 等于 2，否则抛错",
-    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:136"
+    "ref": "apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:143"
   },
   {
     "fact": "PlatformCoreProxy 按 dart.library.html 条件导出原生或 Web 实现",
@@ -229,55 +229,55 @@
   },
   {
     "fact": "应用入口是 lib/main.dart 的 main 函数",
-    "ref": "apps/flutter/app/lib/main.dart:35"
+    "ref": "apps/flutter/app/lib/main.dart:37"
   },
   {
     "fact": "main 在 runZonedGuarded 内执行启动序列",
-    "ref": "apps/flutter/app/lib/main.dart:38"
+    "ref": "apps/flutter/app/lib/main.dart:40"
   },
   {
     "fact": "启动时在 WidgetsFlutterBinding.ensureInitialized 后先 await HostInteraction.initialize()，再向 platformCoreProxy.dataRescue 查询 launchMode",
-    "ref": "apps/flutter/app/lib/main.dart:44"
+    "ref": "apps/flutter/app/lib/main.dart:46"
   },
   {
     "fact": "启动流程调用 RuntimeBootstrapManager.instance.initialize",
-    "ref": "apps/flutter/app/lib/main.dart:123"
+    "ref": "apps/flutter/app/lib/main.dart:133"
   },
   {
     "fact": "主窗口启动 CoreApplicationService.instance.initialize，ownsRuntime 取 clientOnly 的反值",
-    "ref": "apps/flutter/app/lib/main.dart:178"
+    "ref": "apps/flutter/app/lib/main.dart:193"
   },
   {
     "fact": "主窗口根组件是 OperitDesignCaptureScope 包裹的 OperitApp",
-    "ref": "apps/flutter/app/lib/main.dart:252"
+    "ref": "apps/flutter/app/lib/main.dart:268"
   },
   {
     "fact": "启动流程调用 prepareLiquidGlass 初始化液态玻璃",
-    "ref": "apps/flutter/app/lib/main.dart:131"
+    "ref": "apps/flutter/app/lib/main.dart:145"
   },
   {
     "fact": "main.dart 从 operit_ui 导入 prepareLiquidGlass 与 OperitDesignCaptureScope",
-    "ref": "apps/flutter/app/lib/main.dart:11"
+    "ref": "apps/flutter/app/lib/main.dart:12"
   },
   {
     "fact": "main.dart 从 core/bridge 导入 PlatformCoreProxy",
-    "ref": "apps/flutter/app/lib/main.dart:16"
+    "ref": "apps/flutter/app/lib/main.dart:17"
   },
   {
     "fact": "main.dart 从 core/application 导入 CoreApplicationService",
-    "ref": "apps/flutter/app/lib/main.dart:13"
+    "ref": "apps/flutter/app/lib/main.dart:14"
   },
   {
     "fact": "main.dart 从 core/runtime 导入 RuntimeBootstrapManager",
-    "ref": "apps/flutter/app/lib/main.dart:23"
-  },
-  {
-    "fact": "main.dart 从 ui/main 导入 OperitApp",
     "ref": "apps/flutter/app/lib/main.dart:25"
   },
   {
+    "fact": "main.dart 从 ui/main 导入 OperitApp",
+    "ref": "apps/flutter/app/lib/main.dart:27"
+  },
+  {
     "fact": "main.dart 从 ui/rescue 导入 DataRescueApp",
-    "ref": "apps/flutter/app/lib/main.dart:17"
+    "ref": "apps/flutter/app/lib/main.dart:18"
   },
   {
     "fact": "OperitApp 是 StatefulWidget，位于 lib/ui/main/OperitApp.dart",
@@ -296,8 +296,8 @@
     "ref": "apps/flutter/packages/operit_ui/README.md:3"
   },
   {
-    "fact": "operit_ui 的 ThemePreferenceSnapshot 有 116 个字段",
-    "ref": "apps/flutter/packages/operit_ui/lib/src/model/theme_preference_snapshot.dart:5"
+    "fact": "operit_ui 的 ThemePreferenceSnapshot 有 118 个字段",
+    "ref": "apps/flutter/packages/operit_ui/lib/src/model/theme_preference_snapshot.dart:6"
   },
   {
     "fact": "operit_ui 的入口 operit_ui.dart 导出 theme_asset_resolver 等模块",

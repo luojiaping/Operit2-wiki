@@ -148,160 +148,160 @@
     "ref": "core/crates/plugin/codegen/src/declarations.rs:770"
   },
   {
-    "fact": "emit_type_group 把 ToolReturnType 特判为按 ToolResultMap 键的条件类型。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:802"
+    "fact": "emit_type_group 把 ComposeNodeFactory 特判为只推断键的泛型函数类型、ToolReturnType 特判为按 ToolResultMap 键的条件类型。",
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:801"
   },
   {
-    "fact": "emit_type_group 把枚举生成联合类型、类型别名展开底层类型、包装结构体展开内部类型或交集。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:814"
+    "fact": "emit_type_group 对其余类型把枚举生成联合类型、类型别名展开底层类型、包装结构体展开内部类型或交集。",
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:830"
   },
   {
     "fact": "emit_variable_group 在根作用域输出 export declare，CommonJsExports 用 var 其余用 const。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:842"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:858"
   },
   {
     "fact": "emit_method 按样式输出：根函数为 export declare function，类静态方法加 static，构造器输出 constructor 关键字。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:922"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:938"
   },
   {
     "fact": "emit_method 在方法无返回值时输出 void。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:958"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:974"
   },
   {
     "fact": "emit_field_type 把 Option 字段在 nullable_wire_fields 为真时输出 | null，否则输出内部类型；JsOptional 输出 | null。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:972"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:988"
   },
   {
     "fact": "emit_parameter_type 把 Option 与 JsOptional 参数标记为可选参数。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:986"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1002"
   },
   {
     "fact": "emit_type 把空元组映射为 void，元组映射为数组字面量。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1064"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1080"
   },
   {
     "fact": "emit_type 把 Fn trait 对象映射为函数类型，never 映射为 never。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1075"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1091"
   },
   {
     "fact": "emit_path_type 的标量映射：String/str/JsDate 映射为 string，bool 映射为 boolean，整数与浮点映射为 number，Value 映射为 unknown，JsBigInt 映射为 bigint，JsUint8Array 映射为 Uint8Array，JsAny 映射为 any，JsObject 映射为 object。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1141"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1157"
   },
   {
     "fact": "emit_path_type 把 Option 在 nullable_wire_fields 时映射为 | null，否则为 | undefined，JsOptional 映射为 | null | undefined，JsNullable 映射为 | null。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1154"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1170"
   },
   {
     "fact": "emit_path_type 把 JsFuture 映射为 Promise，JsAsyncIterable 映射为 AsyncIterable。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1160"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1176"
   },
   {
     "fact": "emit_enum_union 把无字段枚举变体输出为字符串字面量联合，Null、Undefined、Void 三个变体分别输出 null、undefined、void。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1310"
-  },
-  {
-    "fact": "emit_enum_union 对带 serde tag 与 content 的枚举输出带判别字段的对象联合。",
     "ref": "core/crates/plugin/codegen/src/declarations.rs:1326"
   },
   {
+    "fact": "emit_enum_union 对带 serde tag 与 content 的枚举输出带判别字段的对象联合。",
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1342"
+  },
+  {
     "fact": "resolve_named_type 对同一文件或 global 作用域的类型输出相对路径。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1434"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1450"
   },
   {
     "fact": "resolve_named_type 对跨文件类型记录 import type 导入。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1444"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1460"
   },
   {
     "fact": "declaration_options 的 kind 只接受 interface、class、type，其他值报错。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1565"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1581"
   },
   {
     "fact": "field_is_readonly 只认字段上的 js(readonly)，未知 js 字段选项与重复 readonly 均报错。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1586"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1602"
   },
   {
     "fact": "public_item_ref 只收公开的 struct、enum、type alias、trait。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1622"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1638"
   },
   {
     "fact": "default_item_kind 把元组结构体与扁平交集结构体判为 type，普通结构体与 trait 判为 interface，枚举与类型别名判为 type。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1650"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1666"
   },
   {
     "fact": "is_flattened_intersection 在全部字段带 serde flatten，或字段名为 member_1、member_2 依次编号时成立。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1667"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1683"
   },
   {
     "fact": "infer_declaration 优先使用显式 scope/name/kind，ToolPkgBroadcastTopicKey 直接跳过不生成声明。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1688"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1704"
   },
   {
     "fact": "infer_declaration 把 FilesHost、NetHost、SystemHost 等 Host trait 按命名空间映射。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1709"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1725"
   },
   {
     "fact": "infer_declaration 把 UIHost 映射到 UI 命名空间；原 UIAgentHost 已随高层自动化子代理 API 删除，不再映射。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1727"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1743"
   },
   {
     "fact": "infer_declaration 把 ChatHost、StorageHost、StorageFacadeHost 映射到 Chat 与 Storage 命名空间。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1728"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1744"
   },
   {
     "fact": "infer_declaration 按输出文件经 `prefixed_path` 加命名空间前缀：仅当 Rust 名以该前缀开头时进入命名空间，否则输出到根：files.d.ts 映射为 Files、network.d.ts 映射为 Net、system.d.ts 映射为 System、models.d.ts 映射为 Models、tts.d.ts 映射为 Tts、stt.d.ts 映射为 Stt、theme.d.ts 映射为 Theme、catalog.d.ts 映射为 Catalog、media.d.ts 映射为 Media。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1745"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1761"
   },
   {
     "fact": "infer_declaration 把 software_settings.d.ts、ui.d.ts、storage.d.ts 的声明分别归入 SoftwareSettings、UI、Storage 命名空间；仅当 Rust 名以该前缀开头时进入命名空间，否则输出到根；ui.d.ts 中以 `UINode` 开头的声明直接输出原名。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1752"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1768"
   },
   {
     "fact": "files.d.ts 的 `ApplyFileType` 不以 Files 开头，经 prefixed_path 输出到根，不在 Files 命名空间内。",
-    "ref": "plugins/types/v200/files.d.ts:233"
+    "ref": "plugins/types/v200/files.d.ts:234"
   },
   {
     "fact": "infer_declaration 把 chat.d.ts、toolpkg.d.ts 的声明分别归入 Chat、ToolPkg 命名空间。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1765"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1781"
   },
   {
     "fact": "prefixed_path 在 Rust 名以前缀开头时剥离前缀生成两段路径，否则保留原名。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1774"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1790"
   },
   {
     "fact": "is_inherited_base_field 把带 serde flatten 的非附加属性字段，或 base_ 开头且非可选的字段判为继承基字段。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1819"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1835"
   },
   {
     "fact": "is_additional_properties_field 只认名为 additional_properties 或 additionalProperties 的字段。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1829"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1845"
   },
   {
     "fact": "typescript_generic_bound 把 AsRef<str|String> 映射为 string。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1874"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1890"
   },
   {
     "fact": "typescript_generic_bound 把 ToolPkgBroadcastTopicKey 映射为 ToolPkg.BroadcastTopic，Send/Sync/Sized 忽略，其他泛型 bound 直接 panic。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1889"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1905"
   },
   {
     "fact": "is_function_type 在 Fn trait 对象，或 Arc/Box/Pin 包裹的 Fn 类型时成立。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:1899"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:1915"
   },
   {
     "fact": "emit_jsdoc 把 Rust 文档注释输出为 JSDoc 块，裁掉首尾空行。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:2052"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:2068"
   },
   {
     "fact": "method_name 去掉 Rust 方法名中的 _overload_ 后缀与 r# 前缀。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:2079"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:2095"
   },
   {
     "fact": "pattern_name 要求 SDK trait 参数使用标识符模式，否则 panic。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:2090"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:2106"
   },
   {
     "fact": "typescript_module_path 把 .d.ts 文件名转为 ./<模块名> 的相对导入路径。",
-    "ref": "core/crates/plugin/codegen/src/declarations.rs:2290"
+    "ref": "core/crates/plugin/codegen/src/declarations.rs:2306"
   },
   {
     "fact": "generate_plugin_sdk_client_bindings 为 Rust、Dart、Kotlin、TypeScript 四种语言生成 SDK 客户端。",
@@ -768,108 +768,108 @@
     "ref": "core/crates/plugin/sdk-ipc/src/server.rs:104"
   },
   {
-    "fact": "stop 先取消全部会话状态并发送停机信号。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:142"
+    "fact": "stop 先取走 shutdown：取不到时（非活监听所有者，如回调副本或已退役身份）直接返回 Ok 无操作，取到才取消全部会话状态并发送停机信号。",
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:138"
   },
   {
-    "fact": "stop 最后停止宿主监听器。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:155"
+    "fact": "stop 在所有者路径最后停止宿主监听器，非所有者不触碰监听器。",
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:156"
   },
   {
     "fact": "enqueue 解码失败时回发 ProtocolError，否则把消息排入工作循环的无界通道。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:172"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:175"
   },
   {
     "fact": "handleMessage 把 Call、WatchOpen、WatchSnapshot、WatchClose、PushOpen、PushItem、PushClose 分发到各自处理函数。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:192"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:195"
   },
   {
     "fact": "handleMessage 收到服务端方向的消息时回发 CLIENT_MESSAGE_NOT_ALLOWED 协议错误。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:218"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:221"
   },
   {
     "fact": "handleCall 先校验路由是否暴露，未暴露时直接返回错误 CallResponse，否则转发给 Link 目标并回发响应。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:230"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:233"
   },
   {
     "fact": "handleWatchSnapshot 处理订阅快照请求。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:243"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:246"
   },
   {
     "fact": "handleWatchSnapshot 成功时先发带 requestId 的 WatchEvent 再发无错误的 WatchClose。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:266"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:269"
   },
   {
     "fact": "handleWatchSnapshot 在路由未暴露时直接发带错误的 WatchClose。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:252"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:255"
   },
   {
     "fact": "handleWatchSnapshot 在目标调用失败时发带错误的 WatchClose。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:278"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:281"
   },
   {
     "fact": "handleWatchOpen 用 registerRequest 登记请求。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:304"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:307"
   },
   {
     "fact": "registerRequest 以 (会话 ID, 请求 ID) 为键登记活跃请求。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:494"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:497"
   },
   {
     "fact": "registerRequest 对重复请求 ID 返回 REQUEST_ID_IN_USE 错误。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:503"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:506"
   },
   {
     "fact": "forwardStream 按序转发事件。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:343"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:346"
   },
   {
     "fact": "forwardStream 给每个事件打上 requestId 后转发，取消标志置位时停止。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:355"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:358"
   },
   {
     "fact": "forwardStream 正常结束时发送无错误的 WatchClose。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:367"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:370"
   },
   {
     "fact": "handlePushOpen 打开 Core 推送流后以 (会话 ID, 推送 ID) 为键保存会话句柄。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:397"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:400"
   },
   {
     "fact": "handlePushOpen 成功后回发 PushOpened 确认。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:402"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:405"
   },
   {
     "fact": "handlePushItem 在推送不存在时返回 PUSH_NOT_FOUND 错误。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:436"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:439"
   },
   {
     "fact": "handlePushItem 在推送已关闭时返回 PUSH_CLOSED 错误。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:448"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:451"
   },
   {
     "fact": "handlePushClose 在推送不存在时返回 PUSH_NOT_FOUND，已关闭时返回 PUSH_CLOSED。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:478"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:481"
   },
   {
     "fact": "handlePushClose 移除保存的推送会话并关闭它，回发 PushClosed 确认。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:486"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:489"
   },
   {
     "fact": "finishRequest 只在登记句柄一致时移除请求，返回请求是否仍可发布。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:518"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:521"
   },
   {
     "fact": "cancelRequest 把指定活跃请求的取消标志置位。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:535"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:538"
   },
   {
     "fact": "cancelSessionState 传入 None 时取消全部会话的请求并清空推送会话，传入会话 ID 时只清理该会话。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:553"
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:556"
   },
   {
-    "fact": "PluginSdkIpcServer 被释放时 Drop 调用 stop 停止宿主监听器。",
-    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:592"
+    "fact": "PluginSdkIpcServer 被释放时 Drop 调用 stop，只有持有 shutdown 的活监听所有者才真正停止宿主监听器，回调副本与已退役身份释放时无操作。",
+    "ref": "core/crates/plugin/sdk-ipc/src/server.rs:595"
   },
   {
     "fact": "OperitPluginSdkIpcBridge 只有 36 行，结构体只持有一个 PluginSdkIpcServer。",
@@ -917,51 +917,51 @@
   },
   {
     "fact": "生成的 JavaScript 内嵌 chat_runtime.js、terminal_runtime.js 与 storage_runtime.js 三个手写运行时。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:401"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:404"
   },
   {
     "fact": "Chat 命名空间的方法挂在 __operitToolPkgApi.namespace(\"Tools.Chat\") 下。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:480"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:483"
   },
   {
     "fact": "生成输出末尾追加 compat/v1 的 9 个手写适配器、compat/compose_webview.js 与 DeviceTools.script.js。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:509"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:512"
   },
   {
     "fact": "生成输出在写入前用 tree-sitter 校验 JavaScript 语法。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:523"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:526"
   },
   {
     "fact": "生成输出以 __operitCanonicalTools 保存 Tools 命名空间的深拷贝。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:504"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:507"
   },
   {
     "fact": "AsyncIterator facade 经 __operitCreateToolStream 建流并要求恰好一个请求参数；绑定带固定参数时只接受单个 op 固定开流操作并作为第三参传入，其余固定参数返回 Stream bindings accept only a fixed opening operation 错误。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:443"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:446"
   },
   {
     "fact": "TerminalCallback 走 __operitExecTerminalStreaming，TerminalRun 走 __operitRunTerminal，TerminalWait 走 __operitWaitTerminal。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:454"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:457"
   },
   {
     "fact": "Promise 与 Storage facade 走生成的 JS 函数。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:455"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:458"
   },
   {
     "fact": "未知 facade 返回 Unknown result facade 错误。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:461"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:464"
   },
   {
     "fact": "带 API 版本变体的方法经 __operitToolPkgApi.method().since() 或 .between() 生成版本门控函数。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:470"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:473"
   },
   {
     "fact": "非 Chat 的版本变体方法再调 .build(\"Tools.<命名空间>.<方法>\")。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:487"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:490"
   },
   {
-    "fact": "__operitInvokeToolsBinding 先构造参数，带设备上下文时调用 __operitDeviceToolCall，否则调用 toolCall。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:390"
+    "fact": "__operitInvokeToolsBinding 先构造参数；Files 命名空间且 receiver 带 __operitFileToolCall 时优先走它，否则带设备上下文时调用 __operitDeviceToolCall，再否则调用 toolCall。",
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:387"
   },
   {
     "fact": "__operitToolsSelectOverload 在唯一重载时直接选它，首参为对象且存在扁平化重载时选扁平化重载，否则选参数最多的重载。",
@@ -977,27 +977,27 @@
   },
   {
     "fact": "generate_parameter_rules 读取 JS_TOOL_PARAMETER_RULES 常量，要求恰好 4 个字段：flatten_arguments、scalar_union_suffixes、preserve_object_namespaces、argument_names。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:570"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:573"
   },
   {
     "fact": "generate_parameter_rules 要求每个参数别名是四元组且引用已声明的方法与参数，重复别名报错。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:596"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:599"
   },
   {
     "fact": "argument_checks 为 strict_arguments 的方法生成参数校验：String 参数要求非空且首尾无空白，其他路径类型用 __operitSnapshotJsonObject 快照，不支持的类型报错。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:547"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:550"
   },
   {
     "fact": "read_host_method_arguments 从 HOST_TRAITS 的 trait 中读取每个重载的有序参数名。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:650"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:653"
   },
   {
     "fact": "validate_javascript_syntax 用 tree-sitter 解析生成的 JavaScript，含错误节点时返回 generated JavaScript Tools runtime contains a syntax error 错误。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:690"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:693"
   },
   {
     "fact": "runtime_method_name 去掉方法名前的 r# 前缀与 _overload_ 后缀。",
-    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:736"
+    "ref": "core/crates/plugin/codegen/src/runtime_bindings.rs:739"
   },
   {
     "fact": "plugin/sdk 的 build.rs 在构建时依次运行 generate_js_tools_runtime（输出 OUT_DIR/js_tools.js）、generate_declaration_tree（输出 OUT_DIR/types）、generate_builtin_tool_names（输出 OUT_DIR/builtin_tool_names.rs）。",
@@ -1021,14 +1021,14 @@
   },
   {
     "fact": "CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge，端点用 PluginSdkIpcEndpoint::standard()，目标为节点路由，路由白名单为 pluginSdkSurface()。",
-    "ref": "core/crates/application/core/src/lib.rs:180"
+    "ref": "core/crates/application/core/src/lib.rs:202"
   },
   {
     "fact": "桥接器创建后立即启动。",
-    "ref": "core/crates/application/core/src/lib.rs:186"
+    "ref": "core/crates/application/core/src/lib.rs:208"
   },
   {
     "fact": "创建桥接器时缺少宿主任务调度器直接返回 Plugin SDK IPC requires a Host task scheduler 错误。",
-    "ref": "core/crates/application/core/src/lib.rs:175"
+    "ref": "core/crates/application/core/src/lib.rs:197"
   }
 ]

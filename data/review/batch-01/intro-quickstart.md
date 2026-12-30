@@ -89,7 +89,7 @@ README 的命令示例有两处与代码不符，以代码为准：
 
 ### 发现与配对
 
-发现查询 `_operit-link._tcp.local.`，不枚举 IP 地址（`core/crates/node/runtime/src/peer/discovery.rs:273`）。
+发现查询 `_operit-link._tcp.local.`，不枚举 IP 地址（`core/crates/node/runtime/src/peer/discovery.rs:276`）。
 
 默认监听配置绑定 `0.0.0.0:0`、传输方式为 HTTP 与 WebSocket、`discoveryEnabled` 开启；广播只在发现开启且有网络传输时进行（`core/crates/node/runtime/src/PeerStateStore.rs:180`）。
 
@@ -99,9 +99,9 @@ TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`，不完整�
 
 本地设备与已配对设备从添加设备候选中排除（`core/crates/node/runtime/src/HostRuntimePeerService.rs:1734`）。
 
-重连端点先用已发现地址排序，已保存地址作为后备追加（`core/crates/node/runtime/src/peer/discovery.rs:318`）。
+重连端点先用已发现地址排序，已保存地址作为后备追加（`core/crates/node/runtime/src/peer/discovery.rs:328`）。
 
-认证成功后才把地址与传输方式提交到出站配对记录，未认证的发现地址不落盘（`core/crates/node/runtime/src/peer/discovery.rs:328`）。并发的解除配对或凭证替换不会被进行中的连接撤销，配对已变化时认证端点提交被拒绝（`core/crates/node/runtime/src/peer/discovery.rs:332`）。
+认证成功后才把地址与传输方式提交到出站配对记录，未认证的发现地址不落盘（`core/crates/node/runtime/src/peer/discovery.rs:338`）。并发的解除配对或凭证替换不会被进行中的连接撤销，配对已变化时认证端点提交被拒绝（`core/crates/node/runtime/src/peer/discovery.rs:342`）。
 
 平台差异：Windows、Linux、Android 与 OHOS 使用共享原生 mDNS 提供方（`hosts/windows/src/lib.rs:84`）；iOS 与 macOS 使用系统 Bonjour 守护进程做服务发现，macOS 安装同样的 Apple 发现 Host（`hosts/apple/src/service_discovery.rs:1`）。
 
@@ -209,19 +209,19 @@ ModelConfigManager 的模型配置 store 由 `preferenceStore` 创建（`core/cr
 - core/crates/command/core/src/commands/storage.rs（248 行）
 - core/crates/command/core/src/link/pairing.rs（172 行）
 - core/crates/command/core/src/link/space.rs（262 行）
-- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4287 行）
+- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4302 行）
 - core/crates/foundation/model/src/ModelConfigData.rs（1084 行）
 - core/crates/persistence/store/src/PreferencesDataStore.rs（2949 行）
 - core/crates/node/runtime/src/NodeSpaceService.rs（914 行）
 - core/crates/node/runtime/src/PeerStateStore.rs（2124 行）
 - core/crates/node/runtime/src/PeerConnectionCode.rs（242 行）
 - core/crates/node/runtime/src/HostRuntimePeerService.rs（2617 行）
-- core/crates/node/runtime/src/peer/discovery.rs（347 行）
+- core/crates/node/runtime/src/peer/discovery.rs（357 行）
 - core/crates/node/runtime/src/peer/space_join.rs（1565 行）
-- hosts/common/operit-host-native-common/src/ServiceDiscovery.rs（633 行）
-- hosts/apple/src/service_discovery.rs（880 行）
+- hosts/common/operit-host-native-common/src/ServiceDiscovery.rs（632 行）
+- hosts/apple/src/service_discovery.rs（878 行）
 - hosts/windows/src/lib.rs（90 行）
 - apps/flutter/app/lib/ui/common/PeerQrCodeDialog.dart（755 行）
 - apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart（1163 行）
 - apps/flutter/app/lib/ui/common/SpaceJoinWidgets.dart（688 行）
-- apps/flutter/app/lib/l10n/app_zh.arb（5206 行）
+- apps/flutter/app/lib/l10n/app_zh.arb（5327 行）

@@ -284,7 +284,7 @@ WinSock 以 `WSAStartup` 0x0202 初始化一次（`hosts/windows/src/tools/bluet
 `WindowsBrowserAutomationHost` 的 `executeBrowserTool` 转发给内部 Chromium 自动化 Host（`hosts/windows/src/tools/browser/mod.rs:53`）。
 `WindowsHttpHost` 内部持有 `NativeHttpHost` 并转发请求（`hosts/windows/src/tools/http/mod.rs:60`）。
 `imageDelivery` 转发给内部原生 HTTP Host（`hosts/windows/src/tools/http/mod.rs:63`）。
-WindowsHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1694`）。
+WindowsHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应（`core/crates/foundation/host-contract/src/lib.rs:1722`）。
 
 ### Plugin SDK IPC：命名管道
 

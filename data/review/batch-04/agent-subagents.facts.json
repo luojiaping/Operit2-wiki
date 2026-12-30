@@ -1,15 +1,15 @@
 [
   {
     "fact": "插件的 toolpkg_id 是 `com.operit.subagents`，ToolPkg API 版本是 `2.0.0`",
-    "ref": "plugins/packages/external/subagents/manifest.json:5"
+    "ref": "plugins/packages/external/subagents/manifest.json:6"
   },
   {
     "fact": "manifest 的 `enabled_by_default` 是 false，安装范围是 space",
-    "ref": "plugins/packages/external/subagents/manifest.json:15"
+    "ref": "plugins/packages/external/subagents/manifest.json:16"
   },
   {
     "fact": "manifest 的 subpackages 只有一项 `subagents`，入口是 `dist/tools.js`",
-    "ref": "plugins/packages/external/subagents/manifest.json:17"
+    "ref": "plugins/packages/external/subagents/manifest.json:18"
   },
   {
     "fact": "tools.ts 的 METADATA 把 `enabled_by_default` 写成 true",
@@ -80,11 +80,11 @@
     "ref": "plugins/packages/external/subagents/src/tools.ts:45"
   },
   {
-    "fact": "`MAX_ACTIVE_AGENTS` 是 8",
+    "fact": "`MAX_ACTIVE_AGENTS` 是 64",
     "ref": "plugins/packages/external/subagents/src/model.ts:8"
   },
   {
-    "fact": "`reserveStart` 在占用数达到当前并发上限（默认 8，可设 1–8）时抛错，拒绝创建",
+    "fact": "`reserveStart` 在占用数达到当前并发上限（默认 64，可设 1–64）时抛错，拒绝创建",
     "ref": "plugins/packages/external/subagents/src/manager.ts:244"
   },
   {
@@ -96,7 +96,7 @@
     "ref": "plugins/packages/external/subagents/src/manager.ts:362"
   },
   {
-    "fact": "新建、后续轮次和嵌套子代理共享同一个并发上限（默认 8，可设 1–8）",
+    "fact": "新建、后续轮次和嵌套子代理共享同一个并发上限（默认 64，可设 1–64）",
     "ref": "plugins/packages/external/subagents/README.md:28"
   },
   {

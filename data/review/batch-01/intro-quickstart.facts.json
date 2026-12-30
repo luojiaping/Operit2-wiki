@@ -149,7 +149,7 @@
 },
 {
 "fact": "发现查询 _operit-link._tcp.local.，不枚举 IP 地址",
-"ref": "core/crates/node/runtime/src/peer/discovery.rs:273"
+"ref": "core/crates/node/runtime/src/peer/discovery.rs:276"
 },
 {
 "fact": "默认监听配置绑定 0.0.0.0:0、传输方式为 HTTP 与 WebSocket、discoveryEnabled 开启，广播只在发现开启且有网络传输时进行",
@@ -169,15 +169,15 @@
 },
 {
 "fact": "重连端点先用已发现地址排序，已保存地址作为后备追加",
-"ref": "core/crates/node/runtime/src/peer/discovery.rs:318"
-},
-{
-"fact": "认证成功后才把地址与传输方式提交到出站配对记录，未认证的发现地址不落盘",
 "ref": "core/crates/node/runtime/src/peer/discovery.rs:328"
 },
 {
+"fact": "认证成功后才把地址与传输方式提交到出站配对记录，未认证的发现地址不落盘",
+"ref": "core/crates/node/runtime/src/peer/discovery.rs:338"
+},
+{
 "fact": "并发的解除配对或凭证替换不会被进行中的连接撤销，配对已变化时认证端点提交被拒绝",
-"ref": "core/crates/node/runtime/src/peer/discovery.rs:332"
+"ref": "core/crates/node/runtime/src/peer/discovery.rs:342"
 },
 {
 "fact": "Windows、Linux、Android 与 OHOS 使用共享原生 mDNS 提供方",
@@ -349,6 +349,6 @@
 },
 {
 "fact": "Flutter 扫码确认提示 `peerQrConfirmJoinHint` 写明确认后直接连接并提交加入，无需输入配对码",
-"ref": "apps/flutter/app/lib/l10n/app_zh.arb:3073"
+"ref": "apps/flutter/app/lib/l10n/app_zh.arb:3112"
 }
 ]

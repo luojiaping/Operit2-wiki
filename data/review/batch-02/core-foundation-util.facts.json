@@ -53,15 +53,15 @@
   },
   {
     "fact": "ChatUtils 的模块声明带 #[cfg(feature = \"full\")] 门。",
-    "ref": "core/crates/foundation/util/src/lib.rs:10"
+    "ref": "core/crates/foundation/util/src/lib.rs:11"
   },
   {
     "fact": "DocumentConversionUtil 的模块声明带 #[cfg(feature = \"full\")] 门。",
-    "ref": "core/crates/foundation/util/src/lib.rs:14"
+    "ref": "core/crates/foundation/util/src/lib.rs:15"
   },
   {
     "fact": "TokenCacheManager 的模块声明带 #[cfg(feature = \"full\")] 门。",
-    "ref": "core/crates/foundation/util/src/lib.rs:48"
+    "ref": "core/crates/foundation/util/src/lib.rs:50"
   },
   {
     "fact": "AndroidUserPathUtils 与 AnrMonitor 是 operit-util 的公开模块。",
@@ -69,71 +69,71 @@
   },
   {
     "fact": "AppLogger、ArchiveUtil、AssetCopyUtils、ChainLogger 与 ChatMarkupRegex 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:5"
+    "ref": "core/crates/foundation/util/src/lib.rs:6"
   },
   {
     "fact": "ChatUtils 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:11"
-  },
-  {
-    "fact": "ColorQrCodeUtil 与 CrashRecoveryState 是 operit-util 的公开模块。",
     "ref": "core/crates/foundation/util/src/lib.rs:12"
   },
   {
-    "fact": "DocumentConversionUtil 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:15"
+    "fact": "ColorQrCodeUtil 与 CrashRecoveryState 是 operit-util 的公开模块。",
+    "ref": "core/crates/foundation/util/src/lib.rs:13"
   },
   {
-    "fact": "FFmpegUtil、FileUtils 与 GithubReleaseUtil 是 operit-util 的公开模块。",
+    "fact": "DocumentConversionUtil 是 operit-util 的公开模块。",
     "ref": "core/crates/foundation/util/src/lib.rs:16"
   },
   {
+    "fact": "FFmpegUtil、FileUtils 与 GithubReleaseUtil 是 operit-util 的公开模块。",
+    "ref": "core/crates/foundation/util/src/lib.rs:17"
+  },
+  {
     "fact": "GlobalExceptionHandler、HtmlParserUtil 与 HttpMultiPartDownloader 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:22"
+    "ref": "core/crates/foundation/util/src/lib.rs:23"
   },
   {
     "fact": "ImageBitmapLimiter、ImagePoolManager、IntRangeSerializer 与 LocalDateTimeSerializer 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:25"
+    "ref": "core/crates/foundation/util/src/lib.rs:26"
   },
   {
     "fact": "LocaleUtils、LocationUtils 与 MarkdownRenderStream 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:29"
+    "ref": "core/crates/foundation/util/src/lib.rs:31"
   },
   {
     "fact": "MediaBase64Limiter、MediaLinkBuilder、MediaPoolManager 与 MediaRegistration 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:32"
+    "ref": "core/crates/foundation/util/src/lib.rs:34"
   },
   {
     "fact": "NetworkUtils、OCRUtils 与 OperitPaths 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:36"
+    "ref": "core/crates/foundation/util/src/lib.rs:38"
   },
   {
     "fact": "PortProcessKiller、PluginStoragePaths 与 RuntimeStoreRoot 是 operit-util 的公开模块，RuntimeStorageLayout 改为从 operit_host_api 重导出。",
-    "ref": "core/crates/foundation/util/src/lib.rs:39"
+    "ref": "core/crates/foundation/util/src/lib.rs:41"
   },
   {
     "fact": "SerializationSetup、SkillRepoZipPoolManager 与 StructuredAssistantContentParser 是 operit-util 的公开模块（原 StreamingJsonXmlConverter 模块已删除）。",
-    "ref": "core/crates/foundation/util/src/lib.rs:44"
+    "ref": "core/crates/foundation/util/src/lib.rs:46"
   },
   {
     "fact": "TextSegmenter 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:47"
-  },
-  {
-    "fact": "TokenCacheManager 是 operit-util 的公开模块。",
     "ref": "core/crates/foundation/util/src/lib.rs:49"
   },
   {
+    "fact": "TokenCacheManager 是 operit-util 的公开模块。",
+    "ref": "core/crates/foundation/util/src/lib.rs:51"
+  },
+  {
     "fact": "TtsCleaner、TtsSegmenter、UriSerializer 与 WaifuMessageProcessor 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:50"
+    "ref": "core/crates/foundation/util/src/lib.rs:52"
   },
   {
     "fact": "exceptions、stream 与 streamnative 是 operit-util 的公开子模块树。",
-    "ref": "core/crates/foundation/util/src/lib.rs:54"
+    "ref": "core/crates/foundation/util/src/lib.rs:56"
   },
   {
     "fact": "UpdateHttp 是 operit-util 内部的私有模块，不对外公开。",
-    "ref": "core/crates/foundation/util/src/lib.rs:20"
+    "ref": "core/crates/foundation/util/src/lib.rs:21"
   },
   {
     "fact": "stream 子树包含 HotStream、ReverseStream、RevisableTextStream 与 Stream。",

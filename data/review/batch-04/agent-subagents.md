@@ -23,7 +23,7 @@ date: 2026-11-11
 - `close_agent` — 取消并关闭子代理及其后代。(plugins/packages/external/subagents/src/tools.ts:43)
 - `list_agents` — 列出当前聊天的子代理、轮次、运行状态及最终结果。(plugins/packages/external/subagents/src/tools.ts:48)
 - `AgentManager` — 管理创建、轮次、容量、等待订阅、取消和关闭。(plugins/packages/external/subagents/src/manager.ts:55)
-- `MAX_ACTIVE_AGENTS` — 并发上限 8。(plugins/packages/external/subagents/src/model.ts:8)
+- `MAX_ACTIVE_AGENTS` — 并发上限 64。(plugins/packages/external/subagents/src/model.ts:8)
 - `DEFAULT_WAIT_MS` — 默认等待 30000 毫秒。(plugins/packages/external/subagents/src/model.ts:7)
 - `AgentStatus` — 8 个状态：starting、running、completed、cancelled、failed、closing、closed、interrupted。(plugins/packages/external/subagents/src/model.ts:30)
 - `Repository` — 任务元数据存原生子会话扩展，偏好存 DataStore。(plugins/packages/external/subagents/src/storage.ts:29)
@@ -42,7 +42,7 @@ date: 2026-11-11
 
 ### 六个工具
 
-六个工具由 ToolPkg 子包（入口 `dist/tools.js`）注册，包工具的执行路径见 [[core-tool-packages-mcp|工具系统——包、技能与 MCP]]。(plugins/packages/external/subagents/manifest.json:17)
+六个工具由 ToolPkg 子包（入口 `dist/tools.js`）注册，包工具的执行路径见 [[core-tool-packages-mcp|工具系统——包、技能与 MCP]]。(plugins/packages/external/subagents/manifest.json:18)
 `spawn_agent` 创建并启动独立子代理，立即返回 agent ID。(plugins/packages/external/subagents/src/tools.ts:13)
 `spawn_agent` 的参数只有 `name` 与 `task`，均为必填。(plugins/packages/external/subagents/src/tools.ts:15)
 `wait_agent` 等待指定子代理的当前轮次，任一结束即返回。(plugins/packages/external/subagents/src/tools.ts:26)
@@ -56,10 +56,10 @@ date: 2026-11-11
 
 ### 并发上限与调度
 
-并发上限默认是 8，由 `MAX_ACTIVE_AGENTS` 定义，可在设置页改为 1–8。(plugins/packages/external/subagents/src/model.ts:8)
-占用数达到当前并发上限（默认 8，可设 1–8）时，`reserveStart` 抛错拒绝创建。(plugins/packages/external/subagents/src/manager.ts:244)
+并发上限默认是 64，由 `MAX_ACTIVE_AGENTS` 定义，可在设置页改为 1–64。(plugins/packages/external/subagents/src/model.ts:8)
+占用数达到当前并发上限（默认 64，可设 1–64）时，`reserveStart` 抛错拒绝创建。(plugins/packages/external/subagents/src/manager.ts:244)
 达到上限时直接抛错，不等待空位。(plugins/packages/external/subagents/src/manager.ts:244)
-新建、后续轮次和嵌套子代理共享同一个并发上限（默认 8，可设 1–8）。(plugins/packages/external/subagents/README.md:28)
+新建、后续轮次和嵌套子代理共享同一个并发上限（默认 64，可设 1–64）。(plugins/packages/external/subagents/README.md:28)
 创建子代理前调用 `reserveStart` 占位。(plugins/packages/external/subagents/src/manager.ts:207)
 发新轮次前同样调用 `reserveStart` 占位。(plugins/packages/external/subagents/src/manager.ts:362)
 同一子代理同一时间只允许一个控制操作，已有控制操作进行中时 `command` 抛错。(plugins/packages/external/subagents/src/manager.ts:249)
@@ -118,7 +118,7 @@ SDK 当前没有重新附着到已有执行流或直接向生成中模型注入�
 
 ### 默认启用：两处声明并不相同
 
-manifest 的 `enabled_by_default` 是 false。(plugins/packages/external/subagents/manifest.json:15)
+manifest 的 `enabled_by_default` 是 false。(plugins/packages/external/subagents/manifest.json:16)
 tools.ts 的 METADATA 把 `enabled_by_default` 写成 true。(plugins/packages/external/subagents/src/tools.ts:5)
 README 说明工具子包的默认启用声明在 tools.ts 的 METADATA，容器本身仍默认关闭。(plugins/packages/external/subagents/README.md:68)
 
@@ -139,7 +139,7 @@ README 说明工具子包的默认启用声明在 tools.ts 的 METADATA，容器
 - `send_input` — 给子代理发送新指令。(plugins/packages/external/subagents/src/tools.ts:34)
 - `close_agent` — 取消并关闭子代理及其后代。(plugins/packages/external/subagents/src/tools.ts:43)
 - `list_agents` — 列出当前聊天的子代理与最终结果。(plugins/packages/external/subagents/src/tools.ts:48)
-- `MAX_ACTIVE_AGENTS` — 并发上限 8。(plugins/packages/external/subagents/src/model.ts:8)
+- `MAX_ACTIVE_AGENTS` — 并发上限 64。(plugins/packages/external/subagents/src/model.ts:8)
 - `DEFAULT_WAIT_MS` — 默认等待 30000 毫秒。(plugins/packages/external/subagents/src/model.ts:7)
 - `AgentStatus` — 8 个状态：starting、running、completed、cancelled、failed、closing、closed、interrupted。(plugins/packages/external/subagents/src/model.ts:30)
 - `Agent` — `AgentSummary` 的类型别名，聊天历史只留在原生会话。(plugins/packages/external/subagents/src/model.ts:59)

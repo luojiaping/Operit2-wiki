@@ -59,9 +59,9 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 任务交接以工具结果已持久化、下一轮模型请求尚未开始为边界，见 `README.md:23`。
 任务接续依赖保存的上下文和任务事实，不搬迁正在运行的模型请求、终端进程或浏览器会话，见 `README.md:23`。
 活动中的进程和实时会话仍然属于原节点，备份不等于所有运行时状态已经能够无缝迁移，见 `README.md:91`。
-上下文压缩与交接的两个条件无关，见 `docs/core-node-space-binding-architecture.md:17`。
-实时结果由 Link 承载，离线后可恢复的事实由持久化同步保证，见 `docs/core-node-space-binding-architecture.md:30`。
-目标须等到本地副本覆盖交接要求的写入再恢复执行，收到交接消息本身不能推进同步时钟，见 `docs/core-node-space-binding-architecture.md:20`。
+上下文压缩与交接的两个条件无关，见 `docs/core-node-space-binding-architecture.md:25`。
+实时结果由 Link 承载，离线后可恢复的事实由持久化同步保证，见 `docs/core-node-space-binding-architecture.md:38`。
+目标须等到本地副本覆盖交接要求的写入再恢复执行，收到交接消息本身不能推进同步时钟，见 `docs/core-node-space-binding-architecture.md:28`。
 
 ### Binding 只决定下一步，不移动数据
 
@@ -70,7 +70,7 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 同一个 Agent 的不同聊天可以绑定不同 `CoreNode`，切换 `Binding` 不会移动 Agent，也不会移动其对话，见 `docs/core-node-space-binding-architecture.md:11`。
 `Binding` 改变不移动数据，见 `docs/core-node-space-binding-architecture.md:11`。
 一个 chat 的同一执行轮次只有一个节点可以推进，见 `docs/core-node-space-binding-architecture.md:3`。
-原节点离线时可把后续执行交给可达且有资格的成员，接管不自动续跑旧任务，见 `docs/core-node-space-binding-architecture.md:26`。
+原节点离线时可把后续执行交给可达且有资格的成员，接管不自动续跑旧任务，见 `docs/core-node-space-binding-architecture.md:34`。
 `effectiveBinding` 在目标不可达时只修改返回副本的 `nodeId`，不写回持久化 `Binding`，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:462`。
 `generation` 在比较写入成功后递增，见 `core/crates/persistence/store/src/CoreNodeBindingStore.rs:204`。
 因此该基线实现只支持本次选择本地执行，不能承诺持久化 `Binding` 已完成原子接管，见 `core/crates/node/runtime/src/CoreNodeRouter.rs:462`。
@@ -116,43 +116,43 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 - `generation` — 比较写入成功后 `generation` 递增，见 `core/crates/persistence/store/src/CoreNodeBindingStore.rs:204`
 - `Router` — 在当前 `Space` 中决定操作应发往哪里、是否允许转发，见 `docs/link-access-architecture.md:9`
 - 转发不能据此推断目的设备的系统能力已获授权，见 `docs/link-access-architecture.md:9`
-- `list_core_nodes` — 列出当前设备与设备空间内全部设备及可达性，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:816`
-- `switch_core` — 为另一台当前可达设备输出目标标记，目标不是可达的空间成员时失败，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:821`
-- 数据进度 — 目标本地副本须覆盖交接要求的写入才能恢复执行，见 `docs/core-node-space-binding-architecture.md:20`
+- `list_core_nodes` — 列出当前设备与设备空间内全部设备及可达性，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:817`
+- `switch_core` — 为另一台当前可达设备输出目标标记，目标不是可达的空间成员时失败，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:822`
+- 数据进度 — 目标本地副本须覆盖交接要求的写入才能恢复执行，见 `docs/core-node-space-binding-architecture.md:28`
 - `Host` — 节点本地能力的来源，见 `README.md:19`
 
 ## 调用链
 
-切换执行节点发生在工具调用已经完成、工具结果已经持久化、下一轮模型请求尚未发起的边界，见 `docs/core-node-space-binding-architecture.md:17`。完整流程：
+切换执行节点发生在工具调用已经完成、工具结果已经持久化、下一轮模型请求尚未发起的边界，见 `docs/core-node-space-binding-architecture.md:25`。完整流程：
 
-1. node-A 的模型产生 `switch_core` 目标标记，目标须是当前可达的设备空间成员，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:821`
-2. 运行时先为目标设备准备当前聊天的同步文件，文件不可用则中止切换并保留原设备，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:821`
+1. node-A 的模型产生 `switch_core` 目标标记，目标须是当前可达的设备空间成员，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:822`
+2. 运行时先为目标设备准备当前聊天的同步文件，文件不可用则中止切换并保留原设备，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:822`
 3. 以 `chatId` 为 key 比较写入 `Binding`，把执行者从当前节点换到目标节点，见 `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1209`
-4. 比较写入成功后执行代次递增，旧执行者观察到代次变化就不能再发起下一轮，见 `docs/core-node-space-binding-architecture.md:19`
-5. 目标取得新绑定时须等本地副本覆盖交接要求的写入，见 `docs/core-node-space-binding-architecture.md:20`
-6. 收到交接消息本身不能推进同步时钟，见 `docs/core-node-space-binding-architecture.md:20`
-7. 新绑定已生效而数据尚未就绪时，恢复失败必须显式可见，见 `docs/core-node-space-binding-architecture.md:22`
-8. 入口节点保持一条逻辑响应流，按新绑定接入下一段执行，见 `docs/core-node-space-binding-architecture.md:30`
-9. 实时结果由 Link 承载，离线后可恢复的事实由持久化同步保证，见 `docs/core-node-space-binding-architecture.md:30`
+4. 比较写入成功后执行代次递增，旧执行者观察到代次变化就不能再发起下一轮，见 `docs/core-node-space-binding-architecture.md:27`
+5. 目标取得新绑定时须等本地副本覆盖交接要求的写入，见 `docs/core-node-space-binding-architecture.md:28`
+6. 收到交接消息本身不能推进同步时钟，见 `docs/core-node-space-binding-architecture.md:28`
+7. 新绑定已生效而数据尚未就绪时，恢复失败必须显式可见，见 `docs/core-node-space-binding-architecture.md:30`
+8. 入口节点保持一条逻辑响应流，按新绑定接入下一段执行，见 `docs/core-node-space-binding-architecture.md:38`
+9. 实时结果由 Link 承载，离线后可恢复的事实由持久化同步保证，见 `docs/core-node-space-binding-architecture.md:38`
 10. 目标节点依据保存的上下文和任务事实继续工作，不搬迁正在运行的模型请求、终端进程或浏览器会话，见 `README.md:23`
 
 ## 来源
 
 - README.md（266 行）
 - README-zh.md（267 行）
-- docs/core-node-space-binding-architecture.md（42 行）
+- docs/core-node-space-binding-architecture.md（50 行）
 - docs/link-access-architecture.md（26 行）
 - apps/cli/src/cli/link.rs（341 行）
-- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4287 行）
+- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4302 行）
 - core/crates/foundation/model/src/ModelConfigData.rs（1084 行）
 - core/crates/persistence/store/src/PreferencesDataStore.rs（2949 行）
-- core/crates/node/runtime/src/CoreNodeRouter.rs（6178 行）
+- core/crates/node/runtime/src/CoreNodeRouter.rs（6216 行）
 - core/crates/node/runtime/src/RuntimeRemoteLinkService.rs（1600 行）
 - core/crates/node/runtime/src/peer/space_join.rs（1565 行）
 - core/crates/node/runtime/src/peer/sync_dispatch.rs（136 行）
 - core/crates/persistence/store/src/CoreNodeBindingStore.rs（464 行）
 - core/crates/persistence/store/src/CoreSpaceStore.rs（3137 行）
-- core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs（792 行）
-- core/crates/application/core/src/lib.rs（280 行）
+- core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs（798 行）
+- core/crates/application/core/src/lib.rs（302 行）
 - core/crates/application/core/README.md（28 行）
-- core/crates/provider/services/src/chat/config/SystemToolPrompts.rs（914 行）
+- core/crates/provider/services/src/chat/config/SystemToolPrompts.rs（915 行）
