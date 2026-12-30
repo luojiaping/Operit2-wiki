@@ -193,11 +193,11 @@
   },
   {
     "fact": "实时结果由 Link 承载，离线后可恢复的事实由持久化同步保证。",
-    "ref": "docs/core-node-space-binding-architecture.md:30"
+    "ref": "docs/core-node-space-binding-architecture.md:38"
   },
   {
     "fact": "目标须等到本地副本覆盖交接要求的写入再恢复执行，收到交接消息本身不能推进同步时钟。",
-    "ref": "docs/core-node-space-binding-architecture.md:20"
+    "ref": "docs/core-node-space-binding-architecture.md:28"
   },
   {
     "fact": "Router 在当前 Space 中决定操作应发往哪里、是否允许转发，不能据此推断目的设备的系统能力已获授权。",
@@ -213,7 +213,7 @@
   },
   {
     "fact": "上下文压缩与交接的两个条件无关，交接点位于工具结果持久化之后、下一轮请求开始之前。",
-    "ref": "docs/core-node-space-binding-architecture.md:17"
+    "ref": "docs/core-node-space-binding-architecture.md:25"
   },
   {
     "fact": "设备身份、配对 secret 和 Host 授权保持节点本地，Space 成员资格不授予其他节点直接读取本机文件或终端的能力",
@@ -237,7 +237,7 @@
   },
   {
     "fact": "原节点离线时可把后续执行交给可达且有资格的成员，接管不自动续跑旧任务。",
-    "ref": "docs/core-node-space-binding-architecture.md:26"
+    "ref": "docs/core-node-space-binding-architecture.md:34"
   },
   {
     "fact": "effectiveBinding 在绑定目标不可达时只修改返回副本的 nodeId，不写回持久化 Binding",

@@ -8,7 +8,7 @@ date: 2026-11-11
 
 ## 概述
 
-operit2 是 Operit2 的命令行应用，包名 `operit-cli`，版本是 2.0.0-rc.3（`apps/cli/Cargo.toml:3`）。
+operit2 是 Operit2 的命令行应用，包名 `operit-cli`，版本是 2.0.0-rc.4（`apps/cli/Cargo.toml:3`）。
 CLI 可执行文件名为 `operit2`（`apps/cli/Cargo.toml:13`）。
 无参数启动 operit2 进入 TUI（`apps/cli/src/lib.rs:85`）。
 operit2 rescue 把参数交给 `rescue` 的 `run`（`apps/cli/src/lib.rs:98`）。
@@ -16,14 +16,14 @@ operit2 cli 把参数交给 `cli` 的 `run_cli_root`（`apps/cli/src/lib.rs:103`
 operit2 daemon 是已弃用别名，把参数交给 `gateway` 的 `run_deprecated`（`apps/cli/src/lib.rs:109`）。
 operit2 tui 把参数交给 `tui` 的 `run_tui_command`（`apps/cli/src/lib.rs:112`）。
 operit2 install 与 operit2 uninstall 把参数交给 `cli` 的 `run_cli_root`（`apps/cli/src/lib.rs:115`）。
-CLI host 只在 Windows、Linux、macOS 上实现（`apps/cli/src/bootstrap.rs:48`）。
+CLI host 只在 Windows、Linux、macOS 上实现（`apps/cli/src/bootstrap.rs:49`）。
 CLI 不是瘦客户端：无 owner 时启动进程内短命 Core；有 owner 时复用 owner 的 Core（`apps/cli/src/cli/mod.rs:157`）（`apps/cli/src/core_proxy.rs:192`）。
-短命 CLI Core 在 owner 运行时关闭 Space 同步（`apps/cli/src/bootstrap.rs:205`）。
+短命 CLI Core 在 owner 运行时关闭 Space 同步（`apps/cli/src/bootstrap.rs:206`）。
 
 ## AI 速览
 
 - 核心符号：`local_cli_core` — 创建进程内本地 CLI Core（`apps/cli/src/core_proxy.rs:192`）。
-- 核心符号：`create_cli_core_application` — 启动 CLI 的 CoreApplication（`apps/cli/src/bootstrap.rs:195`）。
+- 核心符号：`create_cli_core_application` — 启动 CLI 的 CoreApplication（`apps/cli/src/bootstrap.rs:196`）。
 - 核心符号：`run_cli_root_inner` — 按首个参数分发 CLI 命令（`apps/cli/src/cli/mod.rs:113`）。
 - 核心符号：`run_link_command` — 分发 link 的子命令（`apps/cli/src/cli/link.rs:70`）。
 - 核心符号：`OwnerGuard` 的 `acquire` — 为一个身份抢占排他 Core 所有权锁（`apps/cli/src/gateway.rs:154`）。
@@ -41,16 +41,16 @@ CLI 不是瘦客户端：无 owner 时启动进程内短命 Core；有 owner 时
 `local_cli_core` 创建进程内本地 CLI Core（`apps/cli/src/core_proxy.rs:192`）。
 `CliCore` 的 proxy 是包着 `CliCoreBackend` 的 `GeneratedCoreProxy`，本地分支包 `SharedLocalCore`（`apps/cli/src/core_proxy.rs:197`）。
 `SharedLocalCore` 持有 `Arc<LocalCoreProxy>`（`apps/cli/src/core_proxy.rs:18`）。
-`create_cli_host_manager` 构造 CLI 的 `HostManager`（`apps/cli/src/bootstrap.rs:51`）。
-`create_cli_core_application` 启动 CLI 的 `CoreApplication`（`apps/cli/src/bootstrap.rs:195`）。
+`create_cli_host_manager` 构造 CLI 的 `HostManager`（`apps/cli/src/bootstrap.rs:52`）。
+`create_cli_core_application` 启动 CLI 的 `CoreApplication`（`apps/cli/src/bootstrap.rs:196`）。
 CLI 设备身份用 `LinkDeviceInfo` 的 `nativeCliOnHost` 构造（`apps/cli/src/bootstrap.rs:84`）。
-短命 CLI Core 在 owner 运行时关闭 Space 同步（`apps/cli/src/bootstrap.rs:205`）。
-带节点服务的 CLI Core 创建入口固定关闭 Space 同步（`apps/cli/src/bootstrap.rs:218`）。
+短命 CLI Core 在 owner 运行时关闭 Space 同步（`apps/cli/src/bootstrap.rs:206`）。
+带节点服务的 CLI Core 创建入口固定关闭 Space 同步（`apps/cli/src/bootstrap.rs:219`）。
 run_cli_root_inner 在启动自有 Core 之前先调用 `try_run_cli_command`（`apps/cli/src/cli/mod.rs:157`）。
 有 owner 时 CLI 命令经 `try_run_cli_command` 走 owner 的控制通道（`apps/cli/src/gateway.rs:1461`）。
 `route_supported` 把交互与本地命令排除在 owner 路由之外（`apps/cli/src/gateway.rs:1495`）。
 model codex-login 不走 owner 路由（`apps/cli/src/gateway.rs:1505`）。
-`OPERIT_CLI_CONFIG_DIR` 环境变量覆盖 CLI 配置目录（`apps/cli/src/bootstrap.rs:665`）。
+`OPERIT_CLI_CONFIG_DIR` 环境变量覆盖 CLI 配置目录（`apps/cli/src/bootstrap.rs:292`）。
 显式 CLI 配置下插件 SDK IPC 实例按身份隔离（`apps/cli/src/bootstrap.rs:106`）。
 
 ### 命令清单：33 个固有命令族加插件命令
@@ -125,15 +125,15 @@ link discover 通过 `discoverPeers` 发现对端（`core/crates/command/core/sr
 `rescue` 子命令包含 `describe`、`export`、`inspect`、`import`、`resume`（`apps/cli/src/rescue.rs:85`）。
 rescue import 替换在线数据时要求 `--confirm`（`apps/cli/src/rescue.rs:150`）。
 rescue resume 要求 `--confirm`（`apps/cli/src/rescue.rs:157`）。
-`rescue` 默认运行时根取自 `NativeRuntimeStorageHost` 的默认根（`apps/cli/src/bootstrap.rs:801`）。
+`rescue` 默认运行时根取自 `NativeRuntimeStorageHost` 的默认根（`apps/cli/src/bootstrap.rs:705`）。
 
 ### 聊天 shell 与 TUI
 
 聊天 shell 经 `CliCore` 代理运行（`apps/cli/src/chat_runtime.rs:43`）。
-shell 启动参数包含 `--chat`、`--resume`、`--source`、`--input`、`--update-current-version`（`apps/cli/src/chat_runtime.rs:357`）。
-交互 shell 支持 `/help`、`/exit`、`/switch`、`/resume` 等命令（`apps/cli/src/chat_runtime.rs:764`）。
-交互 shell 支持 `/attach`、`/send` 等命令（`apps/cli/src/chat_runtime.rs:770`）。
-shell 发送消息复用 chat send Core 命令并取回执（`apps/cli/src/chat_runtime.rs:788`）。
+shell 启动参数包含 `--chat`、`--resume`、`--source`、`--input`、`--update-current-version`（`apps/cli/src/chat_runtime.rs:354`）。
+交互 shell 支持 `/help`、`/exit`、`/switch`、`/resume` 等命令（`apps/cli/src/chat_runtime.rs:761`）。
+交互 shell 支持 `/attach`、`/send` 等命令（`apps/cli/src/chat_runtime.rs:767`）。
+shell 发送消息复用 chat send Core 命令并取回执（`apps/cli/src/chat_runtime.rs:785`）。
 `run_tui_command` 是 TUI 入口（`apps/cli/src/tui/mod.rs:93`）。
 TUI 启动时先确保 gateway 已启动，再以客户端接入 gateway 的 Core（`apps/cli/src/tui/mod.rs:119`）。
 TUI 不再绑定控制服务器，改为接入 gateway 的控制通道（`apps/cli/src/tui/mod.rs:120`）。
@@ -170,8 +170,8 @@ mcp_http_streaming.rs 包含流式响应与超时测试 `streamed_responses_and_
 - `operit2` — CLI 可执行文件名（`apps/cli/Cargo.toml:13`）。
 - `local_cli_core` — 创建进程内本地 CLI Core（`apps/cli/src/core_proxy.rs:192`）。
 - `SharedLocalCore` — 持有 `Arc<LocalCoreProxy>` 的共享本地 Core 包装（`apps/cli/src/core_proxy.rs:18`）。
-- `create_cli_core_application` — 启动 CLI 的 CoreApplication（`apps/cli/src/bootstrap.rs:195`）。
-- `create_cli_host_manager` — 构造 CLI 的 HostManager（`apps/cli/src/bootstrap.rs:51`）。
+- `create_cli_core_application` — 启动 CLI 的 CoreApplication（`apps/cli/src/bootstrap.rs:196`）。
+- `create_cli_host_manager` — 构造 CLI 的 HostManager（`apps/cli/src/bootstrap.rs:52`）。
 - `run_cli_root_inner` — 按首个参数分发 CLI 命令（`apps/cli/src/cli/mod.rs:113`）。
 - `CLI_COMMANDS` — 固有 CLI 命令族表，33 个（`apps/cli/src/cli/mod.rs:1628`）。
 - `read_cli_plugin_commands` — 通过 plugin commands --json 读取插件命令目录（`apps/cli/src/cli/mod.rs:1680`）。
@@ -190,7 +190,7 @@ mcp_http_streaming.rs 包含流式响应与超时测试 `streamed_responses_and_
 - `MdnsRegistration` 的 `register` — 注册 mDNS 服务（`apps/cli/src/mdns.rs:16`）。
 - `discover_devices` — 浏览 mDNS 服务发现设备（`apps/cli/src/mdns.rs:51`）。
 - `run_tui_command` — TUI 入口（`apps/cli/src/tui/mod.rs:93`）。
-- `parse_shell_args` — 解析 shell 启动参数（`apps/cli/src/chat_runtime.rs:356`）。
+- `parse_shell_args` — 解析 shell 启动参数（`apps/cli/src/chat_runtime.rs:353`）。
 - `stageArchiveUpload` — 以流式分块暂存待导入的归档（`apps/cli/src/cli/transfer.rs:444`）。
 - `WEB_APP_URL` — web 入口地址 `https://web.operit.app/`（`apps/cli/src/cli/web.rs:3`）。
 

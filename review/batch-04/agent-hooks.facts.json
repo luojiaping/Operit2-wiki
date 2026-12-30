@@ -172,24 +172,24 @@
     "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:192"
   },
   {
-    "fact": "11 种 `InputProcessingState` 映射为线名，如 idle、processing、executing_tool、summarizing、completed、error。",
+    "fact": "12 种 `InputProcessingState` 映射为线名，如 idle、processing、retrying、executing_tool、summarizing、completed、error。",
     "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:206"
   },
   {
     "fact": "`stateMessage` 只对带 message 字段的状态返回展示文本，其余返回 None。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:224"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:225"
   },
   {
     "fact": "`stateToolName` 只对 ExecutingTool、ToolProgress、ProcessingToolResult 三种状态返回工具名。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:239"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:241"
   },
   {
     "fact": "`stateProgress` 只对 ToolProgress 返回进度值。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:250"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:252"
   },
   {
     "fact": "`stateIsActive` 在 Idle、Completed、Error 时为 false，其余状态为 true。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:259"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgChatRuntimeHookBridge.rs:261"
   },
   {
     "fact": "注册时订阅包目录变更监听，目录变化时重同步遗留桥的注册。",
@@ -201,11 +201,11 @@
   },
   {
     "fact": "消息处理委托的 `dispatchToolPkgChatRuntimeStateChange` 把聊天执行状态变更交给聊天运行时桥。",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1255"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1276"
   },
   {
     "fact": "聊天执行状态更新的发布路径调用 `dispatchToolPkgChatRuntimeStateChange`。",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1291"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1312"
   },
   {
     "fact": "`TOOLPKG_EVENT_CHAT_RUNTIME` 的值是 toolpkg_chat_runtime。",
@@ -257,7 +257,7 @@
   },
   {
     "fact": "`runToolPkgMainHook` 是不限时的主 hook 入口。",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:4781"
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:4800"
   },
   {
     "fact": "摘要桥用 `ToolPkgPreHookTimeout::forStage` 按当前阶段取预算，偏好读取失败时直接返回错误。",
@@ -289,31 +289,31 @@
   },
   {
     "fact": "`parse_summary_hook_result` 把对象结果按字段名反序列化为 `SummaryHookMutation`。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:175"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:176"
   },
   {
     "fact": "字符串结果按阶段写入变更：`before_prepare_summary_prompt` 与 `before_send_to_model` 写 `summary_prompt`，`after_generate_summary` 写 `summary_result`。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:185"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:186"
   },
   {
     "fact": "结果为 None 或 null 时 `parse_summary_hook_result` 返回 None，不产生变更。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:175"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:176"
   },
   {
     "fact": "对象字段类型不对时，对象结果反序列化返回错误。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:181"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:182"
   },
   {
     "fact": "返回布尔、数组等其他类型时，摘要 hook 结果解析返回错误。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:192"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:193"
   },
   {
     "fact": "任一摘要 hook 改了内容就返回 `Some` 包裹的 `SummaryHookMutation`，否则返回 None。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:144"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:145"
   },
   {
     "fact": "ToolPkg 摘要 hook 上下文现含完整 `chatHistory` 与 `preparedHistory`，随每轮 hook 调用传入。",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:164"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:165"
   },
   {
     "fact": "`SummaryHookContext` 是摘要 hook 的上下文，含 `stage`、`chat_history`、`prepared_history`、`system_prompt`、`summary_prompt` 与 `summary_result`。",
@@ -369,10 +369,10 @@
   },
   {
     "fact": "`ToolPkgSummaryHookObjectResult` 是 JS 侧的摘要 hook 对象结果，含 `chatHistory`、`preparedHistory` 与 `systemPrompt`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1121"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1130"
   },
   {
     "fact": "JS 侧摘要 hook 对象结果还含 `summaryPrompt` 与 `summaryResult`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1127"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/toolpkg.rs:1136"
   }
 ]

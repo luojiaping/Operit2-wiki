@@ -1,6 +1,6 @@
 [
   {
-    "fact": "operit-cli 的版本是 2.0.0-rc.3",
+    "fact": "operit-cli 的版本是 2.0.0-rc.4",
     "ref": "apps/cli/Cargo.toml:3"
   },
   {
@@ -16,7 +16,7 @@
     "ref": "apps/cli/Cargo.toml:44"
   },
   {
-    "fact": "operit-cli 依赖 mdns-sd 0.12",
+    "fact": "operit-cli 依赖 mdns-sd 0.13.11",
     "ref": "apps/cli/Cargo.toml:32"
   },
   {
@@ -53,23 +53,23 @@
   },
   {
     "fact": "create_cli_core_application 启动 CLI 的 CoreApplication",
-    "ref": "apps/cli/src/bootstrap.rs:195"
+    "ref": "apps/cli/src/bootstrap.rs:196"
   },
   {
     "fact": "短命 CLI Core 在 owner 运行时关闭 Space 同步",
-    "ref": "apps/cli/src/bootstrap.rs:205"
+    "ref": "apps/cli/src/bootstrap.rs:206"
   },
   {
     "fact": "带节点服务的 CLI Core 创建入口固定关闭 Space 同步",
-    "ref": "apps/cli/src/bootstrap.rs:218"
+    "ref": "apps/cli/src/bootstrap.rs:219"
   },
   {
     "fact": "create_cli_host_manager 构造 CLI 的 HostManager",
-    "ref": "apps/cli/src/bootstrap.rs:51"
+    "ref": "apps/cli/src/bootstrap.rs:52"
   },
   {
     "fact": "CLI host 只在 Windows、Linux、macOS 上实现",
-    "ref": "apps/cli/src/bootstrap.rs:48"
+    "ref": "apps/cli/src/bootstrap.rs:49"
   },
   {
     "fact": "CLI 设备身份用 LinkDeviceInfo::nativeCliOnHost 构造",
@@ -77,7 +77,7 @@
   },
   {
     "fact": "OPERIT_CLI_CONFIG_DIR 环境变量覆盖 CLI 配置目录",
-    "ref": "apps/cli/src/bootstrap.rs:665"
+    "ref": "apps/cli/src/bootstrap.rs:292"
   },
   {
     "fact": "显式 CLI 配置下插件 SDK IPC 实例按身份隔离",
@@ -85,7 +85,7 @@
   },
   {
     "fact": "rescue 默认运行时根取自 NativeRuntimeStorageHost 的默认根",
-    "ref": "apps/cli/src/bootstrap.rs:801"
+    "ref": "apps/cli/src/bootstrap.rs:705"
   },
   {
     "fact": "local_cli_core 创建进程内本地 CLI Core",
@@ -337,19 +337,19 @@
   },
   {
     "fact": "shell 启动参数包含 --chat、--resume、--source、--input、--update-current-version",
-    "ref": "apps/cli/src/chat_runtime.rs:357"
+    "ref": "apps/cli/src/chat_runtime.rs:354"
   },
   {
     "fact": "交互 shell 支持 /help、/exit、/switch、/resume 等命令",
-    "ref": "apps/cli/src/chat_runtime.rs:764"
+    "ref": "apps/cli/src/chat_runtime.rs:761"
   },
   {
     "fact": "交互 shell 支持 /attach、/send 等命令",
-    "ref": "apps/cli/src/chat_runtime.rs:770"
+    "ref": "apps/cli/src/chat_runtime.rs:767"
   },
   {
     "fact": "shell 发送消息复用 chat send Core 命令并取回执",
-    "ref": "apps/cli/src/chat_runtime.rs:788"
+    "ref": "apps/cli/src/chat_runtime.rs:785"
   },
   {
     "fact": "run_tui_command 是 TUI 入口",

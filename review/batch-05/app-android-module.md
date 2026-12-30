@@ -138,8 +138,8 @@ Core 监听回环地址 127.0.0.1 的临时端口（`apps/android-module/src/Run
 运行中的模块拒绝修改 `runtimeRoot`、`workspaceRoot`、`activeIdentityId` 与 `confirmed`（`apps/android-module/src/Runtime.rs:410`）。
 Core 注册 SIGTERM 与 SIGINT 信号处理为 `terminate`（`apps/android-module/src/Runtime.rs:455`）。
 Core 就绪后状态为 ready，说明独立模块 Core 正在回环上监听（`apps/android-module/src/Runtime.rs:460`）。
-Core 由 LocalRuntimeTransport 的 `serve` 提供服务（`apps/android-module/src/Runtime.rs:464`）。
-Core 退出时调用 `application.shutdownNow()`（`apps/android-module/src/Runtime.rs:471`）。
+Core 由 LocalRuntimeTransport 的 `serve` 提供服务（`apps/android-module/src/Runtime.rs:465`）。
+Core 关闭由最后一个 bridge 引用负责，含剩余连接（`apps/android-module/src/Runtime.rs:464`）。
 `run` 退出时删除 `run/client.json`、客户端凭证与 `run/core.pid`（`apps/android-module/src/Runtime.rs:321`）。
 `private_dir` 创建权限 0o700 的私有目录并拒绝符号链接（`apps/android-module/src/Runtime.rs:136`）。
 `write_private` 以 0o600 临时文件加 rename 提交控制文件（`apps/android-module/src/Runtime.rs:148`）。
@@ -178,7 +178,7 @@ uninstall.sh 仅调用 operit-host-ctl stop 停止 Core（`apps/android-module/p
 - `ModuleEndpoint` — 客户端连接端点（`apps/android-module/src/Runtime.rs:390`）
 - PlatformRuntimeFactory 的 `startBridge` — Core 启动（`apps/android-module/src/Runtime.rs:376`）
 - `StartupMetadata::AndroidPrivileged` — 特权启动元数据（`apps/android-module/src/Runtime.rs:379`）
-- LocalRuntimeTransport 的 `serve` — Core 服务循环（`apps/android-module/src/Runtime.rs:464`）
+- LocalRuntimeTransport 的 `serve` — Core 服务循环（`apps/android-module/src/Runtime.rs:465`）
 - `APP_MARKER` — APK 模块标记（`apps/android-module/build.py:27`）
 - `APP_JNI` — 模块 JNI 入口名常量（`apps/android-module/build.py:29`）
 - `DEFAULT_OUTPUT` — 默认构建输出目录（`apps/android-module/build.py:23`）

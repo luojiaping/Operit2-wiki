@@ -13,7 +13,7 @@
   },
   {
     "fact": "THEME_TEMPLATE_SCHEMA 与 THEME_SCHEMA_V1 两个常量分别内嵌 theme-template.schema.json 与 theme-v1.schema.json 的内容。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:42"
+    "ref": "core/crates/plugin/theme/src/lib.rs:43"
   },
   {
     "fact": "theme_schema_v1 以 OnceLock 只加载一次 THEME_SCHEMA_V1。",
@@ -21,183 +21,183 @@
   },
   {
     "fact": "压缩包上限 MAX_ARCHIVE_BYTES 为 64 MiB，展开后总量上限 MAX_EXPANDED_BYTES 为 128 MiB。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:44"
+    "ref": "core/crates/plugin/theme/src/lib.rs:45"
   },
   {
     "fact": "清单上限 MAX_MANIFEST_BYTES 为 64 KiB，theme.json 上限 MAX_THEME_BYTES 为 256 KiB。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:46"
+    "ref": "core/crates/plugin/theme/src/lib.rs:47"
   },
   {
     "fact": "模板资源数上限 MAX_RESOURCES 为 24，字体数上限 MAX_FONTS 为 3。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:48"
+    "ref": "core/crates/plugin/theme/src/lib.rs:49"
   },
   {
     "fact": "图片上限 MAX_IMAGE_BYTES 为 16 MiB，SVG 上限 MAX_SVG_BYTES 为 1 MiB，字体上限 MAX_FONT_BYTES 为 32 MiB，许可证上限 MAX_LICENSE_BYTES 为 128 KiB，预览图上限 MAX_PREVIEW_BYTES 为 4 MiB。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:50"
+    "ref": "core/crates/plugin/theme/src/lib.rs:51"
   },
   {
     "fact": "图片边长上限 MAX_IMAGE_DIMENSION 为 4096，单图像素上限 MAX_IMAGE_PIXELS 为 16,777,216，总像素上限 MAX_TOTAL_IMAGE_PIXELS 为 64,000,000。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:55"
+    "ref": "core/crates/plugin/theme/src/lib.rs:56"
   },
   {
     "fact": "预览尺寸 PREVIEW_WIDTH 为 1280，PREVIEW_HEIGHT 为 800。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:58"
+    "ref": "core/crates/plugin/theme/src/lib.rs:59"
   },
   {
     "fact": "字体表上限 MAX_FONT_TABLES 为 64，字形上限 MAX_FONT_GLYPHS 为 65,535。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:60"
+    "ref": "core/crates/plugin/theme/src/lib.rs:61"
   },
   {
     "fact": "校验器内存上限 MAX_VALIDATOR_MEMORY_BYTES 为 512 MiB，任务时限 MAX_VALIDATOR_TASK_MILLIS 为 15,000 毫秒。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:62"
+    "ref": "core/crates/plugin/theme/src/lib.rs:63"
   },
   {
     "fact": "ThemeTemplateMetadata 含 theme_id、package_id、template_id、path、preview、version，并以 deny_unknown_fields 拒绝未知字段。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:70"
+    "ref": "core/crates/plugin/theme/src/lib.rs:71"
   },
   {
     "fact": "模板元数据另含 display_name、author、license、files，description 为可选字段。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:76"
+    "ref": "core/crates/plugin/theme/src/lib.rs:77"
   },
   {
     "fact": "Author 只有 name 一个字段。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:84"
+    "ref": "core/crates/plugin/theme/src/lib.rs:85"
   },
   {
     "fact": "ManifestFile 只有 path 与 media_type 两个字段。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:90"
+    "ref": "core/crates/plugin/theme/src/lib.rs:91"
   },
   {
     "fact": "ThemeSpecV1::as_json 返回校验过的视觉定义。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:102"
+    "ref": "core/crates/plugin/theme/src/lib.rs:103"
   },
   {
     "fact": "canonical_bytes 是 v1 规范表示：对象键排序、紧凑 UTF-8 JSON，整数视觉 token 以整数表示（含 -0）。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:108"
+    "ref": "core/crates/plugin/theme/src/lib.rs:109"
   },
   {
     "fact": "sha256 对规范字节做 SHA-256 摘要。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:116"
+    "ref": "core/crates/plugin/theme/src/lib.rs:117"
   },
   {
     "fact": "asset_paths 收集 12 条 JSON 指针指向的资源引用。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:126"
+    "ref": "core/crates/plugin/theme/src/lib.rs:122"
   },
   {
     "fact": "只有以 assets/ 开头的引用会被保留。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:138"
+    "ref": "core/crates/plugin/theme/src/lib.rs:139"
   },
   {
     "fact": "ContractCheckedTheme 只检查契约与文件集合，不得用作媒体安全凭证、安装收据、官方徽章或 ZIP 校验证据。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:144"
+    "ref": "core/crates/plugin/theme/src/lib.rs:145"
   },
   {
     "fact": "ValidatedThemeTemplate 含 archive_sha256、archive_bytes、expanded_bytes、manifest、theme、files、media、receipt。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:160"
+    "ref": "core/crates/plugin/theme/src/lib.rs:161"
   },
   {
     "fact": "ThemeValidationReceipt 含 validator_version、theme_id、archive_sha256、archive_bytes、expanded_bytes、manifest_sha256、theme_sha256、files、media、trust。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:176"
+    "ref": "core/crates/plugin/theme/src/lib.rs:177"
   },
   {
     "fact": "ThemeTemplateTrust 只有 Untrusted 一个变体，字节与结构校验不断言发布者身份与策展。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:188"
+    "ref": "core/crates/plugin/theme/src/lib.rs:189"
   },
   {
     "fact": "ThemeFileValidation 含 path、bytes、sha256。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:194"
+    "ref": "core/crates/plugin/theme/src/lib.rs:195"
   },
   {
     "fact": "file_bytes 只返回收据已覆盖路径的字节。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:231"
+    "ref": "core/crates/plugin/theme/src/lib.rs:232"
   },
   {
     "fact": "sha256_hex 计算资源精确字节的小写 SHA-256 摘要。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:252"
+    "ref": "core/crates/plugin/theme/src/lib.rs:253"
   },
   {
     "fact": "check_template_metadata 拒绝重复的模板资源路径。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:267"
+    "ref": "core/crates/plugin/theme/src/lib.rs:264"
   },
   {
     "fact": "声明的 media_type 必须与路径推导出的媒体类型一致，否则报 contract 错误。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:275"
+    "ref": "core/crates/plugin/theme/src/lib.rs:276"
   },
   {
     "fact": "资源超 24 或字体超 3 时报 template exceeds resource budget。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:286"
+    "ref": "core/crates/plugin/theme/src/lib.rs:287"
   },
   {
     "fact": "模板必须包含 theme.json 与 preview.png，缺失即报 required template resource is missing。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:293"
+    "ref": "core/crates/plugin/theme/src/lib.rs:294"
   },
   {
     "fact": "parse_theme 要求包内含完整展开的视觉状态，缺失 token 即拒绝，即使草稿编辑器对该 token 有 schema 默认值。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:301"
+    "ref": "core/crates/plugin/theme/src/lib.rs:302"
   },
   {
     "fact": "parse_theme 以 MAX_THEME_BYTES 解析 theme.json，再做严格 schema 校验、规范化与视觉关系检查。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:303"
+    "ref": "core/crates/plugin/theme/src/lib.rs:304"
   },
   {
     "fact": "validate_palette 用同一套完整颜色契约校验持久化调色板。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:312"
+    "ref": "core/crates/plugin/theme/src/lib.rs:313"
   },
   {
     "fact": "normalize_draft 是唯一为省略的作者 token 补版本化默认值的地方，显式非法值、未知字段与坏资源路径仍是错误。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:318"
+    "ref": "core/crates/plugin/theme/src/lib.rs:319"
   },
   {
     "fact": "气泡图 slice 的 end 必须至少比 start 大 0.01，否则报 contract 错误。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:382"
+    "ref": "core/crates/plugin/theme/src/lib.rs:383"
   },
   {
     "fact": "声明的模板文件必须存在、非空且不超单文件上限，展开总量超 MAX_EXPANDED_BYTES 即报错。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:410"
+    "ref": "core/crates/plugin/theme/src/lib.rs:411"
   },
   {
     "fact": "文本资源必须为 UTF-8。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:415"
+    "ref": "core/crates/plugin/theme/src/lib.rs:416"
   },
   {
     "fact": "theme.json 引用的资源必须与模板声明的资源完全一致。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:426"
+    "ref": "core/crates/plugin/theme/src/lib.rs:427"
   },
   {
     "fact": "ThemeValidationReceipt 的 validator_version 为 1。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:450"
+    "ref": "core/crates/plugin/theme/src/lib.rs:451"
   },
   {
     "fact": "收据的 trust 恒为 ThemeTemplateTrust::Untrusted。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:468"
+    "ref": "core/crates/plugin/theme/src/lib.rs:469"
   },
   {
     "fact": "validate_theme_resource_path 逐字拒绝路径，不做规范化、清理或磁盘解析，唯一例外是 .operit/market-install.seal。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:484"
+    "ref": "core/crates/plugin/theme/src/lib.rs:485"
   },
   {
     "fact": "资源路径限 128 字符、最多 4 段，且须通过 is_ascii 检查，超限报 path exceeds v1 naming budget。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:488"
+    "ref": "core/crates/plugin/theme/src/lib.rs:489"
   },
   {
     "fact": "路径组件不许为空、.、.. 或以点结尾，只允许小写字母、数字、_、-、.。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:495"
+    "ref": "core/crates/plugin/theme/src/lib.rs:496"
   },
   {
     "fact": "Windows 保留名 con、prn、aux、nul、com1–com9、lpt1–lpt9 命中任意路径组件的主干即拒绝，例如 assets/images/con.png、assets/fonts/nul.ttf 均被拒绝（路径首段是 assets）；该检查没有平台条件，在所有 Host 上执行。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:506"
+    "ref": "core/crates/plugin/theme/src/lib.rs:507"
   },
   {
     "fact": "路径拼写必须命中白名单正则，否则报 unregistered path spelling。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:520"
+    "ref": "core/crates/plugin/theme/src/lib.rs:521"
   },
   {
     "fact": "metadata_for_path 按路径返回媒体类型与字节上限，theme.json 为 application/json 且上限 256 KiB。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:533"
+    "ref": "core/crates/plugin/theme/src/lib.rs:534"
   },
   {
     "fact": "完整性错误码为 theme-package-integrity-invalid，阶段为 ValidationStage::Integrity。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:559"
+    "ref": "core/crates/plugin/theme/src/lib.rs:560"
   },
   {
     "fact": "theme v1 schema 遵循 JSON Schema draft 2020-12，$id 为 urn:operit2:theme-visual:1。",
@@ -393,7 +393,7 @@
   },
   {
     "fact": "lib.rs 的 use 列表只含 regex、serde、serde_json、sha2 与标准库集合、OnceLock，无文件系统与 Host 导入。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:37"
+    "ref": "core/crates/plugin/theme/src/lib.rs:38"
   },
   {
     "fact": "lib.rs 的模块列表为 error、export、json、media、preview、schema、toolpkg，无 origin-policy 与 attestation 模块。",
@@ -401,10 +401,10 @@
   },
   {
     "fact": "收据的 files 逐项记录已校验清单中每个文件的路径、字节数与 SHA-256。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:461"
+    "ref": "core/crates/plugin/theme/src/lib.rs:462"
   },
   {
     "fact": "代码注释说明，核实的信任由 origin-policy 与 attestation 层另行提供。",
-    "ref": "core/crates/plugin/theme/src/lib.rs:185"
+    "ref": "core/crates/plugin/theme/src/lib.rs:186"
   }
 ]

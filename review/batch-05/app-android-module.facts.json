@@ -417,10 +417,10 @@
   },
   {
     "fact": "Core 由 LocalRuntimeTransport 的 serve 提供服务",
-    "ref": "apps/android-module/src/Runtime.rs:464"
+    "ref": "apps/android-module/src/Runtime.rs:465"
   },
   {
-    "fact": "Core 退出时调用 application.shutdownNow()",
-    "ref": "apps/android-module/src/Runtime.rs:471"
+    "fact": "Core 关闭由最后一个 bridge 引用负责，含剩余连接",
+    "ref": "apps/android-module/src/Runtime.rs:464"
   }
 ]

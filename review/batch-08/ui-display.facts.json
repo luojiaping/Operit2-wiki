@@ -57,15 +57,15 @@
   },
   {
     "fact": "插件工具的 `display` 是 `PackageTool` 的可选字段，类型为 `Option<ToolDisplayDeclaration>`。",
-    "ref": "core/crates/plugin/sdk/src/package.rs:127"
+    "ref": "core/crates/plugin/sdk/src/package.rs:130"
   },
   {
     "fact": "条件状态 `ToolPackageState` 的工具列表是 `Vec<PackageTool>`。",
-    "ref": "core/crates/plugin/sdk/src/package.rs:120"
+    "ref": "core/crates/plugin/sdk/src/package.rs:123"
   },
   {
     "fact": "条件状态工具与普通工具共用同一 `display` 声明格式。",
-    "ref": "core/crates/plugin/sdk/src/package.rs:125"
+    "ref": "core/crates/plugin/sdk/src/package.rs:128"
   },
   {
     "fact": "客户端解析 `label` 时依次选择完整语言标签、语言代码、`default`、`en`、首个声明文本。",
@@ -73,7 +73,7 @@
   },
   {
     "fact": "没有声明文本时显示原始工具名。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:491"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:482"
   },
   {
     "fact": "`resultRenderer` 缺省或未知值时，Flutter 侧回退为通用文本视图 `ToolResultRenderer.text`。",
@@ -109,7 +109,7 @@
   },
   {
     "fact": "没有 `display` 的工具使用通用展示。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:491"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:482"
   },
   {
     "fact": "非法的 `display` 声明使元数据加载返回错误，不会静默丢弃对应工具。",
@@ -137,11 +137,11 @@
   },
   {
     "fact": "`proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:941"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:929"
   },
   {
     "fact": "proxy / package_proxy 的目标尚未完整到达时使用通用展示；package_proxy 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:513"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:581"
   },
   {
     "fact": "展示声明和结果载荷分别保存在消息部件属性的 `display`、`result_data` 中。",
@@ -205,11 +205,11 @@
   },
   {
     "fact": "`requiresNativeApplicationZoom` 的默认值为 `false`。",
-    "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:434"
+    "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:463"
   },
   {
     "fact": "需要原生内容缩放的后端返回 `true` 并实现 `setApplicationZoomFactor`，复合平台视图保持默认。",
-    "ref": "apps/flutter/thirdparty/webview_all_linux/lib/src/linux_webview_controller.dart:817"
+    "ref": "apps/flutter/thirdparty/webview_all_linux/lib/src/linux_webview_controller.dart:831"
   },
   {
     "fact": "`build` 在 `requiresNativeApplicationZoom` 为真时包一层 `_NativeZoomWebViewViewport`，否则直接返回原生视图。",
@@ -237,7 +237,7 @@
   },
   {
     "fact": "Linux 的 WebKitGTK 后端使用未缩放原生视口加原生内容缩放，页面缩放走 WebKitGTK zoom level。",
-    "ref": "apps/flutter/thirdparty/webview_all_linux/lib/src/linux_webview_controller.dart:817"
+    "ref": "apps/flutter/thirdparty/webview_all_linux/lib/src/linux_webview_controller.dart:831"
   },
   {
     "fact": "iOS 的 WKWebView 后端使用 Flutter/UIKit 复合，页面缩放走 WKWebView pageZoom。",
@@ -245,11 +245,11 @@
   },
   {
     "fact": "Android 的 WebView 后端使用 Flutter 平台视图复合，页面缩放走既有 WebView zoom API。",
-    "ref": "apps/flutter/thirdparty/webview_flutter_android/lib/src/android_webview_controller.dart:743"
+    "ref": "apps/flutter/thirdparty/webview_flutter_android/lib/src/android_webview_controller.dart:767"
   },
   {
     "fact": "Windows 的 WebView2 后端使用 Flutter/原生复合，页面缩放走 WebView2 zoom factor，指针转发使用 Flutter 本地坐标。",
-    "ref": "apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_controller.dart:1219"
+    "ref": "apps/flutter/thirdparty/webview_all_windows/lib/src/windows_webview_controller.dart:1276"
   },
   {
     "fact": "OHOS 的 ArkWeb 后端使用 Flutter/OHOS 平台视图复合，页面缩放走主帧 CSS zoom 的每引擎桥接。",
@@ -269,7 +269,7 @@
   },
   {
     "fact": "复合后端保留应用绘制缩放，把应用因子再发给页面 API 会使内容缩放两次，因此其 capability flag 保持 `false`。",
-    "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:434"
+    "ref": "apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/platform_webview_controller.dart:463"
   },
   {
     "fact": "iframe 页面缩放实现不检查嵌入文档，支持跨域内容与禁用 JavaScript。",
@@ -293,15 +293,15 @@
   },
   {
     "fact": "OHOS 控制器用 `NativeWebViewZoom` 只发页面缩放，因为平台视图已复合应用绘制缩放，再乘应用缩放会翻倍。",
-    "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1127"
+    "ref": "apps/flutter/thirdparty/webview_all_ohos/lib/src/ohos_webview_controller.dart:1140"
   },
   {
     "fact": "Windows 上引擎所有的 composition visual 直接赋给浏览器控制器，原生浏览器显示不经 Flutter Texture 或连续截屏。",
-    "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.cc:329"
+    "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.cc:328"
   },
   {
     "fact": "Windows 后端存储使用预乘 alpha 的 DXGI swapchain。",
-    "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.cc:329"
+    "ref": "apps/flutter/thirdparty/webview_all_windows/windows/src/webview/surface_capture.cc:89"
   },
   {
     "fact": "DirectComposition 用 AddVisual(visual, FALSE, nullptr) 按 Flutter 由后向前的绘制顺序追加图层。",

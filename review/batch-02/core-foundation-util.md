@@ -42,35 +42,35 @@ date: 2026-11-11
 - 版本是 2.0.0-preview.17（core/crates/foundation/util/Cargo.toml:3）。
 - operit-util 依赖 `operit-host-api`，路径指向 `../host-api`（core/crates/foundation/util/Cargo.toml:23）
 - 宿主能力边界见 [[core-foundation|基础层——共享契约与数据模型]]。
-- `ChatUtils` 的声明带 `#[cfg(feature = "full")]` 门（core/crates/foundation/util/src/lib.rs:10）。
-- `DocumentConversionUtil` 的声明带 `#[cfg(feature = "full")]` 门（core/crates/foundation/util/src/lib.rs:14）。
-- `TokenCacheManager` 的声明带 `#[cfg(feature = "full")]` 门（core/crates/foundation/util/src/lib.rs:48）。
+- `ChatUtils` 的声明带 `#[cfg(feature = "full")]` 门（core/crates/foundation/util/src/lib.rs:11）。
+- `DocumentConversionUtil` 的声明带 `#[cfg(feature = "full")]` 门（core/crates/foundation/util/src/lib.rs:15）。
+- `TokenCacheManager` 的声明带 `#[cfg(feature = "full")]` 门（core/crates/foundation/util/src/lib.rs:50）。
 - Cargo.toml 的 `default` 特性包含 `full`（core/crates/foundation/util/Cargo.toml:13）
 - `full` 特性拉入 `lopdf`、`regex`、`zip` 三个可选依赖（core/crates/foundation/util/Cargo.toml:16）。
 - `flate2` 不再是可选依赖，是直接依赖（core/crates/foundation/util/Cargo.toml:26）。
 - `regex` 是可选依赖（core/crates/foundation/util/Cargo.toml:32）。
 - `zip` 是可选依赖（core/crates/foundation/util/Cargo.toml:37）。
 - 三个门控模块随默认构建编译，因为 `default` 包含 `full`（core/crates/foundation/util/Cargo.toml:13）。
-- `UpdateHttp` 是内部的私有模块，不对外公开（core/crates/foundation/util/src/lib.rs:20）。
+- `UpdateHttp` 是内部的私有模块，不对外公开（core/crates/foundation/util/src/lib.rs:21）。
 
 ### 子能力清点
 
-- 日志：`AppLogger`、`ChainLogger`（core/crates/foundation/util/src/lib.rs:5）。
-- 资产复制：`AssetCopyUtils`（core/crates/foundation/util/src/lib.rs:7）。
-- 文本分段：`TextSegmenter`（core/crates/foundation/util/src/lib.rs:47）。
+- 日志：`AppLogger`、`ChainLogger`（core/crates/foundation/util/src/lib.rs:6）。
+- 资产复制：`AssetCopyUtils`（core/crates/foundation/util/src/lib.rs:8）。
+- 文本分段：`TextSegmenter`（core/crates/foundation/util/src/lib.rs:49）。
 - 平台路径：`AndroidUserPathUtils`、`AnrMonitor`（core/crates/foundation/util/src/lib.rs:1 core/crates/foundation/util/src/lib.rs:4）。
-- 聊天标记：`ChatMarkupRegex`（core/crates/foundation/util/src/lib.rs:9）。
-- 颜色与崩溃：`ColorQrCodeUtil`、`CrashRecoveryState`（core/crates/foundation/util/src/lib.rs:12）。
-- 音视频与文件：`FFmpegUtil`、`FileUtils`、`GithubReleaseUtil`（core/crates/foundation/util/src/lib.rs:16）。
-- 异常与解析：`GlobalExceptionHandler`、`HtmlParserUtil`、`HttpMultiPartDownloader`（core/crates/foundation/util/src/lib.rs:22）。
-- 图像与序列化：`ImageBitmapLimiter`、`ImagePoolManager`、`IntRangeSerializer`、`LocalDateTimeSerializer`（core/crates/foundation/util/src/lib.rs:25）。
-- 区域与渲染：`LocaleUtils`、`LocationUtils`、`MarkdownRenderStream`（core/crates/foundation/util/src/lib.rs:29）。
-- 媒体池：`MediaBase64Limiter`、`MediaLinkBuilder`、`MediaPoolManager`、`MediaRegistration`（core/crates/foundation/util/src/lib.rs:32）。
-- 网络与路径：`NetworkUtils`、`OCRUtils`、`OperitPaths`（core/crates/foundation/util/src/lib.rs:36）。
-- 存储布局：`PortProcessKiller`、`PluginStoragePaths`、`RuntimeStoreRoot` 是公开模块，`RuntimeStorageLayout` 改为从 operit_host_api 重导出（core/crates/foundation/util/src/lib.rs:39）。
-- 转换与解析：`SerializationSetup`、`SkillRepoZipPoolManager`、`StructuredAssistantContentParser`（core/crates/foundation/util/src/lib.rs:44）。
-- 语音与消息：`TtsCleaner`、`TtsSegmenter`、`UriSerializer`、`WaifuMessageProcessor`（core/crates/foundation/util/src/lib.rs:50）。
-- 子树：`exceptions`、`stream`、`streamnative`（core/crates/foundation/util/src/lib.rs:54）。
+- 聊天标记：`ChatMarkupRegex`（core/crates/foundation/util/src/lib.rs:10）。
+- 颜色与崩溃：`ColorQrCodeUtil`、`CrashRecoveryState`（core/crates/foundation/util/src/lib.rs:13）。
+- 音视频与文件：`FFmpegUtil`、`FileUtils`、`GithubReleaseUtil`（core/crates/foundation/util/src/lib.rs:17）。
+- 异常与解析：`GlobalExceptionHandler`、`HtmlParserUtil`、`HttpMultiPartDownloader`（core/crates/foundation/util/src/lib.rs:23）。
+- 图像与序列化：`ImageBitmapLimiter`、`ImagePoolManager`、`IntRangeSerializer`、`LocalDateTimeSerializer`（core/crates/foundation/util/src/lib.rs:26）。
+- 区域与渲染：`LocaleUtils`、`LocationUtils`、`MarkdownRenderStream`（core/crates/foundation/util/src/lib.rs:31）。
+- 媒体池：`MediaBase64Limiter`、`MediaLinkBuilder`、`MediaPoolManager`、`MediaRegistration`（core/crates/foundation/util/src/lib.rs:34）。
+- 网络与路径：`NetworkUtils`、`OCRUtils`、`OperitPaths`（core/crates/foundation/util/src/lib.rs:38）。
+- 存储布局：`PortProcessKiller`、`PluginStoragePaths`、`RuntimeStoreRoot` 是公开模块，`RuntimeStorageLayout` 改为从 operit_host_api 重导出（core/crates/foundation/util/src/lib.rs:41）。
+- 转换与解析：`SerializationSetup`、`SkillRepoZipPoolManager`、`StructuredAssistantContentParser`（core/crates/foundation/util/src/lib.rs:46）。
+- 语音与消息：`TtsCleaner`、`TtsSegmenter`、`UriSerializer`、`WaifuMessageProcessor`（core/crates/foundation/util/src/lib.rs:52）。
+- 子树：`exceptions`、`stream`、`streamnative`（core/crates/foundation/util/src/lib.rs:56）。
 - stream 子树包含 `HotStream`、`ReverseStream`、`RevisableTextStream` 与 `Stream`（core/crates/foundation/util/src/stream/mod.rs:1）
 - stream 子树包含 `StreamBuilders`、`StreamGroup`、`StreamKmpGraph`、`StreamKmpMatchResult` 与 `StreamOperators`（core/crates/foundation/util/src/stream/mod.rs:5）
 - stream 子树包含 `StringExtensions`、`TextStreamRevisionTracker` 与 `plugins`（core/crates/foundation/util/src/stream/mod.rs:10）

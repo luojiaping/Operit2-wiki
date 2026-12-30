@@ -61,7 +61,7 @@
 },
 {
 "fact": "聊天工作区中使用「选择本机文件夹」时，Android 打开系统 SAF 文档树选择器",
-"ref": "apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:411"
+"ref": "apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:414"
 },
 {
 "fact": "Android 文档树挂载形如 /virtual/android/documents/{mount-id}/，其下文件如 /virtual/android/documents/{mount-id}/src/main.py",
@@ -97,15 +97,15 @@
 },
 {
 "fact": "`/virtual/android/root` 是路径映射，不是提权或内核挂载",
-"ref": "hosts/android/src/terminal.rs:2847"
+"ref": "hosts/android/src/terminal.rs:2887"
 },
 {
 "fact": "经 `/virtual/android/root` 的访问仍受 Android 的 UID、SELinux 与已有权限限制",
-"ref": "hosts/android/src/terminal.rs:2847"
+"ref": "hosts/android/src/terminal.rs:2887"
 },
 {
 "fact": "访问 Termux 私有目录应使用其授权的 SAF 文档树，不能靠 `/virtual/android/root` 绕过权限",
-"ref": "hosts/android/src/terminal.rs:2847"
+"ref": "hosts/android/src/terminal.rs:2887"
 },
 {
 "fact": "通用挂载目录记录 `namespace`、`backend`、`root`、`name` 与稳定 ID",
@@ -133,11 +133,11 @@
 },
 {
 "fact": "桌面工作区文件夹选择也通过该注册接口建立原生目录挂载，保留既有 macOS 安全作用域选择流程",
-"ref": "apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:211"
+"ref": "apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:214"
 },
 {
 "fact": "Android 启动/设置中的应用存储根目录仍要求原生路径，不使用 SAF 工作区选择器",
-"ref": "apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:306"
+"ref": "apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart:309"
 },
 {
 "fact": "终端在执行设备校验工作区归属后，将本机 VFS 地址及后端定位符交给选定终端的 `mountWorkingDirectory` Host 契约；Android document 挂载保留 /virtual/android/documents/{mount-id} 及 /mnt 别名，所有提供者统一通过 SAF 操作桥接，不解析 URI、卷 ID 或原生目录",
@@ -153,7 +153,7 @@
 },
 {
 "fact": "业务文件操作使用 `VisualFileSystem`",
-"ref": "core/crates/proxy/local/src/lib.rs:297"
+"ref": "core/crates/proxy/local/src/lib.rs:298"
 },
 {
 "fact": "上传、网页结果、归档导入与包校验不得把调用方提供的路径直接交给 `FileSystemHost`",

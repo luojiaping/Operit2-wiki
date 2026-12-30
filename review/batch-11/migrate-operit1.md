@@ -13,7 +13,7 @@ date: 2026-11-11
 - 活动进程与实时会话留在原节点，有备份不等于全部运行时状态已能无缝迁移。`README.md:91`
 - Operit2 处于 Preview 阶段，底层结构、数据格式、插件契约与跨设备工作流仍会发生 breaking change。`README.md:15`
 - 详细的 Operit1→Operit2 FAQ 在 Operit-wiki 附录草稿里，本页不重写，只写 CLI 入口与边界。wiki-drafts/appendix-operit1-to-operit2-faq.md:2
-- 导入器的结构细节见 [[core-runtime-data|Runtime——数据与插件宿主]]。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:360`
+- 导入器的结构细节见 [[core-runtime-data|Runtime——数据与插件宿主]]。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:417`
 
 ## AI 速览
 
@@ -25,7 +25,7 @@ date: 2026-11-11
 - `Operit1RoomSchemaVersion` — 源 schema 枚举，含 `V10`、`V20`、`V21` 三个变体，目标 SQLite 迁移属于 store 层。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:9`
 - `exportToBackupDir` — Operit1 侧导出快照的入口。（一代）app/src/main/java/com/ai/assistance/operit/data/backup/RawSnapshotBackupManager.kt:105
 - 主入口函数：`import_operit1_snapshot`。`apps/cli/src/cli/transfer.rs:410`
-- 数据流向：Operit1 快照包 → 预检 → 所选部分（模型配置、语音、偏好、文件、角色和记忆、聊天、统计）→ Operit2 运行时存储。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:430`
+- 数据流向：Operit1 快照包 → 预检 → 所选部分（模型配置、语音、偏好、文件、角色和记忆、聊天、统计）→ Operit2 运行时存储。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:492`
 
 ## 核心机制
 
@@ -57,20 +57,20 @@ date: 2026-11-11
 
 ### 哪些数据能带过来、哪些不能
 
-- 导入先执行 `importAllModelConfigsFromParsed`，迁移模型配置。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:444`
-- 导入随后执行 `importSpeechPreferences`，导入语音偏好。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:445`
-- 导入随后执行 `importDataStorePreferences`，导入 DataStore 偏好。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:447`
-- 导入随后执行 `importSnapshotFiles`，复制快照文件。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:449`
-- 导入随后执行 `importCharactersAndMemory` 导入角色和记忆，再执行 `importChatDatabase` 导入聊天数据库。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:466`
-- 导入最后执行 `importTokenStatistics`，导入 token 统计。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:470`
+- 导入先执行 `importAllModelConfigsFromParsed`，迁移模型配置。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:508`
+- 导入随后执行 `importSpeechPreferences`，导入语音偏好。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:509`
+- 导入随后执行 `importDataStorePreferences`，导入 DataStore 偏好。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:511`
+- 导入随后执行 `importSnapshotFiles`，复制快照文件。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:513`
+- 导入随后执行 `importCharactersAndMemory` 导入角色和记忆，再执行 `importChatDatabase` 导入聊天数据库。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:520` `core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:526`
+- 导入最后执行 `importTokenStatistics`，导入 token 统计。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:531`
 - 源 schema 以 `Operit1RoomSchemaVersion` 枚举区分，含 `V10`、`V20`、`V21` 三个变体。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:9`
 - 导入时先由 `prepareOperit1RoomImport` 校验源 schema，目标 SQLite 迁移属于 store 层，不再由该层按源版本选择。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:16`
-- Room V10、V20 与 V21 统一走 `readOperit1ChatMetadata` 读工作区与聊天头、`streamOperit1Messages` 按源 schema 流式读消息（承接已删除的 buildChatArchiveFromOperit1RoomV10Database 与 buildChatArchiveFromOperit1RoomV20Database 分版本构建；`buildChatArchiveFromOperit1Database` 现仅测试用）。`core/crates/runtime/application/src/data/backup/operit1/Operit1ChatMigration.rs:26` `core/crates/runtime/application/src/data/backup/operit1/Operit1ChatMigration.rs:241` `core/crates/runtime/application/src/data/backup/operit1/Operit1ChatMigration.rs:4`
+- Room V10、V20 与 V21 统一走 `readOperit1ChatMetadata` 读工作区与聊天头、`streamOperit1Messages` 按源 schema 流式读消息（承接已删除的 buildChatArchiveFromOperit1RoomV10Database 与 buildChatArchiveFromOperit1RoomV20Database 分版本构建；`buildChatArchiveFromOperit1Database` 现仅测试用）。`core/crates/runtime/application/src/data/backup/operit1/Operit1ChatMigration.rs:26` `core/crates/runtime/application/src/data/backup/operit1/Operit1ChatMigration.rs:253` `core/crates/runtime/application/src/data/backup/operit1/Operit1ChatMigration.rs:4`
 - `buildOperit2CharacterCards` 从解析后的快照构建 Operit2 角色卡。`core/crates/runtime/application/src/data/backup/operit1/Operit1CharacterCards.rs:44`
 - `buildOperit2CharacterGroups` 构建 Operit2 角色组。`core/crates/runtime/application/src/data/backup/operit1/Operit1CharacterCards.rs:569`
 - `buildOperit2TtsConfig` 从解析后的快照构建 TTS 配置。`core/crates/runtime/application/src/data/backup/operit1/Operit1CharacterCards.rs:622`
 - `buildOperit1ProviderProfile` 构建模型提供方档案。`core/crates/runtime/application/src/data/backup/operit1/Operit1ModelMigration.rs:66`
-- `buildOperit1PluginMemoryRecords` 构建角色插件记忆记录。`core/crates/runtime/application/src/data/backup/operit1/Operit1MemoryStorage.rs:130`
+- `buildOperit1PluginMemoryRecords` 构建角色插件记忆记录。`core/crates/runtime/application/src/data/backup/operit1/Operit1MemoryStorage.rs:133`
 - 导入结果的 `modelConfig` 为可选值，含 `completedSections`、`issues`、`importedChats`、`importedMessages`、`importedMemories`、`importedMemoryLinks`。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:154` `core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:161`
 - 导入后计数含 `importedFiles`、`importedExternalFiles`、`importedWorkspaces`、`importedWorkspaceFiles`。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:163`
 - `active_prompt_type`、`active_prompt_id`、`active_character_card_id`、`active_character_group_id`、`active_memory_space_id`、`memory_space_list` 属于不采纳的偏好键。`core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs:243`
@@ -89,7 +89,7 @@ date: 2026-11-11
 - rescue 帮助列出 describe、export、inspect、import、resume 五条命令，import 与 resume 带 --confirm。`apps/cli/src/rescue.rs:85`
 - rescue 的 export、inspect、import、resume 接受公共的 `--runtime-root` 与 `--workspace-root` 选项。`apps/cli/src/rescue.rs:22`
 - `--confirm` 仅对 import 与 resume 有效，export 或 inspect 传 `--confirm` 报错。`apps/cli/src/rescue.rs:35`
-- 顶层帮助把 `operit2 rescue <command>` 列为导出、检查、导入或恢复数据救援的入口。`apps/cli/src/cli/mod.rs:1582`
+- 顶层帮助把 `operit2 rescue <command>` 列为导出、检查、导入或恢复数据救援的入口。`apps/cli/src/cli/mod.rs:1619`
 - Flutter 维护界面是独立路由，`DataRescueApp` 不构造应用服务与插件 UI，不走 CoreApplicationService、RuntimeBootstrapManager 的常规启动。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:49`
 - 身份快照原生与浏览器统一用 `operit.runtime.v1` 归档布局（承接已删除的 operit.browser.v1），原生无身份时仍用 `operit.files.v1`；归档是普通 ZIP 文件，不需要密码；每次恢复前按声明大小与 SHA-256 校验每个 payload。`core/crates/persistence/rescue/src/snapshot.rs:5` `hosts/common/operit-host-data-rescue/src/lib.rs:901` `core/crates/persistence/rescue/src/archive.rs:247`
 - 恢复先暂存校验再发布，原目录保留在生成的 `.operit-retained-` 前缀路径（原生平台）；浏览器不再生成 data-rescue/retained- 路径，改以导入 journal 保留非快照 OPFS 记录及其原始 extent。`core/crates/persistence/rescue/src/lib.rs:210` `hosts/common/operit-host-data-rescue/src/lib.rs:663` `apps/flutter/app/web/runtime/src/operit_data_rescue_worker.ts:408`
@@ -119,7 +119,7 @@ date: 2026-11-11
 1. 在 Operit1 设置页备份功能调用 `exportToBackupDir` 导出快照。（一代）app/src/main/java/com/ai/assistance/operit/ui/features/settings/screens/ChatBackupSettingsScreen.kt:989
 2. `operit2 cli backup inspect-operit1-snapshot <snapshot-zip-path>` 预检，`inspectOperit1Snapshot` 返回预览。`apps/cli/src/cli/transfer.rs:233`
 3. `operit2 cli import operit1-snapshot <snapshot-zip-path>` 先调 `inspectOperit1Snapshot` 预览，再调 `importOperit1Snapshot` 并传 `None` 写入全部部分。`apps/cli/src/cli/transfer.rs:416`
-4. 全部导入按模型配置、语音偏好、DataStore 偏好、文件、角色和记忆、聊天库、token 统计顺序执行，单部分或单条失败记入问题并继续。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:430`
+4. 全部导入按模型配置、语音偏好、DataStore 偏好、文件、角色和记忆、聊天库、token 统计顺序执行，单部分或单条失败记入问题并继续。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:492`
 5. 导入完成后打印 Imported chats、Imported messages、Imported memories、Imported files、Imported external files、Imported workspaces 六项计数，并逐条打印 Import issue。`apps/cli/src/cli/transfer.rs:429` `apps/cli/src/cli/transfer.rs:437`
 6. 数据救援走独立入口 operit2 rescue describe、export、inspect、import、resume，import 与 resume 带 --confirm。`apps/cli/src/rescue.rs:85`
 

@@ -817,7 +817,7 @@
   },
   {
     "fact": "WindowsHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1694"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1722"
   },
   {
     "fact": "Plugin SDK 激活 URI 为 `operit2://plugin-sdk`",

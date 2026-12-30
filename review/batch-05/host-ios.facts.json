@@ -153,123 +153,123 @@
   },
   {
     "fact": "`IosTerminalBackend` 只有 `Arm64` 与 `SystemShell` 两个变体。",
-    "ref": "hosts/ios/src/terminal.rs:26"
+    "ref": "hosts/ios/src/terminal.rs:28"
   },
   {
     "fact": "`IosTerminalState` 保存 `arm64ConfigurationId` 与 `sessionBackends`。",
-    "ref": "hosts/ios/src/terminal.rs:31"
+    "ref": "hosts/ios/src/terminal.rs:33"
   },
   {
-    "fact": "`IosTerminalHost` 持有 `state`、`systemShell` 与 `systemShellAvailable`。",
-    "ref": "hosts/ios/src/terminal.rs:40"
+    "fact": "`IosTerminalHost` 持有 `state` 与 `systemShell`，后者是 `HostResult<NativePtyTerminalHost>`，探测失败时保留原始错误。",
+    "ref": "hosts/ios/src/terminal.rs:41"
   },
   {
-    "fact": "`IosTerminalHost` 的 `new` 用 `systemShell.probe(\"/\")` 探测系统 shell，`systemShellAvailable` 取探测是否成功。",
-    "ref": "hosts/ios/src/terminal.rs:51"
+    "fact": "`IosTerminalHost` 的 `new` 以 `systemShellIn(SYSTEM_SHELL_PATH)` 按搜索路径定位系统 sh，再用 `probe(\"/\")` 在 PTY 中验证，成败整体存入 `systemShell`。",
+    "ref": "hosts/ios/src/terminal.rs:53"
   },
   {
-    "fact": "macOS 专用的 `arm64Only` 把 `systemShellAvailable` 设为 false，只用 Linux 后端。",
-    "ref": "hosts/ios/src/terminal.rs:67"
+    "fact": "macOS 专用的 `arm64Only` 把 `systemShell` 设为错误（The macOS host owns its native shell），只用 Linux 后端。",
+    "ref": "hosts/ios/src/terminal.rs:66"
   },
   {
     "fact": "`primaryBackend` 始终返回 `Arm64`。",
-    "ref": "hosts/ios/src/terminal.rs:92"
+    "ref": "hosts/ios/src/terminal.rs:98"
   },
   {
     "fact": "`requestedBackend` 把 (`ARM64_TERMINAL`, `SHELL_TERMINAL_TYPE`) 映射为 `Arm64`。",
-    "ref": "hosts/ios/src/terminal.rs:97"
+    "ref": "hosts/ios/src/terminal.rs:103"
   },
   {
-    "fact": "仅在 `systemShellAvailable` 为真时，(`SYSTEM_SHELL_TERMINAL`, `SHELL_TERMINAL_TYPE`) 映射为 `SystemShell`。",
-    "ref": "hosts/ios/src/terminal.rs:104"
+    "fact": "(`SYSTEM_SHELL_TERMINAL`, `SHELL_TERMINAL_TYPE`) 经 `systemShell()` 取探测成功的宿主后映射为 `SystemShell`，探测失败时传播原始错误。",
+    "ref": "hosts/ios/src/terminal.rs:108"
   },
   {
-    "fact": "系统 shell 不可用时，请求 (`SYSTEM_SHELL_TERMINAL`, `SHELL_TERMINAL_TYPE`) 返回 “iOS system /bin/sh is unavailable because this host cannot start a privileged PTY” 错误。",
+    "fact": "系统 shell 探测失败时，请求 (`SYSTEM_SHELL_TERMINAL`, `SHELL_TERMINAL_TYPE`) 返回探测时保存的原始错误，不再合成 unavailable 提示。",
     "ref": "hosts/ios/src/terminal.rs:107"
   },
   {
     "fact": "其他实现与类型组合返回 “Unsupported iOS terminal implementation and type” 错误。",
-    "ref": "hosts/ios/src/terminal.rs:112"
+    "ref": "hosts/ios/src/terminal.rs:115"
   },
   {
     "fact": "终端信息把 `arm64` 终端标为可用，描述为 “Operit ARM64 Linux shell using the configured root filesystem”。",
-    "ref": "hosts/ios/src/terminal.rs:355"
+    "ref": "hosts/ios/src/terminal.rs:357"
   },
   {
-    "fact": "终端信息把系统 shell 的可用性记为 `systemShellAvailable`，描述为 “iOS system /bin/sh; requires a jailbroken or otherwise privileged host”。",
+    "fact": "终端信息把系统 shell 的可用性记为 `systemShell.is_ok()`，描述为 “iOS system sh terminal”。",
     "ref": "hosts/ios/src/terminal.rs:350"
   },
   {
     "fact": "托管运行时目录挂载向原生侧发送 `managedRuntimeMount`，携带 `hostDirectory` 与 `mountPoint`。",
-    "ref": "hosts/ios/src/terminal.rs:82"
+    "ref": "hosts/ios/src/terminal.rs:88"
   },
   {
     "fact": "ARM64 后端解析工作目录时发送 `terminalWorkspaceMount`，`hostDirectory` 与 `mountPoint` 取同一目录值。",
-    "ref": "hosts/ios/src/terminal.rs:331"
+    "ref": "hosts/ios/src/terminal.rs:334"
   },
   {
     "fact": "系统 shell 后端解析工作目录时直接调用 `resolveHostDirectory`，不经过挂载。",
-    "ref": "hosts/ios/src/terminal.rs:318"
+    "ref": "hosts/ios/src/terminal.rs:321"
   },
   {
     "fact": "ARM64 会话启动发送 `terminalStart`，携带 `sessionName`、`terminalType`（`SHELL_TERMINAL_TYPE`）、`workingDir`、`rows` 与 `cols`。",
-    "ref": "hosts/ios/src/terminal.rs:210"
+    "ref": "hosts/ios/src/terminal.rs:213"
   },
   {
     "fact": "ARM64 会话启动在取 `sessionId` 前用 `requireArm64Configuration` 校验创建响应。",
-    "ref": "hosts/ios/src/terminal.rs:217"
+    "ref": "hosts/ios/src/terminal.rs:220"
   },
   {
     "fact": "`requireArm64Configuration` 在响应 `configurationId` 与当前配置不一致时返回错误。",
-    "ref": "hosts/ios/src/terminal.rs:156"
+    "ref": "hosts/ios/src/terminal.rs:159"
   },
   {
     "fact": "配置标识变化时仅丢弃 ARM64 会话的注册，系统 shell 会话保留；新标识取自 `arm64RuntimeConfigurationId`。",
-    "ref": "hosts/ios/src/terminal.rs:141"
+    "ref": "hosts/ios/src/terminal.rs:144"
   },
   {
     "fact": "`sessionBackend` 对 ARM64 会话先做 `synchronizeArm64Configuration` 再返回后端。",
-    "ref": "hosts/ios/src/terminal.rs:169"
+    "ref": "hosts/ios/src/terminal.rs:172"
   },
   {
     "fact": "未注册的会话标识返回 “iOS terminal session backend is not registered” 错误。",
-    "ref": "hosts/ios/src/terminal.rs:180"
+    "ref": "hosts/ios/src/terminal.rs:183"
   },
   {
     "fact": "ARM64 会话读取发送 `terminalRead`，返回 `bytes` 字段的字节。",
-    "ref": "hosts/ios/src/terminal.rs:391"
+    "ref": "hosts/ios/src/terminal.rs:393"
   },
   {
     "fact": "ARM64 写入一次发送整段数据，`acceptedBytes` 与数据长度不一致时返回错误。",
-    "ref": "hosts/ios/src/terminal.rs:416"
+    "ref": "hosts/ios/src/terminal.rs:418"
   },
   {
     "fact": "ARM64 写入每块发送 `terminalWrite`，用 `acceptedBytes` 校验原生侧接受的字节数。",
-    "ref": "hosts/ios/src/terminal.rs:415"
+    "ref": "hosts/ios/src/terminal.rs:417"
   },
   {
     "fact": "ARM64 会话调整大小发送 `terminalResize`，携带 `rows` 与 `cols`。",
-    "ref": "hosts/ios/src/terminal.rs:429"
+    "ref": "hosts/ios/src/terminal.rs:431"
   },
   {
     "fact": "ARM64 退出码轮询发送 `terminalPoll`，`exitCode` 为 null 或缺失时返回 `None`。",
-    "ref": "hosts/ios/src/terminal.rs:449"
+    "ref": "hosts/ios/src/terminal.rs:451"
   },
   {
     "fact": "ARM64 会话关闭发送 `terminalClose`，随后移除会话注册。",
-    "ref": "hosts/ios/src/terminal.rs:471"
+    "ref": "hosts/ios/src/terminal.rs:473"
   },
   {
     "fact": "`listSessions` 发送 `terminalList`，只保留 `configurationId` 与当前代次一致的 ARM64 会话。",
-    "ref": "hosts/ios/src/terminal.rs:485"
+    "ref": "hosts/ios/src/terminal.rs:487"
   },
   {
-    "fact": "会话列表仅在 `systemShellAvailable` 为真时追加系统 shell 会话。",
-    "ref": "hosts/ios/src/terminal.rs:497"
+    "fact": "会话列表仅在 `systemShell` 探测成功（`Ok(shell)`）时追加系统 shell 会话。",
+    "ref": "hosts/ios/src/terminal.rs:499"
   },
   {
     "fact": "ARM64 的 `terminalCreateOrGet` 响应同样经过 `requireArm64Configuration` 校验。",
-    "ref": "hosts/ios/src/terminal.rs:245"
+    "ref": "hosts/ios/src/terminal.rs:248"
   },
   {
     "fact": "ARM64 会话内执行以 `terminalExecuteAsync` 为命令提交异步原生调用，输出为收集的字节解码文本，退出码取自完成结果。",
@@ -281,43 +281,43 @@
   },
   {
     "fact": "隐藏命令执行先创建或复用名为 `hidden:{executorKey}` 的会话，再在该会话内执行命令。",
-    "ref": "hosts/ios/src/terminal.rs:576"
+    "ref": "hosts/ios/src/terminal.rs:578"
   },
   {
     "fact": "ARM64 会话收到 `interrupt` 控制时发送 `terminalSignal`，`signal` 为 2。",
-    "ref": "hosts/ios/src/terminal.rs:608"
+    "ref": "hosts/ios/src/terminal.rs:610"
   },
   {
     "fact": "iOS 终端输入文本与控制序列均缺失时返回错误；同时传入文本与控制序列时，`interrupt`、`eof`、`newline` 按内联映射取值、其余控制交由 `TerminalControl::terminalInput` 编码，不再像旧版那样一律返回错误。",
-    "ref": "hosts/ios/src/terminal.rs:603"
+    "ref": "hosts/ios/src/terminal.rs:605"
   },
   {
     "fact": "终端输入把 `interrupt` 映射为 U+0003，把 `eof` 映射为 U+0004，把 `newline` 映射为换行符，映射已内联在 inputInSession 中（原 controlSequence 函数已删除）。",
-    "ref": "hosts/ios/src/terminal.rs:603"
+    "ref": "hosts/ios/src/terminal.rs:605"
   },
   {
     "fact": "ARM64 会话屏幕查询发送 `terminalScreen`，内容取自 `contentBytes` 字段。",
-    "ref": "hosts/ios/src/terminal.rs:652"
+    "ref": "hosts/ios/src/terminal.rs:654"
   },
   {
     "fact": "关闭会话返回 `TerminalCloseOutput`，`success` 为 true，消息为 “iOS terminal session closed”。",
-    "ref": "hosts/ios/src/terminal.rs:624"
+    "ref": "hosts/ios/src/terminal.rs:626"
   },
   {
     "fact": "`terminalText` 用 `String::from_utf8_lossy` 把 PTY 字节解码为文本。",
-    "ref": "hosts/ios/src/terminal.rs:786"
+    "ref": "hosts/ios/src/terminal.rs:788"
   },
   {
     "fact": "`requiredText` 去除首尾空白，空白值返回错误。",
-    "ref": "hosts/ios/src/terminal.rs:733"
+    "ref": "hosts/ios/src/terminal.rs:735"
   },
   {
     "fact": "`positiveDimension` 拒绝为零的行列尺寸。",
-    "ref": "hosts/ios/src/terminal.rs:745"
+    "ref": "hosts/ios/src/terminal.rs:747"
   },
   {
     "fact": "`shellTerminalType` 只接受 `shell` 类型，其他值返回错误。",
-    "ref": "hosts/ios/src/terminal.rs:723"
+    "ref": "hosts/ios/src/terminal.rs:725"
   },
   {
     "fact": "Rust 声明外部函数 `operit_ios_arm64_terminal_call`，接收命令与请求 JSON 的 C 字符串，返回原生分配的 C 字符串。",

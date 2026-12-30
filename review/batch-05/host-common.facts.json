@@ -192,12 +192,12 @@
     "ref": "hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:378"
   },
   {
-    "fact": "ServiceDiscoveryProvider 的 `discover` 要求 `timeoutMs` 为正",
-    "ref": "hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:403"
+    "fact": "ServiceDiscoveryProvider 的 `startDiscovery` 启动 mDNS 查询并返回 `DiscoverySnapshot` 快照闭包，不再接受超时参数睡眠等待",
+    "ref": "hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:402"
   },
   {
     "fact": "ServiceDiscoveryProvider 的 `subscribe` 接受 `DiscoveryCallback` 并返回订阅句柄",
-    "ref": "hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:424"
+    "ref": "hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:422"
   },
   {
     "fact": "ServiceDiscoveryProvider 的 `localAddresses` 返回本机接口地址",
@@ -205,7 +205,7 @@
   },
   {
     "fact": "`localNetworkAddresses` 枚举接口地址并排序去重",
-    "ref": "hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:627"
+    "ref": "hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:626"
   },
   {
     "fact": "mDNS 后台错误由 `operit-discovery-monitor` 任务监听并记录",
@@ -313,7 +313,7 @@
   },
   {
     "fact": "NativeHttpHost 不覆写 `executeHttpRequest`，用 `HttpHost` 的 async 默认实现收集缓冲响应",
-    "ref": "core/crates/foundation/host-contract/src/lib.rs:1694"
+    "ref": "core/crates/foundation/host-contract/src/lib.rs:1722"
   },
   {
     "fact": "NativeHttpHost 的 `downloadToFile` 把响应流式下载到目标文件",
@@ -404,8 +404,8 @@
     "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1187"
   },
   {
-    "fact": "SQLite 事务用 `Immediate` 行为先占写锁再读",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1267"
+    "fact": "SQLite 写事务用 `Immediate` 行为先占写锁再读",
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1287"
   },
   {
     "fact": "Windows 原子发布用 `MoveFileExW` 加 `MOVEFILE_REPLACE_EXISTING` 与 `MOVEFILE_WRITE_THROUGH`",
@@ -433,35 +433,35 @@
   },
   {
     "fact": "NativePtyTerminalHost 的 `customShell` 用 `NativePtyShellCommand` 配置启动一个显式 POSIX shell",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:325"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:343"
   },
   {
     "fact": "NativePtyTerminalHost 的 `loginShell` 创建带登录启动参数的原生 shell",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:346"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:364"
   },
   {
     "fact": "NativePtyTerminalHost 的 `withControllingTty` 选择 PTY 是否成为子进程的控制终端",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:340"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:358"
   },
   {
     "fact": "NativePtyTerminalHost 的 `probe` 以 1 行 1 列启动并关闭会话验证能力",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:368"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:386"
   },
   {
     "fact": "NativePtyTerminalHost 的 `executeHiddenCommand` 按执行器键复用隐藏会话",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:661"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:679"
   },
   {
     "fact": "NativePtyTerminalHost 的 `getSessionScreen` 返回渲染后的屏幕文本与行列数",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:738"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:756"
   },
   {
     "fact": "`requireNativeTerminal` 只接受 `TERMINAL` 终端实现",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1392"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1410"
   },
   {
     "fact": "`ptyCommandInput` 先经 `posixCommandLine` 编码命令再按协议追加完成标记",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1174"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1192"
   },
   {
     "fact": "超时取消的安顿等待为 3000 毫秒，清理失败时会话关闭并移除但仍返回原超时结果",
@@ -473,27 +473,27 @@
   },
   {
     "fact": "`NativeHostJavaScriptRuntimeHost` 由 `javascript` feature 门控导出",
-    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:17"
+    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:18"
   },
   {
     "fact": "`NativeHostRuntimeEventSchedulerHost` 不经 `javascript` 门控导出",
-    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:19"
-  },
-  {
-    "fact": "`NativeHostRuntimeTaskSchedulerHost` 不经 `javascript` 门控导出",
     "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:20"
   },
   {
+    "fact": "`NativeHostRuntimeTaskSchedulerHost` 不经 `javascript` 门控导出",
+    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:21"
+  },
+  {
     "fact": "`scheduleNativeBlockingTask`、`scheduleNativeServiceTask`、`scheduleNativeServiceTasks` 与 `NativeTaskHandle` 由 `task_handle` 模块导出",
-    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:38"
+    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:39"
   },
   {
     "fact": "`LocalHostRuntimeTaskSchedulerHost` 与 `DEVICE_ASYNC_STACK_BYTES`、`DEVICE_BLOCKING_STACK_BYTES` 由 `local_task_scheduler` 模块导出",
-    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:29"
+    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:30"
   },
   {
     "fact": "`withStackBudget` 由 `esp32-compat` feature 门控导出",
-    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:26"
+    "ref": "hosts/common/operit-host-native-scheduler/src/lib.rs:27"
   },
   {
     "fact": "`PLUGIN_SDK_IPC_MAX_FRAME_BYTES` 与帧读写函数由 `framing` 模块导出",
@@ -549,11 +549,11 @@
   },
   {
     "fact": "NativeRescueHost 的 `resume_restore` 只恢复已持久化的发布计划",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1143"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1146"
   },
   {
     "fact": "NativeRescueHost 的 `discard_restore` 拒绝丢弃已发布导入的日志",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1195"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1198"
   },
   {
     "fact": "Journal 记录 `managed_roots_only`、`identity_id`、`publications`、`secret_envelope`、`secret_index`、`verified_files` 与 `storage_nodes`",

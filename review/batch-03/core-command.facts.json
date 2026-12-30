@@ -68,96 +68,96 @@
     "ref": "core/crates/command/core/src/commands/chat.rs:80"
   },
   {
-    "fact": "先调 `switchChat` 切到目标会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:116"
+    "fact": "`show_chat` 只读目标会话，不切换主窗口或其持久化选择。",
+    "ref": "core/crates/command/core/src/commands/chat.rs:105"
   },
   {
-    "fact": "按 id 查找会话，找不到返回 `chat not found` 错误。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:128"
+    "fact": "按 id 查找会话，找不到返回 `Chat does not exist` 错误。",
+    "ref": "core/crates/command/core/src/commands/chat.rs:122"
   },
   {
     "fact": "调 `deleteChatHistory` 删除指定会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:152"
+    "ref": "core/crates/command/core/src/commands/chat.rs:148"
   },
   {
     "fact": "`delete-message` 先取当前会话 id，无活动会话时报错 `core has no active chat`，再按时间戳删消息。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:177"
+    "ref": "core/crates/command/core/src/commands/chat.rs:173"
   },
   {
     "fact": "`clear_current_chat` 经 `with_main_chat_core` 调 `clearCurrentChat` 清空当前会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:200"
+    "ref": "core/crates/command/core/src/commands/chat.rs:196"
   },
   {
     "fact": "调 `rollbackToMessage` 回滚到指定用户消息时间戳。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:226"
+    "ref": "core/crates/command/core/src/commands/chat.rs:222"
   },
   {
-    "fact": "回滚未应用时输出提示：消息须存在且为用户消息、工作区快照须仍可用，只保留最新一次编辑轮次，更早的改动用 `Git`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:237"
+    "fact": "回滚未应用时输出 `Rollback not applied` 提示：消息须存在且为用户消息。",
+    "ref": "core/crates/command/core/src/commands/chat.rs:232"
   },
   {
     "fact": "建分支前把 `core.enhancedAiService` 设为新建的服务，再调 `createBranch`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:262"
+    "ref": "core/crates/command/core/src/commands/chat.rs:258"
   },
   {
     "fact": "调 `core.getBranches` 取指定父会话的分支。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:287"
+    "ref": "core/crates/command/core/src/commands/chat.rs:283"
   },
   {
     "fact": "`lock` 子命令调 `updateChatLocked` 改会话锁定标志。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:312"
+    "ref": "core/crates/command/core/src/commands/chat.rs:308"
   },
   {
     "fact": "`pin` 子命令调 `updateChatPinned` 改会话置顶标志。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:331"
+    "ref": "core/crates/command/core/src/commands/chat.rs:327"
   },
   {
     "fact": "`current` 子命令读 `chatHistoryDelegate.currentChatIdFlow().value()` 输出当前会话 id。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:348"
+    "ref": "core/crates/command/core/src/commands/chat.rs:344"
   },
   {
     "fact": "`switch` 子命令调 `switchChat` 切换当前会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:368"
+    "ref": "core/crates/command/core/src/commands/chat.rs:364"
   },
   {
     "fact": "stats 子命令用上下文的 runtime storage 与 SQLite host 经 `ChatHistoryManager::getInstanceWithStorage` 取管理器，再读 `getTotalChatCount` 与 `getTotalMessageCount`，只输出中性汇总统计。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:397"
+    "ref": "core/crates/command/core/src/commands/chat.rs:393"
   },
   {
     "fact": "调 `core.createNewChat` 创建会话，参数为 `setAsCurrentChat`、`sourceChatId`、`workspaceId`、`input`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:435"
+    "ref": "core/crates/command/core/src/commands/chat.rs:431"
   },
   {
     "fact": "`chat new` 的 `--set-current` 默认值为 `true`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:453"
+    "ref": "core/crates/command/core/src/commands/chat.rs:449"
   },
   {
     "fact": "`chat branch` 用 `--up-to` 指定分支截断的消息时间戳。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:515"
+    "ref": "core/crates/command/core/src/commands/chat.rs:511"
   },
   {
     "fact": "布尔参数用 `parse_bool_arg` 解析，只接受 `true` 或 `false`，其他值报错。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:538"
+    "ref": "core/crates/command/core/src/commands/chat.rs:534"
   },
   {
     "fact": "发送消息支持 `--chat`、`--attachment`（别名 `--attach`）、`--reply-to` 选项，其余位置参数拼成消息正文；字面分隔符 -- 之后的参数全部作字面正文，不再解析为选项。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:578"
+    "ref": "core/crates/command/core/src/commands/chat.rs:574"
   },
   {
     "fact": "有附件时经 `AttachmentTransferManager::getInstance` 取传输管理器，传入 `application.hostManager`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:741"
+    "ref": "core/crates/command/core/src/commands/chat.rs:737"
   },
   {
     "fact": "用 `importNativeAttachment` 把经 `command_file_path` 解析的附件路径导入指定会话。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:748"
+    "ref": "core/crates/command/core/src/commands/chat.rs:744"
   },
   {
     "fact": "发送消息经 `toolHandler` 的 `runtimeSupport()` 调 `sendChatMessage`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:773"
+    "ref": "core/crates/command/core/src/commands/chat.rs:769"
   },
   {
     "fact": "未指定会话且无当前会话时报错 `Chat send has no selected conversation`。",
-    "ref": "core/crates/command/core/src/commands/chat.rs:734"
+    "ref": "core/crates/command/core/src/commands/chat.rs:730"
   },
   {
     "fact": "`run_sync_command` 运行持久化同步恢复命令。",

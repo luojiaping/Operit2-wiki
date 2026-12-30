@@ -37,7 +37,7 @@
   },
   {
     "fact": "代码中的聊天运行模块只是 CoreNode 内部实现，不是可寻址的分布式实体，也不拥有独立身份、网络路由或绑定关系。",
-    "ref": "core/crates/proxy/local/src/lib.rs:46"
+    "ref": "core/crates/proxy/local/src/lib.rs:47"
   },
   {
     "fact": "架构只用 Space、CoreNode、Binding 三个概念划分协作范围、执行位置与下一步归属，不另设远程数据放置模型。",
@@ -53,7 +53,7 @@
   },
   {
     "fact": "Flutter 切换身份时优先进程内切换到目标身份目录，平台不支持时重启应用；CLI 在 Core 创建前通过 identity 命令选择身份。",
-    "ref": "apps/flutter/app/lib/core/runtime/RuntimeBootstrapManager.dart:302"
+    "ref": "apps/flutter/app/lib/core/runtime/RuntimeBootstrapManager.dart:317"
   },
   {
     "fact": "浏览器端运行时存储根按活动身份隔离，Worker、OPFS、IndexedDB 与本机数据随活动身份切换。",
@@ -65,7 +65,7 @@
   },
   {
     "fact": "Space 不表达执行位置，也不表达数据归属；业务副本由具备 storage.provide 且实际提供 Core 存储服务的成员保存和同步。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:805"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:820"
   },
   {
     "fact": "配对完成后不会自动加入设备空间。",
@@ -125,7 +125,7 @@
   },
   {
     "fact": "Agent 通过 switch_core(nodeId) 切换执行节点。",
-    "ref": "core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:820"
+    "ref": "core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:821"
   },
   {
     "fact": "list_core_nodes 只读取本机 Space 成员视图与当前路由可达性。",
@@ -141,7 +141,7 @@
   },
   {
     "fact": "每个需要路由的业务 key 必须有一条 Binding；创建可执行聊天时，Chat 仓库单独写入 Binding(chatId)。",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2209"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2223"
   },
   {
     "fact": "每次比较写入成功后 generation 单调递增，它同时标识目标节点即将执行的 continuation。",
@@ -165,39 +165,39 @@
   },
   {
     "fact": "业务副本同步只在双方都具备 storage.provide 且实际提供 Core 存储服务时运行；后台任务和接收端均检查当前授权。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:805"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:820"
   },
   {
     "fact": "授权变更通过独立的同空间控制交换传播，不依赖业务存储授权，也不推进业务同步时钟。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:730"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:745"
   },
   {
     "fact": "SpacePersistenceSyncService 是 CoreNode 启动后长期运行的服务，经认证路由与可达成员持续交换本地操作日志和向量时钟。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:263"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:273"
   },
   {
     "fact": "节点断开后保留自己的操作日志；重新连接时从双方时钟差异继续同步；同步不是由用户触发的一次事务，也不依赖当前 Binding。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:478"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:488"
   },
   {
     "fact": "全量交换由变更门控调度，空闲设备不重复搬运未变化的状态。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:71"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:73"
   },
   {
     "fact": "具备存储复制授权、处于正常变更门控状态的可达成员使用 syncClockDigest 判断是否需要完整交换。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:71"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:73"
   },
   {
-    "fact": "同步门控先检查 backoffElapsed：退避未到期时本周期不做完整交换；pendingWork 或 consecutiveFailures 大于 0 时直接安排完整交换。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:866"
-  },
-  {
-    "fact": "未获存储复制授权的成员走 authority_only 分支，直接继续控制交换，不发摘要探针。",
+    "fact": "同步门控先检查 backoffElapsed：退避未到期时本周期不做完整交换；pendingWork 存在，或 consecutiveFailures 大于 0 且无 correctionError 时，直接安排完整交换；有校正错误时须等同步输入变化或手动同步复查。",
     "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:881"
   },
   {
-    "fact": "失败按对端指数退避（2 秒起、60 秒封顶），成功后复位。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:46"
+    "fact": "未获存储复制授权的成员走 authority_only 分支，直接继续控制交换，不发摘要探针。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:893"
+  },
+  {
+    "fact": "传输失败按对端指数退避（2 秒起、60 秒封顶），成功后复位；业务校正失败不退避、也不直接重试。",
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:48"
   },
   {
     "fact": "同步页按字节与条数双重上限导出：单侧一页最多 DEFAULT_SYNC_PAGE_BYTES（8 MiB），条数上限 MAX_SYNC_PAGE_OPERATIONS（8192）。",
@@ -205,11 +205,11 @@
   },
   {
     "fact": "一个同步回合持续换页直到某次交换为空；单回合最多 MAX_SYNC_PAGES_PER_PASS（64）页。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:42"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:44"
   },
   {
     "fact": "单条操作自身超过上限时，本端直接以 SYNC_OPERATION_TOO_LARGE 报错；链路层超限以 MESSAGE_TOO_LARGE_ERROR（peer message exceeds limit）与鉴权失败分开报告。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1974"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2110"
   },
   {
     "fact": "Runtime 文件的归属由 RuntimeStorageLayout 中的路径定义直接声明。",
@@ -237,7 +237,7 @@
   },
   {
     "fact": "实时传输不负责复制持久化业务数据；实时 continuation 可以要求目标节点先应用到指定同步时钟，该时钟只是交接屏障，不表示数据迁移。",
-    "ref": "docs/core-node-space-binding-architecture.md:20"
+    "ref": "docs/core-node-space-binding-architecture.md:28"
   },
   {
     "fact": "经过 Peer Link 时只增加一个外层 RoutedCoreRequest<T> { spaceId, originNodeId, targetNodeId, ttl, routeKind, payload }（旧文档称 RoutedLink）。",
@@ -277,7 +277,7 @@
   },
   {
     "fact": "Binding 不参与普通 watch 转发；持久化聊天界面优先观察本地同步数据，明确观察某个 CoreNode 实时状态的 watch 才发送到该节点。",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:2450"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:2454"
   },
   {
     "fact": "每一跳的 push 路由在打开时固定，并保持同一 pushId 内的 sequence 顺序；关闭上游 push 时该跳关闭下游 push，路由中断返回流错误，不把同一个 push 静默改送另一节点。",
@@ -285,19 +285,19 @@
   },
   {
     "fact": "本地 App 始终首先进入本机 CoreNodeRouter。",
-    "ref": "core/crates/application/core/src/lib.rs:227"
+    "ref": "core/crates/application/core/src/lib.rs:249"
   },
   {
     "fact": "聊天历史读取、配置编辑和其他持久化数据操作在本地 Core 执行，由持续同步传播；只有模型执行、工具循环、取消当前执行、实时执行状态和每会话上下文修订流进入 Binding 路由。",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:885"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:946"
   },
   {
     "fact": "整段会话删除属于本地持久化操作，不要求存在 Binding，也不要求执行节点在线。",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1483"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1576"
   },
   {
     "fact": "会话 ID 的删除是终态，由 SQL owner 在同一事务内删除历史并记录删除事实；迟到的消息、快照或 Binding 不能重建该 ID，新建或恢复会话必须使用新 ID。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:392"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:394"
   },
   {
     "fact": "请求类型由真实 Core 方法上的 #[operit_core_route(...)] 声明，经 typed Core codegen 生成，不通过对象名、方法名或路径字符串猜测业务含义。",
@@ -313,11 +313,11 @@
   },
   {
     "fact": "切换 CoreNode 直接携带当前运行上下文续接，不触发会话总结或上下文压缩，也不以压缩成功作为切换前提；切换前的生命周期只检查执行所有权。",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1005"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1065"
   },
   {
     "fact": "CoreNode 切换的边界是：工具调用已经完成、工具结果已经持久化、下一轮模型请求尚未发起。",
-    "ref": "docs/core-node-space-binding-architecture.md:17"
+    "ref": "docs/core-node-space-binding-architecture.md:25"
   },
   {
     "fact": "切换流程：模型产生 switch_core 标记目标，回合结束后 Router 比较写入 Binding(chatId) 得到新的 generation 和 operation。",
@@ -337,7 +337,7 @@
   },
   {
     "fact": "数据进度是持久化同步屏障；execution generation 来自 Binding 比较写入并随交接递增，不复用模型进程内部的 execution 或 round 身份。",
-    "ref": "docs/core-node-space-binding-architecture.md:19"
+    "ref": "docs/core-node-space-binding-architecture.md:27"
   },
   {
     "fact": "Router 在比较写入前验证目标属于 Space 且 Link 路由可达。",
@@ -353,11 +353,11 @@
   },
   {
     "fact": "旧节点观察到 Binding 已改变后不得继续下一轮模型请求。",
-    "ref": "docs/core-node-space-binding-architecture.md:19"
+    "ref": "docs/core-node-space-binding-architecture.md:27"
   },
   {
     "fact": "本机按 chatId 预留唯一执行 generation；进程内 active 表只记录正在执行的会话。",
-    "ref": "core/crates/persistence/store/src/ChatExecutionLease.rs:136"
+    "ref": "core/crates/persistence/store/src/ChatExecutionLease.rs:143"
   },
   {
     "fact": "assistant 消息带 completedExecutionGeneration 记录已完成代次；目标节点不得重复执行相同或更高代次。",
@@ -365,7 +365,7 @@
   },
   {
     "fact": "正常完成时，业务变更与同步 payload 在同一个 SQL 事务内原子提交；执行门控按会话预留 generation。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:758"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:749"
   },
   {
     "fact": "Binding Store 不读取任何 Chat 类型或表。",
@@ -373,7 +373,7 @@
   },
   {
     "fact": "响应流属于一次用户发起的 execution，不属于执行 CoreNode；最初接受请求的 CoreNodeRouter 保持上游流，当前执行节点只产生该 execution 的后续事件。",
-    "ref": "docs/core-node-space-binding-architecture.md:30"
+    "ref": "docs/core-node-space-binding-architecture.md:38"
   },
   {
     "fact": "发生切换时，当前执行节点把 handoff 结果返回给 origin router，origin router 根据新的 Binding 打开下一段 continuation，并把事件继续写入同一个上游 stream；多次切换不会形成 A -> B -> C 的永久转发链。",
@@ -401,7 +401,7 @@
   },
   {
     "fact": "工具结果持久化完成后才能交接下一轮模型调用。",
-    "ref": "docs/core-node-space-binding-architecture.md:17"
+    "ref": "docs/core-node-space-binding-architecture.md:25"
   },
   {
     "fact": "一个 chat 的同一执行轮次只有一个 CoreNode 可以推进。",
@@ -493,11 +493,11 @@
   },
   {
     "fact": "从 localClient 取出 coreNodeLocalRuntime，再据此新建 CoreNodeRouter，并把 deviceToolService 绑定到 CoreNodeRouter。",
-    "ref": "core/crates/application/core/src/lib.rs:134"
+    "ref": "core/crates/application/core/src/lib.rs:156"
   },
   {
     "fact": "用 nodeRuntime 与 nodeRouter 创建 RuntimeRemoteLinkService 作为访问服务。",
-    "ref": "core/crates/application/core/src/lib.rs:144"
+    "ref": "core/crates/application/core/src/lib.rs:166"
   },
   {
     "fact": "CoreApplicationConfig 包含启动一棵 Core 树所需的宿主输入：hostManager、deviceInfo、startSpaceSync、localClientConfigurator、nodeServices。",
@@ -521,23 +521,23 @@
   },
   {
     "fact": "LocalCoreProxy 持有 application、applicationServices、chatRuntimeHolder。",
-    "ref": "core/crates/proxy/local/src/lib.rs:37"
+    "ref": "core/crates/proxy/local/src/lib.rs:38"
   },
   {
     "fact": "还持有 spaceRuntime、hostManager、deviceToolService、toolRuntimeSupport、coreStreamPool。",
-    "ref": "core/crates/proxy/local/src/lib.rs:47"
+    "ref": "core/crates/proxy/local/src/lib.rs:48"
   },
   {
     "fact": "hostManager() 返回该本地代理捕获的 HostManager。",
-    "ref": "core/crates/proxy/local/src/lib.rs:78"
+    "ref": "core/crates/proxy/local/src/lib.rs:79"
   },
   {
     "fact": "deviceToolService() 返回本应用的入站设备工具服务。",
-    "ref": "core/crates/proxy/local/src/lib.rs:67"
+    "ref": "core/crates/proxy/local/src/lib.rs:68"
   },
   {
     "fact": "coreNodeLocalRuntime() 在本 Core 的 Host API 之上构建共享节点能力容器。",
-    "ref": "core/crates/proxy/local/src/lib.rs:270"
+    "ref": "core/crates/proxy/local/src/lib.rs:271"
   },
   {
     "fact": "HostManager 结构的字段包括 serviceDiscoveryHost、httpServerHost、tcpHost。",
@@ -549,7 +549,7 @@
   },
   {
     "fact": "newWithContext(hostManager) 从 HostManager 创建应用实例。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:139"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:140"
   },
   {
     "fact": "普通请求（ordinary request）留在本机 Core 执行。",
