@@ -18,8 +18,8 @@ date: 2026-11-11
 ## AI 速览
 
 - `import_operit1_snapshot` — 导入 Operit1 快照的 CLI 处理函数，先预检再写入。`apps/cli/src/cli/transfer.rs:410`
-- `inspectOperit1Snapshot` — 服务层预检入口，读快照返回导入前预览。`core/crates/runtime/application/src/services/SnapshotImportManager.rs:391`
-- `importOperit1Snapshot` — 服务层导入入口，按所选部分导入一份密封快照（未指定则全部七部分）并发布进度事件。`core/crates/runtime/application/src/services/SnapshotImportManager.rs:416` `core/crates/runtime/application/src/services/SnapshotImportManager.rs:416`
+- `inspectOperit1Snapshot` — 服务层预检入口，读快照返回导入前预览。`core/crates/runtime/application/src/services/SnapshotImportManager.rs:394`
+- `importOperit1Snapshot` — 服务层导入入口，按所选部分导入一份密封快照（未指定则全部七部分）并发布进度事件。`core/crates/runtime/application/src/services/SnapshotImportManager.rs:419` `core/crates/runtime/application/src/services/SnapshotImportManager.rs:419`
 - `Operit1SnapshotPreview` — 导入前预览，含聊天数、消息数、文件数与 `issues`。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:122` `core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:134`
 - `Operit1SnapshotImportResult` — 导入结果，含可选 `modelConfig`、`completedSections`、`issues` 与聊天、消息、记忆、文件计数。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:148`
 - `Operit1RoomSchemaVersion` — 源 schema 枚举，含 `V10`、`V20`、`V21` 三个变体，目标 SQLite 迁移属于 store 层。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:9`
@@ -90,19 +90,19 @@ date: 2026-11-11
 - rescue 的 export、inspect、import、resume 接受公共的 `--runtime-root` 与 `--workspace-root` 选项。`apps/cli/src/rescue.rs:22`
 - `--confirm` 仅对 import 与 resume 有效，export 或 inspect 传 `--confirm` 报错。`apps/cli/src/rescue.rs:35`
 - 顶层帮助把 `operit2 rescue <command>` 列为导出、检查、导入或恢复数据救援的入口。`apps/cli/src/cli/mod.rs:1619`
-- Flutter 维护界面是独立路由，`DataRescueApp` 不构造应用服务与插件 UI，不走 CoreApplicationService、RuntimeBootstrapManager 的常规启动。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:49`
-- 身份快照原生与浏览器统一用 `operit.runtime.v1` 归档布局（承接已删除的 operit.browser.v1），原生无身份时仍用 `operit.files.v1`；归档是普通 ZIP 文件，不需要密码；每次恢复前按声明大小与 SHA-256 校验每个 payload。`core/crates/persistence/rescue/src/snapshot.rs:5` `hosts/common/operit-host-data-rescue/src/lib.rs:901` `core/crates/persistence/rescue/src/archive.rs:247`
-- 恢复先暂存校验再发布，原目录保留在生成的 `.operit-retained-` 前缀路径（原生平台）；浏览器不再生成 data-rescue/retained- 路径，改以导入 journal 保留非快照 OPFS 记录及其原始 extent。`core/crates/persistence/rescue/src/lib.rs:210` `hosts/common/operit-host-data-rescue/src/lib.rs:663` `apps/flutter/app/web/runtime/src/operit_data_rescue_worker.ts:408`
-- 正常进程持有租约时维护界面报告具体锁错误，Android 提供停止正常进程的命令，iOS 须冷启动。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:303` apps/flutter/app/ios/Runner/SceneDelegate.swift:47
-- 导入只发布声明的托管根并保留被置换的原生根，应用目录下其他条目不再导出、恢复或删除；持久的中断发布阻塞正常启动，仅由显式 `resume` 推进。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:741` `hosts/common/operit-host-data-rescue/src/lib.rs:43`
+- Flutter 维护界面是独立路由，`DataRescueApp` 不构造应用服务与插件 UI，不走 CoreApplicationService、RuntimeBootstrapManager 的常规启动。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:50`
+- 身份快照原生与浏览器统一用 `operit.runtime.v1` 归档布局（承接已删除的 operit.browser.v1），原生无身份时仍用 `operit.files.v1`；归档是普通 ZIP 文件，不需要密码；每次恢复前按声明大小与 SHA-256 校验每个 payload。`core/crates/persistence/rescue/src/snapshot.rs:5` `hosts/common/operit-host-data-rescue/src/lib.rs:1110` `core/crates/persistence/rescue/src/archive.rs:247`
+- 恢复先暂存校验再发布，原目录保留在 `data-rescue/<导入 id>/retained/<role>` 路径（原生平台，目标不在应用目录下时该树位于目标父目录下；旧 journal 的 `.operit-retained-` 前缀路径仍被认证兼容）；浏览器不再生成 data-rescue/retained- 路径，改以导入 journal 保留非快照 OPFS 记录及其原始 extent。`core/crates/persistence/rescue/src/lib.rs:209` `hosts/common/operit-host-data-rescue/src/lib.rs:380` `apps/flutter/app/web/runtime/src/operit_data_rescue_worker.ts:439` `hosts/common/operit-host-data-rescue/src/lib.rs:395`
+- 正常进程持有租约时维护界面报告具体锁错误，Android 提供停止正常进程的命令，iOS 须冷启动。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:302` apps/flutter/app/ios/Runner/SceneDelegate.swift:47
+- 导入只发布声明的托管根并保留被置换的原生根，应用目录下其他条目不再导出、恢复或删除；持久的中断发布阻塞正常启动，由显式 `resume` 完成发布或显式 `abort` 回滚到导入前数据。`apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:966` `hosts/common/operit-host-data-rescue/src/lib.rs:45` `apps/flutter/app/lib/ui/rescue/DataRescueApp.dart:978`
 - 清单 `layout` 与当前 Host 布局不符时拒绝恢复（身份快照原生与浏览器同为 operit.runtime.v1）。`core/crates/persistence/rescue/src/archive.rs:190`
-- 恢复入口标签为 从备份恢复，导出、源读取、清单检查、完整性校验、暂存恢复、恢复文件验证、发布、中断导入完成、目标保存均报告实测阶段计数。apps/flutter/app/lib/l10n/app_zh.arb:4849 `core/crates/persistence/rescue/src/lib.rs:23`
+- 导出、源读取、清单检查、完整性校验、暂存恢复、恢复文件验证、发布、中断导入完成、目标保存均报告实测阶段计数。`core/crates/persistence/rescue/src/lib.rs:25`
 
 ## 关键符号
 
 - `import_operit1_snapshot` — 导入 Operit1 快照的 CLI 处理函数，先预检再写入。`apps/cli/src/cli/transfer.rs:410`
-- `inspectOperit1Snapshot` — 服务层预检入口，读快照返回导入前预览。`core/crates/runtime/application/src/services/SnapshotImportManager.rs:391`
-- `importOperit1Snapshot` — 服务层导入入口，按所选部分导入一份密封快照（未指定则全部七部分）并发布进度事件。`core/crates/runtime/application/src/services/SnapshotImportManager.rs:416` `core/crates/runtime/application/src/services/SnapshotImportManager.rs:416`
+- `inspectOperit1Snapshot` — 服务层预检入口，读快照返回导入前预览。`core/crates/runtime/application/src/services/SnapshotImportManager.rs:394`
+- `importOperit1Snapshot` — 服务层导入入口，按所选部分导入一份密封快照（未指定则全部七部分）并发布进度事件。`core/crates/runtime/application/src/services/SnapshotImportManager.rs:419` `core/crates/runtime/application/src/services/SnapshotImportManager.rs:419`
 - `Operit1SnapshotPreview` — 导入前预览，含 formatVersion、packageName、createdAt、chatCount、messageCount、issues。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:125` `core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:134`
 - `Operit1SnapshotImportResult` — 导入结果，含可选 `modelConfig`、`completedSections`、`issues` 与聊天、消息、记忆、文件计数。`core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs:148`
 - `Operit1RoomSchemaVersion` — 源 schema 枚举，含 `V10`、`V20`、`V21` 三个变体，目标 SQLite 迁移属于 store 层。`core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs:9`
@@ -127,7 +127,7 @@ date: 2026-11-11
 
 - seed 文件：README.md（266 行），全文已读；原 docs/data-rescue.md 已删除，数据救援事实改锚源码（见下）。`README.md:1`
 - 直接相关的 Operit2 文件：apps/cli/src/cli/transfer.rs、apps/cli/src/cli/mod.rs、apps/cli/src/rescue.rs、core/crates/runtime/application/src/services/SnapshotImportManager.rs、core/crates/runtime/application/src/data/backup/Operit1SnapshotImportManager.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1SnapshotArchive.rs、core/crates/runtime/application/src/data/backup/Operit1RoomSchemaMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1ChatMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1PreferenceMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1DataStorePreferences.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1CharacterCards.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1ModelMigration.rs、core/crates/runtime/application/src/data/backup/operit1/Operit1MemoryStorage.rs、core/crates/plugin/sdk/src/toolpkg/ToolPkgApiVersion.rs，以上均已按引用行核验。`README.md:1`
-- 数据救援源码锚：apps/flutter/app/lib/ui/rescue/DataRescueApp.dart（1241 行）、core/crates/persistence/rescue/src/archive.rs（345 行）、core/crates/persistence/rescue/src/lib.rs（383 行）、hosts/common/operit-host-data-rescue/src/lib.rs（1466 行）、hosts/web/src/data_rescue.rs（154 行）与各平台入口文件，均已按引用行核验。`core/crates/persistence/rescue/src/archive.rs:190`
+- 数据救援源码锚：apps/flutter/app/lib/ui/rescue/DataRescueApp.dart（1506 行）、core/crates/persistence/rescue/src/archive.rs（345 行）、core/crates/persistence/rescue/src/lib.rs（427 行）、hosts/common/operit-host-data-rescue/src/lib.rs（1670 行）、hosts/web/src/data_rescue.rs（154 行）与各平台入口文件，均已按引用行核验。`core/crates/persistence/rescue/src/archive.rs:190`
 - 直接相关的一代文件（来源仓库：一代，AAswordman/Operit @ dbf71916）：app/src/main/java/com/ai/assistance/operit/data/backup/RawSnapshotBackupManager.kt、app/src/main/java/com/ai/assistance/operit/ui/features/settings/screens/ChatBackupSettingsScreen.kt，均已按引用行核验。`README.md:1`
 - 详细的 Operit1→Operit2 FAQ 在 Operit-wiki 附录草稿里，本页不重写。wiki-drafts/appendix-operit1-to-operit2-faq.md:2
 - 源码基线：AAswordman/Operit2 @ 7fbfa2b；一代 AAswordman/Operit @ dbf71916。`README.md:1`

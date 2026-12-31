@@ -150,18 +150,18 @@ watch 方法经 bridge.watchStream 发起请求，并过滤掉 `Completed` 事�
 - `runtimeStorageHost` 在未设置 `RuntimeStorageHost` 时 panic（`core/crates/proxy/local/src/lib.rs:241`）
 - `filesystem` 返回 `Arc<operit_vfs::VisualFileSystem::VisualFileSystem>`，由 `hostManager.vfs()` 构建；VFS 未设置时 panic，消息为 `LocalCoreProxy requires VFS`；旧的 fileSystemHost 已删除（`core/crates/proxy/local/src/lib.rs:298`）。
 - CoreLinkSharedClient::call 经 `dispatchCall` 分发，成功返回 `CoreCallResponse::ok`，失败返回 `CoreCallResponse::err`（`core/crates/proxy/local/src/lib.rs:332`）
-- `dispatchCall` 把请求交给生成的 `generated_dispatch_core_proxy_call`，在 `isolation::future` 中执行，并把捕获的流附件收养进流池（`core/crates/proxy/local/src/lib.rs:441`）
+- `dispatchCall` 先分流：core/application 的同步复制调用与偏好、聊天文件同步等存储调用经 Host 调度器任务执行，其余直接执行；最终由 `executeCall` 把请求交给生成的 `generated_dispatch_core_proxy_call`，在 `isolation::future` 中执行，并把捕获的流附件收养进流池（`core/crates/proxy/local/src/lib.rs:448`）（`core/crates/proxy/local/src/lib.rs:475`）
 - 异步 watch 快照在 `withCoreStreamCapture` 与 `isolation::future` 中调用生成的 `generated_dispatch_core_proxy_watch_snapshot_async`，错误消息后追加请求上下文（`core/crates/proxy/local/src/lib.rs:348`）。
 - `watch` 目标为 `CORE_STREAM_TARGET` 时从流池打开匿名流源，否则走生成的 watch 分发（`core/crates/proxy/local/src/lib.rs:362`）
-- `dispatchWatchSnapshot` 是同步分发器，调用生成的 `generated_dispatch_core_proxy_watch_snapshot`（`core/crates/proxy/local/src/lib.rs:460`）
-- `dispatchWatch` 是同步分发器，目标为 `CORE_STREAM_TARGET` 时从流池打开，否则调用生成的 `generated_dispatch_core_proxy_watch`（`core/crates/proxy/local/src/lib.rs:470`）
-- `watchSnapshotSync` 对外暴露同步 watch 快照分发（`core/crates/proxy/local/src/lib.rs:449`）
-- `watchSync` 对外暴露同步 watch 流分发（`core/crates/proxy/local/src/lib.rs:455`）
+- `dispatchWatchSnapshot` 是同步分发器，调用生成的 `generated_dispatch_core_proxy_watch_snapshot`（`core/crates/proxy/local/src/lib.rs:494`）
+- `dispatchWatch` 是同步分发器，目标为 `CORE_STREAM_TARGET` 时从流池打开，否则调用生成的 `generated_dispatch_core_proxy_watch`（`core/crates/proxy/local/src/lib.rs:504`）
+- `watchSnapshotSync` 对外暴露同步 watch 快照分发（`core/crates/proxy/local/src/lib.rs:483`）
+- `watchSync` 对外暴露同步 watch 流分发（`core/crates/proxy/local/src/lib.rs:489`）
 - `openPushLocal` 直接在本地 Core 代理上打开调用方拥有的输入流（`core/crates/proxy/local/src/lib.rs:115`）
 - `isReverseStreamRequest` 判断一次 push 请求是否为生成的反向流方法（`core/crates/proxy/local/src/lib.rs:124`）
 - `openReverseStream` 委托给生成的 `generated_open_reverse_stream`（`core/crates/proxy/local/src/lib.rs:129`）
-- `adoptCoreStreamAttachments` 把序列化流源转交给代理自有的流池（`core/crates/proxy/local/src/lib.rs:479`）
-- `openCoreStreamWatch` 从流池打开匿名流源（`core/crates/proxy/local/src/lib.rs:484`）
+- `adoptCoreStreamAttachments` 把序列化流源转交给代理自有的流池（`core/crates/proxy/local/src/lib.rs:513`）
+- `openCoreStreamWatch` 从流池打开匿名流源（`core/crates/proxy/local/src/lib.rs:518`）
 - `shutdownToolPkgExecutionEngines` 调用 `toolPkgShutdown` 释放容器拥有的执行引擎 worker，不占用异步应用锁（`core/crates/proxy/local/src/lib.rs:165`）
 
 ### 桥：应用自有请求的分发边界
@@ -197,7 +197,7 @@ watch 方法经 bridge.watchStream 发起请求，并过滤掉 `Completed` 事�
 - `CoreProxyErrorDetails`：生成的 Dart 错误详情模型（`core/crates/proxy/dart-codegen/src/lib.rs:127`）
 - `dart_type`：Rust 类型到 Dart 类型的映射（`core/crates/proxy/dart-codegen/src/lib.rs:1422`）
 - `control_call_registry`：必须走控制调用的登记表（`core/crates/proxy/dart-codegen/src/lib.rs:520`）
-- `dispatchCall`：本地调用分发的统一入口（`core/crates/proxy/local/src/lib.rs:438`）
+- `dispatchCall`：本地调用分发的统一入口（`core/crates/proxy/local/src/lib.rs:448`）
 - `generatedTargetForSchema`：schema 键到稳定目标字符串的映射（`core/crates/proxy/local/src/lib.rs:84`）
 
 ## 调用链
@@ -217,8 +217,8 @@ watch 方法经 bridge.watchStream 发起请求，并过滤掉 `Completed` 事�
 13. `write_dart_proxy_artifacts` 写出生成的 Dart 产物（`core/crates/proxy/dart-codegen/src/lib.rs:45`）。
 14. `new` 接收 `OperitApplication`，建成运行时（`core/crates/proxy/local/src/lib.rs:136`）。
 15. Dart 客户端经 bridge.callBytes 发送 `CoreCallRequest`（`core/crates/proxy/dart-codegen/src/lib.rs:496`）
-16. `dispatchCall` 把请求交给生成的 `generated_dispatch_core_proxy_call`（`core/crates/proxy/local/src/lib.rs:441`）。
-17. watch 请求经生成的 watch 分发打开流，流附件由 `adoptCoreStreamAttachments` 收养进 `coreStreamPool`（`core/crates/proxy/local/src/lib.rs:479`）
+16. `dispatchCall` 分流后最终把请求交给生成的 `generated_dispatch_core_proxy_call`（`core/crates/proxy/local/src/lib.rs:448`）（`core/crates/proxy/local/src/lib.rs:475`）。
+17. watch 请求经生成的 watch 分发打开流，流附件由 `adoptCoreStreamAttachments` 收养进 `coreStreamPool`（`core/crates/proxy/local/src/lib.rs:513`）
 
 ## 来源
 

@@ -28,7 +28,7 @@
     "ref": "core/crates/tool/services/src/tools/PackageToolExecutor.rs:98"
   },
   {
-    "fact": "packageToolResult 把 JsPackageToolCallResult 转成 ToolResult，成功的结果按 JSON 解析为 JsonResultData，失败的结果经 stringResultData 包装。",
+    "fact": "packageToolResult 把 JsPackageToolCallResult 转成 ToolResult，成功的结果按 JSON 解析为 JsonResultData，失败的结果中带字符串 code 与布尔 retryable 的按 JSON 解析为 JsonResultData 并写入 message，其余失败经 stringResultData 包装。",
     "ref": "core/crates/tool/services/src/tools/PackageToolExecutor.rs:108"
   },
   {
@@ -97,95 +97,95 @@
   },
   {
     "fact": "ensureQuickPluginCreatorBundledSkill 在 PackageBuilder 技能不存在时导入它，已存在则直接返回。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:442"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:444"
   },
   {
     "fact": "readSkillContent 读取已安装技能的 SKILL.md 文件内容。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:457"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:459"
   },
   {
     "fact": "getSkillSystemPrompt 生成的提示词以 Using package (Skill): {技能名} 与 Use Time 开头，并写明执行策略与描述。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:475"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:477"
   },
   {
     "fact": "提示词包含 SKILL.md 路径与技能目录。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:483"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:485"
   },
   {
     "fact": "提示词包含技能目录的目录树与 SKILL.md 全文。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:491"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:493"
   },
   {
     "fact": "`deleteSkill` 接收 `sqlite` 运行时 SQLite Host，通过 `extensionStore()` 删除 `skill` 记录，返回删除是否成功。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:503"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:505"
   },
   {
     "fact": "导入技能压缩包时先解压到技能根目录父目录下的 .import_tmp_{uuid} 暂存目录。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:531"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:533"
   },
   {
     "fact": "导入完成后删除临时目录。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:547"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:549"
   },
   {
     "fact": "导入时压缩包内只有一个子目录，则以它为搜索根。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:569"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:571"
   },
   {
     "fact": "导入时可指定压缩包内的子目录作为搜索起点。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:574"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:576"
   },
   {
     "fact": "safeChildPath 只接受 Normal 路径组件，其他组件报错 Invalid import path。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:961"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:963"
   },
   {
     "fact": "导入时先找搜索根下的直接 SKILL.md，找不到则递归查找整个子树。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:931"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:933"
   },
   {
     "fact": "递归查找不到 SKILL.md 时，导入报错 No SKILL.md found in the imported zip。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:591"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:593"
   },
   {
     "fact": "导入的技能名优先取 SKILL.md 元数据的 name。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:648"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:650"
   },
   {
     "fact": "导入命名都为空时用 skill 作为目录名。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:667"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:669"
   },
   {
     "fact": "导入目标已存在同名技能时报错 Skill already exists in an installation location。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:674"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:676"
   },
   {
     "fact": "解析技能元数据时先读开头的 --- frontmatter 块。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:763"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:765"
   },
   {
     "fact": "frontmatter 中 name 或 description 缺失时，扫描文件前 40 行补齐。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:772"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:774"
   },
   {
     "fact": "导入打包技能资产时，相对路径只接受 Normal 组件，否则报错 Invalid plugin type asset path。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:815"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:817"
   },
   {
     "fact": "写入打包技能前，先把旧技能目录移入 previous 备份，再把准备好的新目录移入原位。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:378"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:379"
   },
   {
     "fact": "目录树文本按文件在前、目录在后排序，同类按名称不区分大小写排序。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:846"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:848"
   },
   {
     "fact": "解压 zip 时拒绝 enclosed_name 为空的条目，报错 Zip entry is outside target dir。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:878"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:880"
   },
   {
     "fact": "技能根目录取自 paths.skills_dir()。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:717"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:719"
   },
   {
     "fact": "`MCPManager` 状态按运行时存储属主隔离，`INSTANCES` 为 `ArcSwapOption` 注册表。",
@@ -368,120 +368,120 @@
     "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:57"
   },
   {
-    "fact": "select_tool 先要求注册表就绪，再检查包已启用，否则报错 Package is disabled。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:76"
+    "fact": "select_tool 先要求注册表就绪，再经 selectPackageTool 检查包已启用，否则报错 Package is disabled。",
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:2774"
   },
   {
     "fact": "select_tool 返回工具定义、激活状态 id、包 API 版本与 ToolPkg 子包运行时；取不到包 API 版本时报错 Package not registered。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:84"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:80"
   },
   {
     "fact": "ToolPkg 执行引擎在取得注册表快照后创建，避免创建过程重入包目录。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:97"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:98"
   },
   {
     "fact": "materializeToolPkgResource 把 ToolPkg 资源物化为文件，返回 /operitapp/data 下的 VFS 路径。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:175"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:180"
   },
   {
     "fact": "资源输出文件名取请求指定值，否则取包声明值，并只保留 basename。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:128"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:133"
   },
   {
     "fact": "有容器运行时直接从容器复制资源，否则解析子包运行时复制。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:144"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:149"
   },
   {
     "fact": "三种路径都找不到目标时报错 ToolPkg resource target not found。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:159"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:164"
   },
   {
     "fact": "resolveJsToolName 中工具名已含冒号时原样返回。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:183"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:188"
   },
   {
     "fact": "按 package_name 解析时包不存在报错 Package not found。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:196"
-  },
-  {
-    "fact": "package_name 与 subpackage_id 同时给出时报错。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:208"
-  },
-  {
-    "fact": "按 subpackage_id 解析时找首选包名，找不到报错 ToolPkg subpackage not found。",
     "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:201"
   },
   {
+    "fact": "package_name 与 subpackage_id 同时给出时报错。",
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:213"
+  },
+  {
+    "fact": "按 subpackage_id 解析时找首选包名，找不到报错 ToolPkg subpackage not found。",
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:206"
+  },
+  {
     "fact": "ToolPkg IPC 计时只在 OPERIT_PROFILE_COMPOSE_STAGES 环境变量存在时启用。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:245"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:250"
   },
   {
     "fact": "未给目标上下文键且运行时为 main 时，默认上下文键为 toolpkg_main:{目标}。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:303"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:308"
   },
   {
     "fact": "请求的运行时与上下文键推断的运行时不一致时报错。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:320"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:325"
   },
   {
     "fact": "main 目标的上下文键必须等于 toolpkg_main:{目标}。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:327"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:332"
   },
   {
     "fact": "依赖调用要求被调用的提供方目标为 main 运行时，且提供方包不同于调用方包。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:344"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:350"
   },
   {
     "fact": "IPC 目标的 ToolPkg 容器不存在时报错 ToolPkg container not found。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:339"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:344"
   },
   {
     "fact": "IPC 目标包被禁用时报错 ToolPkg package is disabled。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:346"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:352"
   },
   {
     "fact": "非 main 目标取不到已激活的执行引擎时报错 ToolPkg runtime is not active。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:384"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:390"
   },
   {
     "fact": "执行前校验引擎仍是当前引擎，否则报错执行上下文已被释放或替换。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:398"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:404"
   },
   {
     "fact": "依赖调用要求调用方与提供方都启用。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:503"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:509"
   },
   {
     "fact": "调用方必须在 requires 或 optionalRequires 中声明对提供方的依赖。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:507"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:513"
   },
   {
     "fact": "提供方版本必须落在调用方声明的 minVersion 与 maxVersion 范围内，否则报错 Dependency version mismatch。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:524"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:530"
   },
   {
     "fact": "提供方必须发布 public_api，否则报错。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:535"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:541"
   },
   {
     "fact": "依赖方法必须在提供方的 publicApis 中，否则报错 Public API not found。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:544"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:550"
   },
   {
     "fact": "上下文键 toolpkg_main: 前缀对应 main 运行时，toolpkg_provider: 对应 provider 运行时。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:551"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:557"
   },
   {
     "fact": "上下文键 toolpkg_compose:、toolpkg_compose_dsl: 与 toolpkg_xml_render: 前缀对应 ui 运行时，toolpkg_sandbox: 对应 sandbox 运行时。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:563"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:569"
   },
   {
     "fact": "requiredText 要求非空字符串。",
-    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:575"
+    "ref": "core/crates/tool/services/src/tools/ToolJsRuntime.rs:581"
   },
   {
     "fact": "指定子目录导入时找不到 SKILL.md，报错 No SKILL.md found in the selected import path。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:589"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:591"
   },
   {
     "fact": "MCPManager 使用 mcp_runtime::plugins 的 MCPBridgeClient 与 MCP 服务器通信。",
@@ -489,18 +489,18 @@
   },
   {
     "fact": "依赖调用的调用方只需绑定 ToolPkg context，请求的目标运行时固定为 main。",
-    "ref": "core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:2379"
+    "ref": "core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:2393"
   },
   {
     "fact": "`package_name` 参数指定要激活的包。",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:84"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:81"
   },
   {
     "fact": "命中技能时，激活返回 `getSkillSystemPrompt` 生成的指令提示词。",
-    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:467"
+    "ref": "core/crates/tool/services/src/tools/skill/SkillManager.rs:469"
   },
   {
-    "fact": "激活经 `usePackage` 执行。",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1159"
+    "fact": "激活经 `usePackageInternal` 执行。",
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:1297"
   }
 ]

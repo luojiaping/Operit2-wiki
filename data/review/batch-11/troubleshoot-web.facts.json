@@ -180,7 +180,7 @@
   "ref": "apps/flutter/app/tool/windows_native_composition_probe.dart:102"
  },
  {
-  "fact": "SDK 版本锁定在 apps/flutter/app/.fvmrc（3.41.10-ohos-0.0.2-beta.operit.25.10），SDK 与应用命令从 apps/flutter/app 运行。",
+  "fact": "SDK 版本锁定在 apps/flutter/app/.fvmrc（3.41.10-ohos-0.0.2-beta.operit.25.12），SDK 与应用命令从 apps/flutter/app 运行。",
   "ref": "apps/flutter/app/.fvmrc:2"
  },
  {

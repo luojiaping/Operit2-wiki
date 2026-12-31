@@ -277,67 +277,67 @@
  },
  {
   "fact": "`readBytesRange` 从 Worker 拥有的 OPFS 运行时存储读一段有界字节范围",
-  "ref": "hosts/web/src/tools/storage/mod.rs:71"
+  "ref": "hosts/web/src/tools/storage/mod.rs:92"
  },
  {
   "fact": "`writeBytesAtomically` 直接调用 `writeBytes`",
-  "ref": "hosts/web/src/tools/storage/mod.rs:108"
+  "ref": "hosts/web/src/tools/storage/mod.rs:129"
  },
  {
   "fact": "`createWriteSession` 返回会话标识字符串",
-  "ref": "hosts/web/src/tools/storage/mod.rs:197"
+  "ref": "hosts/web/src/tools/storage/mod.rs:218"
  },
  {
   "fact": "`commit` 调用桥接 `commitWriteSession`",
-  "ref": "hosts/web/src/tools/storage/mod.rs:183"
+  "ref": "hosts/web/src/tools/storage/mod.rs:204"
  },
  {
   "fact": "`discard` 调用桥接 `discardWriteSession`",
-  "ref": "hosts/web/src/tools/storage/mod.rs:189"
+  "ref": "hosts/web/src/tools/storage/mod.rs:210"
  },
  {
   "fact": "桥接值为空或未定义时 `readSecret` 返回 `None`",
-  "ref": "hosts/web/src/tools/storage/mod.rs:207"
+  "ref": "hosts/web/src/tools/storage/mod.rs:228"
  },
  {
   "fact": "`openSqliteDatabase` 调用桥接 `open` 并持有返回的连接标识字符串",
-  "ref": "hosts/web/src/tools/storage/mod.rs:230"
+  "ref": "hosts/web/src/tools/storage/mod.rs:251"
  },
  {
   "fact": "`readColumnRange` 把读取长度限制在 64 KiB 以内",
-  "ref": "hosts/web/src/tools/storage/mod.rs:268"
+  "ref": "hosts/web/src/tools/storage/mod.rs:284"
  },
  {
   "fact": "`columnSize` 用 `length` 加 `CAST` 到 `BLOB` 的 SQL 查询列字节数",
-  "ref": "hosts/web/src/tools/storage/mod.rs:263"
+  "ref": "hosts/web/src/tools/storage/mod.rs:279"
  },
  {
   "fact": "`toast` 把消息转发到桥接 `toast` 方法",
-  "ref": "hosts/web/src/tools/system/mod.rs:31"
+  "ref": "hosts/web/src/tools/system/mod.rs:44"
  },
  {
   "fact": "`setClipboardText` 返回桥接存下的文本",
-  "ref": "hosts/web/src/tools/system/mod.rs:39"
+  "ref": "hosts/web/src/tools/system/mod.rs:52"
  },
  {
   "fact": "`installApp` 先调用 `timing.requireImmediate`，要求立即安装时机",
-  "ref": "hosts/web/src/tools/system/mod.rs:100"
+  "ref": "hosts/web/src/tools/system/mod.rs:114"
  },
  {
   "fact": "桥接返回空图片字节时 `captureScreenshot` 报错",
-  "ref": "hosts/web/src/tools/system/mod.rs:239"
+  "ref": "hosts/web/src/tools/system/mod.rs:253"
  },
  {
   "fact": "截图保存时创建父目录后经 `WebFileSystemHost` 写下截图字节并返回路径",
-  "ref": "hosts/web/src/tools/system/mod.rs:244"
+  "ref": "hosts/web/src/tools/system/mod.rs:259"
  },
  {
   "fact": "`recognizeText` 先经 `FileSource` 的 `readBytes` 读图片字节，再调用桥接 `recognizeText`",
-  "ref": "hosts/web/src/tools/system/mod.rs:254"
+  "ref": "hosts/web/src/tools/system/mod.rs:269"
  },
  {
   "fact": "`getDeviceInfo` 读取 `deviceId`、`model`、`manufacturer`、`androidVersion`、`sdkVersion`",
-  "ref": "hosts/web/src/tools/system/mod.rs:276"
+  "ref": "hosts/web/src/tools/system/mod.rs:291"
  },
  {
   "fact": "Web 终端的平台为 `web-linux-vm`，终端为 `v86`，终端类型为 `shell`",
@@ -361,7 +361,7 @@
  },
  {
   "fact": "终端会话标识按 `linux-vm-terminal-{value}` 分配",
-  "ref": "hosts/web/src/tools/terminal/mod.rs:501"
+  "ref": "hosts/web/src/tools/terminal/mod.rs:531"
  },
  {
   "fact": "桥接值为空或未定义时 `pollPtyExitCode` 返回 `None`",
@@ -369,31 +369,31 @@
  },
  {
   "fact": "会话列表列出未退出的会话，进程所属会话即使已退出也会列出，条目 `sessionKind` 为 `linux-vm`",
-  "ref": "hosts/web/src/tools/terminal/mod.rs:232"
- },
- {
-  "fact": "按名创建或复用类型化会话时，遇到同名会话直接复用，`isNewSession` 为 false",
   "ref": "hosts/web/src/tools/terminal/mod.rs:262"
  },
  {
+  "fact": "按名创建或复用类型化会话时，遇到同名会话直接复用，`isNewSession` 为 false",
+  "ref": "hosts/web/src/tools/terminal/mod.rs:292"
+ },
+ {
   "fact": "新建终端会话从根目录 `/` 启动，默认 24 行 80 列",
-  "ref": "hosts/web/src/tools/terminal/mod.rs:274"
+  "ref": "hosts/web/src/tools/terminal/mod.rs:304"
  },
  {
   "fact": "会话内流式调度拒绝非零 `timeoutMs`，要求会话自有执行",
-  "ref": "hosts/web/src/tools/terminal/mod.rs:337"
- },
- {
-  "fact": "`executeHiddenCommand` 报错，浏览器本地 Linux 虚拟机终端不提供隐藏命令执行",
   "ref": "hosts/web/src/tools/terminal/mod.rs:367"
  },
  {
+  "fact": "`executeHiddenCommand` 报错，浏览器本地 Linux 虚拟机终端不提供隐藏命令执行",
+  "ref": "hosts/web/src/tools/terminal/mod.rs:397"
+ },
+ {
   "fact": "`getSessionScreen` 用 `vt100::Parser` 渲染保留的串口屏幕内容",
-  "ref": "hosts/web/src/tools/terminal/mod.rs:416"
+  "ref": "hosts/web/src/tools/terminal/mod.rs:446"
  },
  {
   "fact": "会话内执行命令返回 `output`、`exitCode`、`timedOut`、`workingDir`",
-  "ref": "hosts/web/src/tools/terminal/mod.rs:305"
+  "ref": "hosts/web/src/tools/terminal/mod.rs:335"
  },
  {
   "fact": "`createArchive` 把声明的字节长度转成 `i64` 再传给桥接",
@@ -585,7 +585,7 @@
  },
  {
   "fact": "`destroyHostJavaScriptRuntimeState` 把状态标为已销毁并移除状态与锁",
-  "ref": "hosts/web/src/javascript_runtime.rs:645"
+  "ref": "hosts/web/src/javascript_runtime.rs:618"
  },
  {
   "fact": "同机引擎对比用 Chrome 155 与编译为 WASM 的 QuickJS-NG 0.16.2（-O3），预热后测七个样本并核对校验和",

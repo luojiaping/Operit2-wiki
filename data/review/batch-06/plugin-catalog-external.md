@@ -51,7 +51,7 @@ subagents 工具子包的默认启用声明位于 src/tools.ts 的 METADATA 中�
 | dino_runner | com.operit.dino_runner | 0.1.1 | `plugins/packages/external/dino_runner/manifest.json:5` |
 | edge_pixel_pet | com.operit.edge_pixel_pet | 0.1.1 | `plugins/packages/external/edge_pixel_pet/manifest.json:3` |
 | floating_window_demo | com.operit.floating_window_demo | 0.1.1 | `plugins/packages/external/floating_window_demo/manifest.json:3` |
-| image_workbench | com.operit.image_workbench | 1.1.0 | `plugins/packages/external/image_workbench/manifest.json:3` |
+| image_workbench | com.operit.image_workbench | 1.2.0 | `plugins/packages/external/image_workbench/manifest.json:3` |
 | message_insert | com.operit.message_insert_bundle | 0.5.0 | `plugins/packages/external/message_insert/manifest.json:3` |
 | moss_atelier | com.operit.moss_atelier | 0.1.1 | `plugins/packages/external/moss_atelier/manifest.json:3` |
 | openui | com.operit.openui | 0.1.1 | `plugins/packages/external/openui/manifest.json:3` |

@@ -21,7 +21,7 @@ Operit2 使用与 SemVer 兼容的版本。`tools/release/RELEASE_SPEC.md:24`
 - tools/build_scripts/release_artifacts.py — 共享的发布包命名实现。`tools/build_scripts/release_artifacts.py:64`
 - core/crates/foundation/util/src/GithubReleaseUtil.rs — 更新器实现。`core/crates/foundation/util/src/GithubReleaseUtil.rs:22`
 - `cliVersion` — CLI 以其 Cargo 包版本作为该值。`apps/cli/src/cli/mod.rs:1587`
-- `coreVersion` — App 从 operit_runtime 暴露该值。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1016`
+- `coreVersion` — App 从 operit_runtime 暴露该值。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1047`
 - 主入口 build_release.py，`--scope` 由 `ReleaseScope` 枚举定义取值。`tools/release/build_release.py:1310`
 - `ReleaseScope` 的取值为 `cli`、`app`、`full`、`none`。`tools/release/build_release.py:114`
 - 数据流向：Cargo 与 pubspec 版本 → `build_release.py` 校验与构建 → `tools/release/dist` 暂存资产 → publish_dist.py 上传到 GitHub Release → 更新器按通道与精确文件名发现更新。`BUILDING.md:426`
@@ -56,7 +56,7 @@ Draft release 被更新器忽略。`core/crates/foundation/util/src/GithubReleas
 全部发布包在扩展名之前紧跟完整发布版本（含 prerelease 标识符），命名模板为 `operit2-<product>-<platform>-<architecture>-<release-version>.<extension>`。`tools/build_scripts/release_artifacts.py:64`
 共享命名实现是 tools/build_scripts/release_artifacts.py。`tools/build_scripts/release_artifacts.py:64`
 Windows App 构建从 Flutter 发布目录产出中文 MSI 安装器，Windows App 不再以便携 ZIP 作为发布包。`tools/release/build_release.py:1013`
-MSI 为当前用户安装到 %LOCALAPPDATA%\Programs\Operit2，创建桌面与开始菜单快捷方式，并在 Windows 设置中以显式卸载项注册（原生 MSI 条目经 `ARPSYSTEMCOMPONENT` 隐藏，`NoModify` 与 `NoRepair` 均为 1，修改与修复禁用，卸载走完整 UI 的 `msiexec.exe` `/x` `/qf`）。`tools/release/windows-installer/Package.wxs:55` `tools/release/windows-installer/Package.wxs:23` `tools/release/windows-installer/Package.wxs:76`
+MSI 为当前用户安装到 %LOCALAPPDATA%\Programs\Operit2，创建桌面与开始菜单快捷方式，并在 Windows 设置中以显式卸载项注册（原生 MSI 条目经 `ARPSYSTEMCOMPONENT` 隐藏，`NoModify` 与 `NoRepair` 均为 1，修改与修复禁用，卸载走完整 UI 的 `msiexec.exe` `/x` `/qf`）。`tools/release/windows-installer/Package.wxs:58` `tools/release/windows-installer/Package.wxs:23` `tools/release/windows-installer/Package.wxs:79`
 MSI 的三段版本号编码为 major.minor.(patch * 1000 + revision)。`tools/build_scripts/build_windows_msi.py:50`
 MSI 的 revision 取值：dev 为 1–199，preview 为 201–399，rc 为 401–599，stable 为 999。`tools/build_scripts/build_windows_msi.py:49`
 MSI 计数器超过 199、不支持的 prerelease 标识符与 MSI 字段溢出都会显式失败。`tools/build_scripts/build_windows_msi.py:39`
@@ -66,9 +66,9 @@ MSI 计数器超过 199、不支持的 prerelease 标识符与 MSI 字段溢出�
 ### 版本来源
 
 发布版本的来源是 `apps/cli/Cargo.toml` 与 `core/crates/runtime/application/Cargo.toml` 的 package.version，两个值必须相同。`tools/build_scripts/release_artifacts.py:10` `tools/release/build_release.py:382`
-两个 Cargo 版本值不得包含构建元数据，CLI 以其 Cargo 包版本作为 cliVersion，App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1016`
+两个 Cargo 版本值不得包含构建元数据，CLI 以其 Cargo 包版本作为 cliVersion，App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1047`
 Flutter 平台元数据与 Operit2 发布版本分离，`apps/flutter/app/pubspec.yaml` 的版本形式为 `major.minor.patch+buildNumber`。`tools/release/build_release.py:457`
-当前发布版本 `2.0.0-rc.4` 对应的 Flutter 平台版本为 `2.0.0+83`。`apps/flutter/app/pubspec.yaml:19` `apps/cli/Cargo.toml:3`
+当前发布版本 `2.0.0-rc.6` 对应的 Flutter 平台版本为 `2.0.0+85`。`apps/flutter/app/pubspec.yaml:19` `apps/cli/Cargo.toml:3`
 Flutter 的 `major.minor.patch` 必须与 Operit2 发布版本一致，build number 只是 Android、Windows、Linux 与 macOS 构建的平台包元数据。`tools/release/build_release.py:465`
 App 与 full 运行先用当前 Flutter build number 构建，全部所选 App 资产成功后再把 apps/flutter/app/pubspec.yaml 的 build number 加 1；CLI-only 运行不改变 Flutter build number。`BUILDING.md:462`
 Android 的 `module.prop` 使用共享的完整发布版本，并以同一 Flutter build number 作为 `versionCode`；两种 Android 形态都成功后，App/full 发布才把 build number 加 1。`apps/android-module/README.md:46`
@@ -112,9 +112,9 @@ OpenHarmony 仍是本地构建，因为仓库没有其 SDK 与命令行工具的
 
 ### 当前发布身份
 
-仓库已删除 docs/release-notes/ 下的 release notes 文件，当前发布版本为 `2.0.0-rc.4`。`apps/cli/Cargo.toml:3`
+仓库已删除 docs/release-notes/ 下的 release notes 文件，当前发布版本为 `2.0.0-rc.6`。`apps/cli/Cargo.toml:3`
 候选版顺序为 `2.0.0-preview.53` < `2.0.0-rc.1` < `2.0.0-rc.2` < `2.0.0`。`tools/release/RELEASE_SPEC.md:17` `apps/cli/Cargo.toml:3`
-当前 CLI 与 runtime 发布版本均为 `2.0.0-rc.4`。`apps/cli/Cargo.toml:3`
+当前 CLI 与 runtime 发布版本均为 `2.0.0-rc.6`。`apps/cli/Cargo.toml:3`
 同一版本的所有平台产物必须来自同一源码提交，以完整提交 SHA 核对构建来源。`tools/release/RELEASE_SPEC.md:23`
 Preview、RC 和 dev 用户共用预览更新渠道，也能收到正式版。`tools/release/RELEASE_SPEC.md:19`
 完整包发布到 Operit2 仓库，增量清单与补丁只发布到 Operit2-nightly 仓库。`tools/release/RELEASE_SPEC.md:25`
@@ -138,7 +138,7 @@ ARM64 运行时 LTO 构建选项 `OPERIT_ARM64_LTO` 默认开启。`hosts/common
 - tools/build_scripts/release_artifacts.py — 共享的发布包命名实现。`tools/build_scripts/release_artifacts.py:64`
 - core/crates/foundation/util/src/GithubReleaseUtil.rs — 更新器实现。`core/crates/foundation/util/src/GithubReleaseUtil.rs:22`
 - `cliVersion` — CLI 以其 Cargo 包版本作为该值。`apps/cli/src/cli/mod.rs:1587`
-- `coreVersion` — App 从 operit_runtime 暴露该值。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1016`
+- `coreVersion` — App 从 operit_runtime 暴露该值。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1047`
 - `OPERIT_ARM64_WASM` — 新增构建配置，默认 `OFF`。`tools/runtime/linux/arm64/build.sh:29`
 - `module.prop` — 使用共享的完整发布版本，并以同一 Flutter build number 作为 `versionCode`。`apps/android-module/README.md:46`
 - build number — Flutter 平台包元数据，App/full 成功后加 1。`BUILDING.md:462`

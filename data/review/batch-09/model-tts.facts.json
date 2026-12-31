@@ -233,7 +233,7 @@
   },
   {
     "fact": "TTS 设置界面读取的供应商目录来自 Rust 的 TtsCatalog，条目含供应商、请求模板、鉴权头、音频格式、响应管道和音色列表操作",
-    "ref": "core/crates/runtime/application/src/data/preferences/TtsConfigManager.rs:118"
+    "ref": "core/crates/runtime/application/src/data/preferences/TtsConfigManager.rs:150"
   },
   {
     "fact": "新增目录项会出现在 Flutter 的“新建 TTS 供应商”选项中",

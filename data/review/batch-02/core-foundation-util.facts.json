@@ -124,12 +124,12 @@
     "ref": "core/crates/foundation/util/src/lib.rs:51"
   },
   {
-    "fact": "TtsCleaner、TtsSegmenter、UriSerializer 与 WaifuMessageProcessor 是 operit-util 的公开模块。",
-    "ref": "core/crates/foundation/util/src/lib.rs:52"
+    "fact": "TtsCleaner（带 #[cfg(feature = \"full\")] 门）、TtsSegmenter、UriSerializer 与 WaifuMessageProcessor 是 operit-util 的公开模块。",
+    "ref": "core/crates/foundation/util/src/lib.rs:53"
   },
   {
     "fact": "exceptions、stream 与 streamnative 是 operit-util 的公开子模块树。",
-    "ref": "core/crates/foundation/util/src/lib.rs:56"
+    "ref": "core/crates/foundation/util/src/lib.rs:57"
   },
   {
     "fact": "UpdateHttp 是 operit-util 内部的私有模块，不对外公开。",

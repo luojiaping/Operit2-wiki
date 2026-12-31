@@ -25,7 +25,7 @@ date: 2026-11-11
 - `SetupWindow` — MSI 内嵌安装、修复与卸载界面。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:12`
 - `MsiContractTests.Verify` — 检查已编译 MSI 的条件与顺序，不安装也不执行自定义操作。`tools/release/windows-installer/tests/MsiContractTests.cs:8`
 - `build_windows_msi` — 打包流程的入口函数，接受发布目录与目标路径。`tools/build_scripts/build_windows_msi.py:131`
-- MSI 安装的界面入口为 Package.wxs 声明的 EmbeddedUI。`tools/release/windows-installer/Package.wxs:72`
+- MSI 安装的界面入口为 Package.wxs 声明的 EmbeddedUI。`tools/release/windows-installer/Package.wxs:88`
 - 独立清理工具的主入口为 Program.Main，启动 CleanupWindow。`tools/release/windows-installer/cleanup/Program.cs:13`
 - 独立清理工具窗口的标题为 Operit2 用户数据清理，窗口为 760×640。`tools/release/windows-installer/cleanup/Program.cs:32`
 - 清理计划由 CreatePlan 从启动配置 local_runtime_storage.json 生成。`tools/release/windows-installer/shared/UserDataCleanup.cs:72`
@@ -53,11 +53,11 @@ date: 2026-11-11
 - DeleteUserData 与 CleanupDetailsButton 只在 removing 时可见。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:64`
 - 卸载成功且勾选删除数据时，结果文案为本机用户数据和 Operit2 凭据已删除，其他设备与云端的数据未被修改。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:324`
 - 卸载成功且未勾选删除数据时，结果文案为聊天记录和个人设置已保留。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:307`
-- OperitPrepareRemoval 在 InstallInitialize 之前执行，条件为 Installed AND REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE。`tools/release/windows-installer/Package.wxs:46`
-- OperitFinishRemoval 在 InstallFinalize 之后执行，条件为 Installed AND REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE。`tools/release/windows-installer/Package.wxs:48`
-- OperitRegisterShellEntries 在 OperitFinishRemoval 之后执行，条件为 NOT REMOVE~="ALL"。`tools/release/windows-installer/Package.wxs:50`
-- MSI 默认启用详细日志，MsiLogging 为 voicewarmup。`tools/release/windows-installer/Package.wxs:24`
-- OperitCloseApplications 在 InstallValidate 之前执行，条件为 NOT UPGRADINGPRODUCTCODE。`tools/release/windows-installer/Package.wxs:45`
+- OperitPrepareRemoval 在 InstallInitialize 之前执行，条件为 Installed AND REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE。`tools/release/windows-installer/Package.wxs:48`
+- OperitFinishRemoval 在 InstallFinalize 之后执行，条件为 Installed AND REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE。`tools/release/windows-installer/Package.wxs:50`
+- OperitRegisterShellEntries 在 OperitFinishRemoval 之后执行，条件为 NOT REMOVE~="ALL"。`tools/release/windows-installer/Package.wxs:52`
+- MSI 默认启用详细日志，MsiLogging 为 voicewarmup。`tools/release/windows-installer/Package.wxs:25`
+- OperitCloseApplications 在 InstallValidate 之前执行，条件为 NOT UPGRADINGPRODUCTCODE。`tools/release/windows-installer/Package.wxs:47`
 
 ### 安装失败诊断与自动退出
 
@@ -223,24 +223,24 @@ date: 2026-11-11
 - `MsiContractTests.Verify` — 检查已编译 MSI 的条件与顺序，不安装也不执行自定义操作。`tools/release/windows-installer/tests/MsiContractTests.cs:8`
 - `ReadAction` — 从 InstallExecuteSequence 读取指定动作的 Condition 与 Sequence。`tools/release/windows-installer/tests/MsiContractTests.cs:80`
 - `Evaluate` — 在未执行安装的 Windows Installer 会话中求值生命周期场景的条件。`tools/release/windows-installer/tests/MsiContractTests.cs:98`
-- `OPERIT_DELETE_USER_DATA` — Secure 属性，无人值守清理的显式 opt-in 开关。`tools/release/windows-installer/Package.wxs:28`
-- `OPERIT_CLEANUP_PLAN` — Hidden 属性。`tools/release/windows-installer/Package.wxs:29`
-- `OperitPrepareRemoval` — 自定义操作，入口为 PrepareRemoval，Return 为 check。`tools/release/windows-installer/Package.wxs:41`
-- `OperitFinishRemoval` — 自定义操作，入口为 FinishRemoval，Return 为 check。`tools/release/windows-installer/Package.wxs:42`
-- `OperitRegisterShellEntries` — 自定义操作，入口为 RegisterShellEntries，Return 为 check。`tools/release/windows-installer/Package.wxs:43`
+- `OPERIT_DELETE_USER_DATA` — Secure 属性，无人值守清理的显式 opt-in 开关。`tools/release/windows-installer/Package.wxs:29`
+- `OPERIT_CLEANUP_PLAN` — Hidden 属性。`tools/release/windows-installer/Package.wxs:31`
+- `OperitPrepareRemoval` — 自定义操作，入口为 PrepareRemoval，Return 为 check。`tools/release/windows-installer/Package.wxs:43`
+- `OperitFinishRemoval` — 自定义操作，入口为 FinishRemoval，Return 为 check。`tools/release/windows-installer/Package.wxs:44`
+- `OperitRegisterShellEntries` — 自定义操作，入口为 RegisterShellEntries，Return 为 check。`tools/release/windows-installer/Package.wxs:45`
 - `build_windows_msi` — 打包流程的入口函数，接受发布目录与目标路径。`tools/build_scripts/build_windows_msi.py:131`
 - `msi_version` — 把 SemVer 映射为 MSI 版本。`tools/build_scripts/build_windows_msi.py:38`
 - `write_payload` — 接受发布目录与目标路径，生成载荷描述。`tools/build_scripts/build_windows_msi.py:62`
-- `INSTALLFOLDER` — 安装目录，位于 LocalAppDataFolder 下的 Programs\Operit2。`tools/release/windows-installer/Package.wxs:56`
+- `INSTALLFOLDER` — 安装目录，位于 LocalAppDataFolder 下的 Programs\Operit2。`tools/release/windows-installer/Package.wxs:58`
 
 ## 调用链
 
 1. MSI 安装版卸载：用户在完整卸载界面勾选删除用户数据，DeleteData 属性为真。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:25`
 2. MSI 安装版卸载：勾选删除数据时，安装窗口以 InstallFolder 创建 UserDataCleanup 并调用 CreatePlan 生成 DataCleanupPlan。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:95`
 3. MSI 安装版卸载：生成清理计划后直接用 Describe 弹出确认框确认永久删除本机用户数据。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:96`
-4. MSI 安装版卸载：Package.wxs 把 OperitPrepareRemoval 排在 InstallInitialize 之前。`tools/release/windows-installer/Package.wxs:46`
-5. MSI 安装版卸载：Package.wxs 把 OperitFinishRemoval 排在 InstallFinalize 之后。`tools/release/windows-installer/Package.wxs:48`
-6. MSI 安装版卸载：OperitRegisterShellEntries 在 OperitFinishRemoval 之后执行，条件为 NOT REMOVE~="ALL"。`tools/release/windows-installer/Package.wxs:50`
+4. MSI 安装版卸载：Package.wxs 把 OperitPrepareRemoval 排在 InstallInitialize 之前。`tools/release/windows-installer/Package.wxs:48`
+5. MSI 安装版卸载：Package.wxs 把 OperitFinishRemoval 排在 InstallFinalize 之后。`tools/release/windows-installer/Package.wxs:50`
+6. MSI 安装版卸载：OperitRegisterShellEntries 在 OperitFinishRemoval 之后执行，条件为 NOT REMOVE~="ALL"。`tools/release/windows-installer/Package.wxs:52`
 7. 压缩包版清理：Program.Main 以 STAThread 启动 WPF Application 并运行 CleanupWindow。`tools/release/windows-installer/cleanup/Program.cs:13`
 8. 压缩包版清理：启动时调用 CreatePlan 生成清理计划，并用 Describe 显示清理范围。`tools/release/windows-installer/cleanup/Program.cs:61`
 9. 压缩包版清理：ConsentChanged 仅在清理计划存在、确认复选框勾选且未运行时启用删除按钮。`tools/release/windows-installer/cleanup/Program.cs:76`
@@ -265,10 +265,10 @@ date: 2026-11-11
 - tools/release/windows-installer/tests/MsiContractTests.cs
 - tools/build_scripts/build_windows_msi.py
 - 范围限定：SetupWindow.xaml 本体与 tools/release/windows-installer/actions/ 下的 4 个文件未计入大纲 seed，本页未读，正文不写这些文件的内容。
-- Package.wxs 声明 OperitPrepareRemoval 的 DllEntry 为 PrepareRemoval，入口实现不在本页 seed 范围内。`tools/release/windows-installer/Package.wxs:41`
+- Package.wxs 声明 OperitPrepareRemoval 的 DllEntry 为 PrepareRemoval，入口实现不在本页 seed 范围内。`tools/release/windows-installer/Package.wxs:43`
 - “不依赖 Flutter、Rust DLL 或 MSI”是 README-Windows.txt 的声明，核验范围为本页 8 个来源文件。`tools/release/windows-installer/README-Windows.txt:76`
 - Program.cs 的 using 块只含 System、System.IO、System.Threading.Tasks、System.Windows 与 System.Windows.Controls。`tools/release/windows-installer/cleanup/Program.cs:3`
 - UserDataCleanup.cs 的 using 块只含 System 系列命名空间与 Microsoft.Win32。`tools/release/windows-installer/shared/UserDataCleanup.cs:5`
-- 基线：AAswordman/Operit2 @ d03ce20，8 个来源文件共 1431 行。
+- 基线：AAswordman/Operit2 @ d03ce20，8 个来源文件共 1439 行。
 - README-Windows.txt 新增的安装排错章节（错误码 2502/2503、1603 等）未立事实，留待后续补充。
 - build_windows_msi.py 新增的 DEBUG_ASSET_FILES 调试资产拒绝由 tools-build-scripts 页覆盖，本页未立事实。

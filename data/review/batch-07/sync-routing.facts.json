@@ -37,7 +37,7 @@
   },
   {
     "fact": "`CoreSpaceLinkAdvertisement` 的字段为 `targetNodeId`、`channelEpoch`、`sequence`、`measuredAt`、`expiresAt`、`smoothedRttMs`、`lossPermille`、`congestionPermille`",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:65"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:67"
   },
   {
     "fact": "发布广告时 `channelEpoch` 取通道 generation 的字符串，`sequence` 取当前毫秒数加一",
@@ -45,7 +45,7 @@
   },
   {
     "fact": "同一目标的本地广告只保留一条新记录，选路时跳过已过期的广告",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:906"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:924"
   },
   {
     "fact": "心跳同一时刻只保留一个未决探针，只测当前探针的回显，平滑往返时间按 (7*旧值+样本)/8 更新",
@@ -65,19 +65,19 @@
   },
   {
     "fact": "边合格的条件之一是目标是当前 Space 成员",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1191"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1209"
   },
   {
     "fact": "边合格的条件之一是广告未过期",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1190"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1208"
   },
   {
     "fact": "边合格的条件之一是本地源端点的边指向活跃直连 Peer",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1196"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1214"
   },
   {
     "fact": "广告校验要求 `channelEpoch` 非空、`sequence` 为正、过期时间晚于测量时间",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1753"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1785"
   },
   {
     "fact": "每跳转发前重新检查 Space、目标成员资格与剩余跳数预算",
@@ -85,15 +85,15 @@
   },
   {
     "fact": "路由器用 Dijkstra 在未过期的有向链路测量上求活跃第一跳",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1077"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1095"
   },
   {
     "fact": "边代价是整数，用饱和加法与饱和乘法计算",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1768"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1800"
   },
   {
     "fact": "边代价公式为 1000 + 10 * `smoothedRttMs` + 25 * `lossPermille` + 10 * `congestionPermille`",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1770"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1802"
   },
   {
     "fact": "每跳固定代价防止代价近似时无谓增加中继",
@@ -101,15 +101,15 @@
   },
   {
     "fact": "代价系数写死在 `linkCost` 中，不是协议字段",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1767"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1799"
   },
   {
     "fact": "`CoreSpaceRoutePlan` 只含 `path`，即从第一跳到目标的节点序列",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:96"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:98"
   },
   {
     "fact": "总代价相等时按第一跳标识的字典序打破平局",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1168"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1186"
   },
   {
     "fact": "无合格路径时返回 `CORE_NODE_UNREACHABLE`，不凭成员关系凭空造边",
@@ -193,7 +193,7 @@
   },
   {
     "fact": "`reachableNextHopThroughPeers` 用 Dijkstra 在未过期有向测量上解析活跃第一跳",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1079"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1097"
   },
   {
     "fact": "`nextActiveHopAvoiding` 排除上一跳与已失败相邻设备后解析下一跳",
@@ -205,11 +205,11 @@
   },
   {
     "fact": "测试验证加权路由偏好低延迟两跳路径而非慢速直连",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:2358"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:2390"
   },
   {
     "fact": "过期广告与非成员目标在选路时被跳过，不产生合格边",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1190"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:1208"
   },
   {
     "fact": "已选路径上的分发只合并已有公共路径：C 与 D 经 B 订阅 A 时，A 到 B 每份更新只传一次",
@@ -225,15 +225,15 @@
   },
   {
     "fact": "持久同步先与直连配对对端交换 Space 投影，再枚举当前 Space 成员，对可达成员做同步",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:569"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:599"
   },
   {
     "fact": "多跳成员经路由路径参与持久同步，不要求与源设备直连配对",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:573"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:603"
   },
   {
     "fact": "拓扑记录同时含直连对端集合与链路广告，移除对端时其广告一并剪除",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:119"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:121"
   },
   {
     "fact": "该文件实现类型化的对端同步协议，本地管理目标永不暴露",

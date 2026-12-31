@@ -285,142 +285,142 @@
   },
   {
     "fact": "ModuleMain.main 校验进程 UID 为 0，否则拒绝启动",
-    "ref": "apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:13"
+    "ref": "apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:15"
   },
   {
     "fact": "ModuleMain.main 要求恰好 5 个参数：deployment、data root、model、language 与 client UID",
-    "ref": "apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:14"
+    "ref": "apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:16"
   },
   {
     "fact": "模块入口从部署目录加载 system/app/Operit/lib/arm64/liboperit_flutter_bridge.so",
-    "ref": "apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:17"
+    "ref": "apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:19"
   },
   {
     "fact": "入口调用 JNI runRuntime 启动 Core，失败时以 exitProcess(1) 退出",
-    "ref": "apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:20"
+    "ref": "apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:41"
   },
   {
-    "fact": "runRuntime 是 external JNI 函数，参数为 deployment、dataRoot、model、language、clientUid",
-    "ref": "apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:30"
+    "fact": "runRuntime 是 external JNI 函数，参数为 deployment、dataRoot、model、language、clientUid 与 completion",
+    "ref": "apps/android-module/android/src/main/kotlin/app/operit/ModuleMain.kt:43"
   },
   {
-    "fact": "JNI 入口 Java_app_operit_ModuleMain_runRuntime 接收 deployment、data_root、model、language、client_uid",
-    "ref": "apps/android-module/src/Runtime.rs:30"
+    "fact": "JNI 入口 Java_app_operit_ModuleMain_runRuntime 接收 deployment、data_root、model、language、client_uid 与 completion，经 scheduleJavaCompletion 异步运行生命周期",
+    "ref": "apps/android-module/src/Runtime.rs:24"
   },
   {
     "fact": "publish_client 仅在 UID 属于 10000..100000 且拥有 /data/user/0/app.operit.module 沙箱时发布客户端凭证",
-    "ref": "apps/android-module/src/Runtime.rs:112"
+    "ref": "apps/android-module/src/Runtime.rs:114"
   },
   {
     "fact": "客户端凭证写入 /data/user/0/app.operit.module/files/host-runtime/client.json",
-    "ref": "apps/android-module/src/Runtime.rs:124"
+    "ref": "apps/android-module/src/Runtime.rs:126"
   },
   {
     "fact": "private_dir 创建权限 0o700 的私有目录并拒绝符号链接",
-    "ref": "apps/android-module/src/Runtime.rs:136"
+    "ref": "apps/android-module/src/Runtime.rs:138"
   },
   {
     "fact": "write_private 以 0o600 临时文件加 rename 提交控制文件",
-    "ref": "apps/android-module/src/Runtime.rs:148"
+    "ref": "apps/android-module/src/Runtime.rs:150"
   },
   {
     "fact": "状态写入数据根目录的 run/status.json",
-    "ref": "apps/android-module/src/Runtime.rs:159"
+    "ref": "apps/android-module/src/Runtime.rs:161"
   },
   {
     "fact": "rootfs 标记存在但已安装 rootfs 目录缺失时拒绝安装，要求先检查已有环境",
-    "ref": "apps/android-module/src/Runtime.rs:191"
+    "ref": "apps/android-module/src/Runtime.rs:193"
   },
   {
     "fact": "无 rootfs 标记且已存在未提交 rootfs 时拒绝安装",
-    "ref": "apps/android-module/src/Runtime.rs:195"
+    "ref": "apps/android-module/src/Runtime.rs:197"
   },
   {
     "fact": "打包的 rootfs 校验和不匹配时拒绝安装",
-    "ref": "apps/android-module/src/Runtime.rs:208"
+    "ref": "apps/android-module/src/Runtime.rs:210"
   },
   {
     "fact": "rootfs 用模块自带的 liboperit_busybox.so 解压",
-    "ref": "apps/android-module/src/Runtime.rs:212"
+    "ref": "apps/android-module/src/Runtime.rs:214"
   },
   {
     "fact": "运行时可执行文件 busybox、bash、proot、loader 以符号链接指向模块库目录中的对应 .so",
-    "ref": "apps/android-module/src/Runtime.rs:228"
+    "ref": "apps/android-module/src/Runtime.rs:233"
   },
   {
     "fact": "环境变量 OPERIT_ANDROID_RUNTIME_DIR 指向运行时目录",
-    "ref": "apps/android-module/src/Runtime.rs:261"
+    "ref": "apps/android-module/src/Runtime.rs:266"
   },
   {
     "fact": "特权生命周期入口要求进程 euid 为 0，否则拒绝启动",
-    "ref": "apps/android-module/src/Runtime.rs:290"
+    "ref": "apps/android-module/src/Runtime.rs:295"
   },
   {
     "fact": "run 要求 model 与 language 均非空",
-    "ref": "apps/android-module/src/Runtime.rs:293"
-  },
-  {
-    "fact": "run 要求数据根目录为绝对路径",
     "ref": "apps/android-module/src/Runtime.rs:298"
   },
   {
+    "fact": "run 要求数据根目录为绝对路径",
+    "ref": "apps/android-module/src/Runtime.rs:303"
+  },
+  {
     "fact": "run 以 run/core.lock 的排他锁保证同一模块 Core 只运行一份",
-    "ref": "apps/android-module/src/Runtime.rs:309"
+    "ref": "apps/android-module/src/Runtime.rs:314"
   },
   {
     "fact": "run 退出时删除 run/client.json、客户端凭证与 run/core.pid",
-    "ref": "apps/android-module/src/Runtime.rs:321"
+    "ref": "apps/android-module/src/Runtime.rs:355"
   },
   {
     "fact": "模块默认创建 identity-module 身份，bootstrap 的 confirmed 为 true，activeIdentityId 指向该身份",
-    "ref": "apps/android-module/src/Runtime.rs:348"
+    "ref": "apps/android-module/src/Runtime.rs:384"
   },
   {
     "fact": "身份 id 必须以 identity- 开头且仅含小写字母、数字与连字符",
-    "ref": "apps/android-module/src/Runtime.rs:359"
+    "ref": "apps/android-module/src/Runtime.rs:395"
   },
   {
     "fact": "bootstrap 的 runtimeRoot 与 workspaceRoot 与派生路径不一致时拒绝启动",
-    "ref": "apps/android-module/src/Runtime.rs:366"
+    "ref": "apps/android-module/src/Runtime.rs:402"
   },
   {
-    "fact": "Core 经 PlatformRuntimeFactory 的 startBridge 以 StartupMetadata::AndroidPrivileged 启动",
-    "ref": "apps/android-module/src/Runtime.rs:376"
+    "fact": "Core 经 PlatformRuntimeFactory 的 startEmbeddedBridge 以 StartupMetadata::AndroidPrivileged 异步启动",
+    "ref": "apps/android-module/src/Runtime.rs:418"
   },
   {
     "fact": "特权启动元数据包含 model、language 与 secrets 目录",
-    "ref": "apps/android-module/src/Runtime.rs:382"
+    "ref": "apps/android-module/src/Runtime.rs:422"
   },
   {
     "fact": "Core 监听回环地址 127.0.0.1 的临时端口",
-    "ref": "apps/android-module/src/Runtime.rs:385"
+    "ref": "apps/android-module/src/Runtime.rs:434"
   },
   {
     "fact": "客户端 token 由 OsRng 生成 32 字节随机数并编码为十六进制",
-    "ref": "apps/android-module/src/Runtime.rs:387"
+    "ref": "apps/android-module/src/Runtime.rs:437"
   },
   {
     "fact": "ModuleEndpoint 的 protocol 为 1",
-    "ref": "apps/android-module/src/Runtime.rs:390"
+    "ref": "apps/android-module/src/Runtime.rs:439"
   },
   {
     "fact": "运行中的模块拒绝修改 runtimeRoot、workspaceRoot、activeIdentityId 与 confirmed",
-    "ref": "apps/android-module/src/Runtime.rs:410"
+    "ref": "apps/android-module/src/Runtime.rs:466"
   },
   {
-    "fact": "Core 注册 SIGTERM 与 SIGINT 信号处理为 terminate",
-    "ref": "apps/android-module/src/Runtime.rs:455"
+    "fact": "Core 以 tokio 信号流监听 SIGTERM 与 SIGINT，任一到达即触发 shutdown",
+    "ref": "apps/android-module/src/Runtime.rs:323"
   },
   {
     "fact": "Core 就绪后状态为 ready，说明独立模块 Core 正在回环上监听",
-    "ref": "apps/android-module/src/Runtime.rs:460"
+    "ref": "apps/android-module/src/Runtime.rs:506"
   },
   {
     "fact": "Core 由 LocalRuntimeTransport 的 serve 提供服务",
-    "ref": "apps/android-module/src/Runtime.rs:465"
+    "ref": "apps/android-module/src/Runtime.rs:509"
   },
   {
-    "fact": "Core 关闭由最后一个 bridge 引用负责，含剩余连接",
-    "ref": "apps/android-module/src/Runtime.rs:464"
+    "fact": "serve 返回后显式停止 Space 同步与 peer 服务再收尾",
+    "ref": "apps/android-module/src/Runtime.rs:515"
   }
 ]

@@ -56,7 +56,7 @@ iOS README 记录原生存储宿主把应用自有的 runtime/workspace 根相�
 - 原生响应先复制字节，再用 `operit_ios_arm64_terminal_free` 释放原生分配（`hosts/ios/src/bridge.rs:66`）。
 - 响应含 `error` 字段时，该字段作为 `HostError` 返回（`hosts/ios/src/bridge.rs:72`）。
 - 响应缺少 `result` 字段时返回 “ARM64 terminal bridge response has no result” 错误（`hosts/ios/src/bridge.rs:76`）。
-- 异步执行以 `terminalExecuteAsync` 为命令调用异步原生函数，并把 `receive` 作为输出回调、`completed` 作为完成回调传入（`hosts/ios/src/bridge.rs:152`）。
+- 异步执行以 `terminalExecuteAsync` 为命令调用异步原生函数，并把 `Some(receive)` 作为输出回调、`completed` 作为完成回调传入（`hosts/ios/src/bridge.rs:152`）。
 - 输出回调收到无效帧（长度非零但指针为空，或长度超过 `isize::MAX`）时经输出缓冲报告 “ARM64 terminal returned an invalid output frame” 错误（`hosts/ios/src/bridge.rs:108`）。
 - 输出回调 `receive` 把字节追加到会话输出缓冲，不再直接调用调用方回调（`hosts/ios/src/bridge.rs:106`）。
 - `arm64RuntimeConfigurationId` 查询 `arm64RuntimeState`，`configured` 为 false 时返回 `None`（`hosts/ios/src/bridge.rs:51`）。
@@ -64,7 +64,7 @@ iOS README 记录原生存储宿主把应用自有的 runtime/workspace 根相�
 - 配置标识变化时仅丢弃 ARM64 会话的注册，系统 shell 会话保留；新标识取自 `arm64RuntimeConfigurationId`（`hosts/ios/src/terminal.rs:144`）。
 - ARM64 会话启动在取 `sessionId` 前用 `requireArm64Configuration` 校验创建响应（`hosts/ios/src/terminal.rs:220`）。
 - `requireArm64Configuration` 在响应 `configurationId` 与当前配置不一致时返回错误（`hosts/ios/src/terminal.rs:159`）。
-- `listSessions` 发送 `terminalList`，只保留 `configurationId` 与当前代次一致的 ARM64 会话（`hosts/ios/src/terminal.rs:487`）。
+- `listSessions` 发送 `terminalList`，只保留 `configurationId` 与当前代次一致的 ARM64 会话（`hosts/ios/src/terminal.rs:503`）。
 
 ### 会话操作
 
@@ -77,19 +77,19 @@ iOS README 记录原生存储宿主把应用自有的 runtime/workspace 根相�
 - ARM64 写入发送 `terminalWrite`，用 `acceptedBytes` 校验原生侧接受的字节数（`hosts/ios/src/terminal.rs:417`）。
 - ARM64 会话调整大小发送 `terminalResize`，携带 `rows` 与 `cols`（`hosts/ios/src/terminal.rs:431`）。
 - ARM64 退出码轮询发送 `terminalPoll`，`exitCode` 为 null 或缺失时返回 `None`（`hosts/ios/src/terminal.rs:451`）。
-- ARM64 会话屏幕查询发送 `terminalScreen`，内容取自 `contentBytes` 字段（`hosts/ios/src/terminal.rs:654`）。
-- ARM64 会话关闭发送 `terminalClose`，随后移除会话注册（`hosts/ios/src/terminal.rs:473`）。
-- 关闭会话返回 `TerminalCloseOutput`，`success` 为 true，消息为 “iOS terminal session closed”（`hosts/ios/src/terminal.rs:626`）。
-- 隐藏命令执行先创建或复用名为 `hidden:{executorKey}` 的会话，再在该会话内执行命令（`hosts/ios/src/terminal.rs:578`）。
-- ARM64 会话收到 `interrupt` 控制时发送 `terminalSignal`，`signal` 为 2（`hosts/ios/src/terminal.rs:610`）。
-- 终端输入把 `interrupt` 映射为 U+0003，把 `eof` 映射为 U+0004，把 `newline` 映射为换行符，映射已内联在 inputInSession 中（原 controlSequence 函数已删除）（`hosts/ios/src/terminal.rs:605`）。
-- iOS 终端输入文本与控制序列均缺失时返回错误；同时传入文本与控制序列时，`interrupt`、`eof`、`newline` 按内联映射取值、其余控制交由 `TerminalControl::terminalInput` 编码，不再像旧版那样一律返回错误（`hosts/ios/src/terminal.rs:605`）。
-- `terminalText` 用 `String::from_utf8_lossy` 把 PTY 字节解码为文本（`hosts/ios/src/terminal.rs:788`）。
-- `requiredText` 去除首尾空白，空白值返回错误（`hosts/ios/src/terminal.rs:735`）。
-- `positiveDimension` 拒绝为零的行列尺寸（`hosts/ios/src/terminal.rs:747`）。
-- `shellTerminalType` 只接受 `shell` 类型，其他值返回错误（`hosts/ios/src/terminal.rs:725`）。
+- ARM64 会话屏幕查询发送 `terminalScreen`，内容取自 `contentBytes` 字段（`hosts/ios/src/terminal.rs:670`）。
+- ARM64 会话关闭发送 `terminalClose`，随后移除会话注册（`hosts/ios/src/terminal.rs:489`）。
+- 关闭会话返回 `TerminalCloseOutput`，`success` 为 true，消息为 “iOS terminal session closed”（`hosts/ios/src/terminal.rs:642`）。
+- 隐藏命令执行先创建或复用名为 `hidden:{executorKey}` 的会话，再在该会话内执行命令（`hosts/ios/src/terminal.rs:594`）。
+- ARM64 会话收到 `interrupt` 控制时发送 `terminalSignal`，`signal` 为 2（`hosts/ios/src/terminal.rs:626`）。
+- 终端输入把 `interrupt` 映射为 U+0003，把 `eof` 映射为 U+0004，把 `newline` 映射为换行符，映射已内联在 inputInSession 中（原 controlSequence 函数已删除）（`hosts/ios/src/terminal.rs:621`）。
+- iOS 终端输入文本与控制序列均缺失时返回错误；同时传入文本与控制序列时，`interrupt`、`eof`、`newline` 按内联映射取值、其余控制交由 `TerminalControl::terminalInput` 编码，不再像旧版那样一律返回错误（`hosts/ios/src/terminal.rs:621`）。
+- `terminalText` 用 `String::from_utf8_lossy` 把 PTY 字节解码为文本（`hosts/ios/src/terminal.rs:804`）。
+- `requiredText` 去除首尾空白，空白值返回错误（`hosts/ios/src/terminal.rs:751`）。
+- `positiveDimension` 拒绝为零的行列尺寸（`hosts/ios/src/terminal.rs:763`）。
+- `shellTerminalType` 只接受 `shell` 类型，其他值返回错误（`hosts/ios/src/terminal.rs:741`）。
 - 未注册的会话标识返回 “iOS terminal session backend is not registered” 错误（`hosts/ios/src/terminal.rs:183`）。
-- 会话列表仅在 `systemShell` 探测成功（`Ok(shell)`）时追加系统 shell 会话（`hosts/ios/src/terminal.rs:499`）。
+- 会话列表仅在 `systemShell` 探测成功（`Ok(shell)`）时追加系统 shell 会话（`hosts/ios/src/terminal.rs:515`）。
 
 ### Bind Mount 与工作目录
 
@@ -152,9 +152,9 @@ iOS README 记录原生存储宿主把应用自有的 runtime/workspace 根相�
 - `IosPluginSdkIpcHost` 是 `MemoryPluginSdkIpcHost`，iOS 插件在应用沙箱内执行并共享同一进程（`hosts/ios/src/lib.rs:37`）。
 - lib.rs 注释说明容器长临时路径下的文件系统 socket 超出 `SUN_LEN`，同一处把 `IosPluginSdkIpcHost` 定义为 `MemoryPluginSdkIpcHost`（`hosts/ios/src/lib.rs:36`）。
 - Apple 侧共享实现（文件系统、HTTP、系统操作等）见 [[host-apple|Apple Host（macOS 与 iOS 共享实现）]]（`hosts/ios/src/lib.rs:57`）。
-- iOS Host 依赖路径为 `../../core/crates/foundation/host-api` 的 `operit-host-api`（`hosts/ios/Cargo.toml:10`）。
-- iOS Host 依赖路径为 `../apple` 的 `operit-host-apple-native`（`hosts/ios/Cargo.toml:11`）。
-- iOS Host 依赖 `operit-host-native-common`，开启 `tcp`、`storage`、`terminal` 三个 feature（`hosts/ios/Cargo.toml:12`）。
+- iOS Host 依赖路径为 `../../core/crates/foundation/host-api` 的 `operit-host-api`（`hosts/ios/Cargo.toml:11`）。
+- iOS Host 依赖路径为 `../apple` 的 `operit-host-apple-native`（`hosts/ios/Cargo.toml:12`）。
+- iOS Host 依赖 `operit-host-native-common`，开启 `tcp`、`storage`、`terminal` 三个 feature（`hosts/ios/Cargo.toml:13`）。
 
 ## 关键符号
 

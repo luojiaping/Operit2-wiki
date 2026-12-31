@@ -54,7 +54,7 @@ Git tag 在版本号前加 `v`，例如 `v2.0.0-preview.1`、v2.0.0-rc.1、`v2.0
 
 正式版 tag 形式为 `v2.0.0`。`core/crates/foundation/util/src/GithubReleaseUtil.rs:1344`
 
-当前版本值为：两个 Cargo.toml 均为 `2.0.0-rc.4`，pubspec.yaml 为 `2.0.0+83`。`apps/cli/Cargo.toml:3` `apps/flutter/app/pubspec.yaml:19`
+当前版本值为：两个 Cargo.toml 均为 `2.0.0-rc.6`，pubspec.yaml 为 `2.0.0+85`。`apps/cli/Cargo.toml:3` `apps/flutter/app/pubspec.yaml:19`
 
 ### 版本来源
 
@@ -62,9 +62,9 @@ Git tag 在版本号前加 `v`，例如 `v2.0.0-preview.1`、v2.0.0-rc.1、`v2.0
 
 CLI 用 Cargo 包版本作为 `cliVersion`。`apps/cli/src/cli/mod.rs:1587`
 
-App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1016`
+App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1047`
 
-Flutter 平台版本在 `apps/flutter/app/pubspec.yaml` 中为 `major.minor.patch+buildNumber`，当前 Flutter 平台版本为 `2.0.0+83`。`tools/release/build_release.py:457` `apps/flutter/app/pubspec.yaml:19`
+Flutter 平台版本在 `apps/flutter/app/pubspec.yaml` 中为 `major.minor.patch+buildNumber`，当前 Flutter 平台版本为 `2.0.0+85`。`tools/release/build_release.py:457` `apps/flutter/app/pubspec.yaml:19`
 
 构建与发布脚本对 Git tag 与更新器元数据使用完整 Operit2 SemVer，Flutter `major.minor.patch` 必须与 Operit2 发布版本一致，build number 仅是 Android、Windows、Linux、macOS 构建的平台包元数据。`tools/release/build_release.py:465`
 
@@ -100,11 +100,11 @@ Draft release 被更新器忽略。`core/crates/foundation/util/src/GithubReleas
 
 共享命名实现是 tools/build_scripts/release_artifacts.py，它读取 App 运行时与 CLI 的 Cargo manifest、校验两个版本一致，Flutter 平台元数据保持独立。`tools/build_scripts/release_artifacts.py:64`
 
-CLI Windows x86_64 包名为 operit2-cli-windows-x86_64-2.0.0-rc.4.zip。`tools/build_scripts/release_artifacts.py:27`
+CLI Windows x86_64 包名为 operit2-cli-windows-x86_64-2.0.0-rc.6.zip。`tools/build_scripts/release_artifacts.py:27`
 
-App Android 包名为 operit2-app-android-arm64-v8a-2.0.0-rc.4.apk，Android 模块包名为 operit2-module-android-arm64-v8a-2.0.0-rc.4.zip。`tools/build_scripts/release_artifacts.py:22`
+App Android 包名为 operit2-app-android-arm64-v8a-2.0.0-rc.6.apk，Android 模块包名为 operit2-module-android-arm64-v8a-2.0.0-rc.6.zip。`tools/build_scripts/release_artifacts.py:22`
 
-固件包名为 operit2-firmware-esp32-2432s028-2.0.0-rc.4.zip。`tools/build_scripts/release_artifacts.py:34`
+固件包名为 operit2-firmware-esp32-2432s028-2.0.0-rc.6.zip。`tools/build_scripts/release_artifacts.py:34`
 
 发布包附带已认证的 `.update.json` 清单与可选的 `.patch.gz` 增量传输资产。`tools/release/gh_publish.py:48`
 
@@ -120,7 +120,7 @@ macOS App 包在 Intel 与 Apple Silicon 上都使用 universal ZIP，CLI macOS 
 
 Windows App 构建从 Flutter 发布目录产出中文 MSI 安装器，Windows App ZIP 分发与 ZIP 补丁不受支持。`tools/release/build_release.py:1013`
 
-MSI 为当前用户安装到 %LOCALAPPDATA%\Programs\Operit2，创建桌面与开始菜单快捷方式，并在 Windows 设置中注册显式卸载入口（`NoModify` 与 `NoRepair` 均为 1，卸载命令带 /qf 完整界面；原生 MSI 条目以 `ARPSYSTEMCOMPONENT` 隐藏）。`tools/release/windows-installer/Package.wxs:55` `tools/release/windows-installer/Package.wxs:76` `tools/release/windows-installer/Package.wxs:23`
+MSI 为当前用户安装到 %LOCALAPPDATA%\Programs\Operit2，创建桌面与开始菜单快捷方式，并在 Windows 设置中注册显式卸载入口（`NoModify` 与 `NoRepair` 均为 1，卸载命令带 /qf 完整界面；原生 MSI 条目以 `ARPSYSTEMCOMPONENT` 隐藏）。`tools/release/windows-installer/Package.wxs:58` `tools/release/windows-installer/Package.wxs:79` `tools/release/windows-installer/Package.wxs:23`
 
 升级替换应用文件并保留独立的用户数据目录，Windows App 发布与增量更新只使用 MSI，安装器包含构建工具链的 Visual C++ 运行时 DLL。`tools/build_scripts/build_windows_msi.py:25`
 

@@ -130,7 +130,7 @@ Promise 请求标识在 9007199254740991 处耗尽（`hosts/web/src/javascript_p
 `executePendingHostJavaScriptJobs` 以 `jobs` 操作让浏览器排空待处理 JS 任务（`hosts/web/src/javascript_runtime.rs:308`）。
 求值字符串用 `as_string` 取浏览器引擎的字符串转换，非字符串结果报错（`hosts/web/src/javascript_runtime.rs:301`）。
 `createHostJavaScriptRuntimeState` 创建浏览器亲和的 JS 状态并分配数字句柄（`hosts/web/src/javascript_runtime.rs:521`）。
-`destroyHostJavaScriptRuntimeState` 把状态标为已销毁并移除状态与锁（`hosts/web/src/javascript_runtime.rs:645`）。
+`destroyHostJavaScriptRuntimeState` 把状态标为已销毁并移除状态与锁（`hosts/web/src/javascript_runtime.rs:618`）。
 JS 运行时测试命令为从仓库根运行 `node --test tools/tests/web_javascript_runtime.test.mjs`（`hosts/web/README.md:35`）。
 
 ### 文件系统、存储与 SQLite（Web 平台）
@@ -147,15 +147,15 @@ JS 运行时测试命令为从仓库根运行 `node --test tools/tests/web_javas
 `GrepCodeResult` 含 `totalMatches` 与 `filesSearched`（`hosts/web/src/tools/fs/mod.rs:255`）。
 `defaultRuntimeRoot` 返回 `runtime` 路径（`hosts/web/src/tools/storage/mod.rs:25`）。
 `defaultWorkspaceRoot` 返回 `workspaces` 路径（`hosts/web/src/tools/storage/mod.rs:31`）。
-`readBytesRange` 从 Worker 拥有的 OPFS 运行时存储读一段有界字节范围（`hosts/web/src/tools/storage/mod.rs:71`）。
-`writeBytesAtomically` 直接调用 `writeBytes`（`hosts/web/src/tools/storage/mod.rs:108`）。
-`createWriteSession` 返回会话标识字符串（`hosts/web/src/tools/storage/mod.rs:197`）。
-`commit` 调用桥接 `commitWriteSession`（`hosts/web/src/tools/storage/mod.rs:183`）。
-`discard` 调用桥接 `discardWriteSession`（`hosts/web/src/tools/storage/mod.rs:189`）。
-桥接值为空或未定义时 `readSecret` 返回 `None`（`hosts/web/src/tools/storage/mod.rs:207`）。
-`openSqliteDatabase` 调用桥接 `open` 并持有返回的连接标识字符串（`hosts/web/src/tools/storage/mod.rs:230`）。
-`readColumnRange` 把读取长度限制在 64 KiB 以内（`hosts/web/src/tools/storage/mod.rs:268`）。
-`columnSize` 用 `length` 加 `CAST` 到 `BLOB` 的 SQL 查询列字节数（`hosts/web/src/tools/storage/mod.rs:263`）。
+`readBytesRange` 从 Worker 拥有的 OPFS 运行时存储读一段有界字节范围（`hosts/web/src/tools/storage/mod.rs:92`）。
+`writeBytesAtomically` 直接调用 `writeBytes`（`hosts/web/src/tools/storage/mod.rs:129`）。
+`createWriteSession` 返回会话标识字符串（`hosts/web/src/tools/storage/mod.rs:218`）。
+`commit` 调用桥接 `commitWriteSession`（`hosts/web/src/tools/storage/mod.rs:204`）。
+`discard` 调用桥接 `discardWriteSession`（`hosts/web/src/tools/storage/mod.rs:210`）。
+桥接值为空或未定义时 `readSecret` 返回 `None`（`hosts/web/src/tools/storage/mod.rs:228`）。
+`openSqliteDatabase` 调用桥接 `open` 并持有返回的连接标识字符串（`hosts/web/src/tools/storage/mod.rs:251`）。
+`readColumnRange` 把读取长度限制在 64 KiB 以内（`hosts/web/src/tools/storage/mod.rs:284`）。
+`columnSize` 用 `length` 加 `CAST` 到 `BLOB` 的 SQL 查询列字节数（`hosts/web/src/tools/storage/mod.rs:279`）。
 运行时自有文件由专用运行时 Worker 存入 OPFS，host 桥接不把完整运行时树加载到主线程映射里（`hosts/web/README.md:78`）。
 存储 Worker 在 OPFS 句柄整个生命周期持有身份专属的排他 Web Lock 与共享维护访问（`hosts/web/README.md:80`）。
 旧 Worker 仍拥有存储时，新页面打不开同一存储（`hosts/web/README.md:82`）。
@@ -186,15 +186,15 @@ Web 终端的平台为 `web-linux-vm`，终端为 `v86`，终端类型为 `shell
 工作目录解析把宿主目录映射到 `/mnt/operit-host/` 之下（`hosts/web/src/tools/terminal/mod.rs:79`）。
 启动 PTY 会话在 `rows` 或 `cols` 为零时报错（`hosts/web/src/tools/terminal/mod.rs:115`）。
 启动 PTY 会话调用桥接 `startPty` 并传入会话标识、行数与列数（`hosts/web/src/tools/terminal/mod.rs:120`）。
-终端会话标识按 `linux-vm-terminal-{value}` 分配（`hosts/web/src/tools/terminal/mod.rs:501`）。
+终端会话标识按 `linux-vm-terminal-{value}` 分配（`hosts/web/src/tools/terminal/mod.rs:531`）。
 桥接值为空或未定义时 `pollPtyExitCode` 返回 `None`（`hosts/web/src/tools/terminal/mod.rs:195`）。
-会话列表列出未退出的会话，进程所属会话即使已退出也会列出，条目 `sessionKind` 为 `linux-vm`（`hosts/web/src/tools/terminal/mod.rs:232`）。
-按名创建或复用类型化会话时，遇到同名会话直接复用，`isNewSession` 为 false（`hosts/web/src/tools/terminal/mod.rs:262`）。
-新建终端会话从根目录 `/` 启动，默认 24 行 80 列（`hosts/web/src/tools/terminal/mod.rs:274`）。
-会话内流式调度拒绝非零 `timeoutMs`，要求会话自有执行（`hosts/web/src/tools/terminal/mod.rs:337`）。
-`executeHiddenCommand` 报错，浏览器本地 Linux 虚拟机终端不提供隐藏命令执行（`hosts/web/src/tools/terminal/mod.rs:367`）。
-会话屏幕用 `vt100::Parser` 渲染保留的串口屏幕内容（`hosts/web/src/tools/terminal/mod.rs:416`）。
-会话内执行命令返回 `output`、`exitCode`、`timedOut`、`workingDir`（`hosts/web/src/tools/terminal/mod.rs:305`）。
+会话列表列出未退出的会话，进程所属会话即使已退出也会列出，条目 `sessionKind` 为 `linux-vm`（`hosts/web/src/tools/terminal/mod.rs:262`）。
+按名创建或复用类型化会话时，遇到同名会话直接复用，`isNewSession` 为 false（`hosts/web/src/tools/terminal/mod.rs:292`）。
+新建终端会话从根目录 `/` 启动，默认 24 行 80 列（`hosts/web/src/tools/terminal/mod.rs:304`）。
+会话内流式调度拒绝非零 `timeoutMs`，要求会话自有执行（`hosts/web/src/tools/terminal/mod.rs:367`）。
+`executeHiddenCommand` 报错，浏览器本地 Linux 虚拟机终端不提供隐藏命令执行（`hosts/web/src/tools/terminal/mod.rs:397`）。
+会话屏幕用 `vt100::Parser` 渲染保留的串口屏幕内容（`hosts/web/src/tools/terminal/mod.rs:446`）。
+会话内执行命令返回 `output`、`exitCode`、`timedOut`、`workingDir`（`hosts/web/src/tools/terminal/mod.rs:335`）。
 
 ### 归档、WebSocket 与系统操作
 
@@ -209,13 +209,13 @@ WebSocket 的二进制类型设为 `Arraybuffer`（`hosts/web/src/tools/websocke
 WebSocket 关闭码 1000 或 1005 视为正常关闭，其余关闭码视为错误（`hosts/web/src/tools/websocket.rs:71`）。
 发送 WebSocket 二进制消息用 `send_with_u8_array` 发送字节（`hosts/web/src/tools/websocket.rs:111`）。
 `closeWebSocket` 关闭浏览器 WebSocket（`hosts/web/src/tools/websocket.rs:133`）。
-`toast` 把消息转发到桥接 `toast` 方法（`hosts/web/src/tools/system/mod.rs:31`）。
-`setClipboardText` 返回桥接存下的文本（`hosts/web/src/tools/system/mod.rs:39`）。
-`installApp` 先调用 `timing.requireImmediate`，要求立即安装时机（`hosts/web/src/tools/system/mod.rs:100`）。
+`toast` 把消息转发到桥接 `toast` 方法（`hosts/web/src/tools/system/mod.rs:44`）。
+`setClipboardText` 返回桥接存下的文本（`hosts/web/src/tools/system/mod.rs:52`）。
+`installApp` 先调用 `timing.requireImmediate`，要求立即安装时机（`hosts/web/src/tools/system/mod.rs:114`）。
 桥接返回空图片字节时截图报错（`hosts/web/src/tools/system/mod.rs:239`）。
-截图保存时创建父目录后经 `WebFileSystemHost` 写下截图字节并返回路径（`hosts/web/src/tools/system/mod.rs:244`）。
-`recognizeText` 先经 `FileSource` 的 `readBytes` 读图片字节，再调用桥接 `recognizeText`（`hosts/web/src/tools/system/mod.rs:254`）。
-`getDeviceInfo` 读取 `deviceId`、`model`、`manufacturer`、`androidVersion`、`sdkVersion`（`hosts/web/src/tools/system/mod.rs:276`）。
+截图保存时创建父目录后经 `WebFileSystemHost` 写下截图字节并返回路径（`hosts/web/src/tools/system/mod.rs:259`）。
+`recognizeText` 先经 `FileSource` 的 `readBytes` 读图片字节，再调用桥接 `recognizeText`（`hosts/web/src/tools/system/mod.rs:269`）。
+`getDeviceInfo` 读取 `deviceId`、`model`、`manufacturer`、`androidVersion`、`sdkVersion`（`hosts/web/src/tools/system/mod.rs:291`）。
 `WebManagedRuntimeProcess` 持有桥接返回的标识字符串（`hosts/web/src/tools/runtime/mod.rs:54`）。
 运行命令返回 `exitCode`、`stdout`、`stderr`（`hosts/web/src/tools/runtime/mod.rs:70`）。
 `readStdoutLine` 接受 `timeoutMs` 参数（`hosts/web/src/tools/runtime/mod.rs:102`）。

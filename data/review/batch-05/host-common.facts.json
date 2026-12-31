@@ -349,71 +349,71 @@
   },
   {
     "fact": "NativeRuntimeStorageHost 的 `resolve` 把虚拟前缀映射到物理根，`runtime`/`data`/`local_workspaces` 三段路径先映射到 `localWorkspaceRootDir` 而非普通 runtime 根",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:568"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:460"
   },
   {
     "fact": "运行时存储路径必须以 `runtime/`、`workspaces/` 或 `secure/` 开头",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:573"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:465"
   },
   {
     "fact": "`managedRoot` 把 `workspaces`、三条 `runtime/data` 聊天目录与临时文件缓存目录 `RUNTIME_CLEAN_ON_EXIT_DIR_PATH`（runtime/temp/clean_on_exit）划为托管根",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:581"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:473"
   },
   {
     "fact": "NativeRuntimeStorageWriteSession 的 `commitInternal` 关闭文件后原子重命名发布",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:44"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:47"
   },
   {
     "fact": "`commit` 提交时强制设备刷盘，`commitFast` 提交时不强制刷盘",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:95"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:99"
   },
   {
     "fact": "`ARCHIVE_STAGING_DIRECTORY_NAME` 的值是 `archive_staging`",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:109"
-  },
-  {
-    "fact": "遗留归档保留期为 7 天",
     "ref": "hosts/common/operit-host-native-storage/src/lib.rs:113"
   },
   {
+    "fact": "`cleanupArchiveDirectory` 对无租约遗留归档以 24 小时为界回收，维护模式下不保留近期遗留归档",
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:234"
+  },
+  {
     "fact": "`stagingRootForRuntimeRoot` 把 staging 根放在运行时父目录下的 `ARCHIVE_STAGING_DIRECTORY_NAME` 命名空间",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:208"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:192"
   },
   {
     "fact": "NativeArchiveStagingHost 的 `createArchive` 创建带声明字节长度的待上传归档",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:399"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:336"
   },
   {
     "fact": "NativeArchiveStagingHost 的 `appendArchive` 追加分块时不允许超过声明字节长度",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:455"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:380"
   },
   {
     "fact": "NativeArchiveStagingHost 的 `sealArchive` 校验实际长度等于声明长度后把上传文件重命名为密封文件",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:489"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:397"
   },
   {
     "fact": "NativeArchiveStagingHost 的 `writeExportArchive` 单块写入上限为 64 KiB",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:410"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:347"
   },
   {
     "fact": "NativeArchiveStagingHost 的 `archiveFileReference` 只对已密封归档返回文件引用",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:437"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:367"
   },
   {
     "fact": "NativeRuntimeStorageHost 的 `openSqliteDatabase` 在存储根下打开 SQLite 数据库",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1187"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1120"
   },
   {
     "fact": "SQLite 写事务用 `Immediate` 行为先占写锁再读",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1287"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1228"
   },
   {
     "fact": "Windows 原子发布用 `MoveFileExW` 加 `MOVEFILE_REPLACE_EXISTING` 与 `MOVEFILE_WRITE_THROUGH`",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1052"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:985"
   },
   {
     "fact": "`publishStagedFile` 先原子替换、同步时再同步父目录",
-    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:1013"
+    "ref": "hosts/common/operit-host-native-storage/src/lib.rs:946"
   },
   {
     "fact": "`NativeFileSecretStore` 由 storage crate 从 `secrets` 子模块重导出",
@@ -421,47 +421,47 @@
   },
   {
     "fact": "共享 PTY 宿主自报平台 `posix`、终端 native、默认类型 `bash`",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:46"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:48"
   },
   {
     "fact": "`Posix` 的 `OUTPUT_LIMIT` 为 16 MiB（原 PTY_OUTPUT_LIMIT 已由 OUTPUT_LIMIT 承接）",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:49"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:51"
   },
   {
     "fact": "NativePtyTerminalHost 的 `systemShell` 启动系统 `/bin/sh` 终端",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:316"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:375"
   },
   {
     "fact": "NativePtyTerminalHost 的 `customShell` 用 `NativePtyShellCommand` 配置启动一个显式 POSIX shell",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:343"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:402"
   },
   {
     "fact": "NativePtyTerminalHost 的 `loginShell` 创建带登录启动参数的原生 shell",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:364"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:423"
   },
   {
     "fact": "NativePtyTerminalHost 的 `withControllingTty` 选择 PTY 是否成为子进程的控制终端",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:358"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:417"
   },
   {
     "fact": "NativePtyTerminalHost 的 `probe` 以 1 行 1 列启动并关闭会话验证能力",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:386"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:445"
   },
   {
     "fact": "NativePtyTerminalHost 的 `executeHiddenCommand` 按执行器键复用隐藏会话",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:679"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:757"
   },
   {
     "fact": "NativePtyTerminalHost 的 `getSessionScreen` 返回渲染后的屏幕文本与行列数",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:756"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:834"
   },
   {
     "fact": "`requireNativeTerminal` 只接受 `TERMINAL` 终端实现",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1410"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1527"
   },
   {
     "fact": "`ptyCommandInput` 先经 `posixCommandLine` 编码命令再按协议追加完成标记",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1192"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:1309"
   },
   {
     "fact": "超时取消的安顿等待为 3000 毫秒，清理失败时会话关闭并移除但仍返回原超时结果",
@@ -513,31 +513,31 @@
   },
   {
     "fact": "StorageLease 的 `acquire` 在维护模式取独占锁、在普通模式取共享锁",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:31"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:33"
   },
   {
     "fact": "普通启动时若 `data-rescue/commit.json` 存在则拒绝启动",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:41"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:43"
   },
   {
     "fact": "NativeRescueSession 的 `open` 不解析启动配置即取得独占维护访问",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:75"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:77"
   },
   {
     "fact": "NativeRescueSession 的 `open_file_secrets` 启用 CLI profile-file 密钥契约",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:83"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:85"
   },
   {
     "fact": "启动描述返回体中标注布局 `operit.files.v1`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:126"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:128"
   },
   {
     "fact": "NativeRescueHost 的 `layout` 在 identity 作用域返回快照布局常量 `LAYOUT`（operit.runtime.v1），否则返回 `operit.files.v1`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:901"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1110"
   },
   {
     "fact": "`RescueRoots` 包含 `runtime_root`、`workspace_root` 与可选的 `cli_config_root`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:51"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:53"
   },
   {
     "fact": "`SECRET_KEYS` 只注册两项密钥",
@@ -545,31 +545,31 @@
   },
   {
     "fact": "NativeRescueHost 的 `commit_restore` 校验清单后写日志再发布",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1047"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1260"
   },
   {
     "fact": "NativeRescueHost 的 `resume_restore` 只恢复已持久化的发布计划",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1146"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1359"
   },
   {
     "fact": "NativeRescueHost 的 `discard_restore` 拒绝丢弃已发布导入的日志",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1198"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1408"
   },
   {
     "fact": "Journal 记录 `managed_roots_only`、`identity_id`、`publications`、`secret_envelope`、`secret_index`、`verified_files` 与 `storage_nodes`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:371"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:431"
   },
   {
     "fact": "`Publication` 记录 `staged`、`retained` 与 `had_original`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:358"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:376"
   },
   {
     "fact": "`save_journal` 把日志原子写入 `runtime/commit.json`",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:696"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:754"
   },
   {
     "fact": "导出前若存在未完成导入，`list_files` 直接拒绝",
-    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:915"
+    "ref": "hosts/common/operit-host-data-rescue/src/lib.rs:1124"
   },
   {
     "fact": "`visit_with_chromium` 分配调试端口、建临时 profile、启动浏览器、跑 CDP 访问后清理",
@@ -709,7 +709,7 @@
   },
   {
     "fact": "Android 以 #[path] 把 `../../common/terminal_command.rs` 编为 `terminal_command` 模块",
-    "ref": "hosts/android/src/lib.rs:41"
+    "ref": "hosts/android/src/lib.rs:42"
   },
   {
     "fact": "Windows 终端工具以 #[path] 把 `../../../../common/terminal_command.rs` 编为 `terminal_command` 模块",
@@ -717,7 +717,7 @@
   },
   {
     "fact": "terminal crate 以 #[path] 把 `../../terminal_command.rs` 编为 `terminal_command` 模块",
-    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:3"
+    "ref": "hosts/common/operit-host-native-terminal/src/lib.rs:5"
   },
   {
     "fact": "Android 的 HTTP 实现内部持有 `operit_host_native_common::NativeHttpHost`",

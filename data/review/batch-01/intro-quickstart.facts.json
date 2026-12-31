@@ -157,7 +157,7 @@
 },
 {
 "fact": "TXT 元数据必须包含 nodeId、displayName 与 transports，不完整的广播会被拒绝并给出诊断",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1751"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1759"
 },
 {
 "fact": "添加设备面板手动扫描的发现超时是 5000 毫秒，之后每 5 秒后台刷新",
@@ -165,7 +165,7 @@
 },
 {
 "fact": "本地设备与已配对设备从添加设备候选中排除",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1734"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1742"
 },
 {
 "fact": "重连端点先用已发现地址排序，已保存地址作为后备追加",
@@ -257,35 +257,35 @@
 },
 {
 "fact": "发现过滤日志记录本地、已配对、无效与候选四类总数",
-"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1779"
+"ref": "core/crates/node/runtime/src/HostRuntimePeerService.rs:1787"
 },
 {
 "fact": "ModelConfigManager 的模型配置 store 由 preferenceStore 创建",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:225"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:262"
 },
 {
 "fact": "preferenceStore 用 PreferencesDataStore::newWithStorage 打开偏好 store",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:178"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:181"
 },
 {
 "fact": "writeProvider 把整个 ProviderProfile 以 provider_<id> 为键写入同步偏好",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2224"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2308"
 },
 {
 "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
-"ref": "core/crates/foundation/model/src/ModelConfigData.rs:861"
+"ref": "core/crates/foundation/model/src/ModelConfigData.rs:869"
 },
 {
 "fact": "PreferencesDataStore::newWithStorage 创建 Space 偏好 store",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1864"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1912"
 },
 {
 "fact": "newSpaceWithResolvedPath 构建一个同步偏好 store",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1886"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1934"
 },
 {
 "fact": "同步偏好 store 按存储路径生成 PreferencesSyncDescriptor",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1895"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1941"
 },
 {
 "fact": "print_connection_qr 打印二维码与连接码",
@@ -329,7 +329,7 @@
 },
 {
 "fact": "已批准的加入申请经 adoptApprovedMembership 落为 Joined",
-"ref": "core/crates/node/runtime/src/peer/space_join.rs:1343"
+"ref": "core/crates/node/runtime/src/peer/space_join.rs:1361"
 },
 {
 "fact": "Flutter 扫码对话框的 Confirm join 按钮确认后返回扫到的连接码",
@@ -349,6 +349,6 @@
 },
 {
 "fact": "Flutter 扫码确认提示 `peerQrConfirmJoinHint` 写明确认后直接连接并提交加入，无需输入配对码",
-"ref": "apps/flutter/app/lib/l10n/app_zh.arb:3112"
+"ref": "apps/flutter/app/lib/l10n/app_zh.arb:3149"
 }
 ]

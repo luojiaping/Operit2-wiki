@@ -85,31 +85,31 @@
   },
   {
     "fact": "ModelConfigManager 经 preferenceStore 用 PreferencesDataStore::newWithStorage 打开模型配置存储",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:178"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:181"
   },
   {
     "fact": "PreferencesDataStore::newWithStorage 创建 Space 偏好存储",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1864"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1912"
   },
   {
     "fact": "偏好存储为存储路径创建 PreferencesSyncDescriptor 形式的 syncDescriptor",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1895"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1943"
   },
   {
     "fact": "偏好存储挂接 syncOperationStore",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1901"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1944"
   },
   {
     "fact": "writeProvider 把完整 ProviderProfile 作为同步偏好值写入 provider_<id>",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2224"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2308"
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
-    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:861"
+    "ref": "core/crates/foundation/model/src/ModelConfigData.rs:869"
   },
   {
     "fact": "Provider 凭证存在随配置同步的路径",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2224"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2308"
   },
   {
     "fact": "Full 只表示 AI 能力限制放宽，不表示 Host 提权，也不能创造操作系统没有的能力",
@@ -169,7 +169,7 @@
   },
   {
     "fact": "退出设备空间时本机成员记录改写为新 spaceId 的单设备空间。",
-    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:415"
+    "ref": "core/crates/persistence/store/src/CoreSpaceStore.rs:433"
   },
   {
     "fact": "Binding 只表达一句话：这个 key 对应的下一次路由执行由哪个 CoreNode 完成",
@@ -185,7 +185,7 @@
   },
   {
     "fact": "业务副本同步只在双方都具备 storage.provide 且实际提供 Core 存储服务时运行。",
-    "ref": "core/crates/node/runtime/src/peer/sync_dispatch.rs:129"
+    "ref": "core/crates/node/runtime/src/peer/sync_dispatch.rs:136"
   },
   {
     "fact": "API key、设备私钥、配对密钥、session 和本地平台权限默认属于节点本地，不随加入 Space 复制。",
@@ -209,7 +209,7 @@
   },
   {
     "fact": "Binding key 可退役而不要求其执行节点在线。",
-    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:171"
+    "ref": "core/crates/persistence/store/src/CoreNodeBindingStore.rs:116"
   },
   {
     "fact": "上下文压缩与交接的两个条件无关，交接点位于工具结果持久化之后、下一轮请求开始之前。",
