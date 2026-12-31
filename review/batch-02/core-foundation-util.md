@@ -50,7 +50,7 @@ date: 2026-11-11
 - `flate2` 不再是可选依赖，是直接依赖（core/crates/foundation/util/Cargo.toml:26）。
 - `regex` 是可选依赖（core/crates/foundation/util/Cargo.toml:32）。
 - `zip` 是可选依赖（core/crates/foundation/util/Cargo.toml:37）。
-- 三个门控模块随默认构建编译，因为 `default` 包含 `full`（core/crates/foundation/util/Cargo.toml:13）。
+- 四个门控模块（`ChatUtils`、`DocumentConversionUtil`、`TokenCacheManager`、`TtsCleaner`）随默认构建编译，因为 `default` 包含 `full`（core/crates/foundation/util/Cargo.toml:13 core/crates/foundation/util/src/lib.rs:52 core/crates/foundation/util/src/lib.rs:12）。
 - `UpdateHttp` 是内部的私有模块，不对外公开（core/crates/foundation/util/src/lib.rs:21）。
 
 ### 子能力清点
@@ -69,8 +69,8 @@ date: 2026-11-11
 - 网络与路径：`NetworkUtils`、`OCRUtils`、`OperitPaths`（core/crates/foundation/util/src/lib.rs:38）。
 - 存储布局：`PortProcessKiller`、`PluginStoragePaths`、`RuntimeStoreRoot` 是公开模块，`RuntimeStorageLayout` 改为从 operit_host_api 重导出（core/crates/foundation/util/src/lib.rs:41）。
 - 转换与解析：`SerializationSetup`、`SkillRepoZipPoolManager`、`StructuredAssistantContentParser`（core/crates/foundation/util/src/lib.rs:46）。
-- 语音与消息：`TtsCleaner`、`TtsSegmenter`、`UriSerializer`、`WaifuMessageProcessor`（core/crates/foundation/util/src/lib.rs:52）。
-- 子树：`exceptions`、`stream`、`streamnative`（core/crates/foundation/util/src/lib.rs:56）。
+- 语音与消息：`TtsCleaner`（`full` 门）、`TtsSegmenter`、`UriSerializer`、`WaifuMessageProcessor`（core/crates/foundation/util/src/lib.rs:53）。
+- 子树：`exceptions`、`stream`、`streamnative`（core/crates/foundation/util/src/lib.rs:57）。
 - stream 子树包含 `HotStream`、`ReverseStream`、`RevisableTextStream` 与 `Stream`（core/crates/foundation/util/src/stream/mod.rs:1）
 - stream 子树包含 `StreamBuilders`、`StreamGroup`、`StreamKmpGraph`、`StreamKmpMatchResult` 与 `StreamOperators`（core/crates/foundation/util/src/stream/mod.rs:5）
 - stream 子树包含 `StringExtensions`、`TextStreamRevisionTracker` 与 `plugins`（core/crates/foundation/util/src/stream/mod.rs:10）

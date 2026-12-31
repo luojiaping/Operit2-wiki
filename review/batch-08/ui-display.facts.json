@@ -1,7 +1,7 @@
 [
   {
     "fact": "工具的展示信息由工具所有者声明，Core 在消息展示投影中传递，Flutter 负责渲染。",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:261"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:262"
   },
   {
     "fact": "工具名称、参数名称、运行平台和结果的自然语言文案都不用于推断展示语义。",
@@ -13,11 +13,11 @@
   },
   {
     "fact": "`list_files` 的声明为 `action = \"list\"`、`icon = \"folder\"`、`target = \"path\"`、`result = \"directory\"`。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_types.rs:21"
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_types.rs:22"
   },
   {
-    "fact": "其中新增十一个 UI 工具字段：`list_windows`、`capture_ui_frame`、`focus_window`、`get_page_info`、`tap`、`long_press`、`click_element`、`set_input_text`、`press_key`、`scroll`、`swipe`，均未标注展示声明。",
-    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_types.rs:13"
+    "fact": "其中十二个 UI 工具字段：`ui_capabilities`、`list_windows`、`capture_ui_frame`、`focus_window`、`get_page_info`、`tap`、long_press、click_element、set_input_text、press_key、scroll、swipe，均未标注展示声明。",
+    "ref": "core/crates/plugin/sdk/src/js_sdk/tool_types.rs:8"
   },
   {
     "fact": "`tool_display` 是 `operit_plugin_sdk_macros` 的过程宏属性，标注在 `ToolResultMap` 上。",
@@ -96,7 +96,7 @@
     "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:363"
   },
   {
-    "fact": "Flutter 侧图标映射新增 `info`、`screen`、`tap`、`double_tap`、`long_press`、`swipe`、`keyboard` 七个图标。",
+    "fact": "Flutter 侧图标映射新增 `info`、`screen`、`tap`、`double_tap`、long_press、swipe、`keyboard` 七个图标。",
     "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:376"
   },
   {
@@ -117,7 +117,7 @@
   },
   {
     "fact": "Core 从当前运行时的有效插件声明读取展示信息，不向其他身份、节点或 Host 查询展示信息。",
-    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:690"
+    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:687"
   },
   {
     "fact": "Core 保留原生 `ToolResultData`，仅当声明的 `result_renderer` 非 `Text` 时附加结构化结果载荷；Flutter 按声明选择结果视图并校验数据结构。",
@@ -133,7 +133,7 @@
   },
   {
     "fact": "实时工具调用的展示声明附加在 Markdown XML 事件的 `display` 属性中。",
-    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:741"
+    "ref": "core/crates/tool/services/src/tools/AIToolHandler.rs:744"
   },
   {
     "fact": "`proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。",
@@ -141,7 +141,7 @@
   },
   {
     "fact": "proxy / package_proxy 的目标尚未完整到达时使用通用展示；package_proxy 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:581"
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:617"
   },
   {
     "fact": "展示声明和结果载荷分别保存在消息部件属性的 `display`、`result_data` 中。",

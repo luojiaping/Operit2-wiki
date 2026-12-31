@@ -9,7 +9,7 @@ date: 2026-11-11
 ## 概述
 
 - 本页讲工具调用在界面上如何展示，以及 WebView 里应用缩放与页面缩放如何分开工作。`core/crates/plugin/sdk/src/js_sdk/tool_display.rs:1`
-- 工具的展示信息由工具所有者声明，Core 在消息展示投影中传递，Flutter 负责渲染。`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:261`
+- 工具的展示信息由工具所有者声明，Core 在消息展示投影中传递，Flutter 负责渲染。`core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:262`
 - 工具名称、参数名称、运行平台和结果的自然语言文案都不用于推断展示语义。`core/crates/plugin/sdk/src/js_sdk/tool_display.rs:6`
 - Flutter 应用支持 Android、iOS、macOS、Windows、Linux、OHOS 与 Web。`apps/flutter/app/README.md:15`
 - 应用缩放与各浏览器的页面缩放相互独立。`apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:30`
@@ -35,8 +35,8 @@ date: 2026-11-11
 ### 展示声明由谁写
 
 - 内置工具的展示声明写在 SDK 的 `ToolResultMap` 字段上。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:7`
-- `list_files` 的声明为 `action = "list"`、`icon = "folder"`、`target = "path"`、`result = "directory"`。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:21`
-- 其中新增十一个 UI 工具字段：`list_windows`、`capture_ui_frame`、`focus_window`、`get_page_info`、`tap`、`long_press`、`click_element`、`set_input_text`、`press_key`、`scroll`、`swipe`，均未标注展示声明。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:13`
+- `list_files` 的声明为 `action = "list"`、`icon = "folder"`、`target = "path"`、`result = "directory"`。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:22`
+- 其中十二个 UI 工具字段：`ui_capabilities`、`list_windows`、`capture_ui_frame`、`focus_window`、`get_page_info`、`tap`、`long_press`、`click_element`、`set_input_text`、`press_key`、`scroll`、`swipe`，均未标注展示声明。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:8` `core/crates/plugin/sdk/src/js_sdk/tool_types.rs:19`
 - `tool_display` 是 `operit_plugin_sdk_macros` 的过程宏属性，标注在 `ToolResultMap` 上。`core/crates/plugin/sdk/src/js_sdk/tool_types.rs:6`
 - 宏生成的 `BuiltinToolName` 的 `display` 方法按工具名字符串精确匹配，未声明展示的工具返回 `None`。`core/crates/plugin/sdk-macros/src/lib.rs:118`
 - `tool_display` 宏遇到未知的 `result` 取值时返回编译错误 `unknown result renderer`。`core/crates/plugin/sdk-macros/src/lib.rs:106`
@@ -44,7 +44,7 @@ date: 2026-11-11
 - 条件状态 `ToolPackageState` 的工具列表同样是 `Vec<PackageTool>`，与普通工具共用同一 `display` 声明格式。`core/crates/plugin/sdk/src/package.rs:128` `core/crates/plugin/sdk/src/package.rs:118`
 - 没有 `display` 的工具使用通用展示。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:482`
 - 非法的 `display` 声明使元数据加载返回错误，不会静默丢弃对应工具。`core/crates/plugin/sdk/src/js_sdk/tool_display.rs:106`
-- Core 从当前运行时的有效插件声明读取展示信息，不向其他身份、节点或 Host 查询展示信息。`core/crates/tool/services/src/tools/AIToolHandler.rs:690`
+- Core 从当前运行时的有效插件声明读取展示信息，不向其他身份、节点或 Host 查询展示信息。`core/crates/tool/services/src/tools/AIToolHandler.rs:687`
 
 ### 内置声明与本地化资源的配合
 
@@ -74,9 +74,9 @@ date: 2026-11-11
 - Core 保留原生 `ToolResultData`，仅当声明的 `result_renderer` 非 `Text` 时附加结构化结果载荷；Flutter 按声明的 `resultRenderer` 选择结果视图并校验数据结构。`core/crates/tool/services/src/ConversationMarkupManager.rs:45` `apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:343`
 - 目录数据来自执行 Host 返回的数据，不扫描 Flutter 所在设备。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:404`
 - 声明为文件差异视图的工具还可以使用显式 `<file-diff>` 协议。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:430`
-- 实时工具调用的展示声明附加在 Markdown XML 事件的 `display` 属性中。`core/crates/tool/services/src/tools/AIToolHandler.rs:741`
+- 实时工具调用的展示声明附加在 Markdown XML 事件的 `display` 属性中。`core/crates/tool/services/src/tools/AIToolHandler.rs:744`
 - `proxy` / `package_proxy` 只按其明确的 `tool_name`、`params` 协议解析目标。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:929`
-- `proxy` / `package_proxy` 的目标尚未完整到达时使用通用展示；`package_proxy` 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。`apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:573` `apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:581` `apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:210`
+- `proxy` / `package_proxy` 的目标尚未完整到达时使用通用展示；`package_proxy` 行标题优先显示已到达的目标工具名，`detailsStatus` 在流式中为等待工具详情、结束后为工具详情暂不可用。`apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:609` `apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart:617` `apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:210`
 - 展示声明和结果载荷分别保存在消息部件属性的 `display`、`result_data` 中。`core/crates/tool/services/src/ConversationMarkupManager.rs:45`
 - 通用文本视图不额外附加重复的结构化结果。`core/crates/tool/services/src/ConversationMarkupManager.rs:44`
 - 完整结构化结果仅在现有单条工具结果预算内附加，超过预算时仍保留原有的有界文本结果。`core/crates/tool/services/src/ConversationMarkupManager.rs:48`
@@ -150,7 +150,7 @@ date: 2026-11-11
 
 1. 内置工具：`ToolResultMap` 字段的 `display` 属性 `core/crates/plugin/sdk/src/js_sdk/tool_types.rs:7` → `tool_display` 宏生成 `BuiltinToolName` 的 `display` 方法 `core/crates/plugin/sdk-macros/src/lib.rs:118` → `ToolDisplayDeclaration` 的 `builtin` 方法按 `action` 从 `tool_display_labels.json` 取本地化文本 `core/crates/plugin/sdk/src/js_sdk/tool_display.rs:35`
 2. 插件工具：插件元数据的工具声明带可选 `display` → `PackageTool` 的 `display` 字段解析为 `ToolDisplayDeclaration` → Core 从当前运行时声明读取，不跨身份、节点或 Host 查询。`core/crates/plugin/sdk/src/package.rs:130`
-3. 展示：Core 在消息展示投影中传递声明并保留原生 `ToolResultData` → Flutter 按声明的 `resultRenderer` 选视图并校验数据结构 → 实时调用的声明附加在 Markdown XML 事件的 `display` 属性中。`core/crates/tool/services/src/ConversationMarkupManager.rs:45` `apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:343` `core/crates/tool/services/src/tools/AIToolHandler.rs:741`
+3. 展示：Core 在消息展示投影中传递声明并保留原生 `ToolResultData` → Flutter 按声明的 `resultRenderer` 选视图并校验数据结构 → 实时调用的声明附加在 Markdown XML 事件的 `display` 属性中。`core/crates/tool/services/src/ConversationMarkupManager.rs:45` `apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:343` `core/crates/tool/services/src/tools/AIToolHandler.rs:744`
 4. 模型侧：提供给模型的工具结果及历史序列化排除 `display`、`result_data` 和 `model_content`。`core/crates/foundation/model/src/MessagePartCodec.rs:227`
 5. WebView 缩放：`WebViewScaleScope` 提供应用缩放 `apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:24` → `WebViewWidget` `apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:67`（现为 `StatefulWidget`，`build` 位于其 state `_WebViewWidgetState` `apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:167`）按 `requiresNativeApplicationZoom` 决定是否包 `_NativeZoomWebViewViewport` `apps/flutter/thirdparty/webview_all/lib/src/webview_widget.dart:210`。
 6. 乘积发给原生页面 API：原生覆盖后端经 `NativeWebViewZoom` 把 `applicationZoom * pageZoom` 发给原生页面 API `apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:30`，复合后端保留应用绘制缩放。
@@ -161,7 +161,7 @@ date: 2026-11-11
 - .github/workflows/ios-flutter-build.yml（178 行）
 - apps/flutter/app/.fvmrc（5 行）
 - apps/flutter/app/README.md（27 行）
-- apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart（837 行）
+- apps/flutter/app/lib/ui/features/chat/components/part/StructuredMessagePartRenderer.dart（873 行）
 - apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart（1097 行）
 - apps/flutter/app/test/application_zoom_webview_test.dart（279 行）
 - apps/flutter/app/test/stream_markdown_merge_reuse_test.dart（263 行）
@@ -188,11 +188,11 @@ date: 2026-11-11
 - core/crates/plugin/sdk-macros/src/lib.rs（124 行）
 - core/crates/plugin/sdk/src/js_sdk/tool_display.rs（137 行）
 - core/crates/plugin/sdk/src/js_sdk/tool_display_labels.json（118 行）
-- core/crates/plugin/sdk/src/js_sdk/tool_types.rs（343 行）
+- core/crates/plugin/sdk/src/js_sdk/tool_types.rs（344 行）
 - core/crates/plugin/sdk/src/package.rs（169 行）
-- core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs（3980 行）
+- core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs（4007 行）
 - core/crates/tool/services/src/ConversationMarkupManager.rs（160 行）
-- core/crates/tool/services/src/tools/AIToolHandler.rs（4756 行）
+- core/crates/tool/services/src/tools/AIToolHandler.rs（4781 行）
 - tools/tests/webview_zoom.test.mjs（109 行）
 - 本页不涉及主题快照字段数，未写任何快照字段数字；大纲问的三个问题（展示信息由谁声明、内置声明与 tool_display_labels.json 如何配合、应用缩放与页面缩放为何独立）均在正文回答。
 - 原 seed 文档 docs/tool-display-semantics.md 与 docs/webview-rendering.md 已在基线 7fbfa2b 删除，本轮锚点全部迁到上列存活源码与 OPERIT_CHANGES 说明；Windows 后端预乘 alpha 的 DXGI swapchain 已锚到 surface_capture.cc 的 AlphaMode 设置行；DirectComposition 图层追加锚到 windows_host_api.cc 的 AddVisual 调用行。

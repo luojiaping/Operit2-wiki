@@ -109,23 +109,23 @@
  },
  {
   "fact": "Root 身份在已有成功检测的授权标记后，经 terminalSuArguments 重新验证直接 su argv，再通过该 argv 启动持久 PTY",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:71"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:72"
  },
  {
   "fact": "Shizuku 身份在 Root 当前不可用且已有 Shizuku 授权时，通过 IShizukuService.newProcess 直接启动终端进程",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:112"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:113"
  },
  {
   "fact": "普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 /system/bin/sh",
-  "ref": "hosts/android/src/terminal.rs:1770"
+  "ref": "hosts/android/src/terminal.rs:1767"
  },
  {
   "fact": "终端创建只读已有授权标记、不主动发起新的授权申请，身份在会话创建时确定，后续命令不重新路由",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:67"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:68"
  },
  {
   "fact": "Shizuku 非交互命令的 HOME 为 /sdcard；shell 身份不注入应用私有动态库路径",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:221"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:225"
  },
  {
   "fact": "没有 Kotlin 编译器时 Python 测试显式 skipTest 报告 skipped，不将其视为行为验证通过",
@@ -169,23 +169,23 @@
  },
  {
   "fact": "当前工具调用链经 NativeHostRuntimeTaskSchedulerHost::scheduleHostRuntimeBlockingAsyncTask 与 RuntimeTaskQueue::sendMany 入队，sendMany 以 notify_one 唤醒监督者，旧采样中的 watch / BigNotify 广播已不存在",
-  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:260"
+  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:306"
  },
  {
   "fact": "历史记录：notify_waiters 出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 的原生运行样本中，该比例包含通知子调用，不等于函数本体的 self CPU",
-  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:260"
+  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:306"
  },
  {
   "fact": "当前共享任务队列 RuntimeTaskQueue::sendMany 入队后以 notify_one 定向唤醒，worker 按执行类别与负载选择，不再用 watch 广播全部接收者",
-  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:231"
+  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:276"
  },
  {
   "fact": "历史优化目标（按可运行任务定向通知、取消空队列状态广播）已落地为 sendMany 后的 notify_one 定向唤醒",
-  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:260"
+  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:306"
  },
  {
   "fact": "当前实现已使用 notify_one，同时保留 workerFor 按执行类别、负载与栈大小选择 worker 的逻辑",
-  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:110"
+  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:142"
  },
  {
   "fact": "历史记录：ToolPackage 克隆也是成本之一，日期阶段带克隆函数的样本占 21.18%，设备状态阶段为 11.94%",
@@ -281,7 +281,7 @@
  },
  {
   "fact": "历史记录：工具慢、搜索中断、发热已回归工具截止时间及结构化流，供应商延迟与设备发热缺少可重复测量，未关闭",
-  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:260"
+  "ref": "hosts/common/operit-host-native-scheduler/src/task_executor.rs:306"
  },
  {
   "fact": "历史记录：大字体缺陷已修复，本地字体由 32 MiB 扩至 256 MiB",
@@ -305,11 +305,11 @@
  },
  {
   "fact": "历史记录：installMarketArtifact 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题",
-  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:762"
+  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:792"
  },
  {
   "fact": "历史记录：电量信息注入已修复插件空实现，接入真实设备信息，iOS/macOS 电量来源与未知电量处理已修改，Linux/Windows/Web 未知值统一为 unavailable",
-  "ref": "core/crates/tool/services/src/tools/defaultTool/standard/StandardSystemOperationTools.rs:955"
+  "ref": "core/crates/tool/services/src/tools/defaultTool/standard/StandardSystemOperationTools.rs:994"
  },
  {
   "fact": "历史记录：截至本次刷新最新收到的是 11 月 9 日北京时间 21:26 的 build 34 崩溃（iPhone X / iOS 16.7.14），最新四份崩溃的 crashLog 接口均返回 404，没有可用于定位的新堆栈",

@@ -25,11 +25,11 @@
 },
 {
 "fact": "SKILL.md 自述的随包资料树列出 references/ 目录，含 PLUGIN_CREATION_WORKFLOW.md、SCRIPT_DEV_GUIDE.md、TOOLPKG_FORMAT_GUIDE.md。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:32"
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:34"
 },
 {
-"fact": "SKILL.md 自述的随包资料树列出 types/ 目录，含 index.d.ts、core.d.ts、toolpkg.d.ts。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:36"
+"fact": "SKILL.md 自述的随包资料树列出 types/ 目录，含 index.d.ts、quickjs-runtime.d.ts、core.d.ts、toolpkg.d.ts。",
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:38"
 },
 {
 "fact": "把 ../../../docs/package_builder/PLUGIN_CREATION_WORKFLOW.md 映射到 references/PLUGIN_CREATION_WORKFLOW.md。",
@@ -45,15 +45,15 @@
 },
 {
 "fact": "把 ../../../types/v201 映射到 types 目录。",
-"ref": "plugins/skills/buildin/PackageBuilder/skill.include.json:16"
+"ref": "plugins/skills/buildin/PackageBuilder/skill.include.json:24"
 },
 {
 "fact": "本 Skill 只携带文档和当前 API 类型定义，不生成插件文件索引，也不复制或解压所有 toolpkg 作为示例。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:43"
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:46"
 },
 {
 "fact": "已安装归档缺少可读缓存时，只将选中的 .toolpkg 通过 Tools.Files.unzip 解压到单独的临时目录供查阅，不覆盖安装目录或运行缓存，不批量解压。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:55"
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:58"
 },
 {
 "fact": "包管理创作入口只准备 Skill 和包，并把需求填入聊天草稿；用户发送后才开始开发；它不自动生成、构建、安装或发布插件。",
@@ -61,35 +61,35 @@
 },
 {
 "fact": "创作步骤第一步是阅读 references/PLUGIN_CREATION_WORKFLOW.md，调用 operit_editor 工具并传入 {\"args\":\"skill show PackageBuilder\"} 读取真实 Skill 目录，通过终端 host 信息和实际文件访问确定用户同意使用的 <dev_root>；不要写死平台目录，也不要把 VFS 地址直接当作终端或导入路径。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:59"
-},
-{
-"fact": "创作步骤第二步是确定稳定的 package id，在 <dev_root>/<package_id>/ 保存项目，把本 Skill 的 types/ 完整复制到 <dev_root>/types/；继续开发时先核验原项目与源码，不根据已安装包名声称源码已找到。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:60"
-},
-{
-"fact": "创作步骤第三步是使用当前类型定义，按上述 VFS 入口自行查阅已安装插件中实际存在的 manifest、入口与源码作为参考；脚本开发看 references/SCRIPT_DEV_GUIDE.md，ToolPkg 清单、资源和 UI 注册看 references/TOOLPKG_FORMAT_GUIDE.md。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:61"
-},
-{
-"fact": "创作步骤第四步是使用 TypeScript 编写源码并输出 CommonJS JavaScript，保留 .ts、tsconfig.json 和最终产物；项目按 ../types/v201 引用声明；在 src/ 内直接引用声明时使用 ../../types/v201/index.d.ts。",
 "ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:62"
 },
 {
-"fact": "创作步骤第五步是通过统一宿主接口实现插件功能；构建和打包前确认工具与路径可用；ToolPkg 归档根目录包含 manifest，成品放在源码目录之外，并包含二次开发源码。",
+"fact": "创作步骤第二步是确定稳定的 package id，在 <dev_root>/<package_id>/ 保存项目，把本 Skill 的 types/ 完整复制到 <dev_root>/types/；继续开发时先核验原项目与源码，不根据已安装包名声称源码已找到。",
 "ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:63"
 },
 {
-"fact": "创作步骤第六步是调用 operit_editor 包的 operit_editor 工具，每次用 args 传一条命令字符串，例如 {\"args\":\"package list\"}，按需执行 package import/enable/list/show/exec 与 log package；{\"args\":\"\"} 读取命令帮助；用引号包裹含空格的路径，用单引号包裹 JSON 参数；工具原样返回执行结果与错误；变更前取得用户确认，逐项核验导入结果、真实启用状态及工具或界面测试结果。",
+"fact": "创作步骤第三步是使用当前类型定义，按上述 VFS 入口自行查阅已安装插件中实际存在的 manifest、入口与源码作为参考；脚本开发看 references/SCRIPT_DEV_GUIDE.md，首次创建 ToolPkg 可从格式指南第 4.1 节的问候工具开始，清单、资源和 UI 注册看 references/TOOLPKG_FORMAT_GUIDE.md。",
 "ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:64"
 },
 {
-"fact": "创作步骤第七步是同 ID 的普通本地 .toolpkg 更新先构建并核验新归档，取得更新授权后直接 package import，不先卸载；安装位置、配置和既有成员启用状态保留，新增子包默认关闭；内置、市场及随应用包沿用各自既有流程，其他重名及跨 scope 更新仍拒绝；核验新版本和回滚结果，并重新测试；遇到错误停止，不改 id、不自动删除重装、不宣称成功。",
+"fact": "创作步骤第四步是使用 TypeScript 编写源码并输出 CommonJS JavaScript，保留 .ts、tsconfig.json 和最终产物；在 tsconfig.json 的 include 中加入 ../types/index.d.ts 和 ../types/quickjs-runtime.d.ts。",
 "ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:65"
 },
 {
-"fact": "创作步骤第八步是交付源码、成品、安装与测试结果；市场发布是用户确认后的独立操作，不能把本地测试等同于发布成功。",
+"fact": "创作步骤第五步是通过统一宿主接口实现插件功能；构建和打包前确认工具与路径可用；ToolPkg 归档根目录包含 manifest，成品放在源码目录之外，并包含二次开发源码。",
 "ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:66"
+},
+{
+"fact": "创作步骤第六步是调用 operit_editor 包的 operit_editor 工具，每次用 args 传一条命令字符串，例如 {\"args\":\"package list\"}，按需执行 package import/enable/list/show/exec 与 log package；{\"args\":\"\"} 读取命令帮助；用引号包裹含空格的路径，用单引号包裹 JSON 参数；工具原样返回执行结果与错误；变更前取得用户确认，逐项核验导入结果、真实启用状态及工具或界面测试结果。",
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:67"
+},
+{
+"fact": "创作步骤第七步是同 ID 的普通本地 .toolpkg 更新先构建并核验新归档，取得更新授权后直接 package import，不先卸载；安装位置、配置和既有成员启用状态保留，新增子包默认关闭；内置、市场及随应用包沿用各自既有流程，其他重名及跨 scope 更新仍拒绝；核验新版本和回滚结果，并重新测试；遇到错误停止，不改 id、不自动删除重装、不宣称成功。",
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:68"
+},
+{
+"fact": "创作步骤第八步是交付源码、成品、安装与测试结果；市场发布是用户确认后的独立操作，不能把本地测试等同于发布成功。",
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:69"
 },
 {
 "fact": "本套件为内置 Skill，自动安装，默认对 AI 隐藏；用户可在插件管理中开启；“快速创作你的插件”入口也会明确开启本套件。",
@@ -101,27 +101,27 @@
 },
 {
 "fact": "按需查阅已安装插件通过 Tools.Files.list 或系统文件工具自行浏览以下 VFS 路径，设备范围和空间范围都要查看，包含已启用和未启用的安装包。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:47"
-},
-{
-"fact": "/operitapp/data/extensions/device/packages/ 是本设备安装的插件文件。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:49"
-},
-{
-"fact": "/operitapp/data/extensions/space/packages/ 是当前空间安装的插件文件。",
 "ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:50"
 },
 {
-"fact": "/operitapp/data/cache/toolpkg/ 是运行时已经按需解压的 ToolPkg 缓存，可直接查看现有目录中的 manifest、入口、资源和随包源码。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:51"
+"fact": "/operitapp/data/extensions/device/packages/ 是本设备安装的插件文件。",
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:52"
 },
 {
-"fact": "缓存缺失或残留旧版本时，不能据此认定安装状态或版本，也不要按包名猜缓存子目录；内置插件不保证在安装目录有独立文件，只查阅实际存在的缓存，不为收集示例预先加载或解压全部内置插件。",
+"fact": "/operitapp/data/extensions/space/packages/ 是当前空间安装的插件文件。",
 "ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:53"
 },
 {
+"fact": "/operitapp/data/cache/toolpkg/ 是运行时已经按需解压的 ToolPkg 缓存，可直接查看现有目录中的 manifest、入口、资源和随包源码。",
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:54"
+},
+{
+"fact": "缓存缺失或残留旧版本时，不能据此认定安装状态或版本，也不要按包名猜缓存子目录；内置插件不保证在安装目录有独立文件，只查阅实际存在的缓存，不为收集示例预先加载或解压全部内置插件。",
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:56"
+},
+{
 "fact": "安装成品不保证附带 TypeScript 源码和构建配置，缺失时明确说明，不能声称已找到完整项目；VFS 路径用于文件工具，终端与导入路径需要另外核验。",
-"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:55"
+"ref": "plugins/skills/buildin/PackageBuilder/SKILL.md:58"
 },
 {
 "fact": "教程中的 <dev_root>、<artifact_host_path>、<package_id>、<runtime_package_name> 和 <tool_name> 是需要用真实值替换的占位符。",
@@ -148,148 +148,148 @@
 "ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:39"
 },
 {
-"fact": "要使用当前版本的内置资料，先核对 skill show PackageBuilder 返回的目录并备份用户修改；获得用户确认后执行 skill delete、skill load、skill visible true、skill show 四步。",
+"fact": "要使用当前版本的内置资料，先用 skill show PackageBuilder 定位安装目录并备份本地修改；在扩展管理中检查此 Skill 的可用更新，经用户确认后更新；再次查看安装目录，核对 references/、types/ 和 AI 可见状态。",
 "ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:41"
 },
 {
 "fact": "本 Skill 不携带插件文件索引或 examples/ 副本；AI 应自行列举设备与当前空间的安装目录，按任务挑选参考包，不受启用状态限制。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:54"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:45"
 },
 {
 "fact": "VFS 查阅路径包括 /operitapp/data/extensions/device/packages/（本设备安装的脚本和 ToolPkg 归档）、/operitapp/data/extensions/space/packages/（当前空间安装的脚本和 ToolPkg 归档）、/operitapp/data/cache/toolpkg/（运行时已有的按需解压缓存，便于直接读取 manifest、入口和源码）。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:58"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:49"
 },
 {
-"fact": "使用 Tools.Files.list(path)、Tools.Files.read(path) 或系统文件工具按需浏览，目录不存在时继续检查其他入口；缓存目录名应实际列举，不自行推算；缓存缺失或过期时，必须与安装文件核验，不能用缓存判断安装或启用状态。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:62"
+"fact": "使用 Tools.Files.list(path)、Tools.Files.read(path) 或系统文件工具按需浏览，目录不存在时继续检查其他入口；缓存目录名应实际列举，不自行推算；缓存缺失或过期时，必须与安装文件核验，不能用缓存判断安装或启用状态；package list 列出已加载的独立脚本包、ToolPkg 容器和子包，用 package issues 查看加载错误，运行时列表不能替代对两处安装目录的查看。",
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:53"
 },
 {
 "fact": "内置插件不保证有独立安装文件，可以查阅实际存在的运行缓存，不为参考示例批量加载插件；确需查看某个已安装 .toolpkg 且没有可读缓存时，用 Tools.Files.unzip(source, destination) 仅将该归档解压到独立临时目录，不要覆盖安装文件或运行缓存，也不要为准备或更新本 Skill 解压所有包。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:64"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:55"
 },
 {
 "fact": "显式更新旧版 Skill 时，原先复制在 Skill 内的示例随目录替换一并移除；已安装插件仍从以上 VFS 入口读取。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:66"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:57"
 },
 {
 "fact": "确定开发目录第一步是调用 operit_editor 并传入 {\"args\":\"skill show PackageBuilder\"}，读取 Skill 的真实目录与附件位置。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:70"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:61"
 },
 {
 "fact": "查看系统工具 get_terminal_info；脚本内对应 Tools.System.terminal.info()；根据 host 返回的 terminalType 和可用终端信息使用正确的 shell 语法；该接口不返回下载目录或开发目录。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:71"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:62"
 },
 {
 "fact": "在已选定的终端会话中查询实际工作目录及工具版本，确定用户同意使用的可写目录，记为 <dev_root>；路径或工具不可用时，报告具体原因并停止，不猜目录、不改用另一套执行入口。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:72"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:63"
 },
 {
 "fact": "不要把某个平台的下载目录、应用私有目录或开发者电脑目录写成所有用户固定使用的路径；package dir 返回的是安装存储目录，不是源码开发目录；host paths 和 host capabilities 当前并未通过 core command 暴露。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:75"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:66"
 },
 {
-"fact": "完整复制 Skill 的 types/，不从旧仓库或云端下载另一版声明；项目通过 ../types/v201 引用声明；位于 src/ 的三斜线引用是 ../../types/v201/index.d.ts。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:95"
+"fact": "完整复制 Skill 的 types/，不从旧仓库或云端下载另一版声明；仓库的 plugins/types/v201/ 在打包时映射到 PackageBuilder/types/；复制后检查 <dev_root>/types/index.d.ts 和 <dev_root>/types/quickjs-runtime.d.ts，按脚本指南第 2.2 节配置 include。",
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:88"
 },
 {
 "fact": "TypeScript 输出可读的 CommonJS JavaScript；Compose UI 保留 ctx.UI.* 界面声明和回调，由运行时完成 Compose 编译与缓存；交付文件供用户直接编辑，不生成 Compose 内部预编译产物；按实际 shell 执行项目已声明的构建命令，检查退出码、超时状态和真实输出文件；没有可用编译器时说明环境未准备完成。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:94"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:89"
 },
 {
-"fact": "网络、文件与终端操作使用 Tools.Network、Tools.Files、Tools.System.terminal 及其 host API；不要用平台分支实现另一套插件运行链路；声明文件的存在不代表当前 host 实现了所有能力。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:97"
+"fact": "网络、文件与终端操作使用 Tools.Net、Tools.Files、Tools.System.terminal 及其 host API；不要用平台分支实现另一套插件运行链路；声明文件的存在不代表当前 host 实现了所有能力。",
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:90"
 },
 {
 "fact": "单文件脚本包保留 METADATA 与导出函数；ToolPkg 在归档根目录放置 manifest，并按清单路径包含编译后的入口、子包、UI、资源与二次开发源码。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:96"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:91"
 },
 {
 "fact": "用文件工具 Tools.Files.zip(sourceVfsPath, artifactVfsPath, false) 可创建不含外层目录的归档；成品扩展名为 .toolpkg，manifest 必须位于 ZIP 根目录；核验成品存在、内容完整，以及 runtime host 可读的 <artifact_host_path>。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:97"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:92"
 },
 {
 "fact": "首次安装命令包括 {\"args\":\"package import '<artifact_host_path>'\"}。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:107"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:100"
 },
 {
 "fact": "首次安装命令包括 {\"args\":\"package enable <package_id>\"}。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:108"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:101"
 },
 {
 "fact": "首次安装后用 {\"args\":\"package exec <runtime_package_name>:<tool_name> '{}'\"} 执行导出工具。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:111"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:104"
 },
 {
 "fact": "首次安装后用 {\"args\":\"log package\"} 查看包日志。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:112"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:105"
 },
 {
 "fact": "导入结果给出 packageName、packageFormat 和 storedPath；以实际解析结果确认身份，不根据文件名猜包 id。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:115"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:108"
 },
 {
 "fact": "ToolPkg 容器 id 与可执行子包名不同；从 package list 和 package show 读取实际工具名；只注册 UI、hook 或 provider 的包不一定有可执行工具。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:116"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:109"
 },
 {
 "fact": "启用后重新读取 package list 的真实 enabled 状态；不能把启用命令自身的文字或请求参数当作状态证明。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:117"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:110"
 },
 {
 "fact": "package exec 会激活对应工具包并执行导出工具；根据该工具声明填写 JSON 参数，检查返回内容；UI、hook、provider 必须在对应应用场景验证。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:118"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:111"
 },
 {
 "fact": "调试小片段时，将它写成有 METADATA 和导出函数的独立测试包，按导入、启用、执行、查看日志的流程测试；operit_editor 不提供脚本直跑工具。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:119"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:112"
 },
 {
 "fact": "每一步出现错误即停止并定位原因；不要根据“命令已调用”宣称安装、启用或测试成功。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:120"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:113"
 },
 {
 "fact": "普通本地外部 .toolpkg 可通过相同 toolpkg_id 再次执行 package import 原地更新；新归档完整校验通过后替换旧归档，保留安装位置、配置和既有容器及子包的启用状态；新增子包默认关闭；更新仍是用户明确授权的修改操作。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:124"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:117"
 },
 {
 "fact": "同 ID 更新第一步是完成新版本构建与归档核验，保持原包 id，并在开发目录保留源码及所需旧版本成品。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:126"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:119"
 },
 {
 "fact": "同 ID 更新第二步是用 package list 和 package show 核对目标是已安装的普通本地 ToolPkg，记录安装位置、容器及子包的真实名称和启用状态，取得更新授权。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:127"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:120"
 },
 {
 "fact": "同 ID 更新第三步是直接调用 {\"args\":\"package import '<artifact_host_path>'\"}，不先卸载；导入失败时核对旧归档和安装状态的回滚结果，保留错误并停止；恢复失败也必须如实报告，不自动改 id 或执行删除重装。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:128"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:121"
 },
 {
 "fact": "同 ID 更新第四步是再次读取列表和包详情，确认新版本、原安装位置、配置及既有成员启用状态；新增子包保持关闭，需要时由用户单独启用。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:129"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:122"
 },
 {
 "fact": "同 ID 更新第五步是重新测试工具、UI 与 hook；一次导入或函数执行成功不能代替对应场景验证。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:130"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:123"
 },
 {
 "fact": "原地更新不接管内置、市场或随应用提供的包；它们继续使用既有的内置自定义、市场更新或随应用安装流程；与其他容器、独立包或子包重名仍拒绝；新归档声明的固定安装范围与已有安装位置冲突时也拒绝，不通过更新搬迁 scope；独立 JS、TS 和 HJSON 包不因此获得同名覆盖能力。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:132"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:125"
 },
 {
 "fact": "普通本地安装的显式 package delete 仍删除安装及配置，原地更新不调用卸载；归档和安装状态的回滚不撤销插件注册代码自身的副作用；创作入口仍只准备新建需求草稿，继续开发需要明确定位原项目，不宣称已有一键继续开发或合并开发功能。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:134"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:127"
 },
 {
 "fact": "发布方式一是直接发布本地插件，页面处理当前成品，在当前 GitHub 账号的 OperitForge 仓库保存 Release 资产并登记市场条目。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:140"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:133"
 },
 {
 "fact": "发布方式二是引用 GitHub Release 资产，选择自己仓库的 Release 与资产；页面核对所选资产与当前本地成品，并提交登记。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:141"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:134"
 },
 {
 "fact": "发布需要登录、用户确认及真实服务响应，不是创作入口自动完成的动作；交付时分别列出源码目录、成品路径、包 id、安装与启用状态、已执行的测试和结果，以及发布状态；未测试或未发布的环节要明确标注。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:145"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:138"
 },
 {
 "fact": "脚本主要使用 TypeScript 编写，以利用其强大的类型系统，但也可以使用原生 JavaScript (ES6+)。",
@@ -392,104 +392,104 @@
 "ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:330"
 },
 {
-"fact": "全局 Tools 对象分命名空间提供 API：Tools.System 提供 sleep、startApp、stopApp 等系统级操作；Tools.UI 提供 getPageInfo、pressKey、swipe、setText 等 UI 自动化操作。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:358"
+"fact": "全局 Tools 的声明位于随包的 types/index.d.ts；系统、终端与界面自动化入口为 Tools.System.terminal、Tools.UI 与 UINode，声明文件为 system.d.ts、ui.d.ts。",
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:362"
 },
 {
-"fact": "Tools.Files 提供 read、write、list 等文件操作；Tools.Network 提供 httpGet、httpPost 等网络请求；另有 UINode 类表示 UI 元素。",
+"fact": "Tools.Files 提供 read、write、zip 等文件、VFS 和归档操作；Tools.Net 提供 httpGet、browserNavigate、webSocket 等 HTTP、浏览器和文本 WebSocket 操作。",
 "ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:360"
 },
 {
-"fact": "所有工具函数都是异步的，调用时必须使用 await。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:364"
+"fact": "工具调用是否需要等待按返回类型判断；例如 Tools.device(nodeId) 同步创建指定设备的工具视图，view.catalog() 则需 await 查询目标设备的可执行工具。",
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:370"
 },
 {
 "fact": "Java/Kotlin Bridge 是需要对应 host 实现支持的专用能力，类型声明不代表每个平台都能调用 Java 或 Android 类；全平台插件的文件、网络和终端操作应使用统一 Tools 与 host API，不要用 Java Bridge 替代这些抽象。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:380"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:388"
 },
 {
 "fact": "Java 类获取的兼容写法是 Java.type(\"java.lang.StringBuilder\")；别名是 Java.use(...) 与 Java.importClass(...)。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:399"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:407"
 },
 {
 "fact": "Java.callSuspend(className, methodName, ...args) 是异步挂起调用，返回 Promise。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:403"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:411"
 },
 {
 "fact": "callSuspend 用于调用 Kotlin suspend 方法，始终返回 Promise。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:470"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:478"
 },
 {
 "fact": "导出名称与 METADATA.tools[].name 保持一致；直接返回真实工具结果，执行错误由当前运行时记录；不要把失败转换成成功返回。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:523"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:531"
 },
 {
 "fact": "本套件只携带当前版本类型和文档，不维护插件文件索引或示例副本；参考实现由 AI 通过 VFS 自行查找：先列举 /operitapp/data/extensions/device/packages/ 和 /operitapp/data/extensions/space/packages/，再按需查看 /operitapp/data/cache/toolpkg/ 中实际存在的缓存。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:549"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:555"
 },
 {
 "fact": "单文件包可直接阅读脚本；ToolPkg 优先读取与安装版本核对过的现有缓存中的 manifest、入口和随包源码；没有可读缓存时，只将需要参考的安装归档解压到独立临时目录；目录不存在或包未携带 .ts、package.json、tsconfig.json 时明确说明，不假定某个示例已经安装，不批量解压插件。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:551"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:557"
 },
 {
 "fact": "具体查阅步骤和路径语义见插件创作流程；读取所选包的真实配置后再确定项目结构、API 版本和构建命令；API 签名始终以本 Skill 的当前版本 types/ 为准。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:553"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:559"
 },
 {
-"fact": "Tools.UI.getPageInfo() 返回的页面结构是一个 UINode 对象树；每个 UINode 代表屏幕上的一个 UI 元素。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:563"
+"fact": "Tools.UI.getPageInfo() 返回 UIPageResultData；用 UINode.fromPageInfo(pageInfo) 将结果转换为节点树，或用 await UINode.getCurrentPage() 直接取得根节点；每个 UINode 代表屏幕上的一个 UI 元素。",
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:569"
 },
 {
 "fact": "UINode 查找子元素可用 findById、findByText、findByClass、findAllBy...。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:564"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:570"
 },
 {
 "fact": "UINode 示例按资源 ID 查找搜索框：page.findById('com.example:id/search_box')。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:577"
-},
-{
-"fact": "示例按文本查找登录按钮：page.findByText(\"登录\")。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:580"
-},
-{
-"fact": "示例按类名查找全部文本视图：`page.findAllByClass('TextView')`。",
 "ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:583"
 },
 {
-"fact": "示例按内容描述查找返回按钮：`page.findByContentDesc(\"返回\")`。",
+"fact": "示例按文本查找登录按钮：page.findByText(\"登录\")。",
 "ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:586"
 },
 {
+"fact": "示例按类名查找全部文本视图：`page.findAllByClass('TextView')`。",
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:589"
+},
+{
+"fact": "示例按内容描述查找返回按钮：`page.findByContentDesc(\"返回\")`。",
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:592"
+},
+{
 "fact": "工具调用示例：await Tools.System.sleep(3000) 等待 3 秒；await Tools.UI.getPageInfo() 获取当前页面信息。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:369"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:377"
 },
 {
 "fact": "工具调用示例：在屏幕上滑动用 await Tools.UI.swipe(540, 1800, 540, 900)。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:375"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:383"
 },
 {
 "fact": "调试时把不确定的逻辑缩为有 METADATA 和导出函数的独立测试包，通过 package import/enable/list/show/exec 验证真实行为。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:602"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:608"
 },
 {
 "fact": "operit_editor 的 operit_editor 工具实际执行 args 指定的 core command，{\"args\":\"\"} 读取实际命令帮助；它不提供任意脚本片段直跑功能。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:603"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:609"
 },
 {
 "fact": "查看 log package、log show 的实际日志，保存原始失败信息；工具调用失败后停止并定位，不切换另一套执行链路。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:604"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:610"
 },
 {
 "fact": "Tools.Files.zip(sourceVfsPath, artifactVfsPath, false) 可以生成不含外层目录的 ToolPkg 归档；成品放在源码目录之外，扩展名为 .toolpkg，manifest 位于归档根目录。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:612"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:618"
 },
 {
 "fact": "AI 向 operit_editor 传入命令字符串，脚本调用 Tools.SoftwareSettings.exec(args) 时仍传入字符串数组；两者都省略 operit2。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:616"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:622"
 },
 {
 "fact": "package import 接收成品文件，不接收源码目录；普通本地外部 .toolpkg 可按同 ID 直接再次导入更新，保留原配置、安装位置及既有成员启用状态，新增子包默认关闭；其他重名及固定安装范围冲突仍拒绝；内置、市场及随应用包沿用各自既有流程，独立脚本不因此支持同名覆盖。",
-"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:618"
+"ref": "plugins/docs/package_builder/SCRIPT_DEV_GUIDE.md:624"
 },
 {
 "fact": "ToolPkg 是 Operit 项目中用于打包和分发工具包的标准格式；它把多个相关的工具脚本、资源文件和 UI 模块打包成一个单一的、易于分发和管理的文件。",
@@ -528,7 +528,7 @@
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:48"
 },
 {
-"fact": "典型 .toolpkg 内部结构以 main.js 主入口脚本为必需文件。",
+"fact": "典型 .toolpkg 内部结构中 main.js 是包含子包时必需的主入口脚本。",
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:49"
 },
 {
@@ -548,347 +548,347 @@
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:84"
 },
 {
-"fact": "完整示例中 schema_version 为 1，api_version 为 \"2.0.1\"，toolpkg_id 为 com.operit.windows_bundle。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:92"
+"fact": "多模块清单示例中 schema_version 为 1，api_version 为 \"2.0.1\"，toolpkg_id 为 com.operit.windows_bundle。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:90"
 },
 {
 "fact": "资源声明示例的 key 为 pc_agent_zip，path 为 resources/pc_agent/operit-pc-agent.zip，mime 为 application/zip。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:129"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:717"
 },
 {
 "fact": "schema_version 是清单格式版本，当前为 1；不是 ToolPkg API 版本。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:180"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:142"
 },
 {
 "fact": "api_version 是 ToolPkg API 契约版本；Operit2 新建包显式填写 2.0.1；省略时按旧版 1.0.0 契约加载，启用对应适配和运行依赖；1.0.0、1.0.1 的兼容加载支持并不完整。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:181"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:143"
 },
 {
 "fact": "toolpkg_id 是包的唯一标识符，建议使用反向域名格式，如 com.operit.windows_bundle。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:185"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:147"
 },
 {
 "fact": "version 是插件自身的发布版本，建议使用语义化版本，如 0.2.0；与 api_version、schema_version 分别声明。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:186"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:148"
 },
 {
-"fact": "main 是 ToolPkg 主入口脚本路径，相对于 ZIP 根目录，用于执行注册函数；main 为必填字段。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:188"
+"fact": "main 是 ToolPkg 主入口脚本路径，按需填写：子包和脚本公共 API 必须指定主入口，UI 和钩子也通过主入口注册，纯声明式主题可省略。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:150"
 },
 {
 "fact": "display_name 与 description 均为 LocalizedText，支持多语言。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:189"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:156"
 },
 {
-"fact": "workflow_templates 是注册到宿主“工作流”入口的工作流模板列表；workspace_templates 是注册到宿主“工作区创建”入口的工作区模板列表。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:195"
+"fact": "workflow_templates 是清单扩展，由工作流插件通过 registerManifestExtension 注册处理函数，ToolPkg 解析器不直接注册工作流；workspace_templates 是注册到宿主“工作区创建”入口的工作区模板列表。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:755"
 },
 {
 "fact": "LocalizedText 支持简单字符串与多语言对象两种格式。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:200"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:166"
 },
 {
-"fact": "子包的 enabled_by_default 表示是否默认启用，默认为 false。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:248"
+"fact": "子包清单只读取 id 和 entry；子包的显示名、描述和默认启用状态写入子包脚本的 METADATA，字段为 display_name、description 和 enabledByDefault。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:206"
 },
 {
 "fact": "子包脚本必须是标准的 JavaScript 文件；必须包含 METADATA 注释块；脚本中定义的工具会被注册为 <subpackage_id>:<tool_name> 格式。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:254"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:210"
 },
 {
 "fact": "WASM 模块的 source_language 是源语言标记，AssemblyScript 模块写 assemblyscript；abi 是调用约定标记，当前写 scalar。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:276"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:232"
 },
 {
-"fact": "WASM 模块示例的 exports 为 [\"isPrime\", \"nthPrime\"]。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:137"
+"fact": "WASM 模块示例的 exports 为 [\"isPrime\"]。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:128"
 },
 {
 "fact": "ToolPkg.wasm.call(moduleId, exportName, args) 已接入 native WASM runtime；当前 ABI 支持 i32、i64、f32、f64 标量参数和返回值。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:321"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:277"
 },
 {
 "fact": "i64 结果以字符串返回；JS 传入 i64 时建议使用字符串，避免超过 JS safe integer 后丢精度。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:322"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:278"
 },
 {
 "fact": "main.js 示例中 registerToolPkg() 调用 ToolPkg.registerToolboxUiModule 注册 UI 模块。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:355"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:311"
 },
 {
 "fact": "registerToolPkg 由 exports 导出。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:472"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:424"
 },
 {
 "fact": "每个 ToolPkg 的 registerToolPkg() 会在独立的临时 JavaScript engine 中执行，注册状态不会跨包共享；主脚本注册必须在 60 秒内完成；同步死循环和超过时限的异步注册都会被终止，并将加载错误归属到当前包，扫描随后继续处理其他包。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:479"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:431"
 },
 {
 "fact": "注册期间禁止调用 ToolPkg.readResource(...) 和 ToolPkg.wasm.call(...)，调用会立即抛出异常；模块加载仍可使用 require/import。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:479"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:431"
 },
 {
 "fact": "registerToolboxUiModule 的 runtime 运行时类型默认 compose_dsl。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:486"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:438"
 },
 {
 "fact": "registerUiRoute 的 route/routeId 不填时，宿主按 toolpkg:<toolpkg_id>:ui:<id> 自动生成稳定路由 ID。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:491"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:443"
 },
 {
-"fact": "registerNavigationEntry 的 surface 挂载面当前支持 toolbox、main_sidebar_plugins、app_bar。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:498"
+"fact": "registerNavigationEntry 的 surface 挂载面包括 toolbox、main_sidebar_plugins、app_bar、system_assistant、chat_attachments、chat_sidebar_tabs、chat_input_menu、chat_input_menu_sections、chat_message_after、workspace、workspace_file、workspace_home，各挂载面的 route/action 注册要求不同。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:523"
 },
 {
 "fact": "registerDesktopWidget 的 route/routeId 是已注册路由 ID，为必填项；render/renderRouteId 默认等于 route。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:503"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:455"
 },
 {
 "fact": "registerAppLifecycleHook 的 event 与 function 为必填项。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:511"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:463"
 },
 {
 "fact": "registerAppLifecycleHook 支持的 application 事件包括 application_on_create、application_on_foreground、application_on_background、application_on_low_memory、application_on_trim_memory、application_on_terminate。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:531"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:483"
 },
 {
 "fact": "支持的 activity 事件包括 activity_on_create、activity_on_start、activity_on_resume、activity_on_pause、activity_on_stop、activity_on_destroy。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:537"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:489"
 },
 {
 "fact": "main 上下文是 manifest.main 指向的包入口脚本，承载包级逻辑：注册 hook、执行 hook、注册/处理包级 IPC、承载包级内存态；同一个 ToolPkg 容器共用一个包级 JS engine，内部 context key 形如 toolpkg_main:<toolpkg_id>。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:571"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:613"
 },
 {
 "fact": "ui 上下文是 *.ui.js 的 Compose DSL screen/action handler，渲染界面、响应点击、读取 UI state；每个 UI route、widget、XML render 实例有自己的 JS engine。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:572"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:614"
 },
 {
 "fact": "sandbox 上下文是独立工具脚本、子包工具脚本、调试脚本，执行一次性工具逻辑；可以通过 IPC 调用所属 ToolPkg 的 main。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:573"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:615"
 },
 {
-"fact": "provider 上下文是 ToolPkg.registerAiProvider(...) 注册的 AI provider handler，处理自定义 AI provider 的模型列表、连接测试、发消息、token 估算；每个 ToolPkg provider 使用独立 JS engine，内部 context key 形如 toolpkg_provider:<toolpkg_id>:<provider_id>。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:574"
+"fact": "provider 上下文是 ToolPkg.registerAiProvider(...) 注册的 AI provider handler，处理自定义 AI provider 的授权、模型列表、连接测试、发消息、token 估算、用量与签到；每个 ToolPkg provider 使用独立 JS engine，内部 context key 形如 toolpkg_provider:<toolpkg_id>:<provider_id>。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:616"
 },
 {
 "fact": "ToolPkg.ipc 的 meta.currentRuntime 使用 main、ui、sandbox、provider 四种字面量。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:578"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:620"
 },
 {
 "fact": "跨上下文共享状态或调用能力时，显式使用 ToolPkg.ipc。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:609"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:651"
 },
 {
 "fact": "ToolPkg.ipc.on(channel, handler) 在当前上下文注册通道处理函数；ToolPkg.ipc.call(channel, payload) 的语义是非 main 上下文调用同包 ToolPkg main，main 上下文调用本地 handler；ToolPkg.ipc.call(channel, payload, options) 可指定 targetRuntime/targetContextKey 调用目标 runtime 实例。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:655"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:697"
 },
 {
 "fact": "ToolPkg.ipc 的 payload 和返回值应使用 JSON 可序列化数据：字符串、数字、布尔值、数组、普通对象和 null；对象按数据复制传输，不保留引用身份、原型、方法闭包或类实例。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:658"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:700"
 },
 {
 "fact": "指定 ui、provider、sandbox 目标时需要提供明确的 targetContextKey；目标不存在会直接报错。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:661"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:703"
 },
 {
 "fact": "UI state 只服务当前界面展示时，放在 ctx.useState/ctx.useMemo。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:667"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:709"
 },
 {
 "fact": "资源访问在子包脚本中通过 PackageManager API，在 UI 模块中通过 ToolPkg.readResource(key)。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:699"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:741"
 },
 {
 "fact": "当 mime 是目录类型（如 inode/directory、vnd.android.document/directory）时，ToolPkg.readResource(key) 会先将该目录压缩成 zip，再返回这个 zip 的临时文件路径；如果没有显式传 outputFileName，目录资源默认会自动补上 .zip 后缀。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:702"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:744"
 },
 {
-"fact": "工作流模板的 resource_key 指向 resources 中某个文件资源。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:743"
+"fact": "workflow_templates 是清单扩展，ToolPkg 解析器不直接注册工作流。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:755"
 },
 {
-"fact": "工作流模板的 resource_key 必须引用一个文件资源，不能是目录资源。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:746"
+"fact": "workflow_templates 由工作流插件通过 registerManifestExtension 注册处理函数。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:755"
 },
 {
-"fact": "工作流模板导入时，宿主重新生成工作流 id；执行统计字段会被重置；导入成功后会落库成正式 Workflow。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:751"
+"fact": "下一节的 workspace_templates 由宿主用于创建工作区，与 workflow_templates 的清单扩展处理方式不同。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:755"
 },
 {
 "fact": "工作区模板的 resource_key 指向 resources 中某个目录资源。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:795"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:797"
 },
 {
 "fact": "工作区模板的 resource_key 必须引用一个目录资源，常见 mime 可写 inode/directory 或 application/x-directory；目录内容里必须包含 .operit/config.json；宿主导入时会把整个目录复制到当前 chat 的 workspace 目录。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:799"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:801"
 },
 {
-"fact": "参考实现应按插件创作流程提供的 VFS 入口查找当前已安装插件；选择实际声明了 workflow_templates、workspace_templates 或目录资源的包，读取其 manifest 和随包源码；没有对应安装包时，以本指南的格式和当前类型定义为准。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:816"
+"fact": "参考实现应按插件创作流程提供的 VFS 入口查找当前已安装插件；选择实际声明了 workspace_templates 或目录资源的包，读取其 manifest 和随包源码；没有对应安装包时，以本指南的格式和当前类型定义为准。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:818"
 },
 {
 "fact": "手动创建 ToolPkg 归档时用 Tools.Files.zip(sourceVfsPath, artifactVfsPath, false)；第三个参数 false 表示不保留源码目录自身作为顶层目录，保证 manifest.json 或 manifest.hjson 位于归档根目录。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:850"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:893"
 },
 {
 "fact": "资源同步脚本仅适用于贡献 Operit 主仓库，不是安装后的 Skill 自带命令；源码位于 plugins/packages/buildin/ 和 plugins/packages/external/；资源同步脚本为 plugins/tools/sync_plugin_packages.py。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:857"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:913"
 },
 {
 "fact": "同步脚本查看计划的命令是 python plugins/tools/sync_plugin_packages.py --source runtime --dry-run --no-hot-reload，不写入资源。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:863"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:919"
 },
 {
 "fact": "同步脚本构建并同步内置与 external 资源的命令是 python plugins/tools/sync_plugin_packages.py --source runtime --no-hot-reload。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:866"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:922"
 },
 {
 "fact": "同步脚本会生成当前 SDK 类型、按包的构建契约处理源码，并更新 core/crates/runtime/application/assets/plugins/buildin/ 与 external/；此步骤服务于应用资源构建，不等于向正在运行的应用安装插件。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:869"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:925"
 },
 {
 "fact": "Compose DSL 是一种基于 JavaScript 的声明式 UI 框架，灵感来自 Jetpack Compose。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1026"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1081"
 },
 {
 "fact": "Compose DSL 的特点包括声明式语法、组件化设计、状态管理、事件处理。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1031"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1085"
 },
 {
-"fact": "UI 示例用 ctx.useState 管理 url 与 token 状态，用 ctx.callTool('windows_control:windows_test_connection', {...}) 调用工具。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1048"
+"fact": "UI 示例用 ctx.useState('count', 0) 管理计数状态，点击按钮时 setCount(count + 1) 递增，检查计数是否递增。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1098"
 },
 {
 "fact": "布局组件包括 Column（垂直布局）、Row（水平布局）、Box（容器）、Spacer（间距）。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1094"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1110"
 },
 {
 "fact": "基础组件包括 Text、TextField、Button、IconButton、Switch、Checkbox、Card、Icon。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1104"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1117"
 },
 {
 "fact": "UI 模块通过 ctx.getEnv('API_KEY') 读环境变量，通过 ctx.setEnv 与 ctx.setEnvs 写环境变量。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1155"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1172"
 },
 {
 "fact": "UI 模块通过 ctx.isPackageImported、ctx.importPackage、ctx.removePackage、ctx.usePackage、ctx.listImportedPackages 管理包。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1167"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1184"
 },
 {
 "fact": "UI 模块通过 ctx.resolveToolName({packageName, subpackageId, toolName, preferImported}) 解析工具名。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1176"
-},
-{
-"fact": "ctx.navigate(route, args?) 会触发真实路由跳转；ctx.listRoutes() 返回当前可导航路由列表，包含 routeId、runtime 等字段；ctx.getHostRoutes() 只返回宿主 Native 路由；Native 路由 ID 命名规则为 native.<Screen 对象名的 snake_case>，例如 Screen.Toolbox 对应 native.toolbox。",
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1193"
 },
 {
+"fact": "ctx.navigate(route, args?) 会触发真实路由跳转；ctx.listRoutes() 返回当前可导航路由列表，包含 routeId、runtime 等字段；ctx.getHostRoutes() 只返回宿主 Native 路由；Native 路由 ID 命名规则为 native.<Screen 对象名的 snake_case>，例如 Screen.Toolbox 对应 native.toolbox。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1210"
+},
+{
 "fact": "ctx.openFilePicker(options?) 仅使用 picker 指定选择来源；未传入 picker 时打开文档选择器。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1200"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1217"
 },
 {
 "fact": "ctx.openFilePicker 通过 Flutter file_selector 在 Android、iOS、Linux、macOS、Windows、Web 和 OpenHarmony 使用各平台的文件选择器；不适用该 picker 的选项会直接报错；结果提供平台文件路径或浏览器对象 URL。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1212"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1229"
 },
 {
 "fact": "ctx.saveFile(options) 将 UTF-8 文本交给宿主的跨平台文件保存服务，由用户在系统保存界面选择位置。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1216"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1233"
 },
 {
 "fact": "ToolPkg.registerToolboxUiModule(...) 仍然保留；宿主内部把它自动映射为注册一个 compose_dsl UI route 与自动挂载一个 toolbox 导航入口；旧接口不会自动创建主侧边栏插件入口，需要主侧边栏插件入口时额外调用 ToolPkg.registerNavigationEntry(...) 并使用 surface \"main_sidebar_plugins\"。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1232"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1249"
 },
 {
 "fact": "UI 模块可用 getLang() 取当前语言，返回 'zh' 或 'en'；可用 ctx.getCurrentPackageName()、ctx.getCurrentToolPkgId()、ctx.getCurrentUiModuleId()、ctx.getModuleSpec() 取当前包与模块信息。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1241"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1257"
 },
 {
 "fact": "贡献主项目时，通过第 4.2 节的同步脚本生成 core/crates/runtime/application/assets/plugins/buildin/ 和 external/ 中的资源；应用构建会嵌入这些资源；内置资源同步不是运行时安装命令。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1285"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1302"
 },
 {
 "fact": "版本管理建议使用语义化版本号 MAJOR.MINOR.PATCH，如 1.2.3。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1303"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1321"
 },
 {
 "fact": "命名规范：toolpkg_id 使用反向域名格式，如 com.operit.windows_bundle；subpackage id 使用小写字母和下划线，如 windows_control；resource key 使用小写字母和下划线，如 pc_agent_zip；ui_module id 使用小写字母和下划线，如 windows_setup。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1313"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1330"
 },
 {
 "fact": "子包环境变量声明示例中，TIMEOUT 为可选环境变量，defaultValue 为 \"30000\"。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:969"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1021"
 },
 {
 "fact": "故障排查：包无法导入时检查 manifest.json 格式是否正确、确认 toolpkg_id 是否唯一、验证 ZIP 文件结构是否正确。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1370"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1388"
 },
 {
 "fact": "故障排查：子包无法加载时检查 entry 路径是否正确、确认脚本文件包含有效的 METADATA、查看应用日志获取详细错误信息。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1375"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1393"
 },
 {
 "fact": "故障排查：资源无法访问时检查资源 key 是否正确、确认资源 path 在 ZIP 中存在、验证资源文件没有损坏。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1380"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1398"
 },
 {
 "fact": "故障排查：UI 模块不显示时检查 main.js 是否导出 registerToolPkg、是否调用了 ToolPkg.registerToolboxUiModule(...)、确认 runtime 类型正确、确认 screen 传的是已导入的模块函数、验证 UI 脚本语法正确。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1385"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1403"
 },
 {
 "fact": "调试用 log package、log show 和 log path 查看当前 runtime 日志；不要依赖某个平台的日志命令。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1407"
-},
-{
-"fact": "本套件不复制插件示例或维护归档文件索引；AI 从 /operitapp/data/extensions/device/packages/ 与 /operitapp/data/extensions/space/packages/ 自行列举用户安装的插件，并按需读取 /operitapp/data/cache/toolpkg/ 中已有的 ToolPkg 缓存；缓存不存在或过期时，应与实际安装文件核验，不能当作完整安装列表。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1422"
-},
-{
-"fact": "需要查看某个归档而没有可读缓存时，只将选中的 .toolpkg 解压到独立临时目录，不覆盖运行缓存或批量解压其他包；按所选插件实际附带的 manifest、package.json 和源码确定构建方式；成品未附带源码时明确说明，不把它当作完整开发项目。",
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1424"
 },
 {
+"fact": "本套件不复制插件示例或维护归档文件索引；AI 从 /operitapp/data/extensions/device/packages/ 与 /operitapp/data/extensions/space/packages/ 自行列举用户安装的插件，并按需读取 /operitapp/data/cache/toolpkg/ 中已有的 ToolPkg 缓存；缓存不存在或过期时，应与实际安装文件核验，不能当作完整安装列表。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1440"
+},
+{
+"fact": "需要查看某个归档而没有可读缓存时，只将选中的 .toolpkg 解压到独立临时目录，不覆盖运行缓存或批量解压其他包；按所选插件实际附带的 manifest、package.json 和源码确定构建方式；成品未附带源码时明确说明，不把它当作完整开发项目。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1442"
+},
+{
 "fact": "贡献主项目时对应 Rust 源码：core/crates/command/core/src/commands/package.rs 是包命令；core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs 是运行时包管理；core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs 是 ToolPkg 解析；core/crates/runtime/application/build.rs 是内置包与 Skill 附件的资源嵌入。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1436"
-},
-{
-"fact": "格式指南更新日志 v1.0.0 (2024-02-14) 是初始版本：支持子包、UI 模块、资源文件，支持多语言，提供 Compose DSL UI 框架。此为指南文档的版本记录，与 api_version 无关。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1443"
-},
-{
-"fact": "ToolPkg.registerDesktopWidget 是桌面小部件注册接口；桌宠和其他实时悬浮工具使用独立的 ToolPkg.ui.floatingWindows 窗口控制接口，内容复用已注册的 Compose UI 路由；方法、平台能力、权限与生命周期见 ../FLOATING_WINDOWS.md。",
 "ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1452"
 },
 {
+"fact": "格式指南更新日志 v1.0.0 (2024-02-14) 是初始版本：支持子包、UI 模块、资源文件，支持多语言，提供 Compose DSL UI 框架。此为指南文档的版本记录，与 api_version 无关。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1461"
+},
+{
+"fact": "ToolPkg.registerDesktopWidget 是桌面小部件注册接口；桌宠和其他实时悬浮工具使用独立的 ToolPkg.ui.floatingWindows 窗口控制接口，内容复用已注册的 Compose UI 路由；方法、平台能力、权限与生命周期见 ../FLOATING_WINDOWS.md。",
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:1470"
+},
+{
 "fact": "本地安装、执行和界面测试完成后，用户可在 Artifact 市场的发布页面选择已安装的本地插件，填写资料和版本。",
-"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:138"
+"ref": "plugins/docs/package_builder/PLUGIN_CREATION_WORKFLOW.md:131"
 },
 {
 "fact": "`ToolPkg.registerToolboxUiModule` 注册 Compose DSL 工具箱 UI 模块。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:356"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:312"
 },
 {
 "fact": "`ToolPkg.registerUiRoute` 注册 UI 路由。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:490"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:442"
 },
 {
 "fact": "`ToolPkg.registerAppLifecycleHook` 注册应用生命周期钩子。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:510"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:462"
 },
 {
 "fact": "`ToolPkg.registerMessageProcessingPlugin` 注册消息处理插件。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:513"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:465"
 },
 {
 "fact": "`ToolPkg.registerXmlRenderPlugin` 注册 XML 渲染插件。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:515"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:467"
 },
 {
 "fact": "`ToolPkg.registerInputMenuTogglePlugin` 注册输入菜单开关插件。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:518"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:470"
 },
 {
 "fact": "资源声明的字段为 `key`、`path` 与 `mime`，其中 `key` 是资源的唯一键，用于在代码中引用。",
-"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:693"
+"ref": "plugins/docs/package_builder/TOOLPKG_FORMAT_GUIDE.md:735"
 }
 ]

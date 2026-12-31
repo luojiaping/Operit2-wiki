@@ -8,9 +8,9 @@ date: 2026-11-11
 
 ## 概述
 
-- 业务文件操作走 `VisualFileSystem`，不直接拿调用方路径调 `FileSystemHost`。`core/crates/plugin/javascript-bridge/src/javascript/JsToolManager.rs:1289`
+- 业务文件操作走 `VisualFileSystem`，不直接拿调用方路径调 `FileSystemHost`。`core/crates/plugin/javascript-bridge/src/javascript/JsToolManager.rs:1303`
 - `VisualFileSystem` 持有 `host: Arc<dyn FileSystemHost>`、`mapper: PathMapper` 与 `protectInternalWrites: bool`，把宿主文件接口表现为规范化虚拟文件系统路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:14`
-- 基线里 `FileSystemHost` 与 `VisualFileSystem` 并存：`FileSystemHost` 仍是公开提供者契约，因为平台 crate 实现它；`VisualFileSystem` 是包在它外面的 VFS 层。`core/crates/plugin/javascript-bridge/src/javascript/JsToolManager.rs:1289`
+- 基线里 `FileSystemHost` 与 `VisualFileSystem` 并存：`FileSystemHost` 仍是公开提供者契约，因为平台 crate 实现它；`VisualFileSystem` 是包在它外面的 VFS 层。`core/crates/plugin/javascript-bridge/src/javascript/JsToolManager.rs:1303`
 - `/app` 与 `/operitapp` 同时挂到应用数据及工作区后端，`/mnt` 与 `/virtual` 同时挂到平台文件系统及授权资源后端，两组入口访问同一份数据。`core/crates/foundation/vfs/src/PathMapper.rs:1129`
 - 本页讲挂载与访问边界；文件选择器返回的临时文件不参与同步，同步策略见 [[sync-workspace-files|工作区文件同步与 .operit/sync.json]]。`core/crates/runtime/application/src/services/FileSelectionService.rs:13`
 
@@ -107,7 +107,7 @@ date: 2026-11-11
 - Compose DSL 文件选择器返回的 `path` 与 `uri` 是同一个规范 VFS 路径，可直接交给统一文件接口使用。`apps/flutter/app/lib/core/host/ComposeDslFilePickerService.dart:334`
 - 原生物理路径、文档提供者 URI 与浏览器对象 URL 由 host 内部持有。`apps/flutter/app/lib/core/host/ComposeDslFilePickerStorage.dart:34`
 - 选中的文件经 Flutter `XFile` 分块读取、经运行时写入宿主写入私有暂存文件，字节数验证通过并提交后才返回 /operitapp/data/temp/clean_on_exit/file_picker/{id}/{name}。`apps/flutter/app/lib/core/host/ComposeDslFilePickerService.dart:297`
-- 选中的文件保留原始名称，存入容量受管的临时文件缓存（runtime/temp/clean_on_exit），不再退出即清：保留到下次启动时按文件缓存预算（默认 512 MiB）淘汰最旧文件，不参与同步。`core/crates/foundation/vfs/src/FileCache.rs:150`
+- 选中的文件保留原始名称，存入容量受管的临时文件缓存（runtime/temp/clean_on_exit），不再退出即清：保留到下次启动时按文件缓存预算（默认 512 MiB）淘汰最旧文件，不参与同步。`core/crates/foundation/vfs/src/FileCache.rs:144`
 - 读取或存储失败会终止选择请求并清理本次产生的文件。`apps/flutter/app/lib/core/host/ComposeDslFilePickerService.dart:42`
 - `maxContentBytes` 只控制可选的内联 Base64 内容，未请求内联内容时同样返回可读取的 VFS 文件。`apps/flutter/app/lib/core/host/ComposeDslFilePickerService.dart:256`
 - 选中的目录保留平台适配器提供的授权后端，通过挂载目录注册为 /virtual/{namespace}/{kind}/{id}。`apps/flutter/app/lib/core/host/ComposeDslFilePickerStorage.dart:53`
@@ -121,10 +121,10 @@ date: 2026-11-11
 - Android 文档树的实际写入能力取决于提供者权限（Android）。`apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:407`
 - Android 文档树的移动通过复制后删除完成，不保证原子性，删除挂载根目录被禁止（Android）。`apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt:231`
 - `/virtual/android/root/` 映射到 `/`，`/virtual/android/root/data/` 映射到 `/data/`（Android）。`core/crates/foundation/vfs/src/PathMapper.rs:1200`
-- `/virtual/android/root` 是路径映射，不是提权或内核挂载（Android）。`hosts/android/src/terminal.rs:2887`
-- 经 `/virtual/android/root` 的访问仍受 Android 的 UID、SELinux 与已有权限限制（Android）。`hosts/android/src/terminal.rs:2887`
-- 访问 Termux 私有目录应使用其授权的 SAF 文档树，不能靠 `/virtual/android/root` 绕过权限（Android）。`hosts/android/src/terminal.rs:2887`
-- 终端在执行设备校验工作区归属后，将本机 VFS 地址及后端定位符交给选定终端的 `mountWorkingDirectory` Host 契约；Android document 挂载保留 /virtual/android/documents/{mount-id} 及 /mnt 别名，所有提供者统一通过 SAF 操作桥接，不解析 URI、卷 ID 或原生目录。`hosts/android/src/terminal.rs:435`
+- `/virtual/android/root` 是路径映射，不是提权或内核挂载（Android）。`hosts/android/src/terminal.rs:2858`
+- 经 `/virtual/android/root` 的访问仍受 Android 的 UID、SELinux 与已有权限限制（Android）。`hosts/android/src/terminal.rs:2858`
+- 访问 Termux 私有目录应使用其授权的 SAF 文档树，不能靠 `/virtual/android/root` 绕过权限（Android）。`hosts/android/src/terminal.rs:2858`
+- 终端在执行设备校验工作区归属后，将本机 VFS 地址及后端定位符交给选定终端的 `mountWorkingDirectory` Host 契约；Android document 挂载保留 /virtual/android/documents/{mount-id} 及 /mnt 别名，所有提供者统一通过 SAF 操作桥接，不解析 URI、卷 ID 或原生目录。`hosts/android/src/terminal.rs:430`
 - 每次目录及路径操作均重新校验 SAF 授权，只读授权、撤销授权与提供者错误直接返回；OCR 等要求原生文件路径的调用仍会拒绝文档资源定位符。`core/crates/foundation/vfs/src/PathMapper.rs:63`
 - 测试经 `storageLocationPath` 把临时目录解析为当前 host 挂载根下的 VFS 路径，写入后断言 `fileInfo` 回显同一路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:1045`
 - 通用挂载目录记录 `namespace`、`backend`、`root`、`name` 与稳定 ID。`core/crates/foundation/vfs/src/MountRegistry.rs:18`
@@ -216,4 +216,4 @@ date: 2026-11-11
 - `apps/flutter/app/lib/core/host/ComposeDslFilePickerStorage.dart`（62 行）
 - `apps/flutter/thirdparty/operit_folder_access/lib/operit_folder_access.dart`（432 行）
 - `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidDocumentFileSystem.kt`（660 行）
-- `hosts/android/src/terminal.rs`（3241 行）
+- `hosts/android/src/terminal.rs`（3212 行）

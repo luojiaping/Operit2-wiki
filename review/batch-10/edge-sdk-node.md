@@ -85,7 +85,7 @@ date: 2026-11-11
 - 准入与控制目标的请求 `spaceId` 必须等于当前 Space 的 `spaceId`，否则返回 `SPACE_ID_MISMATCH`。`edge/sdk/node/src/PeerRouter.rs:181`
 - 未安装 Space 服务时 Space 调用返回 `EDGE_SPACE_UNAVAILABLE`。`edge/sdk/node/src/PeerRouter.rs:172`
 - `prepareRoutedCall` 只处理 `NODE_SPACE_TARGET` 的 `snapshot` 方法。`edge/sdk/node/src/PeerRouter.rs:214`
-- `prepareEncodedCall` 只处理控制通道的 `exchange` 与 `exchangeBounded`、申请侧的 `requestJoin`、`cancelJoin` 与 `joinStatus`，以及 `observeSpaceSnapshot`。`edge/sdk/node/src/PeerRouter.rs:229`、`edge/sdk/node/src/PeerRouter.rs:235`
+- `prepareEncodedCall` 只处理控制通道的 `exchange` 与 `exchangeBounded`、申请侧的 `requestJoin`、`cancelJoin` 与 `joinStatus`，以及 `observeSpaceSnapshot`。`edge/sdk/node/src/PeerRouter.rs:232`、`edge/sdk/node/src/PeerRouter.rs:235`
 
 ### 没有 storage.provide 时：能保存什么，不能参与什么
 

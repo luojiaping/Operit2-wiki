@@ -23,7 +23,7 @@ date: 2026-11-11
 - `space` — 可选 feature，配对、加密连接、空间审批、权限、设备服务路由。edge/sdk/README.md:13
 - `http-agent` — 可选 feature，使用 Host HTTP 流的 OpenAI 兼容模型工具调用。edge/sdk/README.md:14
 - `scene` — 可选 feature，有屏产品的资源和场景渲染。edge/sdk/README.md:15
-- `SpaceDevice::assemble` — 普通产品的装配入口，同步初始化 Space，把厂商服务接到共享配对与空间服务上。edge/sdk/README.md:17、edge/sdk/README.md:23
+- `SpaceDevice::assemble` — 普通产品的装配入口，异步初始化 Space，把厂商服务接到共享配对与空间服务上。edge/sdk/README.md:17、edge/sdk/README.md:23
 - `EdgeNode::headless` — 只注册自定义服务的节点构造方式，显示、GPIO 和表情均不是必需能力。edge/sdk/README.md:17
 - `agent::Agent` — 有界 agent 执行循环，只执行产品显式注册的工具。edge/sdk/README.md:19
 - `Backend` — 模型后端 trait，对接本地推理、HTTP 模型或经过认证的 Core 服务。edge/sdk/README.md:19
@@ -96,7 +96,7 @@ date: 2026-11-11
 
 ### 装配方式与平台约束
 
-- 普通产品使用 `SpaceDevice::assemble`，该方法同步初始化 Space。edge/sdk/README.md:23
+- 普通产品使用 `SpaceDevice::assemble`，该方法异步初始化 Space。edge/sdk/README.md:23
 - ESP32 固件将 `SpaceDevice::assemble` 放在受限的 Host 后台任务栈执行，并保留失败重试。edge/sdk/README.md:23
 - ESP32 固件使用底层命名入口装配共享服务。edge/sdk/README.md:24
 - 模拟器保留分阶段初始化与相同的资源限制。edge/sdk/README.md:25
@@ -131,7 +131,7 @@ date: 2026-11-11
 - `http_agent` — 仅在 `http-agent` feature 下公开的模块。edge/sdk/src/lib.rs:8
 - `space` — 仅在 `space` feature 下公开的模块，重导出共享配对与空间组件。edge/sdk/src/lib.rs:29
 - `SpaceDevice` — 拥有 `node`、`services`、`space`、`node_id` 四个公开字段，`node` 为 `Arc<EdgeNode>`，`space` 为 `Arc<NodeSpaceService>`。edge/sdk/src/space_device.rs:16
-- SpaceDevice 的 `assemble` — 接收 `host`、`info`、`node`、`limits` 四个参数，同步初始化 Space。edge/sdk/src/space_device.rs:25
+- SpaceDevice 的 `assemble` — 接收 `host`、`info`、`node`、`limits` 四个参数，异步初始化 Space。edge/sdk/src/space_device.rs:25
 - SpaceDevice 的 `listen` — 先保存监听配置再启动监听。edge/sdk/src/space_device.rs:66
 - SpaceDevice 的 `stop` — 停止对等服务。edge/sdk/src/space_device.rs:76
 - `EdgeNode::headless` — 只注册自定义服务的节点构造方式。edge/sdk/README.md:17
@@ -169,7 +169,7 @@ date: 2026-11-11
 8. 启用 space 时，普通产品调用 SpaceDevice 的 `assemble`，传入 `host`、`info`、`node`、`limits`。edge/sdk/src/space_device.rs:25
 9. SpaceDevice 的 `assemble` 取 `RuntimeStorageHost`，未安装时返回错误。edge/sdk/src/space_device.rs:34、edge/sdk/src/space_device.rs:25
 10. SpaceDevice 的 `assemble` 用 `CoreNodeIdentityStore` 初始化节点身份得到 `nodeId`，再用 `createPeerService` 创建对等服务。edge/sdk/src/space_device.rs:35、edge/sdk/src/space_device.rs:39、edge/sdk/src/space_device.rs:25
-11. SpaceDevice 的 `assemble` 用 `NodeServices::new` 包装对等服务，用 `NodeSpaceService::new` 创建空间服务并初始化。edge/sdk/src/space_device.rs:41、edge/sdk/src/space_device.rs:25
+11. SpaceDevice 的 `assemble` 用 `NodeServices::new` 包装对等服务，用 `NodeSpaceService::new` 创建空间服务并初始化。edge/sdk/src/space_device.rs:41、edge/sdk/src/space_device.rs:40、edge/sdk/src/space_device.rs:25
 12. SpaceDevice 的 `assemble` 把空间服务 `installSpace` 到路由，再用 `EdgeNode` 的 `withNodeServices` 把服务挂到节点上。edge/sdk/src/space_device.rs:54、edge/sdk/src/space_device.rs:25
 13. `EdgeNode::headless` 只注册自定义服务，显示、GPIO 和表情均不是必需能力。edge/sdk/README.md:17
 14. 装配完成后 SpaceDevice 的 `listen` 保存监听配置并启动监听。edge/sdk/src/space_device.rs:66

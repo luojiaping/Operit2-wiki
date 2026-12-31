@@ -1021,14 +1021,14 @@
   },
   {
     "fact": "CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge，端点用 PluginSdkIpcEndpoint::standard()，目标为节点路由，路由白名单为 pluginSdkSurface()。",
-    "ref": "core/crates/application/core/src/lib.rs:202"
+    "ref": "core/crates/application/core/src/lib.rs:215"
   },
   {
-    "fact": "桥接器创建后立即启动。",
-    "ref": "core/crates/application/core/src/lib.rs:208"
+    "fact": "桥接器不在创建时启动；Core 与节点服务就绪后由 startPluginSdkIpc 启动。",
+    "ref": "core/crates/application/core/src/lib.rs:233"
   },
   {
     "fact": "创建桥接器时缺少宿主任务调度器直接返回 Plugin SDK IPC requires a Host task scheduler 错误。",
-    "ref": "core/crates/application/core/src/lib.rs:197"
+    "ref": "core/crates/application/core/src/lib.rs:210"
   }
 ]

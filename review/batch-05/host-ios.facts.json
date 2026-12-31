@@ -89,15 +89,15 @@
   },
   {
     "fact": "iOS Host 依赖路径为 `../../core/crates/foundation/host-api` 的 `operit-host-api`。",
-    "ref": "hosts/ios/Cargo.toml:10"
-  },
-  {
-    "fact": "iOS Host 依赖路径为 `../apple` 的 `operit-host-apple-native`。",
     "ref": "hosts/ios/Cargo.toml:11"
   },
   {
-    "fact": "iOS Host 依赖 `operit-host-native-common`，开启 `tcp`、`storage`、`terminal` 三个 feature。",
+    "fact": "iOS Host 依赖路径为 `../apple` 的 `operit-host-apple-native`。",
     "ref": "hosts/ios/Cargo.toml:12"
+  },
+  {
+    "fact": "iOS Host 依赖 `operit-host-native-common`，开启 `tcp`、`storage`、`terminal` 三个 feature。",
+    "ref": "hosts/ios/Cargo.toml:13"
   },
   {
     "fact": "`createRuntimeHostManager` 接收 `runtimeRoot`、`workspaceRoot`、`webVisitHost` 与 `managedRuntimeHost`，返回 `HostManager`，仅在 `target_os = \"ios\"` 下编译。",
@@ -257,15 +257,15 @@
   },
   {
     "fact": "ARM64 会话关闭发送 `terminalClose`，随后移除会话注册。",
-    "ref": "hosts/ios/src/terminal.rs:473"
+    "ref": "hosts/ios/src/terminal.rs:489"
   },
   {
     "fact": "`listSessions` 发送 `terminalList`，只保留 `configurationId` 与当前代次一致的 ARM64 会话。",
-    "ref": "hosts/ios/src/terminal.rs:487"
+    "ref": "hosts/ios/src/terminal.rs:503"
   },
   {
     "fact": "会话列表仅在 `systemShell` 探测成功（`Ok(shell)`）时追加系统 shell 会话。",
-    "ref": "hosts/ios/src/terminal.rs:499"
+    "ref": "hosts/ios/src/terminal.rs:515"
   },
   {
     "fact": "ARM64 的 `terminalCreateOrGet` 响应同样经过 `requireArm64Configuration` 校验。",
@@ -281,43 +281,43 @@
   },
   {
     "fact": "隐藏命令执行先创建或复用名为 `hidden:{executorKey}` 的会话，再在该会话内执行命令。",
-    "ref": "hosts/ios/src/terminal.rs:578"
+    "ref": "hosts/ios/src/terminal.rs:594"
   },
   {
     "fact": "ARM64 会话收到 `interrupt` 控制时发送 `terminalSignal`，`signal` 为 2。",
-    "ref": "hosts/ios/src/terminal.rs:610"
-  },
-  {
-    "fact": "iOS 终端输入文本与控制序列均缺失时返回错误；同时传入文本与控制序列时，`interrupt`、`eof`、`newline` 按内联映射取值、其余控制交由 `TerminalControl::terminalInput` 编码，不再像旧版那样一律返回错误。",
-    "ref": "hosts/ios/src/terminal.rs:605"
-  },
-  {
-    "fact": "终端输入把 `interrupt` 映射为 U+0003，把 `eof` 映射为 U+0004，把 `newline` 映射为换行符，映射已内联在 inputInSession 中（原 controlSequence 函数已删除）。",
-    "ref": "hosts/ios/src/terminal.rs:605"
-  },
-  {
-    "fact": "ARM64 会话屏幕查询发送 `terminalScreen`，内容取自 `contentBytes` 字段。",
-    "ref": "hosts/ios/src/terminal.rs:654"
-  },
-  {
-    "fact": "关闭会话返回 `TerminalCloseOutput`，`success` 为 true，消息为 “iOS terminal session closed”。",
     "ref": "hosts/ios/src/terminal.rs:626"
   },
   {
+    "fact": "iOS 终端输入文本与控制序列均缺失时返回错误；同时传入文本与控制序列时，`interrupt`、`eof`、`newline` 按内联映射取值、其余控制交由 `TerminalControl::terminalInput` 编码，不再像旧版那样一律返回错误。",
+    "ref": "hosts/ios/src/terminal.rs:621"
+  },
+  {
+    "fact": "终端输入把 `interrupt` 映射为 U+0003，把 `eof` 映射为 U+0004，把 `newline` 映射为换行符，映射已内联在 inputInSession 中（原 controlSequence 函数已删除）。",
+    "ref": "hosts/ios/src/terminal.rs:621"
+  },
+  {
+    "fact": "ARM64 会话屏幕查询发送 `terminalScreen`，内容取自 `contentBytes` 字段。",
+    "ref": "hosts/ios/src/terminal.rs:670"
+  },
+  {
+    "fact": "关闭会话返回 `TerminalCloseOutput`，`success` 为 true，消息为 “iOS terminal session closed”。",
+    "ref": "hosts/ios/src/terminal.rs:642"
+  },
+  {
     "fact": "`terminalText` 用 `String::from_utf8_lossy` 把 PTY 字节解码为文本。",
-    "ref": "hosts/ios/src/terminal.rs:788"
+    "ref": "hosts/ios/src/terminal.rs:804"
   },
   {
     "fact": "`requiredText` 去除首尾空白，空白值返回错误。",
-    "ref": "hosts/ios/src/terminal.rs:735"
+    "ref": "hosts/ios/src/terminal.rs:751"
   },
   {
     "fact": "`positiveDimension` 拒绝为零的行列尺寸。",
-    "ref": "hosts/ios/src/terminal.rs:747"
+    "ref": "hosts/ios/src/terminal.rs:763"
   },
   {
     "fact": "`shellTerminalType` 只接受 `shell` 类型，其他值返回错误。",
-    "ref": "hosts/ios/src/terminal.rs:725"
+    "ref": "hosts/ios/src/terminal.rs:741"
   },
   {
     "fact": "Rust 声明外部函数 `operit_ios_arm64_terminal_call`，接收命令与请求 JSON 的 C 字符串，返回原生分配的 C 字符串。",
@@ -360,7 +360,7 @@
     "ref": "hosts/ios/src/bridge.rs:76"
   },
   {
-    "fact": "异步执行以 `terminalExecuteAsync` 为命令调用异步原生函数，并把 `receive` 作为输出回调、`completed` 作为完成回调传入。",
+    "fact": "异步执行以 `terminalExecuteAsync` 为命令调用异步原生函数，并把 `Some(receive)` 作为输出回调、`completed` 作为完成回调传入。",
     "ref": "hosts/ios/src/bridge.rs:152"
   },
   {

@@ -22,15 +22,15 @@ date: 2026-11-11
 - `hostOnboardingRequestPermission` — 对 android.root 新增两个可选字段的 MethodChannel。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPlatformChannel.kt:287`
 - execute_privileged_command — Owner 特权命令入口，支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
 - hosts/android/src/terminal.rs — Super Admin 非 Linux/proot 终端的 Rust 路由点，按 Root → Shizuku → 普通 sh 选择身份。 `hosts/android/src/terminal_privilege.rs:21`
-- notify_waiters — iOS 工具链中出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 原生运行样本中的广播通知。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
+- notify_waiters — iOS 工具链中出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 原生运行样本中的广播通知。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
 - PipelineOwner.flushLayout — 流式阶段 Dart 样本占比 28.40% 的布局入口。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
 - ChatArea — 流式高度变化、逐帧底部跟随的界面组件，_beginBottomFollowCompletion → _tickBottomFollow → jumpTo 路径允许回复完成后继续逐帧追赶底部。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:905`
-- `installMarketArtifact` — 市场认证安装链路的入口，文件入口及字节入口均走该链路。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:762`
+- `installMarketArtifact` — 市场认证安装链路的入口，文件入口及字节入口均走该链路。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:792`
 - `themePrivateFontMaxBytes` — 私有字体上限，256 MiB，同时用于本地导入和保存后重新加载。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream — 至多 1 MiB 二进制块的分块写入入口。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
 - 主入口：Android 特权命令走 execute_privileged_command。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
 - 数据流向：Android 上用户命令 → 身份探测 → Root / Shizuku / 普通 sh 传输执行。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:127`
-- 数据流向：iOS 上工具调用 → `sendMany` 入队并 `notify_one` 定向唤醒 → 界面布局排版渲染。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:231` `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
+- 数据流向：iOS 上工具调用 → `sendMany` 入队并 `notify_one` 定向唤醒 → 界面布局排版渲染。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:276` `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
 
 ## 核心机制
 
@@ -71,9 +71,9 @@ date: 2026-11-11
 
 - Android 系统终端的身份由 hosts/android/src/terminal_privilege.rs 的 select 按 Root → Shizuku → 普通 sh 选择。 `hosts/android/src/terminal_privilege.rs:21`
 - Root 身份在已有成功检测的授权标记后重新用 `id -u` 验证直接 su argv，再通过该 argv 启动持久 PTY。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:172`
-- Shizuku 身份在 Root 当前不可用且已有 Shizuku 授权时，通过 IShizukuService.newProcess 直接启动终端进程。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:112`
-- 普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`。 `hosts/android/src/terminal.rs:1770`
-- Shizuku 的默认工作目录从应用私有目录调整为 `/sdcard`，不携带应用私有动态库路径。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:221`
+- Shizuku 身份在 Root 当前不可用且已有 Shizuku 授权时，通过 IShizukuService.newProcess 直接启动终端进程。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:113`
+- 普通 sh 身份在两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`。 `hosts/android/src/terminal.rs:1767`
+- Shizuku 的默认工作目录从应用私有目录调整为 `/sdcard`，不携带应用私有动态库路径。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:225`
 - 没有 Kotlin 编译器时 Python 测试显式报告 skipped，不将其视为行为验证通过。 `tools/tests/test_android_root_commands.py:21`
 - Magisk / KernelSU / APatch 真机验证仍需进行，JVM 测试不能替代设备级兼容性验证。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:147`
 
@@ -90,12 +90,12 @@ date: 2026-11-11
 
 ### iOS 性能定位：两类真实 CPU 工作
 
-- iOS 工具调用原生栈包含 JsEngine::scriptRequestStepTask、NativeHostJavaScriptRuntime::callHostJavaScriptFunction、V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:748` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
-- 该调用链经 NativeHostRuntimeTaskSchedulerHost::scheduleHostRuntimeBlockingAsyncTask 与 RuntimeTaskQueue::sendMany 到达 tokio::sync::watch / BigNotify::notify_waiters。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
-- notify_waiters 出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 的原生运行样本中，该比例包含通知子调用，不等于函数本体的 self CPU。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
-- 当前共享任务队列 RuntimeTaskQueue::sendMany 入队后以 `notify_one` 定向唤醒，worker 按执行类别与负载选择，不再用 watch 广播全部接收者。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
-- 历史优化目标（按可运行任务定向通知、取消空队列状态广播）已落地为 sendMany 后的 `notify_one` 定向唤醒。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
-- 当前实现已使用 `notify_one`，同时保留 workerFor 按执行类别、负载与栈大小选择 worker 的逻辑。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
+- iOS 工具调用原生栈包含 JsEngine::scriptRequestStepTask、NativeHostJavaScriptRuntime::callHostJavaScriptFunction、V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:750` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
+- 该调用链经 NativeHostRuntimeTaskSchedulerHost::scheduleHostRuntimeBlockingAsyncTask 与 RuntimeTaskQueue::sendMany 到达 tokio::sync::watch / BigNotify::notify_waiters。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
+- notify_waiters 出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 的原生运行样本中，该比例包含通知子调用，不等于函数本体的 self CPU。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
+- 当前共享任务队列 RuntimeTaskQueue::sendMany 入队后以 `notify_one` 定向唤醒，worker 按执行类别与负载选择，不再用 watch 广播全部接收者。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
+- 历史优化目标（按可运行任务定向通知、取消空队列状态广播）已落地为 sendMany 后的 `notify_one` 定向唤醒。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
+- 当前实现已使用 `notify_one`，同时保留 workerFor 按执行类别、负载与栈大小选择 worker 的逻辑。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
 - `ToolPackage` 克隆也是成本之一，日期阶段带克隆函数的样本占 21.18%，设备状态阶段为 11.94%。 `core/crates/plugin/sdk/src/package.rs:79`
 - 流式阶段原生采样中主线程占 52.6%，raster 线程占 10.1%。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
 - Dart 侧流式调用链经 SchedulerBinding.handleDrawFrame、PipelineOwner.flushLayout、RenderChatMessageSliverList.performLayout，直至 TextPainter.layout 与 _NativeParagraph.layout。 `apps/flutter/app/lib/ui/features/chat/components/ChatMessageExtent.dart:230`
@@ -125,15 +125,15 @@ date: 2026-11-11
 - 大字体缺陷已修复，本地字体由 32 MiB 扩至 256 MiB。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - `themePrivateFontMaxBytes` 为 256 MiB，同时用于本地导入和保存后重新加载。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream 接收至多 1 MiB 的二进制块，readBase64Chunk 每次读取至多 1 MiB，分块传输避开桌面本地传输的 64 MiB 单帧限制。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
-- `installMarketArtifact` 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:762`
-- 电量信息注入已修复插件空实现，接入真实设备信息，iOS/macOS 电量来源与未知电量处理已修改，Linux/Windows/Web 未知值统一为 unavailable。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardSystemOperationTools.rs:955`
+- `installMarketArtifact` 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:792`
+- 电量信息注入已修复插件空实现，接入真实设备信息，iOS/macOS 电量来源与未知电量处理已修改，Linux/Windows/Web 未知值统一为 unavailable。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardSystemOperationTools.rs:994`
 
 ### TestFlight 反馈：未关闭的典型问题
 
 - 同一反馈里的“AI 漏字、逻辑不通”未关闭，正文串用能解释版本显示错乱，不能据此确认所有漏字原因。 `apps/flutter/thirdparty/webview_flutter_wkwebview/darwin/webview_flutter_wkwebview/Sources/OperitWebViewSafety/OperitSafeWebView.m:127`
 - 思考内容外露未关闭，需要核对原图及当时返回格式。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42`
 - 重新生成后删不了第一个的 Core 删除与重新编号回归通过，原反馈设备上的按钮操作尚未验收。 `apps/flutter/thirdparty/webview_flutter_wkwebview/darwin/webview_flutter_wkwebview/Sources/OperitWebViewSafety/OperitSafeWebView.m:127`
-- 工具慢、搜索中断、发热已回归工具截止时间及结构化流，供应商延迟与设备发热缺少可重复测量，未关闭。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
+- 工具慢、搜索中断、发热已回归工具截止时间及结构化流，供应商延迟与设备发热缺少可重复测量，未关闭。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
 - 本轮执行聊天界面/流中断 53 项通过，头像、附件、外观预览、聊天滚动四个测试文件 84 项通过、2 项失败。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42`
 - 84 项中的 2 项失败是实时聊天切换后的帧回调未结束、最终工具块未显示，保留失败，不能宣称聊天整套回归通过。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42`
 - Edge 显示投影测试 3 通过、2 失败，失败断言要求未闭合工具标记必须报错，而当前共享解析器明确支持中断时补全。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42`
@@ -144,7 +144,7 @@ date: 2026-11-11
 
 - Android 系统终端由 Rust 按 Root → Shizuku → 普通 sh 选择身份。 `hosts/android/src/terminal_privilege.rs:21`
 - iOS 的 WebAssembly 走 V8 DrumBrake，保留关闭 JIT 编译器、指针压缩、sandbox 和 cppgc cage，显式检查每次内存访问边界。 `tools/build_scripts/README.md:316`
-- 电量信息注入在 iOS/macOS 有真实电量来源，Linux/Windows/Web 未知值统一为 unavailable，电量能力按平台区分。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardSystemOperationTools.rs:955`
+- 电量信息注入在 iOS/macOS 有真实电量来源，Linux/Windows/Web 未知值统一为 unavailable，电量能力按平台区分。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardSystemOperationTools.rs:994`
 - 分块传输避开的是桌面本地传输的 64 MiB 单帧限制，该限制在文档中按桌面本地传输表述。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:15`
 - 完整的移动端与桌面端能力对照见 [[app-host-capability-matrix|能力 × 平台矩阵]]，本页只写上述三部分中出现的平台差异点。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:15`
 
@@ -161,13 +161,13 @@ date: 2026-11-11
 - execute_privileged_command — Owner 特权命令入口，支持 `root` / `root_auto`，同时保留 `root_libsu` / `root_exec` / `shizuku`。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
 - hosts/android/src/terminal.rs — Super Admin 非 Linux/proot 终端的 Rust 路由点。 `hosts/android/src/terminal_privilege.rs:21`
 - `id -u` — 实际授权的验证命令，退出码为 0 且输出恰好为 `0` 才算授权。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:172`
-- notify_waiters — 工具链调度广播的通知点，出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 的原生运行样本中。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
-- RuntimeTaskQueue::sendMany — 工具调用链中向 watch 广播发送任务的环节。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:231`
+- notify_waiters — 工具链调度广播的通知点，出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 的原生运行样本中。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
+- RuntimeTaskQueue::sendMany — 工具调用链中向 watch 广播发送任务的环节。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:276`
 - PipelineOwner.flushLayout — 流式阶段 Dart 样本占比 28.40% 的布局入口。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
 - RenderChatMessageSliverList.performLayout — 流式阶段 Dart 样本占比 24.46% 的消息列表布局。 `apps/flutter/app/lib/ui/features/chat/components/ChatMessageExtent.dart:230`
 - `ChatArea` — 流式高度变化、逐帧底部跟随的界面组件。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42`
 - FfiCoreTransport.dart — 消息桥接接收，当前采样占比低于布局链。 `apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:44`
-- `installMarketArtifact` — 市场认证安装链路的入口。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:762`
+- `installMarketArtifact` — 市场认证安装链路的入口。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:792`
 - `themePrivateFontMaxBytes` — 私有字体上限 256 MiB。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream — 至多 1 MiB 二进制块的分块写入入口。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
 - ThemeFontRegistry.registerBytes — 私有字体读取成功后曾被 32 MiB 公共主题包预算拒绝的注册点。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:103`
@@ -192,16 +192,16 @@ date: 2026-11-11
 
 - Android 系统终端的身份由 hosts/android/src/terminal_privilege.rs 的 select 按 Root → Shizuku → 普通 sh 选择。 `hosts/android/src/terminal_privilege.rs:21`
 2. 已有成功检测的授权标记时重新用 `id -u` 验证直接 su argv，再通过该 argv 启动持久 PTY，走 Root 身份。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/core/tools/system/AndroidRootCommandRouter.kt:172`
-3. Root 当前不可用且已有 Shizuku 授权时通过 IShizukuService.newProcess 直接启动终端进程，走 Shizuku 身份。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:112`
-4. 两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`，走普通 sh 身份。 `hosts/android/src/terminal.rs:1770`
+3. Root 当前不可用且已有 Shizuku 授权时通过 IShizukuService.newProcess 直接启动终端进程，走 Shizuku 身份。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidTerminalPrivileges.kt:113`
+4. 两项授权均不可用时以应用自身 UID 启动 `/system/bin/sh`，走普通 sh 身份。 `hosts/android/src/terminal.rs:1767`
 5. 身份在会话创建时确定，后续命令不重新路由，授权变化后需新建会话。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/AndroidPrivilegeAuthorization.kt:42`
 
 ### iOS 工具调用：调度广播链
 
-1. JsEngine::scriptRequestStepTask 经 NativeHostJavaScriptRuntime::callHostJavaScriptFunction 进入 V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:748` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
-2. 调用经 NativeHostRuntimeTaskSchedulerHost::scheduleHostRuntimeBlockingAsyncTask 与 RuntimeTaskQueue::sendMany 到达 tokio::sync::watch / BigNotify::notify_waiters。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
-- 当前共享任务队列 RuntimeTaskQueue::sendMany 入队后以 `notify_one` 定向唤醒，worker 按执行类别与负载选择，不再用 watch 广播全部接收者。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
-- 历史优化目标（按可运行任务定向通知、取消空队列状态广播）已落地为 sendMany 后的 `notify_one` 定向唤醒。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:260`
+1. JsEngine::scriptRequestStepTask 经 NativeHostJavaScriptRuntime::callHostJavaScriptFunction 进入 V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:750` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
+2. 调用经 NativeHostRuntimeTaskSchedulerHost::scheduleHostRuntimeBlockingAsyncTask 与 RuntimeTaskQueue::sendMany 到达 tokio::sync::watch / BigNotify::notify_waiters。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
+- 当前共享任务队列 RuntimeTaskQueue::sendMany 入队后以 `notify_one` 定向唤醒，worker 按执行类别与负载选择，不再用 watch 广播全部接收者。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
+- 历史优化目标（按可运行任务定向通知、取消空队列状态广播）已落地为 sendMany 后的 `notify_one` 定向唤醒。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
 
 ### iOS 消息接收：帧工作链
 

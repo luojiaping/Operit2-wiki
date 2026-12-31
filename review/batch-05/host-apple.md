@@ -84,52 +84,52 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 - 沙盒下只注册一个 bash 适配器，`withControllingTty(false)` 关闭控制终端（`hosts/apple/src/tools/terminal/terminal_macos.rs:38`）。
 - 非沙盒下注册 `/bin/bash` 与 `/bin/zsh` 两个登录 shell（`hosts/apple/src/tools/terminal/terminal_macos.rs:42`）。
 - 非沙盒下默认 shell 取自 `SHELL` 环境变量，缺省为 `/bin/zsh`（`hosts/apple/src/tools/terminal/terminal_macos.rs:47`）。
-- 沙盒下终端类型描述为 macOS sandbox PTY（without controlling TTY）（`hosts/apple/src/tools/terminal/terminal_macos.rs:190`）。
-- 非沙盒下终端类型描述为 macOS native 登录 PTY，带作业控制（`hosts/apple/src/tools/terminal/terminal_macos.rs:192`）。
+- 沙盒下终端类型描述为 macOS sandbox PTY（without controlling TTY）（`hosts/apple/src/tools/terminal/terminal_macos.rs:200`）。
+- 非沙盒下终端类型描述为 macOS native 登录 PTY，带作业控制（`hosts/apple/src/tools/terminal/terminal_macos.rs:202`）。
 - 只接受 `terminal` 为 native 的请求，否则报 Unsupported macOS terminal 错误（`hosts/apple/src/tools/terminal/terminal_macos.rs:70`）。
-- `hostForSession` 按 `ownsSession` 查找会话，未知会话报 Unknown macOS terminal session 错误（`hosts/apple/src/tools/terminal/terminal_macos.rs:83`）。
-- `createOrGetSession` 使用 `primary` 解释器创建或复用会话（`hosts/apple/src/tools/terminal/terminal_macos.rs:315`）。
-- 开启 `arm64-runtime` 特性时 `terminal` 为 `arm64` 的请求转交给 arm64 终端 Host（`hosts/apple/src/tools/terminal/terminal_macos.rs:161`）。
-- 开启 `arm64-runtime` 特性时 `macos-arm64-` 前缀的会话 ID 转交给 arm64 终端 Host（`hosts/apple/src/tools/terminal/terminal_macos.rs:253`）。
-- `executeHiddenCommand` 使用 `primary` 解释器执行隐藏命令（`hosts/apple/src/tools/terminal/terminal_macos.rs:402`）。
+- `hostForSession` 按 `ownsSession` 查找会话，未知会话报 Unknown macOS terminal session 错误（`hosts/apple/src/tools/terminal/terminal_macos.rs:93`）。
+- `createOrGetSession` 使用 `primary` 解释器创建或复用会话（`hosts/apple/src/tools/terminal/terminal_macos.rs:337`）。
+- 开启 `arm64-runtime` 特性时 `terminal` 为 `arm64` 的请求转交给 arm64 终端 Host（`hosts/apple/src/tools/terminal/terminal_macos.rs:171`）。
+- 开启 `arm64-runtime` 特性时 `macos-arm64-` 前缀的会话 ID 转交给 arm64 终端 Host（`hosts/apple/src/tools/terminal/terminal_macos.rs:263`）。
+- `executeHiddenCommand` 使用 `primary` 解释器执行隐藏命令（`hosts/apple/src/tools/terminal/terminal_macos.rs:424`）。
 - iOS 下 `terminalInfo` 返回“iOS does not expose a local PTY host”错误（`hosts/apple/src/tools/terminal/mod.rs:43`）。
-- iOS 下 `listSessions` 返回空列表而不报错（`hosts/apple/src/tools/terminal/mod.rs:83`）。
+- iOS 下 `listSessions` 返回空列表而不报错（`hosts/apple/src/tools/terminal/mod.rs:91`）。
 
 ### 系统操作的分平台矩阵
 
-- macOS 上用 `plutil` 读取 `OperitDistributionType`（`hosts/apple/src/tools/system/mod.rs:42`）。
-- 更新目标返回 `MacosPkg` 包、`universal` 架构与 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:57`）。
-- 非 macOS 上更新目标返回 `None`（`hosts/apple/src/tools/system/mod.rs:62`）。
-- `getSystemLanguageCode` 用 `CFLocaleCopyCurrent` 查询当前区域（`hosts/apple/src/tools/system/mod.rs:71`）。
-- 区域标识中的下划线被换成连字符（`hosts/apple/src/tools/system/mod.rs:82`）。
-- macOS 上调用 `osascript` 发送通知（`hosts/apple/src/tools/system/mod.rs:103`）。
-- iOS 上发送通知报错，要求走应用通知层（`hosts/apple/src/tools/system/mod.rs:118`）。
-- macOS 上用 `defaults` 写系统设置（`hosts/apple/src/tools/system/mod.rs:143`）。
-- iOS 上修改系统设置报错，系统设置不可写（`hosts/apple/src/tools/system/mod.rs:162`）。
-- macOS 上用 `defaults` 读系统设置（`hosts/apple/src/tools/system/mod.rs:181`）。
-- iOS 上读取系统设置报错，系统设置不可读（`hosts/apple/src/tools/system/mod.rs:195`）。
-- `installApp` 要求 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:210`）。
-- `installApp` 在 macOS 上走 `packages::install`（`hosts/apple/src/tools/system/mod.rs:214`）。
-- iOS 上安装应用报错，应用安装对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:219`）。
-- `uninstallApp` 在 macOS 上走 `packages::uninstall`，非 macOS 报错并提示用系统应用设置（`hosts/apple/src/tools/system/mod.rs:232`）。
-- `listInstalledApps` 在 macOS 上走 `packages::list`，iOS 上报错称未暴露（`hosts/apple/src/tools/system/mod.rs:240`）。
-- `startApp` 在 macOS 上走 `packages::start`（`hosts/apple/src/tools/system/mod.rs:258`）。
-- iOS 上启动应用报错，应用启动对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:262`）。
-- `stopApp` 在 macOS 上走 `packages::stop`（`hosts/apple/src/tools/system/mod.rs:276`）。
-- iOS 上停止应用报错，应用停止对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:280`）。
-- `getNotifications` 在两个 Apple 平台上都报错，称通知历史不对第三方 Host 暴露（`hosts/apple/src/tools/system/mod.rs:293`）。
-- `getAppUsageTime` 要求 `sinceHours` 与 `limit` 大于 0（`hosts/apple/src/tools/system/mod.rs:302`）。
-- macOS 上查询应用使用时长报错，称历史前台用量不暴露，Screen Time 需单独授权的集成（`hosts/apple/src/tools/system/mod.rs:313`）。
-- 两个 Apple 平台上查询设备定位都报错，要求由 Flutter 方 UI 请求定位（`hosts/apple/src/tools/system/mod.rs:340`）。
-- 设备名作 `deviceId`，制造商固定为 Apple（`hosts/apple/src/tools/system/mod.rs:481`）。
-- macOS 上以 uname -m 取机型、以 `sw_vers` 取系统版本（`hosts/apple/src/tools/system/mod.rs:462`）。
-- iOS 上机型固定为 `ios`、系统版本为空（`hosts/apple/src/tools/system/mod.rs:468`）。
-- macOS 上用 screencapture -x 截图到临时路径（`hosts/apple/src/tools/system/mod.rs:361`）。
-- `captureScreenshotTo` 把截图字节写入 `FileTarget` 并删除原生暂存文件（`hosts/apple/src/tools/system/mod.rs:349`）。
-- iOS 上截图报错，要求由 Flutter 方 UI 请求截图（`hosts/apple/src/tools/system/mod.rs:378`）。
-- macOS 上生成 Swift 脚本调用 Vision 的 `VNRecognizeTextRequest` 做 OCR（`hosts/apple/src/tools/system/mod.rs:410`）。
-- 语言映射为 Latin 对 `en-US`、Chinese 对 `zh-Hans`、Japanese 对 `ja-JP`、Korean 对 `ko-KR`（`hosts/apple/src/tools/system/mod.rs:400`）。
-- iOS 上 OCR 报错，要求由 Flutter 方 UI 请求（`hosts/apple/src/tools/system/mod.rs:443`）。
+- macOS 上用 `plutil` 读取 `OperitDistributionType`（`hosts/apple/src/tools/system/mod.rs:44`）。
+- 更新目标返回 `MacosPkg` 包、`universal` 架构与 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:59`）。
+- 非 macOS 上更新目标返回 `None`（`hosts/apple/src/tools/system/mod.rs:64`）。
+- `getSystemLanguageCode` 用 `CFLocaleCopyCurrent` 查询当前区域（`hosts/apple/src/tools/system/mod.rs:73`）。
+- 区域标识中的下划线被换成连字符（`hosts/apple/src/tools/system/mod.rs:84`）。
+- macOS 上调用 `osascript` 发送通知（`hosts/apple/src/tools/system/mod.rs:105`）。
+- iOS 上发送通知报错，要求走应用通知层（`hosts/apple/src/tools/system/mod.rs:120`）。
+- macOS 上用 `defaults` 写系统设置（`hosts/apple/src/tools/system/mod.rs:145`）。
+- iOS 上修改系统设置报错，系统设置不可写（`hosts/apple/src/tools/system/mod.rs:164`）。
+- macOS 上用 `defaults` 读系统设置（`hosts/apple/src/tools/system/mod.rs:183`）。
+- iOS 上读取系统设置报错，系统设置不可读（`hosts/apple/src/tools/system/mod.rs:197`）。
+- `installApp` 要求 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:212`）。
+- `installApp` 在 macOS 上走 `packages::install`（`hosts/apple/src/tools/system/mod.rs:216`）。
+- iOS 上安装应用报错，应用安装对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:221`）。
+- `uninstallApp` 在 macOS 上走 `packages::uninstall`，非 macOS 报错并提示用系统应用设置（`hosts/apple/src/tools/system/mod.rs:234`）。
+- `listInstalledApps` 在 macOS 上走 `packages::list`，iOS 上报错称未暴露（`hosts/apple/src/tools/system/mod.rs:242`）。
+- `startApp` 在 macOS 上走 `packages::start`（`hosts/apple/src/tools/system/mod.rs:260`）。
+- iOS 上启动应用报错，应用启动对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:264`）。
+- `stopApp` 在 macOS 上走 `packages::stop`（`hosts/apple/src/tools/system/mod.rs:278`）。
+- iOS 上停止应用报错，应用停止对该 Host 不可用（`hosts/apple/src/tools/system/mod.rs:282`）。
+- `getNotifications` 在两个 Apple 平台上都报错，称通知历史不对第三方 Host 暴露（`hosts/apple/src/tools/system/mod.rs:295`）。
+- `getAppUsageTime` 要求 `sinceHours` 与 `limit` 大于 0（`hosts/apple/src/tools/system/mod.rs:304`）。
+- macOS 上查询应用使用时长报错，称历史前台用量不暴露，Screen Time 需单独授权的集成（`hosts/apple/src/tools/system/mod.rs:315`）。
+- 两个 Apple 平台上查询设备定位都报错，要求由 Flutter 方 UI 请求定位（`hosts/apple/src/tools/system/mod.rs:342`）。
+- 设备名作 `deviceId`，制造商固定为 Apple（`hosts/apple/src/tools/system/mod.rs:483`）。
+- macOS 上以 uname -m 取机型、以 `sw_vers` 取系统版本（`hosts/apple/src/tools/system/mod.rs:464`）。
+- iOS 上机型固定为 `ios`、系统版本为空（`hosts/apple/src/tools/system/mod.rs:470`）。
+- macOS 上用 screencapture -x 截图到临时路径（`hosts/apple/src/tools/system/mod.rs:363`）。
+- `captureScreenshotTo` 把截图字节写入 `FileTarget` 并删除原生暂存文件（`hosts/apple/src/tools/system/mod.rs:351`）。
+- iOS 上截图报错，要求由 Flutter 方 UI 请求截图（`hosts/apple/src/tools/system/mod.rs:380`）。
+- macOS 上生成 Swift 脚本调用 Vision 的 `VNRecognizeTextRequest` 做 OCR（`hosts/apple/src/tools/system/mod.rs:412`）。
+- 语言映射为 Latin 对 `en-US`、Chinese 对 `zh-Hans`、Japanese 对 `ja-JP`、Korean 对 `ko-KR`（`hosts/apple/src/tools/system/mod.rs:402`）。
+- iOS 上 OCR 报错，要求由 Flutter 方 UI 请求（`hosts/apple/src/tools/system/mod.rs:445`）。
 
 ### 电池与应用包管理（macOS）
 
@@ -297,8 +297,8 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 
 1. AppleTerminalHost 的 `new` 先以 `processIsolation` 判定沙盒状态（`hosts/apple/src/tools/terminal/terminal_macos.rs:32`）。
 2. 沙盒下只注册一个 `bash` 适配器，非沙盒下注册 `/bin/bash` 与 `/bin/zsh` 登录 shell（`hosts/apple/src/tools/terminal/terminal_macos.rs:38`）。
-3. 调用方调 `createOrGetSession`，复用 `primary` 解释器的同名会话（`hosts/apple/src/tools/terminal/terminal_macos.rs:315`）。
-4. 会话操作按 `ownsSession` 定位所属的底层 PTY Host（`hosts/apple/src/tools/terminal/terminal_macos.rs:83`）。
+3. 调用方调 `createOrGetSession`，复用 `primary` 解释器的同名会话（`hosts/apple/src/tools/terminal/terminal_macos.rs:337`）。
+4. 会话操作按 `ownsSession` 定位所属的底层 PTY Host（`hosts/apple/src/tools/terminal/terminal_macos.rs:93`）。
 
 ### 服务发现订阅
 
@@ -308,8 +308,8 @@ iOS 的本地终端是报错桩，iOS 专属的终端与运行时细节见 [[hos
 
 ### 应用安装（macOS）
 
-1. 调用方调 `installApp`，先要求 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:210`）。
-2. macOS 上转交 `packages::install`（`hosts/apple/src/tools/system/mod.rs:214`）。
+1. 调用方调 `installApp`，先要求 `Immediate` 安装时机（`hosts/apple/src/tools/system/mod.rs:212`）。
+2. macOS 上转交 `packages::install`（`hosts/apple/src/tools/system/mod.rs:216`）。
 3. .app 由 Finder 的 `duplicate` 复制到 /Applications（`hosts/apple/src/tools/system/packages.rs:164`）。
 4. 复制成功后 `installState` 标记为 `Completed`（`hosts/apple/src/tools/system/packages.rs:170`）。
 5. .pkg、.mpkg 或 .dmg 打开安装器并标记 `InstallerOpened`（`hosts/apple/src/tools/system/packages.rs:181`）。

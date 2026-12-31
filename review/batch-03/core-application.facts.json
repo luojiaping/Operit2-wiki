@@ -76,7 +76,7 @@
     "ref": "core/crates/application/core/src/lib.rs:79"
   },
   {
-    "fact": "start 是 start、startWithLocalClient 与 startWithSharedLocalClient 三个公开启动入口中唯一的 async 函数。",
+    "fact": "start、startWithLocalClient 与 startWithSharedLocalClient 三个公开启动入口均为 async 函数。",
     "ref": "core/crates/application/core/src/lib.rs:84"
   },
   {
@@ -96,40 +96,40 @@
     "ref": "core/crates/application/core/src/lib.rs:96"
   },
   {
-    "fact": "start 最后调 installNodeServices 安装节点服务。",
+    "fact": "start 安装节点服务后调 startPluginSdkIpc 发布 SDK 端点。",
     "ref": "core/crates/application/core/src/lib.rs:101"
   },
   {
     "fact": "startWithLocalClient 接受调用方拥有的 LocalCoreProxy 启动 Core 树。",
-    "ref": "core/crates/application/core/src/lib.rs:107"
+    "ref": "core/crates/application/core/src/lib.rs:108"
   },
   {
     "fact": "startWithSharedLocalClient 接受共享的 Arc 包裹 LocalCoreProxy 启动 Core 树。",
-    "ref": "core/crates/application/core/src/lib.rs:116"
+    "ref": "core/crates/application/core/src/lib.rs:117"
   },
   {
-    "fact": "startWithSharedLocalClient 以 true 为第三个参数调用 startWithSharedLocalClientConfigured。",
-    "ref": "core/crates/application/core/src/lib.rs:120"
+    "fact": "prepareSharedLocalClient 以 true 为第三个参数调用 startWithSharedLocalClientConfigured。",
+    "ref": "core/crates/application/core/src/lib.rs:131"
   },
   {
-    "fact": "startWithSharedLocalClient 新建 HostRuntimePeerService 并包进 NodeServices 再安装。",
-    "ref": "core/crates/application/core/src/lib.rs:121"
+    "fact": "prepareSharedLocalClient 新建 HostRuntimePeerService 并包进 NodeServices 再安装。",
+    "ref": "core/crates/application/core/src/lib.rs:132"
   },
   {
     "fact": "startWithSharedLocalClientConfigured 的第三个参数 startSpaceSync 决定持久化工作线程是否由本 Core 树拥有。",
-    "ref": "core/crates/application/core/src/lib.rs:154"
+    "ref": "core/crates/application/core/src/lib.rs:173"
   },
   {
-    "fact": "startWithSharedLocalClientConfigured 是私有函数，只在 start 与 startWithSharedLocalClient 内部调用。",
-    "ref": "core/crates/application/core/src/lib.rs:151"
+    "fact": "startWithSharedLocalClientConfigured 是私有函数，只在 start 与 prepareSharedLocalClient 内部调用。",
+    "ref": "core/crates/application/core/src/lib.rs:170"
   },
   {
     "fact": "节点运行时取自 localClient 的 coreNodeLocalRuntime 方法。",
-    "ref": "core/crates/application/core/src/lib.rs:156"
+    "ref": "core/crates/application/core/src/lib.rs:175"
   },
   {
     "fact": "CoreNodeRouter 由 nodeRuntime 创建并包进 Arc。",
-    "ref": "core/crates/application/core/src/lib.rs:157"
+    "ref": "core/crates/application/core/src/lib.rs:176"
   },
   {
     "fact": "nodeRuntime 字段的类型是 CoreNodeLocalRuntime。",
@@ -137,95 +137,95 @@
   },
   {
     "fact": "nodeRouter 绑定 localClient 的 deviceToolService 作为设备工具服务。",
-    "ref": "core/crates/application/core/src/lib.rs:158"
+    "ref": "core/crates/application/core/src/lib.rs:177"
   },
   {
     "fact": "只有 hostManager 提供 hostRuntimeTaskSchedulerHost 时才绑定 CoreDeviceToolRuntime。",
-    "ref": "core/crates/application/core/src/lib.rs:161"
+    "ref": "core/crates/application/core/src/lib.rs:180"
   },
   {
     "fact": "RuntimeRemoteLinkService 由 nodeRuntime 与 nodeRouter 创建。",
-    "ref": "core/crates/application/core/src/lib.rs:166"
+    "ref": "core/crates/application/core/src/lib.rs:185"
   },
   {
-    "fact": "initializeDeviceInfo 初始化设备资料，失败时只记日志并保留原 deviceInfo。",
-    "ref": "core/crates/application/core/src/lib.rs:173"
-  },
-  {
-    "fact": "localClient 绑定路由变更处理函数，变更请求经 routeChangeServices 转发给 requestChangeRoute。",
-    "ref": "core/crates/application/core/src/lib.rs:181"
-  },
-  {
-    "fact": "pluginSdkIpcBridge 只在 hostManager 提供 pluginSdkIpcHost 时创建。",
+    "fact": "initializeDeviceInfo 初始化设备资料，失败时向上传播错误。",
     "ref": "core/crates/application/core/src/lib.rs:192"
   },
   {
+    "fact": "localClient 绑定路由变更处理函数，变更请求经 routeChangeServices 转发给 requestChangeRoute。",
+    "ref": "core/crates/application/core/src/lib.rs:194"
+  },
+  {
+    "fact": "pluginSdkIpcBridge 只在 hostManager 提供 pluginSdkIpcHost 时创建。",
+    "ref": "core/crates/application/core/src/lib.rs:205"
+  },
+  {
     "fact": "创建 Plugin SDK IPC 桥要求 Host 任务调度器，缺失时返回 \"Plugin SDK IPC requires a Host task scheduler\" 错误。",
-    "ref": "core/crates/application/core/src/lib.rs:197"
+    "ref": "core/crates/application/core/src/lib.rs:210"
   },
   {
     "fact": "Plugin SDK IPC 桥的目标是 nodeRouter，类型为 PluginSdkLinkTarget。",
-    "ref": "core/crates/application/core/src/lib.rs:198"
+    "ref": "core/crates/application/core/src/lib.rs:211"
   },
   {
     "fact": "桥使用 operit_proxy_local 的 pluginSdkSurface 作为插件表面。",
-    "ref": "core/crates/application/core/src/lib.rs:204"
+    "ref": "core/crates/application/core/src/lib.rs:217"
   },
   {
-    "fact": "pluginSdkIpcBridge 创建后调用 bridge.start，失败时装配返回错误。",
-    "ref": "core/crates/application/core/src/lib.rs:208"
+    "fact": "startPluginSdkIpc 在 Core 与节点服务就绪后调用 bridge.start，失败时返回错误。",
+    "ref": "core/crates/application/core/src/lib.rs:233"
   },
   {
     "fact": "installNodeServices 先把 NodeServices 装进 nodeRouter，再按 startSpaceSync 决定是否启动 Space 同步。",
-    "ref": "core/crates/application/core/src/lib.rs:224"
+    "ref": "core/crates/application/core/src/lib.rs:242"
   },
   {
-    "fact": "startSpaceSync 失败时只记日志，不返回错误。",
-    "ref": "core/crates/application/core/src/lib.rs:227"
-  },
-  {
-    "fact": "nodeServices 在未装配时返回错误，不把缺失服务伪装成配对成功。",
-    "ref": "core/crates/application/core/src/lib.rs:235"
-  },
-  {
-    "fact": "localClient 返回 Arc 包裹的 LocalCoreProxy 句柄。",
-    "ref": "core/crates/application/core/src/lib.rs:240"
-  },
-  {
-    "fact": "nodeRuntime 返回节点树拥有的 CoreNodeLocalRuntime 句柄。",
+    "fact": "startSpaceSync 启动失败时向上传播错误。",
     "ref": "core/crates/application/core/src/lib.rs:245"
   },
   {
+    "fact": "nodeServices 在未装配时返回错误，不把缺失服务伪装成配对成功。",
+    "ref": "core/crates/application/core/src/lib.rs:251"
+  },
+  {
+    "fact": "localClient 返回 Arc 包裹的 LocalCoreProxy 句柄。",
+    "ref": "core/crates/application/core/src/lib.rs:256"
+  },
+  {
+    "fact": "nodeRuntime 返回节点树拥有的 CoreNodeLocalRuntime 句柄。",
+    "ref": "core/crates/application/core/src/lib.rs:261"
+  },
+  {
     "fact": "nodeRouter 返回拥有 Rust 路由分发的 CoreNodeRouter。",
-    "ref": "core/crates/application/core/src/lib.rs:250"
+    "ref": "core/crates/application/core/src/lib.rs:266"
   },
   {
     "fact": "deviceInfo 返回 LinkDeviceInfo 引用。",
-    "ref": "core/crates/application/core/src/lib.rs:255"
+    "ref": "core/crates/application/core/src/lib.rs:271"
   },
   {
     "fact": "localNodeId 取自 nodeRouter 的 localNodeId。",
-    "ref": "core/crates/application/core/src/lib.rs:257"
+    "ref": "core/crates/application/core/src/lib.rs:273"
   },
   {
     "fact": "updateDeviceInfo 经 accessServices 的 updateDeviceInfo 更新设备资料并写回。",
-    "ref": "core/crates/application/core/src/lib.rs:259"
+    "ref": "core/crates/application/core/src/lib.rs:276"
   },
   {
     "fact": "accessServices 返回 RuntimeRemoteLinkService 门面。",
-    "ref": "core/crates/application/core/src/lib.rs:265"
+    "ref": "core/crates/application/core/src/lib.rs:282"
   },
   {
     "fact": "shutdown 先停 Space 同步，再停 peers，最后调 shutdownNow。",
-    "ref": "core/crates/application/core/src/lib.rs:270"
+    "ref": "core/crates/application/core/src/lib.rs:287"
   },
   {
     "fact": "shutdownNow 停桥、停 Space 同步、关 ToolPkg 执行引擎、清 Core 路由运行时。",
-    "ref": "core/crates/application/core/src/lib.rs:280"
+    "ref": "core/crates/application/core/src/lib.rs:297"
   },
   {
     "fact": "CoreApplication 被 drop 时停桥、停 Space 同步、关 ToolPkg 执行引擎。",
-    "ref": "core/crates/application/core/src/lib.rs:293"
+    "ref": "core/crates/application/core/src/lib.rs:310"
   },
   {
     "fact": "本文件是 ToolPkg 之上的双工门面，复用已认证的 Watch 与 Push 路由。",

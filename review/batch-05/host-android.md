@@ -19,7 +19,7 @@ Host crate 不拥有 Flutter UI 状态与 WebView 控件（`hosts/README.md:49`�
 
 ## AI 速览
 
-- `AndroidTerminalHost` — Android PTY 终端 Host（`hosts/android/src/terminal.rs:82`）
+- `AndroidTerminalHost` — Android PTY 终端 Host（`hosts/android/src/terminal.rs:83`）
 - `AndroidFileSystemHost` — Android 文件系统 Host（`hosts/android/src/filesystem.rs:12`）
 - `AndroidManagedRuntimeHost` — Android 托管运行时 Host（`hosts/android/src/managed_runtime.rs:17`）
 - `AndroidSystemOperationHost` — Android 系统操作 Host（`hosts/android/src/system_operation.rs:21`）
@@ -31,10 +31,10 @@ Host crate 不拥有 Flutter UI 状态与 WebView 控件（`hosts/README.md:49`�
 - `AndroidHostSecretStoreBridge` — 保存 `JavaVM` 与 host 引用的 JNI 桥接（`hosts/android/src/secret_store.rs:8`）
 - `ShellPrivileges` — 只描述已批准的特权，不发起授权请求（`hosts/android/src/terminal_privilege.rs:5`）
 - `ShellTransport` — 为一次系统 shell 会话选择一种传输（`hosts/android/src/terminal_privilege.rs:11`）
-- `AndroidPtyProcess` — 区分本地子进程、Shizuku 远程进程与 Termux 进程（`hosts/android/src/terminal.rs:115`）
-- 主入口函数之一是 `createRuntimeHostManager`，组装 Android 自有的运行时 `HostManager`（`hosts/android/src/lib.rs:88`）
-- 另一主入口是 `createPrivilegedRuntimeHostManager`，组装不含应用自有 JNI 注册的特权 Android Host（`hosts/android/src/lib.rs:119`）
-- `createBaseRuntimeHostManager` 组装应用与独立模块所有者共享的 Android 能力（`hosts/android/src/lib.rs:143`）
+- `AndroidPtyProcess` — 区分本地子进程、Shizuku 远程进程与 Termux 进程（`hosts/android/src/terminal.rs:117`）
+- 主入口函数之一是 `createRuntimeHostManager`，组装 Android 自有的运行时 `HostManager`（`hosts/android/src/lib.rs:89`）
+- 另一主入口是 `createPrivilegedRuntimeHostManager`，组装不含应用自有 JNI 注册的特权 Android Host（`hosts/android/src/lib.rs:120`）
+- `createBaseRuntimeHostManager` 组装应用与独立模块所有者共享的 Android 能力（`hosts/android/src/lib.rs:144`）
 - 运行时代码经 `HostManager` 消费 Android Host 的能力实现（`hosts/README.md:3`）
 - 需要 Java 侧能力的调用经 JNI 桥接发出，例如特权查询经 JNI 方法 `terminalPrivilegeOperation` 发给 Java 侧桥接对象（`hosts/android/src/terminal_privilege.rs:72`）
 
@@ -42,68 +42,68 @@ Host crate 不拥有 Flutter UI 状态与 WebView 控件（`hosts/README.md:49`�
 
 ### Host 组装：应用组合与特权组合
 
-`createRuntimeHostManager` 组装 Android 自有的运行时 `HostManager`（`hosts/android/src/lib.rs:88`）。
-`createRuntimeHostManager` 以 `AndroidRuntimeStorageHost` 作 Host 密钥库（`hosts/android/src/lib.rs:88` `hosts/android/src/lib.rs:95`）。
-运行时组合以 `NativeLocalInferenceHost::withSpeech` 包装 `AndroidLocalInferenceHost` 注册本地推理 Host（`hosts/android/src/lib.rs:107`）。
-运行时组合以 `acquireMulticastLease` 作 `ServiceDiscovery` 的网络租约来源（`hosts/android/src/lib.rs:111`）。
-运行时组合注册 `AndroidPluginSdkIpcHost`（`hosts/android/src/lib.rs:114`）。
-`createPrivilegedRuntimeHostManager` 组装不含应用自有 JNI 注册的特权 Android Host（`hosts/android/src/lib.rs:119`）。
-特权组合以 NativeFileSecretStore(secretRoot) 作 Host 密钥库（`hosts/android/src/lib.rs:133`）。
-特权组合使用 `NativeHostRuntimeEventSchedulerHost` 作运行时事件调度 Host（`hosts/android/src/lib.rs:137`）。
-`createBaseRuntimeHostManager` 组装应用与独立模块所有者共享的 Android 能力（`hosts/android/src/lib.rs:143`）。
-基础组合以 `AndroidFileSystemHost`、`AndroidHttpHost` 与 `AndroidManagedRuntimeHost` 装配 `HostManager`（`hosts/android/src/lib.rs:163`）。
-基础组合注册 `NativeHttpServerHost`、`NativeTcpHost` 与 `NativeSerialPortHost`（`hosts/android/src/lib.rs:171`）。
-基础组合注册 `AndroidHostJavaScriptRuntimeHost` 与 `AndroidHostRuntimeTaskSchedulerHost`（`hosts/android/src/lib.rs:176`）。
-归档暂存 Host 使用 `archiveRuntimeRoot`，因为 Android 共享存储以 ENOSYS 拒绝 flock，模块运行时根目录是私有的（`hosts/android/src/lib.rs:158`）。
-`createBaseRuntimeHostManager` 的 `webVisitHost` 由调用方传入（`hosts/android/src/lib.rs:147`）。
+`createRuntimeHostManager` 组装 Android 自有的运行时 `HostManager`（`hosts/android/src/lib.rs:89`）。
+`createRuntimeHostManager` 以 `AndroidRuntimeStorageHost` 作 Host 密钥库（`hosts/android/src/lib.rs:89` `hosts/android/src/lib.rs:96`）。
+运行时组合以 `NativeLocalInferenceHost::withSpeech` 包装 `AndroidLocalInferenceHost` 注册本地推理 Host（`hosts/android/src/lib.rs:108`）。
+运行时组合以 `acquireMulticastLease` 作 `ServiceDiscovery` 的网络租约来源（`hosts/android/src/lib.rs:112`）。
+运行时组合注册 `AndroidPluginSdkIpcHost`（`hosts/android/src/lib.rs:115`）。
+`createPrivilegedRuntimeHostManager` 组装不含应用自有 JNI 注册的特权 Android Host（`hosts/android/src/lib.rs:120`）。
+特权组合以 NativeFileSecretStore(secretRoot) 作 Host 密钥库（`hosts/android/src/lib.rs:134`）。
+特权组合使用 `NativeHostRuntimeEventSchedulerHost` 作运行时事件调度 Host（`hosts/android/src/lib.rs:138`）。
+`createBaseRuntimeHostManager` 组装应用与独立模块所有者共享的 Android 能力（`hosts/android/src/lib.rs:144`）。
+基础组合以 `AndroidFileSystemHost`、`AndroidHttpHost` 与 `AndroidManagedRuntimeHost` 装配 `HostManager`（`hosts/android/src/lib.rs:164`）。
+基础组合注册 `NativeHttpServerHost`、`NativeTcpHost` 与 `NativeSerialPortHost`（`hosts/android/src/lib.rs:172`）。
+基础组合注册 `AndroidHostJavaScriptRuntimeHost` 与 `AndroidHostRuntimeTaskSchedulerHost`（`hosts/android/src/lib.rs:177`）。
+归档暂存 Host 使用 `archiveRuntimeRoot`，因为 Android 共享存储以 ENOSYS 拒绝 flock，模块运行时根目录是私有的（`hosts/android/src/lib.rs:159`）。
+`createBaseRuntimeHostManager` 的 `webVisitHost` 由调用方传入（`hosts/android/src/lib.rs:148`）。
 Android Host crate 依赖 `operit-host-api`（`hosts/android/Cargo.toml:12`）。
 Android Host crate 依赖 `operit-host-local-inference`（本地推理共享实现）（`hosts/android/Cargo.toml:9`）。
 Android Host crate 依赖 `operit-host-native-common`，并启用 terminal-rootfs、tcp、serial、fs、http、scheduler、storage 特性（`hosts/android/Cargo.toml:13`）。
-`jni` 0.21 只在 `target_os` 为 android 时作为依赖引入（`hosts/android/Cargo.toml:21`）。
+`jni` 0.21 只在 `target_os` 为 android 时作为依赖引入（`hosts/android/Cargo.toml:23`）。
 
 ### 终端：两种实现
 
-`terminalInfo` 把 `PROOT_TERMINAL` 列为默认终端、`PRIMARY_TERMINAL_TYPE` 列为默认终端类型（`hosts/android/src/terminal.rs:507`、`hosts/android/src/terminal.rs:524`）。
-`ANDROID_SYSTEM_TERMINAL` 与 shell 列为可用终端类型（`hosts/android/src/terminal.rs:535`）。
-Android Host 只接受 `PROOT_TERMINAL` 与 bash、`CHROOT_TERMINAL` 与 bash、`TERMUX_TERMINAL` 与 bash、`ANDROID_SYSTEM_TERMINAL` 与 shell 四组实现与类型配对（`hosts/android/src/terminal.rs:1325`）。
-`normalizeAndroidTerminalType` 只接受 bash 与 shell 两种终端类型（`hosts/android/src/terminal.rs:1311`）。
-bash 会话的初始工作目录是 /root（`hosts/android/src/terminal.rs:1352`），Termux 终端除外，其初始工作目录为 Termux HOME；`CHROOT_TERMINAL` 除外，其初始工作目录为 `androidChrootHome()`。
-shell 会话的初始工作目录在 Shizuku 传输下为 /sdcard，其他传输取自 `OPERIT_ANDROID_INTERNAL_ROOT`（`hosts/android/src/terminal.rs:1353`）。
-bash 会话经 `buildAndroidProotPtyCommand` 以 `--login` `-i` 启动（`hosts/android/src/terminal.rs:1697`）。
+`terminalInfo` 把 `PROOT_TERMINAL` 列为默认终端、`PRIMARY_TERMINAL_TYPE` 列为默认终端类型（`hosts/android/src/terminal.rs:502`、`hosts/android/src/terminal.rs:519`）。
+`ANDROID_SYSTEM_TERMINAL` 与 shell 列为可用终端类型（`hosts/android/src/terminal.rs:530`）。
+Android Host 只接受 `PROOT_TERMINAL` 与 bash、`CHROOT_TERMINAL` 与 bash、`TERMUX_TERMINAL` 与 bash、`ANDROID_SYSTEM_TERMINAL` 与 shell 四组实现与类型配对（`hosts/android/src/terminal.rs:1319`）。
+`normalizeAndroidTerminalType` 只接受 bash 与 shell 两种终端类型（`hosts/android/src/terminal.rs:1305`）。
+bash 会话的初始工作目录是 /root（`hosts/android/src/terminal.rs:1346`），Termux 终端除外，其初始工作目录为 Termux HOME；`CHROOT_TERMINAL` 除外，其初始工作目录为 `androidChrootHome()`。
+shell 会话的初始工作目录在 Shizuku 传输下为 /sdcard，其他传输取自 `OPERIT_ANDROID_INTERNAL_ROOT`（`hosts/android/src/terminal.rs:1347`）。
+bash 会话经 `buildAndroidProotPtyCommand` 以 `--login` `-i` 启动（`hosts/android/src/terminal.rs:1694`）。
 bash 会话设置 `PROOT_LOADER`、TERM 为 xterm-256color、LANG 为 C.UTF-8（`hosts/android/src/runtime_common.rs:95`）。
-shell 会话执行 `exec /system/bin/sh -i`（`hosts/android/src/terminal.rs:1768`）。
-Root 传输的系统 shell 脚本先校验 id -u 为 0，否则 exit 126（`hosts/android/src/terminal.rs:1825`）。
-交互式 shell 会话的启动输入内嵌 `system_shell_init.sh` 的内容（`hosts/android/src/terminal.rs:1877`）。
-PTY 提示标记前缀是 `\x1b]133;OperitPrompt=`（`hosts/android/src/terminal.rs:31`）。
-`androidPtyPromptCommand` 在每次提示时输出 base64 编码的 $PWD 与退出码（`hosts/android/src/terminal.rs:1886`）。
-PTY 输出缓冲上限 `PTY_OUTPUT_LIMIT` 为 16 MiB（`hosts/android/src/terminal.rs:30`）。
-PTY 输出缓冲超过 `PTY_OUTPUT_LIMIT` 时从队首丢弃旧字节（`hosts/android/src/terminal.rs:899`）。
-新建 PTY 会话时 `waitForTerminalPrompt` 等待初始提示最长 10000 毫秒（`hosts/android/src/terminal.rs:1106`）。
-PTY 命令执行以 `findLastAndroidPtyPromptMarker` 检出提示标记确认命令完成（`hosts/android/src/terminal.rs:904`）。
-会话已有命令在运行时，再次执行返回 Terminal session already has a command in progress 错误（`hosts/android/src/terminal.rs:856`）。
-超时命令取消时先向 PTY 写 `b"\x03"`，再以 3000 毫秒为限等提示标记确认 shell 就绪（`hosts/android/src/terminal.rs:946`、`hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51`）。
-`finish` 在命令结果为错误或超时中断失败时关闭并移除会话，并原样返回命令结果（`hosts/android/src/terminal.rs:973`）。
-隐藏命令固定使用 `PRIMARY_TERMINAL_TYPE`（bash），空 `executorKey` 记为 default（`hosts/android/src/terminal.rs:714`）。
-同名会话仍存在时直接复用，返回结果的 `isNewSession` 为 false（`hosts/android/src/terminal.rs:649`）。
-`createOrGetSession` 在默认 `PRIMARY_TERMINAL_TYPE` 上创建或复用会话（`hosts/android/src/terminal.rs:625`）。
-会话列表只包含未退出的交互式会话，条目 `sessionKind` 为 pty（`hosts/android/src/terminal.rs:616`）。
-会话屏幕输出的 rows 取自内容行数，cols 取自最长行的字符数（`hosts/android/src/terminal.rs:800`）。
+shell 会话执行 `exec /system/bin/sh -i`（`hosts/android/src/terminal.rs:1765`）。
+Root 传输的系统 shell 脚本先校验 id -u 为 0，否则 exit 126（`hosts/android/src/terminal.rs:1822`）。
+交互式 shell 会话的启动输入内嵌 `system_shell_init.sh` 的内容（`hosts/android/src/terminal.rs:1874`）。
+PTY 提示标记前缀是 `\x1b]133;OperitPrompt=`（`hosts/android/src/terminal.rs:32`）。
+`androidPtyPromptCommand` 在每次提示时输出 base64 编码的 $PWD 与退出码（`hosts/android/src/terminal.rs:1883`）。
+PTY 输出缓冲上限 `PTY_OUTPUT_LIMIT` 为 16 MiB（`hosts/android/src/terminal.rs:31`）。
+PTY 输出缓冲超过 `PTY_OUTPUT_LIMIT` 时从队首丢弃旧字节（`hosts/android/src/terminal.rs:890`）。
+新建 PTY 会话时 `waitForTerminalPrompt` 等待初始提示最长 10000 毫秒（`hosts/android/src/terminal.rs:1102`）。
+PTY 命令执行以 `findLastAndroidPtyPromptMarker` 检出提示标记确认命令完成（`hosts/android/src/terminal.rs:895`）。
+会话已有命令在运行时，再次执行返回 Terminal session already has a command in progress 错误（`hosts/android/src/terminal.rs:847`）。
+超时命令取消时先向 PTY 写 `b"\x03"`，再以 3000 毫秒为限等提示标记确认 shell 就绪（`hosts/android/src/terminal.rs:937`、`hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51`）。
+`finish` 在命令结果为错误或超时中断失败时关闭并移除会话，并原样返回命令结果（`hosts/android/src/terminal.rs:964`）。
+隐藏命令固定使用 `PRIMARY_TERMINAL_TYPE`（bash），空 `executorKey` 记为 default（`hosts/android/src/terminal.rs:708`）。
+同名会话仍存在时直接复用，返回结果的 `isNewSession` 为 false（`hosts/android/src/terminal.rs:643`）。
+`createOrGetSession` 在默认 `PRIMARY_TERMINAL_TYPE` 上创建或复用会话（`hosts/android/src/terminal.rs:619`）。
+会话列表只包含未退出的交互式会话，条目 `sessionKind` 为 pty（`hosts/android/src/terminal.rs:610`）。
+会话屏幕输出的 rows 取自内容行数，cols 取自最长行的字符数（`hosts/android/src/terminal.rs:788`）。
 PTY 读取器收到 `\x1b[6n` 光标位置查询时回写当前行列（`core/crates/foundation/host-contract/src/TerminalText.rs:93`）。
-PTY 读取器先经 `stripPtyDeviceStatusReports` 得命令块，再经 `stripPtyPromptMarkers` 得可见块（`hosts/android/src/terminal.rs:1151`）。
-bash 工作目录用 `TerminalWorkingDirectory` 的 `resolveLinuxGuestDirectory` 解析（`hosts/android/src/terminal.rs:489`）。
-shell 工作目录解析直接经 `resolveHostDirectory` 返回宿主目录，不再检测或拒绝 Shizuku 无法直接访问的应用私有目录（`hosts/android/src/terminal.rs:500`）。
-Shizuku 传输下工作目录经 `isAndroidPrivateDirectory` 判定为应用私有目录（兼容 /data/data 与 /data/user/0 两种主用户挂载名）时生成 `operit-workspace-` 前缀的 workspace 挂载 endpoint（`hosts/android/src/terminal.rs:1755`），经 proot 的 `--operit-document-fs` 挂载后显式 cd 进入原应用私有目录（`hosts/android/src/terminal.rs:1810`），不再映射为 /sdcard 或拒绝。
-`android_documents` 资源的工作目录经 `mountTerminalDirectory` 操作挂载到调用方 VFS 地址 `mountPoint`，返回该 VFS 地址而不暴露提供方原生目录（`hosts/android/src/terminal.rs:58`）。
-非 `android_documents` 后端的终端文件系统后端被拒绝（`hosts/android/src/terminal.rs:55`）。
-本地 PTY 子进程在 Android 上以 `forkpty` 创建（`hosts/android/src/terminal.rs:2366`）。
-非 Android 目标上返回 Android PTY is only available on Android target 错误（`hosts/android/src/terminal.rs:2336`）。
-lib.rs 导出 `androidPrivilegedPtyOperation`（`hosts/android/src/lib.rs:46`）。
-`androidPrivilegedPtyOperation` 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2705`）。
-特权 PTY 支持 start 操作（`hosts/android/src/terminal.rs:2716`）。
-特权 PTY 的 poll 操作调用 `pollPidExitCode` 返回 exitCode（`hosts/android/src/terminal.rs:2730`）。
-特权 PTY 的 close 操作调用 `terminateAndroidPtyProcess` 终止本地进程（`hosts/android/src/terminal.rs:2733`）。
-特权 PTY 调整窗口时调用 `setPtyWindowSize`（`hosts/android/src/terminal.rs:2744`）。
-特权 PTY 启动以 `forkPtyExecve` 创建进程，响应含 pid 与 fd（`hosts/android/src/terminal.rs:2722`）。
+PTY 读取器先经 `stripPtyDeviceStatusReports` 得命令块，再经 `stripPtyPromptMarkers` 得可见块（`hosts/android/src/terminal.rs:1147`）。
+bash 工作目录用 `TerminalWorkingDirectory` 的 `resolveLinuxGuestDirectory` 解析（`hosts/android/src/terminal.rs:484`）。
+shell 工作目录解析直接经 `resolveHostDirectory` 返回宿主目录，不再检测或拒绝 Shizuku 无法直接访问的应用私有目录（`hosts/android/src/terminal.rs:495`）。
+Shizuku 传输下工作目录经 `isAndroidPrivateDirectory` 判定为应用私有目录（兼容 /data/data 与 /data/user/0 两种主用户挂载名）时生成 `operit-workspace-` 前缀的 workspace 挂载 endpoint（`hosts/android/src/terminal.rs:1752`），经 proot 的 `--operit-document-fs` 挂载后显式 cd 进入原应用私有目录（`hosts/android/src/terminal.rs:1807`），不再映射为 /sdcard 或拒绝。
+`android_documents` 资源的工作目录经 `mountTerminalDirectory` 操作挂载到调用方 VFS 地址 `mountPoint`，返回该 VFS 地址而不暴露提供方原生目录（`hosts/android/src/terminal.rs:59`）。
+非 `android_documents` 后端的终端文件系统后端被拒绝（`hosts/android/src/terminal.rs:56`）。
+本地 PTY 子进程在 Android 上以 `forkpty` 创建（`hosts/android/src/terminal.rs:2381`）。
+非 Android 目标上返回 Android PTY is only available on Android target 错误（`hosts/android/src/terminal.rs:2351`）。
+lib.rs 导出 `androidPrivilegedPtyOperation`（`hosts/android/src/lib.rs:47`）。
+`androidPrivilegedPtyOperation` 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2671`）。
+特权 PTY 支持 start 操作（`hosts/android/src/terminal.rs:2682`）。
+特权 PTY 的 poll 操作调用 `tryReapChild` 非阻塞回收并返回 exitCode（`hosts/android/src/terminal.rs:2704`）。
+特权 PTY 的 close 操作调用 `terminateAndroidLocalPty` 终止本地进程（`hosts/android/src/terminal.rs:2707`）。
+特权 PTY 调整窗口时调用 `setPtyWindowSize`（`hosts/android/src/terminal.rs:2715`）。
+特权 PTY 启动以 `forkPtyExecve` 创建进程并由 `superviseAndroidPty` 监督，响应含 pid、fd 与 exitFd（`hosts/android/src/terminal.rs:2696` `hosts/android/src/terminal.rs:2689`）。
 
 ### 终端特权：Root、Shizuku、App 的边界
 
@@ -116,12 +116,12 @@ Root 的 su 参数为空或首项为空时 `select` 返回 Android Root terminal
 模块已拥有 Root 进程时不需要应用 JVM 或 su 子进程（`hosts/android/src/terminal_privilege.rs:48`）。
 特权查询经 JNI 方法 `terminalPrivilegeOperation` 发给 Java 侧桥接对象（`hosts/android/src/terminal_privilege.rs:72`）。
 非 Android 目标上特权调用返回 Android terminal privileges require Android 错误（`hosts/android/src/terminal_privilege.rs:102`）。
-Shizuku PTY 以 operation start 请求创建，请求含 `workspace` 的 `endpoint` 与 `path`（私有目录挂载时非空），响应给出 pid、readFd 与 writeFd（`hosts/android/src/terminal.rs:1956`）。
-Shizuku 进程退出码经 `terminal_privilege` 的 `call` 发 operation poll 查询（`hosts/android/src/terminal.rs:2619`）。
-本地 PTY 进程退出码用 `waitpid` 加 WNOHANG 轮询（`hosts/android/src/terminal.rs:2645`）。
-终止本地 PTY 进程时经 `signalAndroidSessionTree` 向整个会话树（proot 被追踪 guest 与进程组、tracer 最后）发 `SIGKILL`（Root 传输经 su 执行 /system/bin/kill -KILL），再经 `reapAndroidSession` 在 Host 调度器上非阻塞 waitpid 回收（`hosts/android/src/terminal.rs:2082`、`hosts/android/src/terminal.rs:2103`、`hosts/android/src/terminal.rs:2115`）。
-终止 Shizuku 会话经 `terminal_privilege` 的 `call` 发 operation close（`hosts/android/src/terminal.rs:2175`）。
-调整 Shizuku 会话窗口大小经 `terminal_privilege` 的 `call` 发 operation resize（`hosts/android/src/terminal.rs:2223`）。
+Shizuku PTY 以 operation start 请求创建，请求含 `workspace` 的 `endpoint` 与 `path`（私有目录挂载时非空），响应给出 pid、readFd、writeFd 与 exitFd（`hosts/android/src/terminal.rs:1955`）。
+Shizuku 进程退出码经 start 响应的 exitFd 通道记录，`pollPtyExitCode` 只读缓存（`hosts/android/src/terminal.rs:232`）。
+本地 PTY 进程退出由 `superviseAndroidPty` 以 `waitChild` 内核事件观察并经退出通道记录，`pollPtyExitCode` 只读缓存（`hosts/android/src/terminal.rs:1993` `hosts/android/src/terminal.rs:2007` `hosts/android/src/terminal.rs:232`）。
+终止本地 PTY 进程时经 `signalAndroidSessionTree` 向整个会话树（proot 被追踪 guest 与进程组、tracer 最后）发 `SIGKILL`（Root 传输经 su 执行 /system/bin/kill -KILL），再经 `reapAndroidSession` 在 Host 调度器上以 `waitChild` 内核事件回收（`hosts/android/src/terminal.rs:2156`、`hosts/android/src/terminal.rs:2144`、`hosts/android/src/terminal.rs:2224`）。
+终止 Shizuku 会话经 `closeAndroidPtyProcess` 以 `terminal_privilege` 的 `call` 发 operation close（`hosts/android/src/terminal.rs:2197`）。
+调整 Shizuku 会话窗口大小经 `terminal_privilege` 的 `call` 发 operation resize（`hosts/android/src/terminal.rs:2238`）。
 
 ### 托管运行时
 
@@ -183,21 +183,21 @@ Root 进程的 `android.fileManagement`、`android.root`、`android.shizuku`、`
 
 系统操作 Host 的 `new` 接受 `settingReader`、`settingWriter` 与 `packageOperation` 三个所有者回调（`hosts/android/src/system_operation.rs:28`）。
 `forPrivilegedRuntime` 以显式启动时语言构造独立 Host（`hosts/android/src/system_operation.rs:40`）。
-应用更新目标按架构选 APK：aarch64 取 arm64-v8a，arm 取 armeabi-v7a，安装时机为 Immediate（`hosts/android/src/system_operation.rs:100`）。
-`getSystemLanguageCode` 优先返回构造时给定的 language，否则调用 `androidHostSystemLanguageCode`（`hosts/android/src/system_operation.rs:113`）。
-`sendNotification` 返回错误，要求 Android UI host bridge（`hosts/android/src/system_operation.rs:124`）。
-`getNotifications` 返回错误，要求 Android notification host bridge（`hosts/android/src/system_operation.rs:189`）。
-`getDeviceLocation` 返回错误，要求 Android location host bridge（`hosts/android/src/system_operation.rs:204`）。
-`getDeviceInfo` 返回错误，要求 Android device info host bridge（`hosts/android/src/system_operation.rs:217`）。
-`captureScreenshot` 返回错误，要求 Android screen capture host bridge（`hosts/android/src/system_operation.rs:232`）。
-`captureScreenshotTo` 经 VFS 能力写截图字节并删除原生暂存文件（`hosts/android/src/system_operation.rs:223`）。
-`recognizeText` 返回错误，要求 Android OCR host bridge（`hosts/android/src/system_operation.rs:237`）。
-`installApp` 要求 Immediate 时机，再以 install_app 请求包操作（`hosts/android/src/system_operation.rs:150`）。
-`startApp` 转交给 `startAppWithActivity` 且 activity 为 None（`hosts/android/src/system_operation.rs:169`）。
-`listInstalledApps` 以 list_installed_apps 请求包操作（`hosts/android/src/system_operation.rs:163`）。
-`uninstallApp` 以 uninstall_app 请求包操作（`hosts/android/src/system_operation.rs:156`）。
-`stopApp` 以 stop_app 请求包操作（`hosts/android/src/system_operation.rs:184`）。
-应用使用时长查询以 get_app_usage_time 请求包操作（`hosts/android/src/system_operation.rs:198`）。
+应用更新目标按架构选 APK：aarch64 取 arm64-v8a，arm 取 armeabi-v7a，安装时机为 Immediate（`hosts/android/src/system_operation.rs:102`）。
+`getSystemLanguageCode` 优先返回构造时给定的 language，否则调用 `androidHostSystemLanguageCode`（`hosts/android/src/system_operation.rs:115`）。
+`sendNotification` 返回错误，要求 Android UI host bridge（`hosts/android/src/system_operation.rs:126`）。
+`getNotifications` 返回错误，要求 Android notification host bridge（`hosts/android/src/system_operation.rs:191`）。
+`getDeviceLocation` 返回错误，要求 Android location host bridge（`hosts/android/src/system_operation.rs:206`）。
+`getDeviceInfo` 返回错误，要求 Android device info host bridge（`hosts/android/src/system_operation.rs:219`）。
+`captureScreenshot` 返回错误，要求 Android screen capture host bridge（`hosts/android/src/system_operation.rs:234`）。
+`captureScreenshotTo` 经 VFS 能力写截图字节并删除原生暂存文件（`hosts/android/src/system_operation.rs:225`）。
+`recognizeText` 返回错误，要求 Android OCR host bridge（`hosts/android/src/system_operation.rs:239`）。
+`installApp` 要求 Immediate 时机，再以 install_app 请求包操作（`hosts/android/src/system_operation.rs:152`）。
+`startApp` 转交给 `startAppWithActivity` 且 activity 为 None（`hosts/android/src/system_operation.rs:171`）。
+`listInstalledApps` 以 list_installed_apps 请求包操作（`hosts/android/src/system_operation.rs:165`）。
+`uninstallApp` 以 uninstall_app 请求包操作（`hosts/android/src/system_operation.rs:158`）。
+`stopApp` 以 stop_app 请求包操作（`hosts/android/src/system_operation.rs:186`）。
+应用使用时长查询以 get_app_usage_time 请求包操作（`hosts/android/src/system_operation.rs:200`）。
 
 ### 语音、网页访问与蓝牙
 
@@ -236,17 +236,17 @@ Root 进程的 `android.fileManagement`、`android.root`、`android.shizuku`、`
 
 ### 与模块应用的关系
 
-`createBaseRuntimeHostManager` 组装应用与独立模块所有者共享的 Android 能力（`hosts/android/src/lib.rs:143`）。
-特权组合以 NativeFileSecretStore(secretRoot) 作 Host 密钥库（`hosts/android/src/lib.rs:133`）。
+`createBaseRuntimeHostManager` 组装应用与独立模块所有者共享的 Android 能力（`hosts/android/src/lib.rs:144`）。
+特权组合以 NativeFileSecretStore(secretRoot) 作 Host 密钥库（`hosts/android/src/lib.rs:134`）。
 模块已拥有 Root 进程时不需要应用 JVM 或 su 子进程（`hosts/android/src/terminal_privilege.rs:48`）。
-Android Host 的能力由应用与独立模块所有者共享，模块应用侧的打包与启动见 [[app-android-module|Android 模块应用]]（`hosts/android/src/lib.rs:143`）。
+Android Host 的能力由应用与独立模块所有者共享，模块应用侧的打包与启动见 [[app-android-module|Android 模块应用]]（`hosts/android/src/lib.rs:144`）。
 
 ## 关键符号
 
-- `createRuntimeHostManager` — 组装 Android 自有的运行时 `HostManager`（`hosts/android/src/lib.rs:88`）
-- `createPrivilegedRuntimeHostManager` — 组装不含应用自有 JNI 注册的特权 Android Host（`hosts/android/src/lib.rs:119`）
-- `createBaseRuntimeHostManager` — 组装应用与独立模块所有者共享的 Android 能力（`hosts/android/src/lib.rs:143`）
-- `AndroidTerminalHost` — Android PTY 终端 Host（`hosts/android/src/terminal.rs:82`）
+- `createRuntimeHostManager` — 组装 Android 自有的运行时 `HostManager`（`hosts/android/src/lib.rs:89`）
+- `createPrivilegedRuntimeHostManager` — 组装不含应用自有 JNI 注册的特权 Android Host（`hosts/android/src/lib.rs:120`）
+- `createBaseRuntimeHostManager` — 组装应用与独立模块所有者共享的 Android 能力（`hosts/android/src/lib.rs:144`）
+- `AndroidTerminalHost` — Android PTY 终端 Host（`hosts/android/src/terminal.rs:83`）
 - `AndroidFileSystemHost` — Android 文件系统 Host（`hosts/android/src/filesystem.rs:12`）
 - `AndroidManagedRuntimeHost` — Android 托管运行时 Host（`hosts/android/src/managed_runtime.rs:17`）
 - `AndroidSystemOperationHost` — Android 系统操作 Host（`hosts/android/src/system_operation.rs:21`）
@@ -258,22 +258,22 @@ Android Host 的能力由应用与独立模块所有者共享，模块应用侧�
 - `AndroidHostSecretStoreBridge` — 保存 `JavaVM` 与 host 引用的 JNI 桥接（`hosts/android/src/secret_store.rs:8`）
 - `ShellPrivileges` — 只描述已批准的特权，不发起授权请求（`hosts/android/src/terminal_privilege.rs:5`）
 - `ShellTransport` — 为一次系统 shell 会话选择一种传输（`hosts/android/src/terminal_privilege.rs:11`）
-- `AndroidPtyProcess` — 区分本地子进程、Shizuku 远程进程与 Termux 进程（`hosts/android/src/terminal.rs:115`）
-- `terminalInfo` — 把 `PROOT_TERMINAL` 列为默认终端、`PRIMARY_TERMINAL_TYPE` 列为默认终端类型（`hosts/android/src/terminal.rs:507`、`hosts/android/src/terminal.rs:524`）
-- `androidPrivilegedPtyOperation` — 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2705`）
+- `AndroidPtyProcess` — 区分本地子进程、Shizuku 远程进程与 Termux 进程（`hosts/android/src/terminal.rs:117`）
+- `terminalInfo` — 把 `PROOT_TERMINAL` 列为默认终端、`PRIMARY_TERMINAL_TYPE` 列为默认终端类型（`hosts/android/src/terminal.rs:502`、`hosts/android/src/terminal.rs:519`）
+- `androidPrivilegedPtyOperation` — 为特权 Binder 服务提供 PTY 原语，不调用应用运行时（`hosts/android/src/terminal.rs:2671`）
 - `setAndroidHostSecretStoreBridge` — 注册 `JavaVM` 与 host 引用（`hosts/android/src/secret_store.rs:39`）
 - `clearAndroidHostSecretStoreBridge` — 清空桥接并清除运行时事件调度接收端（`hosts/android/src/secret_store.rs:48`）
 - `acquireMulticastLease` — 在共享守护进程建 socket 前获取 Wi-Fi 组播访问（`hosts/android/src/service_discovery.rs:14`）
-- `AndroidPtyProcess` 的 Shizuku 进程退出码经 `terminal_privilege` 的 `call` 发 operation poll 查询（`hosts/android/src/terminal.rs:2619`）
+- `AndroidPtyProcess` 的 Shizuku 进程退出码经 start 响应的 exitFd 通道记录（`hosts/android/src/terminal.rs:1955` `hosts/android/src/terminal.rs:1964`）
 
 ## 调用链
 
 ### 终端命令执行
 
-1. 命令写入 PTY 后等待提示标记，收到提示标记即确认完成（`hosts/android/src/terminal.rs:905`）。
-2. 会话已有命令在运行时，再次执行返回 Terminal session already has a command in progress 错误（`hosts/android/src/terminal.rs:856`）。
-3. 超时命令取消时先向 PTY 写 `b"\x03"`，再以 3000 毫秒为限等提示标记确认 shell 就绪（`hosts/android/src/terminal.rs:946`、`hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51`）。
-4. `finish` 在命令结果为错误或超时中断失败时关闭并移除会话，并原样返回命令结果（`hosts/android/src/terminal.rs:973`）。
+1. 命令写入 PTY 后等待提示标记，收到提示标记即确认完成（`hosts/android/src/terminal.rs:896`）。
+2. 会话已有命令在运行时，再次执行返回 Terminal session already has a command in progress 错误（`hosts/android/src/terminal.rs:847`）。
+3. 超时命令取消时先向 PTY 写 `b"\x03"`，再以 3000 毫秒为限等提示标记确认 shell 就绪（`hosts/android/src/terminal.rs:937`、`hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51`）。
+4. `finish` 在命令结果为错误或超时中断失败时关闭并移除会话，并原样返回命令结果（`hosts/android/src/terminal.rs:964`）。
 
 ### 特权传输选择
 
@@ -281,7 +281,7 @@ Android Host 的能力由应用与独立模块所有者共享，模块应用侧�
 2. 否则特权查询经 JNI 方法 `terminalPrivilegeOperation` 发给 Java 侧桥接对象（`hosts/android/src/terminal_privilege.rs:72`）。
 3. `ShellPrivileges` 的 `select` 按 Root、Shizuku、App 顺序选择传输（`hosts/android/src/terminal_privilege.rs:24`）。
 4. 无 Root 参数且 Shizuku 未授权时选择 `ShellTransport::App`（`hosts/android/src/terminal_privilege.rs:29`）。
-5. Shizuku PTY 以 operation start 请求创建，请求含 `workspace` 的 `endpoint` 与 `path`（私有目录挂载时非空），响应给出 pid、readFd 与 writeFd（`hosts/android/src/terminal.rs:1956`）。
+5. Shizuku PTY 以 operation start 请求创建，请求含 `workspace` 的 `endpoint` 与 `path`（私有目录挂载时非空），响应给出 pid、readFd、writeFd 与 exitFd（`hosts/android/src/terminal.rs:1955`）。
 
 ### 文档资源读写
 
@@ -301,9 +301,9 @@ Android Host 的能力由应用与独立模块所有者共享，模块应用侧�
 
 ### Host 组装
 
-1. `createRuntimeHostManager` 组装 Android 自有的运行时 `HostManager`（`hosts/android/src/lib.rs:88`）。
-2. `createPrivilegedRuntimeHostManager` 组装不含应用自有 JNI 注册的特权 Android Host（`hosts/android/src/lib.rs:119`）。
-3. `createBaseRuntimeHostManager` 组装应用与独立模块所有者共享的 Android 能力（`hosts/android/src/lib.rs:143`）。
+1. `createRuntimeHostManager` 组装 Android 自有的运行时 `HostManager`（`hosts/android/src/lib.rs:89`）。
+2. `createPrivilegedRuntimeHostManager` 组装不含应用自有 JNI 注册的特权 Android Host（`hosts/android/src/lib.rs:120`）。
+3. `createBaseRuntimeHostManager` 组装应用与独立模块所有者共享的 Android 能力（`hosts/android/src/lib.rs:144`）。
 
 ## 来源
 

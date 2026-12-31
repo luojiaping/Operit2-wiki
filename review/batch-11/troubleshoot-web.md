@@ -112,7 +112,7 @@ date: 2026-11-11
 
 ### 维护检查命令
 
-- SDK 版本锁定在 apps/flutter/app/.fvmrc（`3.41.10-ohos-0.0.2-beta.operit.25.10`），SDK 与应用命令从 apps/flutter/app 运行。 `apps/flutter/app/.fvmrc:2`
+- SDK 版本锁定在 apps/flutter/app/.fvmrc（`3.41.10-ohos-0.0.2-beta.operit.25.12`），SDK 与应用命令从 apps/flutter/app 运行。 `apps/flutter/app/.fvmrc:2`
 - Windows release 构建命令为 fvm flutter build windows --release --no-pub，SDK 安装为 fvm install --skip-pub-get。 `BUILDING.md:635`
 - 维护检查命令是 fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart，从 apps/flutter/app 运行。 `apps/flutter/app/test/application_zoom_webview_test.dart:1`
 - 浏览器端缩放检查命令是 fvm flutter test test/webview_zoom_browser_test.dart --platform chrome。 `apps/flutter/app/test/webview_zoom_browser_test.dart:1`
@@ -158,5 +158,5 @@ date: 2026-11-11
 - `apps/flutter/app/web/README.md`（78 行）：Web Access 部署、开发运行、运行时布局。`apps/flutter/app/web/README.md:1`
 - `apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md`（37 行）— macOS 原生覆盖缩放与 pageZoom 合成。`apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:30`
 - `apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart`（634 行）— visit_web 执行、45 秒总期限与清理。`apps/flutter/app/lib/core/web_visit/RuntimeWebVisitSession.dart:15`
-- `apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart`（1109 行）— 浏览器会话注册、排队创建与展示锚点。`apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:148`
+- `apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart`（1113 行）— 浏览器会话注册、排队创建与展示锚点。`apps/flutter/app/lib/core/host/browser/RuntimeBrowserSessionRegistry.dart:148`
 - 历史说明：原 seed 文档 docs/webview-rendering.md、docs/browser-session-lifecycle.md 已在上游基线 7fbfa2b 删除，相关事实已改锚现行后端与会话源码。`apps/flutter/app/web/README.md:1`

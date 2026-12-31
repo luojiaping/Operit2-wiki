@@ -10,7 +10,7 @@ date: 2026-11-11
 
 - 本页讲同一局域网内的设备如何被发现、如何配对、如何加入对方的 Space。`core/crates/node/runtime/src/peer/discovery.rs:187`
 - 发现查询 `_operit-link._tcp.local.`，不枚举 IP 地址。`core/crates/node/runtime/src/peer/discovery.rs:187`
-- 设备仅在已配置的网络监听器运行且 `discoveryEnabled` 启用时才广播。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1546`
+- 设备仅在已配置的网络监听器运行且 `discoveryEnabled` 启用时才广播。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1551`
 - 默认监听器为 HTTP 与 WebSocket，监听 OS 分配的端口并绑定 `0.0.0.0`。`core/crates/node/runtime/src/PeerStateStore.rs:180`
 - 已发现的 `nodeId` 只是拨号提示，不是授权依据。`core/crates/node/runtime/src/peer/discovery.rs:298`
 - 配对本身不授予 Space 成员资格与业务权限：配对授权方向、Space 成员准入、业务权限分别检查，单向配对不产生反向授权。`docs/link-access-architecture.md:12`
@@ -31,30 +31,30 @@ date: 2026-11-11
 - `CoreLinkResponse` — Link 响应，含 Call、Watch、Push 三个变体。`core/crates/foundation/link/src/session.rs:45`
 - `CoreLinkClient` — Link 客户端，入口为 `call`、`watchSnapshot`、`watch`、`openPush`。`core/crates/foundation/link/README.md:23`
 - `CoreLinkSharedClient` — 共享 Link 客户端，入口与 `CoreLinkClient` 相同。`core/crates/foundation/link/src/lib.rs:23`
-- `RoutedCoreRequest<T>` — 带 Space 路由元数据的请求，字段含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。`core/crates/node/runtime/src/NodeSpaceService.rs:804`
-- `refresh` — 加入请求的轮询入口：提交、查状态、采纳已批准的成员关系。`core/crates/node/runtime/src/peer/space_join.rs:1307`
-- `request` — 加入请求入口，先执行 `prepareRequest`，再执行 `refresh`。`core/crates/node/runtime/src/peer/space_join.rs:556`
-- `prepareSubmission` — 新建加入请求并保存到 OUTBOUND。`core/crates/node/runtime/src/peer/space_join.rs:615`
-- `receive` — 网关侧接收加入命令的入口，接受 `requestJoin`、`cancelJoin` 与 `joinStatus`。`core/crates/node/runtime/src/peer/space_join.rs:745`
+- `RoutedCoreRequest<T>` — 带 Space 路由元数据的请求，字段含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。`core/crates/node/runtime/src/NodeSpaceService.rs:808`
+- `refresh` — 加入请求的轮询入口：提交、查状态、采纳已批准的成员关系。`core/crates/node/runtime/src/peer/space_join.rs:1325`
+- `request` — 加入请求入口，先执行 `prepareRequest`，再执行 `refresh`。`core/crates/node/runtime/src/peer/space_join.rs:559`
+- `prepareSubmission` — 新建加入请求并保存到 OUTBOUND。`core/crates/node/runtime/src/peer/space_join.rs:618`
+- `receive` — 网关侧接收加入命令的入口，接受 `requestJoin`、`cancelJoin` 与 `joinStatus`。`core/crates/node/runtime/src/peer/space_join.rs:746`
 - `reconcile` — 加入记录的对账入口，依次执行 `expire`、`recoverCommittedApproval` 与 `assign`。`core/crates/node/runtime/src/peer/space_join.rs:314`
 - `assignReviewer` — 评审员指派，本地节点有评审能力时优先选本地节点。`core/crates/node/runtime/src/peer/space_join.rs:233`
 - `canReview` — 评审能力判定，要求节点未断开且同时具备加入与批准能力。`core/crates/node/runtime/src/peer/space_join.rs:167`
-- `joinSnapshot` — 读取对端 Space 快照。`core/crates/node/runtime/src/peer/space_join.rs:1439`
+- `joinSnapshot` — 读取对端 Space 快照。`core/crates/node/runtime/src/peer/space_join.rs:1457`
 - `callPeerSpace` — 在直接配对的对端上调用一个明确的 Space 方法。`core/crates/node/runtime/src/peer/space_projection.rs:314`
-- `adoptApprovedMembership` — 采纳已批准的成员关系。`core/crates/node/runtime/src/peer/space_join.rs:1329`
-- `cancel` — 取消加入请求，先持久化取消意图再发送取消。`core/crates/node/runtime/src/peer/space_join.rs:1423`
-- `purgeDevice` — 配对被遗忘时退役加入申请与评审状态。`core/crates/node/runtime/src/peer/space_join.rs:687`
-- `decide` — 评审员决策入口，要求本设备具备评审能力。`core/crates/node/runtime/src/peer/space_join.rs:1223`
-- 主入口函数：`request`。`core/crates/node/runtime/src/peer/space_join.rs:556`
-- 数据流向一句话：mDNS 发现提供拨号提示，配对建立已认证会话，`refresh` 轮询加入请求直至采纳已批准的成员关系。`core/crates/node/runtime/src/peer/space_join.rs:1307`
+- `adoptApprovedMembership` — 采纳已批准的成员关系。`core/crates/node/runtime/src/peer/space_join.rs:1347`
+- `cancel` — 取消加入请求，先持久化取消意图再发送取消。`core/crates/node/runtime/src/peer/space_join.rs:1441`
+- `purgeDevice` — 配对被遗忘时退役加入申请与评审状态。`core/crates/node/runtime/src/peer/space_join.rs:690`
+- `decide` — 评审员决策入口，要求本设备具备评审能力。`core/crates/node/runtime/src/peer/space_join.rs:1241`
+- 主入口函数：`request`。`core/crates/node/runtime/src/peer/space_join.rs:559`
+- 数据流向一句话：mDNS 发现提供拨号提示，配对建立已认证会话，`refresh` 轮询加入请求直至采纳已批准的成员关系。`core/crates/node/runtime/src/peer/space_join.rs:1325`
 
 ## 核心机制
 
-- TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1751`
-- 不完整的广播被拒绝并给出诊断信息，不编造协议数据。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1751`
+- TXT 元数据必须包含 `nodeId`、`displayName` 与 `transports`。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1759`
+- 不完整的广播被拒绝并给出诊断信息，不编造协议数据。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1759`
 - 添加设备对话框执行 5 秒主动扫描。`apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:287`
 - 刷新时重启共享查询，同时保留订阅句柄，不只读旧快照，也不创建竞争的浏览器。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:243`
-- 本地设备与已配对设备被有意排除在添加设备结果之外，包括当前离线的已配对设备。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1758`
+- 本地设备与已配对设备被有意排除在添加设备结果之外，包括当前离线的已配对设备。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1766`
 - 被排除设备的已解析端点仍可供连接层使用。`core/crates/node/runtime/src/peer/discovery.rs:298`
 - 可用性工作线程即使在添加设备对话框关闭时也订阅同一个 Host 浏览器。`core/crates/node/runtime/src/peer/availability.rs:118`
 - 离线的已配对网络设备用排序后的已发现地址重连，已保存地址作为后备。`core/crates/node/runtime/src/peer/discovery.rs:314`
@@ -74,13 +74,13 @@ date: 2026-11-11
 - Flutter 应用在 iOS 与 macOS 上声明 `_operit-link._tcp` 与本地网络权限说明。`apps/flutter/app/ios/Runner/Info.plist:100`
 - `ServiceDiscovery` 日志记录所选的原生浏览接口、已解析地址与端口、守护进程错误、广播与扫描总数。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:198`
 - Apple 权限拒绝被明确报告，不会变成一次空的成功扫描。`hosts/apple/src/service_discovery.rs:764`
-- 运行时记录本地、已配对、无效、可添加四类发现过滤总数。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1778`
+- 运行时记录本地、已配对、无效、可添加四类发现过滤总数。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1786`
 - 两端都必须放行本地组播 DNS 流量（UDP 5353 到 224.0.0.251 / ff02::fb）与到已广播监听端口的入站连接。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:402`
 - AP/客户端隔离、组播过滤与防火墙策略属于网络配置问题，不由另一发现协议绕过。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:402`
 - v2 连接码携带节点 ID、显示名、实时网络地址与 5 分钟有效的随机邀请密钥。`core/crates/node/runtime/src/PeerConnectionCode.rs:15`
 - 扫描器经连接码直接发起配对，打开连接前不要求手动输入配对码。`apps/flutter/app/lib/ui/common/DeviceSpaceDiscoveryPanel.dart:326`
-- 二维码确认经已有的 SPAKE2 配对交换认证并提交 Space 加入请求，该路径两端都不显示手动配对码对话框。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:240`
-- 同意绑定到所显示的 Space 与当前配对，旧邀请不能授权加入另一 Space。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1453`
+- 二维码确认经已有的 SPAKE2 配对交换认证并提交 Space 加入请求，该路径两端都不显示手动配对码对话框。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:247`
+- 同意绑定到所显示的 Space 与当前配对，旧邀请不能授权加入另一 Space。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1458`
 - 二维码地址来自活动监听套接字与 Host 当前网络接口，通配符绑定、端口 0、环回与无作用域 IPv6 链路本地地址从不发布。`core/crates/node/runtime/src/PeerConnectionCode.rs:145`
 - Host 枚举接口时不启动 mDNS 浏览器或广播，因此二维码连接在发现关闭时仍可用。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:625`
 - 连接码不绕过防火墙，也不在隔离网络之间建立连通性。`core/crates/node/runtime/src/PeerConnectionCode.rs:145`
@@ -110,8 +110,8 @@ date: 2026-11-11
 - peer/dispatch.rs 在 Call、Watch、Push Open 的标准请求 args 中编码完整的 `RoutedCoreRequest`。`core/crates/node/runtime/src/peer/dispatch.rs:38`
 - HTTP、WebSocket、TCP、Serial、Bluetooth 五种 transport 共用 `FramedPeerConnection` 消息层。`core/crates/node/peer-link/src/transport/stream.rs:32`
 - MessagePack 是产品 Link 的统一编码。`core/crates/foundation/link/src/codec.rs:199`
-- HTTP、WebSocket、TCP 使用同一个网络监听端口，每种 transport 只注册自己的处理器。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1546`
-- 端口为 0 时只分配一次，后续 transport 使用实际端口；移除一种 transport 保留其它处理器，最后一种关闭后才释放端口。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1530`
+- HTTP、WebSocket、TCP 使用同一个网络监听端口，每种 transport 只注册自己的处理器。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1551`
+- 端口为 0 时只分配一次，后续 transport 使用实际端口；移除一种 transport 保留其它处理器，最后一种关闭后才释放端口。`core/crates/node/runtime/src/HostRuntimePeerService.rs:1535`
 - 裸 `ip:port` 用一次一次性 TCP 探测连接分类，发送 WebSocket 升级请求后按首个响应判定载体。`core/crates/node/peer-link/src/lib.rs:187`
 - 探测判定规则为：`HTTP/…` 且状态 `101` 是 WebSocket，任何其他 `HTTP/…` 状态是 HTTP，无字节即断开是 TCP。`core/crates/node/peer-link/src/lib.rs:191`
 - 判定后地址按载体规范化，pending 配对记录保存规范化后的端点，后续重拨与观测地址刷新使用同一路径。`core/crates/node/runtime/src/HostRuntimePeerService.rs:450`
@@ -139,26 +139,26 @@ date: 2026-11-11
 - 加入请求的存活期常量 `LIFETIME_MS` 为 15 分钟。`core/crates/node/runtime/src/peer/space_join.rs:22`
 - 评审员离线宽限期常量 `OFFLINE_GRACE_MS` 为 30000 毫秒。`core/crates/node/runtime/src/peer/space_join.rs:23`
 - 入站、出站、收件箱与结果四类加入记录分别由 `INBOUND`、`OUTBOUND`、`INBOX`、`RESULTS` 四个常量指向各自的运行时路径。`core/crates/node/runtime/src/peer/space_join.rs:18`
-- `prepareRequest` 先以 `PairingDirection` 的 Either 校验与目标设备的当前配对。`core/crates/node/runtime/src/peer/space_join.rs:565`
-- `prepareRequest` 在存在到同一设备的活动出站请求时直接返回该请求的 requestId，不新建请求。`core/crates/node/runtime/src/peer/space_join.rs:566`
-- 新建的 `SpaceJoinRequest` 状态为 Pending，`expiresAt` 为当前时间加 `LIFETIME_MS`。`core/crates/node/runtime/src/peer/space_join.rs:636`
-- 新建记录经 `saveRecord` 保存到 OUTBOUND。`core/crates/node/runtime/src/peer/space_join.rs:641`
-- `prepareSubmission` 持 `MUTATION` 锁重校配对，要求源 Space 的 spaceId 与 spaceRevision 未变，并复用已有的活动出站请求。`core/crates/node/runtime/src/peer/space_join.rs:618`
-- 在 `cancelRequested` 为真时先执行 `cancelRemote`，结果非活动时直接返回该结果。`core/crates/node/runtime/src/peer/space_join.rs:1309`
-- 调用对端前以 `PairingDirection` 的 Either 重新校验与目标设备的配对。`core/crates/node/runtime/src/peer/space_join.rs:1315`
-- 已提交时调用 `joinStatus` 并传入请求 id，未提交时调用 `requestJoin` 并传入 `submissionValue` 的提交内容。`core/crates/node/runtime/src/peer/space_join.rs:1317`
-- 经 `callPeerSpace` 调用目标设备，并用 `remote.validate` 校验远端回复。`core/crates/node/runtime/src/peer/space_join.rs:1321`
-- 重读最新本地记录，本地状态已非活动、已请求取消或状态已变化时直接返回最新本地请求，不应用远端回复。`core/crates/node/runtime/src/peer/space_join.rs:1323`
-- 远端状态为 Approved 时要求附带成员收据，经 `adoptApprovedMembership` 采纳成员关系后把状态置为 Joined。`core/crates/node/runtime/src/peer/space_join.rs:1329`
-- 发布前把远端请求的 `canApprove` 置为 false。`core/crates/node/runtime/src/peer/space_join.rs:1332`
-- 经 `publishOutgoingResponse` 发布状态，发布结果为 Joined 时调用 `afterJoined`，其失败只记警告日志，不让刷新失败。`core/crates/node/runtime/src/peer/space_join.rs:1333`
-- 收据的 Space id 须等于目标 Space id，且本地设备与目标设备都是该 Space 成员。`core/crates/node/runtime/src/peer/space_join.rs:1346`
-- 采纳前经 `joinSnapshot` 重读当前目标快照，不用过时的批准快照，并校验目标 Space 仍包含申请人。`core/crates/node/runtime/src/peer/space_join.rs:1355`
-- 源 Space 于批准后新增成员时（`currentMembers` 不是 `approvedMembers` 的子集）拒绝采纳，要求提交新的合并请求。`core/crates/node/runtime/src/peer/space_join.rs:1363`
-- 采纳时导入设备画像与拓扑记录，应用控制操作后执行 `adopt` 采纳快照的 Space。`core/crates/node/runtime/src/peer/space_join.rs:1368`
-- `receive` 在分派前以 `PairingDirection` 的 Either 校验与对端的当前配对。`core/crates/node/runtime/src/peer/space_join.rs:742`
-- 入站待处理加入请求达到 64 个活动未过期请求时返回 Too many pending join requests 错误。`core/crates/node/runtime/src/peer/space_join.rs:882`
-- 同一申请人到同一目标已有活动加入请求时返回 An active join request already exists 错误。`core/crates/node/runtime/src/peer/space_join.rs:885`
+- `prepareRequest` 先以 `PairingDirection` 的 Either 校验与目标设备的当前配对。`core/crates/node/runtime/src/peer/space_join.rs:568`
+- `prepareRequest` 在存在到同一设备的活动出站请求时直接返回该请求的 requestId，不新建请求。`core/crates/node/runtime/src/peer/space_join.rs:565`
+- 新建的 `SpaceJoinRequest` 状态为 Pending，`expiresAt` 为当前时间加 `LIFETIME_MS`。`core/crates/node/runtime/src/peer/space_join.rs:639`
+- 新建记录经 `saveRecord` 保存到 OUTBOUND。`core/crates/node/runtime/src/peer/space_join.rs:644`
+- `prepareSubmission` 持 `MUTATION` 锁重校配对，要求源 Space 的 spaceId 与 spaceRevision 未变，并复用已有的活动出站请求。`core/crates/node/runtime/src/peer/space_join.rs:621`
+- 在 `cancelRequested` 为真时先执行 `cancelRemote`，结果非活动时直接返回该结果。`core/crates/node/runtime/src/peer/space_join.rs:1327`
+- 调用对端前以 `PairingDirection` 的 Either 重新校验与目标设备的配对。`core/crates/node/runtime/src/peer/space_join.rs:1333`
+- 已提交时调用 `joinStatus` 并传入请求 id，未提交时调用 `requestJoin` 并传入 `submissionValue` 的提交内容。`core/crates/node/runtime/src/peer/space_join.rs:1335`
+- 经 `callPeerSpace` 调用目标设备，并用 `remote.validate` 校验远端回复。`core/crates/node/runtime/src/peer/space_join.rs:1339`
+- 重读最新本地记录，本地状态已非活动、已请求取消或状态已变化时直接返回最新本地请求，不应用远端回复。`core/crates/node/runtime/src/peer/space_join.rs:1341`
+- 远端状态为 Approved 时要求附带成员收据，经 `adoptApprovedMembership` 采纳成员关系后把状态置为 Joined。`core/crates/node/runtime/src/peer/space_join.rs:1347`
+- 发布前把远端请求的 `canApprove` 置为 false。`core/crates/node/runtime/src/peer/space_join.rs:1350`
+- 经 `publishOutgoingResponse` 发布状态，发布结果为 Joined 时调用 `afterJoined`，其失败只记警告日志，不让刷新失败。`core/crates/node/runtime/src/peer/space_join.rs:1351`
+- 收据的 Space id 须等于目标 Space id，且本地设备与目标设备都是该 Space 成员。`core/crates/node/runtime/src/peer/space_join.rs:1364`
+- 采纳前经 `joinSnapshot` 重读当前目标快照，不用过时的批准快照，并校验目标 Space 仍包含申请人。`core/crates/node/runtime/src/peer/space_join.rs:1373`
+- 源 Space 于批准后新增成员时（`currentMembers` 不是 `approvedMembers` 的子集）拒绝采纳，要求提交新的合并请求。`core/crates/node/runtime/src/peer/space_join.rs:1381`
+- 采纳时导入设备画像与拓扑记录，应用控制操作后执行 `adopt` 采纳快照的 Space。`core/crates/node/runtime/src/peer/space_join.rs:1389`
+- `receive` 在分派前以 `PairingDirection` 的 Either 校验与对端的当前配对。`core/crates/node/runtime/src/peer/space_join.rs:744`
+- 入站待处理加入请求达到 64 个活动未过期请求时返回 Too many pending join requests 错误。`core/crates/node/runtime/src/peer/space_join.rs:901`
+- 同一申请人到同一目标已有活动加入请求时返回 An active join request already exists 错误。`core/crates/node/runtime/src/peer/space_join.rs:904`
 - `expire` 把目标 Space id 与当前 Space id 不符的 Pending 请求置为 Cancelled，把 `expiresAt` 已到的 Pending 请求置为 Expired。`core/crates/node/runtime/src/peer/space_join.rs:90`
 - `canReview` 要求节点未断开，且同时具备 `network.members.join` 与 `network.approval` 能力。`core/crates/node/runtime/src/peer/space_join.rs:167`
 - 当前评审员有能力且可达时保持指派并清空 `unavailableSince`，不在同等接近的对端之间来回切换。`core/crates/node/runtime/src/peer/space_join.rs:242`
@@ -166,13 +166,13 @@ date: 2026-11-11
 - 本地节点有评审能力时优先选本地节点，跳数为 0。`core/crates/node/runtime/src/peer/space_join.rs:251`
 - 评审员变更时 `assignmentVersion` 加一。`core/crates/node/runtime/src/peer/space_join.rs:270`
 - `reviewerHops` 等于所选节点的跳数加一。`core/crates/node/runtime/src/peer/space_join.rs:278`
-- 快照读取要求对端支持快照分页，否则返回 `SPACE_PROTOCOL_INCOMPATIBLE` 错误。`core/crates/node/runtime/src/peer/space_join.rs:1446`
+- 快照读取要求对端支持快照分页，否则返回 `SPACE_PROTOCOL_INCOMPATIBLE` 错误。`core/crates/node/runtime/src/peer/space_join.rs:1464`
 - 导出读取最多尝试 3 次（`0..3`）。`core/crates/node/runtime/src/peer/space_projection.rs:292`
 - 仅在导出变化（`SPACE_EXPORT_CHANGED`）时重读，否则返回当次结果。`core/crates/node/runtime/src/peer/space_projection.rs:306`
-- 取消发送后请求仍活动时调用 `refresh` 继续轮询。`core/crates/node/runtime/src/peer/space_join.rs:1429`
-- purgePeerRecords 删除该设备的 INBOUND、OUTBOUND 与 INBOX 三类加入记录。`core/crates/node/runtime/src/peer/space_join.rs:707`
-- `decide` 要求本设备具备评审能力，否则返回 This device cannot approve Space join requests 错误。`core/crates/node/runtime/src/peer/space_join.rs:1223`
-- 网关在本地评审员有能力且 `qrJoinConsent` 匹配当前 Space 且未过期时直接批准该加入请求。`core/crates/node/runtime/src/peer/space_join.rs:830`
+- 取消发送后请求仍活动时调用 `refresh` 继续轮询。`core/crates/node/runtime/src/peer/space_join.rs:1447`
+- purgePeerRecords 删除该设备的 INBOUND、OUTBOUND 与 INBOX 三类加入记录。`core/crates/node/runtime/src/peer/space_join.rs:710`
+- `decide` 要求本设备具备评审能力，否则返回 This device cannot approve Space join requests 错误。`core/crates/node/runtime/src/peer/space_join.rs:1241`
+- 网关在本地评审员有能力且 `qrJoinConsent` 匹配当前 Space 且未过期时直接批准该加入请求。`core/crates/node/runtime/src/peer/space_join.rs:844`
 
 ## 关键符号
 
@@ -189,7 +189,7 @@ date: 2026-11-11
 - `CoreLinkClient` — Link 客户端，入口为 `call`、`watchSnapshot`、`watch`、`openPush`。`core/crates/foundation/link/README.md:23`
 - `CoreLinkSharedClient` — 共享 Link 客户端，入口与 `CoreLinkClient` 相同。`core/crates/foundation/link/src/lib.rs:23`
 - `SessionSpaceClient` 的 `openPush` — 为输入流分配独立请求 ID，重校绑定的 Space 接入身份，再经同一已认证 Peer runtime 打开 Push。`core/crates/node/runtime/src/peer/space_client.rs:91`
-- `RoutedCoreRequest<T>` — 带 Space 路由元数据的请求，字段含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。`core/crates/node/runtime/src/NodeSpaceService.rs:804`
+- `RoutedCoreRequest<T>` — 带 Space 路由元数据的请求，字段含 `spaceId`、`originNodeId`、`targetNodeId`、`ttl`、`routeKind`、`payload`。`core/crates/node/runtime/src/NodeSpaceService.rs:808`
 - `FramedPeerConnection` — 五种 transport 共用的消息层。`core/crates/node/peer-link/src/transport/stream.rs:32`
 - `PAIRING_SERVICE_VERSION` — `PeerStateStore` 的持久化凭据格式版本，值为 1。`core/crates/node/runtime/src/HostRuntimePeerService.rs:6`
 - `LIFETIME_MS` — 加入请求的存活期常量，为 15 分钟。`core/crates/node/runtime/src/peer/space_join.rs:22`
@@ -198,23 +198,23 @@ date: 2026-11-11
 - `OUTBOUND` — 出站加入记录的运行时路径常量。`core/crates/node/runtime/src/peer/space_join.rs:18`
 - `INBOX` — 收件箱加入记录的运行时路径常量。`core/crates/node/runtime/src/peer/space_join.rs:18`
 - `RESULTS` — 结果加入记录的运行时路径常量。`core/crates/node/runtime/src/peer/space_join.rs:18`
-- `request` — 加入请求入口，先执行 `prepareRequest`，再执行 `refresh`。`core/crates/node/runtime/src/peer/space_join.rs:556`
-- `refresh` — 加入请求的轮询入口。`core/crates/node/runtime/src/peer/space_join.rs:1307`
-- `prepareRequest` — 加入请求准备入口，先校验当前配对。`core/crates/node/runtime/src/peer/space_join.rs:565`
-- `prepareSubmission` — 新建加入请求并保存到 OUTBOUND。`core/crates/node/runtime/src/peer/space_join.rs:615`
-- `prepareSubmission` — 持 `MUTATION` 锁重校配对与源 Space，复用已有活动出站请求。`core/crates/node/runtime/src/peer/space_join.rs:618`
-- `receive` — 网关侧接收加入命令的入口。`core/crates/node/runtime/src/peer/space_join.rs:745`
+- `request` — 加入请求入口，先执行 `prepareRequest`，再执行 `refresh`。`core/crates/node/runtime/src/peer/space_join.rs:559`
+- `refresh` — 加入请求的轮询入口。`core/crates/node/runtime/src/peer/space_join.rs:1325`
+- `prepareRequest` — 加入请求准备入口，先校验当前配对。`core/crates/node/runtime/src/peer/space_join.rs:568`
+- `prepareSubmission` — 新建加入请求并保存到 OUTBOUND。`core/crates/node/runtime/src/peer/space_join.rs:618`
+- `prepareSubmission` — 持 `MUTATION` 锁重校配对与源 Space，复用已有活动出站请求。`core/crates/node/runtime/src/peer/space_join.rs:621`
+- `receive` — 网关侧接收加入命令的入口。`core/crates/node/runtime/src/peer/space_join.rs:746`
 - `reconcile` — 加入记录的对账入口。`core/crates/node/runtime/src/peer/space_join.rs:314`
 - `expire` — Pending 请求的过期与取消处理。`core/crates/node/runtime/src/peer/space_join.rs:90`
 - `canReview` — 评审能力判定。`core/crates/node/runtime/src/peer/space_join.rs:167`
 - `assignReviewer` — 评审员指派。`core/crates/node/runtime/src/peer/space_join.rs:233`
 - `paired` — 任一方向当前配对的校验。`core/crates/node/runtime/src/peer/space_join.rs:173`
-- `joinSnapshot` — 读取对端 Space 快照。`core/crates/node/runtime/src/peer/space_join.rs:1439`
+- `joinSnapshot` — 读取对端 Space 快照。`core/crates/node/runtime/src/peer/space_join.rs:1457`
 - `callPeerSpace` — 在直接配对的对端上调用一个明确的 Space 方法。`core/crates/node/runtime/src/peer/space_projection.rs:314`
-- `adoptApprovedMembership` — 采纳已批准的成员关系。`core/crates/node/runtime/src/peer/space_join.rs:1329`
-- `cancel` — 取消加入请求。`core/crates/node/runtime/src/peer/space_join.rs:1416`
-- `purgeDevice` — 配对被遗忘时退役加入申请与评审状态。`core/crates/node/runtime/src/peer/space_join.rs:687`
-- `decide` — 评审员决策入口。`core/crates/node/runtime/src/peer/space_join.rs:1223`
+- `adoptApprovedMembership` — 采纳已批准的成员关系。`core/crates/node/runtime/src/peer/space_join.rs:1347`
+- `cancel` — 取消加入请求。`core/crates/node/runtime/src/peer/space_join.rs:1434`
+- `purgeDevice` — 配对被遗忘时退役加入申请与评审状态。`core/crates/node/runtime/src/peer/space_join.rs:690`
+- `decide` — 评审员决策入口。`core/crates/node/runtime/src/peer/space_join.rs:1241`
 
 ## 调用链
 
@@ -223,28 +223,28 @@ date: 2026-11-11
 3. 后台刷新：可用性工作线程在出站网络对端离线时经 `refreshDiscovery` 并行刷新 LAN、目录与 relay。`core/crates/node/runtime/src/peer/discovery.rs:205`
 4. 重连选址：reconnectionEndpoints 在已保存的非 Ice 端点之前尝试新发现的地址，非 Ice 已保存端点作为后备追加到末尾。`core/crates/node/runtime/src/peer/discovery.rs:329`
 5. 地址提交：握手认证成功后 saveAuthenticatedEndpoint 经 `updateOutboundEndpointLocked` 写回新端点与 transport。`core/crates/node/runtime/src/peer/discovery.rs:350`
-6. 发起加入：`request` 先执行 `prepareRequest`，再执行 `refresh`。`core/crates/node/runtime/src/peer/space_join.rs:556`
-7. 准备提交：`prepareRequest` 先以 `PairingDirection` 的 Either 校验与目标设备的当前配对。`core/crates/node/runtime/src/peer/space_join.rs:565`
-8. 新建记录：新建的 `SpaceJoinRequest` 状态为 Pending，`expiresAt` 为当前时间加 `LIFETIME_MS`，经 `saveRecord` 保存到 OUTBOUND。`core/crates/node/runtime/src/peer/space_join.rs:635``core/crates/node/runtime/src/peer/space_join.rs:641`
-9. 轮询入口：从 OUTBOUND 读取同意投影，状态非活动时直接返回本地请求。`core/crates/node/runtime/src/peer/space_join.rs:1307`
-10. 取消优先：在 `cancelRequested` 为真时先执行 `cancelRemote`，结果非活动时直接返回该结果。`core/crates/node/runtime/src/peer/space_join.rs:1309`
-11. 配对重校：调用对端前以 `PairingDirection` 的 Either 重新校验与目标设备的配对。`core/crates/node/runtime/src/peer/space_join.rs:1315`
-12. 提交或查状态：已提交时调用 `joinStatus` 并传入请求 id，未提交时调用 `requestJoin` 并传入 `submissionValue` 的提交内容。`core/crates/node/runtime/src/peer/space_join.rs:1317`
-13. 远端调用与校验：经 `callPeerSpace` 调用目标设备，并用 `remote.validate` 校验远端回复。`core/crates/node/runtime/src/peer/space_join.rs:1321`
-14. 本地优先：重读最新本地记录，本地状态已非活动、已请求取消或状态已变化时直接返回最新本地请求，不应用远端回复。`core/crates/node/runtime/src/peer/space_join.rs:1323`
-15. 批准采纳：远端状态为 Approved 时要求附带成员收据，经 `adoptApprovedMembership` 采纳成员关系后把状态置为 Joined。`core/crates/node/runtime/src/peer/space_join.rs:1329`
-16. 发布状态：经 `publishOutgoingResponse` 发布状态，发布结果为 Joined 时调用 `afterJoined`，其失败只记警告日志，不让刷新失败。`core/crates/node/runtime/src/peer/space_join.rs:1333`
-17. 网关接收：`receive` 接受 `requestJoin`、`cancelJoin` 与 `joinStatus` 三种方法。`core/crates/node/runtime/src/peer/space_join.rs:745`
+6. 发起加入：`request` 先执行 `prepareRequest`，再执行 `refresh`。`core/crates/node/runtime/src/peer/space_join.rs:559`
+7. 准备提交：`prepareRequest` 先以 `PairingDirection` 的 Either 校验与目标设备的当前配对。`core/crates/node/runtime/src/peer/space_join.rs:568`
+8. 新建记录：新建的 `SpaceJoinRequest` 状态为 Pending，`expiresAt` 为当前时间加 `LIFETIME_MS`，经 `saveRecord` 保存到 OUTBOUND。`core/crates/node/runtime/src/peer/space_join.rs:638``core/crates/node/runtime/src/peer/space_join.rs:639`
+9. 轮询入口：从 OUTBOUND 读取同意投影，状态非活动时直接返回本地请求。`core/crates/node/runtime/src/peer/space_join.rs:1325`
+10. 取消优先：在 `cancelRequested` 为真时先执行 `cancelRemote`，结果非活动时直接返回该结果。`core/crates/node/runtime/src/peer/space_join.rs:1327`
+11. 配对重校：调用对端前以 `PairingDirection` 的 Either 重新校验与目标设备的配对。`core/crates/node/runtime/src/peer/space_join.rs:1333`
+12. 提交或查状态：已提交时调用 `joinStatus` 并传入请求 id，未提交时调用 `requestJoin` 并传入 `submissionValue` 的提交内容。`core/crates/node/runtime/src/peer/space_join.rs:1335`
+13. 远端调用与校验：经 `callPeerSpace` 调用目标设备，并用 `remote.validate` 校验远端回复。`core/crates/node/runtime/src/peer/space_join.rs:1339`
+14. 本地优先：重读最新本地记录，本地状态已非活动、已请求取消或状态已变化时直接返回最新本地请求，不应用远端回复。`core/crates/node/runtime/src/peer/space_join.rs:1341`
+15. 批准采纳：远端状态为 Approved 时要求附带成员收据，经 `adoptApprovedMembership` 采纳成员关系后把状态置为 Joined。`core/crates/node/runtime/src/peer/space_join.rs:1347`
+16. 发布状态：经 `publishOutgoingResponse` 发布状态，发布结果为 Joined 时调用 `afterJoined`，其失败只记警告日志，不让刷新失败。`core/crates/node/runtime/src/peer/space_join.rs:1351`
+17. 网关接收：`receive` 接受 `requestJoin`、`cancelJoin` 与 `joinStatus` 三种方法。`core/crates/node/runtime/src/peer/space_join.rs:746`
 18. 网关对账：`reconcile` 依次执行 `expire`、`recoverCommittedApproval` 与 `assign`。`core/crates/node/runtime/src/peer/space_join.rs:314`
 19. 评审指派：当前评审员有能力且可达时保持指派并清空 `unavailableSince`。`core/crates/node/runtime/src/peer/space_join.rs:242`
-20. 评审决策：`decide` 要求本设备具备评审能力，否则返回 This device cannot approve Space join requests 错误。`core/crates/node/runtime/src/peer/space_join.rs:1223`
+20. 评审决策：`decide` 要求本设备具备评审能力，否则返回 This device cannot approve Space join requests 错误。`core/crates/node/runtime/src/peer/space_join.rs:1241`
 
 ## 来源
 
 - `docs/link-access-architecture.md`（26 行）
 - `core/crates/node/runtime/src/peer/discovery.rs`（357 行）
-- `core/crates/node/runtime/src/peer/space_join.rs`（1565 行）
-- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2617 行）
+- `core/crates/node/runtime/src/peer/space_join.rs`（1583 行）
+- `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2625 行）
 - `core/crates/node/runtime/src/PeerConnectionCode.rs`（242 行）
 - `core/crates/node/runtime/src/peer/availability.rs`（260 行）
 - `core/crates/node/runtime/src/peer/crypto.rs`（1052 行）

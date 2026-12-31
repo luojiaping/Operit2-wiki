@@ -54,7 +54,7 @@ Linux Host crate 依赖 `operit-host-api`（`hosts/linux/Cargo.toml:20`）。
 Linux Host crate 依赖 `operit-host-native-common`，并启用 `tcp`、`serial`、`fs`、`http`、`scheduler`、`storage`、`app-install` 特性（`hosts/linux/Cargo.toml:21`）。
 Linux Host crate 依赖 `operit-host-native-plugin-sdk-ipc`（`hosts/linux/Cargo.toml:22`）。
 Linux Host crate 依赖 `operit-host-native-terminal`（原 portable-pty 直接依赖已移除）（`hosts/linux/Cargo.toml:23`）。
-`libc` 与 `zbus` 只在 `target_os` 为 linux 时作为依赖引入（`hosts/linux/Cargo.toml:33`）。
+`libc` 与 `zbus` 只在 `target_os` 为 linux 时作为依赖引入（`hosts/linux/Cargo.toml:34`）。
 
 ### 与 Android/Windows 同名 tools 的对照口径
 
@@ -66,29 +66,29 @@ TTS 由 Linux 自有实现提供（`hosts/linux/src/lib.rs:51`）。
 ### 终端：只要 bash 的 PTY
 
 `LinuxTerminalHost` 是 `PtyHost<Linux>` 类型别名，Linux PTY 终端 Host 由共享 PTY 实现承接（`hosts/linux/src/tools/terminal/mod.rs:6`）。
-`Linux` 平台 `NAME` 为 linux，`TERMINAL` 为 native，`PRIMARY_TERMINAL_TYPE` 为 bash（原 PLATFORM 已由 `NAME` 承接）（`hosts/linux/src/tools/terminal/mod.rs:11`、`hosts/common/operit-host-native-terminal/src/lib.rs:26`）。
-`terminalInfo` 的 `types` 只含一项，`terminalType` 为 bash，描述为 Linux bash terminal（`hosts/common/operit-host-native-terminal/src/lib.rs:469`、`hosts/linux/src/tools/terminal/mod.rs:12`）。
-`normalizeTerminalType` 只接受 `PRIMARY_TERMINAL_TYPE`（`hosts/common/operit-host-native-terminal/src/lib.rs:399`、`hosts/common/operit-host-native-terminal/src/lib.rs:27`）。
-`requireNativeTerminal` 只接受 `TERMINAL` 这一种终端实现（`hosts/common/operit-host-native-terminal/src/lib.rs:1410`）。
-共享 `nativeBash` 构造 bash `--noprofile` `--norc` -i 子进程（原 linuxPtyCommand 已迁入共享终端）（`hosts/common/operit-host-native-terminal/src/lib.rs:127`、`hosts/common/operit-host-native-terminal/src/lib.rs:139`）。
-PTY 环境设置 `TERM` 为 xterm-256color、`COLORTERM` 为 truecolor、`LANG` 为 C.UTF-8、`PS1` 为 $PWD $ （`hosts/common/operit-host-native-terminal/src/lib.rs:1229`、`hosts/common/operit-host-native-terminal/src/lib.rs:1244`）。
-`PROMPT_COMMAND` 在每次提示时输出 base64 编码的工作目录与退出码（`hosts/common/operit-host-native-terminal/src/lib.rs:1252`）。
+`Linux` 平台 `NAME` 为 linux，`TERMINAL` 为 native，`PRIMARY_TERMINAL_TYPE` 为 bash（原 PLATFORM 已由 `NAME` 承接）（`hosts/linux/src/tools/terminal/mod.rs:11`、`hosts/common/operit-host-native-terminal/src/lib.rs:28`）。
+`terminalInfo` 的 `types` 只含一项，`terminalType` 为 bash，描述为 Linux bash terminal（`hosts/common/operit-host-native-terminal/src/lib.rs:528`、`hosts/linux/src/tools/terminal/mod.rs:12`）。
+`normalizeTerminalType` 只接受 `PRIMARY_TERMINAL_TYPE`（`hosts/common/operit-host-native-terminal/src/lib.rs:458`、`hosts/common/operit-host-native-terminal/src/lib.rs:29`）。
+`requireNativeTerminal` 只接受 `TERMINAL` 这一种终端实现（`hosts/common/operit-host-native-terminal/src/lib.rs:1527`）。
+共享 `nativeBash` 构造 bash `--noprofile` `--norc` -i 子进程（原 linuxPtyCommand 已迁入共享终端）（`hosts/common/operit-host-native-terminal/src/lib.rs:129`、`hosts/common/operit-host-native-terminal/src/lib.rs:141`）。
+PTY 环境设置 `TERM` 为 xterm-256color、`COLORTERM` 为 truecolor、`LANG` 为 C.UTF-8、`PS1` 为 $PWD $ （`hosts/common/operit-host-native-terminal/src/lib.rs:1346`、`hosts/common/operit-host-native-terminal/src/lib.rs:1361`）。
+`PROMPT_COMMAND` 在每次提示时输出 base64 编码的工作目录与退出码（`hosts/common/operit-host-native-terminal/src/lib.rs:1369`）。
 PTY 输出缓冲上限为 `Linux` 的 `OUTPUT_LIMIT`，1024 * 1024 字节（原 PTY_OUTPUT_LIMIT 已由 `OUTPUT_LIMIT` 承接）（`hosts/linux/src/tools/terminal/mod.rs:14`）。
-`timeoutMs` 为 0 时，PTY 输出缓冲超限从队首丢弃旧字节（`hosts/common/operit-host-native-terminal/src/lib.rs:946`）。
-新建会话等待初始提示最长 10000 毫秒（`hosts/common/operit-host-native-terminal/src/lib.rs:1164`）。
-同一个终端会话同一时间只允许一条命令在执行（`hosts/common/operit-host-native-terminal/src/lib.rs:875`）。
-命令超时时返回 exitCode -1 与 timedOut true，中断清理失败时会话关闭并移除但仍返回该超时结果（`hosts/common/operit-host-native-terminal/src/lib.rs:935`、`hosts/common/operit-host-native-terminal/src/lib.rs:1024`）。
-取消超时命令时写入 \x03（`hosts/common/operit-host-native-terminal/src/lib.rs:983`）。
+`timeoutMs` 为 0 时，PTY 输出缓冲超限从队首丢弃旧字节（`hosts/common/operit-host-native-terminal/src/lib.rs:1055`）。
+新建会话等待初始提示最长 10000 毫秒（`hosts/common/operit-host-native-terminal/src/lib.rs:1279`）。
+同一个终端会话同一时间只允许一条命令在执行（`hosts/common/operit-host-native-terminal/src/lib.rs:984`）。
+命令超时时返回 exitCode -1 与 timedOut true，中断清理失败时会话关闭并移除但仍返回该超时结果（`hosts/common/operit-host-native-terminal/src/lib.rs:1044`、`hosts/common/operit-host-native-terminal/src/lib.rs:1133`）。
+取消超时命令时写入 \x03（`hosts/common/operit-host-native-terminal/src/lib.rs:1092`）。
 取消超时命令后，共享的 `waitForTerminalEvent` 以 3000 毫秒为限等待中断就绪（`hosts/common/operit-host-native-scheduler/src/terminal_command.rs:51`）。
-`listSessions` 遍历全部 PTY 会话并刷新退出码（`hosts/common/operit-host-native-terminal/src/lib.rs:579`）。
-会话列表条目的 `sessionKind` 为 pty（`hosts/common/operit-host-native-terminal/src/lib.rs:592`）。
-新建终端会话默认尺寸为 24 行 80 列（`hosts/common/operit-host-native-terminal/src/lib.rs:606`）。
-`executorKey` 为空时默认取 default（`hosts/common/operit-host-native-terminal/src/lib.rs:679`）。
-隐藏会话名形如 `hidden:{executorLabel}`（`hosts/common/operit-host-native-terminal/src/lib.rs:815`）。
-`hiddenPtySessionId` 按 `executorKey` 复用已存在的隐藏会话（`hosts/common/operit-host-native-terminal/src/lib.rs:800`）。
-input 与 control 至少一个非空（`hosts/common/operit-host-native-terminal/src/lib.rs:711`）。
-`getSessionScreen` 返回会话当前屏幕内容与行列数（`hosts/common/operit-host-native-terminal/src/lib.rs:756`）。
-PTY 提示标记前缀为 \x1b]133;OperitPrompt=（`hosts/common/operit-host-native-terminal/src/lib.rs:24`）。
+`listSessions` 遍历全部 PTY 会话并刷新退出码（`hosts/common/operit-host-native-terminal/src/lib.rs:657`）。
+会话列表条目的 `sessionKind` 为 pty（`hosts/common/operit-host-native-terminal/src/lib.rs:670`）。
+新建终端会话默认尺寸为 24 行 80 列（`hosts/common/operit-host-native-terminal/src/lib.rs:684`）。
+`executorKey` 为空时默认取 default（`hosts/common/operit-host-native-terminal/src/lib.rs:757`）。
+隐藏会话名形如 `hidden:{executorLabel}`（`hosts/common/operit-host-native-terminal/src/lib.rs:924`）。
+`hiddenPtySessionId` 按 `executorKey` 复用已存在的隐藏会话（`hosts/common/operit-host-native-terminal/src/lib.rs:909`）。
+input 与 control 至少一个非空（`hosts/common/operit-host-native-terminal/src/lib.rs:789`）。
+`getSessionScreen` 返回会话当前屏幕内容与行列数（`hosts/common/operit-host-native-terminal/src/lib.rs:834`）。
+PTY 提示标记前缀为 \x1b]133;OperitPrompt=（`hosts/common/operit-host-native-terminal/src/lib.rs:26`）。
 
 ### 文件系统：绝对路径与桌面工具
 
@@ -134,33 +134,33 @@ Host 密钥根目录优先取 XDG_STATE_HOME 下的 operit2/secrets（`hosts/lin
 ### 系统操作与包管理
 
 `LinuxSystemOperationHost` 是 Linux 系统操作 Host（`hosts/linux/src/tools/system/mod.rs:19`）。
-`applicationUpdateTarget` 仅当可执行文件所在目录含 `data/flutter_assets` 时返回 `LinuxTarGz` 包与 `Immediate` 安装时序，否则返回 `None`（`hosts/linux/src/tools/system/mod.rs:35`）。
-系统语言按 LC_ALL、LC_MESSAGES、LANG 的顺序取（`hosts/linux/src/tools/system/mod.rs:338`）。
-`getSystemLanguageCode` 委托给 `get_linux_system_language_code`（`hosts/linux/src/tools/system/mod.rs:42`）。
-通知发送调用 notify-send（`hosts/linux/src/tools/system/mod.rs:53`）。
-修改系统设置经 gsettings set 执行（`hosts/linux/src/tools/system/mod.rs:449`）。
-读取系统设置经 gsettings get 执行（`hosts/linux/src/tools/system/mod.rs:467`）。
-setting 须为 schema:key 形式（`hosts/linux/src/tools/system/mod.rs:498`）。
-`installApp` 要求安装时序为 Immediate（`hosts/linux/src/tools/system/mod.rs:92`）。
-`installApp` 把安装交给 `packages::install`（`hosts/linux/src/tools/system/mod.rs:93`）。
-`uninstallApp` 交给 `packages::uninstall`（`hosts/linux/src/tools/system/mod.rs:97`）。
-`listInstalledApps` 交给 `packages::list`（`hosts/linux/src/tools/system/mod.rs:101`）。
-`startApp` 交给 `packages::start`（`hosts/linux/src/tools/system/mod.rs:105`）。
-`stopApp` 交给 `packages::stop`（`hosts/linux/src/tools/system/mod.rs:109`）。
-通知查询调用 dunstctl history（`hosts/linux/src/tools/system/mod.rs:358`）。
-Linux 不提供历史前台使用时长（`hosts/linux/src/tools/system/mod.rs:523`）。
-高精度定位请求精度等级 8，否则请求 6（`hosts/linux/src/tools/system/mod.rs:534`）。
-定位结果的 `provider` 为 geoclue2（`hosts/linux/src/tools/system/mod.rs:590`）。
-定位不提供 civic 地址，city 与 province 为空（`hosts/linux/src/tools/system/mod.rs:594`）。
-设备 ID 取自 /etc/machine-id，系统名取自 /etc/os-release 的 PRETTY_NAME（`hosts/linux/src/tools/system/mod.rs:606`）。
-发行版名与内核版本拼进 `androidVersion` 字段（`hosts/linux/src/tools/system/mod.rs:637`）。
-`sdkVersion` 为 0，`screenDensity` 为 1.0（`hosts/linux/src/tools/system/mod.rs:638`）。
-无电池设备返回电池电量 -1 与未充电（`hosts/linux/src/tools/system/mod.rs:771`）。
-截图调用 gnome-screenshot -f（`hosts/linux/src/tools/system/mod.rs:178`）。
-`captureScreenshotTo` 把截图字节经选定的 VFS 能力写出并删除原生暂存文件（`hosts/linux/src/tools/system/mod.rs:141`）。
-文字识别调用 tesseract（`hosts/linux/src/tools/system/mod.rs:202`）。
-`recognizeText` 的 `imagePath` 参数改走 `FileSource`，经 `nativePath` 取原生路径（`hosts/linux/src/tools/system/mod.rs:155`）。
-tesseract 语言映射为 Latin 对 eng、Chinese 对 chi_sim、Japanese 对 jpn、Korean 对 kor（`hosts/linux/src/tools/system/mod.rs:296`）。
+`applicationUpdateTarget` 仅当可执行文件所在目录含 `data/flutter_assets` 时返回 `LinuxTarGz` 包与 `Immediate` 安装时序，否则返回 `None`（`hosts/linux/src/tools/system/mod.rs:37`）。
+系统语言按 LC_ALL、LC_MESSAGES、LANG 的顺序取（`hosts/linux/src/tools/system/mod.rs:340`）。
+`getSystemLanguageCode` 委托给 `get_linux_system_language_code`（`hosts/linux/src/tools/system/mod.rs:44`）。
+通知发送调用 notify-send（`hosts/linux/src/tools/system/mod.rs:55`）。
+修改系统设置经 gsettings set 执行（`hosts/linux/src/tools/system/mod.rs:451`）。
+读取系统设置经 gsettings get 执行（`hosts/linux/src/tools/system/mod.rs:469`）。
+setting 须为 schema:key 形式（`hosts/linux/src/tools/system/mod.rs:500`）。
+`installApp` 要求安装时序为 Immediate（`hosts/linux/src/tools/system/mod.rs:94`）。
+`installApp` 把安装交给 `packages::install`（`hosts/linux/src/tools/system/mod.rs:95`）。
+`uninstallApp` 交给 `packages::uninstall`（`hosts/linux/src/tools/system/mod.rs:99`）。
+`listInstalledApps` 交给 `packages::list`（`hosts/linux/src/tools/system/mod.rs:103`）。
+`startApp` 交给 `packages::start`（`hosts/linux/src/tools/system/mod.rs:107`）。
+`stopApp` 交给 `packages::stop`（`hosts/linux/src/tools/system/mod.rs:111`）。
+通知查询调用 dunstctl history（`hosts/linux/src/tools/system/mod.rs:360`）。
+Linux 不提供历史前台使用时长（`hosts/linux/src/tools/system/mod.rs:525`）。
+高精度定位请求精度等级 8，否则请求 6（`hosts/linux/src/tools/system/mod.rs:536`）。
+定位结果的 `provider` 为 geoclue2（`hosts/linux/src/tools/system/mod.rs:592`）。
+定位不提供 civic 地址，city 与 province 为空（`hosts/linux/src/tools/system/mod.rs:596`）。
+设备 ID 取自 /etc/machine-id，系统名取自 /etc/os-release 的 PRETTY_NAME（`hosts/linux/src/tools/system/mod.rs:608`）。
+发行版名与内核版本拼进 `androidVersion` 字段（`hosts/linux/src/tools/system/mod.rs:639`）。
+`sdkVersion` 为 0，`screenDensity` 为 1.0（`hosts/linux/src/tools/system/mod.rs:640`）。
+无电池设备返回电池电量 -1 与未充电（`hosts/linux/src/tools/system/mod.rs:773`）。
+截图调用 gnome-screenshot -f（`hosts/linux/src/tools/system/mod.rs:180`）。
+`captureScreenshotTo` 把截图字节经选定的 VFS 能力写出并删除原生暂存文件（`hosts/linux/src/tools/system/mod.rs:143`）。
+文字识别调用 tesseract（`hosts/linux/src/tools/system/mod.rs:204`）。
+`recognizeText` 的 `imagePath` 参数改走 `FileSource`，经 `nativePath` 取原生路径（`hosts/linux/src/tools/system/mod.rs:157`）。
+tesseract 语言映射为 Latin 对 eng、Chinese 对 chi_sim、Japanese 对 jpn、Korean 对 kor（`hosts/linux/src/tools/system/mod.rs:298`）。
 
 ### 包管理：desktop 文件即应用
 
@@ -283,10 +283,10 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 - `LinuxBrowserAutomationHost` — Linux 浏览器自动化 Host（`hosts/linux/src/tools/browser/mod.rs:39`）
 - `NativeLocalInferenceHost` — 本地推理 Host（`hosts/linux/src/lib.rs:77`）
 - `LinuxUiAutomationHost` — UI 自动化 Host（`hosts/linux/src/lib.rs:78`）
-- `captureScreenshotTo` — 截图字节经 VFS 能力写出（`hosts/linux/src/tools/system/mod.rs:141`）
+- `captureScreenshotTo` — 截图字节经 VFS 能力写出（`hosts/linux/src/tools/system/mod.rs:143`）
 - `synthesizeSpeechBytes` — 导出合成音频字节（`hosts/linux/src/tools/tts/mod.rs:201`）
 - `OUTPUT_LIMIT` — Linux PTY 输出缓冲上限，1024 * 1024 字节（`hosts/linux/src/tools/terminal/mod.rs:14`）
-- `PTY_PROMPT_MARKER_PREFIX` — PTY 提示标记前缀（`hosts/common/operit-host-native-terminal/src/lib.rs:24`）
+- `PTY_PROMPT_MARKER_PREFIX` — PTY 提示标记前缀（`hosts/common/operit-host-native-terminal/src/lib.rs:26`）
 - `validateSecretKey` — 校验 Host 密钥 key，只允许字母数字与 . _ -（`hosts/linux/src/tools/storage/mod.rs:197`）
 - `bluez_connection` — 建立 BlueZ 系统总线连接（`hosts/linux/src/tools/bluetooth/mod.rs:897`）
 - `rfcomm_channel` — 解析 RFCOMM 通道号（`hosts/linux/src/tools/bluetooth/mod.rs:802`）
@@ -295,16 +295,16 @@ daemon 能力的实现细节见 [[host-common|Host 公共实现]]（`hosts/linux
 
 ### 终端执行一条命令
 
-1. `createOrGetSession` 新建或复用 bash 会话（`hosts/common/operit-host-native-terminal/src/lib.rs:601`）
-2. 同一会话同一时间只允许一条命令在执行（`hosts/common/operit-host-native-terminal/src/lib.rs:875`）
-3. 新建会话等待初始提示最长 10000 毫秒（`hosts/common/operit-host-native-terminal/src/lib.rs:1164`）
-4. 命令超时时返回 exitCode -1 与 timedOut true（`hosts/common/operit-host-native-terminal/src/lib.rs:935`）
-5. 取消超时命令时写入 \x03（`hosts/common/operit-host-native-terminal/src/lib.rs:983`）
-6. `timeoutMs` 为 0 时，PTY 输出缓冲超限从队首丢弃旧字节（`hosts/common/operit-host-native-terminal/src/lib.rs:946`）
+1. `createOrGetSession` 新建或复用 bash 会话（`hosts/common/operit-host-native-terminal/src/lib.rs:679`）
+2. 同一会话同一时间只允许一条命令在执行（`hosts/common/operit-host-native-terminal/src/lib.rs:984`）
+3. 新建会话等待初始提示最长 10000 毫秒（`hosts/common/operit-host-native-terminal/src/lib.rs:1279`）
+4. 命令超时时返回 exitCode -1 与 timedOut true（`hosts/common/operit-host-native-terminal/src/lib.rs:1044`）
+5. 取消超时命令时写入 \x03（`hosts/common/operit-host-native-terminal/src/lib.rs:1092`）
+6. `timeoutMs` 为 0 时，PTY 输出缓冲超限从队首丢弃旧字节（`hosts/common/operit-host-native-terminal/src/lib.rs:1055`）
 
 ### 安装一个应用
 
-1. `installApp` 要求安装时序为 Immediate（`hosts/linux/src/tools/system/mod.rs:92`）
+1. `installApp` 要求安装时序为 Immediate（`hosts/linux/src/tools/system/mod.rs:94`）
 2. `install` 先尝试 `AppInstaller::installPortableApp` 安装便携包（`hosts/linux/src/tools/system/packages.rs:219`）
 3. install 接受 .deb、.rpm、.flatpakref、.flatpak、.snap，用 xdg-open 打开系统安装器（`hosts/linux/src/tools/system/packages.rs:237`）
 4. 打开系统安装器后报告 `installState` 为 `InstallerOpened`（`hosts/linux/src/tools/system/packages.rs:245`）
