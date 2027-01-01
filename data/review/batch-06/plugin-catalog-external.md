@@ -58,7 +58,7 @@ subagents 工具子包的默认启用声明位于 src/tools.ts 的 METADATA 中�
 | qqbot | com.operit.qqbot_bundle | 1.5.2 | `plugins/packages/external/qqbot/manifest.json:3` |
 | sidebar_bing_action | com.operit.sidebar_bing_action | 0.1.1 | `plugins/packages/external/sidebar_bing_action/manifest.json:3` |
 | sidebar_model_sites | com.operit.sidebar_model_sites | 0.1.1 | `plugins/packages/external/sidebar_model_sites/manifest.json:3` |
-| subagents | com.operit.subagents | 0.1.8 | `plugins/packages/external/subagents/manifest.json:3` |
+| subagents | com.operit.subagents | 0.1.9 | `plugins/packages/external/subagents/manifest.json:3` |
 | template_try | com.operit.template_try_bundle | 0.1.1 | `plugins/packages/external/template_try/manifest.json:3` |
 | waifu | com.operit.waifu | 1.2.0 | `plugins/packages/external/waifu/manifest.json:3` |
 | wechat | com.operit.wechat_bot | 1.2.2 | `plugins/packages/external/wechat/manifest.json:3` |
@@ -121,7 +121,7 @@ qqbot 以 optional_requires 依赖 com.operit.waifu 1.0.0 与 com.operit.charact
 ### subagents 的启用与限制
 
 子代理由 AI 通过 spawn_agent 工具创建，面板不提供用户手动创建入口（`plugins/packages/external/subagents/README.md:9`）。
-子代理并发上限可设为 1–64，默认 64，新建、后续轮次和嵌套子代理共享这个限制（`plugins/packages/external/subagents/README.md:28`）。
+子代理并发上限可设为 1–1000，默认 64，新建、后续轮次和嵌套子代理共享这个限制（`plugins/packages/external/subagents/README.md:28`）。
 wait_agent 的 timeout_ms 取值 1..30000，默认 30000（`plugins/packages/external/subagents/src/tools.ts:30`）。
 send_input 的 interrupt 默认 false（`plugins/packages/external/subagents/src/tools.ts:39`）。
 插件主运行时重启会丢失正在执行轮次的观察句柄，这类记录标记为 interrupted，不伪造完成回执（`plugins/packages/external/subagents/README.md:52`）。

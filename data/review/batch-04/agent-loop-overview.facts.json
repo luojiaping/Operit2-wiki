@@ -125,11 +125,11 @@
   },
   {
     "fact": "路由变更测试断言：执行中的会话拒绝切换，`beforeChangeRoute` 返回含 Conversation is executing 的错误",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4148"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4143"
   },
   {
     "fact": "路由变更测试断言：路由变更本身不总结、不改写会话，且切换后该会话无待处理总结任务（`summaryTaskForChat` 为空）",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4197"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4192"
   },
   {
     "fact": "`insertSummary` 只在用户或 AI 消息处插入总结",
@@ -137,11 +137,11 @@
   },
   {
     "fact": "insertSummary 用 `summarizeMemory` 生成总结",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1305"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1298"
   },
   {
     "fact": "insertSummary 生成有效总结后经 `addSummaryMessage` 插入到选定位置",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1318"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1311"
   },
   {
     "fact": "`compactChat` 手动把当前会话压缩为检查点，不论阈值",
@@ -509,23 +509,23 @@
   },
   {
     "fact": "`prepareSummaryForSend` 在发送前启动快照压缩且不延迟发送",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:863"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:856"
   },
   {
     "fact": "快照压缩只在发送前检查开启且该会话无进行中总结任务时启动（`checkBeforeSend`、`summaryTaskForChat`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:886"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:879"
   },
   {
     "fact": "发送前检查用 `shouldGenerateSummary` 判断 `contextWindowSize` 取的当前窗口（实时值优先、持久化值回退）是否达到阈值",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:902"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:895"
   },
   {
     "fact": "达到阈值时以后台任务启动总结（`launchSummary`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:909"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:902"
   },
   {
     "fact": "回复完成后按每位参与者的配置阈值复查是否需要总结（`checkSummaryAfterReply`）",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:934"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:927"
   },
   {
     "fact": "`sendRoutedContinuation` 直接调用消息处理委托发送续发，不先做总结检查",

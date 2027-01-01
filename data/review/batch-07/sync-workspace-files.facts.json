@@ -301,7 +301,7 @@
  },
  {
   "fact": "产出目录绑定保存在 `runtime/data/chat_output_bindings/<chatId>.json`，随 Space 同步",
-  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:647"
+  "ref": "core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:645"
  },
  {
   "fact": "产出目录名采用首次父对话创建时间格式化为 `%Y-%m-%d_%H-%M-%S-%3f`（YYYY-MM-DD_HH-mm-ss-SSS），绑定保存后不按当天重算",
@@ -313,7 +313,7 @@
  },
  {
   "fact": "提升子对话、删除父对话、切换工作区不会改变已有产出目录",
-  "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1067"
+  "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1083"
  },
  {
   "fact": "创建时间相同允许共用同一产出目录",

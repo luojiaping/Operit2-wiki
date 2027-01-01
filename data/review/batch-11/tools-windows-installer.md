@@ -13,7 +13,7 @@ date: 2026-11-11
 - MSI 安装版的完整卸载界面提供勾选“同时永久删除本机用户数据”的选项，查看实际数据目录并确认后才会执行数据清理。`tools/release/windows-installer/README-Windows.txt:65`
 - Windows 设置和开始菜单的卸载入口都会打开 Operit2 卸载确认界面。`tools/release/windows-installer/README-Windows.txt:67`
 - 压缩包版运行 Operit2DataCleanup.exe，查看实际目录，确认后永久清理本机用户数据。`tools/release/windows-installer/README-Windows.txt:73`
-- MSI 安装版的完整卸载界面使用 UserDataCleanup 生成清理计划。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:95`
+- MSI 安装版的完整卸载界面使用 UserDataCleanup 生成清理计划。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:119`
 - 压缩包版的独立清理工具以当前程序所在目录构造 UserDataCleanup。`tools/release/windows-installer/cleanup/Program.cs:58`
 - 本页只覆盖 Windows 平台。`tools/release/windows-installer/README-Windows.txt:1`
 
@@ -22,7 +22,7 @@ date: 2026-11-11
 - `UserDataCleanup` — 解析启动配置、生成并校验清理计划、执行删除与凭据清理的类。`tools/release/windows-installer/shared/UserDataCleanup.cs:30`
 - `CleanupPlan` — 清理计划，包含 Directories、BootstrapPath、BootstrapContent 三个属性。`tools/release/windows-installer/shared/UserDataCleanup.cs:16`
 - `CleanupWindow` — 独立清理工具窗口。`tools/release/windows-installer/cleanup/Program.cs:20`
-- `SetupWindow` — MSI 内嵌安装、修复与卸载界面。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:12`
+- `SetupWindow` — MSI 内嵌安装、修复与卸载界面。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:16`
 - `MsiContractTests.Verify` — 检查已编译 MSI 的条件与顺序，不安装也不执行自定义操作。`tools/release/windows-installer/tests/MsiContractTests.cs:8`
 - `build_windows_msi` — 打包流程的入口函数，接受发布目录与目标路径。`tools/build_scripts/build_windows_msi.py:131`
 - MSI 安装的界面入口为 Package.wxs 声明的 EmbeddedUI。`tools/release/windows-installer/Package.wxs:88`
@@ -49,10 +49,10 @@ date: 2026-11-11
 - 无人值守 MSI 请使用当前用户身份执行，关闭所有 Operit2 进程，并在运行前备份自定义目录。`tools/release/windows-installer/README-Windows.txt:99`
 - 自动升级、同版本覆盖安装、修复均不会清理用户数据。`tools/release/windows-installer/README-Windows.txt:100`
 
-- DeleteData 属性在 Operation 为 Remove 且 DeleteUserData 复选框勾选时为真。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:25`
-- DeleteUserData 与 CleanupDetailsButton 只在 removing 时可见。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:64`
-- 卸载成功且勾选删除数据时，结果文案为本机用户数据和 Operit2 凭据已删除，其他设备与云端的数据未被修改。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:324`
-- 卸载成功且未勾选删除数据时，结果文案为聊天记录和个人设置已保留。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:307`
+- DeleteData 属性在 Operation 为 Remove 且 DeleteUserData 复选框勾选时为真。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:116`
+- DeleteUserData 与 CleanupDetailsButton 只在 removing 时可见。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:67`
+- 卸载成功且勾选删除数据时，结果文案为本机用户数据和 Operit2 凭据已删除，其他设备与云端的数据未被修改。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:512`
+- 卸载成功且未勾选删除数据时，结果文案为聊天记录和个人设置已保留。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:512`
 - OperitPrepareRemoval 在 InstallInitialize 之前执行，条件为 Installed AND REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE。`tools/release/windows-installer/Package.wxs:48`
 - OperitFinishRemoval 在 InstallFinalize 之后执行，条件为 Installed AND REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE。`tools/release/windows-installer/Package.wxs:50`
 - OperitRegisterShellEntries 在 OperitFinishRemoval 之后执行，条件为 NOT REMOVE~="ALL"。`tools/release/windows-installer/Package.wxs:52`
@@ -63,7 +63,7 @@ date: 2026-11-11
 
 - 安装失败页直接显示问题、错误码与下一步做法，原始错误与完整排查说明放在可展开的技术详情中；点击复制错误信息可复制完整诊断。`tools/release/windows-installer/README-Windows.txt:4`
 - 点击开始安装、更新、修复或卸载后，安装器在检查和替换文件前通过 Windows Restart Manager 自动退出此安装位置的 Operit2，不按进程名关闭其他目录的副本。`tools/release/windows-installer/README-Windows.txt:12`
-- 安装失败时 ShowFailure 立即显示错误并展开诊断详情。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:223`
+- 安装失败时 ShowFailure 立即显示错误并展开诊断详情。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:418`
 
 ### 清理范围：六处位置
 
@@ -98,7 +98,7 @@ date: 2026-11-11
 - 删除不跟随链接目录递归，删除文件前清除文件的 ReadOnly 属性。`tools/release/windows-installer/shared/UserDataCleanup.cs:213`
 - DeleteData 删除前弹出确认框，文案为永久删除列出的所有本机数据，此操作无法撤销。`tools/release/windows-installer/cleanup/Program.cs:81`
 - 清理失败时界面显示清理未全部完成，已删除的数据无法恢复，并再次列出计划范围。`tools/release/windows-installer/cleanup/Program.cs:97`
-- 生成清理计划后直接用 Describe 弹出确认框确认永久删除本机用户数据。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:96`
+- 生成清理计划后直接用 Describe 弹出确认框确认永久删除本机用户数据。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:121`
 - 数据目录配置已改变时抛 InvalidOperationException，要求重新打开清理界面并确认。`tools/release/windows-installer/shared/UserDataCleanup.cs:106`
 - 确认复选框文案为已备份需要的数据，并理解这会影响本机所有 Operit2 副本。`tools/release/windows-installer/cleanup/Program.cs:49`
 - ConsentChanged 仅在清理计划存在、确认复选框勾选且未运行时启用删除按钮。`tools/release/windows-installer/cleanup/Program.cs:76`
@@ -175,7 +175,7 @@ date: 2026-11-11
 - 清理根目录不存在但被文件占用时抛 IOException。`tools/release/windows-installer/shared/UserDataCleanup.cs:112`
 - 目录经过链接、指向受保护位置、配置损坏或文件被占用时会明确报错。`tools/release/windows-installer/README-Windows.txt:88`
 - PreventClosingWhileRunning 在清理运行时取消关闭。`tools/release/windows-installer/cleanup/Program.cs:106`
-- BeginFinalization 把 finalizing 置真并禁用取消按钮与关闭按钮。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:163`
+- BeginFinalization 把 finalizing 置真并禁用取消按钮与关闭按钮。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:194`
 
 ### 程序入口与快捷方式：只删属于本副本的入口
 
@@ -212,14 +212,14 @@ date: 2026-11-11
 - `Program.Main` — 以 STAThread 启动 WPF Application 并运行 CleanupWindow。`tools/release/windows-installer/cleanup/Program.cs:13`
 - `CleanupWindow` — 独立清理工具窗口。`tools/release/windows-installer/cleanup/Program.cs:20`
 - CleanupWindow 的 `DeleteData` — 删除前弹出确认框，在后台任务中调用 cleanup.DeleteData(plan)。`tools/release/windows-installer/cleanup/Program.cs:79`
-- `SetupWindow` — MSI 内嵌安装、修复与卸载界面。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:12`
+- `SetupWindow` — MSI 内嵌安装、修复与卸载界面。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:16`
 - `SetupOperation` — 枚举包含 Install、Update、Repair、Remove 四个值。`tools/release/windows-installer/shared/SetupOperation.cs:7`
 - SetupOperationSelection 的 `Resolve` — removing 为 Remove，已安装更新版本时抛错，包版本更新为 Update，相同为 Repair。`tools/release/windows-installer/shared/SetupOperation.cs:15`
 - 未安装任何版本时 Resolve 返回 `Install`。`tools/release/windows-installer/shared/SetupOperation.cs:21`
-- SetupWindow 的 `DeleteData` — 在 Operation 为 Remove 且 DeleteUserData 复选框勾选时为真的属性。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:25`
-- SetupWindow 的 `ShowCleanupDetails` — 用 CreatePlan 与 Describe 显示清理范围，不修改或删除任何数据。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:144`
-- SetupWindow 的 `BeginFinalization` — 把 finalizing 置真并禁用取消按钮与关闭按钮。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:163`
-- SetupWindow 的 `Complete` — 在 MSI 事务结束后显示成功、取消或错误结果。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:307`
+- SetupWindow 的 `DeleteData` — 在 Operation 为 Remove 且 DeleteUserData 复选框勾选时为真的属性。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:32`
+- SetupWindow 的 `ShowCleanupDetails` — 用 CreatePlan 与 Describe 显示清理范围，不修改或删除任何数据。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:175`
+- SetupWindow 的 `BeginFinalization` — 把 finalizing 置真并禁用取消按钮与关闭按钮。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:194`
+- SetupWindow 的 `Complete` — 在 MSI 事务结束后显示成功、取消或错误结果。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:493`
 - `MsiContractTests.Verify` — 检查已编译 MSI 的条件与顺序，不安装也不执行自定义操作。`tools/release/windows-installer/tests/MsiContractTests.cs:8`
 - `ReadAction` — 从 InstallExecuteSequence 读取指定动作的 Condition 与 Sequence。`tools/release/windows-installer/tests/MsiContractTests.cs:80`
 - `Evaluate` — 在未执行安装的 Windows Installer 会话中求值生命周期场景的条件。`tools/release/windows-installer/tests/MsiContractTests.cs:98`
@@ -235,9 +235,9 @@ date: 2026-11-11
 
 ## 调用链
 
-1. MSI 安装版卸载：用户在完整卸载界面勾选删除用户数据，DeleteData 属性为真。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:25`
-2. MSI 安装版卸载：勾选删除数据时，安装窗口以 InstallFolder 创建 UserDataCleanup 并调用 CreatePlan 生成 DataCleanupPlan。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:95`
-3. MSI 安装版卸载：生成清理计划后直接用 Describe 弹出确认框确认永久删除本机用户数据。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:96`
+1. MSI 安装版卸载：用户在完整卸载界面勾选删除用户数据，DeleteData 属性为真。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:116`
+2. MSI 安装版卸载：勾选删除数据时，安装窗口以 InstallFolder 创建 UserDataCleanup 并调用 CreatePlan 生成 DataCleanupPlan。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:119`
+3. MSI 安装版卸载：生成清理计划后直接用 Describe 弹出确认框确认永久删除本机用户数据。`tools/release/windows-installer/ui/SetupWindow.xaml.cs:121`
 4. MSI 安装版卸载：Package.wxs 把 OperitPrepareRemoval 排在 InstallInitialize 之前。`tools/release/windows-installer/Package.wxs:48`
 5. MSI 安装版卸载：Package.wxs 把 OperitFinishRemoval 排在 InstallFinalize 之后。`tools/release/windows-installer/Package.wxs:50`
 6. MSI 安装版卸载：OperitRegisterShellEntries 在 OperitFinishRemoval 之后执行，条件为 NOT REMOVE~="ALL"。`tools/release/windows-installer/Package.wxs:52`
@@ -269,6 +269,6 @@ date: 2026-11-11
 - “不依赖 Flutter、Rust DLL 或 MSI”是 README-Windows.txt 的声明，核验范围为本页 8 个来源文件。`tools/release/windows-installer/README-Windows.txt:76`
 - Program.cs 的 using 块只含 System、System.IO、System.Threading.Tasks、System.Windows 与 System.Windows.Controls。`tools/release/windows-installer/cleanup/Program.cs:3`
 - UserDataCleanup.cs 的 using 块只含 System 系列命名空间与 Microsoft.Win32。`tools/release/windows-installer/shared/UserDataCleanup.cs:5`
-- 基线：AAswordman/Operit2 @ d03ce20，8 个来源文件共 1439 行。
+- 基线：AAswordman/Operit2 @ 75e46dd，8 个来源文件共 1613 行。
 - README-Windows.txt 新增的安装排错章节（错误码 2502/2503、1603 等）未立事实，留待后续补充。
 - build_windows_msi.py 新增的 DEBUG_ASSET_FILES 调试资产拒绝由 tools-build-scripts 页覆盖，本页未立事实。

@@ -14,7 +14,7 @@ Binding 是一条记录：一个不透明的业务 key 对应的下一次路由�
 
 Binding 由 `key`、`nodeId`、`generation` 三个字段组成。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:20`
 
-Binding 层不知道 `key` 是否来自聊天、任务或其他业务对象；聊天路由直接使用现有 `chatId` 作为 `key`。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2217` `core/crates/runtime/application/src/services/ChatServiceCore.rs:1002`
+Binding 层不知道 `key` 是否来自聊天、任务或其他业务对象；聊天路由直接使用现有 `chatId` 作为 `key`。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2246` `core/crates/runtime/application/src/services/ChatServiceCore.rs:1002`
 
 Binding 不表示业务数据位于目标节点。`docs/core-node-space-binding-architecture.md:11`
 
@@ -52,7 +52,7 @@ Binding 是 [[arch-corenode|CoreNode]] 与 [[arch-space|Space]] 之间的执行�
 
 ### key 的含义
 
-Binding 的 `key` 是业务方法声明的不透明 key，Binding 层不解释它的业务含义。聊天路由直接使用现有 `chatId` 作为 `key`，但该含义只存在于 Chat 业务代码和方法注解中。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2217` `core/crates/runtime/application/src/services/ChatServiceCore.rs:1002`
+Binding 的 `key` 是业务方法声明的不透明 key，Binding 层不解释它的业务含义。聊天路由直接使用现有 `chatId` 作为 `key`，但该含义只存在于 Chat 业务代码和方法注解中。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2246` `core/crates/runtime/application/src/services/ChatServiceCore.rs:1002`
 
 Agent 在当前工具调用上下文中已经拥有 `chatId`，因此切换工具只需要目标设备引用 `node_id`。`core/crates/runtime/application/src/services/ChatServiceCore.rs:1002` `core/crates/tool/services/src/tools/ToolRegistration.rs:224`
 
@@ -60,7 +60,7 @@ Binding 不表示业务数据位于目标节点；Agent、聊天、消息、记�
 
 ### generation 单调递增
 
-创建可执行聊天时，Chat 仓库为新聊天单独写入以 chatId 为 key 的初始 Binding。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2224`
+创建可执行聊天时，Chat 仓库为新聊天单独写入以 chatId 为 key 的初始 Binding。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2253`
 
 实际切换到不同目标并提交成功时，新记录的 `generation` 为当前记录的 `generation` 经 `checked_add(1)` 递增；溢出时返回 `Binding generation overflow` 错误，不提交新记录。`core/crates/persistence/store/src/CoreNodeBindingStore.rs:151`
 
@@ -114,7 +114,7 @@ link-access-architecture.md 要求指定设备不可达时不能把请求改成�
 
 执行代次区分先后执行：旧执行者观察到代次变化后不能再发起下一轮，目标不能重复执行已完成代次；本机同一聊天同时只允许一个执行 lease，只有当前执行节点能够提交 Agent 发起的切换。`docs/core-node-space-binding-architecture.md:27` `core/crates/persistence/store/src/ChatExecutionLease.rs:59`
 
-assistant 消息段、结构化 parts、chat metadata 与同步操作在同一个 SQLite 事务内提交，消息记录带 `completedExecutionGeneration`；Binding Store 只处理不透明 key，不读取 Chat 类型或表。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1481` `core/crates/foundation/model/src/ChatMessage.rs:35`
+assistant 消息段、结构化 parts、chat metadata 与同步操作在同一个 SQLite 事务内提交，消息记录带 `completedExecutionGeneration`；Binding Store 只处理不透明 key，不读取 Chat 类型或表。`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1542` `core/crates/foundation/model/src/ChatMessage.rs:35`
 
 ### 哪些请求走 Binding 路由
 
@@ -214,14 +214,14 @@ upsert 操作的 `payload` 中 `binding.key` 必须与 `entityId` 一致。`core
 - `docs/link-access-architecture.md`（26 行，100% 已读）
 - `core/crates/persistence/store/src/CoreNodeBindingStore.rs`（414 行，100% 已读）
 - `core/crates/persistence/store/src/SyncOperationStore.rs`（2949 行；`SyncOperationOrder` :357 已读）
-- `core/crates/persistence/store/src/repository/ChatHistoryManager.rs`（2294 行；`createBinding` :2217、`deleteChatHistory` :1639 已读）
-- `core/crates/persistence/store/src/sync/SqlChatSyncStore.rs`（1782 行；`commitAssistantMessageSegment` :299 已读）
+- `core/crates/persistence/store/src/repository/ChatHistoryManager.rs`（2323 行；`createBinding` :2246、`deleteChatHistory` :1668 已读）
+- `core/crates/persistence/store/src/sync/SqlChatSyncStore.rs`（1826 行；`commitAssistantMessageSegment` :299 已读）
 - `core/crates/persistence/store/src/ChatExecutionLease.rs`（244 行；`admit` :59 已读）
 - `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1630 行；交接路径节选已读：`changeRoute` :1151、`prepareRouteMetadata` :1311、`installRouteBindingOnTarget` :1368）
 - `core/crates/node/runtime/src/CoreNodeRouter.rs`（6217 行；`BindingRouteStatus` :45、`routeNodeId` :439、`effectiveBinding` :462、`coreNodeRouteState` :1673 已读）
 - `core/crates/node/route-macros/src/lib.rs`（1035 行；`operit_core_route` :101 已读）
 - `core/crates/node/runtime/build.rs`（709 行；路由注解扫描 :10 已读）
-- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4812 行；`resume` 注解 :1002、`resumeFromRouteContext` :1055、`beforeChangeRoute` :1124、`deleteChatHistory` :1665、`chatMessagesFlow` :2847 已读）
+- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4807 行；`resume` 注解 :1002、`resumeFromRouteContext` :1055、`beforeChangeRoute` :1124、`deleteChatHistory` :1665、`chatMessagesFlow` :2847 已读）
 - `core/crates/runtime/application/src/services/ChatModelBindingService.rs`（156 行；`beginExecution` :18 已读）
 - `core/crates/tool/services/src/runtime_support.rs`（884 行；`CoreRouteResumeContext` :27、`resolveNodeReference` :209 已读）
 - `core/crates/tool/services/src/tools/ToolRegistration.rs`（1739 行；`ListCoreNodes` :170、`SwitchCore` :217、`resolveSwitchCoreTarget` :1513 已读）

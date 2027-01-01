@@ -88,7 +88,7 @@ Flutter 切换身份时优先进程内切换到目标身份目录，平台不支
 
 `Binding` 只表达一句话：这个 `key` 对应的下一次路由执行由哪个 `CoreNode` 完成（`core/crates/node/runtime/src/CoreNodeRouter.rs:257`）。
 
-`Binding` 层不知道 `key` 是否来自聊天、任务或其他业务对象；聊天路由直接使用现有 `chatId` 作为 `key`（`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2216`）。
+`Binding` 层不知道 `key` 是否来自聊天、任务或其他业务对象；聊天路由直接使用现有 `chatId` 作为 `key`（`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2245`）。
 
 `Binding` 不表示业务数据位于目标节点；Agent、聊天、消息、记忆、工具结果、配置和 `Binding` 本身都由 Space 持久化同步服务复制到获准参与业务存储的成员（`docs/core-node-space-binding-architecture.md:11`）。
 
@@ -166,7 +166,7 @@ list_core_nodes 只读取本机 Space 成员视图与当前路由可达性（`co
 
 下列数据保持节点本地，不进入 `Space` 持久化同步：CoreNode 身份私钥、两两配对密钥和 session、HostManager 平台状态、本机监听地址、应用界面缩放、本机平台能力和临时交互句柄（`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:274`）。
 
-每个需要路由的业务 `key` 必须有一条 `Binding`；创建可执行聊天时，Chat 仓库单独写入以 `chatId` 为 key 的 Binding（`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2216`）。
+每个需要路由的业务 `key` 必须有一条 `Binding`；创建可执行聊天时，Chat 仓库单独写入以 `chatId` 为 key 的 Binding（`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2245`）。
 
 每次比较写入成功后 `generation` 单调递增，它同时标识目标节点即将执行的 continuation（`core/crates/persistence/store/src/CoreNodeBindingStore.rs:151`）。
 
@@ -216,7 +216,7 @@ Binding 不参与普通 watch 转发；持久化聊天界面优先观察本地�
 
 传输定向的 `CoreNode` 请求直接发往目标 `CoreNode`（`core/crates/node/runtime/src/CoreNodeRouter.rs:833`）。
 
-聊天历史读取、配置编辑和其他持久化数据操作在本地 Core 执行，由持续同步传播；只有模型执行、工具循环、取消当前执行、实时执行状态和每会话上下文修订流进入 Binding 路由（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1002` `core/crates/runtime/application/src/services/ChatServiceCore.rs:3228`）。
+聊天历史读取、配置编辑和其他持久化数据操作在本地 Core 执行，由持续同步传播；只有模型执行、工具循环、取消当前执行、实时执行状态和每会话上下文修订流进入 Binding 路由（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1002` `core/crates/runtime/application/src/services/ChatServiceCore.rs:3223`）。
 
 整段会话删除属于本地持久化操作，不要求存在 Binding，也不要求执行节点在线（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1665`）。
 
@@ -246,7 +246,7 @@ Agent 发起切换时，`Binding` 比较写入以当前 owner 为 expected；只
 
 assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目标节点不得重复执行相同或更高代次（`core/crates/foundation/model/src/ChatMessage.rs:35`）。
 
-正常完成时，业务变更与同步 payload 在同一个 SQL 事务内原子提交；执行门控按会话预留 generation（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:749`）。
+正常完成时，业务变更与同步 payload 在同一个 SQL 事务内原子提交；执行门控按会话预留 generation（`core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:750`）。
 
 `Binding` Store 以不透明 key 存取记录，不读取任何 Chat 类型或表（`core/crates/persistence/store/src/CoreNodeBindingStore.rs:18`）。
 
@@ -368,7 +368,7 @@ assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目�
 - core/crates/node/runtime/src/SpacePersistenceSyncService.rs（2519 行，同步门控核实）
 - core/crates/proxy/local/src/lib.rs（674 行）
 - core/crates/foundation/host-api/src/HostManager.rs（711 行）
-- core/crates/runtime/application/src/core/application/OperitApplication.rs（1810 行）
+- core/crates/runtime/application/src/core/application/OperitApplication.rs（1808 行）
 - core/crates/tool/services/src/tools/ToolRegistration.rs（1739 行，list_core_nodes 工具实现核实）
 - core/crates/persistence/store/src/CoreNodeBindingStore.rs（414 行，Binding 记录核实）
 - core/crates/foundation/link/src/protocol.rs（1295 行，RoutedCoreRequest 核实）

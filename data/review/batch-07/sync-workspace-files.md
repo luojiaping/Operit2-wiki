@@ -115,10 +115,10 @@ date: 2026-11-11
 - 独立空目录、文件权限和执行位不作为同步对象。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1208`
 - 同一文件的一组待处理状态只落盘最终胜者。`core/crates/runtime/application/src/core/application/SyncConsistency.rs:188`
 - 每个接收批次只按涉及的受管目录扫一次，应用整批操作后才推进同步时钟。`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1280`
-- 产出目录绑定保存在 `runtime/data/chat_output_bindings/<chatId>.json`，随 Space 同步。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:647`
+- 产出目录绑定保存在 `runtime/data/chat_output_bindings/<chatId>.json`，随 Space 同步。`core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:645`
 - 产出目录名采用首次父对话创建时间格式化为 `%Y-%m-%d_%H-%M-%S-%3f`（YYYY-MM-DD_HH-mm-ss-SSS），绑定保存后不按当天重算。`core/crates/persistence/store/src/ChatOutputStore.rs:84`
 - 子孙对话和消息分支继承已保存的产出目录绑定。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:646`
-- 提升子对话、删除父对话、切换工作区不会改变已有产出目录。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1067`
+- 提升子对话、删除父对话、切换工作区不会改变已有产出目录。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1083`
 - 创建时间相同允许共用同一产出目录。`core/crates/persistence/store/src/ChatOutputStore.rs:84`
 - 产出区域不会被当作用户绑定的工作区。`core/crates/persistence/store/src/repository/ChatHistoryManager.rs:662`
 - 聊天文件变更快照保存在对应工作区的 `.operit/backups/<聊天作用域>/`，`state.json` 记录最近编辑轮次的文件变更，`objects` 保存按内容哈希寻址的文件字节。`core/crates/runtime/application/src/ui/features/chat/webview/workspace/WorkspaceBackupManager.rs:19`
@@ -192,10 +192,10 @@ date: 2026-11-11
 
 - `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs`（1752 行）
 - `core/crates/persistence/store/src/FileSyncPolicy.rs`（305 行）
-- `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（806 行）
+- `core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs`（804 行）
 - `core/crates/foundation/util/src/FileUtils.rs`（233 行）
 - `core/crates/persistence/store/src/ChatOutputStore.rs`（170 行）
-- `core/crates/persistence/store/src/repository/ChatHistoryManager.rs`（2294 行）
+- `core/crates/persistence/store/src/repository/ChatHistoryManager.rs`（2323 行）
 - `core/crates/runtime/application/src/ui/features/chat/webview/workspace/WorkspaceBackupManager.rs`（1463 行）
 - `core/crates/foundation/vfs/src/MountRegistry.rs`（330 行）
 - `hosts/common/operit-host-native-storage/src/lib.rs`（2018 行）

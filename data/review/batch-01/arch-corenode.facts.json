@@ -141,7 +141,7 @@
   },
   {
     "fact": "每个需要路由的业务 key 必须有一条 Binding；创建可执行聊天时，Chat 仓库单独写入 Binding(chatId)。",
-    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2216"
+    "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:2245"
   },
   {
     "fact": "每次比较写入成功后 generation 单调递增，它同时标识目标节点即将执行的 continuation。",
@@ -365,7 +365,7 @@
   },
   {
     "fact": "正常完成时，业务变更与同步 payload 在同一个 SQL 事务内原子提交；执行门控按会话预留 generation。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:828"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:829"
   },
   {
     "fact": "Binding Store 不读取任何 Chat 类型或表。",

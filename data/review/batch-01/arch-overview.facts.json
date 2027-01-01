@@ -93,11 +93,11 @@
   },
   {
     "fact": "ModelConfigManager 的 preferenceStore 经 PreferencesDataStore::newWithStorage 打开 Space 偏好存储",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:185"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:227"
   },
   {
     "fact": "writeProvider 把完整 ProviderProfile 作为同步偏好值写入 provider_<id> 键",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2308"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2281"
   },
   {
     "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",

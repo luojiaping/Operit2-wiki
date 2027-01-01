@@ -261,15 +261,15 @@
 },
 {
 "fact": "ModelConfigManager 的模型配置 store 由 preferenceStore 创建",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:262"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:279"
 },
 {
 "fact": "preferenceStore 用 PreferencesDataStore::newWithStorage 打开偏好 store",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:181"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:223"
 },
 {
 "fact": "writeProvider 把整个 ProviderProfile 以 provider_<id> 为键写入同步偏好",
-"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2308"
+"ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2281"
 },
 {
 "fact": "ProviderProfile 包含 apiKey 与 apiKeyPool",
@@ -285,7 +285,7 @@
 },
 {
 "fact": "同步偏好 store 按存储路径生成 PreferencesSyncDescriptor",
-"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1941"
+"ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1943"
 },
 {
 "fact": "print_connection_qr 打印二维码与连接码",

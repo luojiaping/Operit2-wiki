@@ -33,7 +33,7 @@ ChatServiceCore 是 Runtime 域的聊天服务核心（见 [[core-runtime|Runtim
 - `beforeChangeRoute` — Binding 移动前检查执行归属（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1124`）
 - `afterChangeRoute` — 路由变更到达目标 Core 后恢复目标会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1140`）
 - `resumeFromRouteContext` — 用路由上下文恢复轮次（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1055`）
-- `sendRoutedContinuation` — 路由续发，不先做总结检查（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:564`）
+- `sendRoutedContinuation` — 路由续发，不先做总结检查（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:566`）
 - `generateLocalLlm` — 只在 Binding 归属节点做模型推理（`core/crates/runtime/application/src/services/ChatServiceCore.rs:612`）
 - `callToolPkgRoute` — 经 Binding 路由执行插件方法（`core/crates/runtime/application/src/services/ChatServiceCore.rs:651`）
 - cancelOperationForId — 先取消令牌再关流、调 cancelConversation（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:1074`）
@@ -94,7 +94,7 @@ switch_core 的实际 Binding 移动发生在当前模型轮次结束后，工�
 switch_core 调用成功时返回规范节点 id（`stringResultData`、`targetNodeId`）（`core/crates/tool/services/src/tools/ToolRegistration.rs:261`）。
 `beforeChangeRoute` 在 Binding 移动前检查执行归属，保留当前上下文（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1124`）。
 beforeChangeRoute 先申请执行租约（`beginChatExecution`）再释放它（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1131`）。
-路由变更测试断言：执行中的会话拒绝切换，`beforeChangeRoute` 返回含 Conversation is executing 的错误（`core/crates/runtime/application/src/services/ChatServiceCore.rs:4148`）。
+路由变更测试断言：执行中的会话拒绝切换，`beforeChangeRoute` 返回含 Conversation is executing 的错误（`core/crates/runtime/application/src/services/ChatServiceCore.rs:4143`）。
 `afterChangeRoute` 在路由变更到达目标 Core 后恢复目标会话（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1140`）。
 
 ### Binding 路由与模型工具循环的配合
@@ -116,13 +116,13 @@ beforeChangeRoute 先申请执行租约（`beginChatExecution`）再释放它（
 
 ### 切换与总结压缩
 
-路由变更测试断言：路由变更本身不总结、不改写会话，且切换后该会话无待处理总结任务（`summaryTaskForChat` 为空）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:4197`）。
+路由变更测试断言：路由变更本身不总结、不改写会话，且切换后该会话无待处理总结任务（`summaryTaskForChat` 为空）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:4192`）。
 `sendRoutedContinuation` 直接调用消息处理委托发送续发，不先做总结检查（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:566`）。
-`prepareSummaryForSend` 在发送前启动快照压缩且不延迟发送（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:863`）。
-快照压缩只在发送前检查开启且该会话无进行中总结任务时启动（`checkBeforeSend`、`summaryTaskForChat`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:886`）。
-发送前检查用 `shouldGenerateSummary` 判断 `contextWindowSize` 取的当前窗口（实时值优先、持久化值回退）是否达到阈值（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:902`）。
-达到阈值时以后台任务启动总结（`launchSummary`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:909`）。
-回复完成后按每位参与者的配置阈值复查是否需要总结（`checkSummaryAfterReply`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:934`）。
+`prepareSummaryForSend` 在发送前启动快照压缩且不延迟发送（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:856`）。
+快照压缩只在发送前检查开启且该会话无进行中总结任务时启动（`checkBeforeSend`、`summaryTaskForChat`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:879`）。
+发送前检查用 `shouldGenerateSummary` 判断 `contextWindowSize` 取的当前窗口（实时值优先、持久化值回退）是否达到阈值（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:895`）。
+达到阈值时以后台任务启动总结（`launchSummary`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:902`）。
+回复完成后按每位参与者的配置阈值复查是否需要总结（`checkSummaryAfterReply`）（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:927`）。
 `shouldGenerateSummary` 只看配置的上下文 token 阈值：开启总结、最大 token 大于 0、当前占比达到 `tokenUsageThreshold`（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:697`）。
 summarizeMemory 的待总结集只取上一次总结之后的消息（`lastSummaryIndex`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:575`）。
 总结沿用上一次总结的正文作为前序总结（`previousSummary`）（`core/crates/runtime/application/src/core/chat/AIMessageManager.rs:578`）。
@@ -144,8 +144,8 @@ summarizeMemory 的待总结集只取上一次总结之后的消息（`lastSumma
 总结提示由 buildSummaryPreparedHistory 按系统提示、历史、总结提问三段组装（`PromptTurnKind::SYSTEM`）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:700`）。
 会话标题由 `generateConversationTitle` 用标题生成功能的模型以流式请求生成（原为非流式，现 `stream: true`，用量记录同步为 true）（`core/crates/provider/services/src/chat/enhance/ConversationService.rs:432` `core/crates/provider/services/src/chat/enhance/ConversationService.rs:474`）。
 `insertSummary` 只在用户或 AI 消息处插入总结（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1919`）。
-insertSummary 用 `summarizeMemory` 生成总结（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1305`）。
-insertSummary 生成有效总结后经 `addSummaryMessage` 插入到选定位置（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1318`）。
+insertSummary 用 `summarizeMemory` 生成总结（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1298`）。
+insertSummary 生成有效总结后经 `addSummaryMessage` 插入到选定位置（`core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1311`）。
 `compactChat` 手动把当前会话压缩为检查点，不论阈值（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1941`）。
 `compactChat` 压缩前先为目标会话申请执行租约（`ChatModelBindingService::beginExecution`）（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1949` `core/crates/runtime/application/src/services/ChatServiceCore.rs:1941`）。
 compactChat 压缩经 `manuallySummarizeConversationForChat` 执行（`core/crates/runtime/application/src/services/ChatServiceCore.rs:1960`）。
@@ -198,7 +198,7 @@ compactChat 压缩完成后释放执行租约（`executionLease`）（`core/crat
 
 ## 来源
 
-- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4567 行）
+- `core/crates/runtime/application/src/services/ChatServiceCore.rs`（4807 行）
 - `core/crates/runtime/application/src/core/chat/AIMessageManager.rs`（2134 行）
 - `core/crates/provider/services/src/chat/enhance/ConversationService.rs`（1092 行）
 - `core/crates/tool/services/src/tools/ToolRegistration.rs`（补充：switch_core 工具注册与 `resolveSwitchCoreTarget` 相关区段）

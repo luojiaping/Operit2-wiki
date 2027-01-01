@@ -23,9 +23,9 @@ date: 2026-11-11
 - `close_agent` — 取消并关闭子代理及其后代。(plugins/packages/external/subagents/src/tools.ts:43)
 - `list_agents` — 列出当前聊天的子代理、轮次、运行状态及最终结果。(plugins/packages/external/subagents/src/tools.ts:48)
 - `AgentManager` — 管理创建、轮次、容量、等待订阅、取消和关闭。(plugins/packages/external/subagents/src/manager.ts:55)
-- `MAX_ACTIVE_AGENTS` — 并发上限 64。(plugins/packages/external/subagents/src/model.ts:8)
+- `MAX_ACTIVE_AGENTS` — 并发上限最大值 1000，默认 64。(plugins/packages/external/subagents/src/model.ts:9)
 - `DEFAULT_WAIT_MS` — 默认等待 30000 毫秒。(plugins/packages/external/subagents/src/model.ts:7)
-- `AgentStatus` — 8 个状态：starting、running、completed、cancelled、failed、closing、closed、interrupted。(plugins/packages/external/subagents/src/model.ts:30)
+- `AgentStatus` — 8 个状态：starting、running、completed、cancelled、failed、closing、closed、interrupted。(plugins/packages/external/subagents/src/model.ts:31)
 - `Repository` — 任务元数据存原生子会话扩展，偏好存 DataStore。(plugins/packages/external/subagents/src/storage.ts:29)
 - `Agents` — 工具与 UI 调主运行时 manager 的类型化入口。(plugins/packages/external/subagents/src/client.ts:10)
 - `CHANNEL` — IPC 通道，值是 subagents.control。(plugins/packages/external/subagents/src/model.ts:5)
@@ -56,10 +56,10 @@ date: 2026-11-11
 
 ### 并发上限与调度
 
-并发上限默认是 64，由 `MAX_ACTIVE_AGENTS` 定义，可在设置页改为 1–64。(plugins/packages/external/subagents/src/model.ts:8)
-占用数达到当前并发上限（默认 64，可设 1–64）时，`reserveStart` 抛错拒绝创建。(plugins/packages/external/subagents/src/manager.ts:244)
+并发上限默认是 64，由 `DEFAULT_ACTIVE_AGENTS` 定义，可在设置页改为 1–1000，上限最大值由 `MAX_ACTIVE_AGENTS` 定义为 1000。(plugins/packages/external/subagents/src/model.ts:8)
+占用数达到当前并发上限（默认 64，可设 1–1000）时，`reserveStart` 抛错拒绝创建。(plugins/packages/external/subagents/src/manager.ts:244)
 达到上限时直接抛错，不等待空位。(plugins/packages/external/subagents/src/manager.ts:244)
-新建、后续轮次和嵌套子代理共享同一个并发上限（默认 64，可设 1–64）。(plugins/packages/external/subagents/README.md:28)
+新建、后续轮次和嵌套子代理共享同一个并发上限（默认 64，可设 1–1000）。(plugins/packages/external/subagents/README.md:28)
 创建子代理前调用 `reserveStart` 占位。(plugins/packages/external/subagents/src/manager.ts:207)
 发新轮次前同样调用 `reserveStart` 占位。(plugins/packages/external/subagents/src/manager.ts:362)
 同一子代理同一时间只允许一个控制操作，已有控制操作进行中时 `command` 抛错。(plugins/packages/external/subagents/src/manager.ts:249)
@@ -92,7 +92,7 @@ date: 2026-11-11
 错误文本写明观察已丢失，原生执行仍在运行。(plugins/packages/external/subagents/src/manager.ts:89)
 重启后改写的记录会重新保存。(plugins/packages/external/subagents/src/manager.ts:93)
 非活跃记录在重启后保持原状态。(plugins/packages/external/subagents/src/manager.ts:89)
-`isActive` 把 starting、running、closing 视为活跃。(plugins/packages/external/subagents/src/model.ts:108)
+`isActive` 把 starting、running、closing 视为活跃。(plugins/packages/external/subagents/src/model.ts:109)
 SDK 当前没有重新附着到已有执行流或直接向生成中模型注入指令的接口。(plugins/packages/external/subagents/README.md:52)
 重新发送前会核对原生会话是否仍在执行。(plugins/packages/external/subagents/README.md:52)
 
@@ -104,8 +104,8 @@ SDK 当前没有重新附着到已有执行流或直接向生成中模型注入�
 `load` 取 `watchExtensions` 的首帧，只保留有父会话的原生子会话。(plugins/packages/external/subagents/src/storage.ts:53)
 `watchParent` 经 `watchExtensions` 按 `parentChatId` 订阅父会话的子任务。(plugins/packages/external/subagents/src/storage.ts:67)
 `watchAgent` 在父会话快照中找不到该 agent 时抛错。(plugins/packages/external/subagents/src/storage.ts:88)
-`diagnostics` 只从已提交修订的 parts 派生诊断，不看助手散文。(plugins/packages/external/subagents/src/model.ts:96)
-`parseAgent` 拒绝 schemaVersion 不是 1 的记录。(plugins/packages/external/subagents/src/model.ts:113)
+`diagnostics` 只从已提交修订的 parts 派生诊断，不看助手散文。(plugins/packages/external/subagents/src/model.ts:97)
+`parseAgent` 拒绝 schemaVersion 不是 1 的记录。(plugins/packages/external/subagents/src/model.ts:114)
 
 ### 创建与身份
 
@@ -139,12 +139,12 @@ README 说明工具子包的默认启用声明在 tools.ts 的 METADATA，容器
 - `send_input` — 给子代理发送新指令。(plugins/packages/external/subagents/src/tools.ts:34)
 - `close_agent` — 取消并关闭子代理及其后代。(plugins/packages/external/subagents/src/tools.ts:43)
 - `list_agents` — 列出当前聊天的子代理与最终结果。(plugins/packages/external/subagents/src/tools.ts:48)
-- `MAX_ACTIVE_AGENTS` — 并发上限 64。(plugins/packages/external/subagents/src/model.ts:8)
+- `MAX_ACTIVE_AGENTS` — 并发上限最大值 1000，默认 64。(plugins/packages/external/subagents/src/model.ts:9)
 - `DEFAULT_WAIT_MS` — 默认等待 30000 毫秒。(plugins/packages/external/subagents/src/model.ts:7)
-- `AgentStatus` — 8 个状态：starting、running、completed、cancelled、failed、closing、closed、interrupted。(plugins/packages/external/subagents/src/model.ts:30)
-- `Agent` — `AgentSummary` 的类型别名，聊天历史只留在原生会话。(plugins/packages/external/subagents/src/model.ts:59)
-- `AgentSummary` — 不含消息的摘要。(plugins/packages/external/subagents/src/model.ts:39)
-- `WaitResult` — 只有 `timed_out` 与 agents 两个字段。(plugins/packages/external/subagents/src/model.ts:68)
+- `AgentStatus` — 8 个状态：starting、running、completed、cancelled、failed、closing、closed、interrupted。(plugins/packages/external/subagents/src/model.ts:31)
+- `Agent` — `AgentSummary` 的类型别名，聊天历史只留在原生会话。(plugins/packages/external/subagents/src/model.ts:60)
+- `AgentSummary` — 不含消息的摘要。(plugins/packages/external/subagents/src/model.ts:40)
+- `WaitResult` — 只有 `timed_out` 与 agents 两个字段。(plugins/packages/external/subagents/src/model.ts:69)
 - `Repository` — 任务元数据存原生子会话扩展，偏好存 DataStore。(plugins/packages/external/subagents/src/storage.ts:29)
 - `Agents` — 工具与 UI 调主运行时 manager 的类型化入口。(plugins/packages/external/subagents/src/client.ts:10)
 - `registerService` — 把 `receive` 挂到 `CHANNEL` 通道。(plugins/packages/external/subagents/src/service.ts:99)

@@ -57,19 +57,19 @@
   },
   {
     "fact": "本地设备标识存在 {root}/local_device_id 文件中。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1765"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1756"
   },
   {
     "fact": "向量时钟存在 {root}/clocks.json 文件中。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1753"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1744"
   },
   {
     "fact": "已应用的实体版本存在 Journal 的 entity_versions 表中；旧 {root}/entity_versions.jsonl 只作一次性迁移来源，导入后清理。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1772"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1763"
   },
   {
     "fact": "导出下限存在 {root}/export_floors.json 文件中。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1777"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1768"
   },
   {
     "fact": "当前操作日志存在 {root}/transactions.sqlite 中，Journal 的 open 打开该库并建立 originals 等表。",
@@ -77,11 +77,11 @@
   },
   {
     "fact": "遗留 JSONL 日志的隔离边车路径是 {root}/operations/{safeId}.jsonl.quarantine。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1794"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1785"
   },
   {
     "fact": "已注册设备清单的 {root}/devices.json 是遗留文件，仅迁移导入时读取，导入提交后由 cleanLegacyJournal 删除。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2270"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2261"
   },
   {
     "fact": "operationsSinceWithInventory 在 domains 为空或包含 preferences 时先发布偏好 outbox 再读日志。",
@@ -89,55 +89,55 @@
   },
   {
     "fact": "localClock 读本地时钟前先发布偏好 outbox。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1262"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1253"
   },
   {
     "fact": "currentLocalClock 只读缓存的本地时钟，不发布偏好 outbox。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1271"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1262"
   },
   {
     "fact": "markLocalOperationsUnexportable 把本地设备及其 preferences 派生来源的当前序列设为导出下限。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1319"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1310"
   },
   {
     "fact": "setExportFloor 只提高导出下限不降低，已有值大于等于传入序列时直接返回。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1331"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1322"
   },
   {
     "fact": "exportFloorFor 未设下限的来源返回 0。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1365"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1356"
   },
   {
     "fact": "shouldApplyOperations 比较新操作与已记录的实体版本。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1471"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1462"
   },
   {
     "fact": "新操作只在顺序大于已记录版本时才应用，未知实体默认应用。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1482"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1473"
   },
   {
     "fact": "recordAppliedOperations 把已应用的操作批量写入 Journal 的 entity_versions 表。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1478"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1469"
   },
   {
     "fact": "顺序不大于已记录版本的操作被跳过，不覆盖 entity_versions 表中的现值。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1482"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1473"
   },
   {
     "fact": "observeOperations 只在操作序列大于已知序列时推进本地时钟并写回。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1520"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1511"
   },
   {
     "fact": "observeNetworkControlOperations 只接受 domain 为 network_control 的操作。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1567"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1558"
   },
   {
     "fact": "observeNetworkControlOperations 用 {originDeviceId}:control 作为独立时钟键确认，不推进业务序列。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1570"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1561"
   },
   {
     "fact": "encryptedPreferenceSyncOperation 只在 domain 为 preferences、操作为 set 或 transaction、且 payload 的 encrypted 为 true 时成立。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1948"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1939"
   },
   {
     "fact": "加密偏好同步载荷的存储格式标识是 operit.sync.encrypted_payload。",
@@ -145,39 +145,39 @@
   },
   {
     "fact": "scanOperationLog 逐行把遗留 JSONL 操作日志分类为可解码或损坏，损坏内容只记入 findings，不导致扫描失败。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1807"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1798"
   },
   {
     "fact": "quarantineOperationLines 只处理遗留 JSONL 日志，把损坏行移入隔离边车，不删除任何内容，每行保留原始偏移、哈希与隔离时间戳。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1809"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1800"
   },
   {
     "fact": "遗留 JSONL 路径用的 storageSafeId 把设备标识中非字母数字且非连字符、下划线的字符替换为下划线。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1933"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1924"
   },
   {
     "fact": "boundSyncOperationPage 按序列化字节预算截断同步操作页。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1984"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1975"
   },
   {
     "fact": "截断超预算页面时始终保留第一条操作，单个超大记录不阻塞导出。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1993"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1984"
   },
   {
     "fact": "compactSyncOperations 压缩同步操作页，保留 preferences 历史用于身份重放。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2004"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1995"
   },
   {
     "fact": "压缩时保留全部 preferences 域操作与全部 Transaction 语义操作，EntityState 语义每实体只保留最新序列。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2015"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2006"
   },
   {
     "fact": "syncEntityVersionKey 把操作身份编码为 domain、entityType、entityId 三元组的 JSON 字符串。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2037"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2028"
   },
   {
     "fact": "networkControlClockKey 的格式是 {originDeviceId}:control。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2048"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2039"
   },
   {
     "fact": "receiveOperations 经 prepareOriginals 与 writeJournal 把接收到的非 SQL-owned 操作以 pending 状态存入当前 Journal，SQL-owned 操作随待处理集返回；未启用 sqlite-journal feature 时 prepareOriginals 的校验与编码先行、随后经 initializeJournal 报错（原 storeOriginals 已由 prepareOriginals 取代）。",
@@ -193,7 +193,7 @@
   },
   {
     "fact": "preferenceDatasets 返回已注册的偏好数据集路径与加密标志，含插件在界面关闭时准备的数据集。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1193"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1184"
   },
   {
     "fact": "preferenceMergeHistory 只读跨数据集的合并声明与身份决策，不读业务历史。",
@@ -561,87 +561,87 @@
   },
   {
     "fact": "isMergeMetadata 要求 domain 为 preferences，且操作为 alias，或 payload 或 entries 中含合并声明键或插件偏好 schema 键。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:23"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:24"
   },
   {
     "fact": "PreferenceMergeStore 的 values 声明 version 为 1，无 catalog、无 references、无 projection。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:47"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:48"
   },
   {
     "fact": "PreferenceMergeSchema 的 owner 先查原生注册，再查 CoreSpaceStore，再查插件偏好路径。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:74"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:75"
   },
   {
     "fact": "validateDeclaration 要求声明 version 为 1，references 不超过 256 条。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:121"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:122"
   },
   {
     "fact": "catalog 声明要求 key_prefix、identity_field、name_field 非空，identity_field 不等于 name_field，ignored_fields 不含 name_field 且不超过 64，retired_keys 不超过 64。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:130"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:131"
   },
   {
     "fact": "reference 声明要求 target 以 .preferences.json 结尾、以 runtime/ 开头，path 不超过 32 段。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:139"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:140"
   },
   {
     "fact": "偏好合并 schema 的聚合上限是 catalogs 不超过 64、references 不超过 256、projectionCount 不超过 64。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:191"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:192"
   },
   {
     "fact": "同一偏好合并 schema 中重复的存储路径被拒绝。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:181"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:182"
   },
   {
     "fact": "combineDeclarations 只在版本、catalog、projection 相同且较长声明的 references 以较短声明开头时合并，取较长者。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:247"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:248"
   },
   {
     "fact": "applyIndependentOperations 让每个数据集独立提交与独立失败，不共享提交或失败边界。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:272"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:273"
   },
   {
     "fact": "PreferenceMergeOutcome 由 paths、operations、skipped、result 四个字段组成。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:263"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:264"
   },
   {
     "fact": "declaredAliases 只解析已记录的别名决策，不从内容推断身份。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:530"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:531"
   },
   {
     "fact": "resolveIdentity 沿别名链传递解析，遇到循环报错。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:943"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:944"
   },
   {
     "fact": "referenceKey 的格式是路径加分隔符加身份。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:960"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:961"
   },
   {
     "fact": "rewriteReferenceValue 按 Field、ObjectValues、ArrayValues、Variant、Identity 路径段逐级改写引用。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:884"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:885"
   },
   {
     "fact": "Identity 路径段必须在路径末尾。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:928"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:929"
   },
   {
     "fact": "keyMatches 排除 retired_keys，要求身份非空。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:874"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:875"
   },
   {
     "fact": "nameRecords 用 uniqueNames 分配确定性显示名，只把改名的记录写回 preferences，保留稳定的实体身份。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:834"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:835"
   },
   {
     "fact": "currentRecords 读取属于一个声明配置目录的当前记录。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:798"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:799"
   },
   {
     "fact": "记录的身份字段必须与键名一致。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:816"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:817"
   },
   {
     "fact": "retiredKeys 收集不保留与 catalog retired_keys 的键并逐个删除，规范记录的显示名由 nameRecords 写回。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:714"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:715"
   },
   {
     "fact": "SyncOperationStore 由 storageHost、rootPath 与 sharedState 三个字段组成。",
@@ -649,15 +649,15 @@
   },
   {
     "fact": "PreferenceMergeSchema 收集偏好合并声明所属的存储，含 stores 一个列表。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:63"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:64"
   },
   {
     "fact": "PreferenceMergeStore 由 path、encrypted、open 与 merge 四个字段组成。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:33"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:34"
   },
   {
     "fact": "lockJournal 是当前 Journal 的写打开入口，槽位为空时经 initializeJournal 与 importLegacyJournal 把已退休文件式 ledger 做一次原子导入，读路径走 readJournalTask 的私有 reader；未启用 sqlite-journal feature 时 initializeJournal 直接报错、不打开 Journal（原 withJournal 生产入口已由 lockJournal/writeJournal 取代）。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2172"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2163"
   },
   {
     "fact": "importLegacyJournal 把预读好的遗留 ledger 计划在单个事务内原子导入，一次性门控在 readLegacyJournal 的 imported 检查。",
@@ -665,7 +665,7 @@
   },
   {
     "fact": "已退休的文件式 ledger 按来源设备存在 {root}/operations/{safeId}.jsonl，safeId 把非字母数字字符（除连字符与下划线）替换为下划线。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1784"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1775"
   },
   {
     "fact": "appendLocalOperation 经 commitLocalOperation 与 prepareLocalCommit 把新操作写入当前 Journal；未启用 sqlite-journal feature 时 prepareLocalCommit 在 lockJournal 处经 initializeJournal 报错、不写操作。",
