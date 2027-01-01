@@ -80,11 +80,11 @@
     "ref": "plugins/packages/external/subagents/src/tools.ts:45"
   },
   {
-    "fact": "`MAX_ACTIVE_AGENTS` 是 64",
-    "ref": "plugins/packages/external/subagents/src/model.ts:8"
+    "fact": "`MAX_ACTIVE_AGENTS` 是 1000",
+    "ref": "plugins/packages/external/subagents/src/model.ts:9"
   },
   {
-    "fact": "`reserveStart` 在占用数达到当前并发上限（默认 64，可设 1–64）时抛错，拒绝创建",
+    "fact": "`reserveStart` 在占用数达到当前并发上限（默认 64，可设 1–1000）时抛错，拒绝创建",
     "ref": "plugins/packages/external/subagents/src/manager.ts:244"
   },
   {
@@ -96,7 +96,7 @@
     "ref": "plugins/packages/external/subagents/src/manager.ts:362"
   },
   {
-    "fact": "新建、后续轮次和嵌套子代理共享同一个并发上限（默认 64，可设 1–64）",
+    "fact": "新建、后续轮次和嵌套子代理共享同一个并发上限（默认 64，可设 1–1000）",
     "ref": "plugins/packages/external/subagents/README.md:28"
   },
   {
@@ -165,7 +165,7 @@
   },
   {
     "fact": "`isActive` 把 starting、running、closing 视为活跃",
-    "ref": "plugins/packages/external/subagents/src/model.ts:108"
+    "ref": "plugins/packages/external/subagents/src/model.ts:109"
   },
   {
     "fact": "SDK 当前没有重新附着到已有执行流或直接向生成中模型注入指令的接口",
@@ -173,27 +173,27 @@
   },
   {
     "fact": "`AgentStatus` 有 8 个状态：starting、running、completed、cancelled、failed、closing、closed、interrupted",
-    "ref": "plugins/packages/external/subagents/src/model.ts:30"
+    "ref": "plugins/packages/external/subagents/src/model.ts:31"
   },
   {
     "fact": "AgentSummary 含 `runNumber`、`lastInput`、`error` 与 `result` 字段",
-    "ref": "plugins/packages/external/subagents/src/model.ts:52"
+    "ref": "plugins/packages/external/subagents/src/model.ts:53"
   },
   {
     "fact": "`Agent` 是 `AgentSummary` 的类型别名，聊天历史与实时 parts 只留在原生会话",
-    "ref": "plugins/packages/external/subagents/src/model.ts:59"
+    "ref": "plugins/packages/external/subagents/src/model.ts:60"
   },
   {
     "fact": "`diagnostics` 只从已提交修订的 parts 派生诊断，不看助手散文",
-    "ref": "plugins/packages/external/subagents/src/model.ts:96"
+    "ref": "plugins/packages/external/subagents/src/model.ts:97"
   },
   {
     "fact": "`parseAgent` 拒绝 schemaVersion 不是 1 的记录",
-    "ref": "plugins/packages/external/subagents/src/model.ts:113"
+    "ref": "plugins/packages/external/subagents/src/model.ts:114"
   },
   {
     "fact": "`WaitResult` 只有 `timed_out` 与 agents 两个字段",
-    "ref": "plugins/packages/external/subagents/src/model.ts:68"
+    "ref": "plugins/packages/external/subagents/src/model.ts:69"
   },
   {
     "fact": "父会话本身是子代理且正在关闭或已有控制操作时，`spawn` 拒绝创建",

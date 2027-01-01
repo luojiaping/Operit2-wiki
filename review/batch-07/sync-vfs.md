@@ -8,9 +8,9 @@ date: 2026-11-11
 
 ## 概述
 
-- 业务文件操作走 `VisualFileSystem`，不直接拿调用方路径调 `FileSystemHost`。`core/crates/plugin/javascript-bridge/src/javascript/JsToolManager.rs:1303`
+- 业务文件操作走 `VisualFileSystem`，不直接拿调用方路径调 `FileSystemHost`。`core/crates/plugin/javascript-bridge/src/javascript/JsToolManager.rs:1300`
 - `VisualFileSystem` 持有 `host: Arc<dyn FileSystemHost>`、`mapper: PathMapper` 与 `protectInternalWrites: bool`，把宿主文件接口表现为规范化虚拟文件系统路径。`core/crates/foundation/vfs/src/VisualFileSystem.rs:14`
-- 基线里 `FileSystemHost` 与 `VisualFileSystem` 并存：`FileSystemHost` 仍是公开提供者契约，因为平台 crate 实现它；`VisualFileSystem` 是包在它外面的 VFS 层。`core/crates/plugin/javascript-bridge/src/javascript/JsToolManager.rs:1303`
+- 基线里 `FileSystemHost` 与 `VisualFileSystem` 并存：`FileSystemHost` 仍是公开提供者契约，因为平台 crate 实现它；`VisualFileSystem` 是包在它外面的 VFS 层。`core/crates/plugin/javascript-bridge/src/javascript/JsToolManager.rs:1300`
 - `/app` 与 `/operitapp` 同时挂到应用数据及工作区后端，`/mnt` 与 `/virtual` 同时挂到平台文件系统及授权资源后端，两组入口访问同一份数据。`core/crates/foundation/vfs/src/PathMapper.rs:1129`
 - 本页讲挂载与访问边界；文件选择器返回的临时文件不参与同步，同步策略见 [[sync-workspace-files|工作区文件同步与 .operit/sync.json]]。`core/crates/runtime/application/src/services/FileSelectionService.rs:13`
 

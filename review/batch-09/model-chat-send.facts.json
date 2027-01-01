@@ -261,7 +261,7 @@
   },
   {
     "fact": "摘要失败经 `checkSummaryAfterReply` 只上报而不改变已完成发送的结果，已提交的消息保留；摘要后没有自动 continuation",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:934"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:927"
   },
   {
     "fact": "两种模式共用一次准入与已有的 `startUserMessage` 管线",
@@ -289,11 +289,11 @@
   },
   {
     "fact": "引导不是第二次普通发送，也不获取另一个执行租约，只把文本与附件入队到活动轮次",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1934"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1953"
   },
   {
     "fact": "活动聊天轮次拥有共享 FIFO 收件箱，provider 在已完成的工具结果之后、开始下一个模型请求之前查看该收件箱",
-    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2393"
+    "ref": "core/crates/provider/services/src/chat/EnhancedAIService.rs:2383"
   },
   {
     "fact": "引导不取消在途的 provider 请求或工具调用，也不自己消费收件箱，provider 只查看待处理条目",
@@ -301,7 +301,7 @@
   },
   {
     "fact": "在已完成物理响应边界，外层聊天轮次提交当前助手段，再逐条抽干并持久化每条引导条目为各自可见的用户消息",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1629"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:1648"
   },
   {
     "fact": "多条引导条目按 FIFO 顺序恰好消费一次，截止后到达的条目留给下一段",
@@ -457,7 +457,7 @@
   },
   {
     "fact": "手动摘要插入以不带显式执行 participant 的选项解析配置并调用摘要模型，用户消息处也可插入",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1242"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:1235"
   },
   {
     "fact": "共享 JavaScript 运行时为每个待处理 Promise 反应经 `retainCallReference` 保留一次调用引用，主钩子完成可返回 Consume 而这些反应让会话保持分离",
@@ -489,7 +489,7 @@
   },
   {
     "fact": "最终回复后 Core 检查已配置的摘要阈值：单参与者用实时聊天窗口（contextWindowSize：实时估算大于 0 时取实时值、否则取持久化窗口，与发送前检查同口径），多参与者才刷新会话窗口并检查每个已配置模型的阈值，超阈值调度规范摘要任务且 `autoContinue` 为 false",
-    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:982"
+    "ref": "core/crates/runtime/application/src/services/core/MessageCoordinationDelegate.rs:975"
   },
   {
     "fact": "该 API 的配置与历史策略类型只声明通用 participant 策略，不含角色卡群组概念",
@@ -505,7 +505,7 @@
   },
   {
     "fact": "`hideUserMessage` 为真时 Core 以 `HIDDEN_PLACEHOLDER` 展示模式记录用户消息，同时在持久化历史与模型上下文中保留原始 parts",
-    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2123"
+    "ref": "core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs:2134"
   },
   {
     "fact": "隐藏用户行在 Flutter 转录中只经 ChatTimelineMarker 显示紧凑占位符，点击打开完整原文纯文本；隐藏行省略复制、编辑重发与插件上下文菜单动作，并排除在多消息文本复制之外",

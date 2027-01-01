@@ -74,9 +74,9 @@ ToolPkg 的执行与管理（包工具调用、MCP 桥接）见 [[core-tool-pack
 - `activatePackage` 标记包在当前请求或提示会话内激活（`core/crates/plugin/sdk/src/PackageManager.rs:217`）。
 - `selectPackageState` 用包状态解析器选定条件状态并记录状态 id，返回应用状态后的包（`core/crates/plugin/sdk/src/PackageManager.rs:242`）。
 - `effectivePackage` 返回当前可解析条件状态应用后的包定义（`core/crates/plugin/sdk/src/PackageManager.rs:252`）。
-- `effectiveTool` 只选调用方指定的可执行项，其余脚本借用不复制（`core/crates/plugin/sdk/src/PackageManager.rs:262`）。
-- `mergeToolRefsForState` 按 `inherit_tools` 继承基础工具、按 exclude_tools 剔除、再按状态自带 `tools` 覆盖（`core/crates/plugin/sdk/src/PackageManager.rs:309`）。
-- `normalizePackageName` 只做 `trim`，不做大小写折叠（`core/crates/plugin/sdk/src/PackageManager.rs:322`）。
+- `effectiveTool` 只选调用方指定的可执行项，其余脚本借用不复制（`core/crates/plugin/sdk/src/PackageManager.rs:275`）。
+- `mergeToolRefsForState` 按 `inherit_tools` 继承基础工具、按 exclude_tools 剔除、再按状态自带 `tools` 覆盖（`core/crates/plugin/sdk/src/PackageManager.rs:317`）。
+- `normalizePackageName` 只做 `trim`，不做大小写折叠（`core/crates/plugin/sdk/src/PackageManager.rs:330`）。
 - `updatePackageStateResolver` 更换包状态解析器后清空已记录的状态选择（`core/crates/plugin/sdk/src/PackageManager.rs:58`）。
 
 ### 注册：名字冲突与同快照发布撤销
@@ -235,7 +235,7 @@ ToolPkg 的执行与管理（包工具调用、MCP 桥接）见 [[core-tool-pack
 
 - `core/crates/plugin/README.md`（15 行）
 - `core/crates/plugin/sdk/src/lib.rs`（22 行）
-- `core/crates/plugin/sdk/src/PackageManager.rs`（810 行）
+- `core/crates/plugin/sdk/src/PackageManager.rs`（817 行）
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgManager.rs`（2680 行）
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgParser.rs`（3785 行）
 - `core/crates/plugin/sdk/src/toolpkg/ToolPkgHooks.rs`（237 行）

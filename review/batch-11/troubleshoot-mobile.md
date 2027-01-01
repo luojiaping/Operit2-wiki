@@ -25,7 +25,7 @@ date: 2026-11-11
 - notify_waiters — iOS 工具链中出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 原生运行样本中的广播通知。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
 - PipelineOwner.flushLayout — 流式阶段 Dart 样本占比 28.40% 的布局入口。 `tools/benchmarks/ios_cpu_flamegraph.py:2`
 - ChatArea — 流式高度变化、逐帧底部跟随的界面组件，_beginBottomFollowCompletion → _tickBottomFollow → jumpTo 路径允许回复完成后继续逐帧追赶底部。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:923`
-- `installMarketArtifact` — 市场认证安装链路的入口，文件入口及字节入口均走该链路。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:792`
+- `installMarketArtifact` — 市场认证安装链路的入口，文件入口及字节入口均走该链路。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:790`
 - `themePrivateFontMaxBytes` — 私有字体上限，256 MiB，同时用于本地导入和保存后重新加载。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream — 至多 1 MiB 二进制块的分块写入入口。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
 - 主入口：Android 特权命令走 execute_privileged_command。 `apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:551`
@@ -90,7 +90,7 @@ date: 2026-11-11
 
 ### iOS 性能定位：两类真实 CPU 工作
 
-- iOS 工具调用原生栈包含 JsEngine::scriptRequestStepTask、NativeHostJavaScriptRuntime::callHostJavaScriptFunction、V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:750` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
+- iOS 工具调用原生栈包含 JsEngine::scriptRequestStepTask、NativeHostJavaScriptRuntime::callHostJavaScriptFunction、V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:749` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
 - 该调用链经 NativeHostRuntimeTaskSchedulerHost::scheduleHostRuntimeBlockingAsyncTask 与 RuntimeTaskQueue::sendMany 到达 tokio::sync::watch / BigNotify::notify_waiters。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
 - notify_waiters 出现在日期工具压力测试 12.55%、设备状态工具压力测试 17.56% 的原生运行样本中，该比例包含通知子调用，不等于函数本体的 self CPU。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
 - 当前共享任务队列 RuntimeTaskQueue::sendMany 入队后以 `notify_one` 定向唤醒，worker 按执行类别与负载选择，不再用 watch 广播全部接收者。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
@@ -125,7 +125,7 @@ date: 2026-11-11
 - 大字体缺陷已修复，本地字体由 32 MiB 扩至 256 MiB。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - `themePrivateFontMaxBytes` 为 256 MiB，同时用于本地导入和保存后重新加载。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream 接收至多 1 MiB 的二进制块，readBase64Chunk 每次读取至多 1 MiB，分块传输避开桌面本地传输的 64 MiB 单帧限制。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
-- `installMarketArtifact` 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:792`
+- `installMarketArtifact` 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:790`
 - 电量信息注入已修复插件空实现，接入真实设备信息，iOS/macOS 电量来源与未知电量处理已修改，Linux/Windows/Web 未知值统一为 unavailable。 `core/crates/tool/services/src/tools/defaultTool/standard/StandardSystemOperationTools.rs:994`
 
 ### TestFlight 反馈：未关闭的典型问题
@@ -167,7 +167,7 @@ date: 2026-11-11
 - RenderChatMessageSliverList.performLayout — 流式阶段 Dart 样本占比 24.46% 的消息列表布局。 `apps/flutter/app/lib/ui/features/chat/components/ChatMessageExtent.dart:230`
 - `ChatArea` — 流式高度变化、逐帧底部跟随的界面组件。 `apps/flutter/app/lib/ui/features/chat/components/ChatArea.dart:42`
 - FfiCoreTransport.dart — 消息桥接接收，当前采样占比低于布局链。 `apps/flutter/app/lib/core/bridge/FfiCoreTransport.dart:44`
-- `installMarketArtifact` — 市场认证安装链路的入口。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:792`
+- `installMarketArtifact` — 市场认证安装链路的入口。 `core/crates/runtime/application/src/core/application/OperitApplication.rs:790`
 - `themePrivateFontMaxBytes` — 私有字体上限 256 MiB。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:16`
 - RuntimeStorageRepository.writeBytesStream — 至多 1 MiB 二进制块的分块写入入口。 `core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:89`
 - ThemeFontRegistry.registerBytes — 私有字体读取成功后曾被 32 MiB 公共主题包预算拒绝的注册点。 `apps/flutter/packages/operit_ui/lib/src/fonts/theme_font_registry.dart:103`
@@ -198,7 +198,7 @@ date: 2026-11-11
 
 ### iOS 工具调用：调度广播链
 
-1. JsEngine::scriptRequestStepTask 经 NativeHostJavaScriptRuntime::callHostJavaScriptFunction 进入 V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:750` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
+1. JsEngine::scriptRequestStepTask 经 NativeHostJavaScriptRuntime::callHostJavaScriptFunction 进入 V8 host_callback。 `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:749` `hosts/common/operit-host-native-scheduler/src/javascript_engine.rs:318`
 2. 调用经 NativeHostRuntimeTaskSchedulerHost::scheduleHostRuntimeBlockingAsyncTask 与 RuntimeTaskQueue::sendMany 到达 tokio::sync::watch / BigNotify::notify_waiters。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
 - 当前共享任务队列 RuntimeTaskQueue::sendMany 入队后以 `notify_one` 定向唤醒，worker 按执行类别与负载选择，不再用 watch 广播全部接收者。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`
 - 历史优化目标（按可运行任务定向通知、取消空队列状态广播）已落地为 sendMany 后的 `notify_one` 定向唤醒。 `hosts/common/operit-host-native-scheduler/src/task_executor.rs:306`

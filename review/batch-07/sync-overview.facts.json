@@ -17,7 +17,7 @@
   },
   {
     "fact": "对端按原始操作与接收凭据经数据集解码与重放计划、原子提交后通知。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1365"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1363"
   },
   {
     "fact": "`SpacePersistenceSyncService` 管授权、交换、分页、Blob 与调度。",
@@ -29,7 +29,7 @@
   },
   {
     "fact": "`PreferenceMerge` 管偏好 owner 声明与物化协调。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:33"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:34"
   },
   {
     "fact": "`PreferencesDataStore` 管单数据集工作副本与原子提交。",
@@ -53,7 +53,7 @@
   },
   {
     "fact": "每个偏好文件是独立数据集，一个数据集失败不能阻止独立数据集提交。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:271"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:272"
   },
   {
     "fact": "普通稳定引用不组成跨文件事务，跨文件业务操作不具备单次原子性。",
@@ -61,23 +61,23 @@
   },
   {
     "fact": "首次打开 SQL 事务账本时导入旧 JSONL 和接收索引。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1781"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1772"
   },
   {
     "fact": "旧账本导入失败时原子清空该事务账本并标记旧格式已处理，业务文件和业务 SQL 保留。",
-    "ref": "core/crates/persistence/store/src/transaction/Journal.rs:618"
+    "ref": "core/crates/persistence/store/src/transaction/Journal.rs:598"
   },
   {
     "fact": "各 owner 复用现有初始化流程从当前业务数据重建基线。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2171"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2162"
   },
   {
     "fact": "导入保留作者序号下界，避免复用其他节点已持有的事务身份。",
-    "ref": "core/crates/persistence/store/src/transaction/Journal.rs:621"
+    "ref": "core/crates/persistence/store/src/transaction/Journal.rs:601"
   },
   {
     "fact": "重启不再导入该旧账本，重置本身无法提交时仍返回错误。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1984"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1975"
   },
   {
     "fact": "本地存储 schema、逻辑操作契约版本和因果/来源顺序分别表达，互不替代。",
@@ -93,7 +93,7 @@
   },
   {
     "fact": "偏好操作包含完整赋值、完整删除、整数增量、字段修改和记录命名空间整体替换（ReplaceRecords）。",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:172"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:177"
   },
   {
     "fact": "完整赋值或删除重置同一根条目此前的效果。",
@@ -113,11 +113,11 @@
   },
   {
     "fact": "有效操作依赖缺失时，整个数据集工作副本不提交。",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:484"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:489"
   },
   {
     "fact": "实体身份合并只执行已明确记录的决定。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:529"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:530"
   },
   {
     "fact": "引用投影使用目标数据集已经提交的身份决定，传输分页或分块结束不能授予业务合并许可。",
@@ -153,7 +153,7 @@
   },
   {
     "fact": "业务提交后归档原始操作，归档可靠完成后清除 outbox。",
-    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:277"
+    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:262"
   },
   {
     "fact": "归档失败保留同一操作供后续发布，业务提交失败不能产生可导出的操作。",
@@ -161,11 +161,11 @@
   },
   {
     "fact": "数据集路径与加密策略登记在 SQL 日志的 `transaction_files`；旧 preference_outboxes.json 仅供遗留导入后清理，登记不代表业务提交成功。",
-    "ref": "core/crates/persistence/store/src/transaction/Journal.rs:817"
+    "ref": "core/crates/persistence/store/src/transaction/Journal.rs:797"
   },
   {
     "fact": "数据集重放先在锁内捕获基线，历史收集、解码与重放计算在写者锁外进行，提交前复验基线未变，冲突重试至多 2 次后报错并留待下次投递。",
-    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:1020"
+    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:1122"
   },
   {
     "fact": "SQL 数据集使用其现有事务，具体同步应用记录与业务状态必须遵守该 owner 的提交边界。",
@@ -173,23 +173,23 @@
   },
   {
     "fact": "整段会话删除使用保留的 SQL 事务操作，历史行删除、删除事实与接收凭据在同一事务提交。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:412"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:413"
   },
   {
     "fact": "删除操作载荷保留在 sync_sql_deletions，持久化生命周期查询使用随 SQL 快照传输的 `sync_sql_versions` 中的 `delete:chats`，不依赖 Space 成员或 Binding。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:407"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:399"
   },
   {
     "fact": "对同一会话 ID，删除是终态而非可被后续 upsert 撤销的普通字段，迟到写入仍保留原始操作并推进接收凭据，但不重建会话或子记录。",
-    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1513"
+    "ref": "core/crates/persistence/store/src/sync/SqlChatSyncStore.rs:1574"
   },
   {
     "fact": "同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1505"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1503"
   },
   {
     "fact": "数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行。",
-    "ref": "core/crates/persistence/store/src/db/AppDatabase.rs:1493"
+    "ref": "core/crates/persistence/store/src/db/AppDatabase.rs:1509"
   },
   {
     "fact": "启动恢复当前会话时，持久化选中的会话仍存在才打开它；不存在则无条件清空持久化选择。",
@@ -217,15 +217,15 @@
   },
   {
     "fact": "全局注册表持有弱引用，最后一个 Store owner 释放后，共享索引、账本和 Host 可以释放。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2097"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2088"
   },
   {
     "fact": "日志写由 journal 写者锁串行化，遗留文件导入在该锁内再取 legacyFiles 锁；一次性导入完成后，读经 `readJournalTask` 开私有 WAL 连接，不借写者锁。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2070"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2061"
   },
   {
     "fact": "旧 `receive_state.json` 和 `pending` 仅供首次迁移读取，提交后清理。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2270"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2261"
   },
   {
     "fact": "`importLegacyJournal` 是已退休文件账本的唯一读取者，只在首次打开 SQL 事务账本时导入一次。",
@@ -241,11 +241,11 @@
   },
   {
     "fact": "SQL 完整快照仍携带所有表列和原始覆盖凭据，用于条件导出、修复与提交校验。",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1394"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1424"
   },
   {
     "fact": "一致性清单只使用 `digest` 判断内容是否相同，由数据所属模块排除本地辅助信息后计算，不设置旧摘要回退或兼容字段。",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1467"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1497"
   },
   {
     "fact": "Core/Edge 配对、路由与同步共用同一兼容身份；`requireCompatible` 只以 `VERSION` 判断兼容。",
@@ -265,7 +265,7 @@
   },
   {
     "fact": "完整快照 token 不做这些投影，因此本地行号或 CAS token 改变仍会阻止使用过期快照覆盖。",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1406"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1436"
   },
   {
     "fact": "同一对已授权存储节点仅由 CoreNode ID 字典序较小的一端协调完整双向交换。",
@@ -281,7 +281,7 @@
   },
   {
     "fact": "轻量探测和完整收据使用同一个本地创作时钟、投影计数及设备偏好修订摘要。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1197"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:1188"
   },
   {
     "fact": "完成基线只记录内容校验 Complete 时的持久收据边界；过期（Stale）或延后的比较不推进基线，边界之后的写入仍会触发下一轮。",
@@ -337,7 +337,7 @@
   },
   {
     "fact": "注册表明确声明消费域，偏好准备只处理偏好事务，不能将其他域误标为 skip。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:490"
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:491"
   },
   {
     "fact": "普通文件的完整 upsert/delete 可以直接重试历史 skip，按已有业务顺序只物化同文件的最终胜者，缺 Blob、权限或写入失败仍保留重试，成功后才完成对应原文。",
@@ -353,7 +353,7 @@
   },
   {
     "fact": "SQL 结构异常、损坏初始化和无效偏好文件仍生成带损坏证据的版本凭据，受损端只作为覆盖目标。",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1486"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1516"
   },
   {
     "fact": "只有结构化通信错误启动退避重试；确定无法取得完整来源或无法落盘时明确报错并记入 `correctionError`，`pendingWork` 置假不直接重试，待本地/远端输入变化或手动 synchronizeOnce 后再矫正。",
@@ -376,12 +376,12 @@
     "ref": "core/crates/node/runtime/src/SyncConsistency.rs:120"
   },
   {
-    "fact": "Preference 同步先按身份并集、定位并迁移到共同表示，再用公共事务压缩的 `superseded` 选择有效事务，最后重放。",
-    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:677"
+    "fact": "Preference 同步先按身份并集、定位并迁移到共同表示，再重放并收集事务足迹，最后用公共事务压缩的 `superseded` 计算退役事务。",
+    "ref": "core/crates/persistence/store/src/PreferenceMerge.rs:670"
   },
   {
     "fact": "合并结果中的删除 ID 随文件提交意图持久化，SQL 提交只执行这份清单，保留身份指纹和收据。",
-    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:288"
+    "ref": "core/crates/persistence/store/src/transaction/PreferenceOwner.rs:273"
   },
   {
     "fact": "本地编辑复用相同合并函数，只查询当前格式的普通历史，不读取初始化载荷。",
@@ -413,7 +413,7 @@
   },
   {
     "fact": "收据、覆盖判断和导出规划只查询 SQL 元数据，普通写入不解析初始化快照。",
-    "ref": "core/crates/persistence/store/src/transaction/Journal.rs:445"
+    "ref": "core/crates/persistence/store/src/transaction/Journal.rs:425"
   },
   {
     "fact": "同步收据不再声明独立版本，只传递业务数据；业务同步以 `requireCompatible` 判断协议兼容。",

@@ -163,9 +163,9 @@ Space 成员资格不授予其他节点读取本机文件、使用本机终端�
 
 README 声明 API 密钥、设备私钥、配对密钥、会话与本地平台权限默认属于节点本地，加入 Space 不自动复制（`README.md:129`）。
 
-实现与该原则存在冲突：`ModelConfigManager` 的 `preferenceStore` 经 `PreferencesDataStore::newWithStorage` 打开 Space 偏好存储（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:185` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:181` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:167`）。
+实现与该原则存在冲突：`ModelConfigManager` 的 `preferenceStore` 经 `PreferencesDataStore::newWithStorage` 打开 Space 偏好存储（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:227` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:223` `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:209`）。
 
-`writeProvider` 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>` 键（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2308`）。
+`writeProvider` 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>` 键（`core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2281`）。
 
 `ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`（`core/crates/foundation/model/src/ModelConfigData.rs:860` `core/crates/foundation/model/src/ModelConfigData.rs:869`）。
 
@@ -286,13 +286,13 @@ application/core 目录对应当前 crate `operit-core-application`（`core/crat
 - core/crates/persistence/store/src/NetworkControlStore.rs（1966 行，内置角色）
 - core/crates/persistence/store/src/SyncOperationStore.rs（2949 行，同步页上限）
 - core/crates/persistence/store/src/CoreNodeIdentityStore.rs（147 行，节点本地身份存储）
-- core/crates/persistence/store/src/PreferencesDataStore.rs（3152 行，Space 偏好存储的同步日志与描述符）
-- core/crates/runtime/application/src/services/ChatServiceCore.rs（4812 行，Binding 注解方法与路由恢复）
-- core/crates/runtime/application/src/core/application/OperitApplication.rs（1810 行，应用本体）
-- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4426 行，Provider 配置经 Space 偏好存储同步）
+- core/crates/persistence/store/src/PreferencesDataStore.rs（3146 行，Space 偏好存储的同步日志与描述符）
+- core/crates/runtime/application/src/services/ChatServiceCore.rs（4807 行，Binding 注解方法与路由恢复）
+- core/crates/runtime/application/src/core/application/OperitApplication.rs（1808 行，应用本体）
+- core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4245 行，Provider 配置经 Space 偏好存储同步）
 - core/crates/foundation/model/src/ModelConfigData.rs（1092 行，ProviderProfile 含 apiKey、apiKeyPool）
 - core/crates/proxy/local/src/lib.rs（674 行，LocalCoreProxy）
-- core/crates/tool/services/src/tools/ToolPermissionSystem.rs（293 行，AI 能力四档）
+- core/crates/tool/services/src/tools/ToolPermissionSystem.rs（298 行，AI 能力四档）
 - core/crates/tool/services/src/tools/ToolRegistration.rs（1739 行，switch_core 目标校验）
 - core/crates/provider/services/src/chat/config/SystemToolPrompts.rs（915 行，list_core_nodes/switch_core 工具说明）
 - core/crates/node/route-macros/src/lib.rs（1035 行，operit_core_route 注解）

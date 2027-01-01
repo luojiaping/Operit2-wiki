@@ -148,7 +148,7 @@ Space 持久化同步只交换 `SPACE_SYNC_DOMAINS` 七个域（旧基线为服�
 - `CoreSpaceRoutePlan` — 多跳路由计划（旧文档称 RouteTable）；运行时实现，不是领域概念。`core/crates/persistence/store/src/CoreSpaceStore.rs:98`
 - `SpacePersistenceSyncService` — 通过 Router 与可达成员同步持久化数据，含分页、Blob 与调度。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:226`
 - `SyncOperationStore` — 原始操作、接收凭据与日志查询。`core/crates/persistence/store/src/SyncOperationStore.rs:624`
-- `PreferenceMergeStore` — 偏好 owner 声明与物化协调（PreferenceMerge 模块）。`core/crates/persistence/store/src/PreferenceMerge.rs:33`
+- `PreferenceMergeStore` — 偏好 owner 声明与物化协调（PreferenceMerge 模块）。`core/crates/persistence/store/src/PreferenceMerge.rs:34`
 - `PreferencesDataStore` — 单数据集工作副本与原子提交。`core/crates/persistence/store/src/PreferencesDataStore.rs:1341`
 - `RuntimeRemoteLinkService` — 加入和退出走的普通 service call 宿主。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:146`
 - `node.space` / `reconcileSharedSpace` — 成员表分裂收敛的共享空间对账入口。`core/crates/node/runtime/src/NodeSpaceService.rs:15` `core/crates/node/runtime/src/NodeSpaceService.rs:390`

@@ -177,7 +177,7 @@
   },
   {
     "fact": "用户可通过 refreshModelCatalog 手动重试（已由代码验证）",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1368"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1376"
   },
   {
     "fact": "进入模型界面、读取配置、添加或列出模型时直接使用当前目录，不等待 models.dev 请求（已由代码验证）",
@@ -253,7 +253,7 @@
   },
   {
     "fact": "OPENAI_CODEX 先抓取服务商远程模型列表，抓取后不再以 catalogModelIds 补充目录模型",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:929"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:937"
   },
   {
     "fact": "ModelSpecResolver 的 new 对非 LOCAL_MODEL 且非 ToolPkg 动态供应商先要求完整目录；ToolPkg 动态供应商的模型由运行时服务描述，不要求 models.dev 目录",
@@ -289,10 +289,10 @@
   },
   {
     "fact": "模型服务商自身的模型列表请求和连接错误仍按原流程处理，以 ModelListFetch 错误上抛（已由代码验证）",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1023"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:1031"
   },
   {
     "fact": "服务商列表抓取前不再显式调用 requireCatalog 与 refreshCatalogIfStale，目录要求由 ModelSpecResolver::new 在构造时完成",
-    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:921"
+    "ref": "core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:929"
   }
 ]

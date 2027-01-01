@@ -125,27 +125,27 @@
   },
   {
     "fact": "同一规则经共同 f 表示 `Form` 作用于完整数据与 SQL 事务效果，Data 与 Transaction 均实现该接口",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2456"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2486"
   },
   {
     "fact": "Transaction.rs 的 Backend 只有 DataStore 与 Sql 两项，未含 File",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:134"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:139"
   },
   {
     "fact": "Owner 的字段为 backend、path、format 与 layout",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:140"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:145"
   },
   {
     "fact": "Target 分 Data(Owner) 与 Transaction(String) 两种目标",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:148"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:153"
   },
   {
     "fact": "Transaction 的字段为 id、revision、target 与 edits",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:375"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:380"
   },
   {
     "fact": "Transaction 的 backend 恒返回 Sql，事务自身始终是 SQL 数据",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:384"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:389"
   },
   {
     "fact": "Revision 是 SyncOperationOrder 的公开类型别名",
@@ -153,43 +153,43 @@
   },
   {
     "fact": "Edit 的 Set 按 key 与 path 写入值",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:173"
-  },
-  {
-    "fact": "Edit 的 Delete 按 key 与 path 删除",
     "ref": "core/crates/persistence/store/src/Transaction.rs:178"
   },
   {
-    "fact": "Edit 的 Increment 按 key、path 与 delta 做增量",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:182"
+    "fact": "Edit 的 Delete 按 key 与 path 删除",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:183"
   },
   {
-    "fact": "Edit 的 Patch 一次批量设置与删除同一 key 的多个字段",
+    "fact": "Edit 的 Increment 按 key、path 与 delta 做增量",
     "ref": "core/crates/persistence/store/src/Transaction.rs:187"
   },
   {
+    "fact": "Edit 的 Patch 一次批量设置与删除同一 key 的多个字段",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:192"
+  },
+  {
     "fact": "Edit 的 ReplaceRecords 原子替换一个记录命名空间",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:193"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:198"
   },
   {
     "fact": "Path 分 Field、Item 与 Records 三种定位",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:155"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:160"
   },
   {
     "fact": "Data 含 owner 与 values",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:397"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:402"
   },
   {
     "fact": "Data 含 revision，记录文件最后业务修改的顺序",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:403"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:408"
   },
   {
     "fact": "Data 含 deleted 与 aliases，deleted 记录删除事实，aliases 记录身份映射",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:407"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:412"
   },
   {
     "fact": "Data 含 versions 与 additions，versions 记录各修改范围的优先级，additions 记录尚需保留的增量贡献",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:410"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:415"
   },
   {
     "fact": "newer 在同一来源设备内比较 sequence，否则按 Revision 的全序比较",
@@ -201,247 +201,247 @@
   },
   {
     "fact": "ordered 按身份去重并按业务顺序排序，返回统一顺序的事务序列",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:80"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:94"
   },
   {
     "fact": "ordered 在同一来源同一 sequence 出现两条事务时返回错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:104"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:109"
   },
   {
     "fact": "History 的 insert 拒绝空身份，同身份事务须与已存原文一致",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1226"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1256"
   },
   {
     "fact": "高阶事务只允许修改目标事务的 edits 字段，其余元数据不可变",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1262"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1292"
   },
   {
     "fact": "History 的 effective 在高阶事务依赖成环时返回错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1242"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1272"
   },
   {
     "fact": "root 沿事务目标链追溯到一阶事务",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1281"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1311"
   },
   {
     "fact": "History 的 materialize 先对基线做 migrate_data 再重放事务",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1295"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1325"
   },
   {
     "fact": "目标为 Target::Data 但 owner 与当前数据不一致的事务被当作独立数据集跳过",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1319"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1349"
   },
   {
     "fact": "求有效视图或迁移失败的事务记入 pending",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1321"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1351"
   },
   {
     "fact": "应用失败的事务记入 pending",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1337"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1367"
   },
   {
     "fact": "Replay 含 data、applied 与 pending 三个字段",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1350"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1380"
   },
   {
     "fact": "Data 的 apply 要求事务目标等于当前 owner，否则返回 Transaction owner/version is not ready 错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:519"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:524"
   },
   {
     "fact": "Data 的 apply 先在副本上应用全部 edits，全部成功后才整体提交",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:521"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:526"
   },
   {
     "fact": "整体 revision 只在新事务的 revision 更新时才推进",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:555"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:560"
   },
   {
     "fact": "Data 的 apply_edit 对 ReplaceRecords，较旧的整组替换直接跳过",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:578"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:583"
   },
   {
     "fact": "Data 的 apply_edit 对 ReplaceRecords 按整组命名空间保存范围版本",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:613"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:618"
   },
   {
     "fact": "已有更新的祖先范围版本时，较旧的写入被跳过",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:649"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:654"
   },
   {
     "fact": "Increment 要求整数且不溢出，否则返回错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:273"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:278"
   },
   {
-    "fact": "Rule 含 SetArrayItemFields（重写数组项已有可选布尔字段，保留缺失与删除路径）、RenameKey 与 RenameField 两种重命名规则",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:751"
+    "fact": "Rule 含 SetArrayItemFields（重写数组项已有可选布尔字段，保留缺失与删除路径）、ReplaceFieldValue（精确替换字段值，不创建缺失字段、不改变 edit 范围）、RenameKey 与 RenameField 两种重命名规则",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:756"
   },
   {
     "fact": "Rule 含 SplitObject、DropKey 与 SplitRecords 三种结构规则",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:772"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:784"
   },
   {
     "fact": "rename_field 在目标字段已存在时返回 Field destination exists 错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:782"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:794"
   },
   {
     "fact": "Migrations 含 owners、layouts 与 formats 三张表",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1157"
-  },
-  {
-    "fact": "Migrations 的 resolve_path 沿 layout 路由链解析当前路径，成环时返回 Layout migration cycle 错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1164"
-  },
-  {
-    "fact": "Migrations 的 migrate_data 按步骤应用格式规则并迁移数据",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1176"
-  },
-  {
-    "fact": "migrate_data 在应用规则后经 relocate 改写路径并替换 owner",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1177"
-  },
-  {
-    "fact": "Migrations 的 migrate_transaction 只对 Target::Data 的事务做迁移",
     "ref": "core/crates/persistence/store/src/Transaction.rs:1187"
   },
   {
-    "fact": "Migrations 的 steps 在归属未知时返回 Pending layout owner 错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1200"
+    "fact": "Migrations 的 resolve_path 沿 layout 路由链解析当前路径，成环时返回 Layout migration cycle 错误",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1194"
   },
   {
-    "fact": "来源版本高于当前版本时返回 Pending future layout/format 错误",
+    "fact": "Migrations 的 migrate_data 按步骤应用格式规则并迁移数据",
     "ref": "core/crates/persistence/store/src/Transaction.rs:1206"
   },
   {
+    "fact": "migrate_data 在应用规则后经 relocate 改写路径并替换 owner",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1207"
+  },
+  {
+    "fact": "Migrations 的 migrate_transaction 只对 Target::Data 的事务做迁移",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1217"
+  },
+  {
+    "fact": "Migrations 的 steps 在归属未知时返回 Pending layout owner 错误",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1230"
+  },
+  {
+    "fact": "来源版本高于当前版本时返回 Pending future layout/format 错误",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1236"
+  },
+  {
     "fact": "格式迁移规则按来源 format 到当前 format 逐版本选取",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1210"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1240"
   },
   {
     "fact": "Data 的 relocate 按新路径改写 aliases 中的身份映射并替换 owner.path",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:459"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:464"
   },
   {
     "fact": "Snapshot 的字段为 node、data、covered 与 generation",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1383"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1413"
   },
   {
     "fact": "Snapshot 含 damage 字段，记录损坏证据",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1390"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1420"
   },
   {
     "fact": "Snapshot 的 token 对 SQL 后端经 sql_token/indexed_token 以 sql-state-v2 绑定原始行摘要与无损 Coverage 覆盖，其余为整份快照摘要",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1412"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1442"
   },
   {
     "fact": "Snapshot 的 content_digest 只对数据值做摘要，与重放账本无关",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1418"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1448"
   },
   {
     "fact": "Snapshot 的 replace 以 token 做 CAS，期望 token 不符时返回 false",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1426"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1456"
   },
   {
     "fact": "替换成功时 generation 加一",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1434"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1464"
   },
   {
     "fact": "替换成功时合并来源与本地的 covered",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1440"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1470"
   },
   {
     "fact": "Snapshot 的 replay 只重放未被 covered 覆盖的事务",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1446"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1476"
   },
   {
     "fact": "Manifest 的字段为 owner、node、revision、restoration、token 与 digest",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1460"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1490"
   },
   {
     "fact": "Manifest 含 damaged 标记",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1471"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1501"
   },
   {
     "fact": "Manifest 含 contentBytes 字段，记录同步业务内容字节数",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1469"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1499"
   },
   {
     "fact": "compare_manifests 在两端 owner 不一致时返回错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1482"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1512"
   },
   {
     "fact": "compare_manifests 在一端损坏而另一端完好时选完好一方为权威，两端都损坏时返回错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1486"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1516"
   },
   {
     "fact": "摘要相等时判定 Equal",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1496"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1526"
   },
   {
     "fact": "摘要不等时先按 contentBytes、再按 revision、node 的字典序选权威方",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1500"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1530"
   },
   {
     "fact": "compare 在摘要相等时返回 None",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1535"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1565"
   },
   {
     "fact": "Correction 合并两端 covered",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1529"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1559"
   },
   {
     "fact": "serialized_digest 用 Sha256 对序列化形式做摘要，digest 返回其哈希",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1361"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1391"
   },
   {
     "fact": "SqlDataset 的 domain 在聊天数据库路径下为 chat，否则为 plugin_storage",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1824"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1854"
   },
   {
     "fact": "SqlDataset 的 coverage 合并已提交事务身份、初始化覆盖与初始化事务操作身份",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1849"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1879"
   },
   {
     "fact": "SqlDataset 的 initialization 返回当前已保存的初始化事务操作",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:1835"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:1865"
   },
   {
     "fact": "SqlDataset 的 receive_initialization 在操作身份已被覆盖时返回 false，不重复接收",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2252"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2282"
   },
   {
     "fact": "receive_validated_initialization 先经 SqlDataset 的 migrate_data 按声明的迁移链转换历史 owner format，再在转换后 owner 或 domain 不符时返回 Initialization owner differs 错误",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2331"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2361"
   },
   {
     "fact": "提交快照时以 token 做 CAS，当前 token 与期望不符时返回 false",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2394"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2424"
   },
   {
     "fact": "提交快照时在定义给出时经 restore_schema 恢复表结构声明",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2413"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2443"
   },
   {
     "fact": "covered_by_initialization 按初始化覆盖（区间与逐字 ID 两表）判断操作是否已被封存",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2447"
-  },
-  {
-    "fact": "Form 要求实现 migrate 与 apply_rule",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2456"
-  },
-  {
-    "fact": "Data 实现 Form",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2460"
-  },
-  {
-    "fact": "Transaction 实现 Form",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2468"
-  },
-  {
-    "fact": "Migrations 的 migrate 先在副本上迁移，成功后才替换原文",
     "ref": "core/crates/persistence/store/src/Transaction.rs:2477"
   },
   {
+    "fact": "Form 要求实现 migrate 与 apply_rule",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2486"
+  },
+  {
+    "fact": "Data 实现 Form",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2490"
+  },
+  {
+    "fact": "Transaction 实现 Form",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2498"
+  },
+  {
+    "fact": "Migrations 的 migrate 先在副本上迁移，成功后才替换原文",
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2507"
+  },
+  {
     "fact": "Rule 的 apply 先在副本上应用规则，成功后才替换原文",
-    "ref": "core/crates/persistence/store/src/Transaction.rs:2485"
+    "ref": "core/crates/persistence/store/src/Transaction.rs:2515"
   },
   {
     "fact": "operation_digest 对事务引用返回其内容哈希，否则对事务操作做摘要",

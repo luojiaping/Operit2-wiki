@@ -45,79 +45,79 @@
   },
   {
     "fact": "SqliteStore 是共享 SQLite 连接包装器，连接由注册的 runtime host 提供。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:78"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:87"
   },
   {
     "fact": "SqliteStore::openWithHost 打开连接后经 fromConnection 执行 PRAGMA foreign_keys = ON 与 PRAGMA recursive_triggers = ON。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:203"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:245"
   },
   {
     "fact": "SqliteStore::executeBatch 执行一段 SQL 批处理（经 runConnection，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:390"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:471"
   },
   {
     "fact": "SqliteStore::execute 执行一条 SQL 语句并返回受影响行数（经 runConnection，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:396"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:477"
   },
   {
-    "fact": "SqliteStore::queryRows 运行查询并返回全部行（经 runConnection，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:402"
+    "fact": "SqliteStore::queryRows 运行查询并返回全部行（经 runRead，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:483"
   },
   {
-    "fact": "SqliteStore::queryOne 运行查询并返回首行的 Option，不存在时为空（经 runConnection，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:414"
+    "fact": "SqliteStore::queryOne 运行查询并返回首行的 Option，不存在时为空（经 runRead，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:495"
   },
   {
-    "fact": "SqliteStore::queryScalar 取首行首列并转换类型，无行时报错 sqlite query returned no rows（经 runConnection，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:421"
+    "fact": "SqliteStore::queryScalar 取首行首列并转换类型，无行时报错 sqlite query returned no rows（经 runRead，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:502"
   },
   {
-    "fact": "SqliteStore::getUserVersion 读 PRAGMA user_version（经 runConnection，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:434"
+    "fact": "SqliteStore::getUserVersion 读 PRAGMA user_version（经 runRead，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:515"
   },
   {
     "fact": "SqliteStore::setUserVersion 写 PRAGMA user_version（经 runConnection，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:440"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:521"
   },
   {
-    "fact": "SqliteStore::tableExists 查 sqlite_master 判断指定表是否存在（经 runConnection，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:447"
+    "fact": "SqliteStore::tableExists 查 sqlite_master 判断指定表是否存在（经 runRead，要求 storage host 存在，缺失时在执行 SQL 前报错）。",
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:528"
   },
   {
     "fact": "SqliteStore::addInvalidationObserver 注册失效回调。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:457"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:538"
   },
   {
     "fact": "SqliteStore::notifyInvalidated 依次调用全部已注册失效回调。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:512"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:603"
   },
   {
     "fact": "SqliteStore::transaction 在 action 成功时提交，失败时显式回滚；回滚也失败时返回同时携带 action 错误与 rollback 错误的 TransactionRollback。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:552"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:652"
   },
   {
     "fact": "测试 failed_action_rolls_back_explicitly_without_destructor_cleanup 要求失败的 action 恰好显式回滚一次，不依赖析构清理。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:1113"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:1269"
   },
   {
     "fact": "SqliteTransaction::execute 在事务内执行语句。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:564"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:664"
   },
   {
     "fact": "SqliteTransaction::lastInsertRowId 返回事务内最后插入行的 id。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:597"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:697"
   },
   {
     "fact": "FromSqliteValue 把 host 的 SqliteValue 转成 Rust 强类型值。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:646"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:746"
   },
   {
     "fact": "ToSqliteValue 把 Rust 值转成 host 的 SqliteValue。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:699"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:799"
   },
   {
     "fact": "sqliteParams! 宏把值转成 SqliteValue 参数向量。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:769"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:869"
   },
   {
     "fact": "CoreNodeIdentity 只有一个字段 nodeId。",
@@ -721,6 +721,6 @@
   },
   {
     "fact": "SqliteStore 的 addInvalidationObserver 把实时 store 传给失效回调，回调不必持有自己的 store。",
-    "ref": "core/crates/persistence/store/src/SqliteStore.rs:456"
+    "ref": "core/crates/persistence/store/src/SqliteStore.rs:538"
   }
 ]

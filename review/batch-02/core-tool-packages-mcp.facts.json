@@ -189,59 +189,59 @@
   },
   {
     "fact": "`MCPManager` 状态按运行时存储属主隔离，`INSTANCES` 为 `ArcSwapOption` 注册表。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:24"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:25"
   },
   {
     "fact": "`getInstance` 按传入 `HostManager` 的 `runtimeStorageHost` 属主共享状态：同一属主返回已有状态且不更新 context，不同属主新建状态；无运行时存储时 panic。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:29"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:36"
   },
   {
-    "fact": "管理器内部状态含 clientCache、serverConfigCache 与 connectionFailureReasons 三个按名索引的表。",
+    "fact": "管理器内部状态含 clientCache、serverConfigCache、hiddenServers 与 connectionFailureReasons 四个按名索引的表/集合。",
     "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:18"
   },
   {
     "fact": "isServerRegistered 检查服务器名是否在 serverConfigCache 中。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:56"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:63"
   },
   {
     "fact": "getRegisteredServers 返回全部已注册 MCP 服务器配置的克隆。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:62"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:91"
   },
   {
     "fact": "getLastConnectionFailureReason 返回某服务器最近一次连接失败的原因。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:75"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:104"
   },
   {
     "fact": "getClientForMetadata 不发起网络 I/O，未缓存时新建一个未连接的 MCPBridgeClient 返回。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:84"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:113"
   },
   {
     "fact": "`getOrCreateClient` 不再走 ping 缓存快返：它取缓存或新建的客户端后直接调 `connect()`，成功才入缓存返回，失败则从缓存移除并记录失败原因。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:89"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:118"
   },
   {
     "fact": "连接失败时记录失败原因并从缓存移除客户端。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:93"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:126"
   },
   {
     "fact": "`getOrCreateClient` 对未注册的服务器名返回 None，不再记录失败原因。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:89"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:118"
   },
   {
     "fact": "registerServer 注册或替换配置，同时清除失败原因与缓存客户端。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:108"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:137"
   },
   {
     "fact": "registerServerFromEndpoint 用 capabilities [\"tools\"] 注册服务器。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:130"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:160"
   },
   {
     "fact": "unregisterServer 移除配置与失败原因并断开缓存客户端。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:138"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:168"
   },
   {
     "fact": "shutdown 断开全部缓存客户端。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:151"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:182"
   },
   {
     "fact": "MCP 工具名须为 server_name:tool_name，少于两段报错。",
@@ -369,7 +369,7 @@
   },
   {
     "fact": "select_tool 先要求注册表就绪，再经 selectPackageTool 检查包已启用，否则报错 Package is disabled。",
-    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:2774"
+    "ref": "core/crates/tool/services/src/tools/packTool/RuntimePackageManager.rs:2825"
   },
   {
     "fact": "select_tool 返回工具定义、激活状态 id、包 API 版本与 ToolPkg 子包运行时；取不到包 API 版本时报错 Package not registered。",
@@ -485,11 +485,11 @@
   },
   {
     "fact": "MCPManager 使用 mcp_runtime::plugins 的 MCPBridgeClient 与 MCP 服务器通信。",
-    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:7"
+    "ref": "core/crates/tool/services/src/tools/mcp/MCPManager.rs:6"
   },
   {
     "fact": "依赖调用的调用方只需绑定 ToolPkg context，请求的目标运行时固定为 main。",
-    "ref": "core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:2393"
+    "ref": "core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs:2389"
   },
   {
     "fact": "`package_name` 参数指定要激活的包。",

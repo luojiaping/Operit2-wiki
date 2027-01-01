@@ -405,119 +405,119 @@
   },
   {
     "fact": "chatPluginDetails 的 tools 用 take(3) 截取，每页返回 3 个工具名",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3078"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3073"
   },
   {
     "fact": "chatPluginStatus 只运行插件自有的诊断导出，不做只读模块存在检查",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3087"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3082"
   },
   {
     "fact": "chatPluginStatus 的 testKind 缺省为 connection，对应 test_connection；tool 对应 test_tool_call",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3101"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3096"
   },
   {
     "fact": "chatInputMenuSettings 从聊天执行 Core 读取全部输入框行为设置",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3148"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3143"
   },
   {
     "fact": "saveChatInputMenuSettings 只写提供的字段，保留其他设置的并发修改",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3180"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3175"
   },
   {
     "fact": "chatInputMenuSummary 返回当前窗口大小、输入输出 token 数与最大上下文长度",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3239"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3234"
   },
   {
     "fact": "respondChatToolPermission 经归属聊天路由响应工具权限请求",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3361"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3356"
   },
   {
     "fact": "localChatMessagesFlow 返回本地 Core 上指定聊天的消息流；打开时若该聊天有进行中的显示流，会把活动流补挂到未完成、选中版本一致且尚无 contentStream 的占位消息上，晚到观察者也能看到实时回复",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3979"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3974"
   },
   {
     "fact": "chatStateFlow 返回 Binding 选中 Core 上指定聊天的运行时状态流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3399"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3394"
   },
   {
     "fact": "localChatStateFlow 返回本地 Core 上指定聊天的运行时状态流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3410"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3405"
   },
   {
     "fact": "localChatStateFlow 用 combine5 合并执行状态、显示窗口状态、文件上下文、待发队列与工具权限请求五路流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3410"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3405"
   },
   {
     "fact": "showChatHistorySelector 返回聊天历史选择器是否可见",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3490"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3485"
   },
   {
     "fact": "attachments 返回待发输入附件的快照",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3495"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3490"
   },
   {
     "fact": "getChatHistoryDelegate 返回聊天历史操作的可变访问",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3500"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3495"
   },
   {
     "fact": "getMessageProcessingDelegate 返回消息处理状态的可变访问",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3505"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3500"
   },
   {
     "fact": "getMessageCoordinationDelegate 在增强 AI 已初始化时返回消息协调状态的可变访问",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3510"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3505"
   },
   {
     "fact": "getTokenStatisticsDelegate 返回协调 delegate 持有的 token 统计状态",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3516"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3511"
   },
   {
     "fact": "getEnhancedAiService 返回当前聊天核心使用的增强 AI 服务",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3547"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3542"
   },
   {
     "fact": "isInitialized 返回聊天核心是否完成 delegate 初始化",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3552"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3547"
   },
   {
     "fact": "setSpeakMessageHandler 注册消息朗读动作使用的语音处理器",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3575"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3570"
   },
   {
     "fact": "reloadChatMessagesSmart 用显示窗口策略重新加载请求聊天的消息",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3581"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3576"
   },
   {
     "fact": "loadOlderMessagesForCurrentChat 把更早的消息加载进当前聊天显示窗口",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3589"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3584"
   },
   {
     "fact": "loadNewerMessagesForCurrentChat 把更新的消息加载进当前聊天显示窗口",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3597"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3592"
   },
   {
     "fact": "showLatestMessagesForCurrentChat 把当前聊天显示窗口移到最新消息",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3605"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3600"
   },
   {
     "fact": "revealMessageForCurrentChat 在当前聊天显示窗口内揭示一条指定消息",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3614"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3609"
   },
   {
     "fact": "loadChatMessageLocatorPreviews 搜索聊天并返回轻量消息预览用于导航",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3624"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3619"
   },
   {
     "fact": "setMessageFavorite 按消息时间戳标记或取消标记一条消息为收藏",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3638"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3633"
   },
   {
     "fact": "getMimeTypeFromPath 按文件扩展名返回 MIME 类型，未知扩展名返回 application/octet-stream",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3841"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3836"
   },
   {
     "fact": "authorizeChatImage 仅当图片 id 被本聊天的消息引用且长度不超过 80 字符时才授权",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3918"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3913"
   },
   {
     "fact": "ProviderRuntimeSupportService 是创建 provider 运行时服务的工厂结构",
