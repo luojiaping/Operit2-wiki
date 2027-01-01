@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 16:41 UTC",
+  "updated": "2027-01-01 16:46 UTC",
   "entries": [
     {
       "id": "batch-00/outline",
@@ -754,7 +754,7 @@
       "facts_count": 101,
       "refs_valid": "",
       "critic": "",
-      "summary": "Subagent 并行：5 个模型工具、并发上限 8、无唤醒轮询、重启标 interrupted",
+      "summary": "Subagent 并行：5 个模型工具、并发上限默认 64、可设 1–1000、无唤醒轮询、重启标 interrupted",
       "updated": "2027-01-02"
     },
     {
