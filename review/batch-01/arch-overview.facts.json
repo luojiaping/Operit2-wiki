@@ -241,7 +241,7 @@
   },
   {
     "fact": "本地 App 经 LocalCoreProxy 进入本机 Core，跨节点请求再经本机 CoreNodeRouter 路由",
-    "ref": "core/crates/application/core/src/lib.rs:256"
+    "ref": "core/crates/application/core/src/lib.rs:257"
   },
   {
     "fact": "带 Binding 注解的方法（聊天发送、恢复、取消、本地推理、ToolPkg 路由等）进入 Binding 路由；未注解的方法留在本地 Core 执行",

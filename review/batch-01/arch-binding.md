@@ -213,7 +213,7 @@ upsert 操作的 `payload` 中 `binding.key` 必须与 `entityId` 一致。`core
 - `docs/core-node-space-binding-architecture.md`（50 行，100% 已读）
 - `docs/link-access-architecture.md`（26 行，100% 已读）
 - `core/crates/persistence/store/src/CoreNodeBindingStore.rs`（414 行，100% 已读）
-- `core/crates/persistence/store/src/SyncOperationStore.rs`（2943 行；`SyncOperationOrder` :357 已读）
+- `core/crates/persistence/store/src/SyncOperationStore.rs`（2949 行；`SyncOperationOrder` :357 已读）
 - `core/crates/persistence/store/src/repository/ChatHistoryManager.rs`（2294 行；`createBinding` :2217、`deleteChatHistory` :1639 已读）
 - `core/crates/persistence/store/src/sync/SqlChatSyncStore.rs`（1782 行；`commitAssistantMessageSegment` :299 已读）
 - `core/crates/persistence/store/src/ChatExecutionLease.rs`（244 行；`admit` :59 已读）

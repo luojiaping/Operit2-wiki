@@ -13,11 +13,11 @@
   },
   {
     "fact": "操作日志经 `Router` / `PeerSync` 到达对端。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1910"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1915"
   },
   {
     "fact": "对端按原始操作与接收凭据经数据集解码与重放计划、原子提交后通知。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1362"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1365"
   },
   {
     "fact": "`SpacePersistenceSyncService` 管授权、交换、分页、Blob 与调度。",
@@ -185,7 +185,7 @@
   },
   {
     "fact": "同步提交后通过 Host 调度器停止该会话的本地执行并清理界面，不另建删除 RPC。",
-    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1502"
+    "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:1505"
   },
   {
     "fact": "数据库 28 → 29 为删除事实建立查询索引，并在同一升级事务内清除旧链路已删除却又被恢复的会话行。",
@@ -201,11 +201,11 @@
   },
   {
     "fact": "SQL 元数据索引先规划页面，再读取选中的载荷，旧 JSONL 与接收文件仅由兼容导入器读取。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2837"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2843"
   },
   {
     "fact": "收据、domain、数据集和水位先筛选，调用者过滤先于实体状态压缩；偏好域不进行实体状态压缩，delivery 模式下 binding 亦发送完整历史。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2870"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2876"
   },
   {
     "fact": "需要检查 payload 的记录逐条解码，页面按精确序列化字节数与记录数限制，单条超限记录由传输层处理。",
@@ -229,15 +229,15 @@
   },
   {
     "fact": "`importLegacyJournal` 是已退休文件账本的唯一读取者，只在首次打开 SQL 事务账本时导入一次。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2397"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2403"
   },
   {
     "fact": "生产接收由 receiveOperations 分流：非 SQL-owned 操作经 `prepareOriginals` 准备后写入日志，SQL-owned 操作由其 owner 提交收据并随待处理集返回。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2665"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2671"
   },
   {
     "fact": "`prepareOriginals` 先校验并编码原始操作，返回的发布闭包在 SQL 事务内写入：pending 时经 Journal::put_received 保存，非 pending 时逐条经 Journal::put_prepared 保存。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2439"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2445"
   },
   {
     "fact": "SQL 完整快照仍携带所有表列和原始覆盖凭据，用于条件导出、修复与提交校验。",
@@ -293,11 +293,11 @@
   },
   {
     "fact": "Blob 引用按内容哈希和大小去重，每页每端一次批量存在性调用，逐项保留错误。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1538"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1543"
   },
   {
     "fact": "传输前后仍检查存储授权，落盘后仍验证完整哈希。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1609"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1614"
   },
   {
     "fact": "矫正日志保留 reason、选定来源、两端摘要前缀、内容字节与修订号，完成日志记录矫正数、完整性与耗时。",
@@ -305,7 +305,7 @@
   },
   {
     "fact": "`sync_cycle.start` 记录本轮合并的唤醒来源，包括服务启动、同步数据变更、连接变化、加入 Space、工作区扫描和上一轮运行期间的新变更。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1793"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1798"
   },
   {
     "fact": "周期开始不表示执行了全量快照传输。",
@@ -369,7 +369,7 @@
   },
   {
     "fact": "未声明同步归属的文件记录 INFO 并退出同步，原文件保留，已知旧路径通过 layout 退休。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2736"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2742"
   },
   {
     "fact": "并发写入使比较过期时返回 Stale 并重新捕获持久边界交换（非强制且干净时可延后），权限检查继续生效。",
@@ -537,7 +537,7 @@
   },
   {
     "fact": "调度周期仅在 space_joined 时做 Full 工作区发现、service_start 时做 Due 发现，其余唤醒不重复扫描文件系统（扫描器另按定时做 Due 扫描）。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1781"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1786"
   },
   {
     "fact": "随后调用 `activePeerNodeIds` 取活跃对端节点 ID。",
@@ -704,7 +704,7 @@
     "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1075"
   },
   {
-    "fact": "`synchronizeRequiredBlobs` 同步本批操作所需的 Blob 引用，SQL 初始化先尝试分区增量暂存。",
+    "fact": "`synchronizeRequiredBlobs` 同步本批操作所需的 Blob 引用；SQL 初始化先尝试分区增量暂存，但 chat 域 schemaVersion 为 1 时跳过 prepareInitialization，直接复用已封存的 V1 聊天 Blob 跨对端与重试，新编辑另走独立操作。",
     "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1486"
   },
   {
@@ -737,7 +737,7 @@
   },
   {
     "fact": "切分时操作保持完整，事务不被切分。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2157"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2162"
   },
   {
     "fact": "分块按导出归属分别发给远端与本地的 `SyncApplyOperations` 应用。",
@@ -785,103 +785,103 @@
   },
   {
     "fact": "Blob 引用按 `contentHash` 与 `size` 去重。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1532"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1537"
   },
   {
     "fact": "对两端各调用一次 `blobPresence` 做批量存在性查询。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1538"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1543"
   },
   {
     "fact": "两端都没有的 Blob 返回含 `contentHash` 的缺失错误。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1545"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1550"
   },
   {
     "fact": "`blobPresence` 每端一次分发批量查询存在性，逐项保留错误。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1630"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1635"
   },
   {
     "fact": "Blob 存在性响应长度与引用数不符时返回错误。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1634"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1639"
   },
   {
     "fact": "`transferBlobBatch` 只做分发：本端持有时以 `SyncOfferBlobs` 把引用清单 offer 给接收端调度，远端持有时经 requestBlobsFrom 申请；实际流式传输由 sendBlobsTo 按接收端选定的已落盘偏移断点续传。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1641"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1646"
   },
   {
     "fact": "sendBlobsTo 流式发送时每满一个缓冲与收尾发送前调用 `requirePeerStorageProviders` 检查存储授权。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1731"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1736"
   },
   {
     "fact": "transferBlobs 在批量传输后调用 `blobPresence` 验证两端 Blob 已持久化，未持久化时报错。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1611"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1616"
   },
   {
     "fact": "块为空时返回 `Invalid synchronization blob chunk: hash={} offset={offset} length={length} size={}` 错误。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1727"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1732"
   },
   {
     "fact": "块超出声明大小时返回 `Invalid synchronization blob chunk: hash={} offset={offset} length={length} size={}` 错误。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1727"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1732"
   },
   {
     "fact": "服务运行中时调度原因合并进 `synchronizationReasons` 集合，未启动时直接返回不记录。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1753"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1758"
   },
   {
     "fact": "已有待执行任务时直接返回，不重复排队，判定点为 `synchronizationScheduled`。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1760"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1765"
   },
   {
     "fact": "同步任务走 Host 阻塞异步任务 `core-node-space-persistence-sync`。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1768"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1773"
   },
   {
     "fact": "同步任务开始时记录 `sync_cycle.start`，含本地节点、修订号与合并后的触发原因。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1793"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1798"
   },
   {
     "fact": "同步任务结束时若仍有新变更请求或修订号变化，以 `changes_during_pass` 为原因重新调度。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1831"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1836"
   },
   {
     "fact": "投影协议协商只针对 `activePeerNodeIds` 中且 `hasAuthenticatedSpacePeer` 的直连对端，否则返回 None。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1937"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1942"
   },
   {
     "fact": "中继路由上的普通控制与业务同步不依赖投影协议协商。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1935"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1940"
   },
   {
     "fact": "`mergeSyncOperations` 把两端操作按 `orderForDelivery` 排成确定顺序（SQL 初始化基线优先，其余按因果与业务顺序）。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2125"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2130"
   },
   {
     "fact": "单条操作超过上限时返回 `SYNC_OPERATION_TOO_LARGE` 错误而不是发送。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2179"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2184"
   },
   {
     "fact": "`validateSyncReceipt` 只校验收据区间与内容的有效性，不再检查协议版本。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1895"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1900"
   },
   {
     "fact": "`validateSyncReceipt` 把时钟解析为 `SyncReceipt` 并调用其 `validate`。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1895"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1900"
   },
   {
     "fact": "`clockStateSummary` 取收据的非空 `stateSummary` 作为状态摘要，缺失时报错。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1904"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1909"
   },
   {
     "fact": "`callLocal` 通过本进程 Core 调用 `application` 目标的方法。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1859"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1864"
   },
   {
     "fact": "`callRemote` 通过 Router 向目标节点发 PeerSync 方法请求。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1910"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1915"
   },
   {
     "fact": "慢同步调用达到 250 毫秒时记 `sync_call.slow` 跟踪日志。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1979"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1984"
   },
   {
     "fact": "`backoffElapsed` 在 `consecutiveFailures` 为 0 时返回 true。",

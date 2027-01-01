@@ -174,10 +174,10 @@ Space 持久化同步只交换 `SPACE_SYNC_DOMAINS` 七个域（旧基线为服�
 - `docs/sync-architecture.md`（23 行，100% 已读）
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3190 行，成员投影、拓扑、退出与路由计划区段已读）
 - `core/crates/persistence/store/src/NetworkControlStore.rs`（1966 行，内置角色与 AdmitSpace 区段已读）
-- `core/crates/persistence/store/src/SyncOperationStore.rs`（2943 行，outbox 区段已读）
+- `core/crates/persistence/store/src/SyncOperationStore.rs`（2949 行，outbox 区段已读）
 - `core/crates/persistence/store/src/PreferencesDataStore.rs`（3152 行，定义区段已读）
 - `core/crates/persistence/store/src/PreferenceMerge.rs`（962 行，定义区段已读）
-- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（2514 行，门控、同步域与投影交换区段已读）
+- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（2519 行，门控、同步域与投影交换区段已读）
 - `core/crates/node/runtime/src/CoreNodeRouter.rs`（6217 行，Peer Link 图与多跳路由区段已读）
 - `core/crates/node/runtime/src/NodeSpaceService.rs`（918 行，Space 协议分发区段已读）
 - `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1630 行，加入、退出与重命名区段已读）

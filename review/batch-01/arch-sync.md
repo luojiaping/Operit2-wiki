@@ -71,7 +71,7 @@ date: 2026-11-11
 ### 日志、待应用记录与内存边界
 
 - 生产日志位于 `transactions.sqlite`，聊天和插件 SQL 通过同一 source 接口导出各自的业务日志（`core/crates/persistence/store/src/transaction/Journal.rs:40`、`core/crates/persistence/store/src/transaction/Kernel.rs:194`）。
-- 收据、domain、数据集和水位先筛选；偏好域不进行实体状态压缩，delivery 模式下 binding 亦发送完整历史（`core/crates/persistence/store/src/SyncOperationStore.rs:2870`）。
+- 收据、domain、数据集和水位先筛选；偏好域不进行实体状态压缩，delivery 模式下 binding 亦发送完整历史（`core/crates/persistence/store/src/SyncOperationStore.rs:2876`）。
 - 页面按精确序列化字节数与记录数限制；单条超限记录由传输层处理（`core/crates/persistence/store/src/SyncOperationStore.rs:392`）。
 - 待应用原件、收据和指纹保存在 `transactions.sqlite`，应用完成后更新 SQL 状态（`core/crates/persistence/store/src/transaction/Journal.rs:40`）。
 - 旧 `receive_state.json` 和 `pending` 目录 仅供首次迁移读取，提交后清理（`core/crates/persistence/store/src/SyncOperationStore.rs:2267`、`core/crates/persistence/store/src/SyncOperationStore.rs:2274`）。
@@ -86,11 +86,11 @@ date: 2026-11-11
 
 - 同一对已授权存储节点仅由 CoreNode ID 字典序较小的一端协调完整双向交换（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:770`）。
 - 轻量探测和完整收据使用同一个本地创作时钟、投影计数及设备偏好修订摘要（`core/crates/persistence/store/src/SyncOperationStore.rs:1289`）。
-- Blob 引用按内容哈希和大小去重，每页每端一次批量存在性调用；传输前后仍检查存储授权，落盘后仍验证完整哈希（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1532`、`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1629`）。
+- Blob 引用按内容哈希和大小去重，每页每端一次批量存在性调用；传输前后仍检查存储授权，落盘后仍验证完整哈希（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1537`、`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1634`）。
 
 ### 诊断日志
 
-- `sync_cycle.start` 记录本轮合并的唤醒来源，周期开始不表示执行了全量快照传输（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1793`）。
+- `sync_cycle.start` 记录本轮合并的唤醒来源，周期开始不表示执行了全量快照传输（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1798`）。
 - `sync_gate.required` 记录进入对端同步流程的条件（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:969`）。
 - `sync_pass.start`、`sync_pass.done`、`sync_pass.failed` 记录目标节点、调用来源、排队与执行耗时及失败后的重试时间（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:672`、`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:701`、`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:715`）。
 - `sync_consistency.correct` 日志输出 `target`、`mode=snapshot`、`owner`、`reason`、`source`、`localDigest`、`remoteDigest`、`localContentBytes`、`remoteContentBytes`、`damaged`、`localRevision`、`remoteRevision` 字段；`reason` 取 `local-missing`、`remote-missing`、`damaged`、`restored-baseline`、`content-size`、`equal-revision-drift`、`revision-drift` 七值（`core/crates/node/runtime/src/SyncConsistency.rs:76` `core/crates/node/runtime/src/SyncConsistency.rs:87`）。
@@ -164,10 +164,10 @@ date: 2026-11-11
 - docs/transaction-model.md（345 行，全文已读）
 - docs/transaction-sync-contract.md（64 行，全文已读）
 - core/crates/node/runtime/src/SyncConsistency.rs（406 行，全文已读）
-- core/crates/node/runtime/src/SpacePersistenceSyncService.rs（2514 行，节选已读）
+- core/crates/node/runtime/src/SpacePersistenceSyncService.rs（2519 行，节选已读）
 - core/crates/node/runtime/src/peer/sync_dispatch.rs（143 行，节选已读）
 - core/crates/node/runtime/src/NodeSpaceService.rs（918 行，节选已读）
-- core/crates/persistence/store/src/SyncOperationStore.rs（2943 行，节选已读）
+- core/crates/persistence/store/src/SyncOperationStore.rs（2949 行，节选已读）
 - core/crates/persistence/store/src/PreferenceMerge.rs（962 行，节选已读）
 - core/crates/persistence/store/src/PreferencesDataStore.rs（3152 行，节选已读）
 - core/crates/persistence/store/src/PreferenceLayout.rs（198 行，节选已读）

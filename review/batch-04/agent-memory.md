@@ -70,8 +70,8 @@ date: 2026-11-11
 ### 间隔推进
 
 - 间隔钩子每 60 秒调用 `runMemoryJobs()`（`plugins/packages/buildin/character_cards/src/memory-jobs/hooks.ts:18`）。
-- 导出的 `runMemoryJobs()` 把调用转给服务实例（`plugins/packages/buildin/character_cards/src/service-runtime.ts:290`）。
-- 服务运行时的 `runMemoryJobs` 调用 `jobs.tick()`（`plugins/packages/buildin/character_cards/src/service-runtime.ts:119`）。
+- 导出的 `runMemoryJobs()` 把调用转给服务实例（`plugins/packages/buildin/character_cards/src/service-runtime.ts:264`）。
+- 服务运行时的 `runMemoryJobs` 调用 `jobs.tick()`（`plugins/packages/buildin/character_cards/src/service-runtime.ts:106`）。
 - `tick()` 在已有一次正在跑的 pass 时共享它（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:326`）。
 - 每轮先列出全部记忆 owner 再逐个推进（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:339`）。
 - 处理中超过 30 分钟租约的本设备候选会被打回 `pending`（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:363`）。
@@ -195,7 +195,7 @@ date: 2026-11-11
 2. 助手回复落库后，消息钩子派发 `memory.candidate.enqueue`（`plugins/packages/buildin/character_cards/src/memory-jobs/hooks.ts:14`）。
 3. 校验发送者、作者权限与 owner，写入一条 `pending` 候选（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:103`）。
 4. 每 60 秒，`onMemoryInterval` 调用 `runMemoryJobs()`（`plugins/packages/buildin/character_cards/src/memory-jobs/hooks.ts:18`）。
-5. `runMemoryJobs` 转给服务实例，调用 `jobs.tick()`（`plugins/packages/buildin/character_cards/src/service-runtime.ts:119`）。
+5. `runMemoryJobs` 转给服务实例，调用 `jobs.tick()`（`plugins/packages/buildin/character_cards/src/service-runtime.ts:106`）。
 6. 推进各 owner：先回收超租约与无生产设备的历史任务（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:360`）。
 7. 本设备的重建任务按窗口推进，每窗口先复核源消息版本再提取（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:166`）。
 8. 待处理候选少于 5 条时只有重试候选成批，新候选等凑满 5 条（`plugins/packages/buildin/character_cards/src/memory-jobs/scheduler.ts:291`）。

@@ -190,7 +190,7 @@ date: 2026-11-11
 - core/crates/plugin/sdk/src/js_sdk/tool_display_labels.json（118 行）
 - core/crates/plugin/sdk/src/js_sdk/tool_types.rs（344 行）
 - core/crates/plugin/sdk/src/package.rs（169 行）
-- core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs（4007 行）
+- core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs（4033 行）
 - core/crates/tool/services/src/ConversationMarkupManager.rs（160 行）
 - core/crates/tool/services/src/tools/AIToolHandler.rs（4781 行）
 - tools/tests/webview_zoom.test.mjs（109 行）

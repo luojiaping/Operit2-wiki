@@ -18,9 +18,9 @@ Core 整体的 crate 拆分见 [[core-overview|Core 总览与 crate 边界]]；R
 - `CoreApplication` — 一棵 Core 树的门面与生命周期所有者（`core/crates/application/core/src/lib.rs:70`）
 - `CoreApplicationConfig` — 启动一棵 Core 树所需的 Host 输入（`core/crates/application/core/src/lib.rs:25`）
 - `LocalCoreProxy` — 本地 Core 客户端入口（`core/crates/application/core/src/lib.rs:71`）
-- `CoreNodeRouter` — 拥有 Rust 路由分发的路由器（`core/crates/application/core/src/lib.rs:266`）
-- `CoreNodeLocalRuntime` — 节点树拥有的本地运行时能力句柄（`core/crates/application/core/src/lib.rs:261`）
-- `RuntimeRemoteLinkService` — Access 服务门面（`core/crates/application/core/src/lib.rs:282`）
+- `CoreNodeRouter` — 拥有 Rust 路由分发的路由器（`core/crates/application/core/src/lib.rs:267`）
+- `CoreNodeLocalRuntime` — 节点树拥有的本地运行时能力句柄（`core/crates/application/core/src/lib.rs:262`）
+- `RuntimeRemoteLinkService` — Access 服务门面（`core/crates/application/core/src/lib.rs:283`）
 - `NodeServices` — 应用、CLI 与 Router 共用的节点服务（`core/crates/application/core/src/lib.rs:46`）
 - `OperitPluginSdkIpcBridge` — Plugin SDK IPC 桥，可为空（`core/crates/application/core/src/lib.rs:79`）
 - `Channel` — 一条双工传输通道（`core/crates/application/core/src/device_transport.rs:12`）
@@ -30,10 +30,10 @@ Core 整体的 crate 拆分见 [[core-overview|Core 总览与 crate 边界]]；R
 主入口：CoreApplication 的 `start`（`core/crates/application/core/src/lib.rs:84`）。
 数据流向：Host 以 `HostManager` 与 `LinkDeviceInfo` 组装 `CoreApplicationConfig`（`core/crates/application/core/src/lib.rs:25`）→
 `start` 由此建出 `LocalCoreProxy`（`core/crates/application/core/src/lib.rs:89`）→
-再由它派生 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:176`）→
-再创建 `RuntimeRemoteLinkService`（`core/crates/application/core/src/lib.rs:185`）→
-Host 拿 `localClient`() 等句柄使用（`core/crates/application/core/src/lib.rs:256`）→
-`shutdown`() 停整棵树（`core/crates/application/core/src/lib.rs:287`）。
+再由它派生 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:177`）→
+再创建 `RuntimeRemoteLinkService`（`core/crates/application/core/src/lib.rs:186`）→
+Host 拿 `localClient`() 等句柄使用（`core/crates/application/core/src/lib.rs:257`）→
+`shutdown`() 停整棵树（`core/crates/application/core/src/lib.rs:288`）。
 
 ## 核心机制
 
@@ -41,9 +41,9 @@ Host 拿 `localClient`() 等句柄使用（`core/crates/application/core/src/lib
 
 - 组装件之一是 `OperitApplication`，即 runtime 应用入口（`core/crates/application/core/src/lib.rs:87`）。
 - 组装件之二是 `LocalCoreProxy`，即 proxy 本地客户端（`core/crates/application/core/src/lib.rs:89`）。
-- 组装件之三是 `CoreNodeRouter`，即 node 侧路由（`core/crates/application/core/src/lib.rs:176`）。
+- 组装件之三是 `CoreNodeRouter`，即 node 侧路由（`core/crates/application/core/src/lib.rs:177`）。
 - 组装件之四是 `NodeServices`，即 node 侧共用服务（`core/crates/application/core/src/lib.rs:96`）。
-- 组装件之五是 `RuntimeRemoteLinkService`，即 access 服务门面（`core/crates/application/core/src/lib.rs:185`）。
+- 组装件之五是 `RuntimeRemoteLinkService`，即 access 服务门面（`core/crates/application/core/src/lib.rs:186`）。
 
 **启动配置**
 
@@ -71,34 +71,34 @@ Host 拿 `localClient`() 等句柄使用（`core/crates/application/core/src/lib
 - `startWithSharedLocalClientConfigured` 的第三个参数 `startSpaceSync` 决定持久化工作线程是否由本 Core 树拥有（`core/crates/application/core/src/lib.rs:173`）。
 - `startWithSharedLocalClientConfigured` 是私有函数，只在 `start` 与 `prepareSharedLocalClient` 内部调用（`core/crates/application/core/src/lib.rs:170`、`core/crates/application/core/src/lib.rs:127`）。
 - 节点运行时取自 `localClient` 的 `coreNodeLocalRuntime` 方法（`core/crates/application/core/src/lib.rs:175`）。
-- `CoreNodeRouter` 由 `nodeRuntime` 创建并包进 `Arc`（`core/crates/application/core/src/lib.rs:176`）。
+- `CoreNodeRouter` 由 `nodeRuntime` 创建并包进 `Arc`（`core/crates/application/core/src/lib.rs:177`）。
 - `nodeRuntime` 字段的类型是 `CoreNodeLocalRuntime`（`core/crates/application/core/src/lib.rs:72`）。
-- `nodeRouter` 绑定 `localClient` 的 `deviceToolService` 作为设备工具服务（`core/crates/application/core/src/lib.rs:177`）。
-- 代码注释写明，精简或测试 Host 省略任务调度时，设备调用明确失败，Core 启动与同步本地工具仍可用（`core/crates/application/core/src/lib.rs:178`）。
-- 只有 `hostManager` 提供 `hostRuntimeTaskSchedulerHost` 时才绑定 `CoreDeviceToolRuntime`（`core/crates/application/core/src/lib.rs:180`）。
-- `RuntimeRemoteLinkService` 由 `nodeRuntime` 与 `nodeRouter` 创建（`core/crates/application/core/src/lib.rs:185`）。
-- `initializeDeviceInfo` 初始化设备资料，失败时向上传播错误（`core/crates/application/core/src/lib.rs:192`）。
-- `localClient` 绑定路由变更处理函数，变更请求经 `routeChangeServices` 转发给 `requestChangeRoute`（`core/crates/application/core/src/lib.rs:197`）。
-- `pluginSdkIpcBridge` 只在 `hostManager` 提供 `pluginSdkIpcHost` 时创建（`core/crates/application/core/src/lib.rs:205`）。
-- 创建 Plugin SDK IPC 桥要求 Host 任务调度器，缺失时返回 `"Plugin SDK IPC requires a Host task scheduler"` 错误（`core/crates/application/core/src/lib.rs:210`）。
-- Plugin SDK IPC 桥的目标是 `nodeRouter`，类型为 `PluginSdkLinkTarget`（`core/crates/application/core/src/lib.rs:211`）。
-- 桥使用 `operit_proxy_local` 的 `pluginSdkSurface` 作为插件表面（`core/crates/application/core/src/lib.rs:217`）。
-- `installNodeServices` 先把 `NodeServices` 装进 `nodeRouter`，再按 `startSpaceSync` 决定是否启动 Space 同步（`core/crates/application/core/src/lib.rs:242`）。
-- `startSpaceSync` 启动失败时向上传播错误（`core/crates/application/core/src/lib.rs:245`）。
-- `startPluginSdkIpc` 在 Core 与节点服务就绪后调用 `bridge.start`，失败时返回错误（`core/crates/application/core/src/lib.rs:233`）。
+- `nodeRouter` 绑定 `localClient` 的 `deviceToolService` 作为设备工具服务（`core/crates/application/core/src/lib.rs:178`）。
+- 代码注释写明，精简或测试 Host 省略任务调度时，设备调用明确失败，Core 启动与同步本地工具仍可用（`core/crates/application/core/src/lib.rs:179`）。
+- 只有 `hostManager` 提供 `hostRuntimeTaskSchedulerHost` 时才绑定 `CoreDeviceToolRuntime`（`core/crates/application/core/src/lib.rs:181`）。
+- `RuntimeRemoteLinkService` 由 `nodeRuntime` 与 `nodeRouter` 创建（`core/crates/application/core/src/lib.rs:186`）。
+- `initializeDeviceInfo` 初始化设备资料，失败时向上传播错误（`core/crates/application/core/src/lib.rs:193`）。
+- `localClient` 绑定路由变更处理函数，变更请求经 `routeChangeServices` 转发给 `requestChangeRoute`（`core/crates/application/core/src/lib.rs:198`）。
+- `pluginSdkIpcBridge` 只在 `hostManager` 提供 `pluginSdkIpcHost` 时创建（`core/crates/application/core/src/lib.rs:206`）。
+- 创建 Plugin SDK IPC 桥要求 Host 任务调度器，缺失时返回 `"Plugin SDK IPC requires a Host task scheduler"` 错误（`core/crates/application/core/src/lib.rs:211`）。
+- Plugin SDK IPC 桥的目标是 `nodeRouter`，类型为 `PluginSdkLinkTarget`（`core/crates/application/core/src/lib.rs:212`）。
+- 桥使用 `operit_proxy_local` 的 `pluginSdkSurface` 作为插件表面（`core/crates/application/core/src/lib.rs:218`）。
+- `installNodeServices` 先把 `NodeServices` 装进 `nodeRouter`，再按 `startSpaceSync` 决定是否启动 Space 同步（`core/crates/application/core/src/lib.rs:243`）。
+- `startSpaceSync` 启动失败时向上传播错误（`core/crates/application/core/src/lib.rs:246`）。
+- `startPluginSdkIpc` 在 Core 与节点服务就绪后调用 `bridge.start`，失败时返回错误（`core/crates/application/core/src/lib.rs:234`）。
 
 **Host 侧拿什么句柄**
 
 - `CoreApplication` 持有 `localClient`、`nodeRuntime`、`nodeRouter`、`deviceInfo`、`startSpaceSync`、`accessServices`、`linkCommands`、`pluginSdkIpcBridge` 八个字段（`core/crates/application/core/src/lib.rs:75`）。
 - `CoreApplication` 的八个字段均无 `pub` 修饰，外部只能通过访问器方法拿句柄（`core/crates/application/core/src/lib.rs:75`）。
-- `localClient` 返回 `Arc` 包裹的 `LocalCoreProxy` 句柄（`core/crates/application/core/src/lib.rs:256`）。
-- `nodeRuntime` 返回节点树拥有的 `CoreNodeLocalRuntime` 句柄（`core/crates/application/core/src/lib.rs:261`）。
-- `nodeRouter` 返回拥有 Rust 路由分发的 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:266`）。
-- `deviceInfo` 返回 `LinkDeviceInfo` 引用（`core/crates/application/core/src/lib.rs:271`）。
-- `localNodeId` 取自 `nodeRouter` 的 `localNodeId`（`core/crates/application/core/src/lib.rs:273`）。
-- `updateDeviceInfo` 经 `accessServices` 的 `updateDeviceInfo` 更新设备资料并写回（`core/crates/application/core/src/lib.rs:276`）。
-- `accessServices` 返回 `RuntimeRemoteLinkService` 门面（`core/crates/application/core/src/lib.rs:282`）。
-- `nodeServices` 在未装配时返回错误，不把缺失服务伪装成配对成功（`core/crates/application/core/src/lib.rs:251`）。
+- `localClient` 返回 `Arc` 包裹的 `LocalCoreProxy` 句柄（`core/crates/application/core/src/lib.rs:257`）。
+- `nodeRuntime` 返回节点树拥有的 `CoreNodeLocalRuntime` 句柄（`core/crates/application/core/src/lib.rs:262`）。
+- `nodeRouter` 返回拥有 Rust 路由分发的 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:267`）。
+- `deviceInfo` 返回 `LinkDeviceInfo` 引用（`core/crates/application/core/src/lib.rs:272`）。
+- `localNodeId` 取自 `nodeRouter` 的 `localNodeId`（`core/crates/application/core/src/lib.rs:274`）。
+- `updateDeviceInfo` 经 `accessServices` 的 `updateDeviceInfo` 更新设备资料并写回（`core/crates/application/core/src/lib.rs:277`）。
+- `accessServices` 返回 `RuntimeRemoteLinkService` 门面（`core/crates/application/core/src/lib.rs:283`）。
+- `nodeServices` 在未装配时返回错误，不把缺失服务伪装成配对成功（`core/crates/application/core/src/lib.rs:252`）。
 
 **Host 侧不碰什么**
 
@@ -107,9 +107,9 @@ Host 拿 `localClient`() 等句柄使用（`core/crates/application/core/src/lib
 
 **停止**
 
-- `shutdown` 先停 Space 同步，再停 `peers`，最后调 `shutdownNow`（`core/crates/application/core/src/lib.rs:287`）。
-- `shutdownNow` 停桥、停 Space 同步、关 ToolPkg 执行引擎、清 Core 路由运行时（`core/crates/application/core/src/lib.rs:297`）。
-- `CoreApplication` 被 `drop` 时停桥、停 Space 同步、关 ToolPkg 执行引擎（`core/crates/application/core/src/lib.rs:310`）。
+- `shutdown` 先停 Space 同步，再停 `peers`，最后调 `shutdownNow`（`core/crates/application/core/src/lib.rs:288`）。
+- `shutdownNow` 停桥、停 Space 同步、关 ToolPkg 执行引擎、清 Core 路由运行时（`core/crates/application/core/src/lib.rs:298`）。
+- `CoreApplication` 被 `drop` 时停桥、停 Space 同步、关 ToolPkg 执行引擎（`core/crates/application/core/src/lib.rs:311`）。
 
 **ToolPkg 双工传输门面**
 
@@ -155,9 +155,9 @@ Host 拿 `localClient`() 等句柄使用（`core/crates/application/core/src/lib
 - `CoreApplicationConfig` — 启动一棵 Core 树所需的 Host 输入（`core/crates/application/core/src/lib.rs:25`）
 - `LocalClientConfigurator` — 在共享本地客户端前对 `LocalCoreProxy` 做设置的 `FnOnce` 闭包类型（`core/crates/application/core/src/lib.rs:22`）
 - `LocalCoreProxy` — 本地 Core 客户端入口（`core/crates/application/core/src/lib.rs:71`）
-- `CoreNodeRouter` — Rust 路由分发所有者（`core/crates/application/core/src/lib.rs:266`）
-- `CoreNodeLocalRuntime` — 节点树拥有的本地运行时能力句柄（`core/crates/application/core/src/lib.rs:261`）
-- `RuntimeRemoteLinkService` — Access 服务门面（`core/crates/application/core/src/lib.rs:282`）
+- `CoreNodeRouter` — Rust 路由分发所有者（`core/crates/application/core/src/lib.rs:267`）
+- `CoreNodeLocalRuntime` — 节点树拥有的本地运行时能力句柄（`core/crates/application/core/src/lib.rs:262`）
+- `RuntimeRemoteLinkService` — Access 服务门面（`core/crates/application/core/src/lib.rs:283`）
 - `NodeServices` — 应用、CLI 与 Router 共用的节点服务（`core/crates/application/core/src/lib.rs:46`）
 - `HostRuntimePeerService` — 未提供 `NodeServices` 时新建的节点对等服务（`core/crates/application/core/src/lib.rs:98`）
 - `OperitApplication` — Runtime 应用入口，`start` 先建它并调 `onCreate`（`core/crates/application/core/src/lib.rs:87`）
@@ -177,22 +177,22 @@ Host 拿 `localClient`() 等句柄使用（`core/crates/application/core/src/lib
 4. 可选：`withLocalClientConfigurator` 在本地客户端被 Core 树共享前运行一次设置钩子（`core/crates/application/core/src/lib.rs:60`）。
 5. `start` 先用 `hostManager` 创建 `OperitApplication` 并调用 `onCreate`，再用它创建 `LocalCoreProxy`（`core/crates/application/core/src/lib.rs:87`）。
 6. `startWithSharedLocalClientConfigured` 从 `localClient` 取 `coreNodeLocalRuntime`，建 `CoreNodeRouter` 并绑定 `deviceToolService`（`core/crates/application/core/src/lib.rs:175`）。
-7. 有 `hostRuntimeTaskSchedulerHost` 时绑定 `CoreDeviceToolRuntime`，否则跳过（`core/crates/application/core/src/lib.rs:180`）。
-8. 创建 `RuntimeRemoteLinkService`，初始化设备资料（失败向上传播）（`core/crates/application/core/src/lib.rs:185`）。
+7. 有 `hostRuntimeTaskSchedulerHost` 时绑定 `CoreDeviceToolRuntime`，否则跳过（`core/crates/application/core/src/lib.rs:181`）。
+8. 创建 `RuntimeRemoteLinkService`，初始化设备资料（失败向上传播）（`core/crates/application/core/src/lib.rs:186`）。
 9. 绑定路由变更处理函数，变更请求转发给 `requestChangeRoute`（`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1128`）。
-10. `pluginSdkIpcBridge` 只在提供 `pluginSdkIpcHost` 时创建（`core/crates/application/core/src/lib.rs:205`）。
-11. `installNodeServices` 把 `NodeServices` 装进 `nodeRouter`，再按 `startSpaceSync` 启动 Space 同步（`core/crates/application/core/src/lib.rs:242`）。
-12. `startPluginSdkIpc` 在 Core 与节点服务就绪后调用 `bridge.start`（`core/crates/application/core/src/lib.rs:233`）。
-13. 使用阶段：Host 经 `localClient`() 拿本地 Core 客户端句柄（`core/crates/application/core/src/lib.rs:256`）。
-14. 使用阶段：Host 经 `nodeRouter`() 拿路由分发句柄（`core/crates/application/core/src/lib.rs:266`）。
-15. 使用阶段：Host 经 `accessServices`() 拿 Access 服务门面（`core/crates/application/core/src/lib.rs:282`）。
-16. 停止：`shutdown`() 先停 Space 同步，再停 `peers`，最后调 `shutdownNow()`（`core/crates/application/core/src/lib.rs:287`）。
-17. `shutdownNow`() 停桥、停 Space 同步、关 ToolPkg 执行引擎、清 Core 路由运行时（`core/crates/application/core/src/lib.rs:297`）。
+10. `pluginSdkIpcBridge` 只在提供 `pluginSdkIpcHost` 时创建（`core/crates/application/core/src/lib.rs:206`）。
+11. `installNodeServices` 把 `NodeServices` 装进 `nodeRouter`，再按 `startSpaceSync` 启动 Space 同步（`core/crates/application/core/src/lib.rs:243`）。
+12. `startPluginSdkIpc` 在 Core 与节点服务就绪后调用 `bridge.start`（`core/crates/application/core/src/lib.rs:234`）。
+13. 使用阶段：Host 经 `localClient`() 拿本地 Core 客户端句柄（`core/crates/application/core/src/lib.rs:257`）。
+14. 使用阶段：Host 经 `nodeRouter`() 拿路由分发句柄（`core/crates/application/core/src/lib.rs:267`）。
+15. 使用阶段：Host 经 `accessServices`() 拿 Access 服务门面（`core/crates/application/core/src/lib.rs:283`）。
+16. 停止：`shutdown`() 先停 Space 同步，再停 `peers`，最后调 `shutdownNow()`（`core/crates/application/core/src/lib.rs:288`）。
+17. `shutdownNow`() 停桥、停 Space 同步、关 ToolPkg 执行引擎、清 Core 路由运行时（`core/crates/application/core/src/lib.rs:298`）。
 18. `open` 分支建 `watchNode` 输出流与 `openPushNode` 输入会话（`core/crates/application/core/src/device_transport.rs:126`）。
 19. open 成功返回带 `handle` 的值（`core/crates/application/core/src/device_transport.rs:142`）。
 
 ## 来源
 
 - `core/crates/application/README.md`（9 行）
-- `core/crates/application/core/src/lib.rs`（319 行）
+- `core/crates/application/core/src/lib.rs`（320 行）
 - `core/crates/application/core/src/device_transport.rs`（280 行）

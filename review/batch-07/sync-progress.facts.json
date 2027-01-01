@@ -229,7 +229,7 @@
   },
   {
     "fact": "同一条同步链路覆盖首次加入、离线后积累的大批增量、路由切换和失败恢复，唤醒原因合并进同一 worker（`scheduleSynchronization`）；服务未启动时该调度直接返回 Ok、不记录唤醒原因；展示条件不依赖是否首次加入。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1751"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1756"
   },
   {
     "fact": "离线成员继续通过可达性检查跳过，传输失败遵循指数退避（`peerFullSyncBackoffMs`，2 秒起、上限 60 秒）；校正失败不直接重试，待输入变化或手动同步。",
@@ -261,7 +261,7 @@
   },
   {
     "fact": "双向文件传输共用 `transferBlobs` 分批循环，逐批检查存储权限，传输后校验落盘。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1586"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1591"
   },
   {
     "fact": "统计已确认交换的记录（`exchangedRecords`）与实际发送的文件字节（`transferredBytes`）；当前文件有真实大小才能显示比例，没有总量时不构造总体百分比。",

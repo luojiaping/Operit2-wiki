@@ -565,10 +565,10 @@
  },
  {
   "fact": "服务运行时的 `runMemoryJobs` 调用 `jobs.tick()`。",
-  "ref": "plugins/packages/buildin/character_cards/src/service-runtime.ts:119"
+  "ref": "plugins/packages/buildin/character_cards/src/service-runtime.ts:106"
  },
  {
   "fact": "导出的 `runMemoryJobs()` 把调用转给服务实例。",
-  "ref": "plugins/packages/buildin/character_cards/src/service-runtime.ts:290"
+  "ref": "plugins/packages/buildin/character_cards/src/service-runtime.ts:264"
  }
 ]

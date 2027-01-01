@@ -2,7 +2,7 @@
 title: 角色卡
 module: agent
 platforms: [all]
-sources: 16
+sources: 17
 date: 2026-11-11
 ---
 
@@ -12,7 +12,7 @@ date: 2026-11-11
 - 一次聊天绑定一张角色卡、一个群组，或不绑角色只用模型；绑定以选择串表达，形态为 `card`、`group` 或 `model` 加冒号加标识。(plugins/packages/buildin/character_cards/src/chat-bindings.ts:10)
 - 绑定在聊天创建前由插件的聊前创建钩子确定，先写草稿绑定。(plugins/packages/buildin/character_cards/src/chat-lifecycle.ts:135)
 - 执行时插件按绑定解析参与者档案，把角色提示词组装进对话。(plugins/packages/buildin/character_cards/src/domain.ts:400)
-- 主题只以引用形式跟随选择，不归插件所有；主题的读取、校验与应用属于独立的主题所有者。(plugins/packages/buildin/character_cards/src/selection-application.ts:11)
+- 主题只以引用形式跟随选择，不归插件所有；主题的读取与应用属于独立的主题所有者。(plugins/packages/buildin/character_cards/src/selection-application.ts:8)
 
 ## AI 速览
 
@@ -24,8 +24,8 @@ date: 2026-11-11
 - `abortDraftBinding` — 作废草稿绑定。(plugins/packages/buildin/character_cards/src/storage/chats.ts:120)
 - `combineCharacterPrompt` — 按固定顺序组装角色提示词。(plugins/packages/buildin/character_cards/src/character-prompt.ts:6)
 - `withGroupParticipantPrompt` — 给群组成员档案追加角色规划提示与有序成员名。(plugins/packages/buildin/character_cards/src/domain.ts:434)
-- `activateChatSelection` — 打开会话时按绑定恢复生效选择。(plugins/packages/buildin/character_cards/src/service-runtime.ts:107)
-- `SelectionReferences` — 选择、主题引用与 TTS 引用的组合。(plugins/packages/buildin/character_cards/src/selection-application.ts:11)
+- `activateChatSelection` — 打开会话时按绑定恢复生效选择。(plugins/packages/buildin/character_cards/src/service-runtime.ts:94)
+- `SelectionReferences` — 选择、主题引用与 TTS 引用的组合。(plugins/packages/buildin/character_cards/src/selection-application.ts:8)
 - 主入口：`registerChatInitialization` 注册的 `chat-initialization` 钩子。(plugins/packages/buildin/character_cards/src/chat-lifecycle.ts:141)
 - 数据流向：创建输入 → 钩子校验选择 → 预写草稿绑定。(plugins/packages/buildin/character_cards/src/chat-lifecycle.ts:135)
 - 数据流向：执行时按绑定解析档案并组装提示词。(plugins/packages/buildin/character_cards/src/domain.ts:400)
@@ -91,7 +91,7 @@ date: 2026-11-11
 - 高级自定义提示词是最后一段，各段以双换行连接后整体 trim。(plugins/packages/buildin/character_cards/src/character-prompt.ts:27)
 - 标签读取时校验返回的标签 id 与请求 id 一致，不一致报错。(plugins/packages/buildin/character_cards/src/character-prompt.ts:23)
 - 内容为空的标签不参与拼接。(plugins/packages/buildin/character_cards/src/character-prompt.ts:25)
-- `combinePrompts` 先按 id 取卡片，再调 `combineCharacterPrompt` 组装。(plugins/packages/buildin/character_cards/src/operations.ts:518)
+- `combinePrompts` 先按 id 取卡片，再调 `combineCharacterPrompt` 组装。(plugins/packages/buildin/character_cards/src/operations.ts:517)
 - 公开解析 API 先按 chatId 调 `chatSelection` 读插件自己的绑定，再临时构造 {version: 1, selection} 写入内部 `request.chatExtension`，交给领域解析。(plugins/packages/buildin/character_cards/src/public-api.ts:58)
 - 执行侧解析先从聊天扩展解码标记，再用 `parseChatSelection` 解析选择串。(plugins/packages/buildin/character_cards/src/domain.ts:403)
 - 单卡解析出的提示词直接作为参与者的 `introPrompt`。(plugins/packages/buildin/character_cards/src/domain.ts:373)
@@ -113,23 +113,23 @@ date: 2026-11-11
 
 - 卡片有一个可空的 `themeConfigId` 字段。(plugins/packages/buildin/character_cards/src/model.ts:28)
 - 群组也有一个可空的 `themeConfigId` 字段。(plugins/packages/buildin/character_cards/src/model.ts:58)
-- 选择引用只存 `themeConfigId` 引用，不存主题本身。(plugins/packages/buildin/character_cards/src/selection-application.ts:11)
-- `model` 选择的主题与 TTS 引用均为 null。(plugins/packages/buildin/character_cards/src/selection-application.ts:65)
-- 卡片选择的主题引用取自卡片自身的 `themeConfigId`，群组取自群组的。(plugins/packages/buildin/character_cards/src/selection-application.ts:69)
-- 主题只在 `themeConfigId` 非空时才应用，通过主题所有者的 `applyTheme` 确认。(plugins/packages/buildin/character_cards/src/selection-application.ts:116)
-- 主题或 TTS 应用失败时抛 `SelectionApplicationFailure`，记录已确认步骤与失败步骤。(plugins/packages/buildin/character_cards/src/selection-application.ts:94)
-- 应用失败后不自动撤销或重试，配置的实际存储状态待核对。(plugins/packages/buildin/character_cards/src/selection-application.ts:102)
-- 选择提交前先校验主题与 TTS 引用，整次提交恰好校验一次。(plugins/packages/buildin/character_cards/src/selection-application.ts:161)
+- 选择引用只存 `themeConfigId` 引用，不存主题本身。(plugins/packages/buildin/character_cards/src/selection-application.ts:8)
+- `model` 选择的主题与 TTS 引用均为 null。(plugins/packages/buildin/character_cards/src/selection-application.ts:42)
+- 卡片选择的主题引用取自卡片自身的 `themeConfigId`，群组取自群组的。(plugins/packages/buildin/character_cards/src/selection-application.ts:45)
+- 主题只在 `themeConfigId` 非空时才应用，通过主题所有者的 `applyTheme` 确认。(plugins/packages/buildin/character_cards/src/selection-application.ts:57)
+- 主题 `applyTheme` 或 TTS `applyTts` 应用失败时只 `console.warn` 记录、不抛错，选择照常生效。(plugins/packages/buildin/character_cards/src/selection-application.ts:64)
+- 应用失败后 `applyConfigurations` 不自动撤销已保存的选择、也不重试，继续应用另一项配置。(plugins/packages/buildin/character_cards/src/selection-application.ts:56)
+- `commit` 先保存选择、再应用主题与 TTS 引用，不再预先校验引用是否存在。(plugins/packages/buildin/character_cards/src/selection-application.ts:81)
 - 主题选择器经 `Tools.Theme.listConfigs()` 读真实命名配置。(plugins/packages/buildin/character_cards/README.md:159)
 - 选中只暂存编辑器的 `themeConfigId`，保存后才持久化，激活时经 `Tools.Theme.applyConfig(id)` 应用 exact 配置。(plugins/packages/buildin/character_cards/README.md:163)
 - 主题引用为 null 表示保持当前主题，群组不借用成员的主题。(plugins/packages/buildin/character_cards/README.md:165)
 - 主题引用可编辑，由持久化与互换保留。(plugins/packages/buildin/character_cards/README.md:158)
 - 打开会话时，`onChatViewTheme` 在 `view_opened` 事件里调 `activateChatSelection`。(plugins/packages/buildin/character_cards/src/chat-view-theme.ts:5)
 - 视图钩子注册 id 为 `character-bound-theme`。(plugins/packages/buildin/character_cards/src/chat-view-theme.ts:13)
-- 按绑定类型分派：卡片调 `activePrompt.setCard`，群组调 `activePrompt.setGroup`，纯模型调 `activePrompt.setModel`。(plugins/packages/buildin/character_cards/src/service-runtime.ts:113)
-- 无绑定时 `activateChatSelection` 回退为 `model:chat`，分派 `activePrompt.setModel`。(plugins/packages/buildin/character_cards/src/service-runtime.ts:110)
+- 按绑定类型分派：卡片调 `activePrompt.setCard`，群组调 `activePrompt.setGroup`，纯模型调 `activePrompt.setModel`。(plugins/packages/buildin/character_cards/src/service-runtime.ts:100)
+- 无绑定时 `activateChatSelection` 回退为 `model:chat`，分派 `activePrompt.setModel`。(plugins/packages/buildin/character_cards/src/service-runtime.ts:97)
 - 插件关闭时 Core 用独立普通模型配置；无角色聊天不注入角色提示词、不授予角色记忆资源。(plugins/packages/buildin/character_cards/src/model-participant.ts:13)
-- 主题选择器的一行只是私有 picker 行，不是独立的主题 SDK 记录，也不是角色拥有的持久化主题。(plugins/packages/buildin/character_cards/src/selection-application.ts:15)
+- 主题选择器的一行只是私有 picker 行，不是独立的主题 SDK 记录，也不是角色拥有的持久化主题。(plugins/packages/buildin/character_cards/src/selection-application.ts:12)
 
 ## 关键符号
 
@@ -146,11 +146,11 @@ date: 2026-11-11
 - `registerChatInitialization` — 注册 `chat-initialization` 钩子。(plugins/packages/buildin/character_cards/src/chat-lifecycle.ts:141)
 - `CharacterChatStore` — 偏好文件里的绑定读写与草稿管理。(plugins/packages/buildin/character_cards/src/storage/chats.ts:10)
 - `combineCharacterPrompt` — 按固定顺序组装角色提示词。(plugins/packages/buildin/character_cards/src/character-prompt.ts:6)
-- `combinePrompts` — 按卡片 id 取卡片再组装提示词。(plugins/packages/buildin/character_cards/src/operations.ts:518)
+- `combinePrompts` — 按卡片 id 取卡片再组装提示词。(plugins/packages/buildin/character_cards/src/operations.ts:517)
 - `withGroupParticipantPrompt` — 群组成员档案追加角色规划提示。(plugins/packages/buildin/character_cards/src/domain.ts:434)
-- `SelectionReferences` — 选择、主题引用与 TTS 引用的组合。(plugins/packages/buildin/character_cards/src/selection-application.ts:11)
-- `applyConfigurations` — 按引用逐个应用主题与 TTS。(plugins/packages/buildin/character_cards/src/selection-application.ts:116)
-- `activateChatSelection` — 按绑定恢复生效选择。(plugins/packages/buildin/character_cards/src/service-runtime.ts:107)
+- `SelectionReferences` — 选择、主题引用与 TTS 引用的组合。(plugins/packages/buildin/character_cards/src/selection-application.ts:8)
+- `applyConfigurations` — 按引用逐个应用主题与 TTS。(plugins/packages/buildin/character_cards/src/selection-application.ts:56)
+- `activateChatSelection` — 按绑定恢复生效选择。(plugins/packages/buildin/character_cards/src/service-runtime.ts:94)
 - `onChatViewTheme` — 打开会话时触发主题恢复。(plugins/packages/buildin/character_cards/src/chat-view-theme.ts:5)
 - `chat.configuration.delete` — Core 删会话后释放插件绑定的公开 API。(plugins/packages/buildin/character_cards/src/public-api.ts:123)
 - `chat.configuration.draft.commit` — 发布 Core 认证提交选中的已预写绑定。(plugins/packages/buildin/character_cards/src/public-api.ts:534)
