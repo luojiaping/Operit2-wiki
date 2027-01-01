@@ -3,7 +3,7 @@
   "source_commit": "75e46dd",
   "source_repo": "operit2",
   "status": "approved",
-  "summary": "Subagent 并行：5 个模型工具、并发上限 8、无唤醒轮询、重启标 interrupted",
+  "summary": "Subagent 并行：5 个模型工具、并发上限默认 64、可设 1–1000、无唤醒轮询、重启标 interrupted",
   "updated": "2027-01-02",
   "approved_by_comment_id": 6796548627,
   "approved_by": "luojiaping",
