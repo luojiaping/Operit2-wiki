@@ -199,17 +199,17 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - 返回本地与对端 `spaceId` 是否一致（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1434`）。
 - `validateReachableDeviceSpace` 经 DeviceSpace 调用核对双方成员表与 spaceId（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1447`）。
 - `synchronizeRequiredBlobs` 同步缺失的 blob 引用（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1486`）。
-- `synchronizeBlobReferences` 同步 blob 引用列表（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1524`）。
-- `transferBlobs`（旧 `transferBlob`）按来源分组分批传输 blob，`transferBlobBatch` 按来源分发 offer 与拉取、实际分块流式发送在接收方调度后进行，完后校验持久化（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1586` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1639`）。
-- `scheduleSynchronization` 合并触发原因后经 Host 调度器排队一轮异步同步任务（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1751`）。
-- `callLocal` 经 application 目标调用本地应用方法（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1859`）。
-- `serviceCallRequest` 按目标分发调用请求（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1986`）。
-- 对 `NODE_SPACE_TARGET` 与 `NODE_SPACE_CONTROL_TARGET` 直通，其余目标经 `targetForSchema` 解析（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1996`）。
-- `syncOperationCeiling` 为对端消息上限减 4 KiB 信封余量（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2143`）。
-- `syncPageBudget` 为对端消息上限减 64 KiB 余量（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2150`）。
-- 单个操作超过上限时返回 `SYNC_OPERATION_TOO_LARGE`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2176`）。
-- `validateSyncReceipt` 把时钟解析为 `SyncReceipt` 并校验收据区间（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1895`）。
-- `clockStateSummary` 要求时钟含 `stateSummary` 字段，否则报错（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1904`）。
+- `synchronizeBlobReferences` 同步 blob 引用列表（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1529`）。
+- `transferBlobs`（旧 `transferBlob`）按来源分组分批传输 blob，`transferBlobBatch` 按来源分发 offer 与拉取、实际分块流式发送在接收方调度后进行，完后校验持久化（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1591` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1644`）。
+- `scheduleSynchronization` 合并触发原因后经 Host 调度器排队一轮异步同步任务（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1756`）。
+- `callLocal` 经 application 目标调用本地应用方法（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1864`）。
+- `serviceCallRequest` 按目标分发调用请求（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1991`）。
+- 对 `NODE_SPACE_TARGET` 与 `NODE_SPACE_CONTROL_TARGET` 直通，其余目标经 `targetForSchema` 解析（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2001`）。
+- `syncOperationCeiling` 为对端消息上限减 4 KiB 信封余量（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2148`）。
+- `syncPageBudget` 为对端消息上限减 64 KiB 余量（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2155`）。
+- 单个操作超过上限时返回 `SYNC_OPERATION_TOO_LARGE`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2181`）。
+- `validateSyncReceipt` 把时钟解析为 `SyncReceipt` 并校验收据区间（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1900`）。
+- `clockStateSummary` 要求时钟含 `stateSummary` 字段，否则报错（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1909`）。
 - `PeerSyncGate` 持有 `execution`、`fileProgress`、`downloadSlots`、`lastRemoteClockSummary`、`lastLocalStateSummary` 与 `consecutiveFailures`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:83` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:92`）。
 - 还持有 `initializations`、`nextFullSyncAllowedAt`、`pendingWork`、`attemptedState` 与 `correctionError`（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:89`、`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:102`）。
 
@@ -334,8 +334,8 @@ README 把 `runtime/src/remote` 列为节点身份与会话持久化、配对、
 - SpacePersistenceSyncService 的 `pairedPeerPassRequired` — 先校验配对授权快照头再决定是否探针时钟（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:880`）
 - SpacePersistenceSyncService 的 `synchronizeDomains` — 双向对账时钟并复制操作（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1101`）
 - SpacePersistenceSyncService 的 `exchangePairedDeviceSpaceProjection` — 交换对端 Space 投影（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1396`）
-- SpacePersistenceSyncService 的 `transferBlobs`（旧 `transferBlob`）— 按来源分组分批传输 blob（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1586`）
-- SpacePersistenceSyncService 的 `scheduleSynchronization` — 合并触发原因后排队同步任务（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1748`）
+- SpacePersistenceSyncService 的 `transferBlobs`（旧 `transferBlob`）— 按来源分组分批传输 blob（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1591`）
+- SpacePersistenceSyncService 的 `scheduleSynchronization` — 合并触发原因后排队同步任务（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1753`）
 - `NodeSpaceService` — 无应用执行运行时的设备的轻量组装（`core/crates/node/runtime/src/NodeSpaceService.rs:514`）
 - NodeSpaceService 的 `initialize` — 校验本地身份并置协议版本（`core/crates/node/runtime/src/NodeSpaceService.rs:531`）
 - NodeSpaceService 的 `dispatchPeerSpaceCall` — 分发对端 Space 调用（`core/crates/node/runtime/src/NodeSpaceService.rs:368`）

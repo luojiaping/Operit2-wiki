@@ -298,10 +298,10 @@ date: 2026-11-11
 - `OperitPluginSdkIpcBridge` 只有 36 行，结构体只持有一个 PluginSdkIpcServer（core/crates/plugin/sdk-ipc-bridge/src/lib.rs:10）。
 - OperitPluginSdkIpcBridge 的 `new` 接受宿主、任务调度器、端点、Link 目标与路由白名单，直接构造 PluginSdkIpcServer，不引入工具专属处理器（core/crates/plugin/sdk-ipc-bridge/src/lib.rs:19）。
 - OperitPluginSdkIpcBridge 的 `start` 与 stop 直接转发给内部服务器，返回 Result<(), CoreLinkError>（core/crates/plugin/sdk-ipc-bridge/src/lib.rs:31）。
-- CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge，端点用 PluginSdkIpcEndpoint::standard()，目标为节点路由，路由白名单为 pluginSdkSurface()（core/crates/application/core/src/lib.rs:215）。
-- 桥接器不在创建时启动；Core 与节点服务就绪后由 startPluginSdkIpc 启动（core/crates/application/core/src/lib.rs:233）。
-- 创建桥接器时缺少宿主任务调度器直接返回 Plugin SDK IPC requires a Host task scheduler 错误（core/crates/application/core/src/lib.rs:210）。
-- 应用侧组装见 [[core-application|应用组装——CoreApplication 门面]]（core/crates/application/core/src/lib.rs:215）。
+- CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge，端点用 PluginSdkIpcEndpoint::standard()，目标为节点路由，路由白名单为 pluginSdkSurface()（core/crates/application/core/src/lib.rs:216）。
+- 桥接器不在创建时启动；Core 与节点服务就绪后由 startPluginSdkIpc 启动（core/crates/application/core/src/lib.rs:234）。
+- 创建桥接器时缺少宿主任务调度器直接返回 Plugin SDK IPC requires a Host task scheduler 错误（core/crates/application/core/src/lib.rs:211）。
+- 应用侧组装见 [[core-application|应用组装——CoreApplication 门面]]（core/crates/application/core/src/lib.rs:216）。
 
 ### 构建时触发
 
@@ -358,8 +358,8 @@ date: 2026-11-11
 1. 构建时，plugin/sdk 的 build.rs 依次运行 generate_js_tools_runtime、generate_declaration_tree、generate_builtin_tool_names（core/crates/plugin/sdk/build.rs:55）。
 2. 构建时，proxy/local 的 build.rs 用 scan_core_proxy 扫描 Core 代理，生成四语言客户端与路由白名单（core/crates/proxy/local/build.rs:54）。
 3. 构建时，tool/services 的 build.rs 用 check_tool_registration_contract 校验工具注册与 Rust SDK 工具映射一致（core/crates/tool/services/build.rs:16）。
-4. 应用启动时，CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge（core/crates/application/core/src/lib.rs:215）。
-5. Core 与节点服务就绪后，startPluginSdkIpc 启动桥接器，start 转发给内部 PluginSdkIpcServer（core/crates/application/core/src/lib.rs:233）（core/crates/plugin/sdk-ipc-bridge/src/lib.rs:28）。
+4. 应用启动时，CoreApplication 只在宿主提供 pluginSdkIpcHost 时创建 OperitPluginSdkIpcBridge（core/crates/application/core/src/lib.rs:216）。
+5. Core 与节点服务就绪后，startPluginSdkIpc 启动桥接器，start 转发给内部 PluginSdkIpcServer（core/crates/application/core/src/lib.rs:234）（core/crates/plugin/sdk-ipc-bridge/src/lib.rs:28）。
 6. 插件调用时，PluginSdkClient::call 把请求登记到 pendingCalls 后发送 Call 帧（core/crates/plugin/sdk-ipc/src/client.rs:141）。
 7. 服务端收到 Call 帧后，handleCall 先校验路由是否暴露，未暴露直接返回错误 CallResponse，否则转发给 Link 目标并回发响应（core/crates/plugin/sdk-ipc/src/server.rs:233）。
 8. 插件订阅时，PluginSdkClient::watch 把订阅登记到 pendingWatches 与 watches，发送 WatchOpen（core/crates/plugin/sdk-ipc/src/client.rs:188）。

@@ -292,10 +292,10 @@ HTTP、WebSocket、TCP 监听共用同一 `networkServers` 注册表。（core/c
 - `core/crates/node/runtime/src/peer/sync_dispatch.rs`（143 行）
 - `core/crates/node/runtime/src/peer/mesh/topology.rs`（211 行）
 - `core/crates/application/core/README.md`（28 行）
-- `core/crates/application/core/src/lib.rs`（319 行）
+- `core/crates/application/core/src/lib.rs`（320 行）
 - `core/crates/node/runtime/README.md`（198 行）
 - `core/crates/persistence/store/README.md`（120 行）
 - `core/crates/foundation/model/src/ChatMessage.rs`（146 行）
-- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（2514 行）
+- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（2519 行）
 - `core/crates/node/peer-link/src/transport/serial.rs`（244 行）
 - `core/crates/node/peer-link/src/transport/stream.rs`（821 行）

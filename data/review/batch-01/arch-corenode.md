@@ -38,11 +38,11 @@ CoreNode 由 nodeId、`OperitApplication`、`LocalCoreProxy`、`hostManager` 四
 
 主入口（组装）：`CoreApplication` 的 `start`（`core/crates/application/core/src/lib.rs:84`）。
 
-主入口（请求）：本机 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:266`）。
+主入口（请求）：本机 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:267`）。
 
 数据流向：
 
-本地 App → 本机 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:266`）。
+本地 App → 本机 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:267`）。
 
 普通请求在本机执行；标注 `Binding` 的请求按其 key 路由到目标 CoreNode（`core/crates/node/runtime/src/CoreNodeRouter.rs:67`）。
 
@@ -158,7 +158,7 @@ list_core_nodes 只读取本机 Space 成员视图与当前路由可达性（`co
 
 一个同步回合持续换页直到某次交换为空；单回合最多 `MAX_SYNC_PAGES_PER_PASS`（64）页（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:44`）。
 
-单条操作自身超过上限时，本端直接以 `SYNC_OPERATION_TOO_LARGE` 报错（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2179`）；链路层超限以 `MESSAGE_TOO_LARGE_ERROR` 与鉴权失败分开报告（`core/crates/node/peer-link/src/lib.rs:20`）。
+单条操作自身超过上限时，本端直接以 `SYNC_OPERATION_TOO_LARGE` 报错（`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2184`）；链路层超限以 `MESSAGE_TOO_LARGE_ERROR` 与鉴权失败分开报告（`core/crates/node/peer-link/src/lib.rs:20`）。
 
 `RuntimeStorageRepository` 读取路径归属元数据决定写入是否记录同步 operation（`core/crates/persistence/store/src/repository/RuntimeStorageRepository.rs:17`）。
 
@@ -208,7 +208,7 @@ Binding 不参与普通 watch 转发；持久化聊天界面优先观察本地�
 
 ### 请求路由
 
-本地 App 始终首先进入本机 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:265`）。
+本地 App 始终首先进入本机 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:266`）。
 
 普通请求走 `GeneratedCoreRoute::Local` 留在本机 Core 执行（`core/crates/node/runtime/src/CoreNodeRouter.rs:441`）。
 
@@ -324,7 +324,7 @@ assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目�
 | `Binding` | 只决定一个业务 key 的下一次路由执行由哪个 CoreNode 完成 | `docs/core-node-space-binding-architecture.md:11` |
 | `SpacePersistenceSyncService` | CoreNode 启动后长期运行的持久化同步服务 | `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:226` |
 | `RoutedCoreRequest<T>` | 经过 Peer Link 时附加的外层（旧文档称 RoutedLink） | `core/crates/foundation/link/src/protocol.rs:1075` |
-| `RuntimeRemoteLinkService` | 加入与退出 Space 的普通 service call 所在服务 | `core/crates/application/core/src/lib.rs:282` |
+| `RuntimeRemoteLinkService` | 加入与退出 Space 的普通 service call 所在服务 | `core/crates/application/core/src/lib.rs:283` |
 
 ## 调用链
 
@@ -333,11 +333,11 @@ assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目�
 1. `CoreApplication` 的 `start` 从 `CoreApplicationConfig` 启动一棵 Core 树（`core/crates/application/core/src/lib.rs:84`）。
 2. 先用 `config.hostManager` 创建 `OperitApplication` 并调用 `onCreate`，再由 `LocalCoreProxy::new` 包起它（`core/crates/application/core/src/lib.rs:87`）。
 3. 从 `localClient` 取出 `coreNodeLocalRuntime`，据此新建 `CoreNodeRouter`，并把 `deviceToolService` 绑定到 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:175`）。
-4. 用 `nodeRuntime` 与 `nodeRouter` 创建 `RuntimeRemoteLinkService` 作为访问服务（`core/crates/application/core/src/lib.rs:185`）。
+4. 用 `nodeRuntime` 与 `nodeRouter` 创建 `RuntimeRemoteLinkService` 作为访问服务（`core/crates/application/core/src/lib.rs:186`）。
 
 ### 请求进入 CoreNode
 
-1. 本地 App 始终首先进入本机 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:265`）。
+1. 本地 App 始终首先进入本机 `CoreNodeRouter`（`core/crates/application/core/src/lib.rs:266`）。
 2. 普通请求走 `GeneratedCoreRoute::Local` 留在本机 Core 执行（`core/crates/node/runtime/src/CoreNodeRouter.rs:441`）。
 3. 标注了 `Binding` 的请求经其 `key` 路由到目标 CoreNode（`core/crates/node/runtime/src/CoreNodeRouter.rs:443`）。
 4. 传输定向的 `CoreNode` 请求直接发往目标 `CoreNode`（`core/crates/node/runtime/src/CoreNodeRouter.rs:833`）。
@@ -362,13 +362,13 @@ assistant 消息带 `completedExecutionGeneration` 记录已完成代次；目�
 - README.md（266 行）
 - core/CRATE_BOUNDARIES.md（188 行）
 - core/crates/README.md（26 行）
-- core/crates/application/core/src/lib.rs（319 行，组装位置核实）
+- core/crates/application/core/src/lib.rs（320 行，组装位置核实）
 - core/crates/node/runtime/src/CoreNodeRouter.rs（6217 行，路由核实）
 - core/crates/node/runtime/src/RuntimeRemoteLinkService.rs（1630 行，切换与成员核实）
-- core/crates/node/runtime/src/SpacePersistenceSyncService.rs（2514 行，同步门控核实）
+- core/crates/node/runtime/src/SpacePersistenceSyncService.rs（2519 行，同步门控核实）
 - core/crates/proxy/local/src/lib.rs（674 行）
 - core/crates/foundation/host-api/src/HostManager.rs（711 行）
-- core/crates/runtime/application/src/core/application/OperitApplication.rs（1807 行）
+- core/crates/runtime/application/src/core/application/OperitApplication.rs（1810 行）
 - core/crates/tool/services/src/tools/ToolRegistration.rs（1739 行，list_core_nodes 工具实现核实）
 - core/crates/persistence/store/src/CoreNodeBindingStore.rs（414 行，Binding 记录核实）
 - core/crates/foundation/link/src/protocol.rs（1295 行，RoutedCoreRequest 核实）

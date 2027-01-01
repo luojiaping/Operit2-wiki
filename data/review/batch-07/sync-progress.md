@@ -8,7 +8,7 @@ date: 2026-11-11
 
 ## 概述
 
-- 首次加入、离线后积累的大批增量、路由切换和失败恢复走同一条同步链路，唤醒原因合并进同一 worker（`scheduleSynchronization`）；服务未启动时该调度直接返回 Ok、不记录唤醒原因；展示条件不依赖是否首次加入。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1751`
+- 首次加入、离线后积累的大批增量、路由切换和失败恢复走同一条同步链路，唤醒原因合并进同一 worker（`scheduleSynchronization`）；服务未启动时该调度直接返回 Ok、不记录唤醒原因；展示条件不依赖是否首次加入。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1756`
 - 加入完成只唤醒后台调度（`scheduleSynchronization`），不等待业务数据全部同步后才向界面返回。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1627`
 - 接收成功不等于业务应用成功；receipt 中的 `pending`、`errors` 和缺失文件留给后续轮次。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1048`
 - 一个 `CoreNode` 共享一个同步服务状态；后台同步、加入后的唤醒及路由切换前的同步使用相同 gate，同一对端串行执行。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:232`
@@ -33,7 +33,7 @@ date: 2026-11-11
 
 ### 同一条链路：首次加入与离线增量
 
-- 此链路同时覆盖首次加入、离线后积累的大批增量、路由切换和失败恢复，唤醒原因合并进同一 worker（`scheduleSynchronization`）；服务未启动时该调度直接返回 Ok、不记录唤醒原因；展示条件不依赖是否首次加入。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1751`
+- 此链路同时覆盖首次加入、离线后积累的大批增量、路由切换和失败恢复，唤醒原因合并进同一 worker（`scheduleSynchronization`）；服务未启动时该调度直接返回 Ok、不记录唤醒原因；展示条件不依赖是否首次加入。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1756`
 - 离线成员继续通过可达性检查跳过，传输失败遵循指数退避（`peerFullSyncBackoffMs`，2 秒起、上限 60 秒）；校正失败不直接重试，待输入变化或手动同步。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:139`
 - 一个 `CoreNode` 共享一个同步服务状态；后台同步、加入后的唤醒及路由切换前的同步使用相同 gate，同一对端串行执行。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:232`
 - 加入完成只唤醒后台调度（`scheduleSynchronization`），不等待业务数据全部同步后才向界面返回。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1627`
@@ -93,7 +93,7 @@ date: 2026-11-11
 
 ### 文件传输与字节统计
 
-- 双向文件传输共用 `transferBlobs` 分批循环，逐批检查存储权限，传输后校验落盘。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1586`
+- 双向文件传输共用 `transferBlobs` 分批循环，逐批检查存储权限，传输后校验落盘。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1591`
 - 统计已确认交换的记录（`exchangedRecords`）与实际发送的文件字节（`transferredBytes`）；当前文件有真实大小才能显示比例，没有总量时不构造总体百分比。`core/crates/node/runtime/src/SpaceSyncProgress.rs:30`
 - 字节统计 `transferredBytes` 表示传输量，重传也计入。`core/crates/node/runtime/src/SpaceSyncProgress.rs:32`
 - `records` 累加 `exchangedRecords`；不在文件或基线文件传输阶段时把阶段切到 `Records`，且不清当前文件进度。`core/crates/node/runtime/src/SpaceSyncProgress.rs:382`
@@ -278,7 +278,7 @@ date: 2026-11-11
 ## 来源
 
 - `core/crates/node/runtime/src/SpaceSyncProgress.rs`（798 行）
-- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（2514 行）
+- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（2519 行）
 - `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1630 行）
 - `core/crates/node/runtime/src/peer/space_join.rs`（1583 行）
 - `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2625 行）

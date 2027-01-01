@@ -209,7 +209,7 @@
   },
   {
     "fact": "单条操作自身超过上限时，本端直接以 SYNC_OPERATION_TOO_LARGE 报错；链路层超限以 MESSAGE_TOO_LARGE_ERROR（peer message exceeds limit）与鉴权失败分开报告。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2179"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:2184"
   },
   {
     "fact": "Runtime 文件的归属由 RuntimeStorageLayout 中的路径定义直接声明。",
@@ -285,7 +285,7 @@
   },
   {
     "fact": "本地 App 始终首先进入本机 CoreNodeRouter。",
-    "ref": "core/crates/application/core/src/lib.rs:265"
+    "ref": "core/crates/application/core/src/lib.rs:266"
   },
   {
     "fact": "聊天历史读取、配置编辑和其他持久化数据操作在本地 Core 执行，由持续同步传播；只有模型执行、工具循环、取消当前执行、实时执行状态和每会话上下文修订流进入 Binding 路由。",
@@ -497,7 +497,7 @@
   },
   {
     "fact": "用 nodeRuntime 与 nodeRouter 创建 RuntimeRemoteLinkService 作为访问服务。",
-    "ref": "core/crates/application/core/src/lib.rs:185"
+    "ref": "core/crates/application/core/src/lib.rs:186"
   },
   {
     "fact": "CoreApplicationConfig 包含启动一棵 Core 树所需的宿主输入：hostManager、deviceInfo、startSpaceSync、localClientConfigurator、nodeServices。",

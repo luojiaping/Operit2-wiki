@@ -45,11 +45,11 @@
   },
   {
     "fact": "appendLocalOperation 生成的 opId 是 originDeviceId 与序列号以冒号连接，序列号是本地时钟与日志最高值加一。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2511"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2517"
   },
   {
     "fact": "appendLocalOperation 生成的操作 schemaVersion 为 1，createdAt 取当前墙钟毫秒与日志最高业务时间加一的较大者（混合逻辑时钟下限）。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2556"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2562"
   },
   {
     "fact": "本地设备标识格式是 core-{毫秒}-{UUID 简写}，首次生成后持久保存，启动期身份替换时可改写为新标识，历史操作保留原作者标识。",
@@ -181,7 +181,7 @@
   },
   {
     "fact": "receiveOperations 经 prepareOriginals 与 writeJournal 把接收到的非 SQL-owned 操作以 pending 状态存入当前 Journal，SQL-owned 操作随待处理集返回；未启用 sqlite-journal feature 时 prepareOriginals 的校验与编码先行、随后经 initializeJournal 报错（原 storeOriginals 已由 prepareOriginals 取代）。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2642"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2648"
   },
   {
     "fact": "publishPreferenceOutboxes 逐个发布已注册偏好数据集的 outbox。",
@@ -205,11 +205,11 @@
   },
   {
     "fact": "导出时跳过序列号不大于导出下限的记录。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2859"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2865"
   },
   {
     "fact": "导出时非 preferences 域的 EntityState 操作每实体只导出最新一条胜者；delivery 模式下 binding 域例外，完整历史一并导出。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2868"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2874"
   },
   {
     "fact": "RuntimeFileSyncReference 由 contentHash 与 size 两个字段组成。",
@@ -437,67 +437,67 @@
   },
   {
     "fact": "applyOperation 在落库后把操作追加到操作日志。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1227"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1234"
   },
   {
     "fact": "materializeOperations 对非 file 实体或非本页拥有的操作报错。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1245"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1252"
   },
   {
     "fact": "materializeOperations 在 bootstrap 时跳过 shouldApplyOperations 判断。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1277"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1284"
   },
   {
     "fact": "applyUnlocked 先标记恢复状态，再经 applyToState 把 upsert 解释为快照、delete 解释为空，其他操作报错。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1387"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1394"
   },
   {
     "fact": "策略拒绝、目标检查失败或本地尚缺 blob 的传入状态存入 deferred，不丢弃。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1434"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1444"
   },
   {
     "fact": "wantsBlob 按策略与订阅判断一个 upsert 操作是否需要其 blob。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1475"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1486"
   },
   {
     "fact": "deferredBlobs 经 plannedDownloads 只返回已订阅托管目录中、策略符合且本地尚缺 blob 的已延迟文件引用。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1482"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1493"
   },
   {
     "fact": "recoverPending 在任何扫描前先完成中断的传入写入。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1572"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1583"
   },
   {
     "fact": "finishPending 先写已验证的字节，再提交清单。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1601"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1612"
   },
   {
     "fact": "writePending 的 upsert 写字节、恢复 modifiedAt，checkpoint 时 flush 文件。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1638"
-  },
-  {
-    "fact": "writePending 的 delete 只在文件存在时删除。",
     "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1649"
   },
   {
+    "fact": "writePending 的 delete 只在文件存在时删除。",
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1660"
+  },
+  {
     "fact": "checkDestination 拒绝目标路径上的符号链接与文件/目录类型冲突。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1674"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1685"
   },
   {
     "fact": "managedDirectory 取托管根下的第一段目录作为文件所属目录。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1716"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1727"
   },
   {
     "fact": "managedVfsPath 按 MANAGED_FILE_ROOTS 把 workspaces/ 映射为 /operitapp/workspaces/、聊天输出目录映射为 /operitapp/outputs/、旧版聊天附件目录映射为 /operitapp/data/data/chat_attachments/。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1725"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1736"
   },
   {
     "fact": "validatePath 要求托管路径属于 Space 所有权。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1731"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1742"
   },
   {
     "fact": "captureReference 为超限文件写 .operit-ref.json 边车保存 FileReference。",
-    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1169"
+    "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1175"
   },
   {
     "fact": "超限大文件只同步边车引用，原始大文件留在来源节点。",
@@ -661,7 +661,7 @@
   },
   {
     "fact": "importLegacyJournal 把预读好的遗留 ledger 计划在单个事务内原子导入，一次性门控在 readLegacyJournal 的 imported 检查。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2397"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2403"
   },
   {
     "fact": "已退休的文件式 ledger 按来源设备存在 {root}/operations/{safeId}.jsonl，safeId 把非字母数字字符（除连字符与下划线）替换为下划线。",
@@ -669,6 +669,6 @@
   },
   {
     "fact": "appendLocalOperation 经 commitLocalOperation 与 prepareLocalCommit 把新操作写入当前 Journal；未启用 sqlite-journal feature 时 prepareLocalCommit 在 lockJournal 处经 initializeJournal 报错、不写操作。",
-    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2511"
+    "ref": "core/crates/persistence/store/src/SyncOperationStore.rs:2517"
   }
 ]

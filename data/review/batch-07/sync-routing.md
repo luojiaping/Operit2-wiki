@@ -146,5 +146,5 @@ date: 2026-11-11
 - `core/crates/node/runtime/src/route_forwarding.rs`（180 行，Call/Watch/Push 转发与失败相邻设备排除）
 - `core/crates/foundation/link/src/protocol.rs`（1295 行，Watch 生命周期请求与事件种类）
 - `core/crates/node/runtime/src/PeerSync.rs`（293 行，对端同步的类型化调用面）
-- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（2514 行，持久同步扇出：投影交换后枚举成员对可达者同步）
+- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（2519 行，持久同步扇出：投影交换后枚举成员对可达者同步）
 - 否定性结论核验方法：旧设计文档中的共享 Watch 中枢、路由决策与分发类等命名在新树 Rust 源码中零命中，本页已改写为概念表述或现存符号。核验命令为 grep -rn 'SharedWatchHub|RouteDecision|SnapshotShared|PEER_WATCH_CONSUMER_SLOW' --include='*.rs' core edge（2026-12-17，对新基线 4a0a1cd）：四者均零命中；链路广告的现存类型为 CoreSpaceLinkAdvertisement。

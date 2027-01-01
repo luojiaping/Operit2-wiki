@@ -209,7 +209,7 @@
   },
   {
     "fact": "`combinePrompts` 先按 id 取卡片，再调 `combineCharacterPrompt` 组装。",
-    "ref": "plugins/packages/buildin/character_cards/src/operations.ts:518"
+    "ref": "plugins/packages/buildin/character_cards/src/operations.ts:517"
   },
   {
     "fact": "公开解析 API 先按 chatId 读取插件自己的绑定，再临时构造 {version: 1, selection} 写入内部 `request.chatExtension`，交给领域解析；执行侧再从聊天扩展解码标记并用 `parseChatSelection` 解析选择串。",
@@ -281,31 +281,31 @@
   },
   {
     "fact": "选择引用只存 `themeConfigId` 引用，不存主题本身。",
-    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:11"
+    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:8"
   },
   {
     "fact": "`model` 选择的主题与 TTS 引用均为 null。",
-    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:65"
+    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:42"
   },
   {
     "fact": "卡片选择的主题引用取自卡片自身的 `themeConfigId`，群组取自群组的。",
-    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:69"
+    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:45"
   },
   {
     "fact": "主题只在 `themeConfigId` 非空时才应用，通过主题所有者的 `applyTheme` 确认。",
-    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:116"
+    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:57"
   },
   {
-    "fact": "主题或 TTS 应用失败时抛 `SelectionApplicationFailure`，记录已确认步骤与失败步骤。",
-    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:94"
+    "fact": "主题 `applyTheme` 或 TTS `applyTts` 应用失败时只 `console.warn` 记录、不抛错，选择照常生效。",
+    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:64"
   },
   {
-    "fact": "应用失败后不自动撤销或重试，配置的实际存储状态待核对。",
-    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:102"
+    "fact": "应用失败后 `applyConfigurations` 不自动撤销已保存的选择、也不重试，继续应用另一项配置。",
+    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:56"
   },
   {
-    "fact": "选择提交前先校验主题与 TTS 引用，整次提交恰好校验一次。",
-    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:161"
+    "fact": "`commit` 先保存选择、再应用主题与 TTS 引用，不再预先校验引用是否存在。",
+    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:81"
   },
   {
     "fact": "主题选择器经 `Tools.Theme.listConfigs()` 读真实命名配置。",
@@ -333,11 +333,11 @@
   },
   {
     "fact": "按绑定类型分派：卡片调 `activePrompt.setCard`，群组调 `activePrompt.setGroup`，纯模型调 `activePrompt.setModel`。",
-    "ref": "plugins/packages/buildin/character_cards/src/service-runtime.ts:113"
+    "ref": "plugins/packages/buildin/character_cards/src/service-runtime.ts:100"
   },
   {
     "fact": "无绑定时 `activateChatSelection` 回退为 `model:chat`，分派 `activePrompt.setModel`。",
-    "ref": "plugins/packages/buildin/character_cards/src/service-runtime.ts:110"
+    "ref": "plugins/packages/buildin/character_cards/src/service-runtime.ts:97"
   },
   {
     "fact": "插件关闭时 Core 用独立普通模型配置；无角色聊天不注入角色提示词、不授予角色记忆资源。",
@@ -345,6 +345,6 @@
   },
   {
     "fact": "主题选择器的一行只是私有 picker 行，不是独立的主题 SDK 记录，也不是角色拥有的持久化主题。",
-    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:15"
+    "ref": "plugins/packages/buildin/character_cards/src/selection-application.ts:12"
   }
 ]
