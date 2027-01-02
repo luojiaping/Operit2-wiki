@@ -152,9 +152,9 @@ Operit2 采用从外到内逐层收紧的能力模型（README.md:110）：
 - README 声明 API key、设备私钥、配对密钥、session 和本地平台权限默认属于节点本地，不会因为加入 Space 自动复制（README.md:129）
 - ModelConfigManager 的 `withStorage` 用 `preferenceStore` 创建模型配置存储（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:275）
 - `preferenceStore` 调用 `PreferencesDataStore::newWithStorage`（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:223）
-- `newWithStorage` 创建 Space 偏好存储（core/crates/persistence/store/src/PreferencesDataStore.rs:1912）
-- 同步偏好存储创建时建立 `PreferencesSyncDescriptor`（core/crates/persistence/store/src/PreferencesDataStore.rs:1943）
-- 同步偏好存储创建时建立 `SyncOperationStore` 同步操作存储（core/crates/persistence/store/src/PreferencesDataStore.rs:1940）
+- `newWithStorage` 创建 Space 偏好存储（core/crates/persistence/store/src/PreferencesDataStore.rs:1914）
+- 同步偏好存储创建时建立 `PreferencesSyncDescriptor`（core/crates/persistence/store/src/PreferencesDataStore.rs:1945）
+- 同步偏好存储创建时建立 `SyncOperationStore` 同步操作存储（core/crates/persistence/store/src/PreferencesDataStore.rs:1942）
 - ModelConfigManager 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>`（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2281）
 - 该 `ProviderProfile` 包含 `apiKey` 和 `apiKeyPool`（core/crates/foundation/model/src/ModelConfigData.rs:860、core/crates/foundation/model/src/ModelConfigData.rs:869、core/crates/foundation/model/src/ModelConfigData.rs:871）
 - 因此 Provider 凭证存在随配置同步的路径，不能把它与设备身份、配对密钥、OS 权限统称“不复制”（core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2281）

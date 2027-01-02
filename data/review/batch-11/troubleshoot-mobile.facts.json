@@ -29,7 +29,7 @@
  },
  {
   "fact": "Android 授权检查经 AndroidPrivilegeAuthorization.isRootAuthorized 检测，Root 截图以 RootAuto 执行，两者遵循同一套 rootExecutionSettings 设置",
-  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:2496"
+  "ref": "apps/flutter/app/android/app/src/main/kotlin/app/operit/OwnerSystemCapabilityChannel.kt:2483"
  },
  {
   "fact": "自动选择优先复查最近成功的传输，首次探测遇到 KernelSU / APatch 的版本标识优先直接 exec，否则优先 libsu",
@@ -305,7 +305,7 @@
  },
  {
   "fact": "历史记录：installMarketArtifact 的文件入口及字节入口均使用市场认证安装链路，修正首次下载被存成 EXTERNAL、后续按名称冲突拒绝的问题",
-  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:790"
+  "ref": "core/crates/runtime/application/src/core/application/OperitApplication.rs:793"
  },
  {
   "fact": "历史记录：电量信息注入已修复插件空实现，接入真实设备信息，iOS/macOS 电量来源与未知电量处理已修改，Linux/Windows/Web 未知值统一为 unavailable",

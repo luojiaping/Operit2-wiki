@@ -113,15 +113,15 @@
   },
   {
     "fact": "App 与 full 构建成功后 buildNumber 加 1；CLI-only 构建不改 buildNumber。",
-    "ref": "BUILDING.md:462"
+    "ref": "BUILDING.md:460"
   },
   {
     "fact": "构建发布脚本是 tools/release/build_release.py。",
-    "ref": "BUILDING.md:401"
+    "ref": "BUILDING.md:399"
   },
   {
     "fact": "publish_dist.py 只上传已 staged 在 tools/release/dist 的文件，不重新构建。",
-    "ref": "BUILDING.md:572"
+    "ref": "BUILDING.md:570"
   },
   {
     "fact": "更新器实现在 core/crates/foundation/util/src/GithubReleaseUtil.rs。",

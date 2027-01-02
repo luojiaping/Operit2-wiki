@@ -15,7 +15,7 @@ Android Host crate 名为 `operit-host-android-native`（`hosts/android/Cargo.to
 Host crate 不拥有 Access 配对、会话、签名与设备信任（`hosts/README.md:46`）。
 Host crate 不拥有 `operit-link` 信封语义（`hosts/README.md:48`）。
 Host crate 不拥有 Flutter UI 状态与 WebView 控件（`hosts/README.md:49`）。
-`hosts/android/src/terminal.rs` 拥有 PTY 执行，Flutter 拥有 xterm 视图与附加逻辑（`hosts/README.md:125`）。
+`hosts/android/src/terminal.rs` 拥有 PTY 执行，Flutter 拥有 xterm 视图与附加逻辑（`hosts/README.md:143`）。
 
 ## AI 速览
 
@@ -125,15 +125,15 @@ Shizuku 进程退出码经 start 响应的 exitFd 通道记录，`pollPtyExitCod
 
 ### 托管运行时
 
-`AndroidManagedRuntimeHost` 的 `runtimeWorkspaceDir` 位于 `OPERIT_ANDROID_INTERNAL_ROOT` 下的 managed_runtime（`hosts/android/src/managed_runtime.rs:28`）。
-`resolveRuntimeExecutable` 在 `executablePath` 非空时使用该路径，否则按程序取默认值（`hosts/android/src/managed_runtime.rs:36`）。
-默认可执行文件为 Node 的 /usr/bin/node、Python 的 /usr/bin/python3、Uv 的 /usr/bin/uv、Pnpm 的 /usr/bin/pnpm（`hosts/android/src/managed_runtime.rs:44`）。
-`ManagedRuntimeProgram::Command` 按名字原样作可执行文件（`hosts/android/src/managed_runtime.rs:48`）。
-解析出的可执行文件经 `validateRootfsExecutable` 校验（`hosts/android/src/managed_runtime.rs:51`）。
-托管运行时进程经 `buildAndroidProotCommand` 构建并移除 `PROOT_NO_SECCOMP` 环境变量（`hosts/android/src/managed_runtime.rs:62`）。
+`AndroidManagedRuntimeHost` 的 `runtimeWorkspaceDir` 位于 `OPERIT_ANDROID_INTERNAL_ROOT` 下的 managed_runtime（`hosts/android/src/managed_runtime.rs:41`）（`hosts/android/src/managed_runtime.rs:17`）。
+`resolveRuntimeExecutable` 在 `executablePath` 非空时使用该路径，否则按程序取默认值（`hosts/android/src/managed_runtime.rs:49`）。
+默认可执行文件为 Node 的 /usr/bin/node、Python 的 /usr/bin/python3、Uv 的 /usr/bin/uv、Pnpm 的 /usr/bin/pnpm（`hosts/android/src/managed_runtime.rs:57`）。
+`ManagedRuntimeProgram::Command` 按名字原样作可执行文件（`hosts/android/src/managed_runtime.rs:61`）。
+解析出的可执行文件经 `validateRootfsExecutable` 校验（`hosts/android/src/managed_runtime.rs:64`）。
+托管运行时进程经 `buildAndroidProotCommand` 构建并移除 `PROOT_NO_SECCOMP` 环境变量（`hosts/android/src/managed_runtime.rs:75`）。
 托管运行时 stderr 缓冲超过 400 行时丢弃最旧行（`hosts/common/managed_runtime_process.rs:57`）。
 两个管道读取任务经 `scheduleNativeServiceTasks` 以 managed-runtime-pipes 调度，调度失败时杀死子进程并返回错误（`hosts/common/managed_runtime_process.rs:65`）。
-一次性运行时命令移除 `PROOT_NO_SECCOMP` 环境变量后执行并返回 `RuntimeCommandOutput`（`hosts/android/src/managed_runtime.rs:80`）。
+一次性运行时命令移除 `PROOT_NO_SECCOMP` 环境变量后执行并返回 `RuntimeCommandOutput`（`hosts/android/src/managed_runtime.rs:93`）。
 `readStdoutLine` 用 `recv_timeout` 等待一行，超时或断开时返回 None（`hosts/common/managed_runtime_process.rs:125`）。
 `kill` 在 `try_wait` 显示进程仍在运行时调用 `child.kill`（`hosts/common/managed_runtime_process.rs:153`）。
 `writeLine` 与 `writeLines` 经 `writeFrames` 拼成一帧写入 stdin（`hosts/common/managed_runtime_process.rs:119`）。
@@ -293,9 +293,9 @@ Android Host 的能力由应用与独立模块所有者共享，模块应用侧�
 
 ### 托管运行时执行
 
-1. `resolveRuntimeExecutable` 在 `executablePath` 非空时使用该路径，否则按程序取默认值（`hosts/android/src/managed_runtime.rs:36`）。
-2. 解析出的可执行文件经 `validateRootfsExecutable` 校验（`hosts/android/src/managed_runtime.rs:51`）。
-3. 托管运行时进程经 `buildAndroidProotCommand` 构建并移除 `PROOT_NO_SECCOMP` 环境变量（`hosts/android/src/managed_runtime.rs:62`）。
+1. `resolveRuntimeExecutable` 在 `executablePath` 非空时使用该路径，否则按程序取默认值（`hosts/android/src/managed_runtime.rs:49`）。
+2. 解析出的可执行文件经 `validateRootfsExecutable` 校验（`hosts/android/src/managed_runtime.rs:64`）。
+3. 托管运行时进程经 `buildAndroidProotCommand` 构建并移除 `PROOT_NO_SECCOMP` 环境变量（`hosts/android/src/managed_runtime.rs:75`）。
 4. 两个管道读取任务经 `scheduleNativeServiceTasks` 以 managed-runtime-pipes 调度（`hosts/common/managed_runtime_process.rs:65`）。
 5. `readStdoutLine` 用 `recv_timeout` 等待一行，超时或断开时返回 None（`hosts/common/managed_runtime_process.rs:125`）。
 

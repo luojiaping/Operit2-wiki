@@ -25,7 +25,7 @@
  },
  {
   "fact": "只有配对、尚未加入同一 Space 时不共享文件",
-  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:592"
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:608"
  },
  {
   "fact": "策略经 WorkspacePolicyBatch 每批每受管目录只经 FileSyncPolicy 的 loadForScan 加载一次（含无效策略缓存）",
@@ -125,11 +125,11 @@
  },
  {
   "fact": "discoverBatch 中控制路径与定位文件不计入单文件限额与总量预算，直接进入待同步清单",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:930"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:916"
  },
  {
   "fact": "外部挂载目录 /virtual/... 与 /data/... 不会被扫描",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:587"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:573"
  },
  {
   "fact": "软链接、链接目录、失效链接与 Windows junction/reparse point 在任何目录列表中都跳过、不跟随目标；非普通文件在受管工作区跳过",
@@ -137,43 +137,43 @@
  },
  {
   "fact": "接收端也不通过已有链接读写文件",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1685"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1671"
  },
  {
   "fact": "WorkspaceInventory 的 scan 只扫描受管根，不查挂载的 VFS 目录",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:588"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:574"
  },
  {
   "fact": "目标路径上某组件已存在但不在目录列表中时，接收端报错 Workspace synchronization will not follow a link",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1697"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1683"
  },
  {
   "fact": "checkDestination 在目标路径出现文件与目录类型冲突时报错 Workspace file/directory conflict",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1694"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1680"
  },
  {
   "fact": "validatePath 要求路径属于受管路径且所有权为 Space",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1742"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1728"
  },
  {
   "fact": "排除文件继续保留在原设备，已有副本不会因为策略收紧而自动删除",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1059"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1045"
  },
  {
   "fact": "新增忽略规则、文件变大或超过总量预算只会停止自动复制，不会作为删除广播，也不清理其他设备已有副本",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:955"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:941"
  },
  {
   "fact": "取消忽略或放宽限额后，保留的远端最新状态可重新应用",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1492"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1478"
  },
  {
   "fact": "无效 JSON、超大的规则文件或非法规则只使该目录树本次扫描被跳过并保留先前清单，不发布一批错误删除",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1151"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1137"
  },
  {
   "fact": "超限原件保留在本机，分享 `<原文件名>.operit-ref.json` 定位文件",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:949"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:935"
  },
  {
   "fact": "FileReference 的 format 为 operit_file_reference，version 为 1",
@@ -189,27 +189,27 @@
  },
  {
   "fact": "wantsBlob 在申请 Blob 之前检查本地订阅与策略，避免先下载大文件再排除",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1486"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1472"
  },
  {
   "fact": "被策略推迟的文件进入 deferred，deferredBlobs 只为已订阅目录返回符合本地策略的待传输文件",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1493"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1479"
  },
  {
   "fact": "acceptsPolicyForScan 对待接收文件用本地策略的 maxFileBytes 核对单文件上限",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1555"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1541"
  },
  {
   "fact": "acceptsPolicyForScan 按同目录已用总量（扣除本路径旧大小）加待接收文件大小后与 maxTotalBytes 比较",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1570"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1556"
  },
  {
   "fact": "captureReference 在定位文件路径已被占用且内容与新定位不符时报错 Reference path is occupied",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1183"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1169"
  },
  {
   "fact": "removeLocalReference 只删除本节点自己生成的定位文件",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1193"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1179"
  },
  {
   "fact": "文件只按修改时间和大小判同，没有创建时间或定期内容哈希检查",
@@ -217,75 +217,75 @@
  },
  {
   "fact": "未变化的文件不读内容，文件有变化时只读取一次",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:996"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:982"
  },
  {
   "fact": "upsert 携带源文件修改时间（Unix 微秒），接收端写入字节后恢复该时间",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1652"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1638"
  },
  {
   "fact": "writePending 写入字节后按快照的 modifiedAt 调用 setModifiedAt 恢复修改时间",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1654"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1640"
  },
  {
   "fact": "文件内容改变生成 upsert，消失生成 delete，重命名表示旧路径删除、新路径写入",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:996"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:982"
  },
  {
   "fact": "删除优先于新增，以支持文件与目录之间切换",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1024"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1010"
  },
  {
   "fact": "扫描时先为被替换路径记 tombstone 再发布 upsert",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1025"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1011"
  },
  {
   "fact": "收到文件后更新清单，不把远端内容当成新本地修改再次广播",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1232"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1218"
  },
  {
   "fact": "接收前先持久化待应用内容，异常退出后重放待应用写入",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1312"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1298"
  },
  {
   "fact": "扫描失败不发布缺失文件删除",
-  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:399"
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:415"
  },
  {
   "fact": "受管根不可用且清单中仍有该根下文件时，prepareScan 报错拒绝批量删除",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:793"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:779"
  },
  {
   "fact": "首次加入 Space 后重新登记设备已有的本体文件，避免旧操作日志不再导出而使本地文件无法分享",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:656"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:642"
  },
  {
   "fact": "WorkspaceInventory 的 trackPaths 在写入前登记重扫意图，不直接扫描；应用写入由定时扫描发现",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:682"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:668"
  },
  {
   "fact": "定时扫描按需选择受管目录分批扫描（打开/脏根优先，空闲已订阅与未订阅根轮转），2 秒起、空闲退避上限 5 秒，发现变更回到 2 秒；应用写入、终端与外部编辑器的修改由定时扫描统一发现",
-  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:419"
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:435"
  },
  {
   "fact": "关闭 Core 后不后台运行，重新启动时补扫",
-  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:301"
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:312"
  },
  {
   "fact": "停止 Space 同步服务时停止定时扫描",
-  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:368"
+  "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:379"
  },
  {
   "fact": "本地清单保存在 runtime/sync/workspace_inventory.json，记录已观察到的文件修改时间和大小，不同步给其他设备",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:736"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:722"
  },
  {
   "fact": "删除后清理空的子目录，保留工作区根目录",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1668"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1654"
  },
  {
   "fact": "独立空目录、文件权限和执行位不作为同步对象",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1208"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1194"
  },
  {
   "fact": "同时修改同一文件时按现有同步操作的确定性顺序（时间、设备 ID、序号）决定最终版本，不做逐行合并",
@@ -293,7 +293,7 @@
  },
  {
   "fact": "同步复制文件字节，不是 Git 或文本协同编辑",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1652"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1638"
  },
  {
   "fact": "目录随文件创建",
@@ -309,11 +309,11 @@
  },
  {
   "fact": "子孙对话和消息分支继承已保存的产出目录绑定",
-  "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:646"
+  "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:653"
  },
  {
   "fact": "提升子对话、删除父对话、切换工作区不会改变已有产出目录",
-  "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1083"
+  "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:1090"
  },
  {
   "fact": "创建时间相同允许共用同一产出目录",
@@ -321,11 +321,11 @@
  },
  {
   "fact": "产出区域不会被当作用户绑定的工作区",
-  "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:662"
+  "ref": "core/crates/persistence/store/src/repository/ChatHistoryManager.rs:669"
  },
  {
   "fact": "managedDirectory 取受管根下第一段作为拥有该文件的受管目录",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1727"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1713"
  },
  {
   "fact": "MANAGED_FILE_ROOTS 把 VFS_WORKSPACE_ROOT 与 WORKSPACE_DIR_PATH 配对",
@@ -345,7 +345,7 @@
  },
  {
   "fact": "每个接收批次只按涉及的受管目录扫一次，应用整批操作后才推进同步时钟",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1280"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1266"
  },
  {
   "fact": "同一文件的一组待处理状态只落盘最终胜者",
@@ -353,7 +353,7 @@
  },
  {
   "fact": "scanRead 经 FileScan::read 对 NotFound 与 PermissionDenied 跳过该路径并保留先前清单",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1165"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1151"
  },
  {
   "fact": "聊天文件变更快照保存在对应工作区的 `.operit/backups/<聊天作用域>/`，`state.json` 记录最近编辑轮次的文件变更，`objects` 保存按内容哈希寻址的文件字节",
@@ -369,7 +369,7 @@
  },
  {
   "fact": "工作区本体中的备份文件按普通文件同步规则处理，外部挂载内的备份仍遵循外部挂载不参与同步的边界",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:587"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:573"
  },
  {
   "fact": "VFS 的 /virtual 入口挂到平台文件系统及授权资源后端，挂载与访问边界见 sync-vfs 页",
@@ -377,7 +377,7 @@
  },
  {
   "fact": "被排除的目录在遍历前剪枝，不复制内容，也不逐文件生成定位索引",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1219"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1205"
  },
  {
   "fact": "整体排除 .operit/ 也不能排除 .operit 目录本身与 .operit/sync.json；二者是控制路径",
@@ -397,31 +397,31 @@
  },
  {
   "fact": "WorkspaceInventory 的 scan 执行一次完整扫描并返回变化数",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:588"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:574"
  },
  {
   "fact": "WorkspaceFileSyncStore 的 collectDirectory 逐目录收集文件并把子目录排队遍历",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1208"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1194"
  },
  {
   "fact": "WorkspaceInventory 的 applyOperation 落盘操作并追加操作记录",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1234"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1220"
  },
  {
   "fact": "WorkspaceInventory 的 materializeOperations 按批应用操作",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1252"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1238"
  },
  {
   "fact": "WorkspaceFileSyncStore 的 finishPending 完成待应用写入并提交清单",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1612"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1598"
  },
  {
   "fact": "WorkspaceFileSyncStore 的 removeEmptyParents 删除后清理空的父目录，保留工作区根目录",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1668"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1654"
  },
  {
   "fact": "validateFilePath 要求受管文件属于某个受管目录，不接受目录本身作为文件路径",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1748"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1734"
  },
  {
   "fact": "REFERENCE_SUFFIX 的值为 .operit-ref.json",
@@ -429,27 +429,27 @@
  },
  {
   "fact": "WorkspaceFileSyncStore 的 `applyToState` 只接受 `upsert` 与 `delete` 两种操作",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1432"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1418"
  },
  {
   "fact": "文件名兼容规则：任一目录名或文件名含禁用字符、设备保留名、末尾空格/句点或超过 255 UTF-8 字节时，整个路径直接排除，不上传、下载或落盘；旧同步记录和待写入状态也忽略，不改名、不迁移引用、不生成删除通知",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:802"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:788"
  },
  {
   "fact": "prepareScan 在扫描开始时从文件清单、定位文件清单与推迟清单中剔除非便携路径",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:804"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:790"
  },
  {
   "fact": "wantsBlob 对非便携路径直接返回假，不申请 Blob",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1486"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1472"
  },
  {
   "fact": "acceptsPolicyForScan 对非便携路径直接返回假，不核对本地策略限额",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1555"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1541"
  },
  {
   "fact": "materializeOperations 对非便携操作记为未应用，不校验路径、不落盘",
-  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1252"
+  "ref": "core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1238"
  },
  {
   "fact": "isPortableFileName 要求文件名非空、不超 255 字节、不以空格或句点结尾、不含控制字符与 `< > : \" / \\ | ? *`，词干不是 CON、PRN、AUX、NUL、CONIN$、CONOUT$、COM1-9 或 LPT1-9 等设备保留名",

@@ -39,9 +39,9 @@ tools/tests/check_peer_protocol.py 是检查 `core/peer-protocol.json` 修订记
 基线中缺失清单仅在首次引入清单时被允许。`tools/tests/check_peer_protocol.py:47`
 未传 `--base` 时 `previous` 保持 `None`，check_revisions 只校验当前清单。`tools/tests/check_peer_protocol.py:41`
 与构建校验的关系是分工关系：脚本不计算哈希，SHA-256 指纹由 node-runtime 构建算出。`tools/tests/check_peer_protocol.py:5`
-构建扫描 core/crates/runtime/application/src，仅提取带 `operit_core_route` 注解的方法；方法体、注释与格式变化不改变指纹。`core/crates/node/runtime/build.rs:139`
+构建扫描 core/crates/runtime/application/src，仅提取带 `operit_core_route` 注解的方法；方法体、注释与格式变化不改变指纹。`core/crates/node/runtime/build.rs:141`
 `fingerprint` 先写域分隔常量 `operit-peer-route-signatures-v1` 与 `operit-peer-session-fragments-deflate-v2`，各后跟一个空字节，再写路由契约内容算 SHA-256。`core/crates/node/runtime/build_support/peer_protocol.rs:8`
-`route_contract` 把排序后的路由声明与方法签名编码为一个路由契约字符串，与生成的分发代码文本无关。`core/crates/node/runtime/build.rs:168`
+`route_contract` 把排序后的路由声明与方法签名编码为一个路由契约字符串，与生成的分发代码文本无关。`core/crates/node/runtime/build.rs:174`
 构建侧 `validate_revisions` 要求 `revisions` 末条的 `hash` 等于构建算出的指纹，否则报错。`core/crates/node/runtime/build_support/peer_protocol.rs:15`
 该报错要求追加 `version` 更高、`hash` 为新指纹的 `revision`，且不得替换已发布 `revision`。`core/crates/node/runtime/build_support/peer_protocol.rs:28`
 校验通过后构建把 `version` 写进 `peer_protocol_identity.rs`，生成 `pub const VERSION: u32`。`core/crates/node/runtime/build_support/peer_protocol.rs:41`
@@ -51,8 +51,8 @@ tools/tests/check_peer_protocol.py 是检查 `core/peer-protocol.json` 修订记
 替换旧哈希会改变 `revisions` 前缀，传 `--base` 的检查抛 `ValueError`。`tools/tests/check_peer_protocol.py:33`
 替换旧哈希也使末条 `hash` 与构建算出的指纹不一致，构建侧校验报错。`core/crates/node/runtime/build_support/peer_protocol.rs:27`
 唯一合法的变更方式是在末尾追加更高 `version` 与新 `hash` 的 `revision`。`core/crates/node/runtime/build_support/peer_protocol.rs:28`
-清单现状：`revisions` 共 58 条，从 `version` 1 开始。`core/peer-protocol.json:2`
-清单现状：最新 revision 为 `version` 59，`hash` 为 `0a143e70a8ccf22a3bf835c626011a2fe43fd5c0bbed13cd86e62aa6d3564e65`。`core/peer-protocol.json:232`
+清单现状：`revisions` 共 61 条，从 `version` 1 开始。`core/peer-protocol.json:2`
+清单现状：最新 revision 为 `version` 62，`hash` 为 `dd23f89ba25a6d4dbbf6f5382d447242d1c62c1beacdac062dc1b5027259e9ce`。`core/peer-protocol.json:244`
 清单中 `version` 23 的 revision 仍在，v1–v22 的历史 hash 保持原样；当前指纹先写路由签名域分隔常量。`core/peer-protocol.json:92` `core/crates/node/runtime/build_support/peer_protocol.rs:8`
 v24 把认证会话分块格式的显式修订标识 operit-peer-session-fragments-v1 纳入指纹；v24 端点要求对端同为 v24，原有身份和配对凭据保留。`core/crates/node/runtime/build_support/peer_protocol.rs:9`
 
@@ -65,12 +65,12 @@ v24 把认证会话分块格式的显式修订标识 operit-peer-session-fragmen
 `peer_protocol::generate` — 构建时对路由契约字符串算指纹并校验 revisions。`core/crates/node/runtime/build.rs:25`
 `validate_revisions` — 构建侧校验末条 `hash` 等于算出的指纹。`core/crates/node/runtime/build_support/peer_protocol.rs:15`
 `fingerprint` — 对路由契约字符串算 SHA-256，先写两个域分隔常量。`core/crates/node/runtime/build_support/peer_protocol.rs:6`
-`route_contract` — 把排序后的路由声明与方法签名编码为路由契约字符串。`core/crates/node/runtime/build.rs:168`
+`route_contract` — 把排序后的路由声明与方法签名编码为路由契约字符串。`core/crates/node/runtime/build.rs:174`
 `PeerProtocol` — Core 与 Edge 配对、路由与同步共用的兼容性标识，只含 `version`。`core/crates/node/runtime/src/PeerProtocol.rs:8`
 `requireCompatible` — 本地 `version` 与 `VERSION` 不一致时返回 `PEER_PROTOCOL_MISMATCH`。`core/crates/node/runtime/src/PeerProtocol.rs:23` `core/crates/node/runtime/src/PeerProtocol.rs:13`
 `requireAdvertised` — 协议声明缺失时返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`core/crates/node/runtime/src/PeerProtocol.rs:61` `core/crates/node/runtime/src/PeerProtocol.rs:14`
 `VERSION` — 构建生成的协议版本号常量，写进 `peer_protocol_identity.rs`。`core/crates/node/runtime/build_support/peer_protocol.rs:41`
-`revisions` — 清单中的版本记录数组，共 58 条。`core/peer-protocol.json:2`
+`revisions` — 清单中的版本记录数组，共 61 条。`core/peer-protocol.json:2`
 
 ## 调用链
 
@@ -79,7 +79,7 @@ v24 把认证会话分块格式的显式修订标识 operit-peer-session-fragmen
 3. `check_revisions` 校验 `version` 严格递增、`hash` 为 64 位小写十六进制。`tools/tests/check_peer_protocol.py:22`
 4. `check_revisions` 校验 `revisions` 非空与已发布前缀不变。`tools/tests/check_peer_protocol.py:17`
 5. 校验通过打印 `Peer protocol revision ledger OK` 与最新 `version`。`tools/tests/check_peer_protocol.py:50`
-6. [[core-node-runtime|节点——节点运行时]] 的 build.rs 调用 `peer_protocol::generate`，传入 `route_contract` 编码的路由契约字符串。`core/crates/node/runtime/build.rs:25` `core/crates/node/runtime/build.rs:134`
+6. [[core-node-runtime|节点——节点运行时]] 的 build.rs 调用 `peer_protocol::generate`，传入 `route_contract` 编码的路由契约字符串。`core/crates/node/runtime/build.rs:25` `core/crates/node/runtime/build.rs:136`
 7. `generate` 计算指纹并调 `validate_revisions`，末条 `hash` 不符则构建 `panic`。`core/crates/node/runtime/build_support/peer_protocol.rs:34` `core/crates/node/runtime/build_support/peer_protocol.rs:40`
 8. 通过后构建生成含 `VERSION` 的 `peer_protocol_identity.rs`。`core/crates/node/runtime/build_support/peer_protocol.rs:41`
 9. `PeerProtocol` 通过 `include!` 引入构建生成的 `peer_protocol_identity.rs`。`core/crates/node/runtime/src/PeerProtocol.rs:5`
@@ -87,7 +87,7 @@ v24 把认证会话分块格式的显式修订标识 operit-peer-session-fragmen
 ## 来源
 
 `tools/tests/check_peer_protocol.py`（54 行，全文已读）。`tools/tests/check_peer_protocol.py:2`
-`core/peer-protocol.json`（236 行，全文已读）。`core/peer-protocol.json:2`
+`core/peer-protocol.json`（248 行，全文已读）。`core/peer-protocol.json:2`
 `core/crates/node/runtime/build.rs`（全文已读，与构建时 SHA-256 校验直接相关）。`core/crates/node/runtime/build.rs:25`
 `core/crates/node/runtime/build_support/peer_protocol.rs`（全文已读，与构建时 SHA-256 校验直接相关）。`core/crates/node/runtime/build_support/peer_protocol.rs:15`
 `core/crates/node/runtime/src/PeerProtocol.rs`（全文已读，与运行时版本比较直接相关）。`core/crates/node/runtime/src/PeerProtocol.rs:5`

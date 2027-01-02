@@ -185,7 +185,7 @@
  },
  {
   "fact": "Windows release 构建命令为 fvm flutter build windows --release --no-pub（BUILDING.md 示例带 --build-name 2.0.0 --build-number 1），SDK 安装为 fvm install --skip-pub-get",
-  "ref": "BUILDING.md:635"
+  "ref": "BUILDING.md:633"
  },
  {
   "fact": "iOS 后端用 OperitSafeWebView 在 UIKit 布局前校验有限的 frame 与 bounds 值。",

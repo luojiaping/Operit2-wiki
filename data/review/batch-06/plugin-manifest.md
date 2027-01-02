@@ -116,8 +116,8 @@ date: 2026-11-11
 - character_cards 声明 wasm 模块 `usearch`，`abi` 为 `memory`。`plugins/packages/buildin/character_cards/manifest.json:72`
 - character_cards 的 subpackage `character_memory` 入口为 `dist/tools.js`。`plugins/packages/buildin/character_cards/manifest.json:22`
 - `workflow` 的 subpackage `workflow` 入口为 `dist/tools.js`。`plugins/packages/buildin/workflow/manifest.json:22`
-- `workflow` 的 `workflow_templates` 为空数组。`plugins/packages/buildin/workflow/manifest.json:37`
-- `workflow` 的 `workspace_templates` 为空数组。`plugins/packages/buildin/workflow/manifest.json:38`
+- `workflow` 的 `workflow_templates` 为空数组。`plugins/packages/buildin/workflow/manifest.json:32`
+- `workflow` 的 `workspace_templates` 为空数组。`plugins/packages/buildin/workflow/manifest.json:33`
 - moss_atelier 的 `themes` 包含 `id` 为 `moss` 的主题。`plugins/packages/external/moss_atelier/manifest.json:29`
 - moss_atelier 的 themes 包含 `id` 为 `dune` 的主题。`plugins/packages/external/moss_atelier/manifest.json:48`
 

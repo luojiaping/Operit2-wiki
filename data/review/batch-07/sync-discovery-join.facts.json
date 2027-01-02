@@ -189,7 +189,7 @@
   },
   {
     "fact": "`watchSnapshot` 属于 Watch，`openPush`、发送 item 与关闭属于 Push 的生命周期，不增加基础操作族",
-    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:3306"
+    "ref": "core/crates/node/runtime/src/CoreNodeRouter.rs:3305"
   },
   {
     "fact": "`CoreLinkClient` 与 `CoreLinkSharedClient` 的入口均为 `call`、`watchSnapshot`、`watch`、`openPush`",

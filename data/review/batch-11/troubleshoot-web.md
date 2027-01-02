@@ -113,7 +113,7 @@ date: 2026-11-11
 ### 维护检查命令
 
 - SDK 版本锁定在 apps/flutter/app/.fvmrc（`3.41.10-ohos-0.0.2-beta.operit.25.12`），SDK 与应用命令从 apps/flutter/app 运行。 `apps/flutter/app/.fvmrc:2`
-- Windows release 构建命令为 fvm flutter build windows --release --no-pub，SDK 安装为 fvm install --skip-pub-get。 `BUILDING.md:635`
+- Windows release 构建命令为 fvm flutter build windows --release --no-pub，SDK 安装为 fvm install --skip-pub-get。 `BUILDING.md:633`
 - 维护检查命令是 fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart，从 apps/flutter/app 运行。 `apps/flutter/app/test/application_zoom_webview_test.dart:1`
 - 浏览器端缩放检查命令是 fvm flutter test test/webview_zoom_browser_test.dart --platform chrome。 `apps/flutter/app/test/webview_zoom_browser_test.dart:1`
 - windows_native_composition_probe.dart 是裁剪、排序、对话框与指针路由的独立验收夹具。 `apps/flutter/app/tool/windows_native_composition_probe.dart:8`

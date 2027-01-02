@@ -105,19 +105,19 @@
   },
   {
     "fact": "Space 偏好存储构造时创建同步描述符 PreferencesSyncDescriptor",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1943"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1945"
   },
   {
     "fact": "Space 偏好存储构造时创建同步日志 SyncOperationStore",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1940"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1942"
   },
   {
     "fact": "localStateSummary 调用 publishPreferenceOutboxes 发布偏好同步 outbox",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:870"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:948"
   },
   {
     "fact": "偏好（preferences）属于 Space 持久化同步的载荷类别",
-    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1402"
+    "ref": "core/crates/persistence/store/src/PreferencesDataStore.rs:1404"
   },
   {
     "fact": "Full 只表示放宽 AI 能力限制，不提升 Host 特权，也不创造操作系统没有的能力",
@@ -173,7 +173,7 @@
   },
   {
     "fact": "聊天路由直接使用现有 chatId 作为 key；Binding 不表示业务数据位于目标节点",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1002"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:962"
   },
   {
     "fact": "compareAndSet 比较写入成功后 generation 递增一；旧执行者观察到代次变化就不能再发起下一轮",
@@ -185,7 +185,7 @@
   },
   {
     "fact": "switch_core 在调用时按同一份路由视图校验目标，目标不是 Space 成员或当前不可达时工具直接返回失败",
-    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1513"
+    "ref": "core/crates/tool/services/src/tools/ToolRegistration.rs:1514"
   },
   {
     "fact": "内置 admin 角色为通配能力，user 与 relay 显式含 storage.provide；业务副本同步只在双方均获 storage.provide 且实际提供 Core 存储服务时运行",
@@ -193,23 +193,23 @@
   },
   {
     "fact": "SpacePersistenceSyncService 是 CoreNode 启动后变更触发的持久化同步服务，经认证路由与可达成员交换操作日志与同步时钟",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:234"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237"
   },
   {
     "fact": "每个同步周期由 peerPassRequired 决定是否完整交换；正常存储复制门控分支用时钟摘要探针判断对端是否变化",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:908"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1005"
   },
   {
     "fact": "同步门控先处理退避、待处理工作与失败重试，退避未到期时本轮跳过",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:919"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1016"
   },
   {
     "fact": "未获存储复制授权的成员走 authority_only 分支，不调用 probeRemoteClockSummary，直接继续控制交换",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:934"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1031"
   },
   {
     "fact": "probeRemoteClockSummary 经 PeerSyncMethod::SyncClockDigest 读取对端时钟摘要",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:977"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1076"
   },
   {
     "fact": "同步页单侧一页最多 DEFAULT_SYNC_PAGE_BYTES（8 MiB）",
@@ -245,7 +245,7 @@
   },
   {
     "fact": "带 Binding 注解的方法（聊天发送、恢复、取消、本地推理、ToolPkg 路由等）进入 Binding 路由；未注解的方法留在本地 Core 执行",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1002"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:962"
   },
   {
     "fact": "请求类型由真实 Core 方法上的 #[operit_core_route(...)] 声明，经 typed Core codegen 生成；未标注的方法始终留在本地 Core",
@@ -256,8 +256,8 @@
     "ref": "docs/core-node-space-binding-architecture.md:25"
   },
   {
-    "fact": "交接前先同步路由元数据，再以当前 owner 为期望比较写入 Binding，generation 来自该比较写入",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1235"
+    "fact": "交接前先以 prepareChatHandoff 确认目标聊天上下文完整（离线接管、目标与原归属相同除外），再以当前 owner 为期望比较写入 Binding，generation 来自该比较写入；聊天文件订阅在 Binding 安装后异步调度",
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1234"
   },
   {
     "fact": "Binding 路由段以 nodeId 与 generation 双重确认仍为当前段；Agent 发起的切换以当前 owner 为期望提交，离线接管是另一条路径",

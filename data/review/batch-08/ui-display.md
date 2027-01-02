@@ -61,7 +61,7 @@ date: 2026-11-11
 - 没有声明文本时显示原始工具名。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:482`
 - Rust 侧 `ToolResultRenderer` 用 `#[serde(other)]` 把未知值反序列化为 `Text`。`core/crates/plugin/sdk/src/js_sdk/tool_display.rs:13`
 - `resultRenderer` 缺省或未知值时，Flutter 侧回退为通用文本视图 `ToolResultRenderer.text`。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:157`
-- Flutter 一般不根据工具名、返回值的 __type 或对象是否含有某些字段自动选择结果视图，只按声明的 `resultRenderer` 选择；例外是 `read_file` 成功且结果为完整图片链接时，展开时按 `readFileImage` 显示图片预览。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:340`
+- Flutter 一般不根据工具名、返回值的 __type 或对象是否含有某些字段自动选择结果视图，只按声明的 `resultRenderer` 选择；例外是 `read_file` 成功且结果为完整图片链接时，展开时按 `readFileImage` 显示图片预览。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:335` `apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:343`
 - 目录视图读取含 `path` 与 `entries` 数组的结构，条目含 `name`、`isDirectory`、`size`。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:438`
 - 文件差异视图读取含 `operation` 与 `diffContent` 的结构，`operation` 含 `path` 与 `details`。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:418`
 - `icon` 支持 `file`、`folder`、`edit`、`image`、`delete`、`search`、`terminal`、`web`、`download`、`package`、`time`、`notification`、`clipboard`、`audio`。`apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:363` `apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:372`
@@ -190,9 +190,9 @@ date: 2026-11-11
 - core/crates/plugin/sdk/src/js_sdk/tool_display_labels.json（118 行）
 - core/crates/plugin/sdk/src/js_sdk/tool_types.rs（344 行）
 - core/crates/plugin/sdk/src/package.rs（169 行）
-- core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs（4033 行）
+- core/crates/runtime/application/src/services/core/MessageProcessingDelegate.rs（3987 行）
 - core/crates/tool/services/src/ConversationMarkupManager.rs（160 行）
-- core/crates/tool/services/src/tools/AIToolHandler.rs（4781 行）
+- core/crates/tool/services/src/tools/AIToolHandler.rs（4780 行）
 - tools/tests/webview_zoom.test.mjs（109 行）
 - 本页不涉及主题快照字段数，未写任何快照字段数字；大纲问的三个问题（展示信息由谁声明、内置声明与 tool_display_labels.json 如何配合、应用缩放与页面缩放为何独立）均在正文回答。
 - 原 seed 文档 docs/tool-display-semantics.md 与 docs/webview-rendering.md 已在基线 7fbfa2b 删除，本轮锚点全部迁到上列存活源码与 OPERIT_CHANGES 说明；Windows 后端预乘 alpha 的 DXGI swapchain 已锚到 surface_capture.cc 的 AlphaMode 设置行；DirectComposition 图层追加锚到 windows_host_api.cc 的 AddVisual 调用行。

@@ -16,7 +16,7 @@ date: 2026-11-11
 - `core/peer-protocol.json` 是协议版本记录，构建校验当前指纹与最后一条记录一致。`core/crates/node/runtime/build_support/peer_protocol.rs:28`
 - 构建递归扫描 runtime application 源码树，仅收集带路由注解的方法契约。`core/crates/node/runtime/build.rs:68`
 - 指纹输入只有注解路由声明与签名集合，不做全文扫描。`core/crates/node/runtime/build.rs:25`
-- 最新协议版本为 `version` 59。`core/peer-protocol.json:232`
+- 最新协议版本为 `version` 62。`core/peer-protocol.json:244`
 - 协议版本不匹配返回 `PEER_PROTOCOL_MISMATCH`。`core/crates/node/runtime/src/PeerProtocol.rs:13`
 - 缺少协议声明返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`core/crates/node/runtime/src/PeerProtocol.rs:14`
 - 同步总览见 [[sync-overview|同步总览：Space 持久化同步]]。`core/crates/node/runtime/src/PeerProtocol.rs:1`
@@ -25,8 +25,8 @@ date: 2026-11-11
 
 - `core/peer-protocol.json` — 协议版本记录，构建校验当前指纹与最后一条记录一致。`core/crates/node/runtime/build_support/peer_protocol.rs:28`
 - `operit_core_route` — 构建只提取带此注解的方法签名与路由元数据。`core/crates/node/route-macros/src/lib.rs:101`
-- `revisions` — 版本与 hash 的历史记录，共 58 条。`core/peer-protocol.json:2`
-- 最新记录为 `version` 59，hash 为 `0a143e70a8ccf22a3bf835c626011a2fe43fd5c0bbed13cd86e62aa6d3564e65`。`core/peer-protocol.json:232` `core/peer-protocol.json:233`
+- `revisions` — 版本与 hash 的历史记录，共 61 条。`core/peer-protocol.json:2`
+- 最新记录为 `version` 62，hash 为 `dd23f89ba25a6d4dbbf6f5382d447242d1c62c1beacdac062dc1b5027259e9ce`。`core/peer-protocol.json:244` `core/peer-protocol.json:245`
 - `operit-peer-session-fragments-deflate-v2` — 认证会话分块标识，是指纹的固定输入。`core/crates/node/runtime/build_support/peer_protocol.rs:9`
 - `maxMessageBytes` — 逻辑载荷预算，物理会话帧可以更小并走认证分块。`core/crates/node/runtime/src/RuntimePeerService.rs:56`
 - `PEER_PROTOCOL_MISMATCH` — 协议版本不匹配时返回的错误。`core/crates/node/runtime/src/PeerProtocol.rs:13`
@@ -35,14 +35,14 @@ date: 2026-11-11
 - `VERSION` — 本端协议版本常量，兼容判断只比较对端版本与它。`core/crates/node/runtime/src/PeerProtocol.rs:24`
 - 主入口函数：`synchronizeConsistency`。`core/crates/node/runtime/src/SyncConsistency.rs:56`
 - 数据流向一句话：构建扫描带路由注解的方法，提取签名与路由元数据算 SHA-256 指纹。`core/crates/node/runtime/build.rs:68`
-- 数据流向一句话：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:731`
+- 数据流向一句话：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:810`
 
 ## 核心机制
 
 - 构建递归扫描 runtime application 源码树，仅收集带路由注解的方法契约。`core/crates/node/runtime/build.rs:68`
-- 指纹签名含目标类型与完整方法签名。`core/crates/node/runtime/build.rs:128`
-- 指纹路由元数据含方法名、binding、目标类型、call/watch/event/push 类型、生命周期、权限、创建规则和反向流元素类型。`core/crates/node/runtime/build.rs:152`
-- 声明与签名以有序集合收集后按 JSON 编码，生成的分发代码本身不参与哈希。`core/crates/node/runtime/build.rs:171`
+- 指纹签名含目标类型与完整方法签名。`core/crates/node/runtime/build.rs:130`
+- 指纹路由元数据含方法名、binding、目标类型、call/watch/event/push 类型、生命周期、权限、创建规则和反向流元素类型。`core/crates/node/runtime/build.rs:154`
+- 声明与签名以有序集合收集后按 JSON 编码，生成的分发代码本身不参与哈希。`core/crates/node/runtime/build.rs:177`
 - 收集路由契约时排除方法体，未注解方法不进入指纹。`core/crates/node/runtime/build.rs:68`
 - 指纹输入只有注解路由声明与签名集合，不做全文扫描。`core/crates/node/runtime/build.rs:25`
 - 版本账本含 v23 记录，历史记录不可改写，只能追加更高版本。`tools/tests/check_peer_protocol.py:32`
@@ -73,14 +73,14 @@ date: 2026-11-11
 ## 关键符号
 
 - `operit_core_route` — 构建只提取带此注解的方法签名与路由元数据。`core/crates/node/route-macros/src/lib.rs:101`
-- `revisions` — 版本与 hash 的历史记录，共 58 条。`core/peer-protocol.json:2`
+- `revisions` — 版本与 hash 的历史记录，共 61 条。`core/peer-protocol.json:2`
 - `operit-peer-session-fragments-deflate-v2` — 认证会话分块标识，是指纹的固定输入。`core/crates/node/runtime/build_support/peer_protocol.rs:9`
 - `maxMessageBytes` — 逻辑载荷预算，物理帧可以更小。`core/crates/node/runtime/src/RuntimePeerService.rs:56`
 - `$peer.session` 的 `data` — 认证会话分块的发送信封。`core/crates/node/runtime/src/peer/crypto.rs:340`
 - `PEER_PROTOCOL_MISMATCH` — 协议版本不匹配时返回的错误。`core/crates/node/runtime/src/PeerProtocol.rs:13`
 - `PEER_PROTOCOL_UPGRADE_REQUIRED` — 缺少协议声明时返回的错误。`core/crates/node/runtime/src/PeerProtocol.rs:14`
-- `protocolVersion` — 设备资料中的协议版本字段，拓扑状态比较它。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1535`
-- `PeerSyncMethod::Protocol` — 读取最终目标协议版本的方法，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:731`
+- `protocolVersion` — 设备资料中的协议版本字段，拓扑状态比较它。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1480`
+- `PeerSyncMethod::Protocol` — 读取最终目标协议版本的方法，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:810`
 - `VERSION` — 本端协议版本常量，兼容判断只比较对端版本与它。`core/crates/node/runtime/src/PeerProtocol.rs:24`
 - `consistencyReports` — 经 `callSide` 对远端与本地两端都发 `PeerSyncMethod::SyncConsistency` 取报告。`core/crates/node/runtime/src/SyncConsistency.rs:46`
 - `reportsAtExchange` — 要求本地与远端报告的 `boundary` 分别等于各自收据经 `digest` 算出的值。`core/crates/node/runtime/src/SyncConsistency.rs:237`
@@ -94,8 +94,8 @@ date: 2026-11-11
 4. 回归验证：再次构建并执行 Core / Edge 互通回归；不同平台可以独立发布软件。`docs/link-access-architecture.md:26`
 5. 配对与重连：新配对与已有凭据重连的 transcript 都包含协议版本字段 `protocol`。`core/crates/node/runtime/src/peer/crypto.rs:285`
 6. 投影协商：空间投影协商校验对端声明的同一协议版本。`core/crates/node/runtime/src/peer/space_projection.rs:31`
-7. 业务同步：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:731`
-8. 拓扑比较：拓扑状态比较设备资料中的 `protocolVersion`，缺失时状态为未知。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1535`
+7. 业务同步：业务同步通过 `PeerSyncMethod::Protocol` 读取最终目标的协议版本，适用于中继路由。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:810`
+8. 拓扑比较：拓扑状态比较设备资料中的 `protocolVersion`，缺失时状态为未知。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1480`
 9. 版本不匹配：协议版本不匹配返回 `PEER_PROTOCOL_MISMATCH`。`core/crates/node/runtime/src/PeerProtocol.rs:13`
 10. 缺少声明：缺少协议声明返回 `PEER_PROTOCOL_UPGRADE_REQUIRED`。`core/crates/node/runtime/src/PeerProtocol.rs:14`
 11. 旧资料兼容：旧设备资料缺少 `protocolVersion` 时仍能反序列化，该字段为 None。`core/crates/persistence/store/src/CoreSpaceStore.rs:2172`
@@ -107,13 +107,13 @@ date: 2026-11-11
 ## 来源
 
 - `docs/link-access-architecture.md`（26 行，概念文档：软件发布版本与通信协议版本独立、Core 与 Edge 依据独立协议版本判断兼容性）
-- `core/peer-protocol.json`（236 行，协议版本账本：58 条 revisions，最新 version 59）
-- `core/crates/node/runtime/build.rs`（709 行，路由扫描与签名/元数据收集、指纹输入编码）
+- `core/peer-protocol.json`（248 行，协议版本账本：61 条 revisions，最新 version 62）
+- `core/crates/node/runtime/build.rs`（712 行，路由扫描与签名/元数据收集、指纹输入编码）
 - `core/crates/node/runtime/build_support/peer_protocol.rs`（68 行，指纹计算、账本校验、版本常量生成）
 - `core/crates/node/runtime/src/PeerProtocol.rs`（133 行，兼容判断与错误码、指纹不嵌入消息）
 - `core/crates/node/runtime/src/peer/crypto.rs`（1052 行，transcript 绑定协议版本与帧上限、认证分块发送与重组）
 - `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2625 行，hello 声明协议版本与帧上限、握手校验）
 - `tools/tests/check_peer_protocol.py`（54 行，账本不可改写与基线比较检查）
-- `core/crates/node/runtime/src/SyncConsistency.rs`（406 行，一致性报告取数、边界与完成校验）
+- `core/crates/node/runtime/src/SyncConsistency.rs`（405 行，一致性报告取数、边界与完成校验）
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3190 行，设备资料协议版本字段与旧资料反序列化）
 - 旧文档 docs/peer-protocol-versioning.md 已删除，本页流程表述改锚构建脚本、检查脚本与运行时源码；CI 是否调用检查脚本未在新树工作流中核到，正文只写检查脚本本身的基线比较行为。

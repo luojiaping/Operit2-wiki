@@ -128,60 +128,60 @@
     "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:491"
   },
   {
-    "fact": "快速成功的不可见已完成会话在结束后从会话列表中移除，不产生可观察的生命周期。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:503"
+    "fact": "快速成功的不可见已完成会话在结束后从会话列表中移除，不产生可观察的生命周期；结束时若仍 pending 但无待处理记录、无错误且无实质工作量，会话先置回不可见，移动的边界本身不让短暂的初始检查在轮次之间留可见。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:501"
   },
   {
     "fact": "测试：连续 20 次小同步只收到 1 次初始空快照事件，`flow` 为空。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:591"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:595"
   },
   {
     "fact": "测试：慢小同步在延迟届满后调用 `reveal` 仍不产生可见进度，`flow` 为空。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:606"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:610"
   },
   {
     "fact": "测试：大库存同步在延迟届满前不揭示，延迟届满后 `reveal` 才让进度可见，`flow` 长度为 1。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:624"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:628"
   },
   {
     "fact": "测试：延迟届满后，记录数、当前文件大小或累计传输量任一跨过门槛，`flow` 长度变为 1。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:657"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:661"
   },
   {
     "fact": "测试：待处理轮次与重试共用同一会话，`startedAt` 不变，`exchangedRecords` 跨轮次累加到 522。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:675"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:679"
   },
   {
     "fact": "测试：同一失败在两端各报一次只计 1 条 `pendingRecords`；512 条原始记录中有 1 条失败时 `completedRecords` 为 511、`totalRecords` 为 10000、`pendingRecords` 为 1。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:548"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:552"
   },
   {
     "fact": "测试：结束时 `pending` 为真则状态为 `Waiting`，并保留应用错误。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:551"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:555"
   },
   {
     "fact": "测试：缺失清单时 `totalRecords` 为 `None`，不凭页面大小编造总量；小错误仍可见，结束时状态为 `Waiting`。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:571"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:575"
   },
   {
     "fact": "测试：1024 字节批次传完后换 4096 字节批次，实际流量 1024 加复用前缀 3072 使 `fileBytes` 与 `fileSize` 均为 4096，`transferredBytes` 为 2048。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:708"
-  },
-  {
-    "fact": "测试：文件经确认落盘后收到一条新记录，`fileSize` 为 0。",
     "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:712"
   },
   {
+    "fact": "测试：文件经确认落盘后收到一条新记录，`fileSize` 为 0。",
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:716"
+  },
+  {
     "fact": "测试：镜像到不同空间的会话不进入 `flow`，`flow` 为空。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:781"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:785"
   },
   {
     "fact": "测试：`retain` 以空成员列表清理后，`flow` 为空。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:795"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:799"
   },
   {
     "fact": "测试：失败的原始记录在后续轮次重新上报为空后，`completedRecords` 升到 512，`pendingRecords` 归零。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:560"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:564"
   },
   {
     "fact": "加入刷新校验审批结果并导入成员、身份和拓扑，发布 `Joined` 状态，之后调用加入后钩子。",
@@ -189,23 +189,23 @@
   },
   {
     "fact": "修复前，Full Core 的 afterJoined 直接等待 `synchronizeReachablePeer`，失败只写日志；现在只调度后台同步。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:635"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:654"
   },
   {
     "fact": "常驻同步服务由持久化变更、连接变化和工作区文件扫描唤醒；扫描活跃间隔由 `WORKSPACE_SCAN_ACTIVE_INTERVAL_MS` 定为 2 秒，空闲时退避至 5 秒。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:52"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:49"
   },
   {
     "fact": "常驻服务 `synchronizeOnce` 先交换空间投影，再通过 change gate 对可达成员执行权限交换、设备偏好交换、版本检查和业务同步。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:518"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:534"
   },
   {
     "fact": "业务同步要求两端都是获授权的存储提供者，由 `storageReplicationAllowed` 检查。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:859"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:937"
   },
   {
     "fact": "`synchronizeDomains` 比较两端 receipt，合并双向差异，按操作数和传输字节分页；先补齐引用文件，再向两端提交操作。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1101"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1198"
   },
   {
     "fact": "文件 blob 按 `SYNC_BLOB_CHUNK_BYTES` 分块（当前 1 MiB），接收端每对端最多 8 路并发下载；传输后再次检查两端是否落盘。",
@@ -213,11 +213,11 @@
   },
   {
     "fact": "每轮分页上限为 `MAX_SYNC_PAGES_PER_PASS`，当前 64 页。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:44"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:41"
   },
   {
     "fact": "接收成功不等于业务应用成功；receipt 中的 `pending`、`errors` 和缺失文件留给后续轮次。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1048"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1148"
   },
   {
     "fact": "UI 的 `deviceSpaceSnapshotFlow` 只有成员和拓扑，没有同步执行信息。",
@@ -225,23 +225,23 @@
   },
   {
     "fact": "修复前，独立创建的 facade 会创建独立的同步状态，首次同步与常驻同步没有共用 gate；现在同一节点复用共享状态。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:232"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:243"
   },
   {
     "fact": "同一条同步链路覆盖首次加入、离线后积累的大批增量、路由切换和失败恢复，唤醒原因合并进同一 worker（`scheduleSynchronization`）；服务未启动时该调度直接返回 Ok、不记录唤醒原因；展示条件不依赖是否首次加入。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1756"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1836"
   },
   {
     "fact": "离线成员继续通过可达性检查跳过，传输失败遵循指数退避（`peerFullSyncBackoffMs`，2 秒起、上限 60 秒）；校正失败不直接重试，待输入变化或手动同步。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:139"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:150"
   },
   {
     "fact": "一个 `CoreNode` 共享一个同步服务状态；后台同步、加入后的唤醒及路由切换前的同步使用相同 gate，同一对端串行执行。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:232"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:243"
   },
   {
     "fact": "加入完成只唤醒后台调度（`scheduleSynchronization`），不等待业务数据全部同步后才向界面返回。",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1627"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1572"
   },
   {
     "fact": "同步状态为 `Syncing` / `Waiting` / `Completed`，阶段共十二个（检查、收据、库存、文件清单、聊天历史、准备基线、基线文件、安装、记录、文件、校验、偏好）。",
@@ -253,7 +253,7 @@
   },
   {
     "fact": "隐藏任务只保留本地计数；等待同步结果的同时竞争一个揭示延时（`revealDelayMs`），快任务完成即取消延时，不为每次小同步留下独立定时任务。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:685"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:764"
   },
   {
     "fact": "一次任务跨多个分页轮次及失败重试；到达页数上限、重复页、业务 pending 或错误均不能标记完成，结束时仍有 `pendingRecords` 则置为等待。",
@@ -261,7 +261,7 @@
   },
   {
     "fact": "双向文件传输共用 `transferBlobs` 分批循环，逐批检查存储权限，传输后校验落盘。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1591"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1671"
   },
   {
     "fact": "统计已确认交换的记录（`exchangedRecords`）与实际发送的文件字节（`transferredBytes`）；当前文件有真实大小才能显示比例，没有总量时不构造总体百分比。",
@@ -289,7 +289,7 @@
   },
   {
     "fact": "2026-10-25 验证范围要求 Rust 检查共享服务、任务跨轮次与重试、真实批次和文件统计、分页退出的 pending 语义。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:512"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:516"
   },
   {
     "fact": "2026-10-25 验证范围要求 Flutter 检查小同步静默、慢同步显示、文件进度、完成收起、重试、空间切换及与包加载共用的展开/折叠界面；客户端契约通过真实代理生成工具更新。",
@@ -305,11 +305,11 @@
   },
   {
     "fact": "2026-10-25 验证记录写明：Rust 进度状态 4 项、原同步服务 8 项测试全部通过；连续 20 次小同步只收到初始空快照，没有进度事件。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:512"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:516"
   },
   {
     "fact": "2026-10-25 验证记录写明：设备空间行为回归 97 项中 95 项通过、2 项失败；最终全局方案已改为即使超过三秒仍保持静默，重建 facade 复用同一个 gate。",
-    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:232"
+    "ref": "core/crates/node/runtime/src/SpacePersistenceSyncService.rs:243"
   },
   {
     "fact": "2026-10-25 验证记录写明：两项失败为 `doctor_detects_quarantines_and_selfchecks_damaged_lines` 和 target_space_change_does_not_block_withdrawal_of_an_old_request。",
@@ -405,7 +405,7 @@
   },
   {
     "fact": "2026-10-25 最终全局方案验证记录写明：Rust 进度状态 5 项、同步分页与错误处理 8 项、原调度 gate 4 项通过；新增慢小同步静默、延时后才跨越记录门槛的状态测试。",
-    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:512"
+    "ref": "core/crates/node/runtime/src/SpaceSyncProgress.rs:516"
   },
   {
     "fact": "2026-10-25 最终全局方案验证记录写明：两端原始截图及 verification.json、`native-events.json` 当时存于 docs/assets/sync-progress-2026-10-25/（该目录已不在当前树）。",
@@ -540,8 +540,8 @@
     "ref": "core/crates/node/runtime/src/peer/space_join.rs:1324"
   },
   {
-    "fact": "2026-11-11 v14 实际界面反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）时间为 01:25–01:29（Asia/Shanghai），两端均重新构建并启动，构建生成的协议版本均为 14；当前协议账本最新为 v59。",
-    "ref": "core/peer-protocol.json:232"
+    "fact": "2026-11-11 v14 实际界面反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）时间为 01:25–01:29（Asia/Shanghai），两端均重新构建并启动，构建生成的协议版本均为 14；当前协议账本最新为 v62。",
+    "ref": "core/peer-protocol.json:244"
   },
   {
     "fact": "2026-11-11 v14 反向联调（Mac 发起 → iOS 接收，iOS 27.0 模拟器）写明：Mac 新建并切换身份 Mac-to-iOS-v14，iOS 新建并切换第三个未命名身份。",
@@ -637,6 +637,6 @@
   },
   {
     "fact": "RuntimeRemoteLinkService 的 `afterJoined` 只调度后台同步（`scheduleSynchronization(\"space_joined\")`），不等待业务同步。",
-    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1627"
+    "ref": "core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1572"
   }
 ]
