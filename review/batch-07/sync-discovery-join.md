@@ -92,7 +92,7 @@ date: 2026-11-11
 - `CoreLinkRequest` 的 Push 变体为 Open、Item、Close。`core/crates/foundation/link/src/session.rs:45`
 - `CoreLinkResponse` 的 Watch 变体为 Snapshot、Opened、Event、Closed 或错误。`core/crates/foundation/link/src/session.rs:45`
 - `CoreLinkResponse` 的 Push 变体为 Opened、ItemAccepted、Closed 或错误。`core/crates/foundation/link/src/session.rs:45`
-- `watchSnapshot` 属于 Watch，`openPush`、发送 item 与关闭属于 Push 的生命周期，不增加基础操作族。`core/crates/node/runtime/src/CoreNodeRouter.rs:3306`
+- `watchSnapshot` 属于 Watch，`openPush`、发送 item 与关闭属于 Push 的生命周期，不增加基础操作族。`core/crates/node/runtime/src/CoreNodeRouter.rs:3305`
 - `RuntimePeerService` 与 `PeerRouter` 都具备对应的节点通信入口。`edge/sdk/node/src/peer.rs:13`
 - `SessionSpaceClient` 的 `openPush` 为输入流分配独立请求 ID，重校绑定的 Space 接入身份，再经同一已认证 Peer runtime 打开 Push。`core/crates/node/runtime/src/peer/space_client.rs:91`
 - 控制目标 `$peer.pairing` 用于身份握手与配对确认。`core/crates/node/runtime/src/HostRuntimePeerService.rs:33`

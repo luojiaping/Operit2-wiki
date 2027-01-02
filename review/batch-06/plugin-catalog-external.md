@@ -52,15 +52,15 @@ subagents 工具子包的默认启用声明位于 src/tools.ts 的 METADATA 中�
 | edge_pixel_pet | com.operit.edge_pixel_pet | 0.1.1 | `plugins/packages/external/edge_pixel_pet/manifest.json:3` |
 | floating_window_demo | com.operit.floating_window_demo | 0.1.1 | `plugins/packages/external/floating_window_demo/manifest.json:3` |
 | image_workbench | com.operit.image_workbench | 1.2.0 | `plugins/packages/external/image_workbench/manifest.json:3` |
-| message_insert | com.operit.message_insert_bundle | 0.5.0 | `plugins/packages/external/message_insert/manifest.json:3` |
+| message_insert | com.operit.message_insert_bundle | 0.5.1 | `plugins/packages/external/message_insert/manifest.json:3` |
 | moss_atelier | com.operit.moss_atelier | 0.1.1 | `plugins/packages/external/moss_atelier/manifest.json:3` |
 | openui | com.operit.openui | 0.1.1 | `plugins/packages/external/openui/manifest.json:3` |
-| qqbot | com.operit.qqbot_bundle | 1.5.2 | `plugins/packages/external/qqbot/manifest.json:3` |
+| qqbot | com.operit.qqbot_bundle | 1.5.3 | `plugins/packages/external/qqbot/manifest.json:3` |
 | sidebar_bing_action | com.operit.sidebar_bing_action | 0.1.1 | `plugins/packages/external/sidebar_bing_action/manifest.json:3` |
 | sidebar_model_sites | com.operit.sidebar_model_sites | 0.1.1 | `plugins/packages/external/sidebar_model_sites/manifest.json:3` |
 | subagents | com.operit.subagents | 0.1.9 | `plugins/packages/external/subagents/manifest.json:3` |
 | template_try | com.operit.template_try_bundle | 0.1.1 | `plugins/packages/external/template_try/manifest.json:3` |
-| waifu | com.operit.waifu | 1.2.0 | `plugins/packages/external/waifu/manifest.json:3` |
+| waifu | com.operit.waifu | 1.2.1 | `plugins/packages/external/waifu/manifest.json:3` |
 | wechat | com.operit.wechat_bot | 1.2.2 | `plugins/packages/external/wechat/manifest.json:3` |
 | worldbook | com.operit.worldbook | 1.3.2 | `plugins/packages/external/worldbook/manifest.json:3` |
 

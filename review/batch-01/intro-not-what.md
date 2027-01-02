@@ -44,9 +44,9 @@ Operit2 的定位是一个连接用户设备空间的 `Agent` 核心，见 `READ
 `Space` 成员资格不会授予其他节点读取本机文件、使用本机终端或获得管理员/root 能力，见 `README.md:128`。
 README 声明 `API` key、设备私钥、配对密钥、session 和本地平台权限默认属于节点本地，不随加入 `Space` 复制，见 `README.md:129`。
 实现与该原则冲突：ModelConfigManager 经 `preferenceStore` 用 `PreferencesDataStore::newWithStorage` 打开模型配置存储，见 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:223`。
-PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:1912`。
-该存储为存储路径创建 `PreferencesSyncDescriptor` 形式的 `syncDescriptor`，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:1943`。
-该存储挂接 `syncOperationStore`，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:1944`。
+PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:1914`。
+该存储为存储路径创建 `PreferencesSyncDescriptor` 形式的 `syncDescriptor`，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:1945`。
+该存储挂接 `syncOperationStore`，见 `core/crates/persistence/store/src/PreferencesDataStore.rs:1946`。
 `writeProvider` 把完整 `ProviderProfile` 作为同步偏好值写入 `provider_<id>`，见 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2281`。
 `ProviderProfile` 包含 `apiKey` 与 `apiKeyPool`，见 `core/crates/foundation/model/src/ModelConfigData.rs:860`、`core/crates/foundation/model/src/ModelConfigData.rs:869`、`core/crates/foundation/model/src/ModelConfigData.rs:871`。
 因此 `Provider` 凭证存在随配置同步的路径，不要把 `Provider` 凭证与设备身份、配对密钥、操作系统权限统称不复制，见 `core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs:2281`。
@@ -112,12 +112,12 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 - `CoreApplication` 创建 `OperitApplication`、`LocalCoreProxy`、`CoreNodeLocalRuntime`、`CoreNodeRouter` 与 `RuntimeRemoteLinkService`，见 `core/crates/application/core/README.md:10`
 - `Space` — 定义成员和协作范围，见 `docs/core-node-space-binding-architecture.md:9`
 - `Binding` — 一个 key 的下一次路由执行由哪个 `CoreNode` 完成，见 `docs/core-node-space-binding-architecture.md:11`
-- `chatId` — 聊天 `Binding` 直接以 `chatId` 为 key 比较写入，见 `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1239`
+- `chatId` — 聊天 `Binding` 直接以 `chatId` 为 key 比较写入，见 `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1240`
 - `generation` — 比较写入成功后 `generation` 递增，见 `core/crates/persistence/store/src/CoreNodeBindingStore.rs:151`
 - `Router` — 在当前 `Space` 中决定操作应发往哪里、是否允许转发，见 `docs/link-access-architecture.md:9`
 - 转发不能据此推断目的设备的系统能力已获授权，见 `docs/link-access-architecture.md:9`
 - `list_core_nodes` — 列出当前设备与设备空间内全部设备及可达性，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:817`
-- `switch_core` — 为另一台当前可达设备输出目标标记，目标不是可达的空间成员时失败，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:822`
+- `switch_core` — 为另一台当前可达设备输出目标标记，目标不是可达的空间成员时失败，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:821`
 - 数据进度 — 目标本地副本须覆盖交接要求的写入才能恢复执行，见 `docs/core-node-space-binding-architecture.md:28`
 - `Host` — 节点本地能力的来源，见 `README.md:19`
 
@@ -125,9 +125,9 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 
 切换执行节点发生在工具调用已经完成、工具结果已经持久化、下一轮模型请求尚未发起的边界，见 `docs/core-node-space-binding-architecture.md:25`。完整流程：
 
-1. node-A 的模型产生 `switch_core` 目标标记，目标须是当前可达的设备空间成员，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:822`
-2. 运行时先为目标设备准备当前聊天的同步文件，文件不可用则中止切换并保留原设备，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:822`
-3. 以 `chatId` 为 key 比较写入 `Binding`，把执行者从当前节点换到目标节点，见 `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1239`
+1. node-A 的模型产生 `switch_core` 目标标记，目标须是当前可达的设备空间成员，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:821`
+2. 本轮结束后，运行时先确认目标设备的当前对话上下文完整，上下文不完整则中止切换并保留原设备；工作区文件在后台同步，下载完成不是切换前提，见 `core/crates/provider/services/src/chat/config/SystemToolPrompts.rs:822`
+3. 以 `chatId` 为 key 比较写入 `Binding`，把执行者从当前节点换到目标节点，见 `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:1240`
 4. 比较写入成功后执行代次递增，旧执行者观察到代次变化就不能再发起下一轮，见 `docs/core-node-space-binding-architecture.md:27`
 5. 目标取得新绑定时须等本地副本覆盖交接要求的写入，见 `docs/core-node-space-binding-architecture.md:28`
 6. 收到交接消息本身不能推进同步时钟，见 `docs/core-node-space-binding-architecture.md:28`
@@ -145,9 +145,9 @@ PreferencesDataStore 的 `newWithStorage` 创建 `Space` 偏好存储，见 `cor
 - apps/cli/src/cli/link.rs（341 行）
 - core/crates/runtime/application/src/data/preferences/ModelConfigManager.rs（4245 行）
 - core/crates/foundation/model/src/ModelConfigData.rs（1092 行）
-- core/crates/persistence/store/src/PreferencesDataStore.rs（3146 行）
-- core/crates/node/runtime/src/CoreNodeRouter.rs（6217 行）
-- core/crates/node/runtime/src/RuntimeRemoteLinkService.rs（1630 行）
+- core/crates/persistence/store/src/PreferencesDataStore.rs（3144 行）
+- core/crates/node/runtime/src/CoreNodeRouter.rs（6225 行）
+- core/crates/node/runtime/src/RuntimeRemoteLinkService.rs（1575 行）
 - core/crates/node/runtime/src/peer/space_join.rs（1583 行）
 - core/crates/node/runtime/src/peer/sync_dispatch.rs（143 行）
 - core/crates/persistence/store/src/CoreNodeBindingStore.rs（414 行）

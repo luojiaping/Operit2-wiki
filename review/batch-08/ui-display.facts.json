@@ -80,8 +80,8 @@
     "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:157"
   },
   {
-    "fact": "Flutter 一般不根据工具名、返回值的 __type 或对象是否含有某些字段自动选择结果视图，只按声明的 `resultRenderer` 选择；例外是 `read_file` 成功且结果为完整图片链接时，展开时按 `readFileImage` 显示图片预览。",
-    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:340"
+    "fact": "Flutter 一般不根据工具名、返回值的 __type 或对象是否含有某些字段自动选择结果视图，只按声明的 resultRenderer 选择；例外是 `read_file` 成功且结果为完整图片链接时，展开时按 `readFileImage` 显示图片预览。",
+    "ref": "apps/flutter/app/lib/ui/features/chat/components/part/ToolDisplayComponents.dart:335"
   },
   {
     "fact": "目录视图读取含 `path` 与 `entries` 数组的结构，条目含 `name`、`isDirectory`、`size`。",

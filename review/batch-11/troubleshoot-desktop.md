@@ -87,7 +87,7 @@ date: 2026-11-11
 - ANGLE 保持帧缓冲方向，`DirectComposition` 按 Flutter 由后向前的绘制顺序以 AddVisual(visual, FALSE, nullptr) 追加层。 `apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.h:220`
 - Windows 上 Flutter 对话框与模态屏障必须覆盖浏览器并拦截指针输入。 `apps/flutter/app/tool/windows_native_composition_probe.dart:102`
 - SDK 版本钉在 apps/flutter/app/.fvmrc，SDK 与应用命令在 apps/flutter/app 下运行。 `apps/flutter/app/.fvmrc:2`
-- Windows release 构建命令为 fvm flutter build windows --release --no-pub，SDK 安装为 fvm install --skip-pub-get。 `BUILDING.md:635`
+- Windows release 构建命令为 fvm flutter build windows --release --no-pub，SDK 安装为 fvm install --skip-pub-get。 `BUILDING.md:633`
 - iOS 后端使用 `OperitSafeWebView` 在 UIKit 布局前校验有限的 frame 与 bounds 值。 `apps/flutter/thirdparty/webview_flutter_wkwebview/darwin/webview_flutter_wkwebview/Sources/OperitWebViewSafety/OperitSafeWebView.m:21`
 - 无效几何禁用受影响的原生视图，`CALayerInvalidGeometry` 在 Objective-C 边界隔离，并在布局调用结束后经已有的导航错误通道上报一次。 `apps/flutter/thirdparty/webview_flutter_wkwebview/darwin/webview_flutter_wkwebview/Sources/OperitWebViewSafety/OperitSafeWebView.m:129`
 - 失败的视图不再布局或复用。 `apps/flutter/thirdparty/webview_flutter_wkwebview/darwin/webview_flutter_wkwebview/Sources/OperitWebViewSafety/OperitSafeWebView.m:139`
@@ -125,7 +125,7 @@ date: 2026-11-11
 7. 接入：修改 C++ 源码或热重载不会改变 App 内的 Flutter 引擎，必须使用同一基线重新构建 iOS 引擎，验证模拟器与真机发布产物，再接入 SDK 的固定版本缓存来源。 `apps/flutter/app/.fvmrc:2`
 8. Windows 合成链：`WebView2` 直接向 Windows 引擎提供合成视觉 → Flutter platform-view 层决定放置、变换、裁剪与绘制顺序 → 后备存储使用预乘 alpha 的 DXGI swapchain。 `apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.h:220`
 9. Windows 绘制顺序：ANGLE 保持帧缓冲方向，`DirectComposition` 按 Flutter 由后向前的绘制顺序以 AddVisual(visual, FALSE, nullptr) 追加层。 `apps/flutter/thirdparty/webview_all_windows/windows/src/webview/webview.h:220`
-10. Windows 构建命令：fvm install --skip-pub-get → fvm flutter build windows --release --no-pub。 `BUILDING.md:635`
+10. Windows 构建命令：fvm install --skip-pub-get → fvm flutter build windows --release --no-pub。 `BUILDING.md:633`
 11. 维护检查链：fvm flutter test test/application_zoom_webview_test.dart test/windows_native_composition_test.dart，再运行 fvm flutter test test/webview_zoom_browser_test.dart --platform chrome。 `apps/flutter/app/test/application_zoom_webview_test.dart:1`
 
 ## 来源
@@ -134,6 +134,6 @@ date: 2026-11-11
 - `apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md`（37 行）— macOS 原生覆盖缩放与 pageZoom 合成。`apps/flutter/thirdparty/webview_flutter_wkwebview/OPERIT_CHANGES.md:30`
 - `apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/native_webview_zoom.dart`（49 行）— 应用缩放与页面缩放双因子合成。`apps/flutter/thirdparty/webview_flutter_platform_interface/lib/src/native_webview_zoom.dart:6`
 - `apps/flutter/app/tool/windows_native_composition_probe.dart`（150 行）— Windows 原生合成验收夹具。`apps/flutter/app/tool/windows_native_composition_probe.dart:8`
-- `BUILDING.md`（1014 行）— Windows 构建命令与 SDK pin 说明。`BUILDING.md:635`
+- `BUILDING.md`（1012 行）— Windows 构建命令与 SDK pin 说明。`BUILDING.md:633`
 - 历史说明：原 seed 文档 docs/flutter-impeller-render-target-failure.md、docs/webview-rendering.md 已在上游基线 7fbfa2b 删除；Impeller 部分为历史记录、引擎源码不在本仓库，WebView 部分已改锚现行后端源码。`apps/flutter/app/.fvmrc:2`
 - 范围说明：Impeller 崩溃证据来自 iOS，修复位于引擎共享层；本页不含 macOS 或 Linux 专属的 Impeller 故障步骤，也不含桌面端 WebView 崩溃日志类排障步骤。`apps/flutter/app/.fvmrc:2`

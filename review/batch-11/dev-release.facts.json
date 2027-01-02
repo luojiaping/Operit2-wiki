@@ -145,7 +145,7 @@
   },
   {
     "fact": "App 与 full 运行先用当前 Flutter build number 构建，全部所选 App 资产成功后再把 apps/flutter/app/pubspec.yaml 的 build number 加 1；CLI-only 运行不改变 Flutter build number。",
-    "ref": "BUILDING.md:462"
+    "ref": "BUILDING.md:460"
   },
   {
     "fact": "Android 的 `module.prop` 使用共享的完整发布版本，并以同一 Flutter build number 作为 `versionCode`；两种 Android 形态都成功后，App/full 发布才把 build number 加 1。",
@@ -153,7 +153,7 @@
   },
   {
     "fact": "构建发布脚本是 `tools/release/build_release.py`。",
-    "ref": "BUILDING.md:269"
+    "ref": "BUILDING.md:267"
   },
   {
     "fact": "GitHub 发布凭证存放在 `tools/release/secrets/github.env`，该目录被 git 忽略。",
@@ -161,7 +161,7 @@
   },
   {
     "fact": "`build_release.py` 只构建发布资产，`publish_dist.py` 上传已暂存于 `tools/release/dist` 的文件。",
-    "ref": "BUILDING.md:572"
+    "ref": "BUILDING.md:570"
   },
   {
     "fact": "`--scope` 的取值由 `ReleaseScope` 枚举定义。",
@@ -177,7 +177,7 @@
   },
   {
     "fact": "`download_action_artifacts.py` 在把发布资产复制进 `tools/release/dist` 之前，验证每个请求的 run 都以 `success` 结论完成。",
-    "ref": "BUILDING.md:523"
+    "ref": "BUILDING.md:521"
   },
   {
     "fact": "默认发布仓库是 `AAswordman/Operit2`。",
@@ -197,7 +197,7 @@
   },
   {
     "fact": "构建与发布脚本必须在 App/full 资产构建成功后把 Flutter build number 加 1。",
-    "ref": "BUILDING.md:462"
+    "ref": "BUILDING.md:460"
   },
   {
     "fact": "构建与发布脚本必须拒绝改动已公开的 release，允许重试其匹配的 draft。",
@@ -205,7 +205,7 @@
   },
   {
     "fact": "云端发布构建可组合，全部可用的平台 workflow 都是手动 `workflow_dispatch` 入口。",
-    "ref": "BUILDING.md:482"
+    "ref": "BUILDING.md:480"
   },
   {
     "fact": "macOS 与 iOS 的 workflow 还能通过 `workflow_call` 由 Apple Release Build 复用。",
@@ -213,23 +213,23 @@
   },
   {
     "fact": "Apple Release Build 覆盖 macOS App、macOS CLI 与未签名的 iOS App。",
-    "ref": "BUILDING.md:487"
+    "ref": "BUILDING.md:485"
   },
   {
     "fact": "macOS Flutter Build 覆盖 macOS App 和/或 CLI。",
-    "ref": "BUILDING.md:488"
+    "ref": "BUILDING.md:486"
   },
   {
     "fact": "iOS Flutter Build 覆盖未签名的 iOS App。",
-    "ref": "BUILDING.md:489"
+    "ref": "BUILDING.md:487"
   },
   {
     "fact": "Windows Release Build 覆盖 Windows App 和/或 CLI。",
-    "ref": "BUILDING.md:490"
+    "ref": "BUILDING.md:488"
   },
   {
     "fact": "Linux Release Build 覆盖 Linux App 和/或 CLI。",
-    "ref": "BUILDING.md:491"
+    "ref": "BUILDING.md:489"
   },
   {
     "fact": "Android Flutter Build 覆盖已签名的 Android APK 与 module 安装器 ZIP。",
@@ -241,15 +241,15 @@
   },
   {
     "fact": "Android keystore secret 必须经过 Base64 编码。",
-    "ref": "BUILDING.md:504"
+    "ref": "BUILDING.md:502"
   },
   {
     "fact": "OpenHarmony 仍是本地构建，因为仓库没有其 SDK 与命令行工具的可复现分发地址。",
-    "ref": "BUILDING.md:507"
+    "ref": "BUILDING.md:505"
   },
   {
     "fact": "在外部工具链来源与签名 secret 配置好之前，不得把 OpenHarmony 视为可用的云端构建。",
-    "ref": "BUILDING.md:507"
+    "ref": "BUILDING.md:505"
   },
   {
     "fact": "更新器实现位于 core/crates/foundation/util/src/GithubReleaseUtil.rs。",
@@ -285,7 +285,7 @@
   },
   {
     "fact": "`cli update check 0.0.0-preview.0` 在不下载的情况下检查是否有 release 可用。",
-    "ref": "BUILDING.md:386"
+    "ref": "BUILDING.md:384"
   },
   {
     "fact": "cli update download 0.0.0-preview.0 下载匹配资产并显示进度，但不安装。",
@@ -297,7 +297,7 @@
   },
   {
     "fact": "用 `0.0.0-preview.0` 这类 prerelease 当前版本测试预览 release；用 `0.0.0` 这类 stable 当前版本选择 stable channel 并忽略 GitHub prerelease。",
-    "ref": "BUILDING.md:386"
+    "ref": "BUILDING.md:384"
   },
   {
     "fact": "ESP32 本地构建把板级 ZIP 包写入 `tools/release/dist/operit2-firmware-esp32-2432s028-<release-version>.zip`，包内含完整 4 MiB 初始刷机镜像、拆分刷机镜像、`partitions.csv` 与带已验证偏移量和 SHA-256 摘要的 manifest。",

@@ -23,7 +23,7 @@ date: 2026-11-11
 - `FileSyncPolicy` — 工作区与会话文件的用户可编辑同步策略（`core/crates/persistence/store/src/FileSyncPolicy.rs:17`）
 - `PreferenceMergeSchema` — 偏好合并声明所属存储的集合（`core/crates/persistence/store/src/PreferenceMerge.rs:64`）
 - SyncAppliedChanges — 提交后通知订阅者的 post-commit 通知（`core/crates/persistence/store/src/SyncAppliedChanges.rs:47`）
-- 主入口：SyncOperationStore 的 `appendLocalOperation` 追加本地操作（`core/crates/persistence/store/src/SyncOperationStore.rs:2517`）；SyncOperationStore 的 `operationsSinceWithInventory` 导出同步页（`core/crates/persistence/store/src/SyncOperationStore.rs:1061`）；RuntimeFileSyncStore 的 `recordSnapshot` 记录文件快照（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:374`）；WorkspaceInventory 的 `scan` 扫描工作区清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:588`）。
+- 主入口：SyncOperationStore 的 `appendLocalOperation` 追加本地操作（`core/crates/persistence/store/src/SyncOperationStore.rs:2564`）；SyncOperationStore 的 `operationsSinceWithInventory` 导出同步页（`core/crates/persistence/store/src/SyncOperationStore.rs:1081`）；RuntimeFileSyncStore 的 `recordSnapshot` 记录文件快照（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:374`）；WorkspaceInventory 的 `scan` 扫描工作区清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:574`）。
 - 数据流向：本地写操作 → 追加操作日志并推进向量时钟 → 按导出下限与实体胜者裁剪同步页 → 内容寻址 blob 随页传输 → 对端非 SQL-owned 操作落库为 pending、SQL-owned 由 owner 提交收据，并记实体版本 → 偏好按声明合并、文件按清单与策略落盘。
 
 ## 核心机制
@@ -35,61 +35,61 @@ date: 2026-11-11
 - `SyncOperationSemantics` 在 SQL 中的存储值是 `entity_state` 与 `transaction`（`core/crates/persistence/store/src/SyncOperationStore.rs:242`）。
 - `verifySyncOperation` 用操作摘要比对同一 `opId` 的已有操作与传入操作，不一致即报错（`core/crates/persistence/store/src/SyncOperationStore.rs:314`）。
 - 当前操作日志存在 `{root}/transactions.sqlite` 中，Journal 的 `open` 打开该库并建立 `originals` 等表（`core/crates/persistence/store/src/transaction/Journal.rs:39``core/crates/persistence/store/src/transaction/Journal.rs:49`）。
-- `lockJournal` 是当前 Journal 的写打开入口，槽位为空时经 `initializeJournal` 与 `importLegacyJournal` 把已退休文件式 ledger 做一次原子导入，读路径走 readJournalTask 的私有 reader；未启用 `sqlite-journal` feature 时 `initializeJournal` 直接报错、不打开 Journal（原 withJournal 生产入口已由 `lockJournal`/`writeJournal` 取代）（`core/crates/persistence/store/src/SyncOperationStore.rs:2163``core/crates/persistence/store/src/SyncOperationStore.rs:2185``core/crates/persistence/store/src/SyncOperationStore.rs:2403` `core/crates/persistence/store/src/SyncOperationStore.rs:2080`）。
-- `importLegacyJournal` 把预读好的遗留 ledger 计划在单个事务内原子导入，一次性门控在 readLegacyJournal 的 imported 检查（`core/crates/persistence/store/src/SyncOperationStore.rs:2403` `core/crates/persistence/store/src/SyncOperationStore.rs:2080`）。
-- 已退休的文件式 ledger 按来源设备存在 {root}/operations/{safeId}.jsonl（`core/crates/persistence/store/src/SyncOperationStore.rs:1775`）。
-- 遗留 JSONL 路径用的 `storageSafeId` 把设备标识中非字母数字且非连字符、下划线的字符替换为下划线（`core/crates/persistence/store/src/SyncOperationStore.rs:1924`）。
-- `appendLocalOperation` 经 `commitLocalOperation` 与 `prepareLocalCommit` 把新操作写入当前 Journal；未启用 `sqlite-journal` feature 时 `prepareLocalCommit` 在 lockJournal 处经 `initializeJournal` 报错、不写操作（`core/crates/persistence/store/src/SyncOperationStore.rs:2517``core/crates/persistence/store/src/SyncOperationStore.rs:2601` `core/crates/persistence/store/src/SyncOperationStore.rs:2539` `core/crates/persistence/store/src/SyncOperationStore.rs:2180`）。
-- `appendLocalOperation` 生成的 `opId` 是 `originDeviceId` 与序列号以冒号连接，序列号是本地时钟与日志最高值加一（`core/crates/persistence/store/src/SyncOperationStore.rs:2517``core/crates/persistence/store/src/SyncOperationStore.rs:2555`）。
-- `appendLocalOperation` 生成的操作 `schemaVersion` 为 1，`createdAt` 取当前墙钟毫秒与 `highest_business_time` 加一的较大者（混合逻辑时钟下限）（`core/crates/persistence/store/src/SyncOperationStore.rs:2517``core/crates/persistence/store/src/SyncOperationStore.rs:2562`）。
-- 本地设备标识格式是 core-{毫秒}-{UUID 简写}，首次生成后持久保存，启动期身份替换时可由 `replaceLocalDeviceId` 改写为新标识（历史操作保留原作者标识）（`core/crates/persistence/store/src/SyncOperationStore.rs:1014`）（`core/crates/persistence/store/src/SyncOperationStore.rs:1014`）。
-- 本地设备标识存在 {root}/local_device_id 文件中（`core/crates/persistence/store/src/SyncOperationStore.rs:1756`）。
-- 已注册设备清单的 {root}/devices.json 是遗留文件，仅迁移导入时读取，导入提交后由 `cleanLegacyJournal` 删除（`core/crates/persistence/store/src/SyncOperationStore.rs:1750`）（`core/crates/persistence/store/src/SyncOperationStore.rs:2257`）。
+- `lockJournal` 是当前 Journal 的写打开入口，槽位为空时经 `initializeJournal` 与 `importLegacyJournal` 把已退休文件式 ledger 做一次原子导入，读路径走 readJournalTask 的私有 reader；未启用 `sqlite-journal` feature 时 `initializeJournal` 直接报错、不打开 Journal（原 withJournal 生产入口已由 `lockJournal`/`writeJournal` 取代）（`core/crates/persistence/store/src/SyncOperationStore.rs:2210``core/crates/persistence/store/src/SyncOperationStore.rs:2232``core/crates/persistence/store/src/SyncOperationStore.rs:2450` `core/crates/persistence/store/src/SyncOperationStore.rs:2127`）。
+- `importLegacyJournal` 把预读好的遗留 ledger 计划在单个事务内原子导入，一次性门控在 readLegacyJournal 的 imported 检查（`core/crates/persistence/store/src/SyncOperationStore.rs:2450` `core/crates/persistence/store/src/SyncOperationStore.rs:2127`）。
+- 已退休的文件式 ledger 按来源设备存在 {root}/operations/{safeId}.jsonl（`core/crates/persistence/store/src/SyncOperationStore.rs:1822`）。
+- 遗留 JSONL 路径用的 `storageSafeId` 把设备标识中非字母数字且非连字符、下划线的字符替换为下划线（`core/crates/persistence/store/src/SyncOperationStore.rs:1971`）。
+- `appendLocalOperation` 经 `commitLocalOperation` 与 `prepareLocalCommit` 把新操作写入当前 Journal；未启用 `sqlite-journal` feature 时 `prepareLocalCommit` 在 lockJournal 处经 `initializeJournal` 报错、不写操作（`core/crates/persistence/store/src/SyncOperationStore.rs:2564``core/crates/persistence/store/src/SyncOperationStore.rs:2648` `core/crates/persistence/store/src/SyncOperationStore.rs:2586` `core/crates/persistence/store/src/SyncOperationStore.rs:2227`）。
+- `appendLocalOperation` 生成的 `opId` 是 `originDeviceId` 与序列号以冒号连接，序列号是本地时钟与日志最高值加一（`core/crates/persistence/store/src/SyncOperationStore.rs:2564``core/crates/persistence/store/src/SyncOperationStore.rs:2602`）。
+- `appendLocalOperation` 生成的操作 `schemaVersion` 为 1，`createdAt` 取当前墙钟毫秒与 `highest_business_time` 加一的较大者（混合逻辑时钟下限）（`core/crates/persistence/store/src/SyncOperationStore.rs:2564``core/crates/persistence/store/src/SyncOperationStore.rs:2609`）。
+- 本地设备标识格式是 core-{毫秒}-{UUID 简写}，首次生成后持久保存，启动期身份替换时可由 `replaceLocalDeviceId` 改写为新标识（历史操作保留原作者标识）（`core/crates/persistence/store/src/SyncOperationStore.rs:1034`）（`core/crates/persistence/store/src/SyncOperationStore.rs:1034`）。
+- 本地设备标识存在 {root}/local_device_id 文件中（`core/crates/persistence/store/src/SyncOperationStore.rs:1803`）。
+- 已注册设备清单的 {root}/devices.json 是遗留文件，仅迁移导入时读取，导入提交后由 `cleanLegacyJournal` 删除（`core/crates/persistence/store/src/SyncOperationStore.rs:1797`）（`core/crates/persistence/store/src/SyncOperationStore.rs:2304`）。
 - 加密偏好同步载荷的存储格式标识是 `operit.sync.encrypted_payload`（`core/crates/persistence/store/src/SyncOperationStore.rs:511`）。
-- `encryptedPreferenceSyncOperation` 只在 `domain` 为 `preferences`、操作为 `set` 或 `transaction`、且 `payload` 的 `encrypted` 为 `true` 时成立（`core/crates/persistence/store/src/SyncOperationStore.rs:1939`）。
-- `scanOperationLog` 逐行把遗留 JSONL 操作日志分类为可解码或损坏，损坏内容只记入 `findings`，不导致扫描失败（`core/crates/persistence/store/src/SyncOperationStore.rs:1798``core/crates/persistence/store/src/SyncOperationStore.rs:1685`）。
-- `quarantineOperationLines` 只处理遗留 JSONL 日志，把损坏行移入隔离边车，不删除任何内容，每行保留原始偏移、哈希与隔离时间戳（`core/crates/persistence/store/src/SyncOperationStore.rs:1800`）。
-- 遗留 JSONL 日志的隔离边车路径是 {root}/operations/{safeId}.jsonl.quarantine（`core/crates/persistence/store/src/SyncOperationStore.rs:1785`）。
+- `encryptedPreferenceSyncOperation` 只在 `domain` 为 `preferences`、操作为 `set` 或 `transaction`、且 `payload` 的 `encrypted` 为 `true` 时成立（`core/crates/persistence/store/src/SyncOperationStore.rs:1986`）。
+- `scanOperationLog` 逐行把遗留 JSONL 操作日志分类为可解码或损坏，损坏内容只记入 `findings`，不导致扫描失败（`core/crates/persistence/store/src/SyncOperationStore.rs:1845``core/crates/persistence/store/src/SyncOperationStore.rs:1732`）。
+- `quarantineOperationLines` 只处理遗留 JSONL 日志，把损坏行移入隔离边车，不删除任何内容，每行保留原始偏移、哈希与隔离时间戳（`core/crates/persistence/store/src/SyncOperationStore.rs:1847`）。
+- 遗留 JSONL 日志的隔离边车路径是 {root}/operations/{safeId}.jsonl.quarantine（`core/crates/persistence/store/src/SyncOperationStore.rs:1832`）。
 
 ### 时钟、回执与导出下限
 
 - `SyncClock` 用 `BTreeMap<String, i64>` 按设备记录已知的最后序列号（`core/crates/persistence/store/src/SyncOperationStore.rs:47`）。
 - SyncClock 的 `sequenceFor` 对未知设备返回 0（`core/crates/persistence/store/src/SyncOperationStore.rs:60`）。
 - SyncClock 的 `includes` 要求本地时钟覆盖对方时钟的每一个设备序列（`core/crates/persistence/store/src/SyncOperationStore.rs:73`）。
-- 向量时钟存在 {root}/clocks.json 文件中（`core/crates/persistence/store/src/SyncOperationStore.rs:1744`）。
+- 向量时钟存在 {root}/clocks.json 文件中（`core/crates/persistence/store/src/SyncOperationStore.rs:1791`）。
 - `SyncReceipt` 用 `BTreeMap<String, Vec<[i64; 2]>>` 按来源记录确切的已收区间（`core/crates/persistence/store/src/SyncOperationStore.rs:123`）。
 - SyncReceipt 的 `validate` 拒绝空来源、超过 256 字符的来源、起始不大于 0、结束小于起始、起始不大于前一区间结束的区间（`core/crates/persistence/store/src/SyncOperationStore.rs:134`）。
-- `localClock` 读本地时钟前先发布偏好 outbox（`core/crates/persistence/store/src/SyncOperationStore.rs:1253`）。
-- `currentLocalClock` 只读缓存的本地时钟，不发布偏好 outbox（`core/crates/persistence/store/src/SyncOperationStore.rs:1262`）。
-- `publishPreferenceOutboxes` 逐个发布已注册偏好数据集的 outbox（`core/crates/persistence/store/src/SyncOperationStore.rs:932`）。
-- 单个数据集发布失败只记日志并记录错误，其余数据集继续发布（`core/crates/persistence/store/src/SyncOperationStore.rs:911`）。
-- `observeOperations` 只在操作序列大于已知序列时推进本地时钟并写回（`core/crates/persistence/store/src/SyncOperationStore.rs:1511``core/crates/persistence/store/src/SyncOperationStore.rs:1511`）。
-- `observeNetworkControlOperations` 只接受 `domain` 为 `network_control` 的操作（`core/crates/persistence/store/src/SyncOperationStore.rs:1558``core/crates/persistence/store/src/NetworkControlStore.rs:52`）。
-- `observeNetworkControlOperations` 用 `{originDeviceId}:control` 作为独立时钟键确认，不推进业务序列（`core/crates/persistence/store/src/SyncOperationStore.rs:1558``core/crates/persistence/store/src/SyncOperationStore.rs:2039`）。
-- `networkControlClockKey` 的格式是 `{originDeviceId}:control`（`core/crates/persistence/store/src/SyncOperationStore.rs:2039`）。
-- 导出下限存在 {root}/export_floors.json 文件中（`core/crates/persistence/store/src/SyncOperationStore.rs:1768`）。
-- `setExportFloor` 只提高导出下限不降低，已有值大于等于传入序列时直接返回（`core/crates/persistence/store/src/SyncOperationStore.rs:1322`）。
-- `exportFloorFor` 未设下限的来源返回 0（`core/crates/persistence/store/src/SyncOperationStore.rs:1356`）。
-- `markLocalOperationsUnexportable` 把本地设备及其 `preferences` 派生来源的当前序列设为导出下限（`core/crates/persistence/store/src/SyncOperationStore.rs:1310`）。
-- `receiveOperations` 经 `prepareOriginals` 与 `writeJournal` 把接收到的非 SQL-owned 操作以 `pending` 状态存入当前 Journal，SQL-owned 操作随待处理集返回；未启用 `sqlite-journal` feature 时 `prepareOriginals` 的校验与编码先行、随后经 `initializeJournal` 报错（原 storeOriginals 已由 `prepareOriginals` 取代）（`core/crates/persistence/store/src/SyncOperationStore.rs:2648``core/crates/persistence/store/src/SyncOperationStore.rs:2445` `core/crates/persistence/store/src/SyncOperationStore.rs:2080` `core/crates/persistence/store/src/SyncOperationStore.rs:2180`）。
-- `operationsSinceWithInventory` 在 `domains` 为空或包含 `preferences` 时先发布偏好 outbox 再读日志（`core/crates/persistence/store/src/SyncOperationStore.rs:1061`）。
-- 导出时跳过序列号不大于导出下限的记录（`core/crates/persistence/store/src/SyncOperationStore.rs:2865`）。
+- `localClock` 读本地时钟前先发布偏好 outbox（`core/crates/persistence/store/src/SyncOperationStore.rs:1273`）。
+- `currentLocalClock` 只读缓存的本地时钟，不发布偏好 outbox（`core/crates/persistence/store/src/SyncOperationStore.rs:1282`）。
+- `publishPreferenceOutboxes` 逐个发布已注册偏好数据集的 outbox（`core/crates/persistence/store/src/SyncOperationStore.rs:952`）。
+- 单个数据集发布失败只记日志并记录错误，其余数据集继续发布（`core/crates/persistence/store/src/SyncOperationStore.rs:931`）。
+- `observeOperations` 只在操作序列大于已知序列时推进本地时钟并写回（`core/crates/persistence/store/src/SyncOperationStore.rs:1558``core/crates/persistence/store/src/SyncOperationStore.rs:1558`）。
+- `observeNetworkControlOperations` 只接受 `domain` 为 `network_control` 的操作（`core/crates/persistence/store/src/SyncOperationStore.rs:1605``core/crates/persistence/store/src/NetworkControlStore.rs:52`）。
+- `observeNetworkControlOperations` 用 `{originDeviceId}:control` 作为独立时钟键确认，不推进业务序列（`core/crates/persistence/store/src/SyncOperationStore.rs:1605``core/crates/persistence/store/src/SyncOperationStore.rs:2086`）。
+- `networkControlClockKey` 的格式是 `{originDeviceId}:control`（`core/crates/persistence/store/src/SyncOperationStore.rs:2086`）。
+- 导出下限存在 {root}/export_floors.json 文件中（`core/crates/persistence/store/src/SyncOperationStore.rs:1815`）。
+- `setExportFloor` 只提高导出下限不降低，已有值大于等于传入序列时直接返回（`core/crates/persistence/store/src/SyncOperationStore.rs:1369`）。
+- `exportFloorFor` 未设下限的来源返回 0（`core/crates/persistence/store/src/SyncOperationStore.rs:1403`）。
+- `markLocalOperationsUnexportable` 把本地设备及其 `preferences` 派生来源的当前序列设为导出下限（`core/crates/persistence/store/src/SyncOperationStore.rs:1357`）。
+- `receiveOperations` 经 `prepareOriginals` 与 `writeJournal` 把接收到的非 SQL-owned 操作以 `pending` 状态存入当前 Journal，SQL-owned 操作随待处理集返回；未启用 `sqlite-journal` feature 时 `prepareOriginals` 的校验与编码先行、随后经 `initializeJournal` 报错（原 storeOriginals 已由 `prepareOriginals` 取代）（`core/crates/persistence/store/src/SyncOperationStore.rs:2695``core/crates/persistence/store/src/SyncOperationStore.rs:2492` `core/crates/persistence/store/src/SyncOperationStore.rs:2127` `core/crates/persistence/store/src/SyncOperationStore.rs:2227`）。
+- `operationsSinceWithInventory` 在 `domains` 为空或包含 `preferences` 时先发布偏好 outbox 再读日志（`core/crates/persistence/store/src/SyncOperationStore.rs:1081`）。
+- 导出时跳过序列号不大于导出下限的记录（`core/crates/persistence/store/src/SyncOperationStore.rs:2912`）。
 - `DEFAULT_SYNC_PAGE_BYTES` 是 8 MiB，单个同步交换页的序列化字节预算，超预算时截断但首条操作除外（见下）（`core/crates/persistence/store/src/SyncOperationStore.rs:44`）。
-- `boundSyncOperationPage` 按序列化字节预算截断同步操作页（`core/crates/persistence/store/src/SyncOperationStore.rs:1975`）。
-- 截断超预算页面时始终保留第一条操作，单个超大记录不阻塞导出（`core/crates/persistence/store/src/SyncOperationStore.rs:1984`）。
+- `boundSyncOperationPage` 按序列化字节预算截断同步操作页（`core/crates/persistence/store/src/SyncOperationStore.rs:2022`）。
+- 截断超预算页面时始终保留第一条操作，单个超大记录不阻塞导出（`core/crates/persistence/store/src/SyncOperationStore.rs:2031`）。
 
 ### 实体版本与冲突顺序
 
-- 已应用的实体版本存在 Journal 的 `entity_versions` 表中；旧 {root}/entity_versions.jsonl 只作一次性迁移来源，导入后清理（`core/crates/persistence/store/src/SyncOperationStore.rs:1369`）。
-- `syncEntityVersionKey` 把操作身份编码为 `domain`、`entityType`、`entityId` 三元组的 JSON 字符串（`core/crates/persistence/store/src/SyncOperationStore.rs:2028`）。
+- 已应用的实体版本存在 Journal 的 `entity_versions` 表中；旧 {root}/entity_versions.jsonl 只作一次性迁移来源，导入后清理（`core/crates/persistence/store/src/SyncOperationStore.rs:1416`）。
+- `syncEntityVersionKey` 把操作身份编码为 `domain`、`entityType`、`entityId` 三元组的 JSON 字符串（`core/crates/persistence/store/src/SyncOperationStore.rs:2075`）。
 - SyncOperationOrder 的 `fromOperation` 对 `contractVersion` 为 1 的 `preferences` 操作取 `payload` 的 `logicalTime`，对带 `initial` 标记的 `runtime_file` 操作取 1，其余操作取 `createdAt`（`core/crates/persistence/store/src/SyncOperationStore.rs:474``core/crates/persistence/store/src/SyncOperationStore.rs:483`）。
-- `shouldApplyOperations` 比较新操作与已记录的实体版本（`core/crates/persistence/store/src/SyncOperationStore.rs:1462`）。
-- 新操作只在顺序大于已记录版本时才应用，未知实体默认应用（`core/crates/persistence/store/src/SyncOperationStore.rs:1473`）。
-- `recordAppliedOperations` 把已应用的操作批量写入 Journal 的 `entity_versions` 表（`core/crates/persistence/store/src/SyncOperationStore.rs:1491``core/crates/persistence/store/src/transaction/Journal.rs:156`）。
-- 顺序不大于已记录版本的操作被跳过，不覆盖 `entity_versions` 表中的现值（`core/crates/persistence/store/src/SyncOperationStore.rs:1473`）。
-- 导出时非 `preferences` 域的 `EntityState` 操作每实体只导出最新一条胜者，delivery 模式下 `binding` 域例外、完整历史一并导出（`core/crates/persistence/store/src/SyncOperationStore.rs:2874`）。
-- `compactSyncOperations` 压缩同步操作页，保留 `preferences` 历史用于身份重放（`core/crates/persistence/store/src/SyncOperationStore.rs:1995``core/crates/persistence/store/src/SyncOperationStore.rs:2003`）。
-- 压缩时保留全部 `preferences` 域操作与全部 `Transaction` 语义操作，`EntityState` 语义每实体只保留最新序列（`core/crates/persistence/store/src/SyncOperationStore.rs:1995``core/crates/persistence/store/src/SyncOperationStore.rs:2006`）。
+- `shouldApplyOperations` 比较新操作与已记录的实体版本（`core/crates/persistence/store/src/SyncOperationStore.rs:1509`）。
+- 新操作只在顺序大于已记录版本时才应用，未知实体默认应用（`core/crates/persistence/store/src/SyncOperationStore.rs:1520`）。
+- `recordAppliedOperations` 把已应用的操作批量写入 Journal 的 `entity_versions` 表（`core/crates/persistence/store/src/SyncOperationStore.rs:1538``core/crates/persistence/store/src/transaction/Journal.rs:156`）。
+- 顺序不大于已记录版本的操作被跳过，不覆盖 `entity_versions` 表中的现值（`core/crates/persistence/store/src/SyncOperationStore.rs:1520`）。
+- 导出时非 `preferences` 域的 `EntityState` 操作每实体只导出最新一条胜者，delivery 模式下 `binding` 域例外、完整历史一并导出（`core/crates/persistence/store/src/SyncOperationStore.rs:2921`）。
+- `compactSyncOperations` 压缩同步操作页，保留 `preferences` 历史用于身份重放（`core/crates/persistence/store/src/SyncOperationStore.rs:2042``core/crates/persistence/store/src/SyncOperationStore.rs:2050`）。
+- 压缩时保留全部 `preferences` 域操作与全部 `Transaction` 语义操作，`EntityState` 语义每实体只保留最新序列（`core/crates/persistence/store/src/SyncOperationStore.rs:2042``core/crates/persistence/store/src/SyncOperationStore.rs:2053`）。
 
 ### 内容寻址 blob
 
@@ -141,30 +141,30 @@ date: 2026-11-11
 - WorkspaceFileSyncStore 的 `owns` 要求 `domain` 为 `runtime_file` 且路径被 `manages` 覆盖（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:461``core/crates/persistence/store/src/RuntimeFileSyncStore.rs:17`）。
 - WorkspaceFileSyncStore 的 `manages` 要求路径以托管根加斜杠开头（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:467`）。
 - `affectedBy` 覆盖托管路径及其祖先与后代路径（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:473`）。
-- 工作区清单存在 {root}/workspace_inventory.json 文件中（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:736`）。
+- 工作区清单存在 {root}/workspace_inventory.json 文件中（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:722`）。
 - `ScanState` 由 `files`、`references`、`deferred`、`pending`、`pendingBatch` 五部分组成（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:119``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:127`）。
-- `scan` 只遍历托管根，不查挂载的 VFS 目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:588`）。
-- `prepareSpaceJoin` 在加入 Space 前恢复未完成写入（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:658`）。
-- 加入 Space 时本地文件保留，只重新清点清单，避免本设备独有的文件被 `stranded`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:658`）。
-- 加入 Space 时工作区清单重置为 `ScanState::default()`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:666`）。
-- `trackPaths` 在变更前校验路径属于托管范围并提交重扫意图，不再在变更前后各扫描一次工作区（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:682`）。
-- `applyOperation` 在落库后把操作追加到操作日志（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1234`）。
-- `materializeOperations` 对非 `file` 实体或非本页拥有的操作报错（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1252`）（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1256`）。
-- `materializeOperations` 在 `bootstrap` 时跳过 `shouldApplyOperations` 判断（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1283``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1284` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1252`）。
-- `applyUnlocked` 先标记恢复状态，再经 `applyToState` 把 `upsert` 解释为快照、`delete` 解释为空，其他操作报错（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1394` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1433`）。
-- 策略拒绝、目标检查失败或本地尚缺 blob 的传入状态存入 `deferred`，不丢弃（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1444`）。
-- `wantsBlob` 按策略与订阅判断一个 `upsert` 操作是否需要其 blob（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1486`）。
-- `deferredBlobs` 经 `plannedDownloads` 只返回已订阅托管目录中、策略符合且本地尚缺 blob 的已延迟文件引用（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1493`）。
-- `recoverPending` 在任何扫描前先完成中断的传入写入（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1583`）。
-- `finishPending` 先写已验证的字节，再提交清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1612`）。
-- `writePending` 的 upsert 写字节、恢复 `modifiedAt`，`checkpoint` 时 `flushFile`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1649``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1656`）。
-- `writePending` 的 `delete` 只在文件存在时删除（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1649``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1660`）。
-- `checkDestination` 拒绝目标路径上的符号链接与文件/目录类型冲突（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1685`）。
-- `managedDirectory` 取托管根下的第一段目录作为文件所属目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1727`）。
-- `managedVfsPath` 按 `MANAGED_FILE_ROOTS` 的 VFS/存储路径对映射托管路径，旧版聊天附件目录映射为 `/operitapp/data/data/chat_attachments`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1736``core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:108`）。
-- `validatePath` 要求托管路径属于 Space 所有权（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1742`）。
-- `captureReference` 为超限文件写 `.operit-ref.json` 边车保存 `FileReference`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1175``core/crates/persistence/store/src/FileSyncPolicy.rs:12`）。
-- 超限大文件只同步边车引用，原始大文件留在来源节点（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:949`）。
+- `scan` 只遍历托管根，不查挂载的 VFS 目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:574`）。
+- `prepareSpaceJoin` 在加入 Space 前恢复未完成写入（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:644`）。
+- 加入 Space 时本地文件保留，只重新清点清单，避免本设备独有的文件被 `stranded`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:644`）。
+- 加入 Space 时工作区清单重置为 `ScanState::default()`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:652`）。
+- `trackPaths` 在变更前校验路径属于托管范围并提交重扫意图，不再在变更前后各扫描一次工作区（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:668`）。
+- `applyOperation` 在落库后把操作追加到操作日志（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1220`）。
+- `materializeOperations` 对非 `file` 实体或非本页拥有的操作报错（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1238`）（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1242`）。
+- `materializeOperations` 在 `bootstrap` 时跳过 `shouldApplyOperations` 判断（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1269``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1270` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1238`）。
+- `applyUnlocked` 先标记恢复状态，再经 `applyToState` 把 `upsert` 解释为快照、`delete` 解释为空，其他操作报错（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1380` `core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1419`）。
+- 策略拒绝、目标检查失败或本地尚缺 blob 的传入状态存入 `deferred`，不丢弃（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1430`）。
+- `wantsBlob` 按策略与订阅判断一个 `upsert` 操作是否需要其 blob（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1472`）。
+- `deferredBlobs` 经 `plannedDownloads` 只返回已订阅托管目录中、策略符合且本地尚缺 blob 的已延迟文件引用（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1479`）。
+- `recoverPending` 在任何扫描前先完成中断的传入写入（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1569`）。
+- `finishPending` 先写已验证的字节，再提交清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1598`）。
+- `writePending` 的 upsert 写字节、恢复 `modifiedAt`，`checkpoint` 时 `flushFile`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1635``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1642`）。
+- `writePending` 的 `delete` 只在文件存在时删除（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1635``core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1646`）。
+- `checkDestination` 拒绝目标路径上的符号链接与文件/目录类型冲突（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1671`）。
+- `managedDirectory` 取托管根下的第一段目录作为文件所属目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1713`）。
+- `managedVfsPath` 按 `MANAGED_FILE_ROOTS` 的 VFS/存储路径对映射托管路径，旧版聊天附件目录映射为 `/operitapp/data/data/chat_attachments`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1722``core/crates/foundation/host-contract/src/RuntimeStorageLayout.rs:108`）。
+- `validatePath` 要求托管路径属于 Space 所有权（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1728`）。
+- `captureReference` 为超限文件写 `.operit-ref.json` 边车保存 `FileReference`（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1161``core/crates/persistence/store/src/FileSyncPolicy.rs:12`）。
+- 超限大文件只同步边车引用，原始大文件留在来源节点（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:935`）。
 
 ### 文件同步策略
 
@@ -196,16 +196,16 @@ date: 2026-11-11
 - `combineDeclarations` 只在版本、`catalog`、`projection` 相同且较长声明的 `references` 以较短声明开头时合并，取较长者（`core/crates/persistence/store/src/PreferenceMerge.rs:248`）。
 - `applyIndependentOperations` 让每个数据集独立提交与独立失败，不共享提交或失败边界（`core/crates/persistence/store/src/PreferenceMerge.rs:273`）。
 - `PreferenceMergeOutcome` 由 `paths`、`operations`、`skipped`、`result` 四个字段组成（`core/crates/persistence/store/src/PreferenceMerge.rs:264`）。
-- `declaredAliases` 只解析已记录的别名决策，不从内容推断身份（`core/crates/persistence/store/src/PreferenceMerge.rs:531`）。
-- `resolveIdentity` 沿别名链传递解析，遇到循环报错（`core/crates/persistence/store/src/PreferenceMerge.rs:944`）。
-- `referenceKey` 的格式是路径加分隔符加身份（`core/crates/persistence/store/src/PreferenceMerge.rs:961`）。
-- `rewriteReferenceValue` 按 `Field`、`ObjectValues`、`ArrayValues`、`Variant`、`Identity` 路径段逐级改写引用（`core/crates/persistence/store/src/PreferenceMerge.rs:885``core/crates/persistence/store/src/PreferenceMerge.rs:905``core/crates/persistence/store/src/PreferenceMerge.rs:915``core/crates/persistence/store/src/PreferenceMerge.rs:924`）。
-- `Identity` 路径段必须在路径末尾（`core/crates/persistence/store/src/PreferenceMerge.rs:929`）。
-- `keyMatches` 排除 `retired_keys`，要求身份非空（`core/crates/persistence/store/src/PreferenceMerge.rs:875`）。
-- `nameRecords` 用 `uniqueNames` 分配确定性显示名，只把改名的记录写回 `preferences`，保留稳定的实体身份（`core/crates/persistence/store/src/PreferenceMerge.rs:835``core/crates/persistence/store/src/PreferenceMerge.rs:853`）。
-- `currentRecords` 读取属于一个声明配置目录的当前记录（`core/crates/persistence/store/src/PreferenceMerge.rs:799`）。
-- 记录的身份字段必须与键名一致（`core/crates/persistence/store/src/PreferenceMerge.rs:817`）。
-- `retiredKeys` 收集不保留与 catalog `retired_keys` 的键并逐个删除，规范记录的显示名由 `nameRecords` 写回（`core/crates/persistence/store/src/PreferenceMerge.rs:715``core/crates/persistence/store/src/PreferenceMerge.rs:835`）。
+- `declaredAliases` 只解析已记录的别名决策，不从内容推断身份（`core/crates/persistence/store/src/PreferenceMerge.rs:566`）。
+- `resolveIdentity` 沿别名链传递解析，遇到循环报错（`core/crates/persistence/store/src/PreferenceMerge.rs:979`）。
+- `referenceKey` 的格式是路径加分隔符加身份（`core/crates/persistence/store/src/PreferenceMerge.rs:996`）。
+- `rewriteReferenceValue` 按 `Field`、`ObjectValues`、`ArrayValues`、`Variant`、`Identity` 路径段逐级改写引用（`core/crates/persistence/store/src/PreferenceMerge.rs:920``core/crates/persistence/store/src/PreferenceMerge.rs:940``core/crates/persistence/store/src/PreferenceMerge.rs:950``core/crates/persistence/store/src/PreferenceMerge.rs:959`）。
+- `Identity` 路径段必须在路径末尾（`core/crates/persistence/store/src/PreferenceMerge.rs:964`）。
+- `keyMatches` 排除 `retired_keys`，要求身份非空（`core/crates/persistence/store/src/PreferenceMerge.rs:910`）。
+- `nameRecords` 用 `uniqueNames` 分配确定性显示名，只把改名的记录写回 `preferences`，保留稳定的实体身份（`core/crates/persistence/store/src/PreferenceMerge.rs:870``core/crates/persistence/store/src/PreferenceMerge.rs:888`）。
+- `currentRecords` 读取属于一个声明配置目录的当前记录（`core/crates/persistence/store/src/PreferenceMerge.rs:834`）。
+- 记录的身份字段必须与键名一致（`core/crates/persistence/store/src/PreferenceMerge.rs:852`）。
+- `retiredKeys` 收集不保留与 catalog `retired_keys` 的键并逐个删除，规范记录的显示名由 `nameRecords` 写回（`core/crates/persistence/store/src/PreferenceMerge.rs:750``core/crates/persistence/store/src/PreferenceMerge.rs:870`）。
 - `canonicalContent` 排除身份字段与声明的忽略字段后比较完整的 JSON 内容（`core/crates/persistence/store/src/MergeRules.rs:6`）。
 - `canonicalValue` 把对象键按 `BTreeMap` 排序，保留数组顺序作为业务数据（`core/crates/persistence/store/src/MergeRules.rs:18`）。
 - `uniqueNames` 在名字冲突时加全角括号数字后缀，并跳过已被保留的名字（`core/crates/persistence/store/src/MergeRules.rs:33`）。
@@ -225,15 +225,15 @@ date: 2026-11-11
 - `SyncReceipt` — 按来源记录确切已收区间的回执（`core/crates/persistence/store/src/SyncOperationStore.rs:123`）
 - `SyncOperationOrder` — 并发实体操作的确定性冲突顺序（`core/crates/persistence/store/src/SyncOperationStore.rs:357`）
 - `NewSyncOperation` — 新建本地操作时提交的域、实体与载荷（`core/crates/persistence/store/src/SyncOperationStore.rs:496`）
-- SyncOperationStore 的 `appendLocalOperation` — 追加本地操作并分配序列号（`core/crates/persistence/store/src/SyncOperationStore.rs:2517`）
-- SyncOperationStore 的 `operationsSinceWithInventory` — 按导出下限与实体胜者裁剪同步页（`core/crates/persistence/store/src/SyncOperationStore.rs:1061`）
-- SyncOperationStore 的 `receiveOperations` — 非 SQL-owned 操作以 pending 状态存入日志，并返回待处理集（`core/crates/persistence/store/src/SyncOperationStore.rs:2648`）
-- SyncOperationStore 的 `localDeviceId` — 生成或读取本地设备标识（`core/crates/persistence/store/src/SyncOperationStore.rs:978`）
-- SyncOperationStore 的 `scanOperationLog` — 逐行分类遗留 JSONL 操作日志的可解码与损坏行（`core/crates/persistence/store/src/SyncOperationStore.rs:1659`）
-- SyncOperationStore 的 `quarantineOperationLines` — 只处理遗留 JSONL 日志，把损坏行移入隔离边车（`core/crates/persistence/store/src/SyncOperationStore.rs:1800`）
-- SyncOperationStore 的 `preferenceDatasets` — 列出已注册的偏好数据集（`core/crates/persistence/store/src/SyncOperationStore.rs:1184`）
-- SyncOperationStore 的 `preferenceMergeHistory` — 只读跨数据集的合并声明与身份决策（`core/crates/persistence/store/src/SyncOperationStore.rs:1128`）
-- SyncOperationStore 的 `preferenceHistory` — 返回偏好域的穷尽历史（`core/crates/persistence/store/src/SyncOperationStore.rs:1112`）
+- SyncOperationStore 的 `appendLocalOperation` — 追加本地操作并分配序列号（`core/crates/persistence/store/src/SyncOperationStore.rs:2564`）
+- SyncOperationStore 的 `operationsSinceWithInventory` — 按导出下限与实体胜者裁剪同步页（`core/crates/persistence/store/src/SyncOperationStore.rs:1081`）
+- SyncOperationStore 的 `receiveOperations` — 非 SQL-owned 操作以 pending 状态存入日志，并返回待处理集（`core/crates/persistence/store/src/SyncOperationStore.rs:2695`）
+- SyncOperationStore 的 `localDeviceId` — 生成或读取本地设备标识（`core/crates/persistence/store/src/SyncOperationStore.rs:998`）
+- SyncOperationStore 的 `scanOperationLog` — 逐行分类遗留 JSONL 操作日志的可解码与损坏行（`core/crates/persistence/store/src/SyncOperationStore.rs:1706`）
+- SyncOperationStore 的 `quarantineOperationLines` — 只处理遗留 JSONL 日志，把损坏行移入隔离边车（`core/crates/persistence/store/src/SyncOperationStore.rs:1847`）
+- SyncOperationStore 的 `preferenceDatasets` — 列出已注册的偏好数据集（`core/crates/persistence/store/src/SyncOperationStore.rs:1204`）
+- SyncOperationStore 的 `preferenceMergeHistory` — 只读跨数据集的合并声明与身份决策（`core/crates/persistence/store/src/SyncOperationStore.rs:1148`）
+- SyncOperationStore 的 `preferenceHistory` — 返回偏好域的穷尽历史（`core/crates/persistence/store/src/SyncOperationStore.rs:1132`）
 - `RuntimeFileSyncReference` — 内容哈希加大小的 blob 引用（`core/crates/persistence/store/src/SyncBlobIo.rs:9`）
 - SyncBlobIo 的 `validateContentHash` — 校验 64 字符小写十六进制 SHA-256（`core/crates/persistence/store/src/SyncBlobIo.rs:24`）
 - SyncBlobIo 的 `verifyBlob` — 校验引用声明的大小与内容的 SHA-256（`core/crates/persistence/store/src/SyncBlobIo.rs:32`）
@@ -260,12 +260,12 @@ date: 2026-11-11
 - RuntimeFileSyncStore 的 `hydrateTransaction` — 从 blob 还原带引用的操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:863`）。
 - RuntimeFileSyncStore 的 `applySyncedOperation` — 落库一个已验证的运行时文件操作（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:630`）
 - `WorkspaceFileSyncStore` — 托管工作区文件的清单、延迟与待完成写入存储（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:275`）
-- WorkspaceInventory 的 `scan` — 只遍历托管根的清单扫描（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:588`）
-- WorkspaceInventory 的 `prepareSpaceJoin` — 加入 Space 前恢复未完成写入并重置清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:658`）
-- WorkspaceInventory 的 `materializeOperations` — 批量落库工作区文件操作（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1252`）
-- WorkspaceFileSyncStore 的 `deferredBlobs` — 返回已订阅目录中尚缺 blob 的已延迟文件引用（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1493`）
-- WorkspaceFileSyncStore 的 `managedDirectory` — 取托管根下的第一段目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1727`）
-- WorkspaceFileSyncStore 的 `managedVfsPath` — 托管路径到 VFS 路径的映射（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1736`）
+- WorkspaceInventory 的 `scan` — 只遍历托管根的清单扫描（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:574`）
+- WorkspaceInventory 的 `prepareSpaceJoin` — 加入 Space 前恢复未完成写入并重置清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:644`）
+- WorkspaceInventory 的 `materializeOperations` — 批量落库工作区文件操作（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1238`）
+- WorkspaceFileSyncStore 的 `deferredBlobs` — 返回已订阅目录中尚缺 blob 的已延迟文件引用（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1479`）
+- WorkspaceFileSyncStore 的 `managedDirectory` — 取托管根下的第一段目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1713`）
+- WorkspaceFileSyncStore 的 `managedVfsPath` — 托管路径到 VFS 路径的映射（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1722`）
 - `FileSyncPolicy` — 工作区与会话文件的用户可编辑同步策略（`core/crates/persistence/store/src/FileSyncPolicy.rs:17`）
 - FileSyncPolicy 的 `load` — 读策略文件，不存在返回默认（`core/crates/persistence/store/src/FileSyncPolicy.rs:49`）
 - FileSyncPolicy 的 `ensure` — 只在策略文件不存在时写入默认策略（`core/crates/persistence/store/src/FileSyncPolicy.rs:92`）
@@ -275,23 +275,23 @@ date: 2026-11-11
 - PreferenceMergeSchema 的 `owner` — 解析一个偏好路径的归属声明（`core/crates/persistence/store/src/PreferenceMerge.rs:75`）
 - PreferenceMerge 的 `applyIndependentOperations` — 每个数据集独立提交与独立失败（`core/crates/persistence/store/src/PreferenceMerge.rs:273`）
 - `PreferenceMergeOutcome` — 一个数据集的合并结果（`core/crates/persistence/store/src/PreferenceMerge.rs:264`）
-- PreferenceMerge 的 `declaredAliases` — 只解析已记录的别名决策（`core/crates/persistence/store/src/PreferenceMerge.rs:531`）
-- PreferenceMerge 的 `resolveIdentity` — 沿别名链传递解析身份（`core/crates/persistence/store/src/PreferenceMerge.rs:944`）
-- PreferenceMerge 的 `referenceKey` — 路径加分隔符加身份的命名空间键（`core/crates/persistence/store/src/PreferenceMerge.rs:961`）
+- PreferenceMerge 的 `declaredAliases` — 只解析已记录的别名决策（`core/crates/persistence/store/src/PreferenceMerge.rs:566`）
+- PreferenceMerge 的 `resolveIdentity` — 沿别名链传递解析身份（`core/crates/persistence/store/src/PreferenceMerge.rs:979`）
+- PreferenceMerge 的 `referenceKey` — 路径加分隔符加身份的命名空间键（`core/crates/persistence/store/src/PreferenceMerge.rs:996`）
 
 ## 调用链
 
-1. 本地写操作：`appendLocalOperation` 分配序列号并把操作追加到当前 Journal，`opId` 是 `originDeviceId` 与序列号以冒号连接（`core/crates/persistence/store/src/SyncOperationStore.rs:2517``core/crates/persistence/store/src/SyncOperationStore.rs:2555`）。
-2. 时钟推进：`observeOperations` 只在操作序列大于已知序列时推进本地时钟并写回 `clocks.json`（`core/crates/persistence/store/src/SyncOperationStore.rs:1511``core/crates/persistence/store/src/SyncOperationStore.rs:1511``core/crates/persistence/store/src/SyncOperationStore.rs:1744`）。
-3. 导出裁剪：`operationsSinceWithInventory` 在 `domains` 为空或包含 `preferences` 时先发布偏好 outbox 再读日志（`core/crates/persistence/store/src/SyncOperationStore.rs:1061`）。
-4. 导出裁剪：导出时跳过序列号不大于导出下限的记录（`core/crates/persistence/store/src/SyncOperationStore.rs:2865`）。
-5. 导出裁剪：非 `preferences` 域的 `EntityState` 操作每实体只导出最新一条胜者，delivery 模式下 `binding` 域例外、完整历史一并导出（`core/crates/persistence/store/src/SyncOperationStore.rs:2874`）。
+1. 本地写操作：`appendLocalOperation` 分配序列号并把操作追加到当前 Journal，`opId` 是 `originDeviceId` 与序列号以冒号连接（`core/crates/persistence/store/src/SyncOperationStore.rs:2564``core/crates/persistence/store/src/SyncOperationStore.rs:2602`）。
+2. 时钟推进：`observeOperations` 只在操作序列大于已知序列时推进本地时钟并写回 `clocks.json`（`core/crates/persistence/store/src/SyncOperationStore.rs:1558``core/crates/persistence/store/src/SyncOperationStore.rs:1558``core/crates/persistence/store/src/SyncOperationStore.rs:1791`）。
+3. 导出裁剪：`operationsSinceWithInventory` 在 `domains` 为空或包含 `preferences` 时先发布偏好 outbox 再读日志（`core/crates/persistence/store/src/SyncOperationStore.rs:1081`）。
+4. 导出裁剪：导出时跳过序列号不大于导出下限的记录（`core/crates/persistence/store/src/SyncOperationStore.rs:2912`）。
+5. 导出裁剪：非 `preferences` 域的 `EntityState` 操作每实体只导出最新一条胜者，delivery 模式下 `binding` 域例外、完整历史一并导出（`core/crates/persistence/store/src/SyncOperationStore.rs:2921`）。
 6. 大操作传输：操作大小超过 32 KiB 时 `payload` 换成只含 `transactionBlob` 引用的小信封，chat block manifest 操作除外（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:851` `core/crates/persistence/store/src/RuntimeFileSyncStore.rs:836`）。
-7. 接收落库：`receiveOperations` 把接收到的非 SQL-owned 操作以 pending 状态存入当前 Journal，SQL-owned 操作随待处理集返回（`core/crates/persistence/store/src/SyncOperationStore.rs:2648`）（`core/crates/persistence/store/src/SyncOperationStore.rs:2648`）。
-8. 实体版本记录：`recordAppliedOperations` 把已应用的操作批量写入 Journal 的 `entity_versions` 表（`core/crates/persistence/store/src/SyncOperationStore.rs:1491``core/crates/persistence/store/src/transaction/Journal.rs:156`）。
+7. 接收落库：`receiveOperations` 把接收到的非 SQL-owned 操作以 pending 状态存入当前 Journal，SQL-owned 操作随待处理集返回（`core/crates/persistence/store/src/SyncOperationStore.rs:2695`）（`core/crates/persistence/store/src/SyncOperationStore.rs:2695`）。
+8. 实体版本记录：`recordAppliedOperations` 把已应用的操作批量写入 Journal 的 `entity_versions` 表（`core/crates/persistence/store/src/SyncOperationStore.rs:1538``core/crates/persistence/store/src/transaction/Journal.rs:156`）。
 9. 文件快照：`recordSnapshot` 的 content 为 Some 时由传入内容算引用，为 None 时按 1 MiB 分块从存储读回边读边算 SHA-256，再以本地设备号追加本地操作，`initial` 时设备号加 `:initial` 后缀（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:374`）（`core/crates/persistence/store/src/RuntimeFileSyncStore.rs:394`）。
-10. 工作区扫描：`scan` 只遍历托管根，不查挂载的 VFS 目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:588`）。
-11. 工作区落库：`finishPending` 先写已验证的字节，再提交清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1612`）。
+10. 工作区扫描：`scan` 只遍历托管根，不查挂载的 VFS 目录（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:574`）。
+11. 工作区落库：`finishPending` 先写已验证的字节，再提交清单（`core/crates/persistence/store/src/WorkspaceFileSyncStore.rs:1598`）。
 12. 提交后通知：SyncAppliedChanges 的 `publish` 在变更为空时直接返回，且只在数据与同步时钟提交后、在 `store` 锁之外调用（`core/crates/persistence/store/src/SyncAppliedChanges.rs:47`）。
 
 ## 来源

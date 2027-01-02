@@ -21,12 +21,12 @@ Operit2 当前处于 `Preview Release` 阶段（`README.md:4`）。
 - `2.0.0-preview.1` — 预览版版本号形式（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1831`）
 - `v2.0.0-preview.1` — 对应的 Git tag（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1687`）
 - `cliVersion` — CLI 暴露的 Cargo package version（`apps/cli/src/cli/mod.rs:1587`）
-- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1045`）
-- build number — Flutter 平台包元数据，App/full 构建成功后加 1（`BUILDING.md:462`）
+- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1048`）
+- build number — Flutter 平台包元数据，App/full 构建成功后加 1（`BUILDING.md:460`）
 - `OPERIT_ARM64_WASM` — 构建配置，默认 OFF（`tools/runtime/linux/arm64/build.sh:29`）
 - GithubReleaseUtil.rs — 更新器的实现文件（`core/crates/foundation/util/src/GithubReleaseUtil.rs:22`）
-- `build_release.py` — 构建发布脚本（`BUILDING.md:401`）
-- `publish_dist.py` — 发布已 staged 文件的脚本（`BUILDING.md:572`）
+- `build_release.py` — 构建发布脚本（`BUILDING.md:399`）
+- `publish_dist.py` — 发布已 staged 文件的脚本（`BUILDING.md:570`）
 - tools/build_scripts/release_artifacts.py — 共享的发布包命名实现（`tools/build_scripts/release_artifacts.py:64`）
 
 检查命令：`operit2 cli update check`（`apps/cli/src/cli/mod.rs:1802`）。
@@ -94,7 +94,7 @@ Flutter 平台版本与发布版本分离：`apps/flutter/app/pubspec.yaml` 的 
 
 Flutter 的 `major.minor.patch` 必须与 Operit2 发布版本一致；build number 只是 Android、Windows、Linux 与 macOS 构建的平台包元数据（`tools/release/build_release.py:465`）。
 
-App 与 full 构建成功后 build number 加 1；CLI-only 构建不改 build number（`BUILDING.md:462`）。
+App 与 full 构建成功后 build number 加 1；CLI-only 构建不改 build number（`BUILDING.md:460`）。
 
 ### 更新发现与更新器
 
@@ -108,9 +108,9 @@ App/CLI 发布版本不控制 Core 或 Edge 的配对、路由与同步（`core/
 
 ### 发布流程
 
-构建发布脚本是 tools/release/build_release.py（`BUILDING.md:401`）。
+构建发布脚本是 tools/release/build_release.py（`BUILDING.md:399`）。
 
-`publish_dist.py` 只上传已 staged 在 `tools/release/dist` 的文件，不重新构建（`BUILDING.md:572`）。
+`publish_dist.py` 只上传已 staged 在 `tools/release/dist` 的文件，不重新构建（`BUILDING.md:570`）。
 
 ### 当前发布身份
 
@@ -143,12 +143,12 @@ RELEASE_SPEC.md 没有写明版本的支持期限；它定义了分支、候选�
 - `2.0.0-preview.1` — 预览版版本号形式（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1831`）
 - `v2.0.0-preview.1` — 对应的 Git tag（`core/crates/foundation/util/src/GithubReleaseUtil.rs:1687`）
 - `cliVersion` — CLI 暴露的 Cargo package version（`apps/cli/src/cli/mod.rs:1587`）
-- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1045`）
+- `coreVersion` — App 从 operit_runtime 暴露的版本（`core/crates/runtime/application/src/core/application/OperitApplication.rs:1048`）
 - `buildNumber` — Flutter 平台包元数据（`tools/release/build_release.py:457`）
 - `OPERIT_ARM64_WASM` — 构建配置，默认 OFF（`tools/runtime/linux/arm64/build.sh:29`）
 - GithubReleaseUtil.rs — 更新器的实现文件（`core/crates/foundation/util/src/GithubReleaseUtil.rs:22`）
-- `build_release.py` — 构建发布脚本（`BUILDING.md:401`）
-- `publish_dist.py` — 发布已 staged 文件的脚本（`BUILDING.md:572`）
+- `build_release.py` — 构建发布脚本（`BUILDING.md:399`）
+- `publish_dist.py` — 发布已 staged 文件的脚本（`BUILDING.md:570`）
 - tools/build_scripts/release_artifacts.py — 共享的发布包命名实现（`tools/build_scripts/release_artifacts.py:64`）
 
 ## 调用链
@@ -161,13 +161,13 @@ RELEASE_SPEC.md 没有写明版本的支持期限；它定义了分支、候选�
 6. 下载匹配资产：`cli update download` 下载匹配资产并显示进度而不安装（`apps/cli/src/cli/mod.rs:1805`）。
 7. 走完整更新路径：`cli update run` 含当前目标匹配时的安装覆盖（`apps/cli/src/cli/mod.rs:1804`）。
 
-发布侧调用链：tools/release/build_release.py 按 `--scope` 构建发布资产（`tools/release/build_release.py:1310`）；资产 staged 到 `tools/release/dist` 后，`publish_dist.py` 上传，不重新构建（`BUILDING.md:572`）。
+发布侧调用链：tools/release/build_release.py 按 `--scope` 构建发布资产（`tools/release/build_release.py:1310`）；资产 staged 到 `tools/release/dist` 后，`publish_dist.py` 上传，不重新构建（`BUILDING.md:570`）。
 发布使用当前已认证的 `gh` 会话（`tools/release/gh_publish.py:20`）。
 
 ## 来源
 
 - `README.md`（266 行）
 - `tools/release/RELEASE_SPEC.md`（25 行）
-- `BUILDING.md`（1014 行）
+- `BUILDING.md`（1012 行）
 - `core/crates/foundation/util/src/GithubReleaseUtil.rs`（1847 行）
 - `apps/cli/src/cli/mod.rs`（2195 行）

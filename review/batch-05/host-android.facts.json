@@ -289,7 +289,7 @@
  },
  {
   "fact": "hosts/android/src/terminal.rs 拥有 PTY 执行，Flutter 拥有 xterm 视图与附加逻辑",
-  "ref": "hosts/README.md:125"
+  "ref": "hosts/README.md:143"
  },
  {
   "fact": "ShellPrivileges 只描述已批准的特权，不发起授权请求",
@@ -325,27 +325,27 @@
  },
  {
   "fact": "AndroidManagedRuntimeHost 的 runtimeWorkspaceDir 位于 OPERIT_ANDROID_INTERNAL_ROOT 下的 managed_runtime",
-  "ref": "hosts/android/src/managed_runtime.rs:28"
+  "ref": "hosts/android/src/managed_runtime.rs:41"
  },
  {
   "fact": "resolveRuntimeExecutable 在 executablePath 非空时使用该路径，否则按程序取默认值",
-  "ref": "hosts/android/src/managed_runtime.rs:36"
+  "ref": "hosts/android/src/managed_runtime.rs:49"
  },
  {
   "fact": "默认可执行文件为 Node 的 /usr/bin/node、Python 的 /usr/bin/python3、Uv 的 /usr/bin/uv、Pnpm 的 /usr/bin/pnpm",
-  "ref": "hosts/android/src/managed_runtime.rs:44"
+  "ref": "hosts/android/src/managed_runtime.rs:57"
  },
  {
   "fact": "ManagedRuntimeProgram::Command 按名字原样作可执行文件",
-  "ref": "hosts/android/src/managed_runtime.rs:48"
+  "ref": "hosts/android/src/managed_runtime.rs:61"
  },
  {
   "fact": "解析出的可执行文件经 validateRootfsExecutable 校验",
-  "ref": "hosts/android/src/managed_runtime.rs:51"
+  "ref": "hosts/android/src/managed_runtime.rs:64"
  },
  {
   "fact": "托管运行时进程经 buildAndroidProotCommand 构建并移除 PROOT_NO_SECCOMP 环境变量",
-  "ref": "hosts/android/src/managed_runtime.rs:62"
+  "ref": "hosts/android/src/managed_runtime.rs:75"
  },
  {
   "fact": "托管运行时 stderr 缓冲超过 400 行时丢弃最旧行",
@@ -357,7 +357,7 @@
  },
  {
   "fact": "一次性运行时命令移除 PROOT_NO_SECCOMP 环境变量后执行并返回 RuntimeCommandOutput",
-  "ref": "hosts/android/src/managed_runtime.rs:80"
+  "ref": "hosts/android/src/managed_runtime.rs:93"
  },
  {
   "fact": "readStdoutLine 用 recv_timeout 等待一行，超时或断开时返回 None",

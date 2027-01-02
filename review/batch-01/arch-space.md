@@ -27,11 +27,11 @@ Space 不表达执行位置，也不表达数据归属；业务副本由具备 `
 - `Binding` — 把业务对象绑定到节点和执行代次；切换执行者只改变后续执行权，不搬迁副本。`docs/core-node-space-binding-architecture.md:11`
 - `Peer Link` — 一个经过配对凭证或空间连接凭证认证的直接通道；多个 Peer Link 组成 Space 的实际网络拓扑。`core/crates/node/runtime/src/CoreNodeRouter.rs:632`
 - `CoreSpaceRoutePlan` — 多跳路由计划（旧文档称 RouteTable）；是运行时实现，不是领域概念。`core/crates/persistence/store/src/CoreSpaceStore.rs:98`
-- `SpacePersistenceSyncService` — 通过 Router 与可达成员同步持久化数据，含分页、Blob 与调度；CoreNode 启动后长期运行。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:226` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:307`
+- `SpacePersistenceSyncService` — 通过 Router 与可达成员同步持久化数据，含分页、Blob 与调度；CoreNode 启动后长期运行。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`
 - `RuntimeRemoteLinkService` — 加入和退出走的普通 service call 宿主。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:146`
 - `node.space` / `reconcileSharedSpace` — 成员表分裂收敛的共享空间对账入口（target 与 method 分开）。`core/crates/node/runtime/src/NodeSpaceService.rs:15` `core/crates/node/runtime/src/NodeSpaceService.rs:390`
 - `storage.provide` — 参与业务副本同步所需的授权；内置 admin、user、relay 角色均具有该授权。`core/crates/persistence/store/src/NetworkControlStore.rs:1311` `core/crates/persistence/store/src/NetworkControlStore.rs:1322`
-- `syncClockDigest` — 常量大小探针，本机写出操作的时钟摘要；只有具备存储复制授权、处于正常变更门控状态的可达成员才用它判断是否需要完整交换。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:71` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:934`
+- `syncClockDigest` — 常量大小探针，本机写出操作的时钟摘要；只有具备存储复制授权、处于正常变更门控状态的可达成员才用它判断是否需要完整交换。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:69` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1031`
 
 主入口：加入 Space 没有单独的协议入口，加入和退出是 `RuntimeRemoteLinkService` 上的普通 service call。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:146` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:946`
 
@@ -39,7 +39,7 @@ Space 不表达执行位置，也不表达数据归属；业务副本由具备 `
 
 发现入口是局域网 mDNS 查询 `_operit-link._tcp.local.`。`core/crates/node/runtime/src/peer/discovery.rs:276`
 
-数据流向：本地业务变更 → 业务效果与待发布意图一起持久化（数据集原子提交与持久 outbox）→ 操作日志 → Router / PeerSync → 对端解码与重放 → 原子提交 → 通知。`docs/sync-architecture.md:7` `core/crates/persistence/store/src/SyncOperationStore.rs:896`
+数据流向：本地业务变更 → 业务效果与待发布意图一起持久化（数据集原子提交与持久 outbox）→ 操作日志 → Router / PeerSync → 对端解码与重放 → 原子提交 → 通知。`docs/sync-architecture.md:7` `core/crates/persistence/store/src/SyncOperationStore.rs:916`
 
 ## 核心机制
 
@@ -79,7 +79,7 @@ iOS 和 macOS 使用系统 Bonjour DNS-SD 守护进程，不使用应用自有�
 
 两端都必须允许本地组播 DNS 流量（UDP 5353 到 224.0.0.251 / ff02::fb）以及到广播监听端口的入站连接；AP 隔离、组播过滤和防火墙策略是网络配置问题，不由另一套发现协议绕过。`hosts/common/operit-host-native-common/src/ServiceDiscovery.rs:1`
 
-发现、配对和加入设备空间按以下顺序进行：发现一个可连接的 Operit，使用现有配对握手建立直接信任，用户明确选择是否加入对方设备空间，双方通过普通 Link call 采用同一个 Space 投影，双方开始交换成员可达信息和持久化同步操作。`core/crates/node/runtime/src/peer/discovery.rs:272` `core/crates/node/runtime/src/RuntimePeerService.rs:114` `core/crates/node/runtime/src/NodeSpaceService.rs:310` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:914` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:226`
+发现、配对和加入设备空间按以下顺序进行：发现一个可连接的 Operit，使用现有配对握手建立直接信任，用户明确选择是否加入对方设备空间，双方通过普通 Link call 采用同一个 Space 投影，双方开始交换成员可达信息和持久化同步操作。`core/crates/node/runtime/src/peer/discovery.rs:272` `core/crates/node/runtime/src/RuntimePeerService.rs:114` `core/crates/node/runtime/src/NodeSpaceService.rs:310` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:914` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`
 
 配对不授予 Space 成员资格，配对完成后不会自动加入设备空间。`core/crates/node/runtime/src/RuntimePeerService.rs:114`
 
@@ -105,7 +105,7 @@ Space 成员关系使请求可以经过其他成员逐跳到达目标节点，�
 
 退出设备空间只重写本机成员记录，保留完整业务数据和直接配对记录，并创建新的单设备空间。`core/crates/persistence/store/src/CoreSpaceStore.rs:415` `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:940`
 
-直接配对设备先双向交换设备空间投影；只有双方 `spaceId` 相同且同属成员表，才继续交换聊天、配置、Binding 和文件操作。因此退出状态可以传播，但退出后不会继续跨空间同步业务数据。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:590` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1442`
+直接配对设备先双向交换设备空间投影；只有双方 `spaceId` 相同且同属成员表，才继续交换聊天、配置、Binding 和文件操作。因此退出状态可以传播，但退出后不会继续跨空间同步业务数据。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:606` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1522`
 
 ### 同步：三件不同的事
 
@@ -113,13 +113,13 @@ Space 成员关系使请求可以经过其他成员逐跳到达目标节点，�
 
 内置 `admin`（通过 `*`）、`user` 和 `relay` 角色均具有 `storage.provide`；加入审批给有 coreVersion 的源成员赋 `user` 角色（无则 edge），前者即可参与业务副本同步。`core/crates/persistence/store/src/NetworkControlStore.rs:1311` `core/crates/persistence/store/src/NetworkControlStore.rs:1322` `core/crates/node/runtime/src/peer/space_join.rs:1301`
 
-业务副本同步（`SPACE_SYNC_DOMAINS` 七个域：preferences、chat、binding、runtime_file、network_control、plugin_storage、usage）只在双方都具备 `storage.provide` 且实际提供 Core 存储服务时运行；后台任务和接收端均检查当前授权。中继同样保存业务副本，撤权后不能继续接收业务副本或 blob。`core/crates/persistence/store/src/sync/mod.rs:9` `core/crates/node/runtime/src/peer/sync_dispatch.rs:136` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:810`
+业务副本同步（`SPACE_SYNC_DOMAINS` 七个域：preferences、chat、binding、runtime_file、network_control、plugin_storage、usage）只在双方都具备 `storage.provide` 且实际提供 Core 存储服务时运行；后台任务和接收端均检查当前授权。中继同样保存业务副本，撤权后不能继续接收业务副本或 blob。`core/crates/persistence/store/src/sync/mod.rs:9` `core/crates/node/runtime/src/peer/sync_dispatch.rs:136` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:889`
 
-授权变更通过独立的同空间控制交换传播，不依赖业务存储授权，也不推进业务同步时钟。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:780`
+授权变更通过独立的同空间控制交换传播，不依赖业务存储授权，也不推进业务同步时钟。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:860`
 
-`SpacePersistenceSyncService` 是 CoreNode 启动后长期运行的服务；它通过 Router 与可达成员持续交换本地操作日志和向量时钟，交换域为 `SPACE_SYNC_DOMAINS` 七个域（preferences、chat、binding、runtime_file、network_control、plugin_storage、usage）。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:226` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:307` `core/crates/persistence/store/src/sync/mod.rs:9`
+`SpacePersistenceSyncService` 是 CoreNode 启动后长期运行的服务；它通过 Router 与可达成员持续交换本地操作日志和向量时钟，交换域为 `SPACE_SYNC_DOMAINS` 七个域（preferences、chat、binding、runtime_file、network_control、plugin_storage、usage）。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237` `core/crates/persistence/store/src/sync/mod.rs:9`
 
-节点断开后保留自己的操作日志；重新连接时从双方时钟差异继续同步。同步由变更触发、不是由用户触发的一次事务，也不依赖当前 `Binding`。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:71` `docs/core-node-space-binding-architecture.md:11`
+节点断开后保留自己的操作日志；重新连接时从双方时钟差异继续同步。同步由变更触发、不是由用户触发的一次事务，也不依赖当前 `Binding`。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:69` `docs/core-node-space-binding-architecture.md:11`
 
 同一 Space 内，具备 `storage.provide` 且提供 Core 存储服务的节点交换持久化操作与 Blob；配对、成员资格、路由可达性和存储授权分别校验。`core/crates/node/runtime/src/peer/sync_dispatch.rs:136` `core/crates/node/runtime/src/peer/sync_dispatch.rs:29`
 
@@ -146,13 +146,13 @@ Space 持久化同步只交换 `SPACE_SYNC_DOMAINS` 七个域（旧基线为服�
 - `Binding` — 把业务对象绑定到节点和执行代次。`docs/core-node-space-binding-architecture.md:11`
 - `Peer Link` — 一个经过配对凭证或空间连接凭证认证的直接通道。`core/crates/node/runtime/src/CoreNodeRouter.rs:632`
 - `CoreSpaceRoutePlan` — 多跳路由计划（旧文档称 RouteTable）；运行时实现，不是领域概念。`core/crates/persistence/store/src/CoreSpaceStore.rs:98`
-- `SpacePersistenceSyncService` — 通过 Router 与可达成员同步持久化数据，含分页、Blob 与调度。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:226`
+- `SpacePersistenceSyncService` — 通过 Router 与可达成员同步持久化数据，含分页、Blob 与调度。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`
 - `SyncOperationStore` — 原始操作、接收凭据与日志查询。`core/crates/persistence/store/src/SyncOperationStore.rs:624`
 - `PreferenceMergeStore` — 偏好 owner 声明与物化协调（PreferenceMerge 模块）。`core/crates/persistence/store/src/PreferenceMerge.rs:34`
-- `PreferencesDataStore` — 单数据集工作副本与原子提交。`core/crates/persistence/store/src/PreferencesDataStore.rs:1341`
+- `PreferencesDataStore` — 单数据集工作副本与原子提交。`core/crates/persistence/store/src/PreferencesDataStore.rs:1343`
 - `RuntimeRemoteLinkService` — 加入和退出走的普通 service call 宿主。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:146`
 - `node.space` / `reconcileSharedSpace` — 成员表分裂收敛的共享空间对账入口。`core/crates/node/runtime/src/NodeSpaceService.rs:15` `core/crates/node/runtime/src/NodeSpaceService.rs:390`
-- `syncClockDigest` — 常量大小探针，本机写出操作的时钟摘要；只有具备存储复制授权、处于正常变更门控状态的可达成员才用它判断是否需要完整交换。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:71` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:934`
+- `syncClockDigest` — 常量大小探针，本机写出操作的时钟摘要；只有具备存储复制授权、处于正常变更门控状态的可达成员才用它判断是否需要完整交换。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:69` `core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1031`
 - `storage.provide` — 参与业务副本同步所需的授权。`core/crates/persistence/store/src/NetworkControlStore.rs:1319`
 
 ## 调用链
@@ -161,9 +161,9 @@ Space 持久化同步只交换 `SPACE_SYNC_DOMAINS` 七个域（旧基线为服�
 2. 配对：使用现有配对握手建立直接信任，配对不授予 Space 成员资格。`core/crates/node/runtime/src/RuntimePeerService.rs:114`
 3. 加入：用户明确选择是否加入对方设备空间，加入审批与配对、同步成员关系分开。`core/crates/node/runtime/src/NodeSpaceService.rs:310`
 4. 采用同一个 Space 投影：双方通过普通 Link call 采用同一个 Space 投影。`core/crates/node/runtime/src/RuntimeRemoteLinkService.rs:914`
-5. 开始交换：双方开始交换成员可达信息和持久化同步操作。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:226`
-6. 同步门控：`backoffElapsed` 未到期时不执行完整同步；`pendingWork` 存在，或 `consecutiveFailures` 大于 0 且无 `correctionError` 时，直接判定需要完整同步，不经过摘要探针；有校正错误时须等同步输入变化或手动同步复查。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:921`
-7. 摘要探针：只有正常存储复制门控分支才调用 `probeRemoteClockSummary` 探针判断是否需要完整交换；未获授权的成员走 `authority_only` 分支直接继续控制交换。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:934`
+5. 开始交换：双方开始交换成员可达信息和持久化同步操作。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:237`
+6. 同步门控：`backoffElapsed` 未到期时不执行完整同步；`pendingWork` 存在且无 `streamWait`，或 `consecutiveFailures` 大于 0 且无 `correctionError` 时，直接判定需要完整同步，不经过摘要探针；有 `streamWait`（流式检查点等待）时须等探针输入变化，有校正错误时须等同步输入变化或手动同步复查。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1018`
+7. 摘要探针：只有正常存储复制门控分支才调用 `probeRemoteClockSummary` 探针判断是否需要完整交换；未获授权的成员走 `authority_only` 分支直接继续控制交换。`core/crates/node/runtime/src/SpacePersistenceSyncService.rs:1031`
 8. 同步业务数据：本地业务变更 → 业务效果与待发布意图一起持久化 → 操作日志 → Router / PeerSync → 对端解码与重放 → 原子提交 → 通知。`docs/sync-architecture.md:7`
 9. 成员表分裂时：双方交换各自持有的该空间控制操作 → 只接受对方自源且属于该空间的操作 → 去重后并入本地日志 → 各自重放合并日志得到一致的策略状态。`core/crates/node/runtime/src/peer/space_reconcile.rs:2`
 10. 退出时：只重写本机成员记录 → 保留完整业务数据和直接配对记录 → 创建新的单设备空间。`core/crates/persistence/store/src/CoreSpaceStore.rs:415`
@@ -174,13 +174,13 @@ Space 持久化同步只交换 `SPACE_SYNC_DOMAINS` 七个域（旧基线为服�
 - `docs/sync-architecture.md`（23 行，100% 已读）
 - `core/crates/persistence/store/src/CoreSpaceStore.rs`（3190 行，成员投影、拓扑、退出与路由计划区段已读）
 - `core/crates/persistence/store/src/NetworkControlStore.rs`（1966 行，内置角色与 AdmitSpace 区段已读）
-- `core/crates/persistence/store/src/SyncOperationStore.rs`（2949 行，outbox 区段已读）
-- `core/crates/persistence/store/src/PreferencesDataStore.rs`（3152 行，定义区段已读）
-- `core/crates/persistence/store/src/PreferenceMerge.rs`（962 行，定义区段已读）
-- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（2519 行，门控、同步域与投影交换区段已读）
-- `core/crates/node/runtime/src/CoreNodeRouter.rs`（6217 行，Peer Link 图与多跳路由区段已读）
+- `core/crates/persistence/store/src/SyncOperationStore.rs`（2996 行，outbox 区段已读）
+- `core/crates/persistence/store/src/PreferencesDataStore.rs`（3144 行，定义区段已读）
+- `core/crates/persistence/store/src/PreferenceMerge.rs`（998 行，定义区段已读）
+- `core/crates/node/runtime/src/SpacePersistenceSyncService.rs`（2591 行，门控、同步域与投影交换区段已读）
+- `core/crates/node/runtime/src/CoreNodeRouter.rs`（6225 行，Peer Link 图与多跳路由区段已读）
 - `core/crates/node/runtime/src/NodeSpaceService.rs`（918 行，Space 协议分发区段已读）
-- `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1630 行，加入、退出与重命名区段已读）
+- `core/crates/node/runtime/src/RuntimeRemoteLinkService.rs`（1575 行，加入、退出与重命名区段已读）
 - `core/crates/node/runtime/src/RuntimePeerService.rs`（242 行，配对与发现契约区段已读）
 - `core/crates/node/runtime/src/NodeServices.rs`（413 行，配对方向区段已读）
 - `core/crates/node/runtime/src/HostRuntimePeerService.rs`（2625 行，广播与发现过滤区段已读）

@@ -1,31 +1,31 @@
 [
   {
     "fact": "ChatServiceCore 的 `compactChat` 是手动压缩入口，未传 chatId 时取当前聊天",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1941"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1892"
   },
   {
     "fact": "`compactChat` 手动压缩无视阈值，把当前聊天压缩成检查点",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1941"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1892"
   },
   {
     "fact": "compactChat 压缩前通过 `ChatModelBindingService::beginExecution` 取执行租约",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1949"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1900"
   },
   {
     "fact": "compactChat 压缩完成后调用 `release` 释放执行租约",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1967"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1918"
   },
   {
     "fact": "compactChat 在 `newEnhancedAiServiceForChat` 返回空或协调委托缺失时返回 Err（chat.summary.unavailable），不执行压缩",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1952"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1903"
   },
   {
     "fact": "compactChat 把压缩交给 `manuallySummarizeConversationForChat`，释放执行租约成功时其结果原样作为 compactChat 的返回值，释放失败则返回该错误",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1960"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1911"
   },
   {
     "fact": "ChatServiceCore 的 `insertSummary` 只在用户或 AI 消息处插入总结，其他发送者直接失败",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1919"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1870"
   },
   {
     "fact": "insertSummary 通过 `loadMessagesForSummaryInsertion` 取选中消息前后的待总结消息",
@@ -45,15 +45,15 @@
   },
   {
     "fact": "ChatServiceCore 在注册委托时挂钩 `setBeforeDestructiveHistoryMutation`，破坏性历史变更前取消该聊天的摘要任务",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:702"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:662"
   },
   {
     "fact": "beforeChangeRoute 在路由变更前调用 `beginChatExecution` 取执行租约并立即释放，用于校验执行归属",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1131"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1091"
   },
   {
     "fact": "afterChangeRoute 在路由到达目标 Core 后调用 `resumeFromRouteContext` 续跑",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1149"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:1109"
   },
   {
     "fact": "resumeFromRouteContext 经 sendRoutedContinuation 把路由携带的 `runtimeChatHistory` 交给续跑发送",
@@ -61,7 +61,7 @@
   },
   {
     "fact": "路由变更测试断言切换后不产生摘要任务，`summaryTaskForChat` 返回空",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4192"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:4167"
   },
   {
     "fact": "`ChatInputMenuSummary` 含 `currentWindowSize`、`inputTokenCount`、`outputTokenCount` 与 `maxContextTokens`",
@@ -69,31 +69,31 @@
   },
   {
     "fact": "chatInputMenuSummary 的 `maxContextTokens` 取自已解析模型配置的 `config.context.maxContextTokens`",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3346"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3314"
   },
   {
     "fact": "ChatServiceCore 的 `currentWindowSizeFlow` 暴露当前上下文窗口大小的状态流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3519"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3487"
   },
   {
     "fact": "ChatServiceCore 的 `inputTokenCountFlow` 暴露累计输入 token 数的状态流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3527"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3495"
   },
   {
     "fact": "ChatServiceCore 的 `outputTokenCountFlow` 暴露累计输出 token 数的状态流",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3535"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:3503"
   },
   {
     "fact": "`syncTokenStatisticsForCurrentChat` 先以 `setActiveChatId` 设活跃会话，再经 `restoreTokenCountsForNavigation` 把当前 ChatHistory 的输入、输出 token 与持久化窗口大小恢复进 token 统计委托；已有窗口快照时不覆盖其窗口大小与分解，无快照时才以持久化窗口大小建快照",
-    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:1695"
+    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:1514"
   },
   {
     "fact": "ChatServiceCore 的 `resetTokenStatistics` 清空 `UsageStatisticsStore` 的全部 token 用量记录",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2545"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2513"
   },
   {
     "fact": "ChatServiceCore 的 `updateCumulativeStatistics` 为当前聊天重算累计 token 统计",
-    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2567"
+    "ref": "core/crates/runtime/application/src/services/ChatServiceCore.rs:2535"
   },
   {
     "fact": "`ModelSummarySettings` 含 `enableSummary` 与 `summaryTokenThreshold` 两个字段",
@@ -145,7 +145,7 @@
   },
   {
     "fact": "在已准入回合完成、且回合工作要求回复后摘要（summaryPolicy 为 AfterReply）且结果已提交完成时，ToolRuntimeSupportService 调用 `checkSummaryAfterReply`",
-    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1367"
+    "ref": "core/crates/runtime/application/src/services/ToolRuntimeSupportService.rs:1378"
   },
   {
     "fact": "执行中 `usageRatio` 达到 `tokenUsageThreshold` 时记 `chat.token_limit` 日志",
@@ -205,11 +205,11 @@
   },
   {
     "fact": "ChatHistoryDelegate 的 `addSummaryMessage` 把摘要消息持久化到相邻消息时间戳之间",
-    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2571"
+    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2204"
   },
   {
     "fact": "ChatHistoryDelegate 的 `addSummaryMessage` 接受 `expectedHistory` 源快照校验，返回 `Result<Option<ChatMessage>, String>`",
-    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2573"
+    "ref": "core/crates/runtime/application/src/services/core/ChatHistoryDelegate.rs:2206"
   },
   {
     "fact": "summarizeMemory 的待总结集只取 `lastSummaryIndex` 之后的用户与 AI 消息，无上一次摘要时取全部用户与 AI 消息",
@@ -321,39 +321,39 @@
   },
   {
     "fact": "ToolPkgSummaryHookBridge 的 hook id 为 `builtin.toolpkg.summary-generate-bridge`",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:72"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:73"
   },
   {
     "fact": "ToolPkgSummaryHookBridge 的 `register` 把摘要桥注册进 `SummaryHookRegistry`",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:30"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:31"
   },
   {
     "fact": "ToolPkgSummaryHookBridge 的 `syncToolPkgRegistrations` 从已提交的活跃包目录收集 `summaryGenerateHooks`",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:45"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:46"
   },
   {
     "fact": "ToolPkgSummaryHookBridge 发给 JS hook 的上下文现含完整历史 `chatHistory` 与 `preparedHistory`，以及标量字段、`modelParameters` 与 `metadata`",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:168"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:159"
   },
   {
     "fact": "ToolPkgSummaryHookBridge 用 `parse_summary_hook_result` 解析 JS hook 结果：对象按 `SummaryHookMutation` 整体反序列化，非法结果直接报错",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:179"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:170"
   },
   {
     "fact": "JS hook 返回字符串时，前两阶段作 `summary_prompt`，`after_generate_summary` 阶段作 `summary_result`",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:188"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:179"
   },
   {
     "fact": "ToolPkgSummaryHookBridge 从 JS hook 结果取回 `metadata` 并合并进变更",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:151"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:142"
   },
   {
-    "fact": "ToolPkgSummaryHookBridge 按 `context.stage` 取每阶段超时预算，阶段前失败直接向上传播",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:87"
+    "fact": "ToolPkgSummaryHookBridge 按 `context.stage` 取每阶段超时预算，取预算失败直接向上传播；单个 JS hook 调用失败则跳过该 hook 继续后续 hook",
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:86"
   },
   {
     "fact": "ToolPkgSummaryHookBridge 以 `TOOLPKG_EVENT_SUMMARY_GENERATE` 事件名调用 JS hook 函数",
-    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:105"
+    "ref": "core/crates/runtime/application/src/plugins/toolpkg/ToolPkgSummaryHookBridge.rs:104"
   },
   {
     "fact": "从 windowFlow 快照刷新活跃聊天统计时，`currentWindowSize` 被写入快照的窗口大小并推送 `currentWindowSizeFlow`",

@@ -34,7 +34,7 @@ date: 2026-11-11
 变更审阅（`com.operit.change_review`）— 回复下方列出 AI 改过的文件，可一键撤销，也能在工作区里逐行对比；默认启用（`plugins/packages/buildin/change_review/manifest.json:3`）（`plugins/packages/buildin/change_review/manifest.json:14`）。
 角色卡（`com.operit.character_cards`）— 创建和编辑 AI 角色，或让多个角色一起群聊；每个角色都有自己的记忆库；默认禁用（`plugins/packages/buildin/character_cards/manifest.json:3`）（`plugins/packages/buildin/character_cards/manifest.json:3`）（`plugins/packages/buildin/character_cards/manifest.json:14`）。
 日常生活工具包（`com.operit.daily_life`）— 让 AI 帮你查天气、设提醒、看日期和设备状态，还能截屏；默认启用（`plugins/packages/buildin/daily_life/manifest.json:3`）（`plugins/packages/buildin/daily_life/manifest.json:14`）。
-Office 文档（`com.operit.office`）— 离线打开、编辑及保存 DOCX、PPTX 和 PDF；默认禁用（`plugins/packages/buildin/docs_editor/manifest.json:3`）（`plugins/packages/buildin/docs_editor/manifest.json:5`）（`plugins/packages/buildin/docs_editor/manifest.json:11`）。
+Office 文档（`com.operit.office`）— 打开本机或远程 DOCX、PPTX 和 PDF，在设备空间自动协作编辑并显示带身份的光标；默认禁用（`plugins/packages/buildin/docs_editor/manifest.json:3`）（`plugins/packages/buildin/docs_editor/manifest.json:4`）（`plugins/packages/buildin/docs_editor/manifest.json:11`）。
 目标模式（`com.operit.goal_mode_bundle`）— 给对话定一个目标，AI 会持续推进直到真正完成，状态显示在输入框上方；默认启用（`plugins/packages/buildin/goal_mode/manifest.json:3`）（`plugins/packages/buildin/goal_mode/manifest.json:17`）。
 消息翻译（`com.operit.message_translation`）— 长按任意聊天消息就能翻译，原文和译文对照显示；默认启用（`plugins/packages/buildin/message_translation/manifest.json:3`）（`plugins/packages/buildin/message_translation/manifest.json:17`）。
 计划模式（`com.operit.plan_mode_bundle`）— 开启后 AI 先和你商量好计划、不改动文件，你确认后一键开始实施；默认启用（`plugins/packages/buildin/plan_mode/manifest.json:3`）（`plugins/packages/buildin/plan_mode/manifest.json:17`）。
@@ -76,14 +76,14 @@ AI 相互对话声明了 env：`AI_API_BASE_URL`、`AI_API_KEY`、`AI_MODEL_NAME
 计划模式含 `plan_mode_tools` 子包，入口是 `dist/packages/plan_mode_tools.js`（`plugins/packages/buildin/plan_mode/manifest.json:20`）。
 工作流含 `workflow` 子包，入口是 `dist/tools.js`（`plugins/packages/buildin/workflow/manifest.json:21`）。
 消息翻译的 `subpackages` 为空数组（`plugins/packages/buildin/message_translation/manifest.json:18`）。
-工作流的 `workflow_templates` 与 `workspace_templates` 均为空数组（`plugins/packages/buildin/workflow/manifest.json:37`）。
-工作流的资源含 `workflow_web`，路径是 `resources/workflow.html`（`plugins/packages/buildin/workflow/manifest.json:32`）。
+工作流的 `workflow_templates` 与 `workspace_templates` 均为空数组（`plugins/packages/buildin/workflow/manifest.json:32`）。
+工作流的资源只含 `package_logo`，路径是 `resources/logo.svg`（`plugins/packages/buildin/workflow/manifest.json:27`）。
 清单字段的完整说明见 [[plugin-manifest|清单 manifest 与安装作用域]]。
 
 ### character_cards 为什么这么大
 
-角色卡的 src/ 共 115 个文件，其中 .ts 文件 112 个、合计 19613 行（`plugins/packages/buildin/character_cards/src/main.ts:1`）。
-对照：工作流的 src/ 共 15 个 .ts 文件、合计 3516 行（`plugins/packages/buildin/workflow/src/main.ts:1`）。
+角色卡的 src/ 共 115 个文件，其中 .ts 文件 112 个、合计 19412 行（`plugins/packages/buildin/character_cards/src/main.ts:1`）。
+对照：工作流的 src/ 共 15 个 .ts 文件、合计 3589 行（`plugins/packages/buildin/workflow/src/main.ts:1`）。
 角色卡另有 web/ 前端 3 个文件，其中 .ts 文件 2 个、合计 283 行（`plugins/packages/buildin/character_cards/web/app.ts:1`）。
 注：角色卡 src/ 的统计按上游 0f08fd43 清点，2026-11-15 对 ff5373fb6 复核无变化（102 个文件、99 个 .ts、15830 行）；web/ 按 ff5373fb6 重清点为 3 个文件、2 个 .ts、229 行；2026-11-18 对 753366ff4 复核：src/ 仍 102 个文件、99 个 .ts、合计 15865 行，web/ 仍 3 个文件、2 个 .ts、合计 236 行；行数只计 .ts 文件（src/ 另有 3 个 .json 文件不计）；2026-11-19 对 f9b7555 复核：src/ 仍 102 个文件、99 个 .ts、合计 15925 行，web/ 仍 3 个文件、2 个 .ts、合计 236 行。
 角色卡的记忆查询结果类型是 `MemoryQueryResult`（`plugins/packages/buildin/character_cards/src/api.ts:266`）。
@@ -119,7 +119,7 @@ AI 相互对话声明了 env：`AI_API_BASE_URL`、`AI_API_KEY`、`AI_MODEL_NAME
 - `index_search` — 向量检索导出函数（`plugins/packages/buildin/character_cards/manifest.json:80`）。
 - `get_time` — 时间包工具（`plugins/packages/buildin/time.ts:19`）。
 - `chat_completion` — AI 相互对话工具（`plugins/packages/buildin/ai_chat.ts:18`）。
-- `workflow_templates` — 工作流模板列表（`plugins/packages/buildin/workflow/manifest.json:37`）。
+- `workflow_templates` — 工作流模板列表（`plugins/packages/buildin/workflow/manifest.json:32`）。
 - `plan_mode_tools` — 计划模式子包（`plugins/packages/buildin/plan_mode/manifest.json:20`）。
 - `daily_life` — 日常生活工具子包（`plugins/packages/buildin/daily_life/manifest.json:15`）。
 
@@ -138,7 +138,7 @@ AI 相互对话声明了 env：`AI_API_BASE_URL`、`AI_API_KEY`、`AI_MODEL_NAME
 Seed 文件（100% 读完）：
 - plugins/packages/buildin/README.md（17 行）
 - plugins/packages/buildin/character_cards/manifest.json（99 行）
-- plugins/packages/buildin/workflow/manifest.json（39 行）
+- plugins/packages/buildin/workflow/manifest.json（34 行）
 
 目录核对时读过的文件：
 - 10 个目录包的 manifest.json：automatic_ui_base、change_review、character_cards、daily_life、docs_editor、goal_mode、message_translation、plan_mode、super_admin、workflow

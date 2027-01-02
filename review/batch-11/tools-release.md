@@ -16,14 +16,14 @@ tools/release/RELEASE_SPEC.md 是 Operit2 分支与发布规范，规定 CLI 与
 
 tools/release/build_release.py 按 tools/release/RELEASE_SPEC.md 的发布身份规则校验版本。`tools/release/RELEASE_SPEC.md:24`
 
-构建发布脚本是 tools/release/build_release.py。`BUILDING.md:401`
+构建发布脚本是 tools/release/build_release.py。`BUILDING.md:399`
 
-`build_release.py` 只构建发布资产，`publish_dist.py` 上传已暂存于 `tools/release/dist` 的文件。`BUILDING.md:572`
+`build_release.py` 只构建发布资产，`publish_dist.py` 上传已暂存于 `tools/release/dist` 的文件。`BUILDING.md:570`
 
 ## AI 速览
 
 - tools/release/RELEASE_SPEC.md — 分支与发布规范，规定发布身份、版本与 prerelease 标志规则。`tools/release/RELEASE_SPEC.md:24`
-- tools/release/build_release.py — 构建发布资产的主入口，校验版本、构建各平台资产。`BUILDING.md:401`
+- tools/release/build_release.py — 构建发布资产的主入口，校验版本、构建各平台资产。`BUILDING.md:399`
 - tools/release/publish_dist.py — 上传已暂存于 tools/release/dist 的文件，不重建。`tools/release/publish_dist.py:59`
 - tools/release/download_action_artifacts.py — 从成功的 GitHub Actions run 收集发布资产进 tools/release/dist。`tools/release/download_action_artifacts.py:87`
 - tools/release/release_interactive.py — 交互式拼出 build_release.py 命令并执行。`tools/release/release_interactive.py:117`
@@ -32,7 +32,7 @@ tools/release/build_release.py 按 tools/release/RELEASE_SPEC.md 的发布身份
 - `cli_package_path` — 用 `release_asset_name` 生成版本化归档路径。`tools/release/build_release.py:696`
 - GithubReleaseUtil.rs — 更新器实现，位于 core/crates/foundation/util/src/GithubReleaseUtil.rs。`core/crates/foundation/util/src/GithubReleaseUtil.rs:22`
 - 主入口：build_release.py 的 `main()`，`--scope` 默认值为 “full”。`tools/release/build_release.py:1310`
-- 数据流向：Cargo 与 pubspec 版本 → `build_release.py` 校验与构建 → `tools/release/dist` 暂存资产 → publish_dist.py 上传到 GitHub Release → 更新器按通道与精确文件名发现更新。`BUILDING.md:426`
+- 数据流向：Cargo 与 pubspec 版本 → `build_release.py` 校验与构建 → `tools/release/dist` 暂存资产 → publish_dist.py 上传到 GitHub Release → 更新器按通道与精确文件名发现更新。`BUILDING.md:424`
 
 ## 核心机制
 
@@ -62,13 +62,13 @@ Git tag 在版本号前加 `v`，例如 `v2.0.0-preview.1`、v2.0.0-rc.1、`v2.0
 
 CLI 用 Cargo 包版本作为 `cliVersion`。`apps/cli/src/cli/mod.rs:1587`
 
-App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1045`
+App 从 operit_runtime 暴露 `coreVersion`。`core/crates/runtime/application/src/core/application/OperitApplication.rs:1048`
 
 Flutter 平台版本在 `apps/flutter/app/pubspec.yaml` 中为 `major.minor.patch+buildNumber`，当前 Flutter 平台版本为 `2.0.0+85`。`tools/release/build_release.py:457` `apps/flutter/app/pubspec.yaml:19`
 
 构建与发布脚本对 Git tag 与更新器元数据使用完整 Operit2 SemVer，Flutter `major.minor.patch` 必须与 Operit2 发布版本一致，build number 仅是 Android、Windows、Linux、macOS 构建的平台包元数据。`tools/release/build_release.py:465`
 
-App 与 full 运行先用当前 Flutter build number 构建，全部所选 App 资产成功后再把 pubspec.yaml 的 build number 加 1，仅 CLI 运行不改变 Flutter build number。`BUILDING.md:462`
+App 与 full 运行先用当前 Flutter build number 构建，全部所选 App 资产成功后再把 pubspec.yaml 的 build number 加 1，仅 CLI 运行不改变 Flutter build number。`BUILDING.md:460`
 
 Android 模块安装器 ZIP 是独立的 `module` 发布产品，`module.prop` 使用共享完整发布版本，并用同一 Flutter build number 作为 `versionCode`，两种 Android 形态都成功后 App/full 发布才一次性递增 build number。`apps/android-module/README.md:46`
 
@@ -108,7 +108,7 @@ App Android 包名为 operit2-app-android-arm64-v8a-2.0.0-rc.6.apk，Android 模
 
 发布包附带已认证的 `.update.json` 清单与可选的 `.patch.gz` 增量传输资产。`tools/release/gh_publish.py:48`
 
-CLI 归档包含可执行文件、安装脚本、卸载脚本与 README。`BUILDING.md:555`
+CLI 归档包含可执行文件、安装脚本、卸载脚本与 README。`BUILDING.md:553`
 
 文件名中的版本与 Git tag 一致但去掉前导 `v`，更新器按每个发布自身的 tag 与请求的产品、平台、架构拼出精确文件名。`tools/release/RELEASE_SPEC.md:23`
 
@@ -148,15 +148,15 @@ MSI 描述与发布文件名保留完整 SemVer，大版本升级阻止降级，
 
 ### 发布 scope 与架构
 
-发布 scope 有三档：`--scope cli` 仅 CLI/TUI，`--scope app` 仅 App，`--scope full` 为 App 与 CLI/TUI。`BUILDING.md:416`
+发布 scope 有三档：`--scope cli` 仅 CLI/TUI，`--scope app` 仅 App，`--scope full` 为 App 与 CLI/TUI。`BUILDING.md:414`
 
-CLI 架构选择：`--cli-arches host` 仅当前主机架构，`--cli-arches all` 为当前桌面平台的 x86_64 与 aarch64。`BUILDING.md:407`
+CLI 架构选择：`--cli-arches host` 仅当前主机架构，`--cli-arches all` 为当前桌面平台的 x86_64 与 aarch64。`BUILDING.md:405`
 
-Windows 上 `--cli-arches all` 在本地构建 Windows x86_64 与 aarch64，Linux x86_64 与 aarch64 经 WSL 构建，Windows aarch64 需要 Rust target、Visual Studio ARM64 构建工具与 LLVM clang。`BUILDING.md:408`
+Windows 上 `--cli-arches all` 在本地构建 Windows x86_64 与 aarch64，Linux x86_64 与 aarch64 经 WSL 构建，Windows aarch64 需要 Rust target、Visual Studio ARM64 构建工具与 LLVM clang。`BUILDING.md:406`
 
 本地发布构建前按所选 scope 运行环境检查，命令含 `--check-environment`。`tools/release/build_release.py:1319`
 
-`tools/release/dist` 累积本地构建、SSH 收集与 GitHub Actions 下载的资产，仅在开始新的暂存发布集时才对 `build_release.py` 用 `--clean-dist`。`BUILDING.md:431`
+`tools/release/dist` 累积本地构建、SSH 收集与 GitHub Actions 下载的资产，仅在开始新的暂存发布集时才对 `build_release.py` 用 `--clean-dist`。`BUILDING.md:429`
 
 GitHub 发布凭证位于 `tools/release/secrets/github.env`，该目录被 git 忽略。`BUILDING.md:113`
 
@@ -165,7 +165,7 @@ GitHub 发布凭证位于 `tools/release/secrets/github.env`，该目录被 git 
 
 默认发布仓库为 AAswordman/Operit2，可用 --repo owner/name 发布到其他仓库。`tools/release/publish_dist.py:23`
 
-Windows 默认发布命令是 `.\.venv\Scripts\python.exe tools\release\publish_dist.py`。`BUILDING.md:575`
+Windows 默认发布命令是 `.\.venv\Scripts\python.exe tools\release\publish_dist.py`。`BUILDING.md:573`
 
 ### 云端构建与收集
 
@@ -173,17 +173,17 @@ Windows 默认发布命令是 `.\.venv\Scripts\python.exe tools\release\publish_
 
 Android Flutter Build 需要 `ANDROID_RELEASE_KEYSTORE_BASE64`、`ANDROID_RELEASE_STORE_PASSWORD`、`ANDROID_RELEASE_KEY_ALIAS`、`ANDROID_RELEASE_KEY_PASSWORD` 四个仓库 secret。`.github/workflows/android-flutter-build.yml:140`
 
-Android keystore secret 必须 Base64 编码，OpenHarmony 仍为本地构建，因仓库没有其 SDK 与命令行工具的可复现分发 URL。`BUILDING.md:504`
+Android keystore secret 必须 Base64 编码，OpenHarmony 仍为本地构建，因仓库没有其 SDK 与命令行工具的可复现分发 URL。`BUILDING.md:502`
 
-云端构建流程为：用 `gh workflow run` 触发 Apple、macOS、iOS、Windows、Linux、Android 构建后，用 `download_action_artifacts.py --run-id <run-id>` 收集各 run 的资产。`BUILDING.md:514`
+云端构建流程为：用 `gh workflow run` 触发 Apple、macOS、iOS、Windows、Linux、Android 构建后，用 `download_action_artifacts.py --run-id <run-id>` 收集各 run 的资产。`BUILDING.md:512`
 
-`download_action_artifacts.py` 在把发布资产复制进 `tools/release/dist` 前验证每个请求的 run 以 `success` 结论完成。`BUILDING.md:523`
+`download_action_artifacts.py` 在把发布资产复制进 `tools/release/dist` 前验证每个请求的 run 以 `success` 结论完成。`BUILDING.md:521`
 
-收集完成后在发布集完整时通过 `publish_dist.py` 发布收集到的文件。`BUILDING.md:572`
+收集完成后在发布集完整时通过 `publish_dist.py` 发布收集到的文件。`BUILDING.md:570`
 
 ### 本地构建与 ESP32
 
-协作方用 `python3 tools/build_scripts/build_local.py --products all --cli-arches host` 在本地构建当前主机，`--products app` 可加 `--include-ios`，--products esp32 构建 ESP32。`BUILDING.md:535`
+协作方用 `python3 tools/build_scripts/build_local.py --products all --cli-arches host` 在本地构建当前主机，`--products app` 可加 `--include-ios`，--products esp32 构建 ESP32。`BUILDING.md:533`
 
 ESP32 本地构建需要 ESP-IDF Rust 工具链、`espflash`、`ldproxy` 与 `EMSDK` 环境变量。`tools/build_scripts/check_build_environment.py:230`
 
@@ -191,17 +191,17 @@ ESP32 固件包写入 `tools/release/dist/operit2-firmware-esp32-2432s028-<relea
 
 ### 更新测试
 
-更新测试命令 `cargo run --manifest-path apps/cli/Cargo.toml --bin operit2 -- cli update target` 显示当前桌面 CLI 的更新目标。`BUILDING.md:385`
+更新测试命令 `cargo run --manifest-path apps/cli/Cargo.toml --bin operit2 -- cli update target` 显示当前桌面 CLI 的更新目标。`BUILDING.md:383`
 
-更新测试命令 `cargo run --manifest-path apps/cli/Cargo.toml --bin operit2 -- cli update check 0.0.0-preview.0` 检查是否有发布可用而不下载。`BUILDING.md:386`
+更新测试命令 `cargo run --manifest-path apps/cli/Cargo.toml --bin operit2 -- cli update check 0.0.0-preview.0` 检查是否有发布可用而不下载。`BUILDING.md:384`
 
 更新测试命令 cargo run --manifest-path apps/cli/Cargo.toml -- cli update download 0.0.0-preview.0 下载匹配资产并显示进度而不安装。`apps/cli/src/cli/mod.rs:332`
 
 更新测试命令 cargo run --manifest-path apps/cli/Cargo.toml -- cli update run 0.0.0-preview.0 走完整 CLI 更新路径，当前目标匹配时含安装覆盖。`apps/cli/src/cli/mod.rs:321`
 
-测试命令 `cargo run --manifest-path apps/cli/Cargo.toml --bin operit2 -- tui --update-current-version 0.0.0-preview.0` 用测试当前版本强制触发 TUI 启动更新提示。`BUILDING.md:387`
+测试命令 `cargo run --manifest-path apps/cli/Cargo.toml --bin operit2 -- tui --update-current-version 0.0.0-preview.0` 用测试当前版本强制触发 TUI 启动更新提示。`BUILDING.md:385`
 
-用 `0.0.0-preview.0` 这类 prerelease 当前版本测试预览发布，`0.0.0` 这类稳定当前版本选择 stable channel 并忽略 GitHub prereleases。`BUILDING.md:386`
+用 `0.0.0-preview.0` 这类 prerelease 当前版本测试预览发布，`0.0.0` 这类稳定当前版本选择 stable channel 并忽略 GitHub prereleases。`BUILDING.md:384`
 
 ## 关键符号
 
@@ -424,11 +424,11 @@ download_action_artifacts.py 的 `main()` 逐个处理每个 --run-id，并打�
 7. main() 在未传 --no-wsl 且产品不为 “none” 时调用 `build_wsl_linux`。`tools/release/build_release.py:1348`
 8. main() 在 App 在所选产品内时调用 `increment_flutter_platform_build_number` 递增平台版本的 build number。`tools/release/build_release.py:1358`
 
-云端收集链路按以下顺序执行。`BUILDING.md:514`
+云端收集链路按以下顺序执行。`BUILDING.md:512`
 
-1. 用 `gh workflow run` 触发 Apple、macOS、iOS、Windows、Linux、Android 构建。`BUILDING.md:514`
-2. `download_action_artifacts.py` 验证每个请求的 run 以 `success` 结论完成，再把发布资产复制进 `tools/release/dist`。`BUILDING.md:523`
-3. 收集完成后在发布集完整时通过 `publish_dist.py` 发布收集到的文件。`BUILDING.md:572`
+1. 用 `gh workflow run` 触发 Apple、macOS、iOS、Windows、Linux、Android 构建。`BUILDING.md:512`
+2. `download_action_artifacts.py` 验证每个请求的 run 以 `success` 结论完成，再把发布资产复制进 `tools/release/dist`。`BUILDING.md:521`
+3. 收集完成后在发布集完整时通过 `publish_dist.py` 发布收集到的文件。`BUILDING.md:570`
 
 发布链路按以下顺序执行。`tools/release/publish_dist.py:79`
 
@@ -447,7 +447,7 @@ download_action_artifacts.py 的 `main()` 逐个处理每个 --run-id，并打�
 ## 来源
 
 - `tools/release/RELEASE_SPEC.md`（25 行）：分支与发布规范、候选版顺序与发布身份规则。`tools/release/RELEASE_SPEC.md:24`
-- `BUILDING.md`（1014 行）：发布 scope、云端 workflow 分工、收集与发布命令。`BUILDING.md:482`
+- `BUILDING.md`（1012 行）：发布 scope、云端 workflow 分工、收集与发布命令。`BUILDING.md:480`
 - `tools/release/build_release.py`（1377 行）：构建发布资产的主脚本，分段读完。`tools/release/build_release.py:1308`
 - `tools/release/publish_dist.py`（88 行）：上传已暂存资产的发布脚本。`tools/release/publish_dist.py:59`
 - `tools/release/release_interactive.py`（122 行）：交互式发布入口。`tools/release/release_interactive.py:95`

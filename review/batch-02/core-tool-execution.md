@@ -145,8 +145,8 @@ MCP 包的工具用 `MCPToolExecutor` 执行。`core/crates/tool/services/src/to
 `BuiltinToolName::UsePackage` 执行时先准备 MCP 包。`core/crates/tool/services/src/tools/ToolRegistration.rs:69` `core/crates/tool/services/src/tools/ToolRegistration.rs:82`
 use_package 激活包成功后调用 `registerPackageTools` 注册该包的工具。`core/crates/tool/services/src/tools/ToolRegistration.rs:101`
 `sleep` 工具无 `duration_ms` 参数时默认等待 1000 毫秒。`core/crates/tool/services/src/tools/ToolRegistration.rs:112`
-文件工具以异步契约注册为 `PUBLIC` 工具。`core/crates/tool/services/src/tools/ToolRegistration.rs:1483`
-跨节点文件传输端点注册为内部异步工具。`core/crates/tool/services/src/tools/ToolRegistration.rs:1457`
+文件工具以异步契约注册为 `PUBLIC` 工具。`core/crates/tool/services/src/tools/ToolRegistration.rs:1484`
+跨节点文件传输端点注册为内部异步工具。`core/crates/tool/services/src/tools/ToolRegistration.rs:1458`
 `unregisterTool` 删除工具注册与其可见性记录。`core/crates/tool/services/src/tools/AIToolHandler.rs:310`
 `unregisterMcpServerTools` 按 `服务器名:` 前缀批量删除该 MCP 服务器的工具。`core/crates/tool/services/src/tools/AIToolHandler.rs:319`
 
@@ -245,7 +245,7 @@ PACKAGE_CALLER_OWNER_PARAM 不再由批处理注入；调用方所有者仍由 `
 - `core/crates/tool/README.md`（13 行）
 - `core/crates/tool/services/src/lib.rs`（13 行）
 - `core/crates/tool/services/src/ToolExecutionManager.rs`（750 行）
-- `core/crates/tool/services/src/tools/AIToolHandler.rs`（4776 行）
-- `core/crates/tool/services/src/tools/ToolRegistration.rs`（1739 行）
+- `core/crates/tool/services/src/tools/AIToolHandler.rs`（4780 行）
+- `core/crates/tool/services/src/tools/ToolRegistration.rs`（1740 行）
 - `core/crates/tool/services/src/tools/ToolPermissionSystem.rs`（298 行）
 - `core/crates/plugin/javascript-bridge/src/javascript/JsEngine.rs`（3916 行，`bindCallerContext` 相关段落已读）
